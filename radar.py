@@ -479,6 +479,17 @@ def daily(st, desk, data, today, tickers, cfg, sessions_after=None, research_que
             continue
         done += 1
         lines.append(handle(st, desk, s, today, tickers, watching, sessions_after, research_queue))
+    # a second look at recent blind spots whose cause wasn't found (on Nov 29 every web search failed), once each
+    again = sorted([x for x in r["spots"] if x.get("status") == "cause not found" and not x.get("retried")
+                    and x.get("date", "") >= str(today - dt.timedelta(days=35))], key=lambda x: -abs(x.get("vs_spy_pct") or 0))
+    for x in again:
+        if done >= cap or not getattr(desk, "available", False):
+            break
+        x["retried"] = str(today)
+        done += 1
+        s = {k: x[k] for k in ("ticker", "tickers", "date", "group", "move_pct", "vs_spy_pct", "detail", "session", "live_at") if k in x}
+        lines.append(handle(st, desk, s, today, tickers, watching, sessions_after, research_queue) + " (second look)")
+        r["spots"][-1].setdefault("retried", str(today))  # the second look's own record is never looked at a third time
     del r["spots"][:-300]
     for x in decided:
         lines.append(f"Search \"{x['q']}\" {'kept' if x['status'] == 'kept' else 'retired'} after {x.get('hits', 0)} headlines, "

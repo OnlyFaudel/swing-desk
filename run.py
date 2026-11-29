@@ -3295,7 +3295,16 @@ def news_tick(st, desk, ex):
 
 
 def keep_records(st, today, now):
-    """The vault (vault.py): compress yesterday's raw file and save the day's numbers once a day; the live source table."""
+    """The vault (vault.py): compress yesterday's raw file and save the day's numbers once a day; the live source table; a
+    warning when the AI's web searches fail (the Radar Scout and the PM's fact checks depend on them)."""
+    wh = st.get("web_search_health") or {}
+    last = wh.get("last") or {}
+    if (last.get("errors") and not last.get("searches_ok")) or (wh.get("refused") and str(wh["refused"].get("at", ""))[:10] == str(today)):
+        why = ", ".join(f"{k} x{v}" for k, v in (last.get("errors") or {}).items()) or str((wh.get("refused") or {}).get("error", ""))[:160]
+        notify_once(st, f"websearch:{today}", "AI web searches are failing",
+                    f"The Radar Scout and the PM's fact checks can't search the web ({why}). If the message mentions it being "
+                    "disabled, web search has to be switched on for the API account in the Claude Console (organization settings); "
+                    "until then blind spots stay 'cause not found'.")
     if time.time() - st.get("source_health_at", 0) >= 300:
         st["source_health_at"] = time.time()
         st["source_health"] = {"at": now.strftime("%Y-%m-%d %H:%M"), "sites": dict(list(ratekeeper.view().items())[:60])}
