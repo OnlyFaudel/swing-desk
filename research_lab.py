@@ -90,7 +90,8 @@ def _trial(n=1):
 
 # ------------------------------------------------------------------ one session
 def session(st, desk, max_ideas=10):
-    trades = (st.get("shadow_desk") or {}).get("trades", [])
+    import shadow
+    trades = shadow.trades(st)
     with_feats = [t for t in trades if "ret5d_pct" in t]
     nb = st.setdefault("notebook", [])
     if len(with_feats) < 120:
