@@ -758,6 +758,89 @@
     "questioner"
    ],
    "source": "research/round69_slotswap_check.py; research/round69_slotswap_events.py; research/round58_swap_for_better_trade.py; research/round64_darwin_sweep.py"
+  },
+  {
+   "topic": "Grid equipment / electrification as the second desk: do our crash-rebound rules work there? (Night Shift rounds 70-71, 2026-11-29)",
+   "answer": "Round 70 screened 9 new baskets (grid equipment, oil services, shipping/tankers, homebuilders, regional banks, solar, coal, rare earths with 2008 history only, cannabis) with the live exits, entry at the signal close and the next close, 0.2% costs, trades averaged per day, 2008-2026, judged vs the S&P, vs the sector ETF and vs the leave-one-out basket (the other names in the sector). Only grid equipment passed: on 18 names (ETN, PWR, HUBB, POWL, AYI, MTZ, PRIM, EME, AZZ, ATKR, NVT, VRT, GEV, WCC, DY, FIX, ESE, MYRG) the sharp drop at the signal close made +2.2% vs the S&P (t 3.2, 145 signal days, positive in all four sub-periods 08-12/13-18/19-22/23-26), +2.1% vs the GRID ETF, +1.0% vs the other grid names (t 1.5), and +2.0% after subtracting an always-in baseline with the same exits; panic +1.4% (t 2.8). Round 71's independent check: (1) on 28 NEW electrical-equipment / power-contractor names the screen never saw (AMSC, FLR, TPC, ENS, GNRC, ITRI, VMI, PLPC, IESC, AGX, STRL, GVA, ACM, TTEK, BDC, ROK, EMR, AME, AEIS, REZI, LII, MOD, TT, J, KBR, GE, CW, APOG; 26 with 2008 data) the sharp drop makes +0.7% (t 1.3) at the signal close and +0.4% at the next close, NEGATIVE in 2008-18 (-0.4%), almost all of it from 2023-26 (+2.7%); panic +0.7-0.9% (t 1.4-1.6), again mostly 2023-26. The round-70 basket is today's winners, and a dip in a stock that later went up 20x looks good by construction. (2) Whole-account simulator (round64_darwin_sweep.py unchanged, live settings, no tier-2 list), $1,000 from 2008: grid desk on the new names 18.7%/yr, on the original 18 17.6%, original core + new related 19.2%, vs parking alone 15.3% and the nuclear desk 24.1%. The grid desk loses to parking in 2008-12 (5.2 vs 5.7), ties in 2013-18 (19.8 vs 19.4), adds 1.5 points in 2019-22 and 16.6 in 2023-26 (the AI-power capex boom). Daily returns correlate 0.89 with the nuclear desk's account (and the grid basket 0.60 with our nuclear basket in 2019-26); a 50/50 split gives 21.9%/yr with the same worst drop (-39.4%). (3) Many of these names (ETN, PWR, HUBB, NVT, POWL, VRT, GEV, MOD, GE, TT, MTZ, FLR, J, KBR, ACM) are already in the live panic rule's related universe. About 200 sector x rule x entry x benchmark combinations (incl. baselines) and 7 account simulations tried across rounds 70-71.",
+   "verdict": "Grid equipment is not a second desk: the strong rebound is a hindsight-basket effect (new names: no 2008-18 edge), the account beats parking clearly only in 2023-26, and it is the same AI-power bet as the nuclear desk (account correlation 0.89); its names already sit in the live panic list.",
+   "status": "rejected",
+   "tickers": [
+    "ETN",
+    "PWR",
+    "HUBB",
+    "POWL",
+    "VRT",
+    "GEV",
+    "NVT",
+    "MTZ",
+    "EME",
+    "FIX",
+    "PRIM",
+    "GRID"
+   ],
+   "roles": [
+    "strategist",
+    "questioner",
+    "investigator"
+   ],
+   "source": "research/next_sector/round70_sector_screen.py; research/next_sector/round71_grid_check.py; research/next_sector/candidates.md"
+  },
+  {
+   "topic": "Second-desk screen of oil services, shipping/tankers, homebuilders, regional banks, solar, coal, cannabis and rare earths (2008-history names): Night Shift round 70, 2026-11-29",
+   "answer": "Same test as the grid fact (live exits, signal-close and next-close entry, 0.2% costs, per-day clustering, vs S&P / sector ETF / leave-one-out basket, 2008-2026). Sharp drop at the signal close vs the S&P, then vs the other names in the sector: oil services -0.9% / -0.7% (negative in 2019-26); shipping/tankers +1.1% (t 1.2) / +1.0%, 2013-18 negative; homebuilders +0.9% (t 1.0) / +0.6%, 2019-26 +0.1% vs S&P; regional banks +2.2% (t 2.0) but +0.4% vs the other banks and +0.5% vs S&P in 2019-26 (the 2008-12 bank bounce); solar +1.3% (t 2.0) / +0.5%, only 2 of 11 names have 2008 data; coal -1.7%; cannabis no 2008 history (+0.8%, t 0.7). Rare earths/critical minerals with only names that have 2008 data (ALB, SQM, FCX, SCCO, TECK, UAMY, IDR, AMR): +2.1% (t 2.2) vs S&P in both eras (+2.4 / +1.8), so round 66's 2019-26 failure came from the newer names, but vs the other names it is +0.5% (-0.1% in 2019-26): a group bounce, like precious metals, and the basket moves with ours (0.61). Panic: shipping +1.0% vs S&P (t 1.3) but 2008-18 -0.3%; nothing else above t 2 in both eras. Pre-test screen: the median share of a sharp-drop crash that is the sector's own move is about 0.7 for oil services, homebuilders and regional banks (all three fail vs the leave-one-out basket) and about 0.5 for nuclear, grid, shipping and solar; a low group share is needed but not enough.",
+   "verdict": "None of these eight sectors carries the crash-rebound machine: what beats the S&P is the whole group bouncing (banks, rare earths) or only one era (shipping, homebuilders, solar); oil services and coal lose.",
+   "status": "rejected",
+   "tickers": [
+    "SLB",
+    "HAL",
+    "FRO",
+    "STNG",
+    "DHI",
+    "LEN",
+    "KRE",
+    "ZION",
+    "FSLR",
+    "ENPH",
+    "BTU",
+    "ALB",
+    "SQM",
+    "TLRY"
+   ],
+   "roles": [
+    "strategist",
+    "questioner",
+    "investigator"
+   ],
+   "source": "research/next_sector/round70_sector_screen.py; research/next_sector/candidates.md"
+  },
+  {
+   "topic": "How much of our own sharp-drop and panic rebounds is the nuclear group bouncing? (stock vs URA and vs the other core names, Night Shift round 70, 2026-11-29)",
+   "answer": "Round 70 ran the live sharp-drop and panic rules on the 13 core names (CCJ, NXE, UEC, DNN, UUUU, LEU, BWXT, CEG, VST, TLN, OKLO, SMR, NNE), 2008-2026, 0.2% costs, per-day clustering, judged three ways. Sharp drop, signal close: +1.4% vs the S&P (t 1.4; 2019-26 +1.8%), +1.0% vs URA (2010-18 -1.0%, 23 days), +0.8% vs the other 12 names (2019-26 only +0.3%). Panic, signal close: +2.1% vs the S&P (t 2.4), +0.8% vs URA, +1.6% vs the other names (2019-26 +0.2%). Median: half of each stock's 5-day crash is the group's move; 28% of sharp drops happen with the group down less than 5%. So since 2019 most of what these two rules earn over the S&P is the nuclear group's own rebound, not the chosen stock's; per-stock selection adds little. Per-trade view only; the whole-account simulator (rounds 64 and 69) still shows the live desk beating parking in all four sub-periods. Not tested yet: a group-level version (buy URA/URNM or the basket after a group crash) versus the stock-level rules.",
+   "verdict": "Context: since 2019 our crash-rebound trades mostly collect the nuclear group's bounce (vs the other core names +0.3% sharp, +0.2% panic); worth testing whether a group-level entry does as well with less single-stock risk.",
+   "status": "context",
+   "tickers": [
+    "CCJ",
+    "NXE",
+    "UEC",
+    "DNN",
+    "UUUU",
+    "LEU",
+    "BWXT",
+    "CEG",
+    "VST",
+    "TLN",
+    "OKLO",
+    "SMR",
+    "NNE",
+    "URA",
+    "URNM"
+   ],
+   "roles": [
+    "strategist",
+    "questioner",
+    "investigator"
+   ],
+   "source": "research/next_sector/round70_sector_screen.py"
   }
  ],
  "format": "Each fact: topic, answer (full evidence), verdict (one line), status (live | practice | rejected | context | event | ops), tickers, roles, optional expires (YYYY-MM-DD). factbook.py sends each agent the full answer only for the few facts relevant to what it is looking at, one line for the rest, and the rejected ideas as a do-not-propose list."

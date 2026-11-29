@@ -98,12 +98,92 @@ Survivorship: all baskets are today's listed names (bankrupt juniors are missing
 **Verdict:** precious-metals miners are not a second desk for this machine. The crash-rebound rules there only collect the
 gold-miner group's bounce, which is weak on its own (GDX-level t under 2) and depends on the gold cycle.
 
+## Round 70 screen: eight more sectors, judged against their own group (Night Shift, 2026-11-29)
+
+Script: research/next_sector/round70_sector_screen.py. Live exits (sharp: +10% close or 10 sessions; panic: +10% or 6),
+0.2% costs, trades averaged per day, 2008-2026. New this round: every rule is judged three ways, vs the S&P, vs the
+sector ETF, and vs the leave-one-out (LOO) basket = the other names in the same sector, because round 67 showed a
+sector can beat the S&P only because the whole group bounces. Sharp drop, entry at the signal close (live):
+
+| Sector (names / with 2008 data) | vs S&P: all (t) / 08-18 / 19-26 | vs LOO: all / 08-18 / 19-26 | vs ETF | Group share of a crash | Verdict |
+|---|---|---|---|---|---|
+| Nuclear, ours (13 / 5) | +1.44 (1.4) / +0.13 / +1.84 | +0.82 / +2.37 / **+0.34** | URA +1.01 (2010-18 -1.0) | 0.52 | (see below) |
+| **Grid equipment (17 / 12)** | **+2.21 (3.2) / +1.76 / +2.57**, all 4 sub-periods + | +0.96 (1.5) / +1.28 / +0.70 | GRID +2.11 (t 3.0) | 0.48 | failed round 71 |
+| Oil services (17 / 12) | -0.87 / +0.39 / -1.85 | -0.65 | OIH -0.11 | 0.71 | rejected |
+| Shipping / tankers (17 / 9) | +1.08 (1.2) / +0.60 / +1.53; 13-18 -1.4 | +0.99 / +1.57 / +0.43 | none | 0.51 | rejected (panic vs LOO +1.3, t 2.1, but vs S&P 08-18 -0.3) |
+| Homebuilders (11 / 9) | +0.94 (1.0) / +1.32 / +0.10 | +0.57 | ITB +1.26 | 0.71 | rejected |
+| Regional banks (14 / 13) | +2.15 (2.0) / +2.94 / +0.45 | +0.36 / +0.27 / +0.54 | KRE +1.75 | 0.73 | rejected: the 2008-12 group bounce |
+| Solar (11 / 2) | +1.30 (2.0) / +0.32 / +1.90 | +0.45 | TAN +1.34 | 0.50 | rejected: 2 names with 2008 data, ~0 vs LOO |
+| Coal (8 / 2) | -1.74 | -0.48 | none | 0.46 | rejected |
+| Rare earths, 2008-data names only (8 / 7) | +2.06 (2.2) / +2.44 / +1.75 | +0.49 / +1.20 / **-0.08** | REMX +1.17 | 0.38 | rejected: group bounce |
+| Cannabis (7 / 0) | +0.82 (0.7), 2019-26 +0.19 | +1.35 | MSOS +1.42 | 0.55 | untestable (no 2008 history) |
+
+Group share = median of (the other names' 5-day move / the stock's 5-day move) on sharp-drop days. The three sectors
+where a crash is ~70% the group's (oil services, homebuilders, regional banks) all fail vs LOO, so a low group share
+looks necessary; it is not enough (solar, coal and shipping have ~0.5 and still fail). Splitting each sector's crashes
+into own-news (group down <5%) and group crashes gave no consistent sign across sectors (vs LOO: grid +1.6 vs +0.1,
+shipping +2.8 vs +0.1, but oil services -1.2 vs -0.2, rare earths -1.1 vs +0.7), so no rule comes out of it.
+Item 2 answered: rare earths with only 2008-history names work vs the S&P in both eras, so round 66's 2019-26 failure
+came from the newer names (MP, USAR, LAC, NB ...), but vs the other names it is a group bounce (-0.1% in 2019-26), the
+same story as precious metals.
+
+**Our own names (item 3):** since 2019 the nuclear sharp-drop and panic rules earn +1.8% / +3.1% vs the S&P but only
++0.3% / +0.2% vs the other core names: most of what they collect is the nuclear group's bounce. In 2008-18 it was the
+other way round (+2.4% / +2.8% vs LOO, few names). Desk fact added (context); a group-level entry (URNM / basket after a
+group crash) vs the stock-level rules is untested.
+
+## Independent check of grid equipment (Night Shift, round 71, 2026-11-29)
+
+Script: research/next_sector/round71_grid_check.py. About 70 more combinations.
+
+| Basket | Sharp, signal close, vs S&P: all (t) / 08-18 / 19-26 / 23-26 | minus always-in baseline | Panic, signal close, vs S&P |
+|---|---|---|---|
+| Round-70 18 names (today's winners) | +2.21 (3.2) / +1.76 / +2.57 / +2.4 | +2.02 | +1.38 (2.8) |
+| **28 NEW names** (AMSC, FLR, TPC, ENS, GNRC, ITRI, VMI, PLPC, IESC, AGX, STRL, GVA, ACM, TTEK, BDC, ROK, EMR, AME, AEIS, REZI, LII, MOD, TT, J, KBR, GE, CW, APOG) | **+0.70 (1.3) / -0.40 / +1.56 / +2.7** | +0.69 | +0.68 (1.4), 23-26 +3.8 |
+| All 46 | +1.32 (2.9) / +0.31 / +2.13 | +1.24 | +0.90 (2.2) |
+
+Whole account (round64_darwin_sweep.py unchanged, live settings, no tier-2 list, $1,000 from 2008):
+
+| Account | %/yr | 08-12 / 13-18 / 19-22 / 23-26 | Worst drop |
+|---|---|---|---|
+| Nuclear desk (no tier-2) | 24.1 | 9.1 / 24.3 / 25.1 / 43.4 | -41.7% |
+| Grid desk, 28 new names | 18.7 | 5.2 / 19.8 / 17.0 / 36.8 | -39.9% |
+| Grid desk, round-70 18 names | 17.6 | 5.0 / 20.4 / 18.8 / 28.4 | -43.2% |
+| Grid desk, 18 core + 28 related | 19.2 | 1.1 / 19.8 / 22.3 / 40.6 | -47.3% |
+| Parking only | 15.3 | 5.7 / 19.4 / 15.5 / 20.2 | -37.5% |
+| 50/50 nuclear + grid (new names) | 21.9 | 7.2 / 22.3 / 22.0 / 41.2 | -39.4% |
+
+Reading: the round-70 result is a hindsight basket. On names it never saw the sharp drop has no 2008-18 edge, and the
+whole-account grid desk beats parking clearly only in 2023-26 (+1.5 pts in 2019-22, none in 2008-18) (the AI-power capex boom); its account correlates 0.89 with the
+nuclear desk's, and many grid names (ETN, PWR, HUBB, NVT, POWL, VRT, GEV, MOD, GE, TT, MTZ, FLR, J, KBR, ACM) are already
+in the live panic rule's related list. **Verdict: rejected as a second desk.**
+
+Context (Nov 2026): AI-power names (GEV, VRT, PWR) sold off with AI infrastructure in October and November
+([Webull](https://www.webull.com/news/15900081069682688), [Finimize](https://finimize.com/content/ai-infrastructure-stocks-took-a-beating-in-october),
+[Trefis, Nov 5](https://www.trefis.com/articles/622736/what-s-happening-with-vertiv-stock/2026-11-05)), i.e. they trade
+with our power names. Tankers: VLCC rates came off record highs in November on geopolitics
+([Kpler, Nov 13](https://www.kpler.com/blog/vlcc-rates-retreat-from-record-highs-amid-geopolitical-shifts-and-fundamental-pressures),
+[Seatrade on DHT's Q4 bookings](https://www.seatrade-maritime.com/tankers/dht-books-68-of-vlcc-q4-spot-days-at-a-staggering-579-900-average?linkId=1034834510)):
+a war-distorted cycle, which is the opposite of what a 2008-2026 rule test can lean on.
+
+## Where this leaves the search (after rounds 66-71: 19 baskets)
+
+Every sector so far either (a) beats the S&P only because the whole group bounces (precious metals, rare earths,
+regional banks), (b) works on a hindsight basket and fails on new names (grid, precious-metals juniors), (c) works in one
+era only (shipping, homebuilders, solar, quantum), or (d) loses (oil services, coal, space, drones, biotech, bitcoin
+miners). The nuclear desk itself is partly (a) since 2019. An honest reading: the machine's edge is "buy a hard-hit,
+hyped, retail-heavy theme group after a crash, with SSO parking in between", and a second desk of the same machine on a
+different theme mostly adds the same parking and the same market risk. If Faudel still wants a second desk, the
+remaining candidates that are both niche and testable are few; the alternative is a desk built on a DIFFERENT machine.
+
 ## Open (for the Night Shift)
 
 1. ~~Precious metals with live exits, whole-account simulator, juniors and silver separately~~ done (round 67): rejected.
-2. Rare earths with only the names that have 2008 history, to see if the 2019-26 failure is a data artifact.
-3. The machine favours sectors where a single stock's crash is often its OWN news (not the group's): check, for each
-   remaining candidate, how much of a crash day is the sector's move (stock vs sector ETF) before testing; our nuclear
-   names' rebounds should also be checked vs URA/URNM to see how much is stock-level.
-4. Sectors not yet tested: utilities-adjacent grid equipment, shipping/tankers, oil services, homebuilders, regional
-   banks, cannabis, solar (TAN names with 2008 history: FSLR, ENPH from 2012, SEDG from 2015).
+2. ~~Rare earths with only the names that have 2008 history~~ done (round 70): works vs the S&P both eras, ~0 vs the group.
+3. ~~Group share screen, incl. our own names vs URA/URNM~~ done (round 70): see above.
+4. ~~Grid equipment, oil services, shipping, homebuilders, regional banks, cannabis, solar, coal~~ done (rounds 70-71): all rejected.
+5. Live-desk follow-up (not this thread): a group-level crash rule (URNM or the core basket down 10-15% in 5 sessions)
+   vs the stock-level sharp/panic rules, whole-account simulator, both eras (URA from 2010; LOO basket before).
+6. Still untested and niche: steel (CLF, NUE, STLD, X gone), lithium on its own, water utilities, airlines, gaming/casinos,
+   uranium-adjacent Canadian juniors on TSX-V (data access). Before testing more of the same, a decision.md draft with
+   Faudel on whether "same machine, new sector" is still the goal is probably worth more than another basket.
