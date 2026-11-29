@@ -79,6 +79,8 @@ ROLE_CRAFT = {
     "filings": "Filings craft: 8-K items, S-3 and 424B (dilution), Form 4 codes (P = open-market buy, S = sale, the 10b5-1 flag), 13D vs 13G.",
     "hunter": "Pattern Hunter craft: every pattern needs a reason someone is forced to buy or sell; simple beats clever; most ideas fail, "
               "and a failure that teaches the team something is still useful.",
+    "sweep": "Radar sweep craft: only concrete, dated, sourced news that is NOT in already_have; never recaps, previews or opinion. "
+             "An empty list is a fine answer.",
     "radar": "Radar Scout craft: a big move with no news is a hole in our net. Find the real driver in primary or reputable sources, then "
              "name the search that would have caught it early. Specific beats broad, and 'not found' beats a guess.",
 }
@@ -135,7 +137,7 @@ class Desk:
         return self.cfg["agents_enabled"] and (MOCK or self.client is not None)
 
     # ---------------- plumbing
-    def _check_budget(self):
+    def _check_budget(self, role=None):
         today, month = str(dt.date.today()), str(dt.date.today())[:7]
         if self.spend["day"] != today:
             self.spend["day"], self.spend["day_usd"] = today, 0.0
@@ -147,6 +149,14 @@ class Desk:
             raise Budget(f"Agent budget reached: ${self.spend.get('total_usd', 0):.2f} of the ${total_cap:.2f} credit used. Add credit and raise budget_total_usd.")
         if (day_cap is not None and self.spend["day_usd"] >= day_cap) or self.spend["month_usd"] >= self.cfg["budget_monthly_usd"]:
             raise Budget(f"Agent budget reached (today ${self.spend['day_usd']:.2f}, month ${self.spend['month_usd']:.2f})")
+        if role:  # the money rule (ledger.py): each part of the AI spend has its own monthly cap inside the total
+            try:
+                import ledger
+                why = ledger.over_cap(self.cfg, self.spend, role, self.state)
+            except Exception as e:
+                print("ledger cap check", e); why = None
+            if why:
+                raise Budget(why)
 
     def _charge(self, role, model, usage, searches=0):
         pin, pout = self.cfg["price_per_mtok"].get(model, [3, 15])
@@ -154,9 +164,14 @@ class Desk:
         for k in ("day_usd", "month_usd", "total_usd"):
             self.spend[k] = round(self.spend[k] + cost, 5)
         self.spend["by_role"][role] = round(self.spend["by_role"].get(role, 0) + cost, 5)
+        mb = self.spend.setdefault("month_by_role", {})  # {month: {role: [usd, calls, web searches]}}, last 6 months
+        m = mb.setdefault(str(dt.date.today())[:7], {}).setdefault(role, [0.0, 0, 0])
+        m[0], m[1], m[2] = round(m[0] + cost, 5), m[1] + 1, m[2] + int(searches or 0)
+        for k in sorted(mb)[:-6]:
+            del mb[k]
         return cost
 
-    def ask(self, role, tier, system, payload, web_search=0, max_tokens=900, to=None):
+    def ask(self, role, tier, system, payload, web_search=0, max_tokens=900, to=None, post=True):
         system = f"{system} {ROLE_CRAFT.get(role, '')} {TEAM_LINE}".strip()
         notes = [n for n in self.state.get("boss_notes", []) if n.get("date", "") >= str(dt.date.today() - dt.timedelta(days=7))]
         if notes and isinstance(payload, dict):
@@ -253,9 +268,10 @@ class Desk:
         user = payload if isinstance(payload, str) else json.dumps(payload, default=str)
         if MOCK:
             out = mock_answer(role, user)
-            feed.post_agent(role, out, to)
+            if post:
+                feed.post_agent(role, out, to)
             return out
-        self._check_budget()
+        self._check_budget(role)
         model = self.cfg["models"][tier]
         kw = dict(model=model, max_tokens=max_tokens, system=HOUSE + "\n\nYOUR ROLE: " + system,
                   messages=[{"role": "user", "content": user}])
@@ -323,7 +339,8 @@ class Desk:
                     teambook.pool_add(self.state, rec)  # every call joins today's team pool: up = an idea, down = a doubt
         except Exception as e:
             print("call record", e)
-        feed.post_agent(role, out, to)
+        if post:
+            feed.post_agent(role, out, to)
         if out.get("watch"):
             try:
                 import desk_memory
