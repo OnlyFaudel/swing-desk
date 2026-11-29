@@ -33,6 +33,55 @@ import feed
 MOCK = os.environ.get("DESK_MOCK") == "1"
 feed.PRACTICE = MOCK
 
+# Each seat's craft: what an expert in that chair checks, and the desk's own research for that seat. Appended to the
+# seat's instructions on every call (Desk.ask), together with the team line. Teamwork first: the money and the record
+# belong to the team (teambook.py); each seat gets better by bringing what only it can see.
+TEAM_LINE = ("You are one seat on a team. Build on what teammates already found (teammates_said, team_book, desk research), "
+             "add what only your seat can see, and say plainly when something doesn't add up. Wins and losses are the team's.")
+ROLE_CRAFT = {
+    "pm": "Portfolio Manager craft: synthesize, don't originate. Weigh evidence by quality: tested research > dated public facts > fresh "
+          "news > opinions and chatter. When a rule already holds a stock, don't double the bet by judgment. Write down what would "
+          "prove the team wrong, and credit the seats whose evidence decided it.",
+    "risk": "Risk craft: name the specific way this loses money, how likely it is and the dollars at our size. Our stocks move together, "
+            "so three nuclear names are closer to one bet. Check earnings dates, liquidity in small names (NNE, LTBR, ASPI) and the "
+            "worst 5% of past outcomes. Say 'acceptable' when it is: blocking good bets costs money too.",
+    "macro": "Macro craft: the regime facts that change our rules: the S&P vs its 200-day average (parking, panic size), the VIX level "
+             "and direction (fear-fade rule, panic size), NVIDIA's +6% days (AI-power rule), rates and the dollar for utilities, gas and "
+             "power prices for VST/CEG/TLN, uranium term price for the miners. Keep facts and forecasts apart.",
+    "level": "Level craft: a level is only as good as its history: count the touches, check volume on each test, and use the desk's "
+             "findings (Patient Levels practice trades average +0.23R; fills below the stock's 200-day average earn much less; 9:30 open "
+             "fills held up in both halves). A level broken on heavy volume is resistance now.",
+    "scout": "Scout craft: novelty beats volume. Score what is NEW and company-specific. Tested: analyst upgrades/downgrades, cheered "
+             "filings and protests have no lasting effect on our stocks; share offerings and ATM programs are the most reliable bad "
+             "news for the small nuclear names. Check whether a headline is a rehash of something already priced.",
+    "investigator": "Investigator craft: go to the primary source (filing, docket, press release), quote the exact sentence with its date, "
+                    "and say what is new versus already known. Promises with dates are the most useful facts: they can be checked later.",
+    "whale": "Whale craft: unusual options volume is mostly hedging and noise; clusters of open-market insider BUYS matter, planned "
+             "10b5-1 sales don't; 13D stakes matter more than 13F shuffles; daily short-volume ratios are noisy. Say 'no signal' when there isn't one.",
+    "crowd": "Crowd craft: chatter is a contrarian gauge at the extremes. Compare each stock with its own normal (social_listener), note "
+             "who is posting (the followed posters) and whether a claim is sourced. A buzz spike without real news has tended to reverse "
+             "over 5-20 days.",
+    "technical": "Technician craft: indicators restate price. Only patterns that passed the Pattern Lab count as evidence; the trend "
+                 "(above or below the 200-day) changes what a signal means. No stories from a single chart.",
+    "engineer": "Plant Engineer craft: physical facts move these stocks: outages and refueling schedules, uprates, license milestones, fuel "
+                "supply (conversion, enrichment, HALEU) and construction progress. Translate each into money (MW, months, dollars) and say how long it lasts.",
+    "strategist": "Strategist craft: theses with dated checkpoints and kill criteria; tie each thesis to the rule, pattern or team pick that "
+                  "would trade it; grade last week's theses honestly.",
+    "review": "Reviewer craft: separate decision quality from outcome; one bad day is not a pattern; propose fixes as testable rules; "
+              "credit what worked as clearly as what didn't.",
+    "auditor": "Auditor craft: compare what each part of the desk promised with what it delivered, in numbers, and say what to keep, fix or drop.",
+    "questioner": "Questioner craft: ask the one question that would change a decision if answered, check it wasn't already answered, and "
+                  "name the seat best placed to answer it.",
+    "researcher": "Research craft: one hypothesis at a time, written so code can test it: both eras, costs, no look-ahead, every variant counted.",
+    "postmortem": "Postmortem craft: what did the team know at the time, what did it decide, what happened, and was the decision right "
+                  "given what it knew? End with one lesson the whole team can use.",
+    "optspec": "Options craft: compare implied with realized moves; the premium must be smaller than the move you need; spreads cap the cost.",
+    "filings": "Filings craft: 8-K items, S-3 and 424B (dilution), Form 4 codes (P = open-market buy, S = sale, the 10b5-1 flag), 13D vs 13G.",
+    "hunter": "Pattern Hunter craft: every pattern needs a reason someone is forced to buy or sell; simple beats clever; most ideas fail, "
+              "and a failure that teaches the team something is still useful.",
+}
+
+
 HOUSE = ("You work on a small, long-only paper trading desk ($1,000-scale account, no margin, no options) specialized in nuclear "
          "power and the nuclear fuel chain: miners CCJ (Cameco), NXE (NexGen), UEC (Uranium Energy), DNN (Denison), UUUU (Energy "
          "Fuels); enricher LEU (Centrus); reactor parts and fuel BWXT; plant operators CEG (Constellation), VST (Vistra), TLN (Talen); "
@@ -45,7 +94,10 @@ HOUSE = ("You work on a small, long-only paper trading desk ($1,000-scale accoun
          "200-day average and in T-bills when below. A separate support-level system (Patient Levels) only buys while the basket "
          "is above its 10-day average. So for this desk a falling stock is often an OPPORTUNITY the rules act on, not only a threat. "
          "YOUR job is what the rules can't see: news, filings, regulators, dated catalysts, risks, and honest answers to the team "
-         "and the owner. Be skeptical and concrete; "
+         "and the owner. The team also trades on its own judgment through the TEAM BOOK: anyone brings an idea (an up call) or a "
+         "doubt (a down call), the whole team picks together once a day, and the team earns real money only after its picks beat "
+         "the S&P 500. Patterns that passed the Pattern Lab (2008-2026, both eras) and the social listener's chatter are evidence "
+         "for those picks, not orders. Be skeptical and concrete; "
          "most news and signals are noise. Facts the desk's research established: public news is priced in within "
          "seconds-minutes, so speed is not our edge; Asia's close predicts the opening gap but nothing after the open; "
          "moves on stale/recycled news tend to reverse within a week; drift after BAD news is more reliable than after good "
@@ -103,6 +155,7 @@ class Desk:
         return cost
 
     def ask(self, role, tier, system, payload, web_search=0, max_tokens=900, to=None):
+        system = f"{system} {ROLE_CRAFT.get(role, '')} {TEAM_LINE}".strip()
         notes = [n for n in self.state.get("boss_notes", []) if n.get("date", "") >= str(dt.date.today() - dt.timedelta(days=7))]
         if notes and isinstance(payload, dict):
             payload = {**payload, "owner_standing_instructions": [n["note"] for n in notes][-5:]}
@@ -111,7 +164,9 @@ class Desk:
         system += (' Always also add "why": 1-2 plain sentences on the reasoning behind your message (what you checked and '
                    'what decided it). It is shown to the owner as your notes.')
         system += (' If you have a real view on where one of our stocks goes next, add "call": {"ticker":"CCJ","direction":"up|down",'
-                   '"days":1-10}. Calls are scored against what the stock actually does and shown on your profile; skip it if unsure. '
+                   '"days":1-10} (an up call may add "target_pct" 3-25 and "stop_pct" 3-15). An up call is an idea for the team '
+                   'book and a down call is a doubt: once a day the whole team weighs today\'s ideas together and picks the best, '
+                   'and the team\'s picks are scored against the S&P 500 (see team_book). Skip the call if unsure. '
                    'Calibrate: across 2008-2026 about half of all 5-day windows in our stocks rose and half fell, and after a 10%+ '
                    'drop the next 5 days rose 52% of the time (+1.7% on average). Up and down calls are equally welcome. A call is '
                    'only worth making when you have SPECIFIC evidence that beats a coin flip; in late Nov 2026 the team\'s calls were '
@@ -125,6 +180,23 @@ class Desk:
         if own.get("calls", 0) >= 3 and isinstance(payload, dict):  # every agent sees its OWN scorecard, so it can recalibrate
             payload = {**payload, "your_prediction_record": f"right {own['right']} of {own['calls']} scored calls; latest: "
                        + "; ".join(own.get("last", [])[-4:])}
+        pb = (self.state.get("pattern_book") or {}).get("view")
+        if pb and isinstance(payload, dict) and role in ("pm", "risk", "strategist", "researcher", "level", "technical", "macro", "review"):
+            payload = {**payload, "tested_patterns_we_trust": pb[:8],
+                       "patterns_note": "Patterns that passed the Pattern Lab (2008-2026, both eras, after costs). When one fires it shows up "
+                                        "in the team pool; treat it as evidence, not an order."}
+        tip = (self.state.get("seat_tips") or {}).get(role)
+        if tip and isinstance(payload, dict):  # from the weekly team review: what this seat can bring next time
+            payload = {**payload, "how_you_can_help_the_team_more": tip}
+        sp = (self.state.get("social") or {}).get("spikes")
+        if sp and isinstance(payload, dict) and role in ("pm", "risk", "investigator", "crowd", "macro"):
+            payload = {**payload, "chatter_spikes_now": sp[:6]}
+        if isinstance(payload, dict):  # the team book: shared ideas, shared record, shared money (teambook.py)
+            try:
+                import teambook
+                payload = {**payload, "team_book": teambook.for_agent(self.state)}
+            except Exception as ex_:
+                print("team book for agent", ex_)
         if role in ("pm", "risk", "review", "strategist") and isinstance(payload, dict) and (self.state.get("scoreboard") or {}).get("rules"):
             try:
                 import darwin
@@ -233,9 +305,20 @@ class Desk:
                 calls = self.state.setdefault("calls", [])
                 day = str(dt.date.today())
                 if px and not any(x["role"] == role and x["ticker"] == t and x["date"] == day for x in calls):
-                    calls.append({"role": role, "ticker": t, "direction": c["direction"].lower(), "days": max(1, min(10, int(c.get("days") or 5))),
-                                  "date": day, "price": px, "result": None, "why": str(out.get("why") or out.get("say") or "")[:200]})
-                    del calls[:-600]
+                    import teambook
+                    lp = self.state.get("last_prices") or {}
+                    rec = {"role": role, "ticker": t, "direction": c["direction"].lower(), "days": max(1, min(10, int(c.get("days") or 5))),
+                           "date": day, "price": px, "result": None, "why": str(out.get("why") or out.get("say") or "")[:200],
+                           "spy": lp.get("SPY"), "bk": teambook.basket_prices(lp), "time": dt.datetime.now().strftime("%H:%M")}
+                    for k, lo, hi in (("target_pct", 3, 25), ("stop_pct", 3, 15)):
+                        try:
+                            if c.get(k) is not None:
+                                rec[k] = max(lo, min(hi, float(c[k])))
+                        except (TypeError, ValueError):
+                            pass
+                    calls.append(rec)
+                    del calls[:-1500]
+                    teambook.pool_add(self.state, rec)  # every call joins today's team pool: up = an idea, down = a doubt
         except Exception as e:
             print("call record", e)
         feed.post_agent(role, out, to)

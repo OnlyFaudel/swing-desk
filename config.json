@@ -533,6 +533,24 @@
     "max_days": 10,
     "_note": "Paper: the team's own calls from news + desk notes (not a tested rule). Size = 30% x conviction/10 x record multiplier (0.5-2x after 5 trades). Own stop/target/days; every trade scored."
   },
+  "social": {
+    "enabled": true,
+    "_note": "Social Listener (social.py, 2026-11-29): StockTwits (no key), Reddit official API (REDDIT_CLIENT_ID/REDDIT_SECRET) plus ApeWisdom counts, Bluesky open search (BSKY_HANDLE/BSKY_APP_PASSWORD only if asked), YouTube Data API (YOUTUBE_API_KEY). Every 30 min in market hours, every 2 h from 7 AM to 11 PM. Chatter is compared with each stock's own normal; spikes are a don't-chase flag. Follows the posters who keep posting about our names with engagement. X/Instagram/TikTok only through search engines (Explorer)."
+  },
+  "pattern_lab": {
+    "enabled": true,
+    "hunters": true,
+    "queue_per_run": 6,
+    "_note": "Pattern Lab (pattern_lab.py, 2026-11-29): weekday evenings 5:05 PM ET and Saturday 11 AM it tests researchers' queued patterns (research/pattern_queue.json) and one Pattern Hunter's proposals on 2008-2026 (entry the session after the signal, minus the S&P, 0.2% costs, both eras, a t hurdle that rises with every pattern tested). Promising patterns fire into the next session's team pool as data and are scored live. Nothing trades on its own."
+  },
+  "team_book": {
+    "enabled": true,
+    "session_times": ["14:00"],
+    "max_picks": 2,
+    "max_total_pct": 25,
+    "live": false,
+    "_note": "Team book (teambook.py, 2026-11-29): every agent's call joins one shared pool (up = idea, down = doubt, tested patterns as data); at 2:00 PM ET the whole team debates the pool and picks 0-2 together. Picks are scored against the S&P; practice until the TEAM's record earns money (Rookie 4% of the account per pick, 2 open; Trader 7%, 3 open; Senior 10%, 4 open), and a bad run takes it back. One record and one pot for the whole team. All team trades together at most 25% of the account; never on a LIVE broker unless live is true. Tier thresholds can be overridden under tiers: {\"Rookie\": {\"n\": 10, ...}}."
+  },
   "parking": {
     "enabled": true,
     "ticker": "SPY",

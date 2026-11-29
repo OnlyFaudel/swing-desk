@@ -14,10 +14,10 @@ THE PREPARATION:
   python run.py loop --minutes 13 | daemon | once [--force-morning --force-close --force-review --force-rank]
   python run.py test-notify | test-agents | test-broker
 """
-import sys, json, os, re, time, traceback, datetime as dt
+import sys, json, math, os, re, time, traceback, datetime as dt
 import urllib.request
 
-import gate, signals, feed, shadow, options_rec, inbox, research_lab, desk_memory, collector, reactors, archive, discovery, dossier, jobs, peers, world, uprice, congress, price_events, people, notes, plant, optspec, sput, catalysts, redteam, earnings, weekly, weather, shocks, licenses, deals, radarlog, watchdog, recent, judgment, afterhours, market, news, intel, account, learning, ops, memory, patient, broker as brk, dashboard, darwin
+import gate, signals, feed, shadow, options_rec, inbox, research_lab, desk_memory, collector, reactors, archive, discovery, dossier, jobs, peers, world, uprice, congress, price_events, people, notes, plant, optspec, sput, catalysts, redteam, earnings, weekly, weather, shocks, licenses, deals, radarlog, watchdog, recent, judgment, afterhours, market, news, intel, account, learning, ops, memory, patient, broker as brk, dashboard, darwin, teambook, pattern_lab, social
 from agents import Desk, Budget, MOCK
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
@@ -709,8 +709,9 @@ def morning_prep(st, desk, data, prices, today, brk_state):
                         except Exception:
                             pass
                 st["stocktwits"] = twits
-                mo["crowd"] = desk.crowd({t: {"reddit": b["tickers"][t].get("reddit"), "stocktwits": twits.get(t),
-                                              "analysts": b["tickers"][t].get("fundamentals")} for t in T})
+                mo["crowd"] = desk.crowd({**{t: {"reddit": b["tickers"][t].get("reddit"), "stocktwits": twits.get(t),
+                                                 "analysts": b["tickers"][t].get("fundamentals")} for t in T},
+                                          "social_listener": social.for_agents(st, list(T))})
             except Exception as e:
                 mo["agent_error"] = str(e)[:200]
                 notify_once(st, "agent_error", "Agent desk error", f"{e}"[:200] + " Rules keep running.")
@@ -1377,10 +1378,18 @@ def watch_mistakes(st, prices, data, today, now):
     st["cancels"] = keep[-40:]
 
 
+def spy_close_on(st, day):
+    b = st.get("benchmark") or {}
+    sh = (b.get("shares") or {}).get("SPY")
+    pts = [(d, v) for d, v in (b.get("equity") or []) if d <= day]
+    return round(pts[-1][1] / sh, 2) if sh and pts else None
+
+
 def score_calls(st, prices, today):
     """Every agent prediction ("CCJ up within 5 days") is checked when its time is up; the tally is each agent's track record."""
     tr = st.setdefault("track", {})
     wrong = []
+    scored_now = False
     for c in st.get("calls", []):
         if c.get("result") is not None or c["ticker"] not in prices:
             continue
@@ -1389,12 +1398,37 @@ def score_calls(st, prices, today):
         move = prices[c["ticker"]] / c["price"] - 1
         c["move_pct"] = round(move * 100, 2)
         c["result"] = "right" if (move > 0) == (c["direction"] == "up") and abs(move) > 0.002 else "wrong"
+        try:
+            if not c.get("spy"):  # calls made before Nov 29 didn't save the S&P: use its close that day from the benchmark record
+                c["spy"] = spy_close_on(st, c["date"])
+            teambook.score_move(c, prices)
+        except Exception as e:
+            print("call vs S&P", e)
+        c.pop("bk", None)
         t = tr.setdefault(c["role"], {"calls": 0, "right": 0, "last": []})
         t["calls"] += 1
         t["right"] += c["result"] == "right"
         t["last"] = (t["last"] + [f"{c['ticker']} {c['direction']} {c['days']}d: {c['move_pct']:+.1f}% ({c['result']})"])[-8:]
         if c["result"] == "wrong":
             wrong.append(c)
+    try:  # the team book: score the team's picks, then re-rank the team (one record, one pot of money, shared by everyone)
+        done = teambook.score_picks(st, prices, today, lambda d, n: sessions_after(d, n) <= str(today))
+        for p in done:
+            feed.post("pm", f"Team pick scored: {p['ticker']} ({'real money' if p.get('real') else 'practice'}) {p.get('move_pct', 0):+.1f}% over "
+                      f"{p['days']} sessions, {p.get('excess_pct', 0):+.1f}% vs the S&P. Our pick, our result.", [p["ticker"]], kind="data")
+        if done or st["flags"].get("team_ranked") != str(today):
+            st["flags"]["team_ranked"] = str(today)
+            ch = teambook.evaluate(st, CFG.get("team_book"), today)
+            if ch:
+                old, new, why = ch
+                tm = st["team_seat"]
+                feed.post("gate", f"The team {'moved up' if new > old else 'moved down'} to {tm['name']}: {why}."
+                          + (f" The team now trades its picks with {tm['size_pct']}% of the account each, {tm['max_open']} at a time."
+                             if tm.get("size_pct") else " Picks are practice again until the record recovers."),
+                          [], kind="alert", art={"big": f"Team: {tm['name']}", "sub": "Earned together" if new > old else "A lesson for all of us"})
+                notify(f"Team {'promoted' if new > old else 'demoted'}: {tm['name']}", why[:250], tags="trophy" if new > old else "small_red_triangle_down")
+    except Exception as e:
+        print("team book", e)
     if wrong:
         instant_review(st, "wrong_calls", f"{len(wrong)} wrong prediction{'s' if len(wrong) > 1 else ''} by the team",
                        [{k: c.get(k) for k in ("role", "ticker", "direction", "days", "move_pct", "why")} for c in wrong],
@@ -2386,13 +2420,14 @@ def auto_check(st, desk, ex, data, prices, today, brk_state, now):
     for t, lots in list(book["lots"].items()):  # exits on the pattern's own horizon
         L = lots.get("auto") or {}
         px = prices.get(t)
-        if L.get("qty", 0) > 1e-6 and L.get("setup") == "conviction" and px and market.market_open() and L.get("opened") != str(today):
+        if L.get("qty", 0) > 1e-6 and L.get("setup") in ("conviction", "team_idea") and px and market.market_open() and L.get("opened") != str(today):
+            kind_ = "conviction" if L["setup"] == "conviction" else "team pick"
             if L.get("stop") and px <= L["stop"]:
-                ex.exit_panic(t, px, f"conviction trade: stop ${L['stop']} hit", kind="auto", tag="aux"); continue
+                ex.exit_panic(t, px, f"{kind_} trade: stop ${L['stop']} hit", kind="auto", tag="aux"); continue
             if L.get("target") and px >= L["target"]:
-                ex.exit_panic(t, px, f"conviction trade: target ${L['target']} hit", kind="auto", tag="aux"); continue
+                ex.exit_panic(t, px, f"{kind_} trade: target ${L['target']} hit", kind="auto", tag="aux"); continue
         if L.get("qty", 0) > 1e-6 and L.get("setup") != "sharp_drop" and L.get("exit_on") and (str(today) > L["exit_on"] or (str(today) == L["exit_on"] and late)):
-            ex.exit_panic(t, prices.get(t, L["cost"] / L["qty"]), f"{ {'conviction': 'conviction', 'year_end': 'year-end bounce', 'uranium_momentum': 'uranium momentum', 'ai_power': 'AI power day', 'fear_fade': 'fear fading', 'thanksgiving': 'Thanksgiving run-up', 'comeback': 'intraday comeback', 'earnings_pop': 'earnings-pop drift', 'ah_dip': 'after-hours dip'}.get(L.get('setup'), 'discovery') } trade: held {L.get('days', '?')} sessions", kind="auto", tag="aux")
+            ex.exit_panic(t, prices.get(t, L["cost"] / L["qty"]), f"{ {'conviction': 'conviction', 'year_end': 'year-end bounce', 'uranium_momentum': 'uranium momentum', 'ai_power': 'AI power day', 'fear_fade': 'fear fading', 'thanksgiving': 'Thanksgiving run-up', 'comeback': 'intraday comeback', 'earnings_pop': 'earnings-pop drift', 'ah_dip': 'after-hours dip', 'team_idea': 'team pick'}.get(L.get('setup'), 'discovery') } trade: held {L.get('days', '?')} sessions", kind="auto", tag="aux")
     if not (dt.time(15, 30) <= market.cclock(now) <= dt.time(15, 58)) or st["flags"].get(f"auto:{today}"):
         return
     st["flags"][f"auto:{today}"] = True
@@ -3424,6 +3459,284 @@ def conviction_buy(st, ex, prices, today, t, d, headline):
     return "BUY order failed"
 
 
+def team_review(st, desk, today, now):
+    """Friday 5:15 PM ET: the team reads its own record together (team picks, the ideas it passed on, every seat's calls
+    against the S&P, what the Pattern Lab and the social listener found) and writes shared lessons, plus one tip per
+    seat on what it can bring the team next week. Learning together, nobody blamed."""
+    if not (now.weekday() == 4 and now.time() >= dt.time(17, 15)) or st["flags"].get(f"team_review:{today}") or not desk.available:
+        return
+    st["flags"][f"team_review:{today}"] = True
+    week = str(today - dt.timedelta(days=8))
+    picks = [p for p in st.get("team_picks", []) if p["date"] >= week or (p.get("result") and p["date"] >= str(today - dt.timedelta(days=30)))]
+    calls = [c for c in st.get("calls", []) if c.get("result") and c["date"] >= week]
+    seats_ = {}
+    for c in calls:
+        x = seats_.setdefault(c["role"], {"calls": 0, "vs_sp": []})
+        x["calls"] += 1
+        if c.get("excess_pct") is not None:
+            x["vs_sp"].append(c["excess_pct"] if c["direction"] == "up" else -c["excess_pct"])
+    seat_view = {r: f"{v['calls']} scored calls, {sum(v['vs_sp']) / len(v['vs_sp']):+.2f}% vs the S&P in their favor on average" if v["vs_sp"]
+                 else f"{v['calls']} scored calls" for r, v in seats_.items()}
+    pools = {d: teambook.pool_view(st, d) for d in sorted((st.get("team_pools") or {}))[-5:]}
+    pack = {"team_picks": [{k: p.get(k) for k in ("date", "ticker", "days", "real", "move_pct", "excess_pct", "result", "credit", "thesis")} for p in picks],
+            "team_book": teambook.for_agent(st, today), "ideas_brought_this_week": pools, "each_seats_calls_this_week": seat_view,
+            "pattern_lab": (st.get("pattern_book") or {}).get("latest"), "social_spikes": (st.get("social") or {}).get("spikes"),
+            "earlier_team_lessons": [x["lesson"] for x in (st.get("team_lessons") or [])[-8:]]}
+    if not (picks or calls):
+        return
+    try:
+        with feed.thread(f"Team review, week of {today - dt.timedelta(days=4):%b %d}", [], kind="learn"):
+            out = desk.ask("review", "smart", "Reviewer leading the weekly TEAM review. The team decides together and owns its results together, "
+                           "so never blame a seat. Read the team's picks and the ideas it passed on, and what each seat brought. Write up to 3 "
+                           "team lessons (specific, checkable, not repeats of earlier_team_lessons) and, for each seat that took part, ONE "
+                           "constructive tip on what it could bring the team next week from its own specialty. "
+                           '{"say":"","to":"team","team_lessons":[""],"seat_tips":{"macro":""}}', pack, max_tokens=1300)
+    except Exception as e:
+        print("team review", e)
+        return
+    for ls in (out.get("team_lessons") or [])[:3]:
+        if isinstance(ls, str) and ls.strip():
+            st.setdefault("team_lessons", []).append({"date": str(today), "lesson": ls.strip()[:300]})
+    del st.setdefault("team_lessons", [])[:-20]
+    tips = out.get("seat_tips") if isinstance(out.get("seat_tips"), dict) else {}
+    st.setdefault("seat_tips", {}).update({r: str(v)[:240] for r, v in tips.items() if v and r in feed.PEOPLE})
+    if out.get("team_lessons"):  # the reviewer's own message is already in the feed; this pins the lessons
+        feed.post("review", "Team lessons this week: " + " | ".join(x["lesson"] for x in st["team_lessons"][-3:]), [], kind="learn",
+                  art={"big": "Team review", "sub": "Lessons for all of us"})
+
+
+def social_listen(st, today, now):
+    """Social Listener (social.py): every 30 minutes in market hours, every 2 hours from 7 AM to 11 PM otherwise."""
+    cfg = CFG.get("social", {})
+    if not cfg.get("enabled", True) or not (7 <= now.hour <= 23):
+        return
+    S = st.get("social") or {}
+    if time.time() - S.get("last_run", 0) < (1800 if market.market_open() else 7200):
+        return
+    names = sorted(set(T) | set(social.NAMES))
+    rd = None
+    try:
+        rd = intel.reddit(names)
+    except Exception:
+        pass
+    S = social.run(st, list(T), apewisdom=rd if isinstance(rd, dict) and "error" not in rd else None)
+    S["last_run"] = time.time()
+    posted = S.setdefault("posted", {})
+    for d in [d for d in posted if d != str(today)]:
+        posted.pop(d)
+    new = [x for x in S.get("spikes", []) if x not in posted.get(str(today), [])]
+    if new:
+        posted.setdefault(str(today), []).extend(new)
+        feed.post("social", "Chatter spike: " + "; ".join(new) + ". Retail buzz surges have tended to reverse over 5-20 days, so this is "
+                  "a don't-chase flag unless real news explains it.", sorted({x.split()[0] for x in new}), kind="data")
+
+
+HUNTERS = {  # the in-bot pattern researchers: one specialty works each evening, picked by its record (pattern_lab_daily)
+    "reversal": "drops, washouts and bounces: oversold stocks, gaps down, capitulation days, failed breakdowns",
+    "momentum": "trends and breakouts: new highs, strong relative strength vs the basket, persistence after big up days",
+    "calendar": "timing: weekdays, the turn of the month, months of the year, the days around holidays and quarter ends",
+    "regime": "the market around the stock: VIX levels and turns, the S&P's trend, what the nuclear basket just did",
+    "volume": "volume and volatility: volume surges, quiet days, range expansion and contraction, gaps on heavy volume",
+}
+
+
+def pick_hunter(st):
+    """Darwin for researchers: specialties whose patterns pass get more turns, untried ones get tried, and a specialty that
+    keeps producing nothing fades (but never to zero: a fresh angle can still win)."""
+    H = st.setdefault("hunters", {})
+    def score(k):
+        h = H.get(k) or {}
+        n, w = h.get("tested", 0), h.get("promising", 0)
+        return (w + 1) / (n + 4) + 0.25 / math.sqrt(1 + n) + (0.001 * ((hash(k) + int(time.time() // 86400)) % 7))
+    return max(HUNTERS, key=score)
+
+
+def pattern_lab_daily(st, desk, today, now):
+    """Weekday evenings (5:05 PM ET) and Saturday 11 AM: test the researchers' queued patterns and one pattern hunter's
+    proposals on 2008-2026, score the pattern book's live matches, and put tonight's matches in tomorrow's team pool."""
+    cfg = CFG.get("pattern_lab", {})
+    if not cfg.get("enabled", True):
+        return
+    evening = now.weekday() < 5 and not market.is_holiday(today) and now.time() >= dt.time(17, 5)
+    saturday = now.weekday() == 5 and now.time() >= dt.time(11, 0)
+    if not (evening or saturday) or st["flags"].get(f"pattern_lab:{today}"):
+        return
+    st["flags"][f"pattern_lab:{today}"] = True
+    data = pattern_lab.load(CFG, need_date=today if evening else None)
+    L = pattern_lab.ledger()
+    lines = []
+    q = pattern_lab.queued(L)[:cfg.get("queue_per_run", 6)]
+    for p, r in (pattern_lab.test_and_record(q, data, CFG, today) if q else []):
+        lines.append(f"{p.get('name')} (from {p.get('by') or 'a researcher'}): {r.get('verdict')}")
+    try:
+        mc = pattern_lab.context(data)
+        market_now = {"sp500_vs_200_day_pct": round(float(mc["spy_dist_200d"].iloc[-1]), 1), "vix": round(float(mc["vix"].iloc[-1]), 1),
+                      "nuclear_basket_5d_pct": round(float(mc["basket_ret_5d"].iloc[-1]), 1), "as_of": str(mc["spy"].index[-1].date())}
+    except Exception:
+        market_now = {}
+    if desk.available and cfg.get("hunters", True):
+        spec = pick_hunter(st)
+        L = pattern_lab.ledger()
+        tested = [{"name": x["pattern"]["name"], "rule": " and ".join(f"{c['f']} {c['op']} {c['v']}" for c in x["pattern"]["conditions"]),
+                   "h": x["pattern"]["horizon"], "universe": x["pattern"]["universe"], "verdict": x["result"].get("verdict"),
+                   "avg": (x["result"].get("all") or {}).get("avg"), "t": (x["result"].get("all") or {}).get("t")} for x in L["tests"][-60:]]
+        ctx = {"your_specialty": f"{spec}: {HUNTERS[spec]}", "features": pattern_lab.FEATURES, "horizons": list(pattern_lab.HORIZONS),
+               "universes": {k: len(v) for k, v in pattern_lab.universe(CFG).items()}, "patterns_tested_so_far": L["trials"],
+               "hurdle_t_now": pattern_lab.hurdle(L["trials"] + 3), "recently_tested": tested,
+               "pattern_book": pattern_lab.book_view(st, L), "your_record": st["hunters"].get(spec),
+               "market_now": market_now,
+               "how_the_lab_tests": "Signal at a close, entry at the NEXT close, hold `horizon` sessions, no overlapping trades in a stock, "
+                                    "return minus the S&P after 0.2% costs, averaged per day. Promising = both 2008-18 and 2019-26 agree "
+                                    "(t >= 1 each) and overall t >= the hurdle, which rises with every pattern ever tested."}
+        try:
+            with feed.thread(f"Pattern Hunter ({spec}) {today:%a %b %d}", [], kind="research"):
+                out = desk.ask("hunter", "smart",
+                               f"Pattern Hunter, specialty {spec}: {HUNTERS[spec]}. Propose up to 3 NEW patterns for the lab to test on 2008-2026, "
+                               "each with an economic reason why it should work (who is forced to buy or sell, what is mispriced), using only "
+                               "the listed features. Don't repeat anything in recently_tested; learn from what failed and why. Prefer simple "
+                               "patterns (1-3 conditions) that fire often enough (15+ days in each era). "
+                               '{"say":"","to":"team","patterns":[{"name":"","conditions":[{"f":"ret_5d","op":"<=","v":-12}],"horizon":5,'
+                               '"universe":"nuclear|related|all","claim":"beats|lags","why":""}]}', ctx, max_tokens=1400)
+            props = [p for p in (out.get("patterns") or []) if isinstance(p, dict)][:3]
+            rep = pattern_lab.test_and_record(props, data, CFG, today, by=f"hunter:{spec}")
+            h = st["hunters"].setdefault(spec, {"tested": 0, "promising": 0, "last": []})
+            for p, r in rep:
+                if r.get("verdict") in ("invalid", "already tested"):
+                    lines.append(f"{(p or {}).get('name', '?')}: {r['verdict']} ({r.get('why', '')})")
+                    continue
+                h["tested"] += 1
+                h["promising"] += r.get("verdict") == "promising"
+                a = r.get("all") or {}
+                h["last"] = (h["last"] + [f"{p['name']}: {r.get('verdict')} ({a.get('avg', 0):+.2f}%, t {a.get('t', 0)})"])[-6:]
+                lines.append(f"{p['name']} ({spec}): {r.get('verdict')}, {a.get('avg', 0):+.2f}% vs the S&P per signal day, t {a.get('t', 0)}"
+                             f" (2008-18 {(r.get('eras') or {}).get('2008-18', {}).get('avg')}, 2019-26 {(r.get('eras') or {}).get('2019-26', {}).get('avg')})")
+        except Exception as e:
+            print("pattern hunter", e)
+    L = pattern_lab.ledger()
+    book = st.setdefault("pattern_book", {"signals": []})
+    try:
+        pattern_lab.score_live(st, data)
+        prom = pattern_lab.promising(L)
+        nxt = sessions_after(str(today), 1) if evening else str(today + dt.timedelta(days=2))
+        for e, t, d, px in (pattern_lab.matches_today(data, CFG, prom) if prom else []):
+            if not any(s["key"] == e["key"] and s["t"] == t and s["date"] == d for s in book["signals"]):
+                book["signals"].append({"key": e["key"], "name": e["pattern"]["name"], "t": t, "date": d, "px": round(px, 4),
+                                        "h": e["pattern"]["horizon"], "claim": e["pattern"]["claim"], "x": None})
+                r = e["result"]["all"]
+                if e["pattern"]["claim"] == "beats":
+                    teambook.pool_add_data(st, t, f"tested pattern '{e['pattern']['name']}' fired at {d}'s close ({r['avg']:+.2f}% vs the S&P "
+                                                  f"over {e['pattern']['horizon']} sessions on past signals, t {r['t']})", nxt)
+        del book["signals"][:-600]
+    except Exception as e:
+        print("pattern book", e)
+    book["trials"], book["hurdle"] = L["trials"], pattern_lab.hurdle(L["trials"])
+    book["view"] = pattern_lab.book_view(st, L)
+    book["latest"] = [{"name": x["pattern"]["name"], "by": x["pattern"].get("by"), "verdict": x["result"].get("verdict"),
+                       "avg": (x["result"].get("all") or {}).get("avg"), "t": (x["result"].get("all") or {}).get("t")} for x in L["tests"][-8:]][::-1]
+    if lines:
+        feed.post("hunter", "Pattern Lab tonight: " + "; ".join(lines[:6]) + f". {L['trials']} patterns tested so far; a new one needs "
+                  f"t {pattern_lab.hurdle(L['trials'])} to count.", [], kind="learn",
+                  art={"big": "Pattern Lab", "sub": f"{sum(1 for x in lines if 'promising' in x)} promising of {len(lines)} tested tonight"})
+
+
+def team_session(st, desk, ex, prices, today, brk_state, now):
+    """Once a trading day (2:00 PM ET by default), the whole team weighs today's pool of ideas together (team_debate) and
+    the PM writes the team's picks. Picks are practice until the team's record earns money (teambook.py); then they are
+    real (paper) trades, small and capped. Wins and losses belong to the team."""
+    cfg = CFG.get("team_book", {})
+    if not cfg.get("enabled", True) or not desk.available or not market.market_open():
+        return
+    clock = market.cclock(now)
+    due = [x for x in cfg.get("session_times", ["14:00"]) if clock >= dt.time(*map(int, x.split(":")))
+           and not st["flags"].get(f"team_session:{today}:{x}")]
+    if not due or clock > dt.time(15, 45):
+        return
+    for x in due:
+        st["flags"][f"team_session:{today}:{x}"] = True
+    view = teambook.pool_view(st, today)
+    if not view:
+        feed.post("chief", "Team idea session: nobody brought an idea today and no tested pattern fired, so there's nothing to pick. "
+                  "That's fine; we only trade when someone has specific evidence.", [], kind="data")
+        return
+    team = st.get("team_seat") or {"tier": 0, "name": "Practice"}
+    real = team.get("tier", 0) >= 1
+    br = BROKER.get("b")
+    if br and br.name.upper().endswith("LIVE") and not cfg.get("live"):
+        real = False
+    if brk_state.get("killed") or brk_state.get("ops_halt") or brk_state.get("gate_block") or (brk_state.get("no_new_today") and not unleashed()):
+        real = False
+    book = st["book"]
+    eq = account.equity(book, prices)
+    mine = {t: l["auto"] for t, l in book["lots"].items() if (l.get("auto") or {}).get("qty", 0) > 1e-6 and l["auto"].get("setup") == "team_idea"}
+    used = sum(L["qty"] * (prices.get(t) or L["cost"] / L["qty"]) for t, L in mine.items())
+    ctx = {"todays_ideas": view, "team_book": teambook.for_agent(st, today), "open_team_trades": sorted(mine),
+           "money": (f"Real money: {team['size_pct']}% of the account per pick, {team['max_open']} open at most ({len(mine)} open now)"
+                     if real else "Practice: picks are scored but no money moves until the team's record earns it"),
+           "all_positions_now": positions_view(st, prices), "coming_up": [f"{c['date']}: {c['what']}" for c in (st.get("catalysts") or [])[:8]],
+           "social_chatter": social.for_agents(st, [v["ticker"] for v in view]),
+           "how_to_pick": "Pick 0-2 ideas. Prefer ideas where more than one seat found specific evidence from its own files, or a tested "
+                          "pattern is firing; weigh the doubts. Skip stocks reporting earnings soon and stocks that just jumped 15%+. "
+                          "Zero picks is a fine answer."}
+    try:
+        with feed.thread(f"Team idea session {today:%a %b %d}", [v["ticker"] for v in view[:6]], kind="research"):
+            fin = team_debate(st, desk, "Team idea session: which of today's ideas, if any, should the team pick together?", ctx,
+                              "Write the team's picks (0-2): each with the team's conviction 1-10, days 1-10, target_pct 3-25, stop_pct 3-15, "
+                              "the thesis in one or two sentences, and credit to the seats whose evidence it rests on. "
+                              '{"say":"","to":"team","picks":[{"ticker":"","conviction":7,"days":5,"target_pct":10,"stop_pct":8,'
+                              '"thesis":"","credit":["macro","level"]}],"passed_on":""}', max_tokens=900)
+    except Exception as e:
+        print("team session", e)
+        return
+    allowed = {v["ticker"] for v in view}
+    for p in (fin.get("picks") or [])[:cfg.get("max_picks", 2)]:
+        if not isinstance(p, dict):
+            continue
+        t = str(p.get("ticker", "")).upper()
+        why_not = None
+        if t not in allowed:
+            why_not = f"{t} wasn't one of today's ideas"
+        elif not prices.get(t):
+            why_not = "no live price"
+        else:
+            try:
+                d = market.trading_days_until(market.next_earnings(t))
+                if d is not None and 0 <= d <= CFG["no_entry_days_before_earnings"]:
+                    why_not = f"{t} reports earnings in {d} trading day(s)"
+            except Exception:
+                pass
+            why_not = why_not or pop_guard(st, t, prices.get(t), today)
+        if why_not:
+            feed.post("pm", f"Team pick {t} set aside: {why_not}.", [t], kind="data")
+            continue
+        pick = {"ticker": t, "days": max(1, min(10, int(p.get("days") or 5))), "conviction": p.get("conviction"),
+                "thesis": p.get("thesis"), "credit": [str(x) for x in (p.get("credit") or [])][:6]}
+        stop_pct = max(3.0, min(15.0, float(p.get("stop_pct") or 8)))
+        tgt_pct = max(3.0, min(25.0, float(p.get("target_pct") or 10)))
+        dollars, bought = 0.0, False
+        if real and len(mine) < team.get("max_open", 0) and account.lot(book, t, "auto")["qty"] <= 1e-6:
+            dollars = min(eq * team.get("size_pct", 0) / 100 * dd_mult(st), eq * cfg.get("max_total_pct", 25) / 100 - used, spendable(st, today))
+            if dollars >= 5:
+                px = prices[t]
+                meta = {"setup": "team_idea", "by": "team", "exit_on": sessions_after(str(today), pick["days"]), "days": pick["days"],
+                        "stop": round(px * (1 - stop_pct / 100), 2), "target": round(px * (1 + tgt_pct / 100), 2), "credit": pick["credit"],
+                        "why": f"team pick ({team.get('name')}): {str(pick['thesis'] or '')[:160]}"}
+                if ex.buy_market(t, dollars, px, "au", meta, f"team pick ({team.get('name')})"):
+                    bought, used = True, used + dollars
+                    mine[t] = {"qty": 1, "cost": dollars}
+        teambook.record_pick(st, pick, prices, today, real=bought, dollars=dollars if bought else 0.0)
+        cred = ", ".join(feed.PEOPLE.get(r, (r,))[0] for r in pick["credit"]) or "the team"
+        if bought:
+            feed.post("pm", f"Team buy: ${dollars:.0f} of {t} at about ${prices[t]:.2f}, our pick together ({team.get('name')} level). "
+                      f"Sell at +{tgt_pct:.0f}% or -{stop_pct:.0f}%, or after {pick['days']} sessions. Evidence from {cred}: {str(pick['thesis'] or '')[:220]}",
+                      [t], kind="trade", art={"big": f"Team buys {t}", "sub": f"${dollars:.0f}, picked together"})
+            notify(f"Team buy {t}", f"${dollars:.0f}. {str(pick['thesis'] or '')[:200]}", tags="handshake")
+        else:
+            feed.post("pm", f"Team practice pick: {t} for {pick['days']} sessions (no money yet; it is scored against the S&P). "
+                      f"Evidence from {cred}: {str(pick['thesis'] or '')[:220]}", [t], kind="decision")
+    if not fin.get("picks"):
+        feed.post("pm", f"Team idea session: we passed on today's ideas. {str(fin.get('passed_on') or fin.get('say') or '')[:240]}", [], kind="decision")
+
+
 def options_call(st, desk, t, mat, today):
     """A proven bearish event (share offering) on one of our stocks: price the real put and let the Options Specialist decide."""
     if not CFG.get("options_spec", {}).get("enabled", True) or any(p["ticker"] == t and not p.get("closed") for p in st.get("options_book", [])):
@@ -4076,6 +4389,9 @@ def cycle(st, desk, br, ex, force=()):
     # weekly reviews run after the close / on the weekend, so they sit outside the market-hours block (each on its own guard)
     _safe(st, "questioner", questioner, st, desk, prices, now)
     _safe(st, "mistakes_review", mistakes_review, st, desk, today, now)
+    _safe(st, "pattern_lab_daily", pattern_lab_daily, st, desk, today, now)
+    _safe(st, "team_review", team_review, st, desk, today, now)
+    _safe(st, "social_listen", social_listen, st, today, now)
     _safe(st, "nuclear_weekly", nuclear_weekly, st, desk, prices, today, now)
     _safe(st, "red_team", red_team, st, desk, prices, today, now)
     if is_open:
@@ -4097,6 +4413,7 @@ def cycle(st, desk, br, ex, force=()):
         _safe(st, "process_fills", process_fills, st, br, ex, today)
         _safe(st, "panic_check", panic_check, st, desk, ex, data, prices, today, brk_state, now, force="panic" in force)
         _safe(st, "auto_check", auto_check, st, desk, ex, data, prices, today, brk_state, now)
+        _safe(st, "team_session", team_session, st, desk, ex, prices, today, brk_state, now)
         _safe(st, "sharp_drop_check", sharp_drop_check, st, ex, prices, today, brk_state, now)
         _safe(st, "signal_trades", signal_trades, st, ex, prices, today, brk_state, now)
         _safe(st, "holiday_trades", holiday_trades, st, ex, prices, today, brk_state, now)
