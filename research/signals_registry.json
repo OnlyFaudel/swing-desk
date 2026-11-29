@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-20",
+  "updated": "2026-11-29",
   "rules": {
     "statuses": [
       "research",
@@ -52,5 +52,115 @@
     "ccj_vs_physical_uranium_reversion": "4 tests; none passed",
     "idiosyncratic_gap_fade": "fade |gap not explained by Asia| > 1.5%: -0.26%/trade net (2019-22), -0.27% (2023-26)",
     "asia_overlay_on_patient_levels": "trade outcome vs pre-open Asia: Spearman 0.005, halves disagree"
+  },
+  "live_rules": {
+    "panic_rebound": {
+      "status": "live",
+      "kind": "rule",
+      "avg": 3.55,
+      "sd": 10.41,
+      "win": 66,
+      "per_year": 7.1,
+      "basis": "2019-2026: 56 buy days (104 trades, +3.99% a trade, 65% won, held 5.0 sessions)",
+      "older_era": "2008-2018: +0.56% per buy day, 54% won (78 buy days)",
+      "evidence": "research/round64_darwin_sweep.py (WIDE=1 RES=0.1 SLOTSWAP=sharp GMIN=0.06 MUT=psize=0.75): whole-account simulation with the live stock lists and settings, all rules together, parking on, 0.2% round-trip costs; a 'buy day' is all the trades a rule opened on one day"
+    },
+    "sharp_drop": {
+      "status": "live",
+      "kind": "rule",
+      "avg": 1.15,
+      "sd": 12.27,
+      "win": 60,
+      "per_year": 45.5,
+      "basis": "2019-2026: 359 buy days (433 trades, +1.56% a trade, 59% won, held 7.7 sessions)",
+      "older_era": "2008-2018: +0.52% per buy day, 57% won (298 buy days)",
+      "evidence": "research/round64_darwin_sweep.py (WIDE=1 RES=0.1 SLOTSWAP=sharp GMIN=0.06 MUT=psize=0.75): whole-account simulation with the live stock lists and settings, all rules together, parking on, 0.2% round-trip costs; a 'buy day' is all the trades a rule opened on one day"
+    },
+    "comeback": {
+      "status": "live",
+      "kind": "rule",
+      "avg": 8.48,
+      "sd": 32.39,
+      "win": 44,
+      "per_year": 3.2,
+      "basis": "2019-2026: 25 buy days (34 trades, +7.40% a trade, 41% won, held 11.8 sessions)",
+      "older_era": "2008-2018: +3.54% per buy day, 49% won (39 buy days)",
+      "evidence": "research/round64_darwin_sweep.py (WIDE=1 RES=0.1 SLOTSWAP=sharp GMIN=0.06 MUT=psize=0.75): whole-account simulation with the live stock lists and settings, all rules together, parking on, 0.2% round-trip costs; a 'buy day' is all the trades a rule opened on one day"
+    },
+    "fear_fade": {
+      "status": "live",
+      "kind": "rule",
+      "avg": 12.74,
+      "sd": 16.64,
+      "win": 89,
+      "per_year": 1.1,
+      "basis": "2019-2026: 9 buy days (33 trades, +10.32% a trade, 91% won, held 20.0 sessions)",
+      "older_era": "2008-2018: +3.85% per buy day, 43% won (14 buy days)",
+      "evidence": "research/round64_darwin_sweep.py (WIDE=1 RES=0.1 SLOTSWAP=sharp GMIN=0.06 MUT=psize=0.75): whole-account simulation with the live stock lists and settings, all rules together, parking on, 0.2% round-trip costs; a 'buy day' is all the trades a rule opened on one day"
+    },
+    "ai_power": {
+      "status": "live",
+      "kind": "rule",
+      "avg": 2.63,
+      "sd": 6.07,
+      "win": 67,
+      "per_year": 6.1,
+      "basis": "2019-2026: 48 buy days (85 trades, +2.68% a trade, 62% won, held 5.0 sessions)",
+      "older_era": "2008-2018: +4.56% per buy day, 86% won (7 buy days)",
+      "evidence": "research/round64_darwin_sweep.py (WIDE=1 RES=0.1 SLOTSWAP=sharp GMIN=0.06 MUT=psize=0.75): whole-account simulation with the live stock lists and settings, all rules together, parking on, 0.2% round-trip costs; a 'buy day' is all the trades a rule opened on one day"
+    },
+    "year_end": {
+      "status": "live",
+      "kind": "rule",
+      "avg": 4.08,
+      "sd": 5.3,
+      "win": 83,
+      "per_year": 0.8,
+      "basis": "2019-2026: 6 buy days (17 trades, +3.80% a trade, 59% won, held 16.3 sessions)",
+      "older_era": "2008-2018: +2.25% per buy day, 60% won (10 buy days)",
+      "evidence": "research/round64_darwin_sweep.py (WIDE=1 RES=0.1 SLOTSWAP=sharp GMIN=0.06 MUT=psize=0.75): whole-account simulation with the live stock lists and settings, all rules together, parking on, 0.2% round-trip costs; a 'buy day' is all the trades a rule opened on one day"
+    },
+    "thanksgiving": {
+      "status": "live",
+      "kind": "rule",
+      "avg": 0.06,
+      "sd": 2.53,
+      "win": 57,
+      "per_year": 0.9,
+      "basis": "2019-2026: 7 buy days (43 trades, +0.90% a trade, 67% won, held 2.0 sessions)",
+      "older_era": "2008-2018: -0.14% per buy day, 60% won (10 buy days)",
+      "evidence": "research/round64_darwin_sweep.py (WIDE=1 RES=0.1 SLOTSWAP=sharp GMIN=0.06 MUT=psize=0.75): whole-account simulation with the live stock lists and settings, all rules together, parking on, 0.2% round-trip costs; a 'buy day' is all the trades a rule opened on one day"
+    },
+    "ah_dip": {
+      "status": "live",
+      "kind": "rule",
+      "avg": 0.8,
+      "sd": null,
+      "win": null,
+      "per_year": null,
+      "basis": "about +0.8% a trade since 2024 after a 3%+ after-hours drop on a normal night (minute data 2016-2026), sold the next session",
+      "evidence": "research/desk_facts.json: 'After-hours moves overshoot'; spread taken from the live trades once there are 10 buy days"
+    },
+    "earnings_pop": {
+      "status": "live",
+      "kind": "rule",
+      "avg": 1.0,
+      "sd": null,
+      "win": 51,
+      "per_year": null,
+      "vs": "spy",
+      "basis": "after a +8% earnings day the stock drifts about +1% vs the S&P over 20 days, about 51% hit rate",
+      "evidence": "research/desk_facts.json: 'Earnings-pop drift'; spread taken from the live trades once there are 10 buy days"
+    },
+    "patient_level": {
+      "status": "live",
+      "kind": "rule",
+      "avg": null,
+      "sd": null,
+      "win": null,
+      "per_year": null,
+      "basis": "judged in R multiples by the weekly drift check (signals.patient_levels): backtest +0.27R a trade, 38% won, needs 20 trades",
+      "evidence": "signals_registry.json signals.patient_levels"
+    }
   }
 }

@@ -33,12 +33,19 @@ import feed
 MOCK = os.environ.get("DESK_MOCK") == "1"
 feed.PRACTICE = MOCK
 
-HOUSE = ("You work on a small, long-only trading desk ($1,000-scale account, no margin, no options trading yet) that runs ONE "
-         "simple strategy, Patient Levels: a resting limit buy just above a support level, left for up to 5 sessions, "
-         "sold at the next resistance, at the stop just under the zone, or after 3 days. The desk trades a fixed lineup, the "
-         "nuclear fuel chain, at most 3 trades at a time: miners CCJ (Cameco), NXE (NexGen), UEC (Uranium Energy), DNN (Denison), "
-         "UUUU (Energy Fuels); enricher LEU (Centrus); reactor parts and fuel BWXT; nuclear plant operators CEG (Constellation), "
-         "VST (Vistra), TLN (Talen). No new buys while the whole basket is falling (below its 10-day average). The owner's thesis is that AI data centers will need nuclear power. Be skeptical and concrete; "
+HOUSE = ("You work on a small, long-only paper trading desk ($1,000-scale account, no margin, no options) specialized in nuclear "
+         "power and the nuclear fuel chain: miners CCJ (Cameco), NXE (NexGen), UEC (Uranium Energy), DNN (Denison), UUUU (Energy "
+         "Fuels); enricher LEU (Centrus); reactor parts and fuel BWXT; plant operators CEG (Constellation), VST (Vistra), TLN (Talen); "
+         "plus related names (OKLO, SMR, NNE, power and AI-infrastructure stocks). The owner's thesis is that AI data centers will "
+         "need nuclear power. HOW THE DESK TRADES: buys and sells are made by TESTED RULES, each proven on 2008-2026 data in two "
+         "separate eras after costs. Most of them BUY INTO DROPS: panic-day rebounds (a stock falls hard on a day the S&P is down "
+         "2%+: buy near the close, sell at +10% or after 6 sessions), sharp-drop rebounds (down 15%+ in 5 days: sell at +10% or "
+         "after 10 sessions), comebacks, fear fades (VIX above 30 and falling), AI-power days (NVIDIA +6%: buy CEG/VST/TLN for 5 "
+         "days), after-hours dip buys, holiday drift, earnings pops; idle cash is parked in a 2x S&P fund when the S&P is above its "
+         "200-day average and in T-bills when below. A separate support-level system (Patient Levels) only buys while the basket "
+         "is above its 10-day average. So for this desk a falling stock is often an OPPORTUNITY the rules act on, not only a threat. "
+         "YOUR job is what the rules can't see: news, filings, regulators, dated catalysts, risks, and honest answers to the team "
+         "and the owner. Be skeptical and concrete; "
          "most news and signals are noise. Facts the desk's research established: public news is priced in within "
          "seconds-minutes, so speed is not our edge; Asia's close predicts the opening gap but nothing after the open; "
          "moves on stale/recycled news tend to reverse within a week; drift after BAD news is more reliable than after good "
@@ -104,12 +111,28 @@ class Desk:
         system += (' Always also add "why": 1-2 plain sentences on the reasoning behind your message (what you checked and '
                    'what decided it). It is shown to the owner as your notes.')
         system += (' If you have a real view on where one of our stocks goes next, add "call": {"ticker":"CCJ","direction":"up|down",'
-                   '"days":1-10}. Calls are scored against what the stock actually does and shown on your profile; skip it if unsure.')
+                   '"days":1-10}. Calls are scored against what the stock actually does and shown on your profile; skip it if unsure. '
+                   'Calibrate: across 2008-2026 about half of all 5-day windows in our stocks rose and half fell, and after a 10%+ '
+                   'drop the next 5 days rose 52% of the time (+1.7% on average). Up and down calls are equally welcome. A call is '
+                   'only worth making when you have SPECIFIC evidence that beats a coin flip; in late Nov 2026 the team\'s calls were '
+                   '90% "down" and mostly wrong, so do not default to bearish.')
         if role in ("pm", "risk", "review", "strategist", "auditor") and isinstance(payload, dict):
             tr = {k: v for k, v in (self.state.get("track") or {}).items() if v.get("calls", 0) >= 3}
             if tr:
                 payload = {**payload, "teammates_track_record": {k: f"right {v['right']} of {v['calls']} calls" for k, v in tr.items()},
                            "how_to_use_track_record": "Lean on teammates whose calls have been right; question the ones who've been wrong."}
+        own = (self.state.get("track") or {}).get(role) or {}
+        if own.get("calls", 0) >= 3 and isinstance(payload, dict):  # every agent sees its OWN scorecard, so it can recalibrate
+            payload = {**payload, "your_prediction_record": f"right {own['right']} of {own['calls']} scored calls; latest: "
+                       + "; ".join(own.get("last", [])[-4:])}
+        if role in ("pm", "risk", "review", "strategist") and isinstance(payload, dict) and (self.state.get("scoreboard") or {}).get("rules"):
+            try:
+                import darwin
+                sbc = darwin.compact(self.state)
+                if sbc:
+                    payload = {**payload, "rule_scoreboard": sbc}
+            except Exception as e:
+                print("scoreboard for agents", e)
         offered = notes.ASK in system
         if role in ("pm", "risk", "macro", "engineer", "optspec", "investigator") and isinstance(payload, dict) and self.state.get("catalysts"):
             payload = {**payload, "coming_up": [f"{c['date']}: {c['what']}" for c in self.state["catalysts"][:10]]}
@@ -137,13 +160,15 @@ class Desk:
                     payload = {**payload, "after_hours_last_night": ln}
             except Exception:
                 pass
-        if role in ("pm", "risk", "questioner", "investigator", "macro", "level", "whale", "researcher", "strategist") and isinstance(payload, dict):
-            try:  # questions already answered overnight (research/desk_facts.json): use them instead of asking again
-                fx = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "research", "desk_facts.json")))
-                facts = [f for f in fx.get("facts", []) if role in f.get("roles", [role])]  # every fact for this role, none dropped
-                payload = {**payload, "already_checked_facts": [f"{f['topic']}: {f['answer']}" for f in facts]}
-            except Exception:
-                pass
+        if role in ("pm", "risk", "questioner", "investigator", "macro", "level", "whale", "researcher", "strategist", "review", "auditor",
+                    "engineer", "postmortem") and isinstance(payload, dict):
+            try:  # the research archive, relevance-ranked (factbook.py): full text only for what this call is about
+                import factbook
+                fb = factbook.select(role, json.dumps(payload, default=str)[:20000])
+                if fb:
+                    payload = {**payload, "desk_research_archive": fb}
+            except Exception as e:
+                print("factbook", e)
         les = [x["lesson"] for x in self.state.get("lessons", []) if x.get("lesson")][-6:]
         if les and isinstance(payload, dict):  # what the desk learned from its own mistakes, in every agent's head
             payload = {**payload, "desk_lessons_from_our_mistakes": les}
