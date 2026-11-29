@@ -17,7 +17,7 @@ THE PREPARATION:
 import sys, json, math, os, re, time, traceback, datetime as dt
 import urllib.request
 
-import gate, signals, feed, shadow, options_rec, inbox, research_lab, desk_memory, collector, reactors, archive, discovery, dossier, jobs, peers, world, uprice, congress, price_events, people, notes, plant, optspec, sput, catalysts, redteam, earnings, weekly, weather, shocks, licenses, deals, radarlog, watchdog, recent, judgment, afterhours, market, news, intel, account, learning, ops, memory, patient, broker as brk, dashboard, darwin, teambook, pattern_lab, social
+import gate, signals, feed, shadow, options_rec, inbox, research_lab, desk_memory, collector, reactors, archive, discovery, dossier, jobs, peers, world, uprice, congress, price_events, people, notes, plant, optspec, sput, catalysts, redteam, earnings, weekly, weather, shocks, licenses, deals, radarlog, watchdog, recent, judgment, afterhours, market, news, intel, account, learning, ops, memory, patient, broker as brk, dashboard, darwin, teambook, pattern_lab, social, radar
 from agents import Desk, Budget, MOCK
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
@@ -96,7 +96,12 @@ def log_order(st, o, note):
 
 
 def tcfg(st):
-    return news.ticker_cfg(CFG, T, st.setdefault("cache", {}))
+    c = news.ticker_cfg(CFG, T, st.setdefault("cache", {}))
+    try:  # plus the searches the radar learned from its blind spots (radar.py)
+        return radar.merge(c, st)
+    except Exception as e:
+        print("radar merge", e)
+        return c
 
 
 def traded(st):
@@ -3133,6 +3138,45 @@ def owner_scan(st, desk, ex, data, prices, today, brk_state, text):
     notify("Team answered your post", headline, tags="speech_balloon", who="pm")
 
 
+def radar_daily(st, desk, data, today, now):
+    """The news net that grows itself (radar.py). Every weekday evening after the close, plus once right away as a look back
+    over the last 20 sessions: big moves our news didn't explain are looked up on the web, the radar learns new searches,
+    old ones are kept or retired by their record, and every material news call is scored."""
+    rc = CFG.get("radar") or {}
+    if not rc.get("enabled") or "SPY" not in data:
+        return
+    first = not (st.get("radar") or {}).get("backfilled")
+    if not first and (now.weekday() >= 5 or now.time() < dt.time(16, 20) or st["flags"].get(f"radar:{today}")):
+        return
+    st["flags"][f"radar:{today}"] = True
+    lines, backfill = radar.daily(st, desk, data, today, list(T), {**rc, "_topics": (CFG.get("news_sources") or {}).get("topics", {})},
+                                  sessions_after=sessions_after, research_queue=st.setdefault("research_queue", []))
+    rec = ((st.get("radar") or {}).get("record") or {}).get("summary")
+    n = sum(1 for l in lines if "S&P on" in l)
+    if lines or backfill:
+        head = "Radar, looking back over the last 20 sessions" if backfill else "Radar tonight"
+        body = "\n".join(f"- {l}" for l in lines) if lines else "Every big move had news behind it that we'd caught."
+        feed.post("radar", f"{head}: big moves our news didn't explain, what caused them, and the searches I added so we catch "
+                  f"that kind of story next time.\n\n{body}" + (f"\n\nHow well the team reads news: {rec}." if rec else ""),
+                  list(T), kind="learn", art={"big": f"Radar: {n} blind spot{'s' if n != 1 else ''}", "sub": "What our news missed, and what we watch now"})
+    if now.weekday() == 4 and not backfill:  # Friday: the week in one line
+        sm = radar.summary(st)["searches_learned"]
+        feed.post("radar", f"Radar this week: learned searches {sm['trial']} on trial, {sm['kept']} kept, {sm['retired']} retired."
+                  + (f" The team's news reading: {rec}." if rec else ""), list(T), kind="learn")
+
+
+def radar_sweep(st, desk, today, now):
+    """Hourly in market hours, when switched on (config radar.web_sweep): a web search for anything big the feeds missed."""
+    ws = (CFG.get("radar") or {}).get("web_sweep") or {}
+    if not ws.get("enabled") or not desk.available or not market.market_open():
+        return
+    if time.time() - st.get("radar_sweep_at", 0) < ws.get("every_minutes", 60) * 60:
+        return
+    st["radar_sweep_at"] = time.time()
+    n = radar.sweep(st, desk, now, list(T), [f["title"] for f in st.get("news_feed", [])], ws.get("searches", 3))
+    print("radar sweep found", n)
+
+
 def announce_answers(st, today, now):
     """The scheduled research chats answer the owner's open questions as desk facts with "answers_question" (his words).
     When one lands, tell him in the feed and on his phone, and take the question off the research queue."""
@@ -3247,6 +3291,10 @@ def event_watch(st, items, today):
 def handle_news(st, desk, ex, data, prices, today, brk_state):
     fresh = news.new_items(tcfg(st), st)
     try:
+        fresh += radar.take_inbox(st)  # what the hourly web sweep found that the feeds missed
+    except Exception as e:
+        print("radar inbox", e)
+    try:
         ic = CFG.get("intel", {})
         fresh += collector.handoff(st, ic.get("handoff_per_run", 5), ic.get("handoff_min_score", 4.5))
     except Exception as e:
@@ -3283,6 +3331,10 @@ def handle_news(st, desk, ex, data, prices, today, brk_state):
             except Exception as e:
                 print("desk memory add failed", e)
     del feed[:-250]
+    try:
+        radar.credit(st, fresh, scored, today)
+    except Exception as e:
+        print("radar credit", e)
     try:
         event_watch(st, fresh, today)
     except Exception as e:
@@ -4459,6 +4511,8 @@ def cycle(st, desk, br, ex, force=()):
     _safe(st, "team_review", team_review, st, desk, today, now)
     _safe(st, "social_listen", social_listen, st, today, now)
     _safe(st, "announce_answers", announce_answers, st, today, now)
+    _safe(st, "radar_daily", radar_daily, st, desk, data, today, now)
+    _safe(st, "radar_sweep", radar_sweep, st, desk, today, now)
     _safe(st, "nuclear_weekly", nuclear_weekly, st, desk, prices, today, now)
     _safe(st, "red_team", red_team, st, desk, prices, today, now)
     if is_open:

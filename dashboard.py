@@ -38,6 +38,13 @@ def slim(state):
                                      "posts": sum((p.get(k) or {}).get("posts", 0) for k in ("reddit", "bluesky", "youtube"))}
                                  for t, p in (so.get("pulse") or {}).items()},
                        "follow": {src: sorted(f, key=lambda a: -(f[a]["eng"] + 5 * f[a]["posts"]))[:5] for src, f in (so.get("follow") or {}).items()}}
+    s.pop("radar", None)
+    try:  # the news radar: blind spots, learned searches and how well the team reads news
+        import radar
+        if state.get("radar"):
+            s["radar"] = radar.summary(state)
+    except Exception as e:
+        print("radar summary", e)
     return s
 
 
