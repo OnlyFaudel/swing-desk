@@ -11,18 +11,23 @@ Output: data/candles15/YYYY-MM.csv.gz  columns t, ts (bar start, New York time),
 import os, sys, json, time, datetime as dt
 import pandas as pd
 import intraday
+import bigdata
 
 FREQ = int(os.environ.get("CANDLE_MIN", "15"))
 OUT = "data/candles15" if FREQ == 15 else f"data/candles{FREQ}"
+if FREQ == 1:  # 1-minute history is big: it lives on the VM's disk (bigdata/), not in the GitHub saves
+    OUT = os.path.join(bigdata.BIG, "candles1")
 PROG = os.path.join(OUT, "_progress.json")
 COLS = ["t", "ts", "open", "high", "low", "close", "volume", "vwap"]
 LIST = ["CCJ", "NXE", "UEC", "DNN", "UUUU", "LEU", "BWXT", "CEG", "VST", "TLN", "OKLO", "SMR", "NNE", "SPY"]
 SECTOR = list(LIST)
 if FREQ == 1:
     # 1-minute prices (Nov 29 2026, Faudel: "start saving 1-minute prices for every stock on the practice field so the
-    # day-trading desk starts with months of history"). Every practice-field stock from today on, 4:00-20:00 ET, one file
-    # per trading day (data/candles1/YYYY/YYYY-MM-DD.csv.gz) so each day's save adds one small file instead of rewriting a
-    # month. The backfill adds the last 12 months for the sector list (Alpaca's free SIP history, 15+ minutes old).
+    # day-trading desk starts with months of history"). Every practice-field stock, 4:00-20:00 ET, one file per trading day
+    # (bigdata/candles1/YYYY/YYYY-MM-DD.csv.gz, on the VM's disk). Faudel, later that evening: "Backfill 1-minute history
+    # for all 53 stocks back to 2016, or as far back as each one goes, slowly at night. One year is mostly one kind of
+    # market." backfill_back() walks back a week at a time from today to 2016 (Alpaca's free SIP history), only at night
+    # and on weekends, and stops while the disk is near full.
     import shadow
     LIST = sorted(set(shadow.GROUP) | set(SECTOR))
     COLS = ["t", "ts", "open", "high", "low", "close", "volume", "vwap", "trades"]
@@ -176,6 +181,90 @@ def backfill1(tickers, start, end):
     json.dump(prog, open(PROG + ".tmp", "w")); os.replace(PROG + ".tmp", PROG)
 
 
+NIGHT_STOP = dt.time(6, 30)
+NIGHT_START = dt.time(20, 0)
+PROG_BACK = os.path.join(OUT, "_progress_back.json")
+
+
+def night(now_ny=None):
+    """Weekday nights (8 PM-6:30 AM New York) and weekends: when the slow backfill may run."""
+    import market
+    now_ny = now_ny or market.now_et()
+    if now_ny.weekday() >= 5:
+        return True
+    return now_ny.time() >= NIGHT_START or now_ny.time() < NIGHT_STOP
+
+
+def _have(week_start, week_end):
+    """Tickers already saved for every trading day of this week that has a file (so a re-run fetches only the missing ones)."""
+    have = None
+    d = week_start.date()
+    while d < week_end.date():
+        p = os.path.join(OUT, str(d.year), f"{d}.csv.gz")
+        if os.path.exists(p):
+            try:
+                t = set(pd.read_csv(p, usecols=["t"]).t.unique())
+            except Exception:
+                t = set()
+            have = t if have is None else have & t
+        d += dt.timedelta(days=1)
+    return have or set()
+
+
+def backfill_back(tickers, oldest, newest, pace=0.6):
+    """1-minute history walking BACK a week at a time (newest first, so recent years land first), all tickers per week,
+    each day's file written once. Resumable; exits in the daytime (weekdays 6:30 AM-8 PM New York) and when the disk is
+    near full. A stock that did not trade yet (listed later) just returns nothing for those weeks."""
+    cl = intraday._client()
+    try:
+        prog = json.load(open(PROG_BACK))
+    except Exception:
+        prog = {}
+    if prog.get("_complete"):
+        return prog
+    cur = dt.datetime.fromisoformat(prog["cursor"]) if prog.get("cursor") else newest
+    feed = prog.get("feed", "sip")
+    prog.setdefault("started", dt.datetime.now().strftime("%Y-%m-%d %H:%M"))
+    prog["oldest"] = str(oldest.date())
+    while cur > oldest:
+        if not night():
+            prog["paused"] = "daytime"; break
+        if not bigdata.room(0.2):
+            prog["paused"] = f"disk nearly full ({bigdata.free_gb():.1f} GB free)"; break
+        y = max(oldest, cur - dt.timedelta(days=7))
+        have = _have(y, cur)
+        frames, rows = [], 0
+        for t in tickers:
+            if t in have:
+                continue
+            for attempt in range(3):
+                try:
+                    try:
+                        df = intraday._bars(cl, t, y, cur, feed)
+                    except Exception as e:
+                        if feed == "sip" and ("subscription" in str(e).lower() or "403" in str(e) or "forbidden" in str(e).lower()):
+                            feed = "iex"
+                            df = intraday._bars(cl, t, y, cur, feed)
+                        else:
+                            raise
+                    f1 = to1(df, t); frames.append(f1); rows += len(f1)
+                    break
+                except Exception as e:
+                    print("candles1 back", t, y.date(), repr(e)[:160], flush=True)
+                    time.sleep(5 * (attempt + 1))
+            time.sleep(pace)
+        _write(frames)
+        prog.update(cursor=y.isoformat(), feed=feed, weeks_done=prog.get("weeks_done", 0) + 1,
+                    rows=prog.get("rows", 0) + rows, last=dt.datetime.now().strftime("%Y-%m-%d %H:%M"), paused="")
+        json.dump(prog, open(PROG_BACK + ".tmp", "w")); os.replace(PROG_BACK + ".tmp", PROG_BACK)
+        print("candles1 back to", y.date(), rows, "rows", flush=True)
+        cur = y
+    if cur <= oldest:
+        prog["_complete"] = True
+    json.dump(prog, open(PROG_BACK + ".tmp", "w")); os.replace(PROG_BACK + ".tmp", PROG_BACK)
+    return prog
+
+
 def _locked():
     lk = os.path.join(OUT, "_lock")
     if os.path.exists(lk):
@@ -191,12 +280,16 @@ def _locked():
 
 if __name__ == "__main__":
     mode = sys.argv[1] if len(sys.argv) > 1 else "daily"
+    if FREQ == 1:
+        moved = bigdata.migrate("data/candles1", OUT)
+        if moved:
+            print("moved", moved, "1-minute files from data/candles1 to", OUT, flush=True)
     if _locked():
         sys.exit(0)
     now = dt.datetime.now(dt.timezone.utc)
     end = (now - dt.timedelta(minutes=20)).replace(second=0, microsecond=0)  # SIP history needs to be 15+ min old
-    if mode == "backfill" and FREQ == 1:  # 12 months of 1-minute history for the sector list
-        backfill1(SECTOR, end - dt.timedelta(days=366), end)
+    if mode == "backfill" and FREQ == 1:  # every practice-field stock back to 2016, at night (Faudel, Nov 29)
+        backfill_back(LIST, dt.datetime(2016, 1, 1, tzinfo=dt.timezone.utc), end)
     elif FREQ == 1:  # the daily top-up: the last 5 days for the whole practice field (a skipped day is caught up)
         pull(LIST, end - dt.timedelta(days=5), end, resume=False)
     elif mode == "backfill":
