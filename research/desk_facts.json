@@ -672,6 +672,37 @@
     "researcher"
    ],
    "expires": "2027-02-28"
+  },
+  {
+   "topic": "Precious-metals miners as the second desk: do our crash-rebound rules work there? (Night Shift independent check, 2026-11-29)",
+   "answer": "Round 66 screened ten sectors and found the sharp-drop and panic rebounds worked on 15 gold/silver miners in both eras (+1.7% and +1.9% vs the S&P, entry at the next close). Round 67 re-checked with the live exits (+10% close or after 10 / 6 sessions), 0.2% costs, trades averaged per day, 2008-2026. (1) At the live entry (the signal-day close) the sharp drop earns +1.2% (t 2.0) but only +0.2% in 2008-18 (2013-18 -1.1%). (2) On 20 junior/mid-tier names the first test never saw (EXK, MUX, SA, NG, BTG, DRD, SKE, VGZ, THM, ASM, USAS and others): sharp drop +0.8% / +0.4% (signal / next close), 2008-18 negative; panic -0.4% / +1.3%. (3) Against GDX instead of the S&P every rule is about zero (-0.5% to +0.2% for sharp and panic): a miner's crash is the whole group's crash and the bounce is the group's, so picking the stock adds nothing. GDX itself after a 10%+ week: +1.8-2.2% over 10 sessions, t 1.3-1.9, eras disagree at 8% and 12%. (4) Whole-account simulator (round64_darwin_sweep.py, live settings): a precious-metals desk with only its own stocks makes 18.3%/yr vs 15.3% for parking alone (2008-18 +1 point, 2019-26 +6) and LOSES to parking in 2013-18 (gold bear); the nuclear desk the same way makes 24.1%/yr and beats parking in all four sub-periods. With the shared tier-2 big-stock list the precious-metals desk reaches 23.9%/yr, but that gain is the tier-2 list, and the two desks' daily returns then correlate 0.80. Juniors hurt (18.3 vs 19.8 with the 15 core names only). (5) A post-hoc split (miner crashes while gold is under its 200-day: +3.2%, t 3.4 on the original 15) reversed on the new juniors (-0.9%): a fluke. About 130 variants tried. Survivorship: baskets are today's listed names, which flatters juniors.",
+   "verdict": "Precious-metals miners are not a second desk for our crash-rebound machine: the bounce is the gold-miner group's (zero vs GDX), it fails on new junior names, and the sector-only desk loses to parking in a gold bear.",
+   "status": "rejected",
+   "tickers": [
+    "NEM",
+    "B",
+    "AEM",
+    "KGC",
+    "AU",
+    "PAAS",
+    "AG",
+    "HL",
+    "CDE",
+    "EGO",
+    "IAG",
+    "SSRM",
+    "HMY",
+    "GFI",
+    "FSM",
+    "GDX",
+    "GDXJ"
+   ],
+   "roles": [
+    "strategist",
+    "questioner",
+    "investigator"
+   ],
+   "source": "research/next_sector/round67_pm_rules.py; research/next_sector/round67_pm_account.py; research/next_sector/candidates.md"
   }
  ],
  "format": "Each fact: topic, answer (full evidence), verdict (one line), status (live | practice | rejected | context | event | ops), tickers, roles, optional expires (YYYY-MM-DD). factbook.py sends each agent the full answer only for the few facts relevant to what it is looking at, one line for the rest, and the rejected ideas as a do-not-propose list."
