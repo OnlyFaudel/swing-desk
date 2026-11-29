@@ -2708,6 +2708,25 @@ def intel_tick(st, today, force=False):
             st["flags"][f"candles5:{today}"] = True
             subprocess.Popen([sys.executable, "candles.py", "daily"], cwd=ROOT, start_new_session=True,
                              env={**os.environ, "CANDLE_MIN": "5"}, stdout=open("/tmp/candles5_daily.log", "a"), stderr=subprocess.STDOUT)
+        c1 = {}  # 1-minute prices for the whole practice field (Nov 29: for the day-trading desk to come)
+        try:
+            c1 = json.load(open(os.path.join(ROOT, "data/candles1/_progress.json")))
+        except Exception:
+            pass
+        last1 = st["flags"].get("candles1_backfill_t", 0)
+        if idle and not c1.get("_complete") and time.time() - (last1 if isinstance(last1, (int, float)) else 0) > 1800:
+            st["flags"]["candles1_backfill_t"] = time.time()
+            subprocess.Popen(["nice", "-n", "15", sys.executable, "candles.py", "backfill"], cwd=ROOT, start_new_session=True,
+                             env={**os.environ, "CANDLE_MIN": "1"}, stdout=open("/tmp/candles1_backfill.log", "a"), stderr=subprocess.STDOUT)
+        elif now.weekday() < 5 and not market.is_holiday(today) and now.time() >= dt.time(17, 20) and not st["flags"].get(f"candles1:{today}"):
+            st["flags"][f"candles1:{today}"] = True
+            subprocess.Popen(["nice", "-n", "10", sys.executable, "candles.py", "daily"], cwd=ROOT, start_new_session=True,
+                             env={**os.environ, "CANDLE_MIN": "1"}, stdout=open("/tmp/candles1_daily.log", "a"), stderr=subprocess.STDOUT)
+        if (now.weekday() < 5 and not market.is_holiday(today) and dt.time(15, 45) <= now.time() < dt.time(16, 0)
+                and not st["flags"].get(f"options_full:{today}") and (CFG.get("options_recorder") or {}).get("enabled", True)):
+            st["flags"][f"options_full:{today}"] = True  # every expiry, every strike, while bids and asks are live
+            subprocess.Popen(["nice", "-n", "5", sys.executable, "options_rec.py", "full"], cwd=ROOT, start_new_session=True,
+                             stdout=open("/tmp/options_full.log", "a"), stderr=subprocess.STDOUT)
         op = {}
         try:
             op = json.load(open(os.path.join(ROOT, "data/orbsip/_progress.json")))
@@ -3175,7 +3194,9 @@ def radar_daily(st, desk, data, today, now):
     if not first and (now.weekday() >= 5 or now.time() < dt.time(16, 20) or st["flags"].get(f"radar:{today}")):
         return
     st["flags"][f"radar:{today}"] = True
-    lines, backfill = radar.daily(st, desk, data, today, list(T), {**rc, "_topics": (CFG.get("news_sources") or {}).get("topics", {})},
+    cap = ledger.allowance(CFG, st, "radar", rc.get("max_investigations_per_day", 3), (rc.get("live") or {}).get("max_per_day_big", 10), today=today)
+    lines, backfill = radar.daily(st, desk, data, today, list(T), {**rc, "_topics": (CFG.get("news_sources") or {}).get("topics", {}),
+                                                                    "_cap_today": cap},
                                   sessions_after=sessions_after, research_queue=st.setdefault("research_queue", []))
     rec = ((st.get("news_radar") or {}).get("record") or {}).get("summary")
     n = sum(1 for l in lines if "S&P on" in l)
@@ -3234,17 +3255,56 @@ def _ext_prices(tickers):
     return out
 
 
+def _overnight_prices(tickers):
+    """Overnight (8 PM-4 AM ET, Blue Ocean ATS) prices from Alpaca's free overnight feed: the middle of the real-time
+    indicative quote when it's fresh and tight, else the 15-minute-delayed last trade. {} without Alpaca keys."""
+    key, sec = os.environ.get("ALPACA_KEY"), os.environ.get("ALPACA_SECRET")
+    if not (key and sec):
+        return {}
+    import urllib.parse
+    url = "https://data.alpaca.markets/v2/stocks/snapshots?" + urllib.parse.urlencode(
+        {"symbols": ",".join(sorted(set(tickers))), "feed": "overnight"})
+    d = json.loads(ratekeeper.fetch(url, {"APCA-API-KEY-ID": key, "APCA-API-SECRET-KEY": sec, "Accept": "application/json"}, timeout=20))
+    d = d.get("snapshots", d) if isinstance(d, dict) else {}
+
+    def age(ts):
+        try:
+            return time.time() - dt.datetime.fromisoformat(str(ts)[:19]).replace(tzinfo=dt.timezone.utc).timestamp()
+        except Exception:
+            return 1e9
+    out = {}
+    for t, sn in (d or {}).items():
+        if not isinstance(sn, dict):
+            continue
+        q, tr = sn.get("latestQuote") or {}, sn.get("latestTrade") or {}
+        bp, ap = float(q.get("bp") or 0), float(q.get("ap") or 0)
+        if bp > 0 and ap >= bp and (ap - bp) / ((ap + bp) / 2) < 0.04 and age(q.get("t")) < 1800:
+            out[t] = round((ap + bp) / 2, 4)
+        elif tr.get("p") and age(tr.get("t")) < 3600:
+            out[t] = float(tr["p"])
+    return out
+
+
 def radar_live(st, desk, data, today, now):
     """Nov 29, Faudel: "When one of our stocks moves and nothing explains it, the Radar Scout looks it up right away, any time
-    prices are moving." 4:00-20:00 ET on trading days: every 5 minutes in the session (today's prices are already here),
-    every 10 minutes pre-market and after hours (one extended-hours price download)."""
+    prices are moving." Pre-market, the session and after hours (4:00-20:00 ET) on trading days, and the overnight session
+    (8 PM-4 AM ET, Sunday night to Friday 4 AM, before each trading day). Every 5 minutes in the session (today's prices are
+    already here), every 10 minutes otherwise. Normally 3 look-ups a day; on a busy day up to 10, paid for only from what the
+    radar's monthly budget can spare (ledger.allowance)."""
     rc = CFG.get("radar") or {}
     lc = rc.get("live") or {}
     if not rc.get("enabled") or not lc.get("enabled", True) or "SPY" not in data:
         return
-    if now.weekday() >= 5 or market.is_holiday(today) or not (dt.time(4, 0) <= now.time() <= dt.time(20, 0)):
+    t_ = now.time()
+    trade_day = (now + dt.timedelta(days=1)).date() if t_ >= dt.time(20, 0) else now.date()
+    if trade_day.weekday() >= 5 or market.is_holiday(trade_day):
         return
-    session = "regular" if market.market_open() else ("pre-market" if now.time() < dt.time(9, 30) else "after hours")
+    if dt.time(4, 0) <= t_ < dt.time(20, 0) and trade_day == now.date():
+        session = "regular" if market.market_open() else ("pre-market" if t_ < dt.time(9, 30) else "after hours")
+    elif (t_ >= dt.time(20, 0) or t_ < dt.time(4, 0)) and lc.get("overnight", True):
+        session = "overnight"
+    else:
+        return
     every = 300 if session == "regular" else 600
     if time.time() - st.get("radar_live_at", 0) < every:
         return
@@ -3252,12 +3312,17 @@ def radar_live(st, desk, data, today, now):
     ext = None
     if session != "regular":
         try:
-            ext = _ext_prices(list(T) + ["SPY"])
+            ext = _overnight_prices(list(T) + ["SPY"]) if session == "overnight" else _ext_prices(list(T) + ["SPY"])
         except Exception as e:
-            print("radar live prices", e); return
+            print("radar live prices", session, e)
+            st["overnight_health" if session == "overnight" else "ext_price_health"] = {"at": now.strftime("%Y-%m-%d %H:%M"), "error": str(e)[:160]}
+            return
+        if session == "overnight":
+            st["overnight_health"] = {"at": now.strftime("%Y-%m-%d %H:%M"), "priced": sorted(ext), "missing": sorted(set(T) - set(ext))}
         if "SPY" not in ext:
             return
-    lines = radar.live(st, desk, data, ext, now, list(T), {**rc, "_topics": (CFG.get("news_sources") or {}).get("topics", {})},
+    cap = ledger.allowance(CFG, st, "radar", lc.get("max_per_day", 3), lc.get("max_per_day_big", 10), today=trade_day)
+    lines = radar.live(st, desk, data, ext, now, list(T), {**rc, "_topics": (CFG.get("news_sources") or {}).get("topics", {}), "_cap_today": cap},
                        session, sessions_after=sessions_after, research_queue=st.setdefault("research_queue", []))
     for l in lines:
         notify("Radar: unexplained move", l[:240], tags="satellite", who="radar")
@@ -3292,6 +3357,8 @@ def news_tick(st, desk, ex):
     _safe(st, "social_listen", social_listen, st, today, now)
     _safe(st, "intel_tick", intel_tick, st, today)  # (your posts don't wait for this: the loop checks the inbox every minute)
     _safe(st, "handle_news", handle_news, st, desk, ex, LAST.get("data") or {}, st.get("last_prices") or {}, today, st.get("brakes") or {})
+    if LAST.get("data"):  # the overnight session (8 PM-4 AM) and pre-market: the live radar keeps its own 10-minute pace
+        _safe(st, "radar_live", radar_live, st, desk, LAST["data"], today, now)
 
 
 def keep_records(st, today, now):
@@ -3305,6 +3372,38 @@ def keep_records(st, today, now):
                     f"The Radar Scout and the PM's fact checks can't search the web ({why}). If the message mentions it being "
                     "disabled, web search has to be switched on for the API account in the Claude Console (organization settings); "
                     "until then blind spots stay 'cause not found'.")
+    try:  # keep the VM free: GCP's free tier allows 1 GB a month of data out (saves to GitHub, AI prompts, requests)
+        tx = 0
+        for line in open("/proc/net/dev").read().splitlines()[2:]:
+            name, rest = line.split(":", 1)
+            if name.strip() != "lo":
+                tx += int(rest.split()[8])
+        e = st.setdefault("egress", {})
+        month = now.strftime("%Y-%m")
+        if e.get("month") != month:
+            e.update(month=month, bytes=0)
+        if e.get("last_tx") is not None:
+            e["bytes"] = e.get("bytes", 0) + max(0, tx - e["last_tx"] if tx >= e["last_tx"] else tx)  # a reboot resets the counter
+            e["since"] = e.get("since") or now.strftime("%Y-%m-%d %H:%M")
+        e["last_tx"] = tx
+        import calendar as _cal
+        days_in = _cal.monthrange(now.year, now.month)[1]
+        tracked_days = max(0.25, (now - dt.datetime.fromisoformat(e["since"]).replace(tzinfo=now.tzinfo)).total_seconds() / 86400) if e.get("since") else 0
+        if tracked_days >= 1:
+            e["mb"] = round(e["bytes"] / 1e6, 1)
+            e["projected_month_mb"] = round(e["bytes"] / 1e6 / tracked_days * days_in)
+            if e["projected_month_mb"] > 900 and tracked_days >= 3:
+                notify_once(st, "egress", "VM data out heading past the free 1 GB",
+                            f"At this pace the VM sends about {e['projected_month_mb']} MB this month; Google's free tier covers 1 GB, "
+                            "about 12 cents per extra GB after that. Biggest senders: GitHub saves and AI prompts.")
+    except Exception as ex_:
+        print("egress meter", ex_)
+    try:
+        lf = os.path.join(ROOT, "data", "options_full", "_last.json")
+        if os.path.exists(lf):
+            st["options_full"] = json.load(open(lf))
+    except Exception:
+        pass
     if time.time() - st.get("source_health_at", 0) >= 300:
         st["source_health_at"] = time.time()
         st["source_health"] = {"at": now.strftime("%Y-%m-%d %H:%M"), "sites": dict(list(ratekeeper.view().items())[:60])}

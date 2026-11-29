@@ -491,7 +491,25 @@
       "CEG",
       "NXE",
       "VST"
-    ]
+    ],
+    "full_tickers": [
+      "CCJ",
+      "NXE",
+      "UEC",
+      "DNN",
+      "UUUU",
+      "LEU",
+      "BWXT",
+      "CEG",
+      "VST",
+      "TLN",
+      "OKLO",
+      "SMR",
+      "NNE",
+      "URNM"
+    ],
+    "full_max_days": 1200,
+    "_note": "tickers: the quick daily file (data/options/, expiries up to 70 days) posted at the close. full_tickers: every expiry and every strike, saved at 15:45 to data/options_full/ by its own process (Nov 29: so the options desk starts with months of history). The rest of the 53-stock practice field would add ~80 MB a month, past the VM's free 1 GB of data out."
   },
   "huddle": {
     "enabled": true,
@@ -899,7 +917,10 @@
       "enabled": true,
       "max_per_day": 3,
       "grace_minutes": 5,
-      "note": "Nov 29: a big move since the last close (pre-market, in the session or after hours, 4:00-20:00 ET on trading days) that nothing in our news explains 5 minutes after we first see it is looked up at once by the Radar Scout (about 4 cents), at most 3 times a day, separate from the evening review's 3."
+      "note": "A big move since the last close that nothing in our news explains is looked up at once by the Radar Scout (about 4 cents): pre-market, in the session and after hours (4:00-20:00 ET) and overnight (8 PM-4 AM ET before each trading day, Blue Ocean ATS, prices from Alpaca's free overnight feed). 5 minutes' grace (15 overnight, when news is scored in batches). 3 a day normally; on a busy day up to max_per_day_big, paid only from what the radar's monthly budget can spare after keeping one look-up a day in reserve (ledger.allowance). The evening review gets the same busy-day room.",
+      "overnight": true,
+      "overnight_grace_minutes": 15,
+      "max_per_day_big": 10
     }
   },
   "night_news_seconds": 60,

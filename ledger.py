@@ -79,6 +79,35 @@ def over_cap(cfg, spend, role, state=None):
     return None
 
 
+def room(cfg, spend, p, state=None, month=None):
+    """Dollars left in part p's cap this month (None when no caps are in force)."""
+    c = caps(cfg, state)
+    if not c or c.get(p) is None:
+        return None
+    return round(c[p] - (month_spend(spend, cfg, month).get(p) or {}).get("usd", 0.0), 4)
+
+
+def allowance(cfg, state, p, base, big, today=None, est_cost=None):
+    """How many look-ups part p may make today: `base` normally, up to `big` on a busy day, paid for only from what its
+    monthly cap can spare after keeping one look-up a day in reserve for the rest of the month. No caps in force: base."""
+    today = today or dt.date.today()
+    spend = (state or {}).get("spend") or {}
+    left = room(cfg, spend, p, state, str(today)[:7])
+    if left is None or big <= base:
+        return base
+    if est_cost is None:  # this month's real average cost per call, or 4 cents before there is one
+        usd, n = 0.0, 0
+        for role, (u, k, _s) in ((spend.get("month_by_role") or {}).get(str(today)[:7]) or {}).items():
+            if part(role, cfg) == p:
+                usd, n = usd + u, n + k
+        est_cost = usd / n if n >= 3 else 0.04
+    last = (today.replace(day=28) + dt.timedelta(days=4)).replace(day=1) - dt.timedelta(days=1)
+    days_left = sum(1 for i in range((last - today).days + 1) if (today + dt.timedelta(days=i)).weekday() < 5)
+    spare = left - est_cost * max(0, days_left - 1)  # keep one look-up a day for the other trading days
+    extra = int(spare // est_cost) if est_cost > 0 and spare > 0 else 0
+    return max(0, min(big, base + max(0, extra)))
+
+
 def _stake(state, cfg):
     rb = cfg.get("research_budget") or {}
     eq = ((state.get("brakes") or {}).get("equity") or (state.get("equity_intraday") or [[0, 1000]])[-1][1] or 1000)
