@@ -160,6 +160,10 @@ class Desk:
 
     def _charge(self, role, model, usage, searches=0):
         pin, pout = self.cfg["price_per_mtok"].get(model, [3, 15])
+        long_ = (self.cfg.get("price_per_mtok_long") or {}).get(model)  # [prompt tokens, in, out]: Haiku 5.5 costs 5x past 100K
+        tin = (usage.input_tokens or 0) + (getattr(usage, "cache_read_input_tokens", 0) or 0) + (getattr(usage, "cache_creation_input_tokens", 0) or 0)
+        if long_ and tin > long_[0]:
+            pin, pout = long_[1], long_[2]
         cost = usage.input_tokens / 1e6 * pin + usage.output_tokens / 1e6 * pout + searches * self.cfg["web_search_per_call"]
         for k in ("day_usd", "month_usd", "total_usd"):
             self.spend[k] = round(self.spend[k] + cost, 5)

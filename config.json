@@ -34,6 +34,14 @@
       10.0
     ]
   },
+  "price_per_mtok_long": {
+    "claude-haiku-5-5": [
+      100000,
+      0.5,
+      2.5
+    ],
+    "_note": "Haiku 5.5: a request whose prompt passes 100,000 tokens is billed at $0.50/$2.50 per million for the whole request (web search results count)."
+  },
   "web_search_per_call": 0.01,
   "news_analyst_web_searches": 2,
   "materiality_to_convene_desk": 7,
@@ -897,24 +905,24 @@
   "night_news_seconds": 60,
   "research_budget": {
     "approved": false,
-    "monthly_usd": 16,
+    "monthly_usd": 17,
     "caps": {
       "team": 11.0,
-      "news_reading": 3.5,
-      "radar": 1.5,
+      "news_reading": 4.0,
+      "radar": 2.0,
       "sweep": 0.0
     },
     "floors": {
       "team": 8.0,
-      "news_reading": 2.0,
+      "news_reading": 2.5,
       "radar": 0.5,
       "sweep": 0.0
     },
     "ceilings": {
       "team": 13.0,
-      "news_reading": 5.0,
-      "radar": 3.0,
-      "sweep": 5.0
+      "news_reading": 6.0,
+      "radar": 4.0,
+      "sweep": 6.0
     },
     "stake_pct": 10,
     "min_evidence": 10,
@@ -932,6 +940,6 @@
         "sweep"
       ]
     },
-    "note": "The money rule (ledger.py). PROPOSED, waiting for Faudel's OK: $16 a month for all AI (about 1.5% of a $1,040 account, the bar our trading has to clear to pay for it). Until approved the older limits stand (budget_monthly_usd, and budget_total_usd = the prepaid credit). Once approved: each part pauses alone at its cap, the total is never exceeded, and every Saturday up to 10% of the total moves from parts that cost more than their scored calls bring (10+ calls of evidence) to parts that pay, inside the floors and ceilings. Value = what following the part's scored calls with 10% of the account would have made. Nothing new that costs money is switched on without his OK."
+    "note": "The money rule (ledger.py). PROPOSED, waiting for Faudel's OK: $17 a month for all AI (about 1.6% of a $1,040 account, the bar our trading has to clear to pay for it). Until approved the older limits stand (budget_monthly_usd, and budget_total_usd = the prepaid credit). Once approved: each part pauses alone at its cap, the total is never exceeded, and every Saturday up to 10% of the total moves from parts that cost more than their scored calls bring (10+ calls of evidence) to parts that pay, inside the floors and ceilings. Value = what following the part's scored calls with 10% of the account would have made. Nothing new that costs money is switched on without his OK."
   }
 }
