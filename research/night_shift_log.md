@@ -36,3 +36,22 @@ One entry per run: time, what was picked up (and from which log), what was found
 - Still open: Faudel to decide on the swap; restore X history for the simulator (a cached copy on the VM?) so fresh
   environments reproduce round64; next run (3) is the NEXT SECTOR thread (pre-test screen stock vs sector ETF, rare earths,
   untested sectors).
+
+## 2026-11-29 ~11:45 UTC (run 3, NEXT SECTOR thread: log had 2 entries)
+- Picked: research/next_sector/candidates.md "Open" items 2-4 (rare earths with 2008-history names only; the group-share
+  pre-test screen incl. our own names vs URA; the untested sectors). Pattern Lab ledger still absent, queue empty.
+- Did: round70_sector_screen.py (9 new baskets + ours: live exits, signal-close and next-close entry, 0.2% costs, per-day
+  clustering, vs the S&P, vs the sector ETF and vs the leave-one-out basket, plus each sector's group share of a crash);
+  round71_grid_check.py (the one pass, grid equipment: always-in baseline, 28 NEW names, whole-account simulator unchanged
+  with live settings, correlation with the nuclear desk). ~200 combinations + 7 account runs. Brief news check (AI-power
+  selloff Oct-Nov, tanker rates off record highs).
+- Found: only grid equipment passed the screen (sharp +2.2% vs S&P, t 3.2, all four sub-periods; +2.1% vs GRID). On 28 new
+  names: +0.7% (t 1.3), 2008-18 -0.4%, mostly 2023-26. Grid-desk account 18.7%/yr vs parking 15.3 / nuclear 24.1, clearly beats
+  parking only in 2023-26, account corr 0.89 with ours; many grid names already in the live panic list. Oil services,
+  shipping, homebuilders, banks, solar, coal, cannabis fail; rare earths (2008 names) beat the S&P both eras but ~0 vs
+  the group. Our own rules since 2019: +1.8%/+3.1% vs S&P but only +0.3%/+0.2% vs the other core names (group bounce).
+- Verdict: grid REJECTED as a second desk; the other eight REJECTED; 3 desk facts added (2 rejected, 1 context);
+  candidates.md updated (new table, round-71 check, "where this leaves the search", open list).
+- Still open: after 19 baskets no sector passes; worth asking Faudel whether "same machine, new sector" is still the
+  goal before more baskets (steel, lithium alone, airlines, casinos untested). Live-desk idea: a group-level crash rule
+  (URNM / core basket) vs the stock-level rules in the account simulator. Faudel's call on the slot swap still pending.
