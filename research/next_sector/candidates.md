@@ -198,5 +198,6 @@ remaining candidates that are both niche and testable are few; the alternative i
 5. Live-desk follow-up (not this thread): a group-level crash rule (URNM or the core basket down 10-15% in 5 sessions)
    vs the stock-level sharp/panic rules, whole-account simulator, both eras (URA from 2010; LOO basket before).
 6. Still untested and niche: steel (CLF, NUE, STLD, X gone), lithium on its own, water utilities, airlines, gaming/casinos,
-   uranium-adjacent Canadian juniors on TSX-V (data access). Before testing more of the same, a decision.md draft with
-   Faudel on whether "same machine, new sector" is still the goal is probably worth more than another basket.
+   uranium-adjacent Canadian juniors on TSX-V (data access), plus hydrogen and fuel cells and fertilizers/potash.
+   Faudel answered on 2026-11-29: keep testing with the same machine until one passes (see README.md for the pass bar
+   and the "like ours" traits to test first). Cancer vaccines / mRNA / oncology done (round 68): rejected.
