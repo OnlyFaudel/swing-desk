@@ -106,7 +106,7 @@ def apply_fill(book, f, today, meta=None):
                "why_out": {"stop": "stop loss hit", "tp": "target hit"}.get(tag, L.get("exit_reason") or tag),
                "risk_pct": round((avg - L["stop"]) / avg * 100, 2) if L.get("stop") and avg > L["stop"] else None,
                "stop": L.get("stop"), "target": L.get("target"), "zone": L.get("zone"),
-               "entry_fill": L.get("fill_quality")}
+               "entry_fill": L.get("fill_quality"), "signal_px": L.get("signal_px")}
         # paper fills are friendlier than real ones: charge the round trip the real market would (spread + slippage)
         cost_pct = 0.30 if avg < 10 else 0.10  # small, cheap stocks have wider spreads
         rec["realistic_cost"] = round(avg * q * cost_pct / 100, 2)

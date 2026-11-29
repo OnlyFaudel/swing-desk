@@ -426,12 +426,13 @@
     "_note": "Strategy #2. Buys between 3:30 and 3:58 pm ET on a market panic day; needs a run in that window (the always-on computer). On a LIVE broker it obeys the promotion gate and loss brakes.",
     "take_profit_pct": 10,
     "size_steps": [
-      10,
-      15,
-      25,
-      40,
-      50
+      7.5,
+      11.25,
+      18.75,
+      30,
+      37.5
     ],
+    "_size_steps_2026_11_29": "Was [10, 15, 25, 40, 50]. Research 2026-11-29 (round64 Darwin sweep, whole account with every rule and the live stock lists, 2008-2026, 0.2% costs): 3/4 of the old sizes made 26.1%/yr vs 24.4%, better in all four sub-periods (2008-12 17.1% vs 12.4%, 2013-18 19.3 vs 19.0, 2019-22 36.5 vs 35.6, 2023-26 38.3 vs 37.8), worst drop -36.9% vs -39.3%. Smaller panic bets leave room for the sharp-drop trades and lose less in crashes. Half size also beat the old sizes overall (26.6%/yr) but lost in 2023-26 and without the tier-2 list, so 3/4 is the conservative pick. 65 variants were tried in that sweep.",
     "_size_note": "Size per stock adapts: rule picks a step from VIX (under 25 or 40+ = stronger) and the stock's drop (8%+ = stronger); the PM can move it one step after the team talks. Tested 2019-2026: $1,000 -> $5,863 (25%/yr, worst drop -23%) vs flat 33% -> $5,018 (-34.5%).",
     "related_universe": [
       "DUK",

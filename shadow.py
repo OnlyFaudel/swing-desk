@@ -3,9 +3,60 @@ Once a day after the close: one batch download of 60 days of hourly bars, the sa
 and only trades that have fully closed are recorded (no peeking at open trades). ~4,000 practice trades a year.
 
 learn_report(): patterns are only reported when they hold in BOTH the older and the newer half of the record."""
-import datetime as dt
+import datetime as dt, json, os
 import numpy as np, pandas as pd
 import patient
+
+# The practice trades live in their own append-only file, not in state.json (2026-11-29: 9,888 trades were 2.4 MB of the
+# 5.7 MB state file the VM commits every 10 minutes). trades(st) reads them; old states still holding them get migrated.
+FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "shadow", "trades.jsonl")
+KEEP = 20000
+
+
+def _migrate(st):
+    sh = st.get("shadow_desk") or {}
+    old = sh.get("trades")
+    if old:
+        os.makedirs(os.path.dirname(FILE), exist_ok=True)
+        if not os.path.exists(FILE) or os.path.getsize(FILE) == 0:
+            with open(FILE, "w") as fh:
+                for t in old:
+                    fh.write(json.dumps(t) + "\n")
+        sh["count"] = len(old)
+        sh.pop("trades", None)
+
+
+def trades(st):
+    """Every recorded practice trade, oldest first."""
+    _migrate(st)
+    out = []
+    try:
+        with open(FILE) as fh:
+            for line in fh:
+                line = line.strip()
+                if line:
+                    out.append(json.loads(line))
+    except FileNotFoundError:
+        pass
+    return out
+
+
+def _append(new, rebuild=False):
+    os.makedirs(os.path.dirname(FILE), exist_ok=True)
+    with open(FILE, "w" if rebuild else "a") as fh:
+        for t in new:
+            fh.write(json.dumps(t) + "\n")
+    try:  # keep the newest KEEP trades
+        with open(FILE) as fh:
+            lines = fh.readlines()
+        if len(lines) > KEEP + 2000:
+            with open(FILE + ".tmp", "w") as fh:
+                fh.writelines(lines[-KEEP:])
+            os.replace(FILE + ".tmp", FILE)
+            return KEEP
+        return len(lines)
+    except Exception:
+        return None
 
 UNIVERSE = {
     "uranium/nuclear": ["CCJ", "NXE", "UEC", "DNN", "UUUU", "LEU", "BWXT", "SMR", "OKLO", "CEG", "VST", "TLN", "URNM"],
@@ -69,9 +120,10 @@ def _features(h, i, gup, grp):
 
 def run_daily(st, bars=None, rebuild=False):
     """Record newly closed shadow trades (with the market context at entry). Returns a short summary for the feed."""
-    sh = st.setdefault("shadow_desk", {"seen": {}, "trades": []})
+    _migrate(st)
+    sh = st.setdefault("shadow_desk", {"seen": {}})
     if rebuild:
-        sh["seen"], sh["trades"] = {}, []
+        sh["seen"] = {}
     first = not sh["seen"]
     bars = bars or _bars(list(GROUP), "729d" if rebuild else "60d")  # a rebuild replays ~2 years for the research lab
     gup = _group_up(bars)
@@ -94,20 +146,21 @@ def run_daily(st, bars=None, rebuild=False):
         done = [n["entry"] for n in new if n["tk"] == t]
         if done:
             sh["seen"][t] = max(done + [seen])
-    sh["trades"].extend(new)
-    del sh["trades"][:-20000]
+    n_all = _append(new, rebuild=rebuild)
+    if n_all is not None:
+        sh["count"] = n_all
     sh["last_run"] = dt.datetime.now().strftime("%Y-%m-%d %H:%M")
     if not new:
         return {"new": 0}
     R = np.array([n["R"] for n in new])
     best = max(new, key=lambda n: n["R"])
     return {"backfill": first, "new": len(new), "wins": int((R > 0).sum()), "sumR": round(float(R.sum()), 2),
-            "best": f'{best["tk"]} {best["R"]:+.2f}R', "total": len(sh["trades"])}
+            "best": f'{best["tk"]} {best["R"]:+.2f}R', "total": sh.get("count")}
 
 
 def learn_report(st, min_n=30):
     """Which groupings beat the overall average in BOTH halves of the shadow record?"""
-    tr = pd.DataFrame(st.get("shadow_desk", {}).get("trades", []))
+    tr = pd.DataFrame(trades(st))
     if len(tr) < 4 * min_n:
         return {"status": "collecting", "n": int(len(tr)), "patterns": []}
     tr = tr.sort_values("entry")
