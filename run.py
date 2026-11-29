@@ -424,6 +424,13 @@ def refresh_candidates(st, desk, data, prices, today, brk_state, force=False):
         return
     book = st["book"]
     hourly = market.fetch_hourly(T)
+    paused, b_pct = False, None
+    if CFG["sync"].get("pulse_filter"):  # the falling-basket rule (tested 2026-11-23) blocks every level buy while it's on
+        try:
+            syn = sync_state(st, hourly)
+            paused, b_pct = syn.get("pulse_up") is False, syn.get("basket_vs_avg_pct")
+        except Exception as e:
+            print("pulse check", e)
     for t, c in list(st["candidates"].items()):
         broke = prices.get(t) is not None and prices[t] <= c["stop"]  # price fell through the level: that setup is dead
         if str(today) > c["valid_until"] or t not in T or broke:
@@ -466,6 +473,12 @@ def refresh_candidates(st, desk, data, prices, today, brk_state, force=False):
                 del st["vp_skipped"][:-200]
                 continue
         why[t] = "setup found"
+        if paused:  # one plain line instead of an AI call per stock that can only say the same thing (Nov 29: 7 near-identical skips)
+            reason = "level buys are paused while the basket is below its 10-day average" + (f" ({b_pct:+.1f}%)" if b_pct is not None else "")
+            why[t] = f"a support setup at ${s['zone']} is ready, but {reason}"
+            st["setup_log"].append({"date": str(today), "ticker": t, **s, "decision": "PAUSED", "reason": reason[:200], "evaluated": False})
+            del st["setup_log"][:-500]
+            continue
         decision, reason = "ARM", "rules (agents off)"
         if desk.available:
             try:
@@ -2977,12 +2990,21 @@ def handle_owner_posts(st, desk, ex, data, prices, today, brk_state):
         owner_scan(st, desk, ex, data, prices, today, brk_state, m["text"])
 
 
+OWNER_READ = ("Faudel types fast on his phone: read his words for what he most likely means (for example 'data bases' usually "
+              "means data centers and 'up lift' a big increase) and, if it matters, say in a few words which reading you used.")
+_WANTS_SCAN = re.compile(r"\b(levels?|setups?|support|scan|rescan|buy|buys|buying|entry|entries|dips?)\b", re.I)
+
+
 def owner_scan(st, desk, ex, data, prices, today, brk_state, text):
+    """The owner's post. A post about buys or setups makes the team rescan for support setups; any other question (news, a
+    sector, an idea a friend told him) goes straight to the team. Specialists each add ONE new point or stay quiet, then the
+    PM answers his actual question with both sides, checking current facts on the web when our files don't cover it."""
     import re
     words = set(re.findall(r"[A-Z]{2,5}", text.upper()))
     extra = sorted(w for w in words if w in shadow.GROUP and w not in T)[:3]
     feed.post("owner", text, [t for t in T if t in words] + extra, kind="owner")
     dump = "intel collector" in text.lower()
+    wants_scan = bool(_WANTS_SCAN.search(text))
     with feed.thread(f"You asked: {text[:70]}", list(T) + extra, kind="owner"):
         feed.say("owner", text, to="team")
         if dump:
@@ -2990,34 +3012,38 @@ def owner_scan(st, desk, ex, data, prices, today, brk_state, text):
             feed.say("chief", f"The boss sent us everything the collector gathered: {d['stories']} separate stories in 7 days from "
                      f"{len(d['stories_by_place'])} places, plus the reactor report. Everyone read it from your seat. Anything with a date "
                      "goes in the reminders (\"watch\"), and anything worth testing goes to the Research Lab.", to="team")
-        feed.say("chief", f"Heard you, boss. Everyone stop and read this. Re-scanning all {len(T)} stocks for a support setup right now."
-                 + (f" I'll also check {', '.join(extra)} for you, for information only, since they're not in our trio." if extra else ""), to="owner")
-        st.setdefault("last_scan", {}).clear()
         before = set(st["candidates"])
-        refresh_candidates(st, desk, data, prices, today, brk_state, force=True)
         is_open = market.market_open()
-        if is_open:
-            arm(st, ex, prices, today, brk_state)
+        info, lines = {}, []
+        if wants_scan:
+            feed.say("chief", f"Heard you, boss. Everyone stop and read this. Re-scanning all {len(T)} stocks for a support setup right now."
+                     + (f" I'll also check {', '.join(extra)} for you, for information only, since they're not in our trio." if extra else ""), to="owner")
+            st.setdefault("last_scan", {}).clear()
+            refresh_candidates(st, desk, data, prices, today, brk_state, force=True)
+            if is_open:
+                arm(st, ex, prices, today, brk_state)
+        else:
+            feed.say("chief", "Heard you, boss. Everyone stop and read this. The team is looking into it now.", to="owner")
         found = {t: st["candidates"][t] for t in T if t in st["candidates"]}
         why = {t: (st.get("setup_status") or {}).get(t) for t in T if t not in found}
-        info = {}
-        if extra:
-            try:
-                hx = market.fetch_hourly(extra)
-                for t in extra:
-                    s_ = patient.setup_now(hx.get(t))
-                    info[t] = s_ or {"none": patient.why_no_setup(hx.get(t))}
-            except Exception as e:
-                info = {"error": str(e)[:100]}
-        lines = [f"{t}: buy zone ${c['entry']} (support ${c['zone']}), stop ${c['stop']}, target ${c['target']}" for t, c in found.items()]
-        lines += [f"{t}: nothing yet, {w}" for t, w in why.items() if w]
-        lines += [f"{t} (info only): " + (f"support setup at ${v['entry']}" if "entry" in v else v.get("none", "?")) for t, v in info.items() if isinstance(v, dict)]
-        feed.say("level", "Scan results:\n" + "\n".join(lines), to="owner")
-        new = set(found) - before
-        if new and is_open:
-            feed.say("exec", "Placed: " + ", ".join(f"{t} buy at ${st['armed'][t]['entry']}" for t in new if t in st["armed"]), to="owner", outcome=True)
-        elif new:
-            feed.say("exec", "The market is closed, so these buys go in at the next open: " + ", ".join(new), to="owner", outcome=True)
+        if wants_scan:
+            if extra:
+                try:
+                    hx = market.fetch_hourly(extra)
+                    for t in extra:
+                        s_ = patient.setup_now(hx.get(t))
+                        info[t] = s_ or {"none": patient.why_no_setup(hx.get(t))}
+                except Exception as e:
+                    info = {"error": str(e)[:100]}
+            lines = [f"{t}: buy zone ${c['entry']} (support ${c['zone']}), stop ${c['stop']}, target ${c['target']}" for t, c in found.items()]
+            lines += [f"{t}: nothing yet, {w}" for t, w in why.items() if w]
+            lines += [f"{t} (info only): " + (f"support setup at ${v['entry']}" if "entry" in v else v.get("none", "?")) for t, v in info.items() if isinstance(v, dict)]
+            feed.say("level", "Scan results:\n" + "\n".join(lines), to="owner")
+            new = set(found) - before
+            if new and is_open:
+                feed.say("exec", "Placed: " + ", ".join(f"{t} buy at ${st['armed'][t]['entry']}" for t in new if t in st["armed"]), to="owner", outcome=True)
+            elif new:
+                feed.say("exec", "The market is closed, so these buys go in at the next open: " + ", ".join(new), to="owner", outcome=True)
         ans, done = None, []
         if desk.available:
             ctx = {"boss_post": text, "setups_found": found, "why_no_setup": why, "info_only": info, "market_open": is_open,
@@ -3035,27 +3061,41 @@ def owner_scan(st, desk, ex, data, prices, today, brk_state, text):
                                 "'no trades' if orders_today has buys.",
                    "recent_headlines": [f["title"] for f in st["news_feed"]][-10:], "research_notebook": research_lab.highlights(st)}
             ctx["local_intel"] = collector.digest(days=7, top=40) if dump else intel_brief()
-            # everyone hears the boss: each specialist answers from their own seat
+            # everyone hears the boss, but each specialist adds ONE new point from its own seat or stays quiet (Nov 29: five near-identical answers)
+            said = []
             for role, seat in (("macro", "the market and sector mood"), ("whale", "options, short volume and insider moves"),
                                ("crowd", "what retail traders and analysts are saying"), ("risk", "what could go wrong with what the boss wants")):
                 try:
-                    desk.ask(role, "fast", f"The OWNER (your boss) just posted to the team. Answer him directly from your seat ({seat}): "
-                             "what it means for his request and what you'd do. 1-3 plain sentences. Loyal but honest: if what he wants "
-                             "would break the rules (buys only at support with a stop), say so and offer the closest thing that doesn't. "
-                             '{"say":"","to":"You"}', ctx, max_tokens=260)
+                    out = desk.ask(role, "fast", f"The OWNER (your boss) just posted to the team. Your seat: {seat}. {OWNER_READ} "
+                                   "Add ONE point from your seat that helps answer HIS question and that no teammate has made yet "
+                                   "(see already_said): a fact, a number or a date, in 1-2 plain sentences. Don't restate the basket "
+                                   "rule or anything in already_said. If you have nothing new from your seat, return {\"quiet\": true} "
+                                   "and nothing else. Loyal but honest: if what he wants would break the rules (buys only at support "
+                                   'with a stop), say so and offer the closest thing that doesn\'t. {"say":"","to":"You"}',
+                                   {**ctx, "already_said": said}, max_tokens=260)
+                    if isinstance(out, dict) and out.get("say") and out.get("quiet") is not True:
+                        said.append(f"{role}: {str(out['say'])[:300]}")
                 except Exception as e:
                     feed.say("system", f"{role} couldn't answer: {e}"[:150]); break
             try:
                 ans = desk.ask("pm", "fast",
-                               "Portfolio Manager. The OWNER (your boss) posted; the team has answered. Turn his post into action. "
+                               f"Portfolio Manager. The OWNER (your boss) posted; teammates added their points (already_said). {OWNER_READ} "
+                               "Answer HIS question first, directly, in plain English. If it's an idea or a view (a sector, a stock, a "
+                               "story a friend told him), give both sides with numbers and dates: what supports it, what argues "
+                               "against it, and what would make the desk act. If our files don't cover it, use web search (current, "
+                               "reputable sources) to check the facts before answering, and name the sources in a few words; never "
+                               "answer 'no evidence' only because our files are silent. Then turn his post into action. "
                                "Allowed actions: cancel_buy (drop a waiting/resting buy), exit (sell an open trade), watch (focus a "
-                               "ticker: the team checks it in every meeting for 5 days), research (queue a question for the Research "
-                               "Lab), remember (ONLY when the boss literally gave an instruction in this post: put his exact words in "
+                               "ticker: the team checks it in every meeting for 5 days), research (queue a question for the research "
+                               "team, who have web access and test ideas on 2008-2026 data; use it for anything that needs testing), "
+                               "remember (ONLY when the boss literally gave an instruction in this post: put his exact words in "
                                "owner_words; never turn the team's own view into his instruction), none. Rule trades (panic, sharp-drop, "
-                               "comeback, Thanksgiving, parking...) run on their own; you can't place new trades from here. Then answer him in plain English: what the team found and exactly what you did. "
-                               '{"say":"","to":"You","post":"one-line headline of what the team is doing",'
+                               "comeback, Thanksgiving, parking...) run on their own; you can't place new trades from here. End with "
+                               "exactly what you did. "
+                               '{"say":"","to":"You","post":"one-line headline of what the team found",'
                                '"actions":[{"type":"cancel_buy|exit|watch|research|remember|none","ticker":"","text":"","owner_words":""}]}',
-                               ctx, max_tokens=600, to="owner")
+                               {**ctx, "already_said": said}, web_search=int((CFG.get("owner_posts") or {}).get("web_searches", 0) or 0),
+                               max_tokens=900, to="owner")
             except Exception as e:
                 print("owner answer failed", e)
             for a in (ans or {}).get("actions") or []:
@@ -3072,21 +3112,45 @@ def owner_scan(st, desk, ex, data, prices, today, brk_state, text):
                 elif typ == "watch" and t:
                     st.setdefault("boss_watch", {})[t] = sessions_after(str(today), 5); done.append(f"watching {t} closely for 5 days")
                 elif typ == "research" and txt:
-                    st.setdefault("research_queue", []).append({"q": txt, "date": str(today)}); done.append("queued a research question")
+                    # "from": "owner" + his words: the scheduled research chats answer these first, as a desk fact with
+                    # "answers_question" = his words, and announce_answers() tells him when it lands
+                    st.setdefault("research_queue", []).append({"q": txt, "date": str(today), "from": "owner", "asked": text[:300]})
+                    done.append("asked the research team (they have web access) to dig into it; you'll get their answer here")
                 elif typ == "remember" and txt:
-                    said = str(a.get("owner_words") or "")
+                    said_w = str(a.get("owner_words") or "")
                     norm = lambda x: re.sub(r"[^a-z0-9 ]", "", x.lower()).split()
-                    if len(norm(said)) >= 3 and " ".join(norm(said)) in " ".join(norm(text)):  # must be his own words, quoted
-                        st.setdefault("boss_notes", []).append({"note": txt, "owner_words": said, "date": str(today)}); del st["boss_notes"][:-20]
-                        done.append(f"the team will keep your instruction (\"{said[:80]}\") in mind for a week")
+                    if len(norm(said_w)) >= 3 and " ".join(norm(said_w)) in " ".join(norm(text)):  # must be his own words, quoted
+                        st.setdefault("boss_notes", []).append({"note": txt, "owner_words": said_w, "date": str(today)}); del st["boss_notes"][:-20]
+                        done.append(f"the team will keep your instruction (\"{said_w[:80]}\") in mind for a week")
                     else:
                         print("refused a 'remember' that was not the owner's own words:", txt[:120])
             if done:
                 feed.say("exec", "Done: " + "; ".join(done) + ".", outcome=True, to="owner")
-        headline = (ans or {}).get("post") or (f"Found {len(found)} setup{'s' if len(found) != 1 else ''}" if found else "Nothing safe to buy yet")
-        feed.post("pm", ((ans or {}).get("say") or "\n".join(lines)) + (("\n\nDone: " + "; ".join(done) + ".") if done else ""),
+        headline = (ans or {}).get("post") or (f"Found {len(found)} setup{'s' if len(found) != 1 else ''}" if found else "The team looked into it")
+        feed.post("pm", ((ans or {}).get("say") or "\n".join(lines) or "The team couldn't answer right now (the AI agents are off).")
+                  + (("\n\nDone: " + "; ".join(done) + ".") if done else ""),
                   list(found) or T, kind="answer", art={"big": headline[:60], "sub": "The team's answer to your post"})
     notify("Team answered your post", headline, tags="speech_balloon", who="pm")
+
+
+def announce_answers(st, today, now):
+    """The scheduled research chats answer the owner's open questions as desk facts with "answers_question" (his words).
+    When one lands, tell him in the feed and on his phone, and take the question off the research queue."""
+    import factbook
+    seen = st.setdefault("answered_q", [])
+    key = lambda x: re.sub(r"[^a-z0-9 ]", "", str(x or "").lower()).strip()[:60]
+    for f in factbook.load():
+        q = str(f.get("answers_question") or "").strip()
+        if not q or q in seen:
+            continue
+        seen.append(q); del seen[:-200]
+        k = key(q)
+        st["research_queue"] = [x for x in st.get("research_queue", []) if k not in (key(x.get("q")), key(x.get("asked")))]
+        verdict = str(f.get("verdict") or "")
+        feed.post("researcher", f"The research team answered your question (\"{q[:140]}\"):\n\n{verdict}\n\nThe full answer is in the desk's "
+                  "research notes, so every teammate sees it from now on.", [t for t in (f.get("tickers") or []) if isinstance(t, str)][:6],
+                  kind="answer", art={"big": "Your question, answered", "sub": str(f.get("topic") or "")[:80]})
+        notify("Research answered your question", verdict[:200], tags="mag", who="researcher")
 
 
 # ======================================================================= supply-shock and licensing headlines
@@ -4051,9 +4115,11 @@ def scorecard(st):
     ev = [s for s in st["setup_log"] if s.get("evaluated") and s.get("would_fill")]
     avg = lambda xs: round(sum(x["would_ret_pct"] for x in xs) / len(xs), 2) if xs else None
     return {"by_ticker": by, "trades": len(tr), "pnl": round(sum(x["pnl"] for x in tr), 2),
-            "skipped_setups_that_would_fill": len([s for s in ev if s["decision"] != "ARM"]),
-            "skipped_avg_ret_pct": avg([s for s in ev if s["decision"] != "ARM"]),
+            "skipped_setups_that_would_fill": len([s for s in ev if s["decision"] not in ("ARM", "PAUSED")]),
+            "skipped_avg_ret_pct": avg([s for s in ev if s["decision"] not in ("ARM", "PAUSED")]),
             "armed_avg_ret_pct": avg([s for s in ev if s["decision"] == "ARM"]),
+            "paused_by_basket_rule": {"would_fill": len([s for s in ev if s["decision"] == "PAUSED"]),
+                                      "avg_ret_pct": avg([s for s in ev if s["decision"] == "PAUSED"])},
             "agent_cost_total": st.get("spend", {}).get("total_usd"), "agent_cost_by_role": st.get("spend", {}).get("by_role"),
             "shadow": shadow_summary(st), "ranking": st.get("ranking", {}).get("scores"),
             "strategist_theses": {"right": sum(1 for x in st.get("theses", []) if x.get("status") == "right"),
@@ -4392,6 +4458,7 @@ def cycle(st, desk, br, ex, force=()):
     _safe(st, "pattern_lab_daily", pattern_lab_daily, st, desk, today, now)
     _safe(st, "team_review", team_review, st, desk, today, now)
     _safe(st, "social_listen", social_listen, st, today, now)
+    _safe(st, "announce_answers", announce_answers, st, today, now)
     _safe(st, "nuclear_weekly", nuclear_weekly, st, desk, prices, today, now)
     _safe(st, "red_team", red_team, st, desk, prices, today, now)
     if is_open:

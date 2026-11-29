@@ -244,7 +244,7 @@ class Desk:
         les = [x["lesson"] for x in self.state.get("lessons", []) if x.get("lesson")][-6:]
         if les and isinstance(payload, dict):  # what the desk learned from its own mistakes, in every agent's head
             payload = {**payload, "desk_lessons_from_our_mistakes": les}
-        mates = feed.teammates()
+        mates = feed.teammates(role)
         if mates:
             payload = ({**payload, "teammates_said": mates} if isinstance(payload, dict)
                        else f"{payload}\n\nTEAMMATES SAID:\n" + "\n".join(mates))
