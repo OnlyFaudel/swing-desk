@@ -23,3 +23,29 @@ Rotation: 1 insiders/holders -> 2 government/regulators -> 3 people -> 4 idea la
 - Next run: thread 2 (government and regulators): NRC ADAMS licensing milestones for OKLO (Aurora COL), TerraPower/Kemmerer,
   SMR/TVA, Palisades restart status; DOE/LPO awards; FERC/PJM co-location and the Dec 2026 PJM auction; uranium import rules
   (Russian ban waivers end 2027, Section 232). Then congressional trades in our names (House Clerk / Senate eFD).
+
+## 2026-11-29 ~14:00 UTC, thread 2 (government and regulators)
+- Sources: Federal Register API (official, no key; 142 nuclear/uranium documents Aug-Nov 2026 + presidential documents since
+  Apr 2025), ANS Nuclear Newswire (articles 8300-8620, readable by id: ans.org/news/article-NNNN/), energy.gov, House Clerk
+  2026 PTR bulk index + PDFs. Script: research/round72_federal_policy_events.py (15 federal events 2019-2026, stock vs SPY).
+- Price check: government "wins" are priced. 2026 NRC permits/rules, DOE pilot criticality, CEG's $5B DOE loan and the Senate
+  permitting bill all gave ~0 on the day and the reactor names fell over the next 20 sessions. Big one-day moves only on
+  surprises: May 23 2025 EOs (+19% avg day) and the Jul 12 2019 uranium Sec.232 rejection (UUUU -37%, URG -34%, UEC -26%).
+- Uranium trade: Jan 14 2026 Sec.232 proclamation = no tariffs, negotiate, "consider price floors"; nothing since in the
+  Federal Register. Still open in both directions = the biggest federal tail risk for UUUU/UEC/URG. Russian ban waivers end
+  Dec 31 2027. Enrichment: GLE (49% CCJ) final EIS + Cameco exclusive offtake; Orano Ike slipped to Jun 2027 (RAIs due Dec 14).
+- Calendar: permitting bill (Senate 62-33 Nov 19, nuclear amendments) needs the lame-duck House before Jan 3 2027; NRC final
+  rule for DOE-authorized designs (Oct 26) is OKLO's bridge; Oklo Aurora-INL 3/5 DOE approvals; FERC rejected Oklo's PJM
+  complaint Sep 25; VST $4.2B and CEG $5B DOE loans are conditional; Crane restart 2H 2027 (final NRC approval pending).
+- Congress trades: copy-trading already failed (ledger informed_money_patterns); 2026 House PTRs show only Pelosi VST buy
+  (Jan), Delaney BWXT (child acct) buys then $100-250k sale Aug 25, small Letlow VST. Added as a REJECTED fact (do-not-propose).
+- Written: 4 facts (federal policy reactions = context; uranium trade protection = event to 2027-06-30; federal calendar =
+  event to 2027-03-31; congressional copy-trading = rejected). Nothing tradeable; no rule queued. 1 script, ~15 events, no variants.
+- Overlap note: the Decision-makers routine (research/influence/log.md) also plans "thread 2 regulators" next; this run covered
+  NRC/DOE/Federal Register/Sec.232, so it can focus on FERC/PJM co-location, NY PSC and the Texas Dec 3/10/17 items.
+- Access: federalregister.gov API and govinfo PDFs work by curl; ans.org works; disclosures-clerk.house.gov works;
+  regulations.gov web 403 (api.regulations.gov with DEMO_KEY works); congress.gov, usitc.gov, commerce.gov 403.
+- Next run: thread 3 (people): CEO remarks from Q3 calls (OKLO DeWitte, CCJ Gitzel, LEU Poneman/Vexler, CEG Dominguez, VST
+  Burke, TLN), hyperscaler nuclear deals in Oct-Nov 2026 (Google-CEG 11-unit uprates Oct 6, Amazon-CEG Calvert Cliffs Oct 1,
+  Amazon/AEP/X-energy Indiana Oct 19, Meta-Oklo Ohio), Sprott SPUT issuance and Kazatomprom 2027 guidance. Also re-check: did
+  the House pass the permitting bill; any Sec.232 critical-minerals agreement or uranium price floor.
