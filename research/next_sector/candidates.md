@@ -206,6 +206,43 @@ Energy, on its data-center power business ([24/7 Wall St, Aug 26 2026](https://2
 [Motley Fool, Jul 31 2026](https://www.fool.com/coverage/better-buy/2026/07/31/bloom-energy-or-plug-power-which-hot-fuel-cell-stock-is-a-better-buy-in-2026/)).
 PLUG and BLDP trade near $1, so most of the group would fail the $3 price floor today as well.
 
+## Lithium on its own (Sector Scout, round 76, 2026-11-29)
+
+Script: research/next_sector/round76_lithium.py (round-70/75 rule code, live exits, 0.2% costs, trades averaged per day,
+vs SPY / the LIT lithium ETF (from 2010) / the other basket names). 72 combinations. Lithium was partly inside round 66's
+rare-earths/critical-minerals basket (ALB, SQM, LAC); this is the first test of lithium alone, with the small/mid
+names and two new-name baskets. Survivorship: Livent and Arcadium (bought out), Piedmont (merged into Elevra), old
+Lithium Americas (split 2023), Orocobre/Allkem/Galaxy are gone; Yahoo has no Piedmont or Sayona history. FMC is left
+out (ag chemicals; lithium was a small side business until the 2018 Livent spin-off).
+
+| Basket (names / with 2008 data / liquid most of 2008-12) | Sharp vs S&P, signal close: all (t) / 08-18 / 19-26 | Sharp, next close: 08-18 / 19-26 | Panic vs S&P, signal close: 08-18 / 19-26 | Panic, next close: 08-18 / 19-26 |
+|---|---|---|---|---|
+| US-tradable: ALB, SQM, LAR, SGML, SLI, LAC, ATLX, ELVR, IONR (9 / 2 / 2) | +1.33 (1.3) / +0.60 (18 days) / +1.45 | +2.24 / **+0.19** | +1.04 / +0.93 | +1.06 / **-1.28** |
+| Big two only, ALB + SQM (2 / 2 / 2) | +0.28 (0.2) / +0.60 / +0.07 | +2.24 / +0.19 | +1.04 / +1.32 | +1.06 / -0.18 |
+| Small/mid only (7 / 0 / 0) | +2.18 (1.6), 2019-26 only | 2019-26 +0.45 | 2019-26 +0.98 | 2019-26 -0.88 |
+| NEW (A): Australian miners PLS, MIN, IGO, LTR, CXO (5 / 4 / 0; AUD, not on Alpaca) | +1.17 (0.7) / +3.32 (11 days) / +0.51 | +3.50 / +1.62 | +0.56 / -0.36 | +2.03 / -0.79 |
+| **NEW (B): Chinese lithium A-shares Ganfeng, Tianqi, Chengxin, Yahua, Sinomine, Yongxing (6 / 1 / 0; CNY, not on Alpaca)** | **-2.22 (-1.4) / -4.18 / +0.00** | **-4.11 / -2.09** | -1.88 / -8.83 | +1.66 / -4.03 |
+| NEW, A + B together (11) | **-0.76 (-0.7) / -2.30 / +0.29** | **-2.21 / -0.00** | -1.04 / -3.41 | +2.34 / -2.62 |
+
+Sharp vs LIT (US basket, signal close): +0.70, 2010-18 -1.82 (8 days), 2019-26 +0.89. Group share of a crash 0.48.
+The group itself (LIT down 10%+ in 5 sessions, then 10 sessions): 13 signals, -1.61% (signal close) / -0.71% (next close)
+vs the S&P. Daily correlation of the US basket with our nuclear core: 0.22 (2010-18), 0.38 (2019-26).
+
+**Verdict: rejected at check 2 (new names).** The screen is passed only on the letter: the sharp-drop rule on the US basket
+is positive in both eras at both entries, but 2008-18 is 18 signal days on ALB and SQM alone (the only two US-tradable
+lithium names with 2008 data), the next-close 2019-26 figure is +0.19%, every t is 1.3 or less, and the panic rule turns
+negative at the next close in 2019-26. On names it never saw, the rule fails: the Chinese lithium producers (the only
+real lithium companies outside the basket with 2008-18 history) lose 4.2% / 4.1% per trade in 2008-18 at the two entries,
+and the 11 new names together lose 2.3% / 2.2% in 2008-18 and are about zero in 2019-26. The Australian miners look
+positive, but their 2008-15 trades come from companies that were then gold, nickel or iron-ore businesses, on 11 signal
+days. Checks 3 and 4 were not run (stop at the first failure). It also misses a basic trait of "like ours": 2 liquid
+names with 2008 history, not 8-10. Context: lithium stocks fell in autumn 2026 on fears of a 2027 supply glut (LIT 33%
+under its May high on Nov 6; Albemarle -24% over 60 sessions after warning on Q3 margins)
+([Rio Times, Nov 6 2026](https://www.riotimesonline.com/lithium-markets-latam-friday-november-6-2026/); the page says it
+is written by an automated newsroom), after a late-2025 rally on Ganfeng's 30% demand-growth call
+([Seeking Alpha, Nov 17 2025](https://seekingalpha.com/news/4522957-lithium-prices-surge-to-highest-in-more-than-a-year-after-ganfeng-ceos-bullish-outlook)).
+A boom-and-bust commodity group, but with too few listed names and too little history for this machine.
+
 ## Where this leaves the search (after rounds 66-71: 19 baskets)
 
 Every sector so far either (a) beats the S&P only because the whole group bounces (precious metals, rare earths,
@@ -229,3 +266,4 @@ remaining candidates that are both niche and testable are few; the alternative i
    Faudel answered on 2026-11-29: keep testing with the same machine until one passes (see README.md for the pass bar
    and the "like ours" traits to test first). Cancer vaccines / mRNA / oncology done (round 68): rejected.
    Hydrogen and fuel cells done (round 75, Sector Scout): rejected at the screen.
+   Lithium on its own done (round 76, Sector Scout): rejected at the new-names check.
