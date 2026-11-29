@@ -23,13 +23,13 @@ every third run on this thread.
 4. Its own bet: that account's daily returns move less than 0.6 with the nuclear desk's (otherwise it's the same desk twice).
 5. Not required: beating its own sector fund. Our own desk mostly rides group bounces too (round 70); record the group
    share as a diagnostic, not a veto.
-6. Count everything: 21 baskets and roughly 450 variants so far (rounds 66-71, 68). The more baskets tested, the more
+6. Count everything: 25 baskets and roughly 500 variants so far (rounds 66-71, 68, 75; round 75 = hydrogen, 4 baskets, 48 variants). The more baskets tested, the more
    likely one passes by luck, so checks 2 and 3 are never skipped.
 
 ## What "like ours" means (test these first)
 
 A theme group that booms and busts together on policy, commodity prices or hype; small and mid caps with heavy retail
 interest and high short interest; a long-term demand story, so crashes get bought back; at least 8-10 liquid names with
-2008 history. Untested sectors that fit: hydrogen and fuel cells (PLUG, FCEL, BLDP, BE), lithium on its own, steel,
+2008 history. Untested sectors that fit: ~~hydrogen and fuel cells (PLUG, FCEL, BLDP, BE)~~ (round 75: rejected), lithium on its own, steel,
 fertilizers and potash (MOS, CF, NTR, IPI), uranium-adjacent Canadian juniors (if data is reachable). Weaker fit (no
 long-term story): airlines, casinos.

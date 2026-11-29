@@ -179,6 +179,33 @@ Verdict: rejected. A biotech crash is usually a failed trial or an FDA rejection
 the only strong number (panic) was the 2020 vaccine boom. A great long-term story (Moderna's Phase 3 win) is a reason to
 own a company, not evidence that buying its crashes works. That is a different machine (trend or momentum), untested here.
 
+## Hydrogen and fuel cells (Sector Scout, round 75, 2026-11-29)
+
+Script: research/next_sector/round75_hydrogen.py (round-70 rule code, live exits, 0.2% costs, trades averaged per day,
+vs SPY / the PBW clean-energy ETF / the other basket names). 48 combinations. Survivorship: Nikola, Hyzon, Advent and
+other failed hydrogen names are missing, which flatters the rebounds; Westport (WPRT) returned only 2026 prices and
+Chart Industries (GTLS) is no longer listed, so both are out.
+
+| Basket (names / with 2008 data / liquid most of 2008-12) | Sharp vs S&P, signal close: all (t) / 08-18 / 19-26 | Sharp, next close: 08-18 / 19-26 | Panic vs S&P, signal close: all (t) / 08-18 / 19-26 | Panic, next close: 08-18 / 19-26 |
+|---|---|---|---|---|
+| Core US: PLUG, FCEL, BLDP, BE, CLNE, GEVO, HYLN + APD, LIN, CMI (10 / 7 / 4) | -0.60 (-0.7) / **-1.45** / -0.22 | -1.64 / +0.08 | +0.73 (0.8) / +0.80 / +0.66 | +0.98 / **-0.31** |
+| Pure plays: PLUG, FCEL, BLDP, BE (4 / 3 / 0) | +0.12 (0.1) / **-0.69** / +0.33 | -0.00 / +0.89 | +1.74 (1.2) / +2.23 / +1.51 | +0.92 / **-0.74** |
+| Small/mid only, no APD/LIN/CMI (7 / 4 / 1) | -0.89 (-1.0) / **-2.39** / -0.30 | -2.58 / +0.04 | +0.72 (0.6) / +0.25 / +1.14 | +0.01 / **-0.49** |
+| Side check, European pure plays ITM, Ceres, Nel, PowerCell (4 / 3 / 0; not tradable on Alpaca) | +1.84 (1.3) / +0.45 (5 days) / +1.94 | -3.85 / -1.68 | +2.77 (1.3), 2019-26 only | 2019-26 +0.76 |
+
+Group share of a crash (sharp): 0.40 core, 0.64 pure plays. Daily correlation of the small/mid basket with our nuclear
+core: 0.30 (2010-18), 0.50 (2019-26).
+
+**Verdict: rejected at check 1 (the screen).** The sharp-drop rule loses to the S&P in 2008-18 in every basket. The panic rule
+is positive in both eras only when bought at the signal close, and turns negative in 2019-26 when bought at the next
+close; the bar needs both, and its t is at most 1.2. It also misses a basic trait of "like ours": only three pure plays
+(PLUG, FCEL, BLDP) have 2008 history and none of them passes the liquidity filter on most 2008-12 days. The only liquid
+2008 names are CLNE and the big industrial-gas and engine makers (APD, LIN, CMI), which rarely crash. The European side
+check flips sign between the two entries too. Context: by mid-2026 the hydrogen trade had narrowed to one name, Bloom
+Energy, on its data-center power business ([24/7 Wall St, Aug 26 2026](https://247wallst.com/investing/2026/08/26/plug-power-sinks-5-bloom-and-fuelcell-slip-is-the-hydrogen-trade-narrowing-to-one-name/),
+[Motley Fool, Jul 31 2026](https://www.fool.com/coverage/better-buy/2026/07/31/bloom-energy-or-plug-power-which-hot-fuel-cell-stock-is-a-better-buy-in-2026/)).
+PLUG and BLDP trade near $1, so most of the group would fail the $3 price floor today as well.
+
 ## Where this leaves the search (after rounds 66-71: 19 baskets)
 
 Every sector so far either (a) beats the S&P only because the whole group bounces (precious metals, rare earths,
@@ -201,3 +228,4 @@ remaining candidates that are both niche and testable are few; the alternative i
    uranium-adjacent Canadian juniors on TSX-V (data access), plus hydrogen and fuel cells and fertilizers/potash.
    Faudel answered on 2026-11-29: keep testing with the same machine until one passes (see README.md for the pass bar
    and the "like ours" traits to test first). Cancer vaccines / mRNA / oncology done (round 68): rejected.
+   Hydrogen and fuel cells done (round 75, Sector Scout): rejected at the screen.
