@@ -4618,7 +4618,8 @@ def main():
                     if rc:
                         notify_once(st, "git_push", "Desk can't save to GitHub", "The page won't update until the VM can push (check the deploy key).")
                     last_push = time.time()
-                    changed = os.popen(f"git -C {ROOT} diff --name-only {before} HEAD -- '*.py' config.json requirements.txt deploy").read().strip()
+                    # research/ scripts never run inside the bot, and the scheduled researchers push them during market hours: no restart for those
+                    changed = os.popen(f"git -C {ROOT} diff --name-only {before} HEAD -- '*.py' config.json requirements.txt deploy ':(exclude)research/'").read().strip()
                     if before and changed:  # new code arrived: restart so it runs (systemd brings the bot straight back)
                         print("new code:", changed.replace("\n", ", "))
                         save_state(st)
