@@ -967,7 +967,8 @@
   "weather:2026-11-29": true,
   "questioner:2026-11-29:4": true,
   "reactors:2026-11-29": true,
-  "plantrep:2026-11-29": true
+  "plantrep:2026-11-29": true,
+  "questioner:2026-11-29:5": true
  },
  "benchmark": {
   "shares": {
@@ -11159,10 +11160,10 @@
  },
  "spend": {
   "day": "2026-11-29",
-  "day_usd": 0.07733,
+  "day_usd": 0.0866,
   "month": "2026-11",
-  "month_usd": 2.99824,
-  "total_usd": 2.99824,
+  "month_usd": 3.00751,
+  "total_usd": 3.00751,
   "by_role": {
    "macro": 0.26109,
    "whale": 0.03714,
@@ -11173,12 +11174,12 @@
    "auditor": 0.04723,
    "strategist": 0.18937,
    "pm": 0.4585,
-   "risk": 0.28305,
+   "risk": 0.28907,
    "investigator": 0.40061,
    "postmortem": 0.01905,
    "researcher": 0.03207,
    "engineer": 0.12205,
-   "questioner": 0.22105
+   "questioner": 0.2243
   }
  },
  "desk_log": [
@@ -11449,7 +11450,7 @@
   "SPY": 725.92,
   "SGOV": 100.71
  },
- "last_cycle": "2026-11-29 09:02 ET",
+ "last_cycle": "2026-11-29 10:03 ET",
  "ops": {
   "rejects": [
    1795639259.8065941,
@@ -60931,10 +60932,10 @@
   "a139bb0be8a41b23",
   "59ef25447c180fa9",
   "debd7e84cc1920b9",
-  "3b96138f779eeca6",
-  "b06cf301a1a41d8d",
   "a1dd315007490e2f",
   "04dcded4273add11",
+  "3b96138f779eeca6",
+  "b06cf301a1a41d8d",
   "dc226516d4ee1456",
   "7ec0e649fd4e5959",
   "4eac1671b4b9f9c4",
@@ -61731,7 +61732,7 @@
   "a7baf61adc01832c",
   "ad3a7664003c46d4"
  ],
- "news_slow_at": 1795961034.348792,
+ "news_slow_at": 1795964670.2604272,
  "officer": {
   "settled_cash": 82.44,
   "cash": 721.07,
@@ -72030,6 +72031,41 @@
    ],
    "practice": false,
    "end": "09:03"
+  },
+  {
+   "id": "20261129100334703140",
+   "title": "The Questioner, Nov 29 10:03",
+   "tickers": [],
+   "kind": "research",
+   "start": "2026-11-29 10:03",
+   "msgs": [
+    {
+     "t": "10:03",
+     "who": "questioner",
+     "to": "risk",
+     "text": "Quick check on the last few questions: the desk's live order list is empty, so nothing is resting at the broker, and the stale TLN/BWXT reminders should be deleted so nobody re-enters a canceled buy. The SPY parking halt still has no written owner or clearance path, which is the one open process gap worth fixing before any new order. I'm not adding a trade on any of this.",
+     "outcome": false,
+     "notes": "question: Who signs off in writing to lift the SPY parking halt, and what must be true first (broker order check, partial-fill reconciliation, a dry-run on a tiny order)?\nwhy it might matter: The halt was raised after three rejected sales with a malfunction code and no one has written down the clearance path, so the desk could stay blocked or restart unsafely.\nask: risk\nkind: missed\nquestion: Can someone confirm from the broker's order history (not the bot's state file) that none of the three rejected SPY parking sales partially filled?\nwhy it might matter: A partial fill would mean the desk holds a position it believes it sold, which changes exposure and P&L.\nask: risk\nkind: unexplained\nquestion: Should the stale BWXT and TLN reminders in coming_up be deleted now, since both buys were canceled and nothing is resting?\nwhy it might matter: A leftover reminder could prompt someone to re-en"
+    },
+    {
+     "t": "10:03",
+     "who": "risk",
+     "to": "questioner",
+     "text": "Teammates have already established that the SPY parking halt has no written owner or clearance path in our files, and that the live order list is empty. Nothing in the desk files names who can lift the halt or what a clean restart requires, so I can't answer who signs off. This matters because a stuck halt blocks the desk and an unchecked restart could send stale or partial orders.",
+     "outcome": false,
+     "notes": "verdict: relevant\naction: tell_owner\nwhy: I checked the desk files and the live order list: LIVE_ORDERS_RIGHT_NOW is empty and the only recent cancellations are the TLN and BWXT buys, so nothing is resting at the broker that we know of. The files do not name an owner who can lift the halt, nor a written clearance checklist, so the owner needs to define that path before the next session.\nfiles read: SPY parking halt (state file), LIVE_ORDERS_RIGHT_NOW"
+    },
+    {
+     "t": "10:03",
+     "who": "risk",
+     "to": "questioner",
+     "text": "I checked the desk files and the live state. LIVE_ORDERS_RIGHT_NOW is empty and the recently-canceled list shows only the TLN and BWXT buys, with no record of the three rejected SPY parking sales. But I can't confirm from my files whether any of them partially filled at the broker; the bot's state file is not the broker's order history, so that check has to come from the broker's own records.",
+     "outcome": false,
+     "notes": "verdict: relevant\naction: tell_owner\nwhy: Only the bot's state file and the empty live-order list are in my files; a partial fill would leave a hidden position the desk believes it sold, which changes exposure, so it needs a check against the broker's order history.\nfiles read: LIVE_ORDERS_RIGHT_NOW, recently_canceled_orders"
+    }
+   ],
+   "practice": false,
+   "end": "10:03"
   }
  ],
  "feed": [
@@ -78949,6 +78985,45 @@
     "sub": "Reactors, mines and fuel, Nov 29"
    },
    "thread": null
+  },
+  {
+   "t": "2026-11-29 10:03",
+   "who": "questioner",
+   "kind": "alert",
+   "title": null,
+   "text": "Worth your attention: Who signs off in writing to lift the SPY parking halt, and what must be true first (broker order check, partial-fill reconciliation, a dry-run on a tiny order)?\n\nRisk Manager: Teammates have already established that the SPY parking halt has no written owner or clearance path in our files, and that the live order list is empty. Nothing in the desk files names who can lift the halt or what a clean restart requires, so I can't answer who signs off. This matters because a stuck halt blocks the desk and an unchecked restart could send stale or partial orders.",
+   "tickers": [],
+   "art": {
+    "big": "Something we almost missed",
+    "sub": "The Questioner"
+   },
+   "thread": "20261129100334703140"
+  },
+  {
+   "t": "2026-11-29 10:03",
+   "who": "questioner",
+   "kind": "alert",
+   "title": null,
+   "text": "Worth your attention: Can someone confirm from the broker's order history (not the bot's state file) that none of the three rejected SPY parking sales partially filled?\n\nRisk Manager: I checked the desk files and the live state. LIVE_ORDERS_RIGHT_NOW is empty and the recently-canceled list shows only the TLN and BWXT buys, with no record of the three rejected SPY parking sales. But I can't confirm from my files whether any of them partially filled at the broker; the bot's state file is not the broker's order history, so that check has to come from the broker's own records.",
+   "tickers": [],
+   "art": {
+    "big": "Something we almost missed",
+    "sub": "The Questioner"
+   },
+   "thread": "20261129100334703140"
+  },
+  {
+   "t": "2026-11-29 10:03",
+   "who": "questioner",
+   "kind": "learn",
+   "title": null,
+   "text": "Asked the team: Who signs off in writing to lift the SPY parking halt, and what must be true first (broker order check, partial-fill reconciliation, a dry-run on a tiny order)? -> relevant | Can someone confirm from the broker's order history (not the bot's state file) that none of the three rejected SPY parking sales partially filled? -> relevant",
+   "tickers": [],
+   "art": {
+    "big": "The Questioner",
+    "sub": "What nobody had noticed yet, checked"
+   },
+   "thread": null
   }
  ],
  "feed_people": {
@@ -79951,9 +80026,9 @@
    "lesson": "A panic_rebound buy must pass the basket-below-10-day-average block before entry, even when the stock looks oversold and the trade later wins."
   }
  ],
- "intel_at": 1795960981.1619935,
+ "intel_at": 1795964623.2168796,
  "intel_health": {
-  "at": "2026-11-29 09:03",
+  "at": "2026-11-29 10:04",
   "sources": {
    "Cigar Lake": 4,
    "McArthur River / Key Lake": 3,
@@ -79962,51 +80037,51 @@
    "Rook I / Arrow": 4,
    "Wheeler River / Phoenix": 3,
    "Port Hope / Blind River": 1,
-   "Westinghouse": 4,
-   "Kazakhstan": 21,
+   "Westinghouse": 3,
+   "Kazakhstan": 20,
    "Niger": 8,
-   "Namibia": 14,
-   "Russia supply": 8,
+   "Namibia": 12,
+   "Russia supply": 7,
    "Piketon": 14,
    "HALEU": 7,
-   "Wyoming ISR": 15,
+   "Wyoming ISR": 9,
    "South Texas ISR": 0,
    "White Mesa / Utah": 8,
    "Rare earths (Energy Fuels)": 14,
    "Lynchburg / Erwin": 0,
    "Naval reactors": 3,
-   "Crane / Three Mile Island": 2,
+   "Crane / Three Mile Island": 3,
    "Susquehanna": 5,
    "Comanche Peak": 8,
    "PJM grid": 9,
    "ERCOT grid": 9,
    "Data-center nuclear deals": 10,
    "Japan restarts": 8,
-   "China new builds": 5,
+   "China new builds": 8,
    "Congress and laws": 24,
    "NRC decisions": 6,
-   "Energy Department": 17,
-   "White House and executive orders": 13,
+   "Energy Department": 16,
+   "White House and executive orders": 11,
    "Tariffs and trade": 7,
-   "India": 11,
-   "South Korea": 100,
-   "Europe new builds": 44,
-   "France and UK": 7,
-   "Middle East": 29,
-   "Asia newcomers": 47,
+   "India": 10,
+   "South Korea": 88,
+   "Europe new builds": 37,
+   "France and UK": 6,
+   "Middle East": 59,
+   "Asia newcomers": 23,
    "Canada SMRs": 4,
-   "Big tech power deals": 52,
-   "Iran": 35,
-   "North Korea": 65,
-   "War zones": 13,
-   "AUKUS and navies": 17,
-   "Weapons programs": 12,
+   "Big tech power deals": 26,
+   "Iran": 34,
+   "North Korea": 67,
+   "War zones": 11,
+   "AUKUS and navies": 20,
+   "Weapons programs": 13,
    "Stockpiles and reserves": 9,
-   "Sprott trust": 2,
-   "Uranium price": 46,
+   "Sprott trust": 3,
+   "Uranium price": 43,
    "US policy": 0,
-   "Lawsuits and investigations": 33,
-   "Workers and jobs": 17,
+   "Lawsuits and investigations": 72,
+   "Workers and jobs": 15,
    "CBC Saskatchewan": 20,
    "World Nuclear News": 52,
    "Federal Register (uranium)": 10,
@@ -80016,9 +80091,9 @@
   "failed": []
  },
  "intel_view": {
-  "updated": "2026-11-29 09:03",
-  "total": 1100,
-  "week": 605,
+  "updated": "2026-11-29 10:04",
+  "total": 1103,
+  "week": 608,
   "places": {
    "Uranium price": 63,
    "South Korea": 61,
@@ -80026,7 +80101,7 @@
    "Asia newcomers": 35,
    "Workers and jobs": 30,
    "Weapons programs": 29,
-   "War zones": 24,
+   "War zones": 25,
    "World Nuclear News": 23,
    "Europe new builds": 22,
    "Piketon": 20,
@@ -80035,7 +80110,7 @@
   },
   "bursts": [],
   "health": {
-   "at": "2026-11-29 09:03",
+   "at": "2026-11-29 10:04",
    "sources": {
     "Cigar Lake": 4,
     "McArthur River / Key Lake": 3,
@@ -80044,51 +80119,51 @@
     "Rook I / Arrow": 4,
     "Wheeler River / Phoenix": 3,
     "Port Hope / Blind River": 1,
-    "Westinghouse": 4,
-    "Kazakhstan": 21,
+    "Westinghouse": 3,
+    "Kazakhstan": 20,
     "Niger": 8,
-    "Namibia": 14,
-    "Russia supply": 8,
+    "Namibia": 12,
+    "Russia supply": 7,
     "Piketon": 14,
     "HALEU": 7,
-    "Wyoming ISR": 15,
+    "Wyoming ISR": 9,
     "South Texas ISR": 0,
     "White Mesa / Utah": 8,
     "Rare earths (Energy Fuels)": 14,
     "Lynchburg / Erwin": 0,
     "Naval reactors": 3,
-    "Crane / Three Mile Island": 2,
+    "Crane / Three Mile Island": 3,
     "Susquehanna": 5,
     "Comanche Peak": 8,
     "PJM grid": 9,
     "ERCOT grid": 9,
     "Data-center nuclear deals": 10,
     "Japan restarts": 8,
-    "China new builds": 5,
+    "China new builds": 8,
     "Congress and laws": 24,
     "NRC decisions": 6,
-    "Energy Department": 17,
-    "White House and executive orders": 13,
+    "Energy Department": 16,
+    "White House and executive orders": 11,
     "Tariffs and trade": 7,
-    "India": 11,
-    "South Korea": 100,
-    "Europe new builds": 44,
-    "France and UK": 7,
-    "Middle East": 29,
-    "Asia newcomers": 47,
+    "India": 10,
+    "South Korea": 88,
+    "Europe new builds": 37,
+    "France and UK": 6,
+    "Middle East": 59,
+    "Asia newcomers": 23,
     "Canada SMRs": 4,
-    "Big tech power deals": 52,
-    "Iran": 35,
-    "North Korea": 65,
-    "War zones": 13,
-    "AUKUS and navies": 17,
-    "Weapons programs": 12,
+    "Big tech power deals": 26,
+    "Iran": 34,
+    "North Korea": 67,
+    "War zones": 11,
+    "AUKUS and navies": 20,
+    "Weapons programs": 13,
     "Stockpiles and reserves": 9,
-    "Sprott trust": 2,
-    "Uranium price": 46,
+    "Sprott trust": 3,
+    "Uranium price": 43,
     "US policy": 0,
-    "Lawsuits and investigations": 33,
-    "Workers and jobs": 17,
+    "Lawsuits and investigations": 72,
+    "Workers and jobs": 15,
     "CBC Saskatchewan": 20,
     "World Nuclear News": 52,
     "Federal Register (uranium)": 10,
@@ -83326,7 +83401,7 @@
    }
   ]
  },
- "dossier_at": 1795961028.012414,
+ "dossier_at": 1795964664.5693183,
  "sector_prices": {
   "_at": 1795961034.2335846,
   "Sprott Physical Uranium Trust (follows the uranium spot price)": {
@@ -83384,87 +83459,87 @@
    "name": "Cameco",
    "price": 63.56,
    "week_pct": 3.48,
-   "built": "2026-11-29 09:03"
+   "built": "2026-11-29 10:04"
   },
   {
    "ticker": "NXE",
    "name": "NexGen Energy",
    "price": 7.28,
    "week_pct": 5.05,
-   "built": "2026-11-29 09:03"
+   "built": "2026-11-29 10:04"
   },
   {
    "ticker": "UEC",
    "name": "Uranium Energy Corp",
    "price": 5.93,
    "week_pct": 2.86,
-   "built": "2026-11-29 09:03"
+   "built": "2026-11-29 10:04"
   },
   {
    "ticker": "DNN",
    "name": "Denison Mines",
    "price": 1.91,
    "week_pct": 5.8,
-   "built": "2026-11-29 09:03"
+   "built": "2026-11-29 10:04"
   },
   {
    "ticker": "UUUU",
    "name": "Energy Fuels",
    "price": 5.66,
    "week_pct": 3.28,
-   "built": "2026-11-29 09:03"
+   "built": "2026-11-29 10:04"
   },
   {
    "ticker": "LEU",
    "name": "Centrus Energy",
    "price": 84.79,
    "week_pct": -5.47,
-   "built": "2026-11-29 09:03"
+   "built": "2026-11-29 10:04"
   },
   {
    "ticker": "BWXT",
    "name": "BWX Technologies",
    "price": 115.57,
    "week_pct": -1.27,
-   "built": "2026-11-29 09:03"
+   "built": "2026-11-29 10:04"
   },
   {
    "ticker": "CEG",
    "name": "Constellation Energy",
    "price": 238.15,
    "week_pct": -5.51,
-   "built": "2026-11-29 09:03"
+   "built": "2026-11-29 10:04"
   },
   {
    "ticker": "VST",
    "name": "Vistra",
    "price": 122.35,
    "week_pct": -1.45,
-   "built": "2026-11-29 09:03"
+   "built": "2026-11-29 10:04"
   },
   {
    "ticker": "TLN",
    "name": "Talen Energy",
    "price": 359.64,
    "week_pct": 1.05,
-   "built": "2026-11-29 09:03"
+   "built": "2026-11-29 10:04"
   },
   {
    "ticker": "SECTOR",
    "name": "The nuclear sector",
    "price": null,
    "week_pct": null,
-   "built": "2026-11-29 09:03"
+   "built": "2026-11-29 10:04"
   }
  ],
- "heartbeat": "2026-11-29 09:02",
+ "heartbeat": "2026-11-29 10:03",
  "boss_watch": {
   "BWXT": "2026-12-01",
   "TLN": "2026-12-01",
   "CEG": "2026-12-07",
   "LEU": "2026-12-07"
  },
- "_pushed_feed": 571,
+ "_pushed_feed": 572,
  "people_view": {
   "CCJ": {
    "ceo": "Mr. Timothy S. Gitzel",
@@ -84080,8 +84155,8 @@
    "since": "2026-11-23"
   },
   "risk": {
-   "asked": 125,
-   "used": 120,
+   "asked": 127,
+   "used": 122,
    "notes": {
     "BWXT Price behavior": 3,
     "CCJ Snapshot": 4,
@@ -84132,8 +84207,8 @@
     "SECTOR Panic-day record": 2,
     "SECTOR Calendar and ranking ideas checked": 1,
     "SECTOR Does the market drop most Thanksgivings, and can we c": 1,
-    "LIVE_ORDERS_RIGHT_NOW": 1,
-    "recently_canceled_orders": 1,
+    "LIVE_ORDERS_RIGHT_NOW": 3,
+    "recently_canceled_orders": 2,
     "NXE Price behavior": 1,
     "UEC Price behavior": 4,
     "UEC Discoveries": 1,
@@ -84141,7 +84216,8 @@
     "SECTOR Seasonal and holiday research": 1,
     "SECTOR Desk lessons": 1,
     "SECTOR basket pulse": 1,
-    "desk lessons on the basket block": 1
+    "desk lessons on the basket block": 1,
+    "SPY parking halt (state file)": 1
    },
    "since": "2026-11-23"
   },
@@ -84172,11 +84248,11 @@
    "since": "2026-11-23"
   },
   "questioner": {
-   "asked": 76,
-   "used": 75,
+   "asked": 77,
+   "used": 76,
    "notes": {
     "TLN Snapshot": 51,
-    "TLN News": 47,
+    "TLN News": 48,
     "coming_up": 10,
     "BWXT Snapshot": 2,
     "BWXT News": 1,
@@ -84186,17 +84262,17 @@
     "CCJ Legal": 3,
     "TLN Legal": 10,
     "SECTOR Market regime": 1,
-    "desk_lessons_from_our_mistakes": 10,
+    "desk_lessons_from_our_mistakes": 11,
     "TLN Ownership and analysts": 4,
-    "SECTOR Uranium market": 25,
-    "CEG Snapshot": 16,
+    "SECTOR Uranium market": 26,
+    "CEG Snapshot": 17,
     "uranium_price": 1,
     "PJM capacity auction": 1,
     "PJM auction": 1,
     "Reminder: Pre-Thanksgiving session (2026-11-25)": 1,
     "Reminder: Thanksgiving run-up rule": 1,
     "Basket gate note: nuclear basket -11.2% vs 10-day average": 1,
-    "LIVE_ORDERS_RIGHT_NOW": 11,
+    "LIVE_ORDERS_RIGHT_NOW": 12,
     "SECTOR Calendar": 1,
     "already_asked": 3,
     "Desk lessons": 1,
@@ -89370,6 +89446,24 @@
    "answer": "The stale BWXT and TLN reminders should be deleted: both buys were canceled and nothing is resting, so a leftover reminder could prompt someone to re-enter a level we already dropped. Nothing in the files shows anyone sizing CEG, VST or TLN into the Dec 15 PJM auction, so no trim is planned, and the desk's own history says a pop into that date tends to fade. I agree with the Questioner that the PJM item needs a confirmed source first.",
    "verdict": "relevant",
    "action": "tell_owner"
+  },
+  {
+   "t": "2026-11-29 10:03",
+   "question": "Who signs off in writing to lift the SPY parking halt, and what must be true first (broker order check, partial-fill reconciliation, a dry-run on a tiny order)?",
+   "kind": "missed",
+   "asked": "risk",
+   "answer": "Teammates have already established that the SPY parking halt has no written owner or clearance path in our files, and that the live order list is empty. Nothing in the desk files names who can lift the halt or what a clean restart requires, so I can't answer who signs off. This matters because a stuck halt blocks the desk and an unchecked restart could send stale or partial orders.",
+   "verdict": "relevant",
+   "action": "tell_owner"
+  },
+  {
+   "t": "2026-11-29 10:03",
+   "question": "Can someone confirm from the broker's order history (not the bot's state file) that none of the three rejected SPY parking sales partially filled?",
+   "kind": "unexplained",
+   "asked": "risk",
+   "answer": "I checked the desk files and the live state. LIVE_ORDERS_RIGHT_NOW is empty and the recently-canceled list shows only the TLN and BWXT buys, with no record of the three rejected SPY parking sales. But I can't confirm from my files whether any of them partially filled at the broker; the bot's state file is not the broker's order history, so that check has to come from the broker's own records.",
+   "verdict": "relevant",
+   "action": "tell_owner"
   }
  ],
  "reactor_view": {
@@ -92559,8 +92653,8 @@
   }
  ],
  "movers": {
-  "at": 1795953674.5688748,
-  "time": "2026-11-29 07:01",
+  "at": 1795964614.7010193,
+  "time": "2026-11-29 10:03",
   "list": [
    {
     "ticker": "LEU",
@@ -92817,7 +92911,7 @@
  },
  "watchdog": {},
  "watchdog_since": "2026-11-23 16:09",
- "watchdog_last": "2026-11-29 09:02",
+ "watchdog_last": "2026-11-29 10:03",
  "earnings_read": [
   "0001193125-26-439858",
   "0001062993-26-005762",
