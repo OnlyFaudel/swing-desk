@@ -336,7 +336,66 @@ and farm groups told the Senate Agriculture Committee that fertilizer costs sque
 ([Senate Agriculture testimony, May 12 2026](https://www.agriculture.senate.gov/download/05/12/2026/testimony_kubik_05122026pdf)):
 a commodity cycle, not a theme that retail buys back after crashes.
 
-## Where this leaves the search (after rounds 66-71: 19 baskets)
+## China ADRs (Sector Scout, round 82, 2026-11-29)
+
+Why this sector: README.md's "test these first" list is used up. Hydrogen, lithium, steel and fertilizers were rejected. Uranium-adjacent
+Canadian juniors are our own theme, so they could never pass check 4, and they trade on the TSX-V, not Alpaca. The README
+rates airlines and casinos a weaker fit. So this is a new sector proposed with the same traits. China ADRs are a theme group that booms and
+busts together on policy (Beijing's 2021 crackdown, the Sep 2024 stimulus spike, US delisting and tariff threats). The
+small and mid names (BILI, NIO, XPEV, FUTU, TAL) draw heavy retail interest and heavy shorting. The long-term story
+(Chinese consumption, cheap valuations) keeps buyers coming back, and the driver is not US power demand. In autumn 2026
+the group still traded on policy hopes and letdowns: BABA -5% and JD and PDD -4% on Oct 21 while the US market rose
+([24/7 Wall St, Oct 21 2026](https://247wallst.com/investing/2026/10/21/china-tech-stocks-slide-while-broader-market-edges-higher-alibaba-sinks-5-jd-com-and-pdd-drop-4/)),
+and China's AI boom was not lifting its stock markets ([CNN via KRDO, Oct 29 2026](https://krdo.com/news/2026/10/29/why-isnt-chinas-ai-and-tech-boom-saving-its-stock-markets/)).
+
+Scripts: research/next_sector/round82_china_adrs.py and round82_china_account.py. The first uses the round-79 rule code
+with live exits, 0.2% costs and trades averaged per day, judged vs SPY, vs FXI (KWEB only starts in 2013) and vs the
+other basket names: 72 combinations. The second runs the whole-account simulator, research/round64_darwin_sweep.py,
+unchanged with live settings, using the round-77 substitution method: 6 runs. Survivorship is heavy. SINA, Changyou,
+Perfect World, Shanda, 51job, Home Inns and Qihoo are gone, and so are the state-owned ADRs delisted in 2021-23 (China
+Mobile, PetroChina, Sinopec, China Life, Chalco, the airlines) and many small frauds.
+
+| Basket (names / with 2008 data / liquid most of 2008-12) | Sharp vs S&P, signal close: all (t) / 08-18 / 19-26 | Sharp, next close: 08-18 / 19-26 | Panic vs S&P, signal close: 08-18 / 19-26 | Panic, next close: 08-18 / 19-26 |
+|---|---|---|---|---|
+| Core US-tradable: BABA, PDD, JD, BIDU, NTES, TCOM, EDU, TAL, VIPS, HTHT, BILI, NIO, LI, XPEV, FUTU, BEKE (16 / 4 / 4) | +1.52 (2.1) / +2.69 / +1.04 (23-26 +0.5) | +2.72 / +0.72 (23-26 0.0) | +1.12 / +0.88 | +0.67 / +0.44 |
+| Long history, listed by 2012: BIDU, NTES, TCOM, EDU, TAL, HTHT, VIPS (7 / 4 / 4) | +2.23 (2.4) / +3.32 / +1.22 | +3.57 / +1.40 | +1.29 / +1.45 | +1.34 / +1.22 |
+| Small/mid high-beta: BILI, NIO, XPEV, LI, FUTU, TAL, EDU, VIPS (8 / 1 / 1) | +1.05 (1.1) / +1.05 / +1.05 | +2.22 / +0.86 | +2.55 / +1.54 | +0.30 / +1.03 |
+| NEW (A): 26 US-listed names not in the core (SOHU, MLCO, JOYY, ATHM, WB, MOMO, IQ, TME, YMM, ZTO, NOAH, QFIN, FINV, LX, GOTU, HUYA, DOYU, KC, TIGR, GDS, MNSO, BZ, YRD, XNET, CAAS, UTSI) (26 / 4 / 2) | +0.76 (1.2) / +2.32 / **+0.05** | +1.89 / **+0.03** | **+1.19 / +1.21** | **+1.00 / +0.78** |
+| NEW (B): 14 Hong Kong tech/consumer names (Tencent, Lenovo, ZTE, Kingsoft, Geely, BYD, Sunny, AAC, Kingdee, Li Ning, Anta, Galaxy, BYD Electronic, SMIC; HKD, not on Alpaca) (14 / 14 / 0) | +1.77 (1.1) / +5.24 (8 days) / +0.82 | +3.55 / +0.30 | -6.36 / -5.23 (17 days) | -5.17 / -3.76 |
+| NEW, A + B together (40) | +0.75 (1.3) / +2.42 / +0.01 | +1.90 / +0.04 | +1.21 / +1.06 | +0.99 / +0.73 |
+
+Core vs the other names, sharp: 2008-18 +1.55 / +1.97, 2019-26 -0.11 / -0.16 (signal / next close): since 2019 it is a
+group bounce, like precious metals. Group share of a crash 0.42. The group itself, FXI down 10%+ in 5 sessions then 10
+sessions, gave 25 signals at +1.76% (t 1.5); KWEB, the same way, gave 36 signals at -0.18% (signal close). Daily correlation of the core basket with
+our nuclear core: 0.38 (2010-18), 0.31 (2019-26), the lowest of any sector tested with 2008 history. The HK names' liquidity
+filter fails on split-adjusted 2008 prices (Tencent below US$3), and their panic days are out of sync (Hong Kong closes before
+a US -2% day), so row B is rough.
+
+Whole account ($1,000 from 2008, %/yr; 2008-12 / 2013-18 / 2019-22 / 2023-26; worst drop):
+
+| Account | %/yr | Four stretches | Worst | Daily corr with nuclear account (above parking) |
+|---|---|---|---|---|
+| Nuclear desk, live | 24.8 | 12.4 / 19.8 / 34.2 / 39.9 | -39.1% | 1 |
+| China desk, live (16 core + 26 new names as related, tier-2 on) | 13.7 | 12.0 / 22.4 / **2.9** / **13.2** | -38.4% | 0.82 (0.52) |
+| China, 16 core only | 18.7 | 16.0 / 22.0 / 17.3 / **17.4** | -34.9% | 0.86 (0.59) |
+| China, 26 new names only as core (no hindsight) | 18.5 | 14.9 / 22.5 / **15.2** / **18.4** | -37.6% | 0.83 (0.55) |
+| China, live but no tier-2 list | 13.7 | 5.9 / 27.1 / **2.6** / **15.0** | -41.3% | 0.76 (0.32) |
+| Parking only | 15.3 | 5.7 / 19.4 / 15.5 / 20.2 | -37.5% | 0.79 |
+| 50/50 nuclear + China core only | 22.4 | 14.3 / 21.0 / 25.5 / 31.5 | -33.3% | |
+
+**Verdict: rejected at check 3 (the whole account).** Check 1 passes. On the core basket the sharp-drop rule beats the S&P
+in both eras at both entries (+2.69 / +1.04 at the signal close, +2.72 / +0.72 at the next close, t about 2), and so does
+the panic rule (t under 1.2). But 2023-26 is about zero, and since 2019 the edge over the other names is nil. Check 2
+passes on the panic rule. The 26 US-listed new names make +1.19 / +1.21 and +1.00 / +0.78, while the sharp-drop rule on
+them is about zero since 2019 (+0.05 / +0.03). Check 3 fails. No version of a China desk beats parking alone in 2023-26.
+The live setup, with the new names as the related list, collapses in 2019-22 (2.9%/yr vs 15.5%), the crackdown years
+when China crashes were not bought back. Both clean versions (core only, new names only) beat parking in 2008-18 and lose
+it after 2019. Check 4 would also fail: 0.82-0.86, even though the two stock baskets barely move together (0.31-0.38).
+This sector has the most independent driver of any tested, so the high account correlation confirms round 77's note: with
+shared SSO parking and the tier-2 list, any second desk of this machine lands near 0.8. Only the part above parking
+(0.52-0.59) gets under the 0.6 bar.
+
+
 
 Every sector so far either (a) beats the S&P only because the whole group bounces (precious metals, rare earths,
 regional banks), (b) works on a hindsight basket and fails on new names (grid, precious-metals juniors), (c) works in one
@@ -362,3 +421,10 @@ remaining candidates that are both niche and testable are few; the alternative i
    Lithium on its own done (round 76, Sector Scout): rejected at the new-names check.
    Steel done (round 77, Sector Scout): passes checks 1-3, rejected at check 4 (account correlation 0.90 with nuclear).
    Fertilizers and potash done (round 79, Sector Scout): rejected at the screen (no rule positive in both eras at both entries).
+   China ADRs done (round 82, Sector Scout; a new sector proposed after the README list ran out): passes checks 1-2,
+   rejected at check 3 (loses to parking in 2023-26; account correlation 0.82-0.86 with nuclear).
+   Uranium-adjacent Canadian juniors skipped: our own theme (fails check 4 by design) and TSX-V, not Alpaca.
+   Sector Scout stopped after round 82 (Faudel's stop rule: no more sectors that genuinely fit; see the round-82 verdict).
+   What is left either lacks 2008 history (EVs, cannabis), repeats tested drivers (oil and gas producers after oil
+   services and natural gas; chip stocks, which are already in the nuclear desk's AI-power and tier-2 lists), or is rated a weaker
+   fit in README.md (airlines, casinos). Faudel's call: whether check 4 should judge the returns above parking.
