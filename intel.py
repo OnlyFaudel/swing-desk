@@ -26,8 +26,8 @@ PEERS = {"MU": ["000660.KS", "005930.KS", "SMH"], "CCJ": ["KAP.L", "URNM", "SRUU
 
 
 def _get(url, timeout=20, as_json=True):
-    req = urllib.request.Request(url, headers=UA)
-    raw = urllib.request.urlopen(req, timeout=timeout).read()
+    import ratekeeper  # timeout + the site alone waits when it pushes back
+    raw = ratekeeper.fetch(url, UA, timeout=timeout)
     return json.loads(raw) if as_json else raw.decode("utf-8", "ignore")
 
 

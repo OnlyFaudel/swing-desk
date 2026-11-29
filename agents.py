@@ -79,6 +79,8 @@ ROLE_CRAFT = {
     "filings": "Filings craft: 8-K items, S-3 and 424B (dilution), Form 4 codes (P = open-market buy, S = sale, the 10b5-1 flag), 13D vs 13G.",
     "hunter": "Pattern Hunter craft: every pattern needs a reason someone is forced to buy or sell; simple beats clever; most ideas fail, "
               "and a failure that teaches the team something is still useful.",
+    "sweep": "Radar sweep craft: only concrete, dated, sourced news that is NOT in already_have; never recaps, previews or opinion. "
+             "An empty list is a fine answer.",
     "radar": "Radar Scout craft: a big move with no news is a hole in our net. Find the real driver in primary or reputable sources, then "
              "name the search that would have caught it early. Specific beats broad, and 'not found' beats a guess.",
 }
@@ -135,7 +137,7 @@ class Desk:
         return self.cfg["agents_enabled"] and (MOCK or self.client is not None)
 
     # ---------------- plumbing
-    def _check_budget(self):
+    def _check_budget(self, role=None):
         today, month = str(dt.date.today()), str(dt.date.today())[:7]
         if self.spend["day"] != today:
             self.spend["day"], self.spend["day_usd"] = today, 0.0
@@ -147,16 +149,33 @@ class Desk:
             raise Budget(f"Agent budget reached: ${self.spend.get('total_usd', 0):.2f} of the ${total_cap:.2f} credit used. Add credit and raise budget_total_usd.")
         if (day_cap is not None and self.spend["day_usd"] >= day_cap) or self.spend["month_usd"] >= self.cfg["budget_monthly_usd"]:
             raise Budget(f"Agent budget reached (today ${self.spend['day_usd']:.2f}, month ${self.spend['month_usd']:.2f})")
+        if role:  # the money rule (ledger.py): each part of the AI spend has its own monthly cap inside the total
+            try:
+                import ledger
+                why = ledger.over_cap(self.cfg, self.spend, role, self.state)
+            except Exception as e:
+                print("ledger cap check", e); why = None
+            if why:
+                raise Budget(why)
 
     def _charge(self, role, model, usage, searches=0):
         pin, pout = self.cfg["price_per_mtok"].get(model, [3, 15])
+        long_ = (self.cfg.get("price_per_mtok_long") or {}).get(model)  # [prompt tokens, in, out]: Haiku 5.5 costs 5x past 100K
+        tin = (usage.input_tokens or 0) + (getattr(usage, "cache_read_input_tokens", 0) or 0) + (getattr(usage, "cache_creation_input_tokens", 0) or 0)
+        if long_ and tin > long_[0]:
+            pin, pout = long_[1], long_[2]
         cost = usage.input_tokens / 1e6 * pin + usage.output_tokens / 1e6 * pout + searches * self.cfg["web_search_per_call"]
         for k in ("day_usd", "month_usd", "total_usd"):
             self.spend[k] = round(self.spend[k] + cost, 5)
         self.spend["by_role"][role] = round(self.spend["by_role"].get(role, 0) + cost, 5)
+        mb = self.spend.setdefault("month_by_role", {})  # {month: {role: [usd, calls, web searches]}}, last 6 months
+        m = mb.setdefault(str(dt.date.today())[:7], {}).setdefault(role, [0.0, 0, 0])
+        m[0], m[1], m[2] = round(m[0] + cost, 5), m[1] + 1, m[2] + int(searches or 0)
+        for k in sorted(mb)[:-6]:
+            del mb[k]
         return cost
 
-    def ask(self, role, tier, system, payload, web_search=0, max_tokens=900, to=None):
+    def ask(self, role, tier, system, payload, web_search=0, max_tokens=900, to=None, post=True):
         system = f"{system} {ROLE_CRAFT.get(role, '')} {TEAM_LINE}".strip()
         notes = [n for n in self.state.get("boss_notes", []) if n.get("date", "") >= str(dt.date.today() - dt.timedelta(days=7))]
         if notes and isinstance(payload, dict):
@@ -253,9 +272,10 @@ class Desk:
         user = payload if isinstance(payload, str) else json.dumps(payload, default=str)
         if MOCK:
             out = mock_answer(role, user)
-            feed.post_agent(role, out, to)
+            if post:
+                feed.post_agent(role, out, to)
             return out
-        self._check_budget()
+        self._check_budget(role)
         model = self.cfg["models"][tier]
         kw = dict(model=model, max_tokens=max_tokens, system=HOUSE + "\n\nYOUR ROLE: " + system,
                   messages=[{"role": "user", "content": user}])
@@ -267,14 +287,24 @@ class Desk:
             kw["output_config"] = {"effort": "low"}
             kw["max_tokens"] = max(max_tokens, 2500)
         if web_search:
-            kw["tools"] = [{"type": "web_search_20260209", "name": "web_search", "max_uses": web_search}]
+            # basic, direct search (web_search_20250305). The newer 20260209 version runs searches from inside code execution
+            # by default ("dynamic filtering"), which our models refused: every Radar Scout search on Nov 29 came back as an
+            # error. The newer version with allowed_callers ["direct"] is the fallback.
+            kw["tools"] = [{"type": "web_search_20250305", "name": "web_search", "max_uses": web_search}]
+        wh = self.state.setdefault("web_search_health", {"ok": 0, "errors": {}}) if web_search else None
         try:
             resp = self.client.messages.create(**kw)
         except Exception as e:
             msg = str(e).lower()
             if web_search and "tool" in msg:
-                kw.pop("tools")
-                resp = self.client.messages.create(**kw)
+                wh["refused"] = {"at": dt.datetime.now().strftime("%Y-%m-%d %H:%M"), "model": model, "error": str(e)[:300]}
+                try:
+                    kw["tools"] = [{"type": "web_search_20260209", "name": "web_search", "max_uses": web_search, "allowed_callers": ["direct"]}]
+                    resp = self.client.messages.create(**kw)
+                except Exception as e2:
+                    wh["refused"]["fallback_error"] = str(e2)[:300]
+                    kw.pop("tools")  # answer without the web rather than not at all (the prompt says never to invent)
+                    resp = self.client.messages.create(**kw)
             elif "thinking" in msg or "output_config" in msg or "effort" in msg:  # model refused the setting: give it room instead
                 kw.pop("thinking", None); kw.pop("output_config", None)
                 kw["max_tokens"] = max(kw["max_tokens"], 3000)
@@ -286,6 +316,24 @@ class Desk:
             searches = resp.usage.server_tool_use.web_search_requests or 0
         except Exception:
             pass
+        if wh is not None:  # did the searches really work? (errors come back inside the answer, not as an exception)
+            try:
+                ok_n, errs = 0, {}
+                for b in resp.content:
+                    if getattr(b, "type", "") == "web_search_tool_result":
+                        c = getattr(b, "content", None)
+                        if isinstance(c, list):
+                            ok_n += 1
+                        else:
+                            code = getattr(c, "error_code", None) or (c.get("error_code") if isinstance(c, dict) else None) or "error"
+                            errs[code] = errs.get(code, 0) + 1
+                wh["ok"] = wh.get("ok", 0) + ok_n
+                for k_, v_ in errs.items():
+                    wh.setdefault("errors", {})[k_] = wh["errors"].get(k_, 0) + v_
+                wh["last"] = {"at": dt.datetime.now().strftime("%Y-%m-%d %H:%M"), "role": role, "model": model, "searches_ok": ok_n,
+                              "errors": errs, "tool": (kw.get("tools") or [{}])[0].get("type", "none")}
+            except Exception as e_:
+                print("web search health", e_)
         cost = self._charge(role, model, resp.usage, searches)
         text = "".join(b.text for b in resp.content if getattr(b, "type", "") == "text")
         if not text.strip() or getattr(resp, "stop_reason", "") == "max_tokens":  # ran out of room: one retry with more
@@ -323,7 +371,8 @@ class Desk:
                     teambook.pool_add(self.state, rec)  # every call joins today's team pool: up = an idea, down = a doubt
         except Exception as e:
             print("call record", e)
-        feed.post_agent(role, out, to)
+        if post:
+            feed.post_agent(role, out, to)
         if out.get("watch"):
             try:
                 import desk_memory

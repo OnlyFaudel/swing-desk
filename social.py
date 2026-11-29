@@ -31,8 +31,9 @@ TOPICS = ["uranium stocks", "nuclear stocks", "SMR stocks", "uranium price"]
 
 
 def _get(url, headers=None, data=None, timeout=20):
-    req = urllib.request.Request(url, data=data, headers={"User-Agent": UA, **(headers or {})})
-    return json.load(urllib.request.urlopen(req, timeout=timeout))
+    """JSON through the ratekeeper (timeout; the site alone waits when it pushes back)."""
+    import ratekeeper
+    return json.loads(ratekeeper.fetch(url, {"User-Agent": UA, **(headers or {})}, data=data, timeout=timeout))
 
 
 def _clean(s, n=200):
@@ -56,6 +57,14 @@ def stocktwits(t):
     times = [dt.datetime.fromisoformat(m["created_at"].replace("Z", "+00:00")) for m in msgs if m.get("created_at")]
     span_h = max((max(times) - min(times)).total_seconds() / 3600, 0.05) if len(times) > 1 else None
     tags = [((m.get("entities") or {}).get("sentiment") or {}).get("basic") for m in msgs]
+    try:  # every message to the vault (vault.py): who, what, their bull/bear tag, likes
+        import vault
+        vault.save("social", "StockTwits", [{"title": _clean(m.get("body"), 300), "link": f"https://stocktwits.com/message/{m.get('id')}",
+                                             "ts": dt.datetime.fromisoformat(m["created_at"].replace("Z", "+00:00")).timestamp() if m.get("created_at") else None,
+                                             "who": (m.get("user") or {}).get("username"), "tag": tg, "likes": (m.get("likes") or {}).get("total", 0)}
+                                            for m, tg in zip(msgs, tags)], [t])
+    except Exception as e:
+        print("vault stocktwits", e)
     top = sorted(msgs, key=lambda m: -((m.get("likes") or {}).get("total", 0)))[:3]
     return {"per_hour": round(len(msgs) / span_h, 2) if span_h else None, "bull": tags.count("Bullish"), "bear": tags.count("Bearish"),
             "watchers": (d.get("symbol") or {}).get("watchlist_count"),
@@ -211,6 +220,13 @@ def run(st, tickers, apewisdom=None):
         seen_list = []
     seen = set(seen_list)
     fresh = [p for p in posts if p.get("id") and p["id"] not in seen and now - p.get("ts", now) < 3 * 86400]
+    try:  # every post to the vault (vault.py)
+        import vault
+        for src in sorted({p.get("src") for p in fresh}):
+            vault.save("social", src, [{"title": p.get("text"), "link": p.get("link") or f"{src}:{p['id']}", "ts": p.get("ts"),
+                                        "who": p.get("who"), "eng": p.get("eng"), "tk": p.get("tickers")} for p in fresh if p.get("src") == src])
+    except Exception as e:
+        print("vault social", e)
     os.makedirs(DIR, exist_ok=True)
     json.dump((seen_list + [p["id"] for p in fresh])[-5000:], open(seen_path, "w"))
     S.pop("seen", None)

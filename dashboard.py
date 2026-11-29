@@ -39,6 +39,7 @@ def slim(state):
                                  for t, p in (so.get("pulse") or {}).items()},
                        "follow": {src: sorted(f, key=lambda a: -(f[a]["eng"] + 5 * f[a]["posts"]))[:5] for src, f in (so.get("follow") or {}).items()}}
     s.pop("news_radar", None)
+    s.pop("news_latency", None)  # summarised in news_radar.speed
     try:  # the news radar: blind spots, learned searches and how well the team reads news (st["radar"] is the options radar)
         import radar
         if state.get("news_radar"):

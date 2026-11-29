@@ -75,7 +75,8 @@ def step(budget_s=240, pause=1.3):
     seen = {(e["ticker"], e["date"], e["title"]) for e in ev}
     T = topics()
     t0, reads, added = time.time(), 0, 0
-    while time.time() - t0 < budget_s:
+    stop = False
+    while time.time() - t0 < budget_s and not stop:
         todo = [k for k in T if _weeks_left(cur.get(k))]
         if not todo:
             break
@@ -87,11 +88,13 @@ def step(budget_s=240, pause=1.3):
             a, b = wk, wk + dt.timedelta(days=_span(wk))
             url = "https://news.google.com/rss/search?" + urllib.parse.urlencode(
                 {"q": f"{q} after:{a} before:{b}", "hl": "en-US", "gl": "US", "ceid": "US:en"})
-            try:
-                ents = feedparser.parse(url, agent="Mozilla/5.0 SwingDesk research").entries
-            except Exception:
-                ents = None
-            if ents is None:
+            try:  # through the ratekeeper: a real timeout, and a failed read is retried instead of skipping the week
+                import ratekeeper
+                ents = feedparser.parse(ratekeeper.fetch(url, {"User-Agent": "Mozilla/5.0 SwingDesk research"}, timeout=20)).entries
+            except Exception as e:
+                if type(e).__name__ == "Cooling" or getattr(e, "code", None) in (403, 429, 503):
+                    stop = True  # Google asked us to slow down: the archive yields to the live news until the next night step
+                    break
                 time.sleep(5)
                 continue
             path = os.path.join(DIR, "headlines", k.replace(":", "_").replace(" ", "_").replace("(", "").replace(")", "") + ".json")

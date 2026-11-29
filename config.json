@@ -34,6 +34,14 @@
       10.0
     ]
   },
+  "price_per_mtok_long": {
+    "claude-haiku-5-5": [
+      100000,
+      0.5,
+      2.5
+    ],
+    "_note": "Haiku 5.5: a request whose prompt passes 100,000 tokens is billed at $0.50/$2.50 per million for the whole request (web search results count)."
+  },
   "web_search_per_call": 0.01,
   "news_analyst_web_searches": 2,
   "materiality_to_convene_desk": 7,
@@ -232,6 +240,50 @@
       [
         "PR Newswire energy",
         "https://www.prnewswire.com/rss/energy-latest-news/energy-latest-news-list.rss"
+      ],
+      [
+        "Utility Dive",
+        "https://www.utilitydive.com/feeds/news/"
+      ],
+      [
+        "PJM Inside Lines",
+        "https://insidelines.pjm.com/feed/"
+      ],
+      [
+        "Data Center Dynamics",
+        "https://www.datacenterdynamics.com/en/rss/"
+      ],
+      [
+        "POWER Magazine",
+        "https://www.powermag.com/feed/"
+      ],
+      [
+        "IAEA news",
+        "https://www.iaea.org/feeds/topnews"
+      ],
+      [
+        "Texas Tribune (via Google News)",
+        "https://news.google.com/rss/search?q=site%3Atexastribune.org+%28ERCOT+OR+%22data+center%22+OR+%22data+centers%22+OR+Vistra+OR+%22power+grid%22%29+when%3A2d&hl=en-US&gl=US&ceid=US%3Aen"
+      ],
+      [
+        "Power trade press (via Google News)",
+        "https://news.google.com/rss/search?q=%28site%3Alatitudemedia.com+OR+site%3Acanarymedia.com+OR+site%3Aheatmap.news+OR+site%3Aeenews.net%29+%28nuclear+OR+%22data+center%22+OR+ERCOT+OR+PJM+OR+uranium%29+when%3A2d&hl=en-US&gl=US&ceid=US%3Aen"
+      ],
+      [
+        "Reuters energy (via Google News)",
+        "https://news.google.com/rss/search?q=site%3Areuters.com+%28uranium+OR+nuclear+OR+%22data+center%22+OR+ERCOT+OR+PJM%29+when%3A2d&hl=en-US&gl=US&ceid=US%3Aen"
+      ],
+      [
+        "Bloomberg energy (via Google News)",
+        "https://news.google.com/rss/search?q=site%3Abloomberg.com+%28uranium+OR+nuclear+OR+%22data+center%22%29+power+when%3A2d&hl=en-US&gl=US&ceid=US%3Aen"
+      ],
+      [
+        "FERC, ERCOT, PJM, Texas PUC (via Google News)",
+        "https://news.google.com/rss/search?q=%28FERC+OR+ERCOT+OR+PJM+OR+%22Texas+PUC%22+OR+%22Public+Utility+Commission+of+Texas%22%29+%28%22large+load%22+OR+%22data+center%22+OR+%22co-location%22+OR+colocation+OR+nuclear%29+when%3A2d&hl=en-US&gl=US&ceid=US%3Aen"
+      ],
+      [
+        "Elections and data-center power (via Google News)",
+        "https://news.google.com/rss/search?q=%28governor+OR+election+OR+legislature+OR+ballot%29+%28%22data+center%22+OR+%22data+centers%22%29+%28moratorium+OR+pause+OR+power%29+when%3A2d&hl=en-US&gl=US&ceid=US%3Aen"
       ]
     ],
     "topics": {
@@ -396,8 +448,10 @@
     "fast_industry": [
       "Cameco press releases"
     ],
-    "slow_lane_minutes": 10,
-    "_coverage_note_2026_11_29": "Widened after the bot missed the Texas data-center moratorium story (Nov 3-7): VST used to search only 'Vistra nuclear'. VST/TLN/CEG now also watch data-center politics, ERCOT/Texas PUC and PJM."
+    "slow_lane_minutes": 5,
+    "_coverage_note_2026_11_29": "Widened after the bot missed the Texas data-center moratorium story (Nov 3-7): VST used to search only 'Vistra nuclear'. VST/TLN/CEG now also watch data-center politics, ERCOT/Texas PUC and PJM.",
+    "_sources_note_2026_11_29": "Nov 29: every feed goes through ratekeeper.py (15 s timeout; a site that pushes back with 429/403/503 waits 2, 4, 8... up to 60 min while the rest keep running; a dead page is retried every 6 h and flagged) and every entry, routed or not, is saved by vault.py. The fast lane runs every minute around the clock (between full cycles at night and on weekends too), the slow lane every 5 min. Added: Utility Dive, PJM Inside Lines, Data Center Dynamics, POWER Magazine, IAEA, and Google News searches pinned to the Texas Tribune, the power trade press, Reuters, Bloomberg, FERC/ERCOT/PJM/Texas PUC and elections + data-center power (the Nov 3 Texas governor result that cut VST 14% came from exactly that corner).",
+    "night_batch_minutes": 10
   },
   "hawk": {
     "stream_extra": [
@@ -427,7 +481,7 @@
     "stream_prices": true,
     "move_alert_pct": 1.5,
     "move_window_min": 10,
-    "note": "Always-on VM only: live trades from Alpaca's free data feed wake the bot on a target touch, a stop-zone touch or a fast move; news fast lane every minute, slow lane every 10."
+    "note": "Always-on VM only: live trades from Alpaca's free data feed wake the bot on a target touch, a stop-zone touch or a fast move; news fast lane every minute, slow lane every 5 (and every minute at night and on weekends too)."
   },
   "options_recorder": {
     "enabled": true,
@@ -437,7 +491,25 @@
       "CEG",
       "NXE",
       "VST"
-    ]
+    ],
+    "full_tickers": [
+      "CCJ",
+      "NXE",
+      "UEC",
+      "DNN",
+      "UUUU",
+      "LEU",
+      "BWXT",
+      "CEG",
+      "VST",
+      "TLN",
+      "OKLO",
+      "SMR",
+      "NNE",
+      "URNM"
+    ],
+    "full_max_days": 1200,
+    "_note": "tickers: the quick daily file (data/options/, expiries up to 70 days) posted at the close. full_tickers: every expiry and every strike, saved at 15:45 to data/options_full/ by its own process (Nov 29: so the options desk starts with months of history). The rest of the 53-stock practice field would add ~80 MB a month, past the VM's free 1 GB of data out."
   },
   "huddle": {
     "enabled": true,
@@ -460,10 +532,10 @@
   },
   "intel": {
     "enabled": true,
-    "every_minutes": 30,
+    "every_minutes": 15,
     "handoff_per_run": 5,
     "handoff_min_score": 4.5,
-    "_note": "Free local + official news collector (collector.py) and NRC reactor watch (reactors.py). No AI. Reddit only if REDDIT_CLIENT_ID and REDDIT_SECRET secrets exist."
+    "_note": "Free local + official news collector (collector.py) and NRC reactor watch (reactors.py). No AI. Every 15 min, day and night. GDELT (free worldwide news index, no key) for our companies, nuclear fuel and data-center power since Nov 29. Reddit only if REDDIT_CLIENT_ID and REDDIT_SECRET secrets exist. Everything it reads is saved to the vault."
   },
   "panic_rebound": {
     "enabled": true,
@@ -585,7 +657,8 @@
   },
   "social": {
     "enabled": true,
-    "_note": "Social Listener (social.py, 2026-11-29): StockTwits (no key), Reddit official API (REDDIT_CLIENT_ID/REDDIT_SECRET) plus ApeWisdom counts, Bluesky open search (BSKY_HANDLE/BSKY_APP_PASSWORD only if asked), YouTube Data API (YOUTUBE_API_KEY). Every 30 min in market hours, every 2 h from 7 AM to 11 PM. Chatter is compared with each stock's own normal; spikes are a don't-chase flag. Follows the posters who keep posting about our names with engagement. X/Instagram/TikTok only through search engines (Explorer)."
+    "_note": "Social Listener (social.py, 2026-11-29): StockTwits (no key), Reddit official API (REDDIT_CLIENT_ID/REDDIT_SECRET) plus ApeWisdom counts, Bluesky open search (BSKY_HANDLE/BSKY_APP_PASSWORD only if asked), YouTube Data API (YOUTUBE_API_KEY). Every 15 min, around the clock (since Nov 29). Chatter is compared with each stock's own normal; spikes are a don't-chase flag. Follows the posters who keep posting about our names with engagement. X/Instagram/TikTok only through search engines (Explorer).",
+    "every_minutes": 15
   },
   "pattern_lab": {
     "enabled": true,
@@ -836,8 +909,58 @@
       "enabled": false,
       "every_minutes": 60,
       "searches": 3,
-      "note": "An hourly web search in market hours for anything big the feeds missed. About 4 cents a sweep (3 web searches at $0.01 plus reading), 7 a trading day: about $5-6 a month. Turn on when API credit is added."
+      "note": "Off. Priced on Nov 29 at about 3.5 cents a sweep (3 web searches at 1 cent plus reading): hourly in market hours (hours: market, every_minutes: 60) about $5 a month; every 15 min in market hours about $19; every 15 min around the clock (hours: always) about $102; hourly around the clock about $26. Over the last 20 sessions none of the speeds would have caught anything our free feeds plus the live radar did not (the one overnight story, the Nov 3 Texas governor result, is now caught by the pre-market radar check, GDELT and the learned searches). Turn on only when the blind-spot log shows a story that was public an hour before the move and missing from the vault.",
+      "hours": "market"
     },
-    "note": "radar.py: every weekday evening, a big move our news didn't explain (a blind spot) is looked up on the web by the Radar Scout (about 4 cents, at most 3 a day), which teaches the news radar new searches (trial 21 days, kept with 2+ material headlines, retired otherwise). Every material news call is scored 3 sessions later vs the S&P and the record goes back to the News Scout."
+    "note": "radar.py: every weekday evening, a big move our news didn't explain (a blind spot) is looked up on the web by the Radar Scout (about 4 cents, at most 3 a day), which teaches the news radar new searches (trial 21 days, kept with 2+ material headlines, retired otherwise). Every material news call is scored 3 sessions later vs the S&P and the record goes back to the News Scout.",
+    "live": {
+      "enabled": true,
+      "max_per_day": 3,
+      "grace_minutes": 5,
+      "note": "A big move since the last close that nothing in our news explains is looked up at once by the Radar Scout (about 4 cents): pre-market, in the session and after hours (4:00-20:00 ET) and overnight (8 PM-4 AM ET before each trading day, Blue Ocean ATS, prices from Alpaca's free overnight feed). 5 minutes' grace (15 overnight, when news is scored in batches). 3 a day normally; on a busy day up to max_per_day_big, paid only from what the radar's monthly budget can spare after keeping one look-up a day in reserve (ledger.allowance). The evening review gets the same busy-day room.",
+      "overnight": true,
+      "overnight_grace_minutes": 15,
+      "max_per_day_big": 10
+    }
+  },
+  "night_news_seconds": 60,
+  "research_budget": {
+    "approved": false,
+    "monthly_usd": 17,
+    "caps": {
+      "team": 11.0,
+      "news_reading": 4.0,
+      "radar": 2.0,
+      "sweep": 0.0
+    },
+    "floors": {
+      "team": 8.0,
+      "news_reading": 2.5,
+      "radar": 0.5,
+      "sweep": 0.0
+    },
+    "ceilings": {
+      "team": 13.0,
+      "news_reading": 6.0,
+      "radar": 4.0,
+      "sweep": 6.0
+    },
+    "stake_pct": 10,
+    "min_evidence": 10,
+    "max_shift_pct": 10,
+    "alert_pct": 80,
+    "parts": {
+      "news_reading": [
+        "scout",
+        "investigator"
+      ],
+      "radar": [
+        "radar"
+      ],
+      "sweep": [
+        "sweep"
+      ]
+    },
+    "note": "The money rule (ledger.py). PROPOSED, waiting for Faudel's OK: $17 a month for all AI (about 1.6% of a $1,040 account, the bar our trading has to clear to pay for it). Until approved the older limits stand (budget_monthly_usd, and budget_total_usd = the prepaid credit). Once approved: each part pauses alone at its cap, the total is never exceeded, and every Saturday up to 10% of the total moves from parts that cost more than their scored calls bring (10+ calls of evidence) to parts that pay, inside the floors and ceilings. Value = what following the part's scored calls with 10% of the account would have made. Nothing new that costs money is switched on without his OK."
   }
 }
