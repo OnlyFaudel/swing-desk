@@ -9,6 +9,8 @@ Run (live settings):  WIDE=1 RES=0.1 SLOTSWAP=sharp GMIN=0.06 python3 research/r
   DROPRULE=<rule>       leave one rule out (panic, sharp, comeback, fear, ai, yearend, tg)
   MUT=k=v,k=v           change one setting (keys in P below), e.g. MUT=psize=0.75
   TROUT=/path.pkl       where to save every closed trade (rule, year, return after costs, sessions held, entry date)
+  SADD=1 [SCAP=0.45] [SADDUP=1]   the sharp-drop second buy (cap on total sharp-drop money; only above the S&P 200-day)
+  EXPECT=1              print the per-buy-day yardsticks used by darwin.py
 
 Results with the live settings (24.4%/yr baseline: 2008-18 16.3%, 2019-26 36.5%, worst drop -39.3%):
   Leave one out: without sharp 21.0 (14.8/30.1), comeback 22.0 (14.6/33.1), AI 22.8 (15.9/33.2), panic 22.9 (18.0/30.1),
@@ -17,7 +19,10 @@ Results with the live settings (24.4%/yr baseline: 2008-18 16.3%, 2019-26 36.5%,
   Sweep (55 one-setting changes): almost every setting sits on a plateau (no cliff next to the live value). The one change
   that won in both eras: smaller panic sizes. psize 0.75: 26.1%/yr, all four sub-periods better (2008-12 17.1 vs 12.4,
   2013-18 19.3 vs 19.0, 2019-22 36.5 vs 35.6, 2023-26 38.3 vs 37.8), worst -36.9%; psize 0.5: 26.6% but lost 2023-26 and
-  without the tier-2 list. Adopted: panic size_steps x0.75. 65 variants tried in total.
+  without the tier-2 list. Adopted: panic size_steps x0.75.
+  Sharp-drop second buy (live since 2026-11-24, per-trade test only): in the whole account with the 45% cap it costs
+  2008-18 (14.4%/yr vs 18.7%) and deepens the worst drop (-44.8% vs -36.9%); only 2019-26 gains (40.7 vs 37.2). Above-200-day
+  only: 2008-18 14.8%. Switched off. Live before vs after: 24.0%/yr, worst -46.5% -> 26.1%/yr, worst -36.9%. ~80 variants.
   Per-buy-day expectations for darwin.py / signals_registry.json live_rules come from the baseline run's trades (2019-26).
 """
 import pandas as pd, numpy as np, json, warnings; warnings.filterwarnings("ignore")
@@ -62,12 +67,17 @@ def run(start, end=None, parking=True, rules=("panic","sharp","comeback"), cost=
             if np.isnan(pr): pr=0
             cash*=1+pr
         keep=[]
+        val0=cash+sum(p['q']*(C.iat[i,p['j']] if not np.isnan(C.iat[i,p['j']]) else p['e']) for p in pos)
         for p in pos:
             px=C.iat[i,p['j']]
             if np.isnan(px): keep.append(p); continue
             done=False
             if p['k']=="panic" and PADD and not p.get('added') and px<=p['e0']*0.90 and i-p['i']<6:
                 amt=min(p['q']*p['e0'],cash)
+                if amt>=5:
+                    q2=amt/(px*(1+cost/2)); p['e']=(p['q']*p['e']+q2*px)/(p['q']+q2); p['q']+=q2; cash-=amt; p['added']=True
+            if p['k']=="sharp" and os.environ.get('SADD')=='1' and not p.get('added') and px<=p['e0']*0.90 and i-p['i']<P['shold'] and (os.environ.get('SADDUP')!='1' or above.iloc[i-1]):
+                amt=min(p['q']*p['e0'],cash-RES*val0,float(os.environ.get('SCAP','0.45'))*val0-sum(z['q']*(C.iat[i,z['j']] if not np.isnan(C.iat[i,z['j']]) else z['e']) for z in pos if z['k']=='sharp'))
                 if amt>=5:
                     q2=amt/(px*(1+cost/2)); p['e']=(p['q']*p['e']+q2*px)/(p['q']+q2); p['q']+=q2; cash-=amt; p['added']=True
             if p['k']=="panic": done = px>=p['e']*(1+P['ptp']) or i-p['i']>=P['phold']
