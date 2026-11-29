@@ -340,7 +340,7 @@ class Desk:
     # ---------------- 1 scout
     def scout(self, items):
         lines = "\n".join(f'{i["id"]} | {i["ticker"]} | {i["source"]} | {i["title"]} | {i["summary"][:180]}' for i in items)
-        rec = ((self.state.get("radar") or {}).get("record") or {}).get("summary")
+        rec = ((self.state.get("news_radar") or {}).get("record") or {}).get("summary")
         mine = (f"Your own record on material calls so far: {rec}. Calibrate to it. " if rec else "")
         return self.ask("scout", "fast", mine +
                         "News Scout. Score each headline 0-10 for how likely it moves that stock several % over days. "
