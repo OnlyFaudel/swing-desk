@@ -1,11 +1,14 @@
 """Intel collector: free, always-on, no AI. Reads local and official sources about every place our stocks depend on,
 tags each item with plain rules, and remembers everything in memory/intel/.
 
-What it does each pass (every ~30 minutes):
+What it does each pass (every ~15 minutes, day and night; every request goes through ratekeeper.py, and every entry, kept
+or not, is saved to the vault by vault.py):
   1. Local news by PLACE: the mines, mills, plants, reactors and countries in the nuclear fuel chain (Google News
      searches pinned to each place, so small local papers like northeastNOW or County 17 show up).
-  2. Regional and official feeds: CBC Saskatchewan, World Nuclear News, the Federal Register, NRC event reports,
-     Reddit (only if you add Reddit API keys).
+  2. Regional and official feeds: CBC Saskatchewan, World Nuclear News, the Federal Register, NRC event reports, SEC
+     full-text search (other companies' filings that name ours, their plants or mines),
+     Reddit (only if you add Reddit API keys), and GDELT, the free worldwide news index (every outlet it sees, in
+     every country, updated every 15 minutes) for our companies, nuclear fuel and data-center power.
   3. Rules, no AI: which stocks it touches, tags (disruption, regulation, contract, financing, politics, jobs, price,
      restart), numbers in the text, how NEW it is versus the last 30 days, and BURSTS (a place suddenly in the news).
   4. Hand-off: the few highest-scoring new items go to the team's news desk each run; the "Send everything to the
@@ -17,7 +20,7 @@ from collections import Counter, defaultdict
 
 import feedparser
 
-import desk_memory
+import desk_memory, ratekeeper, vault
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 DIR = os.path.join(ROOT, "memory", "intel")
@@ -180,10 +183,97 @@ def _ts(e):
 
 
 def _feed(url):
+    """Entries of one feed ([] on trouble), or None while that site asks us to wait (ratekeeper)."""
+    return ratekeeper.parse(url, UA)
+
+
+# GDELT (gdeltproject.org): a free index of the world's online news, updated every 15 minutes, no key. It asks for at
+# most one request every 5 seconds. OR'd words must sit in brackets; words side by side must both appear.
+GDELT = [
+    ("GDELT: our companies", '(Cameco OR "NexGen Energy" OR "Denison Mines" OR "Energy Fuels" OR "Uranium Energy" OR Centrus '
+                             'OR "BWX Technologies" OR "Constellation Energy" OR Vistra OR "Talen Energy")'),
+    ("GDELT: uranium and nuclear fuel", '(uranium OR "nuclear fuel" OR HALEU OR "enriched uranium" OR Kazatomprom OR Orano OR Urenco)'),
+    ("GDELT: data-center power", '("data center" OR "data centers") (moratorium OR ERCOT OR PJM OR "power demand" OR "large load" OR nuclear)'),
+]
+
+
+# SEC full-text search (efts.sec.gov, free, no key): OTHER companies' filings that name ours, their plants or their mines.
+# A customer's 8-K, a partner's 10-Q, a fund's 13D, a lender's prospectus: our own filings already come every minute through
+# the fast lane, so a hit is kept only if someone else filed or co-filed it. Phrases are specific on purpose ("Susquehanna"
+# alone would match a trading firm's filings).
+EFTS_UA = "SwingDesk personal research swingdesk.bot@gmail.com"
+EFTS = [
+    ("Cameco", ["CCJ"]), ("Cigar Lake", ["CCJ"]), ("McArthur River", ["CCJ"]), ("Westinghouse Electric", ["CCJ"]),
+    ("NexGen Energy", ["NXE"]), ("Rook I", ["NXE"]), ("Denison Mines", ["DNN"]), ("Wheeler River", ["DNN"]),
+    ("Uranium Energy Corp", ["UEC"]), ("Energy Fuels", ["UUUU"]), ("White Mesa", ["UUUU"]),
+    ("Centrus Energy", ["LEU"]), ("Piketon", ["LEU"]), ("HALEU", ["LEU", "CCJ"]),
+    ("BWX Technologies", ["BWXT"]), ("Constellation Energy", ["CEG"]), ("Crane Clean Energy Center", ["CEG"]),
+    ("Vistra", ["VST"]), ("Comanche Peak", ["VST"]), ("Talen Energy", ["TLN"]), ("Susquehanna Steam Electric", ["TLN"]),
+]
+
+
+def _efts(phrase, days=3, own_ciks=()):
+    """Filings in the last `days` that contain the exact phrase: [] on trouble, None while the SEC asks us to wait."""
+    end = dt.date.today()
+    url = "https://efts.sec.gov/LATEST/search-index?" + urllib.parse.urlencode(
+        {"q": f'"{phrase}"', "dateRange": "custom", "startdt": str(end - dt.timedelta(days=days)), "enddt": str(end)})
     try:
-        return feedparser.parse(url, agent=UA).entries
-    except Exception:
+        d = json.loads(ratekeeper.fetch(url, {"User-Agent": EFTS_UA, "Accept": "application/json"}, timeout=20))
+    except ratekeeper.Cooling:
         return None
+    except Exception as e:
+        print("sec full-text", phrase, type(e).__name__, str(e)[:80])
+        return []
+    own = {str(int(c)) for c in own_ciks if str(c).strip().isdigit()}
+    out = []
+    for h in ((d.get("hits") or {}).get("hits") or [])[:40]:
+        src = h.get("_source") or {}
+        ciks = [str(int(c)) for c in (src.get("ciks") or []) if str(c).strip().isdigit()]
+        if not ciks or set(ciks) <= own:
+            continue  # only our own company filed it: the fast lane has it already
+        adsh = str(src.get("adsh") or "")
+        fname = str(h.get("_id") or "").split(":", 1)[-1]
+        who = [n for n in (src.get("display_names") or []) if n]
+        form = src.get("form") or ((src.get("root_forms") or [""])[0])
+        try:
+            ts = calendar.timegm(time.strptime(str(src.get("file_date") or ""), "%Y-%m-%d")) + 12 * 3600
+        except Exception:
+            ts = int(time.time())
+        filer = next((n for n, c in zip(who, src.get("ciks") or []) if str(int(c)) not in own), who[0] if who else "")
+        out.append({"title": _clean(f"{filer.split('  (')[0]} {form} mentions {phrase}", 220),
+                    "summary": _clean(f"{form} filed {src.get('file_date')} by {', '.join(who)[:240]}. {src.get('file_description') or ''}"),
+                    "link": f"https://www.sec.gov/Archives/edgar/data/{ciks[0]}/{adsh.replace('-', '')}/{fname}" if adsh and fname else "",
+                    "ts": ts, "form": form, "filers": who[:4]})
+    return out
+
+
+def _gdelt(q, minutes=60, n=250):
+    """Articles GDELT saw in the last `minutes` for one query: [] on trouble, None while GDELT asks us to wait."""
+    url = "https://api.gdeltproject.org/api/v2/doc/doc?" + urllib.parse.urlencode(
+        {"query": f"{q} sourcelang:english", "mode": "artlist", "maxrecords": n, "format": "json", "timespan": f"{minutes}min",
+         "sort": "datedesc"})
+    try:
+        raw = ratekeeper.fetch(url, {"User-Agent": UA}, timeout=25)
+    except ratekeeper.Cooling:
+        return None
+    except Exception as e:
+        print("gdelt", type(e).__name__, str(e)[:80])
+        return []
+    try:
+        d = json.loads(raw.decode("utf-8", "ignore"), strict=False)
+    except Exception:
+        print("gdelt: not json:", raw[:120])  # GDELT answers plain text when it dislikes a query
+        return []
+    out = []
+    for a in d.get("articles") or []:
+        try:
+            ts = calendar.timegm(time.strptime(a.get("seendate", ""), "%Y%m%dT%H%M%SZ"))
+        except Exception:
+            ts = int(time.time())
+        if a.get("title") and a.get("url"):
+            out.append({"title": _clean(a["title"], 220), "link": a["url"], "ts": ts, "outlet": a.get("domain") or "",
+                        "country": a.get("sourcecountry") or ""})
+    return out
 
 
 def _gnews(q, days=3):
@@ -267,30 +357,61 @@ def collect(cfg, max_age_days=4):
     for place, (q, base, must) in sorted(PLACES.items(), key=lambda kv: kv[0] in generic):
         ents = _feed(_gnews(q))
         health[place] = None if ents is None else len(ents)
+        keep_all = []
         for e in ents or []:
             title = _clean(e.get("title"), 220)
             outlet = _clean((e.get("source") or {}).get("title", "")) or (title.rsplit(" - ", 1)[-1] if " - " in title else "")
-            if not relevant(title.rsplit(" - ", 1)[0] + " " + _clean(e.get("summary")), must):
+            rel = relevant(title.rsplit(" - ", 1)[0] + " " + _clean(e.get("summary")), must)
+            keep_all.append({"title": title, "outlet": outlet, "link": e.get("link"), "ts": _ts(e), "place": place, "tk": base if rel else []})
+            if not rel:
                 continue
             raw.append({"title": title.rsplit(" - ", 1)[0] if outlet and title.endswith(outlet) else title, "outlet": outlet,
                         "summary": "", "link": e.get("link"), "ts": _ts(e), "place": place, "base": base})
+        vault.save("intel", f"Google News: {place}", keep_all)
         time.sleep(0.4)
     for name, url, local in FEEDS:
         ents = _feed(url)
         health[name] = None if ents is None else len(ents)
+        keep_all = []
         for e in ents or []:
             title, summ = _clean(e.get("title"), 220), _clean(e.get("summary"))
+            keep_all.append({"title": title, "summary": summ, "link": e.get("link"), "ts": _ts(e), "place": name})
             if local and not any(k in (title + " " + summ).lower() for k in LOCAL_FILTER):
                 continue
             raw.append({"title": title, "outlet": name, "summary": summ, "link": e.get("link"), "ts": _ts(e), "place": name, "base": []})
+        vault.save("intel", name, keep_all)
+    own = [c for c in (cfg.get("sec_cik") or {}).values() if c]
+    for phrase, tk in EFTS:  # other companies' SEC filings that name ours (customers, partners, holders, lenders)
+        if not any(t in cfg["tickers"] for t in tk):
+            continue
+        hits = _efts(phrase, own_ciks=own)
+        health[f"SEC full-text: {phrase}"] = None if hits is None else len(hits)
+        if hits:
+            vault.save("filing", f"SEC full-text: {phrase}", [dict(h, tk=tk) for h in hits])
+            raw += [{"title": h["title"], "outlet": "SEC full-text search", "summary": h["summary"], "link": h["link"], "ts": h["ts"],
+                     "place": f"SEC full-text: {phrase}", "base": [t for t in tk if t in cfg["tickers"]]} for h in hits]
+        time.sleep(0.25)
+    for i, (name, q) in enumerate(GDELT):  # the world's news, every outlet GDELT sees; only items routed to our stocks are kept here
+        if i:
+            time.sleep(5.5)
+        arts = _gdelt(q)
+        health[name] = None if arts is None else len(arts)
+        if not arts:
+            continue
+        vault.save("intel", name, [dict(a, place=name) for a in arts])
+        for a in arts:
+            if _route(a["title"], cfg, []):
+                raw.append({"title": a["title"], "outlet": a["outlet"], "summary": "", "link": a["link"], "ts": a["ts"], "place": name, "base": []})
     xs = _x_posts()
     if xs:
         health["X"] = len(xs)
         raw += [dict(r, base=[]) for r in xs]
+        vault.save("social", "X", xs)
     rd = _reddit()
     if rd:
         health["Reddit"] = len(rd)
         raw += [dict(r, base=[]) for r in rd]
+        vault.save("social", "Reddit", rd)
     cut = time.time() - max_age_days * 86400
     return [r for r in raw if r["ts"] >= cut], health
 

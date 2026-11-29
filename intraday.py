@@ -34,7 +34,7 @@ def _bars(cl, t, start, end, feed):
         return pd.DataFrame()
     df = df.reset_index()
     df["ts"] = pd.to_datetime(df["timestamp"]).dt.tz_convert("America/New_York")
-    return df[["ts", "open", "high", "low", "close", "volume"]]
+    return df[["ts", "open", "high", "low", "close", "volume"] + [c for c in ("vwap", "trade_count") if c in df.columns]]
 
 
 def _press(g):

@@ -17,7 +17,7 @@ THE PREPARATION:
 import sys, json, math, os, re, time, traceback, datetime as dt
 import urllib.request
 
-import gate, signals, feed, shadow, options_rec, inbox, research_lab, desk_memory, collector, reactors, archive, discovery, dossier, jobs, peers, world, uprice, congress, price_events, people, notes, plant, optspec, sput, catalysts, redteam, earnings, weekly, weather, shocks, licenses, deals, radarlog, watchdog, recent, judgment, afterhours, market, news, intel, account, learning, ops, memory, patient, broker as brk, dashboard, darwin, teambook, pattern_lab, social, radar
+import gate, signals, feed, shadow, options_rec, inbox, research_lab, desk_memory, collector, reactors, archive, discovery, dossier, jobs, peers, world, uprice, congress, price_events, people, notes, plant, optspec, sput, catalysts, redteam, earnings, weekly, weather, shocks, licenses, deals, radarlog, watchdog, recent, judgment, afterhours, market, news, intel, account, learning, ops, memory, patient, broker as brk, dashboard, darwin, teambook, pattern_lab, social, radar, ratekeeper, vault, ledger
 from agents import Desk, Budget, MOCK
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
@@ -25,6 +25,7 @@ CFG = json.load(open(os.path.join(ROOT, "config.json")))
 STATE_PATH = os.path.join(ROOT, "state.json")
 T = []          # this week's lineup (set every cycle from state["active"])
 BROKER, DESK = {}, {}
+LAST = {}        # the last full cycle's price history, for the news ticks between cycles at night
 
 
 # ======================================================================= plumbing
@@ -695,6 +696,19 @@ def morning_prep(st, desk, data, prices, today, brk_state):
         feed.say("chief", f"Morning, team. The bell is at 9:30; let's be ready before it. Lineup {', '.join(T)}. Account ${brk_state['equity']:,.2f}, "
                  f"{brk_state['week_pct']:+.2f}% this week. Open trades: {', '.join(held_now) or 'none'}. "
                  "Nowcast first, then macro, whales and the crowd; the Level Analyst picks the buys. Orders go in once the open prints.")
+        try:  # Nov 29: anything that broke overnight is waiting for the team here
+            ov = overnight_pack(st, market.now_et())
+        except Exception as e:
+            print("overnight pack", e); ov = {}
+        if ov.get("stories") or ov.get("pre_market_blind_spots") or ov.get("sources_down"):
+            feed.say("chief", f"While we were closed (since {ov['since']}): "
+                     + ("; ".join(f"{x['ticker']} {x['materiality']}/10 {x['title'][:90]} ({x['published']}"
+                                  + (f", reached us in {x['reached_us_after_min']} min" if x.get("reached_us_after_min") is not None else "") + ")"
+                                  for x in ov.get("stories", [])[:6]) or "no story rated 6+")
+                     + ("; radar looked up before the bell: " + "; ".join(f"{'+'.join(x.get('tickers') or [x['ticker']])} {x['vs_spy_pct']:+.1f}%: "
+                                                                          f"{(x.get('cause') or x.get('status') or '')[:80]}" for x in ov["pre_market_blind_spots"])
+                        if ov.get("pre_market_blind_spots") else "")
+                     + (f". Sources down right now: {', '.join(ov['sources_down'])[:160]}" if ov.get("sources_down") else "") + ".")
         nc_line = ""
         try:  # Asia's close -> expected opening gap (information only; research/ccj_leadlag.py)
             if st.get("nowcast_date") != str(today) or not any(isinstance(v, dict) and v.get("expected_gap_pct") is not None
@@ -714,10 +728,11 @@ def morning_prep(st, desk, data, prices, today, brk_state):
         st["brief"] = b
         record_intel(st, b, today)
         run_radar(st, prices, earnings)
-        mo = {"date": str(today), "prepped": True, "nc_line": nc_line}
+        mo = {"date": str(today), "prepped": True, "nc_line": nc_line, "overnight": ov}
         if desk.available:
             try:
-                mo["macro"] = desk.macro({**(b.get("market") or {}), "research_notebook": research_lab.highlights(st)}, b.get("calendar"))
+                mo["macro"] = desk.macro({**(b.get("market") or {}), "research_notebook": research_lab.highlights(st),
+                                          "overnight_news": ov}, b.get("calendar"))
                 mo["whale"] = desk.whale_watcher({t: {k: b["tickers"][t].get(k) for k in ("price", "options", "short_volume", "insiders", "fundamentals")} for t in T})
                 twits = {}
                 if CFG.get("news_sources", {}).get("stocktwits"):
@@ -1040,7 +1055,12 @@ def premarket(st, desk, prices, today):
     except Exception as e:
         st["nowcast"] = {"error": str(e)[:100]}
     g = [f"{t} {v['expected_gap_pct']:+.1f}%" for t, v in (st.get("nowcast") or {}).items() if isinstance(v, dict) and v.get("expected_gap_pct") is not None]
-    heads = [f"{f['ticker']}: {f['title']}" for f in st.get("news_feed", [])[-12:]]
+    try:  # what came in since the last close, rated 6+ (overnight_pack), instead of just the last 12 headlines
+        ov = overnight_pack(st, now)
+    except Exception as e:
+        print("overnight pack", e); ov = {}
+    heads = ([f"{x['ticker']} {x['materiality']}/10: {x['title']} ({x['published']})" for x in ov.get("stories", [])]
+             or [f"{f['ticker']}: {f['title']}" for f in st.get("news_feed", [])[-12:]])
     waiting = {t: c["entry"] for t, c in st["candidates"].items()}
     due = desk_memory.watch_mark(today)
     for x in due:
@@ -1049,12 +1069,17 @@ def premarket(st, desk, prices, today):
     with feed.thread(f"Pre-market check-in {today:%a %b %d}", T, kind="morning"):
         if due:
             feed.say("chief", "From the memory, due now: " + "; ".join(f"{x['what']} (noted {x['written']})" for x in due), to="team")
+        if ov.get("stories") or ov.get("sources_down"):
+            feed.say("chief", f"Since the close ({ov['since']}): "
+                     + ("; ".join(f"{x['ticker']} {x['materiality']}/10 {x['title'][:90]} ({x['published']})" for x in ov["stories"][:5])
+                        or "nothing rated 6+ came in overnight")
+                     + (f". Sources down: {', '.join(ov['sources_down'])[:160]}" if ov.get("sources_down") else "") + ".", to="team")
         feed.say("chief", f"Morning, team. Market opens at 9:30. Watching {len(T)} stocks; setups waiting on "
                  f"{', '.join(f'{t} at ${p}' for t, p in waiting.items()) or 'none yet'}. Nowcast, what did Asia say?", to="nowcast")
         feed.say("nowcast", ("Asia's close points to these opens: " + ", ".join(g) + ". That gets priced in at 9:30, so it's context, not a trade.")
                  if g else "No fresh Asia close to read yet.", to="chief")
         if desk.available:
-            ctx = {"overnight_headlines": heads, "nowcast": st.get("nowcast"), "waiting_setups": st["candidates"],
+            ctx = {"overnight_headlines": heads, "overnight": ov, "nowcast": st.get("nowcast"), "waiting_setups": st["candidates"],
                    "coming_up_from_memory": desk_memory.watch_due(today, 7),
                    "last_prices": {t: prices.get(t) for t in T}, "research_notebook": research_lab.highlights(st),
                    "local_intel_overnight": intel_brief()}
@@ -2683,6 +2708,25 @@ def intel_tick(st, today, force=False):
             st["flags"][f"candles5:{today}"] = True
             subprocess.Popen([sys.executable, "candles.py", "daily"], cwd=ROOT, start_new_session=True,
                              env={**os.environ, "CANDLE_MIN": "5"}, stdout=open("/tmp/candles5_daily.log", "a"), stderr=subprocess.STDOUT)
+        c1 = {}  # 1-minute prices for the whole practice field (Nov 29: for the day-trading desk to come)
+        try:
+            c1 = json.load(open(os.path.join(ROOT, "data/candles1/_progress.json")))
+        except Exception:
+            pass
+        last1 = st["flags"].get("candles1_backfill_t", 0)
+        if idle and not c1.get("_complete") and time.time() - (last1 if isinstance(last1, (int, float)) else 0) > 1800:
+            st["flags"]["candles1_backfill_t"] = time.time()
+            subprocess.Popen(["nice", "-n", "15", sys.executable, "candles.py", "backfill"], cwd=ROOT, start_new_session=True,
+                             env={**os.environ, "CANDLE_MIN": "1"}, stdout=open("/tmp/candles1_backfill.log", "a"), stderr=subprocess.STDOUT)
+        elif now.weekday() < 5 and not market.is_holiday(today) and now.time() >= dt.time(17, 20) and not st["flags"].get(f"candles1:{today}"):
+            st["flags"][f"candles1:{today}"] = True
+            subprocess.Popen(["nice", "-n", "10", sys.executable, "candles.py", "daily"], cwd=ROOT, start_new_session=True,
+                             env={**os.environ, "CANDLE_MIN": "1"}, stdout=open("/tmp/candles1_daily.log", "a"), stderr=subprocess.STDOUT)
+        if (now.weekday() < 5 and not market.is_holiday(today) and dt.time(15, 45) <= now.time() < dt.time(16, 0)
+                and not st["flags"].get(f"options_full:{today}") and (CFG.get("options_recorder") or {}).get("enabled", True)):
+            st["flags"][f"options_full:{today}"] = True  # every expiry, every strike, while bids and asks are live
+            subprocess.Popen(["nice", "-n", "5", sys.executable, "options_rec.py", "full"], cwd=ROOT, start_new_session=True,
+                             stdout=open("/tmp/options_full.log", "a"), stderr=subprocess.STDOUT)
         op = {}
         try:
             op = json.load(open(os.path.join(ROOT, "data/orbsip/_progress.json")))
@@ -2814,7 +2858,8 @@ def intel_tick(st, today, force=False):
             st["uranium_price"] = uprice.run()
         except Exception as e:
             print("uranium price failed", e)
-    if os.environ.get("CONGRESS_API_KEY") and (force or (now.time() >= dt.time(7, 0) and not st["flags"].get(f"congress:{today}"))):
+    if os.environ.get("CONGRESS_API_KEY") and (force or time.time() - st.get("congress_at", 0) >= CFG.get("congress_every_minutes", 60) * 60):
+        st["congress_at"] = time.time()  # hourly, around the clock (4 requests; the free key allows 5,000 an hour)
         st["flags"][f"congress:{today}"] = True
         try:
             cs = congress.run()
@@ -3149,7 +3194,9 @@ def radar_daily(st, desk, data, today, now):
     if not first and (now.weekday() >= 5 or now.time() < dt.time(16, 20) or st["flags"].get(f"radar:{today}")):
         return
     st["flags"][f"radar:{today}"] = True
-    lines, backfill = radar.daily(st, desk, data, today, list(T), {**rc, "_topics": (CFG.get("news_sources") or {}).get("topics", {})},
+    cap = ledger.allowance(CFG, st, "radar", rc.get("max_investigations_per_day", 3), (rc.get("live") or {}).get("max_per_day_big", 10), today=today)
+    lines, backfill = radar.daily(st, desk, data, today, list(T), {**rc, "_topics": (CFG.get("news_sources") or {}).get("topics", {}),
+                                                                    "_cap_today": cap},
                                   sessions_after=sessions_after, research_queue=st.setdefault("research_queue", []))
     rec = ((st.get("news_radar") or {}).get("record") or {}).get("summary")
     n = sum(1 for l in lines if "S&P on" in l)
@@ -3159,22 +3206,233 @@ def radar_daily(st, desk, data, today, now):
         feed.post("radar", f"{head}: big moves our news didn't explain, what caused them, and the searches I added so we catch "
                   f"that kind of story next time.\n\n{body}" + (f"\n\nHow well the team reads news: {rec}." if rec else ""),
                   list(T), kind="learn", art={"big": f"Radar: {n} blind spot{'s' if n != 1 else ''}", "sub": "What our news missed, and what we watch now"})
-    if now.weekday() == 4 and not backfill:  # Friday: the week in one line
+    if now.weekday() == 4 and not backfill:  # Friday: the week in one line, and how fast the news reached us
         sm = radar.summary(st)["searches_learned"]
+        sp = radar.latency(st, 7)
+        speed = ""
+        if sp:
+            srcs = ", ".join(f"{k} {v['median_min']} min" for k, v in list(sp["by_source"].items())[:4])
+            slow = sp["slowest"][0] if sp["slowest"] else None
+            speed = (f" Speed: {sp['n']} important stories reached the team a median {sp['median_min']} minutes after they came out "
+                     f"({srcs})." + (f" Slowest: {slow['ticker']} \"{slow['title'][:70]}\" via {slow['source'][:30]}, {slow['lag_min'] // 60} h."
+                                     if slow and slow["lag_min"] >= 120 else ""))
         feed.post("radar", f"Radar this week: learned searches {sm['trial']} on trial, {sm['kept']} kept, {sm['retired']} retired."
-                  + (f" The team's news reading: {rec}." if rec else ""), list(T), kind="learn")
+                  + (f" The team's news reading: {rec}." if rec else "") + speed, list(T), kind="learn")
 
 
 def radar_sweep(st, desk, today, now):
-    """Hourly in market hours, when switched on (config radar.web_sweep): a web search for anything big the feeds missed."""
+    """When switched on (config radar.web_sweep): a web search for anything big the feeds missed. hours: "market" (9:30-16:00),
+    "extended" (4:00-20:00 on trading days) or "always"; every_minutes sets the speed. Priced in the source table first."""
     ws = (CFG.get("radar") or {}).get("web_sweep") or {}
-    if not ws.get("enabled") or not desk.available or not market.market_open():
+    if not ws.get("enabled") or not desk.available:
+        return
+    hours = ws.get("hours", "market")
+    trading = now.weekday() < 5 and not market.is_holiday(today)
+    if (hours == "market" and not market.market_open()) or (hours == "extended" and not (trading and dt.time(4, 0) <= now.time() <= dt.time(20, 0))):
         return
     if time.time() - st.get("radar_sweep_at", 0) < ws.get("every_minutes", 60) * 60:
         return
     st["radar_sweep_at"] = time.time()
     n = radar.sweep(st, desk, now, list(T), [f["title"] for f in st.get("news_feed", [])], ws.get("searches", 3))
     print("radar sweep found", n)
+
+
+def _ext_prices(tickers):
+    """Latest pre-market or after-hours price per ticker (Yahoo 5-minute bars with extended hours), today only."""
+    import yfinance as yf
+    raw = yf.download(sorted(set(tickers)), period="1d", interval="5m", prepost=True, progress=False, auto_adjust=True)
+    out = {}
+    if raw is None or raw.empty:
+        return out
+    today = market.now_et().date()
+    for t in set(tickers):
+        try:
+            c = raw["Close"][t].dropna() if len(set(tickers)) > 1 else raw["Close"].dropna()
+        except Exception:
+            continue
+        if len(c) and c.index[-1].tz_convert("America/New_York").date() == today:
+            out[t] = float(c.iloc[-1])
+    return out
+
+
+def _overnight_prices(tickers):
+    """Overnight (8 PM-4 AM ET, Blue Ocean ATS) prices from Alpaca's free overnight feed: the middle of the real-time
+    indicative quote when it's fresh and tight, else the 15-minute-delayed last trade. {} without Alpaca keys."""
+    key, sec = os.environ.get("ALPACA_KEY"), os.environ.get("ALPACA_SECRET")
+    if not (key and sec):
+        return {}
+    import urllib.parse
+    url = "https://data.alpaca.markets/v2/stocks/snapshots?" + urllib.parse.urlencode(
+        {"symbols": ",".join(sorted(set(tickers))), "feed": "overnight"})
+    d = json.loads(ratekeeper.fetch(url, {"APCA-API-KEY-ID": key, "APCA-API-SECRET-KEY": sec, "Accept": "application/json"}, timeout=20))
+    d = d.get("snapshots", d) if isinstance(d, dict) else {}
+
+    def age(ts):
+        try:
+            return time.time() - dt.datetime.fromisoformat(str(ts)[:19]).replace(tzinfo=dt.timezone.utc).timestamp()
+        except Exception:
+            return 1e9
+    out = {}
+    for t, sn in (d or {}).items():
+        if not isinstance(sn, dict):
+            continue
+        q, tr = sn.get("latestQuote") or {}, sn.get("latestTrade") or {}
+        bp, ap = float(q.get("bp") or 0), float(q.get("ap") or 0)
+        if bp > 0 and ap >= bp and (ap - bp) / ((ap + bp) / 2) < 0.04 and age(q.get("t")) < 1800:
+            out[t] = round((ap + bp) / 2, 4)
+        elif tr.get("p") and age(tr.get("t")) < 3600:
+            out[t] = float(tr["p"])
+    return out
+
+
+def radar_live(st, desk, data, today, now):
+    """Nov 29, Faudel: "When one of our stocks moves and nothing explains it, the Radar Scout looks it up right away, any time
+    prices are moving." Pre-market, the session and after hours (4:00-20:00 ET) on trading days, and the overnight session
+    (8 PM-4 AM ET, Sunday night to Friday 4 AM, before each trading day). Every 5 minutes in the session (today's prices are
+    already here), every 10 minutes otherwise. Normally 3 look-ups a day; on a busy day up to 10, paid for only from what the
+    radar's monthly budget can spare (ledger.allowance)."""
+    rc = CFG.get("radar") or {}
+    lc = rc.get("live") or {}
+    if not rc.get("enabled") or not lc.get("enabled", True) or "SPY" not in data:
+        return
+    t_ = now.time()
+    trade_day = (now + dt.timedelta(days=1)).date() if t_ >= dt.time(20, 0) else now.date()
+    if trade_day.weekday() >= 5 or market.is_holiday(trade_day):
+        return
+    if dt.time(4, 0) <= t_ < dt.time(20, 0) and trade_day == now.date():
+        session = "regular" if market.market_open() else ("pre-market" if t_ < dt.time(9, 30) else "after hours")
+    elif (t_ >= dt.time(20, 0) or t_ < dt.time(4, 0)) and lc.get("overnight", True):
+        session = "overnight"
+    else:
+        return
+    every = 300 if session == "regular" else 600
+    if time.time() - st.get("radar_live_at", 0) < every:
+        return
+    st["radar_live_at"] = time.time()
+    ext = None
+    if session != "regular":
+        try:
+            ext = _overnight_prices(list(T) + ["SPY"]) if session == "overnight" else _ext_prices(list(T) + ["SPY"])
+        except Exception as e:
+            print("radar live prices", session, e)
+            st["overnight_health" if session == "overnight" else "ext_price_health"] = {"at": now.strftime("%Y-%m-%d %H:%M"), "error": str(e)[:160]}
+            return
+        if session == "overnight":
+            st["overnight_health"] = {"at": now.strftime("%Y-%m-%d %H:%M"), "priced": sorted(ext), "missing": sorted(set(T) - set(ext))}
+        if "SPY" not in ext:
+            return
+    cap = ledger.allowance(CFG, st, "radar", lc.get("max_per_day", 3), lc.get("max_per_day_big", 10), today=trade_day)
+    lines = radar.live(st, desk, data, ext, now, list(T), {**rc, "_topics": (CFG.get("news_sources") or {}).get("topics", {}), "_cap_today": cap},
+                       session, sessions_after=sessions_after, research_queue=st.setdefault("research_queue", []))
+    for l in lines:
+        notify("Radar: unexplained move", l[:240], tags="satellite", who="radar")
+
+
+def overnight_pack(st, now):
+    """Everything important that came in while the market was shut (since the last close), for the 7:00 check-in and the
+    9:00 meeting: stories rated 6+, moves the radar looked up before the bell, and any source that's down."""
+    d = now.date()
+    last = d - dt.timedelta(days=1)
+    while last.weekday() >= 5 or market.is_holiday(last):
+        last -= dt.timedelta(days=1)
+    since = dt.datetime.combine(last, dt.time(16, 0), tzinfo=now.tzinfo).timestamp()
+    items = [f for f in st.get("news_feed", []) if (f.get("materiality") or 0) >= 6 and float(f.get("ts") or 0) >= since]
+    items.sort(key=lambda f: (-(f.get("materiality") or 0), -float(f.get("ts") or 0)))
+    fmt = lambda ts: dt.datetime.fromtimestamp(float(ts), now.tzinfo).strftime("%a %H:%M")
+    stories = [{"ticker": f["ticker"], "title": f["title"][:160], "source": str(f.get("source", ""))[:40], "materiality": f.get("materiality"),
+                "direction": f.get("direction"), "why": str(f.get("why") or "")[:160], "published": fmt(f["ts"]),
+                "reached_us_after_min": max(0, round((f["seen"] - float(f["ts"])) / 60)) if f.get("seen") and f["seen"] >= float(f["ts"]) - 600 else None}
+               for f in items[:12]]
+    spots = [{k: x.get(k) for k in ("tickers", "ticker", "vs_spy_pct", "status", "cause", "session", "live_at")}
+             for x in (st.get("news_radar") or {}).get("spots", []) if x.get("date") == str(d) and x.get("session") == "pre-market"]
+    down = {h: f"{v['status']} ({v['last_error']})" for h, v in ratekeeper.problems().items()}
+    return {"since": f"{last:%a %b %d} 16:00 ET", "stories": stories, "pre_market_blind_spots": spots, "sources_down": down}
+
+
+def news_tick(st, desk, ex):
+    """Between full cycles at night and on weekends (every minute): the news fast lane, the slow lane every 5 minutes, the
+    collector every 15 and the social listener every 15, scored and handled exactly as in the day."""
+    now = market.now_et()
+    today = now.date()
+    _safe(st, "social_listen", social_listen, st, today, now)
+    _safe(st, "intel_tick", intel_tick, st, today)  # (your posts don't wait for this: the loop checks the inbox every minute)
+    _safe(st, "handle_news", handle_news, st, desk, ex, LAST.get("data") or {}, st.get("last_prices") or {}, today, st.get("brakes") or {})
+    if LAST.get("data"):  # the overnight session (8 PM-4 AM) and pre-market: the live radar keeps its own 10-minute pace
+        _safe(st, "radar_live", radar_live, st, desk, LAST["data"], today, now)
+
+
+def keep_records(st, today, now):
+    """The vault (vault.py): compress yesterday's raw file and save the day's numbers once a day; the live source table; a
+    warning when the AI's web searches fail (the Radar Scout and the PM's fact checks depend on them)."""
+    wh = st.get("web_search_health") or {}
+    last = wh.get("last") or {}
+    if (last.get("errors") and not last.get("searches_ok")) or (wh.get("refused") and str(wh["refused"].get("at", ""))[:10] == str(today)):
+        why = ", ".join(f"{k} x{v}" for k, v in (last.get("errors") or {}).items()) or str((wh.get("refused") or {}).get("error", ""))[:160]
+        notify_once(st, f"websearch:{today}", "AI web searches are failing",
+                    f"The Radar Scout and the PM's fact checks can't search the web ({why}). If the message mentions it being "
+                    "disabled, web search has to be switched on for the API account in the Claude Console (organization settings); "
+                    "until then blind spots stay 'cause not found'.")
+    try:  # keep the VM free: GCP's free tier allows 1 GB a month of data out (saves to GitHub, AI prompts, requests)
+        tx = 0
+        for line in open("/proc/net/dev").read().splitlines()[2:]:
+            name, rest = line.split(":", 1)
+            if name.strip() != "lo":
+                tx += int(rest.split()[8])
+        e = st.setdefault("egress", {})
+        month = now.strftime("%Y-%m")
+        if e.get("month") != month:
+            e.update(month=month, bytes=0)
+        if e.get("last_tx") is not None:
+            e["bytes"] = e.get("bytes", 0) + max(0, tx - e["last_tx"] if tx >= e["last_tx"] else tx)  # a reboot resets the counter
+            e["since"] = e.get("since") or now.strftime("%Y-%m-%d %H:%M")
+        e["last_tx"] = tx
+        import calendar as _cal
+        days_in = _cal.monthrange(now.year, now.month)[1]
+        tracked_days = max(0.25, (now - dt.datetime.fromisoformat(e["since"]).replace(tzinfo=now.tzinfo)).total_seconds() / 86400) if e.get("since") else 0
+        if tracked_days >= 1:
+            e["mb"] = round(e["bytes"] / 1e6, 1)
+            e["projected_month_mb"] = round(e["bytes"] / 1e6 / tracked_days * days_in)
+            if e["projected_month_mb"] > 900 and tracked_days >= 3:
+                notify_once(st, "egress", "VM data out heading past the free 1 GB",
+                            f"At this pace the VM sends about {e['projected_month_mb']} MB this month; Google's free tier covers 1 GB, "
+                            "about 12 cents per extra GB after that. Biggest senders: GitHub saves and AI prompts.")
+    except Exception as ex_:
+        print("egress meter", ex_)
+    try:
+        lf = os.path.join(ROOT, "data", "options_full", "_last.json")
+        if os.path.exists(lf):
+            st["options_full"] = json.load(open(lf))
+    except Exception:
+        pass
+    if time.time() - st.get("source_health_at", 0) >= 300:
+        st["source_health_at"] = time.time()
+        st["source_health"] = {"at": now.strftime("%Y-%m-%d %H:%M"), "sites": dict(list(ratekeeper.view().items())[:60])}
+    done = vault.roll()
+    if done:
+        print("vault: compressed", done)
+    if not st["flags"].get(f"vault:{today}") and now.time() >= dt.time(20, 30):  # the day's numbers, after the evening jobs
+        st["flags"][f"vault:{today}"] = True
+        for k in ("uranium_price", "sput_view", "reactor_view", "jobs_view", "intel_view", "nowcast", "brief", "congress_view",
+                  "license_view", "deals_view", "stocktwits", "source_health", "intel_health"):
+            if st.get(k):
+                vault.snapshot(k, st[k])
+        if (st.get("social") or {}).get("pulse"):
+            vault.snapshot("social_pulse", st["social"]["pulse"])
+        st["vault_stats"] = vault.stats(7)
+
+
+def money_week(st, today, now):
+    """The money rule (ledger.py): alerts any time, the cost-vs-value report and the budget moves every Saturday."""
+    ledger.alerts(st, CFG, lambda title, body: notify(title, body, tags="moneybag", priority="high", who="gate"))
+    if now.weekday() != 5 or now.time() < dt.time(11, 0) or st["flags"].get(f"ledger:{today}"):
+        return
+    st["flags"][f"ledger:{today}"] = True
+    rep = ledger.report(st, CFG, today)
+    moves = ledger.rebalance(st, CFG, today)
+    st["ledger_report"] = rep
+    body = "\n".join(f"- {l}" for l in ledger.weekly_post(rep) + ([f"Budget moved: {m}" for m in moves] if moves else []))
+    feed.post("gate", "What our AI cost this month and what it brought in (the money rule: spend only where it pays):\n\n" + body,
+              [], kind="learn", art={"big": f"AI: ${rep['spent_usd']:.2f} this month", "sub": f"{rep['hurdle_pct_of_account']}% of the account. Cost vs value"})
 
 
 def announce_answers(st, today, now):
@@ -3299,6 +3557,16 @@ def handle_news(st, desk, ex, data, prices, today, brk_state):
         fresh += collector.handoff(st, ic.get("handoff_per_run", 5), ic.get("handoff_min_score", 4.5))
     except Exception as e:
         print("intel handoff failed", e)
+    now_ = market.now_et()
+    if not (now_.weekday() < 5 and not market.is_holiday(now_.date()) and dt.time(4, 0) <= now_.time() <= dt.time(20, 0)):
+        # nights and weekends: everything is collected (and saved) every minute, but the News Scout reads it in batches every
+        # 10 minutes: the same stories reach the team, for a fraction of the AI calls (the money rule)
+        pend = st.setdefault("news_pending", [])
+        pend += fresh
+        if not pend or time.time() - st.get("news_batch_at", 0) < (CFG.get("news_sources") or {}).get("night_batch_minutes", 10) * 60:
+            return
+        st["news_batch_at"] = time.time()
+        fresh, st["news_pending"] = pend[:40], pend[40:][-200:]
     if not fresh:
         return
     # same story from another outlet (or already in the feed this week) is dropped before anyone spends time on it
@@ -3319,10 +3587,17 @@ def handle_news(st, desk, ex, data, prices, today, brk_state):
         except Exception as e:
             notify_once(st, "agent_error", "Agent desk error", f"{e}"[:200] + " Rules keep running.")
     feed = st["news_feed"]
+    seen_at = int(time.time())
+    lat = st.setdefault("news_latency", [])
     for it in fresh:
         s = scored.get(it["id"], {})
-        feed.append({**{k: it[k] for k in ("ticker", "source", "title", "link", "ts")},
+        feed.append({**{k: it[k] for k in ("ticker", "source", "title", "link", "ts")}, "seen": seen_at,
                      **{k: s.get(k) for k in ("materiality", "novelty", "direction", "event_type", "why")}})
+        if (s.get("materiality") or 0) >= 6 and it.get("dated", True) and it.get("ts"):  # speed record: publication -> the team
+            lag = (seen_at - float(it["ts"])) / 60
+            if -10 <= lag <= 7 * 1440:
+                lat.append({"ticker": it["ticker"], "title": str(it.get("title", ""))[:140], "source": str(it.get("source", ""))[:60],
+                            "published": int(float(it["ts"])), "seen": seen_at, "lag_min": max(0, round(lag)), "materiality": s.get("materiality")})
         if (s.get("materiality") or 0) >= 6 and it["ticker"] in prices:
             memory.remember(st, {**it, **s}, prices[it["ticker"]])
             try:
@@ -3330,7 +3605,8 @@ def handle_news(st, desk, ex, data, prices, today, brk_state):
                                       materiality=s.get("materiality"), direction=s.get("direction"), price=prices[it["ticker"]])
             except Exception as e:
                 print("desk memory add failed", e)
-    del feed[:-250]
+    del lat[:-500]
+    del feed[:-400]
     try:
         radar.credit(st, fresh, scored, today)
     except Exception as e:
@@ -3622,12 +3898,13 @@ def team_review(st, desk, today, now):
 
 
 def social_listen(st, today, now):
-    """Social Listener (social.py): every 30 minutes in market hours, every 2 hours from 7 AM to 11 PM otherwise."""
+    """Social Listener (social.py): every 15 minutes, around the clock (Nov 29: every free source 24/7, as fast as it can
+    without getting blocked; the ratekeeper slows a site down only if it pushes back)."""
     cfg = CFG.get("social", {})
-    if not cfg.get("enabled", True) or not (7 <= now.hour <= 23):
+    if not cfg.get("enabled", True):
         return
     S = st.get("social") or {}
-    if time.time() - S.get("last_run", 0) < (1800 if market.market_open() else 7200):
+    if time.time() - S.get("last_run", 0) < cfg.get("every_minutes", 15) * 60:
         return
     names = sorted(set(T) | set(social.NAMES))
     rd = None
@@ -4476,6 +4753,7 @@ def cycle(st, desk, br, ex, force=()):
         if t not in prices and (st.get("last_prices") or {}).get(t):
             prices[t] = st["last_prices"][t]
     st["last_prices"], st["last_cycle"] = {t: round(prices[t], 2) for t in tick + extra if t in prices}, now.strftime("%Y-%m-%d %H:%M ET")
+    LAST["data"] = data
     try:  # last 30 daily closes per stock, for the trade hover cards on the page
         st["spark"] = {t: [[str(i.date()), round(float(c), 2)] for i, c in data[t].Close.dropna().tail(30).items()] for t in tick if t in data}
     except Exception as e:
@@ -4585,6 +4863,9 @@ def cycle(st, desk, br, ex, force=()):
         print("huddle failed", e)
     handle_owner_posts(st, desk, ex, data, prices, today, brk_state)
     handle_news(st, desk, ex, data, prices, today, brk_state)
+    _safe(st, "radar_live", radar_live, st, desk, data, today, now)
+    _safe(st, "keep_records", keep_records, st, today, now)
+    _safe(st, "money_week", money_week, st, today, now)
     trading_day = now.weekday() < 5 and not market.is_holiday(today)  # Thanksgiving, Christmas...: no close routine, no review
     if ((trading_day and dt.time(15, 40) <= market.cclock(now) <= dt.time(15, 58)) or "close" in force) \
             and st["flags"].get("close_done") != str(today):
@@ -4683,13 +4964,20 @@ def main():
             now = market.now_et()
             weekday = now.weekday() < 5
             active = weekday and dt.time(8, 0) <= now.time() <= dt.time(19, 0)  # every minute while it matters
-            # off-hours it still wakes: overnight news, your posts, the collector (every 10 min weeknights, 30 min weekends)
+            # off-hours: a full cycle every 10 min weeknights, 30 min weekends; in between, news every minute (news_tick) and your posts at once
             due = active or time.time() - last_cycle >= (600 if weekday else 1800)
             if not due:  # your posts never wait: check the inbox every minute, day or night, and run at once if you wrote
                 try:
                     due = any(m["id"] not in st.get("inbox_seen", []) for m in inbox.poll("2h"))
                 except Exception:
                     pass
+            if not due and not active and time.time() - st.get("news_tick_at", 0) >= CFG.get("night_news_seconds", 60):
+                st["news_tick_at"] = time.time()  # nights and weekends: news every minute between the full cycles
+                try:
+                    news_tick(st, desk, ex)
+                    save_state(st)
+                except Exception as e:
+                    traceback.print_exc()
             if due:
                 last_cycle = time.time()
                 try:

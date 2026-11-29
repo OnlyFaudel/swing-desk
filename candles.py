@@ -17,8 +17,32 @@ OUT = "data/candles15" if FREQ == 15 else f"data/candles{FREQ}"
 PROG = os.path.join(OUT, "_progress.json")
 COLS = ["t", "ts", "open", "high", "low", "close", "volume", "vwap"]
 LIST = ["CCJ", "NXE", "UEC", "DNN", "UUUU", "LEU", "BWXT", "CEG", "VST", "TLN", "OKLO", "SMR", "NNE", "SPY"]
-if FREQ != 15:  # finer candles are big: only the most-traded names (tight spreads, where day trading has a chance)
+SECTOR = list(LIST)
+if FREQ == 1:
+    # 1-minute prices (Nov 29 2026, Faudel: "start saving 1-minute prices for every stock on the practice field so the
+    # day-trading desk starts with months of history"). Every practice-field stock from today on, 4:00-20:00 ET, one file
+    # per trading day (data/candles1/YYYY/YYYY-MM-DD.csv.gz) so each day's save adds one small file instead of rewriting a
+    # month. The backfill adds the last 12 months for the sector list (Alpaca's free SIP history, 15+ minutes old).
+    import shadow
+    LIST = sorted(set(shadow.GROUP) | set(SECTOR))
+    COLS = ["t", "ts", "open", "high", "low", "close", "volume", "vwap", "trades"]
+elif FREQ != 15:  # finer candles are big: only the most-traded names (tight spreads, where day trading has a chance)
     LIST = ["CCJ", "VST", "CEG", "BWXT", "LEU", "OKLO", "SPY"]
+
+
+def to1(df, t):
+    """Alpaca minute bars as they come, 4:00-20:00 ET (pre-market, session, after hours)."""
+    if df is None or df.empty or "ts" not in df:
+        return pd.DataFrame(columns=COLS)
+    tt = df.ts.dt.time
+    df = df[(tt >= dt.time(4, 0)) & (tt < dt.time(20, 0))].copy()
+    if df.empty:
+        return pd.DataFrame(columns=COLS)
+    df["t"] = t
+    df["ts"] = df.ts.dt.strftime("%Y-%m-%d %H:%M")
+    df["vwap"] = df["vwap"].round(4) if "vwap" in df else None
+    df["trades"] = df["trade_count"] if "trade_count" in df else None
+    return df[COLS]
 
 
 def to15(df, t):
@@ -46,6 +70,21 @@ def _write(frames):
     if new.empty:
         return
     os.makedirs(OUT, exist_ok=True)
+    if FREQ == 1:  # one file per trading day
+        for day, part in new.groupby(new.ts.str[:10]):
+            d = os.path.join(OUT, day[:4])
+            os.makedirs(d, exist_ok=True)
+            p = os.path.join(d, f"{day}.csv.gz")
+            old = pd.read_csv(p) if os.path.exists(p) else pd.DataFrame(columns=COLS)
+            allr = pd.concat([x for x in (old, part) if len(x)]).drop_duplicates(["t", "ts"], keep="last").sort_values(["ts", "t"])
+            for c in ("open", "high", "low", "close", "vwap"):  # one number format, so the same rows always give the same text
+                allr[c] = pd.to_numeric(allr[c], errors="coerce").round(4)
+            for c in ("volume", "trades"):
+                allr[c] = pd.to_numeric(allr[c], errors="coerce").round().astype("Int64")
+            # mtime 0: the same rows give the same bytes, so re-saving an unchanged day is not a new file for git
+            allr[COLS].to_csv(p + ".tmp", index=False, compression={"method": "gzip", "mtime": 0})
+            os.replace(p + ".tmp", p)
+        return
     for month, part in new.groupby(new.ts.str[:7]):
         p = os.path.join(OUT, f"{month}.csv.gz")
         old = pd.read_csv(p) if os.path.exists(p) else pd.DataFrame(columns=COLS)
@@ -80,7 +119,7 @@ def pull(tickers, start, end, resume=True):
                             df = intraday._bars(cl, t, y, y2, feed)
                         else:
                             raise
-                    frames.append(to15(df, t))
+                    frames.append(to1(df, t) if FREQ == 1 else to15(df, t))
                     break
                 except Exception as e:
                     err = repr(e)[:200]
@@ -90,7 +129,7 @@ def pull(tickers, start, end, resume=True):
                     time.sleep(5 * (attempt + 1))
             y = y2
             time.sleep(0.35)
-            if len(frames) >= 12:  # write every ~2 years so memory stays small on the e2-micro
+            if len(frames) >= (1 if FREQ == 1 else 12):  # write every ~2 years (every chunk for 1-minute bars) to keep memory small
                 _write(frames); frames = []
         _write(frames)
         if resume:
@@ -100,6 +139,41 @@ def pull(tickers, start, end, resume=True):
     if resume:
         prog["_complete"] = all((prog.get(t) or {}).get("done") for t in tickers)
         json.dump(prog, open(PROG + ".tmp", "w")); os.replace(PROG + ".tmp", PROG)
+
+
+def backfill1(tickers, start, end):
+    """1-minute backfill a week at a time, all tickers per week, so each day's file is written once, complete."""
+    cl = intraday._client()
+    prog = _prog()
+    y = dt.datetime.fromisoformat(prog["next"]) if prog.get("next") else start
+    feed = prog.get("feed", "sip")
+    while y < end:
+        y2 = min(end, y + dt.timedelta(days=7))
+        frames = []
+        for t in tickers:
+            for attempt in range(3):
+                try:
+                    try:
+                        df = intraday._bars(cl, t, y, y2, feed)
+                    except Exception as e:
+                        if feed == "sip" and ("subscription" in str(e).lower() or "403" in str(e) or "forbidden" in str(e).lower()):
+                            feed = "iex"
+                            df = intraday._bars(cl, t, y, y2, feed)
+                        else:
+                            raise
+                    frames.append(to1(df, t))
+                    break
+                except Exception as e:
+                    print("candles1", t, y, repr(e)[:160], flush=True)
+                    time.sleep(5 * (attempt + 1))
+            time.sleep(0.3)
+        _write(frames)
+        prog.update(next=y2.isoformat(), feed=feed)
+        json.dump(prog, open(PROG + ".tmp", "w")); os.replace(PROG + ".tmp", PROG)
+        print("candles1 backfill through", y2.date(), flush=True)
+        y = y2
+    prog["_complete"] = True
+    json.dump(prog, open(PROG + ".tmp", "w")); os.replace(PROG + ".tmp", PROG)
 
 
 def _locked():
@@ -121,7 +195,11 @@ if __name__ == "__main__":
         sys.exit(0)
     now = dt.datetime.now(dt.timezone.utc)
     end = (now - dt.timedelta(minutes=20)).replace(second=0, microsecond=0)  # SIP history needs to be 15+ min old
-    if mode == "backfill":
+    if mode == "backfill" and FREQ == 1:  # 12 months of 1-minute history for the sector list
+        backfill1(SECTOR, end - dt.timedelta(days=366), end)
+    elif FREQ == 1:  # the daily top-up: the last 5 days for the whole practice field (a skipped day is caught up)
+        pull(LIST, end - dt.timedelta(days=5), end, resume=False)
+    elif mode == "backfill":
         pull(LIST, dt.datetime(2016, 1, 1, tzinfo=dt.timezone.utc), end, resume=True)
     else:
         pull(LIST, end - dt.timedelta(days=4), end, resume=False)
