@@ -37,11 +37,21 @@
   },
   {
    "topic": "Insider sales in general",
-   "answer": "Officer open-market sales in our names carry no predictive weight (129 cases, -0.16% vs basket over 20 days). Insider BUYS are rare here (11 in 2 years in our 14 names).",
-   "source": "research/trial_ledger.json: night_round_10_2026_11_25, insider_buys",
-   "verdict": "Officer open-market SALES in our names predict nothing (129 cases); insider BUYS are rare here and worth flagging.",
+   "answer": "Officer/director open-market SALES do not predict drops. 2024-26 (yfinance): 129 officer sales, next 20 days -0.16% vs basket (t -0.1). 2008-2026 re-check on the SEC's official Form 4 data sets (85-stock universe, act the day after filing, vs SPY over 20 days): 3+ insiders selling within 30 days: +0.48% (t 2.2, n 1,107) in 2008-18 and +0.40% (t 1.1, n 905) in 2019-26; $5M+ sold within 30 days: +0.41% (t 1.6, n 843) / +0.87% (t 2.4, n 863). Stocks did slightly BETTER than the S&P after heavy insider selling; they fell vs the S&P only 47-53% of the time. Most sales in our names are 10b5-1 plans or tax sales on vesting (e.g. TLN Nov 2026: 19 of 22 sales on plans; OKLO: 30 of 43). Insider BUYS: see the fact 'Buying after insider purchases' (also no edge).",
+   "source": "research/round66_insider_sells_check.py; research/insider_trades_edgar.csv.gz; trial_ledger night_round_10_2026_11_25",
+   "verdict": "Insider SELLING, even heavy or clustered, does not predict drops in our names (2008-2026, both eras); don't sell or skip a buy because insiders sold.",
    "status": "context",
-   "tickers": []
+   "tickers": [],
+   "roles": [
+    "whale",
+    "pm",
+    "strategist",
+    "risk",
+    "researcher",
+    "investigator",
+    "scout",
+    "questioner"
+   ]
   },
   {
    "topic": "News and filings that do NOT predict our stocks",
@@ -596,6 +606,72 @@
     "engineer"
    ],
    "source": "research/round65_entry_timing.py"
+  },
+  {
+   "topic": "Buying after insider purchases (Form 4 open-market buys, clusters, CEO buys), tested 2008-2026",
+   "answer": "Built from the SEC's official Insider Transactions Data Sets (every Form 4, 2006-2026 Q3) for our 85-stock universe (research/insider_trades_edgar.csv.gz). Only officers/directors, buys >= $10k, entry at the close of the first trading day AFTER the filing date (no look-ahead), 0.20% cost, vs SPY, t clustered by entry day, one event per stock per 20 days. Results (2008-18 | 2019-26, next 20 days vs SPY): any buy >= $10k +0.67% (t 0.9, n 462) | +1.02% (t 1.2, n 309), win rate 47% | 46%, median -0.2% | -0.7%; any buy >= $50k -0.29% | +0.84%; CEO/CFO/President buy >= $100k -0.93% | -0.66% (60 days -2.5% | -0.7%); cluster of 2+ insiders in 30 days +1.00% (t 0.7, n 132) | +1.12% (t 0.9, n 95), win 43% | 46%; cluster of 3+ insiders +1.53% (t 0.9, n 56) | +3.75% (t 1.7, n 37), 60 days -2.0% | +13.0%: recent-only and flips sign at 60 days; $250k+ bought in 30 days -0.51% | +0.38%. Insider buys into a 20%+ 60-day fall: +4.52% (t 1.0, n 65) | +5.97% (t 1.4, n 44), win 46% | 43%, but ANY 20%+ 60-day fall in the same stocks already returns +0.91% | +3.40% (t 4.1, n 898) with no insider at all, so the insider adds ~2-4 points of pure noise (t ~1) on top of the buy-weakness pattern the live rules already trade. Averages are lifted by a few huge winners; most insider buys are followed by underperformance (win rate below 50% in every variant). 8 variants tried. In our 10 core names insider buys are rare (2008-2026, >= $10k: VST 79, LEU 72, UEC 66, UUUU 34, TLN 12, BWXT 10, CEG 1); CCJ, NXE and DNN insiders report in Canada (SEDI), not on SEC Form 4, so EDGAR never shows them.",
+   "source": "research/round66_insider_edgar.py, research/round66_insider_buys_test.py (SEC data sets https://www.sec.gov/data-research/sec-markets-data/insider-transactions-data-sets)",
+   "verdict": "Insider buying (single, big, CEO, or clusters of 2-3+ insiders) does NOT reliably predict our stocks; don't buy, size up, or hold longer because insiders bought.",
+   "status": "rejected",
+   "tickers": [],
+   "roles": [
+    "whale",
+    "pm",
+    "strategist",
+    "risk",
+    "researcher",
+    "investigator",
+    "scout",
+    "questioner",
+    "level",
+    "exec"
+   ]
+  },
+  {
+   "topic": "URG: CFO and VP Finance bought shares Nov 11 2026",
+   "answer": "SEC Form 4s filed Nov 12 2026 after the close (5:10-5:12 pm ET): CFO Roger L. Smith bought 30,000 shares at $0.651 (~$20k) and VP Finance Jade Walle bought 164,178 at $0.67 (~$110k) on Nov 11; Walle also bought ~172k shares Sep 11-24 at $1.14-1.29. Not 10b5-1 plans. URG has since fallen to $0.49 (Nov 27 close), -64% over 60 days. Our 2008-2026 test of insider buys after a 20%+ fall found no edge beyond the fall itself (win rate 43-46%), so this is not a reason to buy. Also seen (Sep-Nov 2026): ASPI director-level buys of 23k shares at ~$2.70 (Sep 28-30), stock now $1.43. No open-market insider buys in our other US-filing names (UEC, UUUU, LEU, BWXT, CEG, VST, TLN, OKLO, SMR, NNE) since mid-September.",
+   "source": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001375205&type=4 ; research/round66_insider_buys_test.py",
+   "verdict": "URG executives bought at $0.65-0.67 on Nov 11 and the stock kept falling to $0.49; insider buys after big falls don't predict a rebound, so treat as context only.",
+   "status": "context",
+   "tickers": [
+    "URG",
+    "ASPI"
+   ],
+   "roles": [
+    "whale",
+    "pm",
+    "strategist",
+    "risk",
+    "researcher",
+    "investigator",
+    "scout",
+    "questioner"
+   ],
+   "expires": "2027-01-31"
+  },
+  {
+   "topic": "Who owns 5%+ of our speculative names (Schedule 13G filings for Sep 30 2026, filed Oct-Nov 2026)",
+   "answer": "Schedule 13G/13G-A filings Oct 19 - Nov 16 2026 (holdings as of Sep 30): OKLO: Global X (URA ETF) 5.08%, Jane Street 5.1%. SMR: Global X 5.61%, VanEck 6.8%, Vanguard 5.25%. LTBR: Global X 6.13%. NNE: VanEck 5.7%. LEU: BlackRock 12.8%, State Street 7.4%, VanEck 6.7%. UEC: T. Rowe Price 14.4%. VST: Fidelity 3.6% (cut below 5%). GEV: Fidelity 5.5%. NRG: Fidelity 4.4%, Franklin 7.4%. EXC: Capital World 5.7%. Meaning: the thematic ETFs (Global X URA, VanEck NLR) now own 5-7% each of OKLO, SMR, LTBR, NNE, LEU, so ETF inflows/outflows move these names together; a 13G is a passive filing and is not a buy signal. No new activist 13D in our names. (ASPI's only 13D in the period is ASPI itself reporting a 15.1% stake in ENDRA Life Sciences.)",
+   "source": "SEC EDGAR submissions API (data.sec.gov/submissions) for each ticker, Schedule 13G primary_doc.xml",
+   "verdict": "Thematic nuclear ETFs (Global X, VanEck) each hold 5-7% of OKLO, SMR, LTBR, NNE and LEU, so these names trade as one ETF-driven group; 13G filings themselves are not signals.",
+   "status": "context",
+   "tickers": [
+    "OKLO",
+    "SMR",
+    "LTBR",
+    "NNE",
+    "LEU",
+    "UEC",
+    "VST"
+   ],
+   "roles": [
+    "whale",
+    "risk",
+    "pm",
+    "strategist",
+    "researcher"
+   ],
+   "expires": "2027-02-28"
   }
  ],
  "format": "Each fact: topic, answer (full evidence), verdict (one line), status (live | practice | rejected | context | event | ops), tickers, roles, optional expires (YYYY-MM-DD). factbook.py sends each agent the full answer only for the few facts relevant to what it is looking at, one line for the rest, and the rejected ideas as a do-not-propose list."
