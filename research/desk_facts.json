@@ -1393,6 +1393,38 @@
     "risk"
    ],
    "source": "https://documents.dps.ny.gov/public/Common/ViewDoc.aspx?DocRefId=%7B1049BC9E-0000-CF29-93DB-49DD042D9500%7D&DocTitle=Order+Approving+Zero-Emissions+Credit+2.0+Implementation+Plan+and+Making+Other+Findings ; https://www.harrisbeachmurtha.com/wp-content/uploads/2026/01/Extension-of-Nuclear-Power-Credit-Program.pdf ; https://www.nrc.gov/docs/ML2613/ML26135A004.pdf ; https://www.nrc.gov/about-nrc/news-releases/2026/nrc-finds-no-significant-environmental-impact-proposed-crane-clean-energy-center-restart ; https://infraday.com/2026/10/02/nrc-crane-clean-energy-center-restart-environmental-finding-2026/ ; https://www.nrc.gov/sites/default/files/cdn/doc-collection-news/2026/26-059.pdf ; https://www.morganlewis.com/blogs/upandatom/2026/01/with-a-new-chair-and-full-commission-nrc-enters-2026-poised-for-action"
+  },
+  {
+   "topic": "China ADRs as the second desk: do our crash-rebound rules work there? (Sector Scout round 82, 2026-11-29)",
+   "answer": "research/next_sector/round82_china_adrs.py (round 79 rule code, live exits, 0.2% costs, trades averaged per day, vs SPY / FXI / the other names) and round82_china_account.py (round64_darwin_sweep.py unchanged, live settings). Core basket BABA, PDD, JD, BIDU, NTES, TCOM, EDU, TAL, VIPS, HTHT, BILI, NIO, LI, XPEV, FUTU, BEKE (16 names, only 4 liquid with 2008 data: BIDU, NTES, TCOM, EDU): sharp drop vs the S&P +2.69 / +1.04 (signal close) and +2.72 / +0.72 (next close) in 2008-18 / 2019-26, t 2.1 / 1.8, but 2023-26 +0.5 / 0.0 and vs the other names -0.1 since 2019 (a group bounce); panic +1.12 / +0.88 and +0.67 / +0.44, t under 1.2. Check 1 passes. New names: 26 US-listed Chinese names not in the core (SOHU, MLCO, JOYY, ATHM, WB, MOMO, IQ, TME, YMM, ZTO, NOAH, QFIN, ...): panic +1.19 / +1.21 and +1.00 / +0.78 (passes); sharp +2.32 / +0.05 and +1.89 / +0.03 (about zero since 2019); 14 Hong Kong names lose on panic. Whole account ($1,000 from 2008; 2008-12 / 2013-18 / 2019-22 / 2023-26): live China desk (core + new names as related, tier-2 on) 13.7%/yr = 12.0 / 22.4 / 2.9 / 13.2; core only 18.7%/yr = 16.0 / 22.0 / 17.3 / 17.4; new names only as core 18.5%/yr = 14.9 / 22.5 / 15.2 / 18.4; parking only 15.3%/yr = 5.7 / 19.4 / 15.5 / 20.2; nuclear desk 24.8%/yr. No version beats parking in 2023-26. Daily correlation with the nuclear account 0.82-0.86 even though the two stock baskets correlate only 0.31-0.38; the part above parking correlates 0.52-0.59.",
+   "verdict": "China ADRs pass the screen and the new-names check (panic rule) but fail check 3: a China desk loses to plain parking in 2023-26 (and the live version badly in 2019-22), and its account still moves 0.82 with the nuclear desk's.",
+   "status": "rejected",
+   "tickers": [
+    "BABA",
+    "PDD",
+    "JD",
+    "BIDU",
+    "NTES",
+    "TCOM",
+    "EDU",
+    "TAL",
+    "VIPS",
+    "HTHT",
+    "BILI",
+    "NIO",
+    "LI",
+    "XPEV",
+    "FUTU",
+    "BEKE",
+    "FXI",
+    "KWEB"
+   ],
+   "roles": [
+    "strategist",
+    "questioner",
+    "investigator"
+   ],
+   "source": "research/next_sector/round82_china_adrs.py; research/next_sector/round82_china_account.py; research/next_sector/candidates.md"
   }
  ],
  "format": "Each fact: topic, answer (full evidence), verdict (one line), status (live | practice | rejected | context | event | ops), tickers, roles, optional expires (YYYY-MM-DD). factbook.py sends each agent the full answer only for the few facts relevant to what it is looking at, one line for the rest, and the rejected ideas as a do-not-propose list."
