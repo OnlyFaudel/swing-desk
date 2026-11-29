@@ -935,6 +935,62 @@
     "GEV",
     "PEG"
    ]
+  },
+  {
+   "topic": "Short interest and daily short-sale volume as trading signals (FINRA data: squeezes, crowded shorts, covering, short-volume ratio after sharp drops), tested 2026-11-29",
+   "answer": "Explorer round 73, FINRA official data. (1) Short interest (api.finra.org consolidatedShortInterest, twice-monthly, available only from 2017-12-29, so 2018-26 is ONE house era, split 2018-21 vs 2022-26): 40 names (nuclear 10, OKLO/SMR/NNE/LTBR/ASPI/URG, 21 related), report treated as public 8 sessions after settlement (FINRA publishes ~7 business days after), buy the next close, hold 10/20 sessions, minus SPY and minus same-date peers, 0.2% cost, averaged per report date. 88 variants (days to cover >=7 or top/bottom 20%, shorts +20% in one report, +40% over 6 weeks, -20% covering, shorts at a 1-year high, 'squeeze set-up' = 1-yr-high shorts plus stock +20% in 20d, crowded short on a faller). Nothing survives: best vs peers was shorts +40% over 6 weeks in nuclear+spec names, +2.3% over 20d, t 1.9 (2018-21 t 0.95), below the multiple-testing hurdle (~3.0). Shorts at a 1-year high FLIP: +4.2% vs peers (20d) in 2018-21, -2.0% in 2022-26; the squeeze set-up flips +11.5% vs -1.7%. Days to cover sorts nothing (+0.1 to +0.5%, t<1). (2) Daily short-sale volume (cdn.finra.org Reg SHO files, off-exchange volume, 2009-08 to 2026-11, both eras; most of this 'short volume' is market makers filling retail buys, not bearish bets): 5-day ratio vs its 60-day norm ranked over the stock's trailing year. High or low ratio alone: no edge vs peers (t<1.4 in the full list; the nuclear 10's 'low ratio' +0.8%/10d t 3.0 is 2019-26 only, 2009-18 +0.1%). A first pass said sharp drops (5d <= -15%) with a high ratio rebound +3.1%/5d better than peers (t 3.6, both eras), but that counted every overlapping day of the same crash. Re-tested as the live sharp_drop rule trades (one trade per stock at a time, +10% take profit, 10-session hold, 745 trades): high ratio +2.0%/trade vs low +1.1% vs mid +0.6%, high-minus-low +0.9%, t 0.75; with the lab's one-day lag high-minus-low is +0.45%, t 0.34, and the middle group is best. 2020 and single names don't change it. Total variants tried: 88 + 84 + 30 = 202. Scripts: research/round73_short_interest.py, round73_short_volume.py, round73_short_volume_check.py. Three famous activist short reports for context (not a test): SMR Iceberg 2023-10-19 -10.6% vs the S&P that day, SMR Hunterbrook 2024-07-29 -12.5%, OKLO Kerrisdale 2024-11-20 -3.9% then +100% over 60 sessions; the next 20-60 days went both ways.",
+   "source": "research/round73_short_interest.py ; research/round73_short_volume.py ; research/round73_short_volume_check.py ; https://api.finra.org/data/group/otcMarket/name/consolidatedShortInterest ; https://cdn.finra.org/equity/regsho/daily/",
+   "verdict": "Short interest (crowded shorts, squeeze set-ups, covering, days to cover) and daily short-volume ratios don't predict our stocks, and don't sort sharp-drop rebounds; don't avoid, chase or filter trades on them.",
+   "status": "rejected",
+   "tickers": [
+    "OKLO",
+    "SMR",
+    "NNE",
+    "LTBR",
+    "ASPI",
+    "UUUU",
+    "UEC",
+    "URG",
+    "LEU",
+    "TLN",
+    "NXE",
+    "DNN",
+    "CCJ"
+   ]
+  },
+  {
+   "topic": "Who is crowded short right now (FINRA short interest, settlement Nov 13 2026, published Nov 24) and when the next reports land",
+   "answer": "Short interest as % of float (FINRA settlement 2026-11-13; float from Yahoo): NNE 43.8% (16.2M shares, 7.6 days to cover), LEU 28.1% (6.1 days), OKLO 24.3% (40.5M, 3.1 days, at a 1-year high, +24% in 6 weeks), SMR 23.4% (94.6M, 2.9 days, +24% in 6 weeks), UUUU 22.7% (59.5M, 6.5 days, 1-year high), ASPI 22.1% (30.0M, 8.2 days), URG 20.0% (74.6M, 4.5 days, 1-year high, +25% in 6 weeks), UEC 14.4% (70.2M, 6.2 days, 1-year high), TLN 14.2% (4.8M, 3.5 days, 1-year high, +90% in 6 weeks), LTBR 12.9%, DNN 10.1%, NXE 8.3% (8.8 days, the highest days to cover on our list). Big names are lightly shorted: CCJ 2.2%, VST 2.9%, CEG 3.4% (+14% in the last report), BWXT 3.9%. URA's short interest is at a 1-year high (+47% in 6 weeks), so funds are hedging the theme with the ETF. CCJ, NXE, DNN figures are US positions only (FINRA), not Canadian. Tested (round 73, see the short-interest rejected fact): none of these levels or changes predicts direction, so this is context for reading big moves and headlines ('short squeeze' stories), not a signal; the volatility effect was not tested. Next FINRA publications: Dec 9 (Nov 30 settlement), Dec 24 (Dec 15 settlement), Jan 12 2027 (Dec 31 settlement).",
+   "source": "https://api.finra.org/data/group/otcMarket/name/consolidatedShortInterest ; https://www.finra.org/filing-reporting/short-interest/short-interest-reporting-due-dates",
+   "verdict": "Shorts are heaviest in NNE (44% of float), LEU, OKLO, SMR, UUUU, ASPI and URG (20-28%) and at 1-year highs in OKLO, UUUU, UEC, URG and TLN; context only, no direction signal; next update Dec 9.",
+   "status": "context",
+   "tickers": [
+    "NNE",
+    "LEU",
+    "OKLO",
+    "SMR",
+    "UUUU",
+    "ASPI",
+    "URG",
+    "UEC",
+    "TLN",
+    "LTBR",
+    "DNN",
+    "NXE",
+    "CCJ",
+    "CEG",
+    "VST",
+    "BWXT"
+   ],
+   "roles": [
+    "risk",
+    "pm",
+    "strategist",
+    "scout",
+    "questioner",
+    "researcher"
+   ],
+   "expires": "2026-12-24"
   }
  ],
  "format": "Each fact: topic, answer (full evidence), verdict (one line), status (live | practice | rejected | context | event | ops), tickers, roles, optional expires (YYYY-MM-DD). factbook.py sends each agent the full answer only for the few facts relevant to what it is looking at, one line for the rest, and the rejected ideas as a do-not-propose list."
