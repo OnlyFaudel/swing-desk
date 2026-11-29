@@ -47,7 +47,7 @@
   "materiality_to_convene_desk": 7,
   "desk_cooldown_minutes": 120,
   "budget_daily_usd": null,
-  "budget_monthly_usd": 10,
+  "budget_monthly_usd": 17,
   "poll_seconds": 120,
   "notify": {
     "trades": true,
@@ -638,8 +638,8 @@
     "gap_bank_pct": 5.0,
     "gap_bank_note": "Sell a panic-rebound stock right after the open when it opens 5%+ above yesterday's close; buy it back near the close unless the trade ends today. Research 2026-11-23: 2008-18 +0.8%->+3.2%/trade, 2019-26 unchanged. 0 turns it off."
   },
-  "budget_total_usd": 9.5,
-  "_budget_note": "budget_total_usd = all prepaid Claude credit ($5 + $5 added Nov 23 2026 = $10) minus a safety margin; monthly cap $10. When a cap is reached the agents go quiet and the rules keep trading. Raise both when credit is added.",
+  "budget_total_usd": 29.5,
+  "_budget_note": "budget_total_usd = all prepaid Claude credit ($5 + $5 added Nov 23 2026 + $20 added Nov 29 2026 = $30) minus a 50-cent safety margin; monthly cap $17 (the money rule, approved Nov 29). When a cap is reached the agents go quiet and the rules keep trading. Raise both when credit is added.",
   "auto_trade": {
     "enabled": true,
     "size_pct": 10,
@@ -925,7 +925,9 @@
   },
   "night_news_seconds": 60,
   "research_budget": {
-    "approved": false,
+    "approved": true,
+    "approved_on": "2026-11-29",
+    "approved_note": "Faudel typed 'approve $17' on Sun Nov 29 2026, 6:29 PM ET, and added $20 of credit.",
     "monthly_usd": 17,
     "caps": {
       "team": 11.0,
@@ -961,6 +963,6 @@
         "sweep"
       ]
     },
-    "note": "The money rule (ledger.py). PROPOSED, waiting for Faudel's OK: $17 a month for all AI (about 1.6% of a $1,040 account, the bar our trading has to clear to pay for it). Until approved the older limits stand (budget_monthly_usd, and budget_total_usd = the prepaid credit). Once approved: each part pauses alone at its cap, the total is never exceeded, and every Saturday up to 10% of the total moves from parts that cost more than their scored calls bring (10+ calls of evidence) to parts that pay, inside the floors and ceilings. Value = what following the part's scored calls with 10% of the account would have made. Nothing new that costs money is switched on without his OK."
+    "note": "The money rule (ledger.py). APPROVED by Faudel Nov 29 2026: $17 a month for all AI (about 1.6% of a $1,040 account, the bar our trading has to clear to pay for it). budget_total_usd (the prepaid credit) still stops everything before the balance hits zero. Each part pauses alone at its cap, the total is never exceeded, and every Saturday up to 10% of the total moves from parts that cost more than their scored calls bring (10+ calls of evidence) to parts that pay, inside the floors and ceilings. Value = what following the part's scored calls with 10% of the account would have made. Nothing new that costs money is switched on without his OK."
   }
 }
