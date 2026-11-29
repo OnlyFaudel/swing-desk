@@ -299,6 +299,43 @@ returned, then a pop on Oct 19)
 [Motley Fool, Oct 19](https://www.fool.com/investing/2026/10/19/why-cleveland-cliffs-stock-popped-today/)): a policy-driven
 boom-and-bust group, as the "like ours" traits ask, but one that moves with the market and with our own account.
 
+## Fertilizers and potash (Sector Scout, round 79, 2026-11-29)
+
+Script: research/next_sector/round79_fertilizers.py (round-77 rule code, live exits, 0.2% costs, trades averaged per day,
+vs SPY / the MOO agribusiness ETF (no pure fertilizer ETF covers 2008-26) / the other basket names). 84 combinations.
+Survivorship: Potash Corp and Agrium (merged into Nutrien in 2018; Yahoo has no POT/AGU history, so NTR starts 2018),
+Terra Industries, Terra Nitrogen, Rentech Nitrogen, OCI Partners and the PhosAgro/Uralkali ADRs are gone; SQM is left out
+as a lithium company now (round 76).
+
+| Basket (names / with 2008 data / liquid most of 2008-12) | Sharp vs S&P, signal close: 08-18 / 19-26 | Sharp, next close: 08-18 / 19-26 | Panic vs S&P, signal close: 08-18 / 19-26 | Panic, next close: 08-18 / 19-26 |
+|---|---|---|---|---|
+| US-tradable producers: MOS, CF, NTR, IPI, ICL, UAN, LXU (7 / 5 / 3) | **-0.10 / -0.27** | +1.02 / **-0.02** | +0.76 / **-0.80** | +0.69 / **-1.20** |
+| Big three MOS, CF, NTR (3 / 2 / 2) | +1.03 / **-0.47** | +1.79 / +0.67 (t 1.1) | +0.72 / **-0.41** | +0.65 / **-0.87** |
+| Small/mid IPI, UAN, LXU, ICL (4 / 3 / 1) | **-0.91** / +1.03 | +0.72 / +0.38 | +0.66 / **-1.00** | +0.25 / **-1.25** |
+| Broad ag inputs, the 7 + FMC, AVD, SMG, CVI, ASIX, ANDE (13 / 10 / 6; diagnostic) | -0.68 / -0.20 | -0.21 / -1.10 | +0.13 / -1.49 | +0.01 / -1.91 |
+| NEW (A): FMC, AVD, SMG, CVI, ASIX, ANDE, CTVA, BG (8 / 6 / 4) | -0.21 / -0.42 | -0.28 / -1.74 | -0.30 / -2.64 | -0.56 / -2.89 |
+| NEW (B): Yara, K+S, OCI, Chambal, Coromandel, GSFC, RCF, SABIC Agri-Nutrients, Dyno Nobel, Sinofert, Qinghai Salt Lake, Yuntianhua, Hualu Hengsheng (13 / 11 / 2; local currency, not on Alpaca) | -1.17 / +5.56 (11 days) | +1.76 / +6.21 | -1.62 / -1.23 | -0.84 / -4.57 |
+
+Producers vs the other basket names: sharp +1.53 / -0.04 (signal close), panic +0.57 / +0.01; vs MOO about zero. Group
+share of a crash 0.57 (big three 0.72). The group itself (MOO down 10%+ in 5 sessions, then 10 sessions): 13 signals,
++0.91% / +1.28% vs the S&P, 2 of them since 2019. Daily correlation of the producer basket with our nuclear core: 0.45
+(2010-18), 0.41 (2019-26).
+
+**Verdict: rejected at check 1 (the screen).** No rule beats the S&P in both eras at both entries on any producer basket:
+on the main basket the sharp-drop rule loses in both eras at the signal close (-0.10 / -0.27) and the panic rule loses in
+2019-26 at both entries (-0.80 / -1.20). The one cell that is positive at the next close in both eras (big three, sharp,
++1.79 / +0.67, t 1.1) loses at the live signal-close entry in 2019-26 and rests on MOS and CF (42 trades); vs the other
+names it is negative. Whatever edge exists is in 2008-12 and has gone since. Checks 2-4 were not needed, but the new names
+point the same way: the US ag-input names lose in every cell and the foreign producers' positive sharp-drop cells are
+11-18 signal days on Yara and K+S. It also misses the "like ours" traits: big, profitable, mostly institutional companies
+(MOS, CF, NTR) plus three small names, only 3 liquid with 2008 history, and crashes that are 57-72% the group's (a
+fertilizer crash is a crop-price or gas-price move, not hype unwinding). Context: in 2026 US fertilizer prices moved
+sharply in opposite directions by product (urea +9%, UAN28 -11% in early October;
+[Fertilizer Daily, Oct 5 2026](https://www.fertilizerdaily.com/20261005-u-s-fertilizer-prices-split-sharply-as-urea-jumps-9-and-uan28-falls-11/md/)),
+and farm groups told the Senate Agriculture Committee that fertilizer costs squeeze growers
+([Senate Agriculture testimony, May 12 2026](https://www.agriculture.senate.gov/download/05/12/2026/testimony_kubik_05122026pdf)):
+a commodity cycle, not a theme that retail buys back after crashes.
+
 ## Where this leaves the search (after rounds 66-71: 19 baskets)
 
 Every sector so far either (a) beats the S&P only because the whole group bounces (precious metals, rare earths,
@@ -324,3 +361,4 @@ remaining candidates that are both niche and testable are few; the alternative i
    Hydrogen and fuel cells done (round 75, Sector Scout): rejected at the screen.
    Lithium on its own done (round 76, Sector Scout): rejected at the new-names check.
    Steel done (round 77, Sector Scout): passes checks 1-3, rejected at check 4 (account correlation 0.90 with nuclear).
+   Fertilizers and potash done (round 79, Sector Scout): rejected at the screen (no rule positive in both eras at both entries).
