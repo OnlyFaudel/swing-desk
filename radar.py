@@ -18,9 +18,10 @@ VST about 16% in November, because its only Vistra search was "Vistra nuclear".
 5. Web sweep (AI + 3 web searches, about 4 cents each): once an hour in market hours, a web search for anything big on our
    stocks and their drivers that the feeds missed. Off until there is credit for it (config radar.web_sweep.enabled).
 6. Live (Nov 29, Faudel: "When one of our stocks moves and nothing explains it, the Radar Scout looks it up right away, any
-   time prices are moving"): from 4:00 to 20:00 ET on trading days, a big move against the S&P since the last close
-   (pre-market, in the session or after hours) that nothing in our news explains after 5 minutes is looked up at once,
-   at most 3 times a day (config radar.live), instead of waiting for the evening review.
+   time prices are moving"): around the clock on trading days, pre-market, in the session, after hours and overnight
+   (8 PM-4 AM ET, Blue Ocean ATS, prices from Alpaca's free overnight feed), a big move against the S&P since the last
+   close that nothing in our news explains after 5 minutes (15 overnight) is looked up at once: 3 a day normally, up to
+   10 on a busy day when the radar's monthly budget can spare it (ledger.allowance), never more.
 7. Speed: every important headline (6+) records how long it took from publication to reaching the team (st
    ["news_latency"]); the Radar Scout dates the causes it finds, so a blind spot's delay is measured too. latency()
    summarises it by source for the weekly post and the page.
@@ -458,7 +459,7 @@ def daily(st, desk, data, today, tickers, cfg, sessions_after=None, research_que
     decided = darwin(st, today, cfg.get("trial_days", 21), cfg.get("stale_days", 60))
     backfill = not r.get("backfilled")
     days = cfg.get("backfill_days", 20) if backfill else 1
-    cap = cfg.get("max_investigations_backfill", 5) if backfill else cfg.get("max_investigations_per_day", 3)
+    cap = cfg.get("max_investigations_backfill", 5) if backfill else cfg.get("_cap_today", cfg.get("max_investigations_per_day", 3))
     r["backfilled"] = str(today)
     known = _known(r)
     live_today = {t for x in r["spots"] if x.get("session") and x["date"] == str(today) for t in (x.get("tickers") or [x["ticker"]])}
@@ -507,7 +508,7 @@ def live(st, desk, data, ext, now, tickers, cfg, session, sessions_after=None, r
     if L.get("day") != str(today):
         L.clear(); L.update(day=str(today), seen={}, done=0)
     lc = cfg.get("live") or {}
-    cap = lc.get("max_per_day", 3)
+    cap = cfg.get("_cap_today", lc.get("max_per_day", 3))  # run.py raises it on busy days, inside the radar's monthly budget
     known = _known(r)
     handled = {t for x in r["spots"] if x["date"] == str(today) for t in (x.get("tickers") or [x["ticker"]])}
     spots = live_spots(data, ext, tickers, today, session, cfg.get("move_pct", 6.0))
@@ -527,7 +528,8 @@ def live(st, desk, data, ext, now, tickers, cfg, session, sessions_after=None, r
         if not first:
             L["seen"][key] = time.time()
             continue
-        if time.time() - first < lc.get("grace_minutes", 5) * 60:
+        grace = lc.get("overnight_grace_minutes", 15) if session == "overnight" else lc.get("grace_minutes", 5)
+        if time.time() - first < grace * 60:  # overnight news is scored in 10-minute batches: give it time to land
             continue
         if L["done"] >= cap or not getattr(desk, "available", False):
             if not L.get(f"capped:{key}"):

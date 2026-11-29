@@ -5,7 +5,8 @@ What it does each pass (every ~15 minutes, day and night; every request goes thr
 or not, is saved to the vault by vault.py):
   1. Local news by PLACE: the mines, mills, plants, reactors and countries in the nuclear fuel chain (Google News
      searches pinned to each place, so small local papers like northeastNOW or County 17 show up).
-  2. Regional and official feeds: CBC Saskatchewan, World Nuclear News, the Federal Register, NRC event reports,
+  2. Regional and official feeds: CBC Saskatchewan, World Nuclear News, the Federal Register, NRC event reports, SEC
+     full-text search (other companies' filings that name ours, their plants or mines),
      Reddit (only if you add Reddit API keys), and GDELT, the free worldwide news index (every outlet it sees, in
      every country, updated every 15 minutes) for our companies, nuclear fuel and data-center power.
   3. Rules, no AI: which stocks it touches, tags (disruption, regulation, contract, financing, politics, jobs, price,
@@ -196,6 +197,56 @@ GDELT = [
 ]
 
 
+# SEC full-text search (efts.sec.gov, free, no key): OTHER companies' filings that name ours, their plants or their mines.
+# A customer's 8-K, a partner's 10-Q, a fund's 13D, a lender's prospectus: our own filings already come every minute through
+# the fast lane, so a hit is kept only if someone else filed or co-filed it. Phrases are specific on purpose ("Susquehanna"
+# alone would match a trading firm's filings).
+EFTS_UA = "SwingDesk personal research swingdesk.bot@gmail.com"
+EFTS = [
+    ("Cameco", ["CCJ"]), ("Cigar Lake", ["CCJ"]), ("McArthur River", ["CCJ"]), ("Westinghouse Electric", ["CCJ"]),
+    ("NexGen Energy", ["NXE"]), ("Rook I", ["NXE"]), ("Denison Mines", ["DNN"]), ("Wheeler River", ["DNN"]),
+    ("Uranium Energy Corp", ["UEC"]), ("Energy Fuels", ["UUUU"]), ("White Mesa", ["UUUU"]),
+    ("Centrus Energy", ["LEU"]), ("Piketon", ["LEU"]), ("HALEU", ["LEU", "CCJ"]),
+    ("BWX Technologies", ["BWXT"]), ("Constellation Energy", ["CEG"]), ("Crane Clean Energy Center", ["CEG"]),
+    ("Vistra", ["VST"]), ("Comanche Peak", ["VST"]), ("Talen Energy", ["TLN"]), ("Susquehanna Steam Electric", ["TLN"]),
+]
+
+
+def _efts(phrase, days=3, own_ciks=()):
+    """Filings in the last `days` that contain the exact phrase: [] on trouble, None while the SEC asks us to wait."""
+    end = dt.date.today()
+    url = "https://efts.sec.gov/LATEST/search-index?" + urllib.parse.urlencode(
+        {"q": f'"{phrase}"', "dateRange": "custom", "startdt": str(end - dt.timedelta(days=days)), "enddt": str(end)})
+    try:
+        d = json.loads(ratekeeper.fetch(url, {"User-Agent": EFTS_UA, "Accept": "application/json"}, timeout=20))
+    except ratekeeper.Cooling:
+        return None
+    except Exception as e:
+        print("sec full-text", phrase, type(e).__name__, str(e)[:80])
+        return []
+    own = {str(int(c)) for c in own_ciks if str(c).strip().isdigit()}
+    out = []
+    for h in ((d.get("hits") or {}).get("hits") or [])[:40]:
+        src = h.get("_source") or {}
+        ciks = [str(int(c)) for c in (src.get("ciks") or []) if str(c).strip().isdigit()]
+        if not ciks or set(ciks) <= own:
+            continue  # only our own company filed it: the fast lane has it already
+        adsh = str(src.get("adsh") or "")
+        fname = str(h.get("_id") or "").split(":", 1)[-1]
+        who = [n for n in (src.get("display_names") or []) if n]
+        form = src.get("form") or ((src.get("root_forms") or [""])[0])
+        try:
+            ts = calendar.timegm(time.strptime(str(src.get("file_date") or ""), "%Y-%m-%d")) + 12 * 3600
+        except Exception:
+            ts = int(time.time())
+        filer = next((n for n, c in zip(who, src.get("ciks") or []) if str(int(c)) not in own), who[0] if who else "")
+        out.append({"title": _clean(f"{filer.split('  (')[0]} {form} mentions {phrase}", 220),
+                    "summary": _clean(f"{form} filed {src.get('file_date')} by {', '.join(who)[:240]}. {src.get('file_description') or ''}"),
+                    "link": f"https://www.sec.gov/Archives/edgar/data/{ciks[0]}/{adsh.replace('-', '')}/{fname}" if adsh and fname else "",
+                    "ts": ts, "form": form, "filers": who[:4]})
+    return out
+
+
 def _gdelt(q, minutes=60, n=250):
     """Articles GDELT saw in the last `minutes` for one query: [] on trouble, None while GDELT asks us to wait."""
     url = "https://api.gdeltproject.org/api/v2/doc/doc?" + urllib.parse.urlencode(
@@ -329,6 +380,17 @@ def collect(cfg, max_age_days=4):
                 continue
             raw.append({"title": title, "outlet": name, "summary": summ, "link": e.get("link"), "ts": _ts(e), "place": name, "base": []})
         vault.save("intel", name, keep_all)
+    own = [c for c in (cfg.get("sec_cik") or {}).values() if c]
+    for phrase, tk in EFTS:  # other companies' SEC filings that name ours (customers, partners, holders, lenders)
+        if not any(t in cfg["tickers"] for t in tk):
+            continue
+        hits = _efts(phrase, own_ciks=own)
+        health[f"SEC full-text: {phrase}"] = None if hits is None else len(hits)
+        if hits:
+            vault.save("filing", f"SEC full-text: {phrase}", [dict(h, tk=tk) for h in hits])
+            raw += [{"title": h["title"], "outlet": "SEC full-text search", "summary": h["summary"], "link": h["link"], "ts": h["ts"],
+                     "place": f"SEC full-text: {phrase}", "base": [t for t in tk if t in cfg["tickers"]]} for h in hits]
+        time.sleep(0.25)
     for i, (name, q) in enumerate(GDELT):  # the world's news, every outlet GDELT sees; only items routed to our stocks are kept here
         if i:
             time.sleep(5.5)
