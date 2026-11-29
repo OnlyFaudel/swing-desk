@@ -1129,6 +1129,30 @@
     "investigator"
    ],
    "source": "research/next_sector/round75_hydrogen.py; research/next_sector/candidates.md; https://247wallst.com/investing/2026/08/26/plug-power-sinks-5-bloom-and-fuelcell-slip-is-the-hydrogen-trade-narrowing-to-one-name/"
+  },
+  {
+   "topic": "Lithium on its own as the second desk: do our crash-rebound rules work there? (Sector Scout round 76, 2026-11-29)",
+   "answer": "research/next_sector/round76_lithium.py, same rule code as rounds 70/75 (live exits: sharp = down 15%+ in 5 sessions, sell at a +10% close or after 10; panic = S&P -2% and stock -3% and 15%+ under its 20-day high, +10% or 6), 0.2% costs, trades averaged per day, vs SPY, vs LIT (from 2010) and vs the other basket names. US-tradable basket (ALB, SQM, LAR, SGML, SLI, LAC, ATLX, ELVR, IONR; FMC left out as an ag-chemicals company): sharp at the signal close +1.33% (t 1.3), 2008-18 +0.60 (18 signal days, ALB and SQM only), 2019-26 +1.45; at the next close +2.24 / +0.19. Panic +1.04 / +0.93 at the signal close but +1.06 / -1.28 at the next close. So the screen passes only on the letter (sharp rule, every t <= 1.3, 2008-18 resting on 2 names). New names fail: Chinese lithium A-shares (Ganfeng, Tianqi, Chengxin, Yahua, Sinomine, Yongxing; CNY vs SPY, rough) sharp -4.18 / +0.00 (signal close) and -4.11 / -2.09 (next close) in 2008-18 / 2019-26; Australian miners (PLS, MIN, IGO, LTR, CXO) +3.32 / +0.51 and +3.50 / +1.62, but on 11 2008-18 signal days from companies that were not yet lithium businesses; all 11 new names together -2.30 / +0.29 and -2.21 / -0.00. Group crash (LIT -10% in 5 sessions, 10 sessions): 13 signals, -1.61% / -0.71% vs the S&P. Only 2 US-tradable lithium names have liquid 2008-12 data. US basket correlates 0.22 (2010-18) and 0.38 (2019-26) with our nuclear core. 72 combinations; account simulator not run (stopped at check 2). Survivorship: Livent, Arcadium, Piedmont, old Lithium Americas, Orocobre/Allkem are gone. Context: lithium stocks fell in autumn 2026 on fears of a 2027 supply glut (LIT 33% under its May high on Nov 6).",
+   "verdict": "Lithium fails the new-names check: the sharp-drop screen passes only barely on ALB/SQM-driven 2008-18 data, and the same rule loses on Chinese lithium producers (-4% per trade in 2008-18); only 2 liquid US-tradable names have 2008 history.",
+   "status": "rejected",
+   "tickers": [
+    "ALB",
+    "SQM",
+    "LAR",
+    "SGML",
+    "SLI",
+    "LAC",
+    "ATLX",
+    "ELVR",
+    "IONR",
+    "LIT"
+   ],
+   "roles": [
+    "strategist",
+    "questioner",
+    "investigator"
+   ],
+   "source": "research/next_sector/round76_lithium.py; research/next_sector/candidates.md; https://www.riotimesonline.com/lithium-markets-latam-friday-november-6-2026/"
   }
  ],
  "format": "Each fact: topic, answer (full evidence), verdict (one line), status (live | practice | rejected | context | event | ops), tickers, roles, optional expires (YYYY-MM-DD). factbook.py sends each agent the full answer only for the few facts relevant to what it is looking at, one line for the rest, and the rejected ideas as a do-not-propose list."
