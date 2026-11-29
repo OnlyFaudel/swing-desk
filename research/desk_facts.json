@@ -579,6 +579,23 @@
    "status": "live",
    "tickers": [],
    "source": "research/round64_darwin_sweep.py; darwin.py; research/signals_registry.json (live_rules)"
+  },
+  {
+   "topic": "Does buying at ~3:30-3:40 PM (live) instead of at the close (backtests) change the rules' results? (tested 2026-11-29)",
+   "answer": "Signals rebuilt at 15:30 prices, no look-ahead, collected minute summaries 2016-2026 (research/round65_entry_timing.py). Average move from 15:30 to the close on each rule's buy days, per day: panic days -0.02% (2016-20) and +0.21% (2021-26, the only one near significance); sharp-drop days -0.04% and +0.07%; comeback days +0.16% and +0.09%; all days about 0.00%. Nothing holds in both eras, so the backtests' close fills are a fair stand-in for the live 3:30-3:58 PM entries and the Darwin scoreboard's yardsticks need no timing adjustment. No change to entry times. 5 measurements.",
+   "verdict": "Buying at 3:30-3:40 PM instead of the close makes no consistent difference (all within +-0.2%); backtest fills are fair, no change.",
+   "status": "context",
+   "tickers": [],
+   "roles": [
+    "pm",
+    "risk",
+    "exec",
+    "researcher",
+    "strategist",
+    "review",
+    "engineer"
+   ],
+   "source": "research/round65_entry_timing.py"
   }
  ],
  "format": "Each fact: topic, answer (full evidence), verdict (one line), status (live | practice | rejected | context | event | ops), tickers, roles, optional expires (YYYY-MM-DD). factbook.py sends each agent the full answer only for the few facts relevant to what it is looking at, one line for the rest, and the rejected ideas as a do-not-propose list."
