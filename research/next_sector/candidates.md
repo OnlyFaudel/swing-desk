@@ -243,6 +243,62 @@ is written by an automated newsroom), after a late-2025 rally on Ganfeng's 30% d
 ([Seeking Alpha, Nov 17 2025](https://seekingalpha.com/news/4522957-lithium-prices-surge-to-highest-in-more-than-a-year-after-ganfeng-ceos-bullish-outlook)).
 A boom-and-bust commodity group, but with too few listed names and too little history for this machine.
 
+## Steel (Sector Scout, round 77, 2026-11-29)
+
+Scripts: research/next_sector/round77_steel.py (round-70/75/76 rule code, live exits, 0.2% costs, trades averaged per day,
+vs SPY / the SLX steel ETF / the other basket names; 72 combinations) and research/next_sector/round77_steel_account.py
+(the whole-account simulator, research/round64_darwin_sweep.py unchanged, live settings WIDE=1 RES=0.1 SLOTSWAP=sharp
+GMIN=0.06 MUT=psize=0.75, same substitution method as round 67; 6 runs). Survivorship: US Steel (bought by Nippon Steel),
+AK Steel (Cliffs), Schnitzer/Radius, Haynes, Universal Stainless and Mechel are gone; Yahoo had no Olympic Steel (ZEUS)
+history; Worthington is left out (WOR became a building-products company in the 2023 split; its steel arm WS is a new name).
+
+| Basket (names / with 2008 data / liquid most of 2008-12) | Sharp vs S&P, signal close: 08-18 / 19-26 | Sharp, next close: 08-18 / 19-26 | Panic vs S&P, signal close: all (t) / 08-18 / 19-26 | Panic, next close: all (t) / 08-18 / 19-26 |
+|---|---|---|---|---|
+| US-tradable: CLF, NUE, STLD, CMC, MT, TX, GGB, SID, PKX, TS, RS (11 / 11 / 11) | +0.02 / +0.55 | +1.22 / +0.89 | +1.13 (1.8) / +1.62 / +0.29 | +1.23 (2.0) / +1.81 / +0.23 |
+| Steelmakers only, no TS/RS (9 / 9 / 9) | -0.26 / +0.91 | +0.96 / +1.29 | +1.49 (2.3) / +1.90 / +0.80 | +1.35 (2.1) / +1.77 / +0.64 |
+| Small/mid high-beta: CLF, SID, GGB, CMC, TX (5 / 5 / 5) | -1.21 / +1.26 | +1.14 / +1.45 | +1.18 (1.4) / +1.75 / +0.10 | +0.68 (0.8) / +1.04 / -0.00 |
+| NEW (A): ASTL, WS, MTUS, FRD, NWPX, ATI, CRS, SIM (8 / 5 / 2) | +1.25 / +0.80 | +2.10 / -0.54 | +0.34 (0.4) / +0.49 / +0.09 | +0.13 (0.2) / +0.32 / -0.23 |
+| NEW (B): Nippon, JFE, Kobe, Tata, JSW, SAIL, Baosteel, voestalpine, Salzgitter, thyssenkrupp, SSAB, BlueScope (12 / 12 / 2; local currency, not on Alpaca) | -0.26 / -0.01 | +0.82 / -1.27 | -0.06 (-0.1) / -0.01 / -0.20 | +0.58 (0.6) / +0.68 / +0.26 |
+| NEW, A + B together (20) | +0.64 / +0.56 | +1.47 / -0.79 | +0.54 (0.7) / +0.38 / +0.90 | +0.24 (0.3) / +0.27 / +0.19 |
+
+Panic vs SLX (US basket): +0.72 / +0.68 (signal close), +0.78 / +0.73 (next close); vs the other basket names +0.39 / +0.55.
+Group share of a crash 0.63. The group itself (SLX down 10%+ in 5 sessions, then 10 sessions): 42 signals, +0.01% vs the S&P
+(2019-26 -1.06%). Daily correlation of the US basket with our nuclear core: 0.50 (2010-18), 0.49 (2019-26).
+
+Whole account ($1,000 from 2008, %/yr; 2008-12 / 2013-18 / 2019-22 / 2023-26; worst drop):
+
+| Account | %/yr | Four stretches | Worst | Daily corr with nuclear account |
+|---|---|---|---|---|
+| Nuclear desk, live | 24.8 | 12.3 / 19.8 / 34.2 / 39.9 | -39.1% | 1 |
+| **Steel desk, live (11 core + 8 new names as related, tier-2 on)** | 21.0 | 13.7 / 20.4 / 21.3 / 30.4 | -39.7% | **0.90** (08-18 0.93, 19-26 0.86) |
+| Steel, 11 core only | 19.3 | 11.8 / **19.0** / 22.6 / 25.3 | -41.2% | 0.90 |
+| Steel, 8 new names only as core (no hindsight) | 20.9 | 11.8 / 20.8 / 25.9 / 26.9 | -40.5% | 0.89 |
+| Steel, live but no tier-2 list | 17.9 | 6.6 / 22.0 / 17.8 / 26.0 | -41.0% | 0.87 |
+| Parking only | 15.3 | 5.7 / 19.4 / 15.5 / 20.2 | -37.5% | 0.79 |
+| 50/50 nuclear + steel live | 23.1 | 13.0 / 20.1 / 27.9 / 36.1 | -37.1% | |
+
+**Verdict: rejected at check 4 (its own bet).** Steel is the first sector to get through checks 1-3. Check 1: the panic
+rule beats the S&P in both eras at both entries (US basket +1.62 / +0.29 at the signal close, +1.81 / +0.23 at the next
+close; t about 2), with 11 liquid names that have 2008 history, the first basket that meets that trait; the 2019-26 edge is
+thin and 2023-26 is negative (-0.3 / -0.9). The sharp-drop rule is about zero at the signal close in 2008-18. Check 2 passes
+only on the letter: the 20 new names together are positive in all four cells (+0.38 / +0.90 and +0.27 / +0.19, t under 1),
+but the US-listed new names lose at the next close in 2019-26 (-0.23) and the foreign steelmakers lose at the signal close.
+Check 3 passes: the live steel desk beats parking in all four stretches (by 8.0, 1.0, 5.8 and 10.2 points), and so does the
+no-hindsight version that uses only the new names as its core; the core-only version misses 2013-18 by 0.4. Check 4 fails
+clearly: the steel account's daily returns correlate 0.90 with the nuclear account's (bar: under 0.6), so the 50/50 blend
+earns less than the nuclear desk alone (23.1 vs 24.8%/yr) with a slightly smaller worst drop (-37.1 vs -39.1%). It is the
+same desk twice. Part of that is structural: both accounts park in SSO and share the tier-2 list (parking alone correlates
+0.79 with the nuclear account and 0.85 with steel), but even the part of each account's return above parking correlates
+0.70 (0.80 in 2008-18, 0.59 in 2019-26). Note for Faudel: precious metals (0.80), grid (0.89) and steel (0.90) all fail
+check 4 the same way, so with shared SSO parking the 0.6 bar may be out of reach for ANY second desk of this machine;
+the question may need to be whether the excess-over-parking returns, not the whole accounts, are a separate bet.
+Context: in autumn 2026 steel stocks traded on tariff headlines (Cliffs -9% on Sep 28 and -4% on Oct 15 as tariff doubt
+returned, then a pop on Oct 19)
+([24/7 Wall St, Sep 28](https://247wallst.com/investing/2026/09/28/cleveland-cliffs-sinks-9-as-selloff-outruns-steel-group-nucor-and-steel-dynamics-pull-back/),
+[24/7 Wall St, Oct 15](https://247wallst.com/investing/2026/10/15/cleveland-cliffs-drops-4-as-tariff-doubt-returns-nucor-and-steel-dynamics-slip/),
+[Motley Fool, Oct 19](https://www.fool.com/investing/2026/10/19/why-cleveland-cliffs-stock-popped-today/)): a policy-driven
+boom-and-bust group, as the "like ours" traits ask, but one that moves with the market and with our own account.
+
 ## Where this leaves the search (after rounds 66-71: 19 baskets)
 
 Every sector so far either (a) beats the S&P only because the whole group bounces (precious metals, rare earths,
@@ -267,3 +323,4 @@ remaining candidates that are both niche and testable are few; the alternative i
    and the "like ours" traits to test first). Cancer vaccines / mRNA / oncology done (round 68): rejected.
    Hydrogen and fuel cells done (round 75, Sector Scout): rejected at the screen.
    Lithium on its own done (round 76, Sector Scout): rejected at the new-names check.
+   Steel done (round 77, Sector Scout): passes checks 1-3, rejected at check 4 (account correlation 0.90 with nuclear).
