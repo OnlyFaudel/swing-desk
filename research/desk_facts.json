@@ -1241,6 +1241,28 @@
     "whale"
    ],
    "expires": "2027-03-31"
+  },
+  {
+   "topic": "Fertilizers and potash as the second desk: do our crash-rebound rules work there? (Sector Scout round 79, 2026-11-29)",
+   "answer": "research/next_sector/round79_fertilizers.py, same rule code as rounds 70-77 (live exits: sharp = down 15%+ in 5 sessions, sell at a +10% close or after 10; panic = S&P -2% and stock -3% and 15%+ under its 20-day high, +10% or 6), 0.2% costs, trades averaged per day, vs SPY, vs MOO and vs the other basket names. US-tradable producers MOS, CF, NTR, IPI, ICL, UAN, LXU (5 with 2008 data, 3 liquid in 2008-12): sharp vs the S&P -0.10 / -0.27 (signal close) and +1.02 / -0.02 (next close) in 2008-18 / 2019-26; panic +0.76 / -0.80 and +0.69 / -1.20. Big three (MOS, CF, NTR): sharp +1.03 / -0.47 and +1.79 / +0.67 (t 1.1); panic negative in 2019-26 at both entries. Small/mid (IPI, UAN, LXU, ICL): sharp -0.91 in 2008-18 at the signal close; panic about -1 in 2019-26. No producer basket has a rule positive in both eras at both entries. New names point the same way: US ag inputs (FMC, AVD, SMG, CVI, ASIX, ANDE, CTVA, BG) lose in every cell; foreign producers (Yara, K+S, OCI, Indian, Saudi, Chinese makers) positive only on 11-18 sharp-drop days. vs MOO about zero; group share of a crash 0.57 (big three 0.72). Producer basket correlates 0.45 / 0.41 with our nuclear core. 84 combinations; checks 2-4 not needed. Survivorship: Potash Corp and Agrium (no Yahoo history; NTR starts 2018), Terra, Terra Nitrogen, PhosAgro/Uralkali ADRs are gone.",
+   "verdict": "Fertilizers fail the screen: the sharp-drop rule loses in both eras at the live entry and the panic rule loses since 2019; only 3 liquid names with 2008 history, and the group is large institutional producers, not a hyped retail theme.",
+   "status": "rejected",
+   "tickers": [
+    "MOS",
+    "CF",
+    "NTR",
+    "IPI",
+    "ICL",
+    "UAN",
+    "LXU",
+    "MOO"
+   ],
+   "roles": [
+    "strategist",
+    "questioner",
+    "investigator"
+   ],
+   "source": "research/next_sector/round79_fertilizers.py; research/next_sector/candidates.md; https://www.fertilizerdaily.com/20261005-u-s-fertilizer-prices-split-sharply-as-urea-jumps-9-and-uan28-falls-11/md/"
   }
  ],
  "format": "Each fact: topic, answer (full evidence), verdict (one line), status (live | practice | rejected | context | event | ops), tickers, roles, optional expires (YYYY-MM-DD). factbook.py sends each agent the full answer only for the few facts relevant to what it is looking at, one line for the rest, and the rejected ideas as a do-not-propose list."
