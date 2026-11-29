@@ -49,3 +49,22 @@ Rotation: 1 insiders/holders -> 2 government/regulators -> 3 people -> 4 idea la
   Burke, TLN), hyperscaler nuclear deals in Oct-Nov 2026 (Google-CEG 11-unit uprates Oct 6, Amazon-CEG Calvert Cliffs Oct 1,
   Amazon/AEP/X-energy Indiana Oct 19, Meta-Oklo Ohio), Sprott SPUT issuance and Kazatomprom 2027 guidance. Also re-check: did
   the House pass the permitting bill; any Sec.232 critical-minerals agreement or uranium price floor.
+
+## 2026-11-29 ~17:00 UTC, thread 3 (people)
+- Test (official EDGAR): every 8-K Item 5.02 for 68 US filers in our universe 2008-2026 (2,991 filings; 171 CEO exits, 103 CFO
+  exits classified from the text; acceptance time = public moment). Scripts: round74_exec_changes.py (download/classify, cache in
+  scratchpad) and round74_exec_changes_test.py (stock vs SPY, 0.2% cost). CEO exit, 20 sessions after: -2.35% (t -3.2) in 2008-18
+  but +1.15% in 2019-26; abrupt, planned, CFO and interim slices all flip or fade. 8 variants. REJECTED fact added.
+- People news: Kazatomprom lost half its management board Nov 23-26 (production chief detained by KNB, commercial chief removed,
+  procurement chief resigned). KAP.L -9.9% Nov 25 then fully back; our miners rose that day. 2026 guidance unchanged; 2027 guidance
+  ~Feb 1 (acid-plant delay, tax 9% -> 12.4%). SPUT 16% below NAV, not buying. Event fact (expires 2027-02-28).
+- Q3 2026 management remarks (verified OKLO 10-Q "2028-2029" first powerhouse; LEU 8-K: FY27 DOE budget leaves ~$0.8B HALEU
+  backlog unfunded): power names raising guidance/signing deals; speculative names selling shares while timelines slip. Context fact.
+- People calendar fact (NNE Nov 30, SMR UBS/B.Riley, NXE Dec 16 first concrete, TLN CEO Jan 1, KAP ~Feb 1, Q4 mid/late Feb).
+  Federal calendar fact updated: House had not voted the permitting bill as of Nov 28.
+- No new hyperscaler nuclear deals found after Oct 6 (Google-CEG) beyond Meta via Oklo-Centrus fuel (Nov 13) and TLN's unnamed
+  750 MW capacity deal (Nov 11). Earlier power_deal_events test already covers deal-day behaviour.
+- Next run: thread 4 (idea lab). Candidate from threads 1-3 not yet tested: "funding window" = speculative name (OKLO, SMR, NNE,
+  LTBR, LEU) files an ATM/prospectus supplement (424B5, S-3ASR) or announces an offering -> 20-day return vs SPY, using EDGAR
+  acceptance times (the share-issuance fact only tested yearly share counts, not filing-dated offerings). Run it inside
+  round64_darwin_sweep.py before calling anything a win. Also: Dec 3 PUC vote outcome (Decision-makers routine owns it).
