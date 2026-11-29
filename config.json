@@ -200,7 +200,8 @@
   "owner_posts": {
     "enabled": true,
     "max_per_day": 8,
-    "note": "Owner posts arrive on ntfy topic <NTFY_TOPIC>-inbox. They make the team scan now; they never bypass the support/stop rules."
+    "web_searches": 3,
+    "note": "Owner posts arrive on ntfy topic <NTFY_TOPIC>-inbox. A post about buys, setups or levels makes the team rescan; any other question goes straight to the team, and the PM may run up to web_searches live web searches to check current facts (about a cent each plus reading). They never bypass the support/stop rules."
   },
   "news_sources": {
     "industry": [
@@ -251,7 +252,9 @@
         "Constellation Energy nuclear",
         "nuclear plant restart",
         "nuclear power data center deal",
-        "NRC license renewal"
+        "NRC license renewal",
+        "data center moratorium",
+        "PJM capacity auction"
       ],
       "NXE": [
         "\"NexGen Energy\""
@@ -269,10 +272,16 @@
         "\"BWX Technologies\""
       ],
       "VST": [
-        "Vistra nuclear"
+        "Vistra",
+        "Vistra nuclear",
+        "Texas data center moratorium",
+        "ERCOT data centers",
+        "\"Public Utility Commission of Texas\" data center"
       ],
       "TLN": [
-        "\"Talen Energy\""
+        "\"Talen Energy\"",
+        "PJM capacity auction",
+        "Susquehanna data center"
       ]
     },
     "keywords": {
@@ -313,7 +322,11 @@
         "nuclear fleet",
         "license renewal",
         "data center power",
-        "power purchase agreement"
+        "power purchase agreement",
+        "pjm",
+        "capacity auction",
+        "data center moratorium",
+        "data-center moratorium"
       ],
       "NXE": [
         "nexgen",
@@ -345,11 +358,26 @@
       ],
       "VST": [
         "vistra",
-        "comanche peak"
+        "comanche peak",
+        "ercot",
+        "texas data center",
+        "texas grid",
+        "texas power",
+        "data center moratorium",
+        "data-center moratorium",
+        "data center pause",
+        "hinojosa",
+        "large load",
+        "public utility commission of texas",
+        "texas puc"
       ],
       "TLN": [
         "talen",
-        "susquehanna"
+        "susquehanna",
+        "pjm",
+        "capacity auction",
+        "data center moratorium",
+        "data-center moratorium"
       ]
     },
     "max_items_per_run": 60,
@@ -368,10 +396,32 @@
     "fast_industry": [
       "Cameco press releases"
     ],
-    "slow_lane_minutes": 10
+    "slow_lane_minutes": 10,
+    "_coverage_note_2026_11_29": "Widened after the bot missed the Texas data-center moratorium story (Nov 3-7): VST used to search only 'Vistra nuclear'. VST/TLN/CEG now also watch data-center politics, ERCOT/Texas PUC and PJM."
   },
   "hawk": {
-    "stream_extra": ["SPY", "OKLO", "SMR", "NNE", "LTBR", "GEV", "NRG", "NVDA", "AMD", "MU", "AVGO", "TSM", "VRT", "ETN", "PWR", "MSFT", "META", "GOOGL", "AMZN", "ORCL"],
+    "stream_extra": [
+      "SPY",
+      "OKLO",
+      "SMR",
+      "NNE",
+      "LTBR",
+      "GEV",
+      "NRG",
+      "NVDA",
+      "AMD",
+      "MU",
+      "AVGO",
+      "TSM",
+      "VRT",
+      "ETN",
+      "PWR",
+      "MSFT",
+      "META",
+      "GOOGL",
+      "AMZN",
+      "ORCL"
+    ],
     "stream_max": 30,
     "enabled": true,
     "stream_prices": true,
@@ -545,7 +595,9 @@
   },
   "team_book": {
     "enabled": true,
-    "session_times": ["14:00"],
+    "session_times": [
+      "14:00"
+    ],
     "max_picks": 2,
     "max_total_pct": 25,
     "live": false,
@@ -568,7 +620,12 @@
     "_note": "Practice book: real put prices, no money. Bearish triggers proven by research only (offerings first)."
   },
   "sharp_drop": {
-    "swap": {"enabled": true, "gain_pct": 6, "max_per_day": 1, "note": "Research 2026-11-25 (swap_for_better_trade, research/round58): when all sharp-drop slots are full and a fresh 15% drop appears, sell the open sharp-drop lot up 6%+ and buy the new one. Whole stack 2008-26: 17.8%/yr vs 17.3% (2008-18), 33.3% vs 32.0% (2019-26), 27 swaps; +5% and +7% also better; never swap panic lots (worse)."},
+    "swap": {
+      "enabled": true,
+      "gain_pct": 6,
+      "max_per_day": 1,
+      "note": "Research 2026-11-25 (swap_for_better_trade, research/round58): when all sharp-drop slots are full and a fresh 15% drop appears, sell the open sharp-drop lot up 6%+ and buy the new one. Whole stack 2008-26: 17.8%/yr vs 17.3% (2008-18), 33.3% vs 32.0% (2019-26), 27 swaps; +5% and +7% also better; never swap panic lots (worse)."
+    },
     "enabled": true,
     "drop_pct": 15,
     "take_profit_pct": 10,
@@ -766,5 +823,21 @@
     "limit_buffer_pct": 0.3,
     "note": "Research 2026-11-25 (after_hours_bank): held rule trade 3%+ above the 4 PM close after hours on real volume -> after-hours sale, buy back at 9:31-9:45: +2.61%/+1.90% vs holding (2016-18/2019-26) after 1% cost.",
     "off_note": "Switched off 2026-11-25 02:05: without earnings nights it earned +2.66% (2016-23, n 251) but only +0.13% (2024-26, n 57, t 0.2): the edge is gone recently. Night Watch keeps scoring after-hours jumps live (ah_watch); turn back on only if that record shows the fade again."
+  },
+  "radar": {
+    "enabled": true,
+    "move_pct": 6,
+    "max_investigations_per_day": 3,
+    "max_investigations_backfill": 5,
+    "backfill_days": 20,
+    "trial_days": 21,
+    "stale_days": 60,
+    "web_sweep": {
+      "enabled": false,
+      "every_minutes": 60,
+      "searches": 3,
+      "note": "An hourly web search in market hours for anything big the feeds missed. About 4 cents a sweep (3 web searches at $0.01 plus reading), 7 a trading day: about $5-6 a month. Turn on when API credit is added."
+    },
+    "note": "radar.py: every weekday evening, a big move our news didn't explain (a blind spot) is looked up on the web by the Radar Scout (about 4 cents, at most 3 a day), which teaches the news radar new searches (trial 21 days, kept with 2+ material headlines, retired otherwise). Every material news call is scored 3 sessions later vs the S&P and the record goes back to the News Scout."
   }
 }

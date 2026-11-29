@@ -50,6 +50,7 @@ PEOPLE = {
     "researcher": ("Research Lead", "proposes ideas and writes the notebook", 5),
     "hunter":    ("Pattern Hunter", "proposes patterns; code tests them on 2008-2026", 6),
     "social":    ("Social Listener", "Reddit, YouTube, Bluesky and StockTwits: who's talking and why", 7),
+    "radar":     ("Radar Scout", "finds what our news missed and teaches the radar new searches", 6),
     "system":    ("System", "plumbing and errors", 8),
 }
 
@@ -148,10 +149,12 @@ def say(who, text, outcome=False, to="team", notes=None):
     return True
 
 
-def teammates():
+def teammates(me=None):
+    """What has been said in this discussion so far. The asking agent's own earlier messages are labelled "You (earlier)",
+    so it doesn't talk about itself as a teammate ("the same call the Level Analyst made")."""
     if CUR is None:
         return []
-    return [f"{PEOPLE.get(m['who'], (m['who'],))[0]}: {m['text']}" for m in CUR["msgs"]][-8:]
+    return [f"{'You (earlier)' if me and m['who'] == me else PEOPLE.get(m['who'], (m['who'],))[0]}: {m['text']}" for m in CUR["msgs"]][-8:]
 
 
 def post_agent(role, out, to=None):
@@ -160,6 +163,8 @@ def post_agent(role, out, to=None):
     out = {k: v for k, v in out.items() if not str(k).startswith("_") or (k == "_raw" and v)}  # cost/debug fields stay out of the chat
     if not out or (set(out) == {"_raw"} and not str(out["_raw"]).strip()):
         return  # an empty answer is not posted (never show raw code in the chat)
+    if out.get("quiet") is True:
+        return  # the agent had nothing new to add (owner questions): stay quiet instead of repeating a teammate
     if CUR is not None:  # inside a discussion: it is a chat message (+ the agent's own notes), not a public post
         notes = "\n".join(_flatten({k: v for k, v in out.items() if k not in ("say", "to", "_raw")}))[:900]
         say(role, out.get("say") or notes[:600] or str(out.get("_raw", ""))[:300], to=out.get("to") or to or "team",

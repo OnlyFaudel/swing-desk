@@ -68,3 +68,21 @@ Rotation: 1 insiders/holders -> 2 government/regulators -> 3 people -> 4 idea la
   LTBR, LEU) files an ATM/prospectus supplement (424B5, S-3ASR) or announces an offering -> 20-day return vs SPY, using EDGAR
   acceptance times (the share-issuance fact only tested yearly share counts, not filing-dated offerings). Run it inside
   round64_darwin_sweep.py before calling anything a win. Also: Dec 3 PUC vote outcome (Decision-makers routine owns it).
+
+## 2026-11-29 ~20:00 UTC, thread 4 (idea lab: "funding window")
+- Owner questions: none open (no "from": "owner" items in research_queue; the Texas/data-center one is already answered).
+- Access: this run's direct sec.gov request (company_tickers.json via curl) was refused by the cloud approval gate, so the full EDGAR
+  test could not run here. Wrote research/round78_funding_window.py: 'download' (VM only: EDGAR submissions, 424B5/424B4/424B1/424B2,
+  SUPPL/F-10, deal 8-Ks; first 60 kB of each prospectus classified equity / ATM / underwritten / convertible / debt-only / resale)
+  and 'test' (day 0 = first close after acceptance; react, 5/20/40-session vs SPY minus 0.2%; 20-session run-up before; eras;
+  baseline = same stocks any day; writes research/round78_funding_window.json). The test half was checked on Yahoo data.
+- DATA REQUEST FOR THE VM: run `SCR=/tmp/r78 python3 research/round78_funding_window.py download && python3 research/round78_funding_window.py test`
+  and commit research/round78_funding_window.json; the next Creator run turns it into a verdict (and runs round64_darwin_sweep.py if AVOID/DIP passes).
+- Preliminary (Yahoo filing list, 15 deal 8-Ks in speculative names 2023-26, entry the session after the filing date): 5 sessions
+  -6.1% mean / -5.5% median vs SPY (33% up, t -1.6); 20 sessions median -10.1% (mean +4.3%, NNE outlier) vs +2.9% baseline.
+  2026's big raises (OKLO ATM May 13 and Sep 11, LEU $500M + warrants Sep 9) fell 36-50% in 40 sessions but peers fell 34-45%:
+  the sector move, not the raise, did most of the damage. Desk facts: preliminary result (context, not a rule) and who has live
+  share-sale programs / fresh shelves (OKLO $1B ATM live; LEU S-3ASR Nov 2). 1 rule family, 4 holds, 15 events.
+- New idea for later: raises CLUSTER near sector tops (May and Sep 2026). Test "3+ equity raises across the speculative names within
+  10 sessions -> sector basket next 20/40 sessions" once the VM's offerings.csv exists (same script, extra few lines).
+- Next run: thread 5 (data scout) unless the VM has committed round78_funding_window.json, in which case finish thread 4 first.
