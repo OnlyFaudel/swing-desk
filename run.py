@@ -2689,7 +2689,9 @@ def intel_tick(st, today, force=False):
     if not st["flags"].get(f"catalysts2:{today}"):  # the catalyst calendar, refreshed once a day
         st["flags"][f"catalysts2:{today}"] = True
         try:
-            st["catalysts"] = sorted(catalysts.upcoming(list(T), live_orders=set(st.get("armed") or {})) + licenses.dated(), key=lambda x: x["date"])
+            held = {t for t, l in st["book"]["lots"].items() if any((x or {}).get("qty", 0) > 1e-6 for x in l.values())}
+            st["catalysts"] = sorted(catalysts.upcoming(list(T), live_orders=set(st.get("armed") or {}), held=held) + licenses.dated(),
+                                     key=lambda x: x["date"])
         except Exception as e:
             print("catalysts", e)
     if now.time() >= dt.time(18, 15) and today.weekday() < 5 and not st["flags"].get(f"sput:{today}"):  # Sprott publishes NAV ~6pm

@@ -28,7 +28,13 @@ CALENDAR = [
 ]
 
 
-def upcoming(tickers, days=45, today=None, live_orders=None):
+# reminder wording that refers to a resting order or a setup's buy window: stale once no order is live for that stock
+ORDER_WORDS = ("resting buy", "resting order", "resting entry", "resting limit", "buy window", "setup expires", "setup window",
+               "valid until", "cancelled buy", "canceled buy", "window for the cancel")
+EXIT_WORDS = ("sell date", "exit date", "exits on this date", "position exits", "trade sell", "sell at +10%", "sell near the close on")
+MAX_REMINDERS_PER_DAY = 4  # the team's own reminders (2 per stock a day); earnings, calendar and Fed days are never capped
+
+def upcoming(tickers, days=45, today=None, live_orders=None, held=None):
     """live_orders: tickers with an order resting right now. Reminders about a 'resting buy/order' on any other ticker are
     stale (the order was canceled, filled or expired) and are dropped, so agents stop asking about orders that don't exist."""
     today = today or dt.date.today()
@@ -41,14 +47,22 @@ def upcoming(tickers, days=45, today=None, live_orders=None):
             d = None
         if d and str(today) <= d <= end:
             out.append({"date": d, "ticker": t, "what": f"{t} earnings (moves about 4-5% either way on the day)", "kind": "earnings"})
-    kept = []
-    for w in desk_memory.watch_all():
+    kept, per_day = [], {}
+    for w in reversed(desk_memory.watch_all()):  # newest first, so the freshest wording of a reminder is the one kept
         if str(today) <= w["date"] <= end:
-            low = w["what"].lower()
-            if live_orders is not None and w.get("ticker") not in live_orders and any(k in low for k in ("resting buy", "resting order", "resting entry", "resting limit")):
+            low = w["what"].lower().replace("-", " ").replace("_", " ")
+            if live_orders is not None and w.get("ticker") not in live_orders and any(k in low for k in ORDER_WORDS):
+                continue  # about an order or setup window that no longer exists (Nov 28: 10+ of these crowded the agents' list)
+            if held is not None and w.get("ticker") and w["ticker"] not in held and any(k in low for k in EXIT_WORDS):
+                continue  # the sell date of a trade that is already closed
+            if any(k["date"] == w["date"] and (k.get("ticker") == w.get("ticker") or desk_memory._same(k["what"], w["what"], 0.5))
+                   and desk_memory._same(k["what"], w["what"]) for k in kept):
                 continue
-            if any(k["date"] == w["date"] and k.get("ticker") == w.get("ticker") and desk_memory._same(k["what"], w["what"]) for k in kept):
+            if per_day.get(w["date"], 0) >= MAX_REMINDERS_PER_DAY or (w.get("ticker") and per_day.get((w["date"], w["ticker"]), 0) >= 2):
                 continue
+            per_day[w["date"]] = per_day.get(w["date"], 0) + 1
+            if w.get("ticker"):
+                per_day[(w["date"], w["ticker"])] = per_day.get((w["date"], w["ticker"]), 0) + 1
             kept.append(w)
             out.append({"date": w["date"], "ticker": w.get("ticker") or "", "what": w["what"], "kind": "reminder", "by": w.get("by")})
     for c in CALENDAR:

@@ -152,11 +152,6 @@ def all_playbooks(tickers):
 
 
 # ------------------------------------------------------------------ the watch calendar
-def _words(s):
-    import re
-    return {x for x in re.findall(r"[a-z0-9]+", (s or "").lower()) if len(x) > 2}
-
-
 def _same(a, b, cut=0.35):
     """Two reminders for the same day and stock that share most of their words are one reminder (Nov 26: about 60 copies of
     'TLN resting buy at $355.66 expires' crowded real events out of the calendar)."""
