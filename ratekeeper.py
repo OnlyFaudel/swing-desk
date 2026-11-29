@@ -16,6 +16,7 @@ view() is the live source table for the page and the morning meeting: per host, 
 hours, the last error, and whether it is cooling down right now.
 """
 import json, os, socket, threading, time, urllib.error, urllib.parse, urllib.request
+import egress
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 PATH = os.path.join(ROOT, ".ratekeeper.json")  # VM-local (gitignored): cooldowns survive a restart
@@ -108,16 +109,71 @@ def report(url, status=None, error=None):
         _save()
 
 
+_POOL = None
+_CONNS = {}
+
+
+def _pool():
+    """One keep-alive connection pool for the whole bot: a site we read every minute reuses its open connection instead of
+    a new TCP + TLS handshake each time (faster, and a few KB less data out per request on the free VM)."""
+    global _POOL
+    with _L:
+        if _POOL is None:
+            import urllib3
+            _POOL = urllib3.PoolManager(num_pools=80, maxsize=3, block=False,
+                                        retries=urllib3.Retry(total=5, connect=0, read=0, status=0, redirect=5,
+                                                              raise_on_redirect=True, raise_on_status=False))
+    return _POOL
+
+
+def _direct():
+    """Tests (fake network) and proxied machines use plain urllib; the VM uses the pool."""
+    return os.environ.get("DESK_MOCK") == "1" or os.environ.get("DESK_NO_POOL") == "1" or bool(
+        os.environ.get("HTTPS_PROXY") or os.environ.get("https_proxy"))
+
+
+def _get(url, headers, data, timeout):
+    h = dict(headers or {})
+    out_bytes = len(url) + sum(len(k) + len(str(v)) + 4 for k, v in h.items()) + len(data or b"") + 120
+    if _direct():
+        req = urllib.request.Request(url, data=data, headers=h)
+        with urllib.request.urlopen(req, timeout=timeout) as r:
+            raw = r.read()
+        new = 1
+    else:
+        import urllib3
+        h.setdefault("Accept-Encoding", "gzip, deflate")
+        p = _pool()
+        cp = p.connection_from_url(url)
+        before = cp.num_connections
+        try:
+            r = p.request("POST" if data is not None else "GET", url, body=data, headers=h, preload_content=True,
+                          decode_content=True, timeout=urllib3.Timeout(connect=min(10, timeout), read=timeout))
+        except urllib3.exceptions.TimeoutError as e:
+            raise socket.timeout(str(e)[:120])
+        except urllib3.exceptions.HTTPError as e:
+            raise urllib.error.URLError(str(e)[:160])
+        new = max(0, cp.num_connections - before)
+        if r.status >= 400:
+            egress.add("fetch", out_bytes + 1500 * new)
+            raise urllib.error.HTTPError(url, r.status, r.reason, r.headers, None)
+        raw = r.data
+    # a new connection sends ~1.5 KB (TCP + TLS handshake); every response costs ~2.5% of its size in acknowledgements
+    egress.add("fetch", out_bytes + 1500 * new + int(len(raw) * 0.025))
+    egress.add("fetch_new_connections", 0, new)
+    return raw
+
+
 def fetch(url, headers=None, data=None, timeout=15):
-    """urllib with the site's cooldown and a real timeout. Raises Cooling while the site (or this page) waits."""
+    """A web request with the site's cooldown, a real timeout and a reused connection. Raises Cooling while the site (or
+    this page) waits; HTTP errors come back as urllib.error.HTTPError, network trouble as URLError/timeout."""
     if not ok(url):
         raise Cooling(host(url))
-    req = urllib.request.Request(url, data=data, headers=headers or {})
     with _L:
         sem = _SEM.setdefault(host(url), threading.BoundedSemaphore(3))
     try:
-        with sem, urllib.request.urlopen(req, timeout=timeout) as r:
-            raw = r.read()
+        with sem:
+            raw = _get(url, headers, data, timeout)
     except urllib.error.HTTPError as e:
         report(url, e.code)
         raise
