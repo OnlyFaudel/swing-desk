@@ -1,0 +1,65 @@
+{
+ "how_it_works": "The Explorer works one beat per run. Score = (useful + 1) / (runs + 2) + 0.5 / sqrt(1 + runs); skip beats run in the last 24 hours. A run is 'useful' when it adds a desk fact the agents can act on, queues a pattern that the Pattern Lab rates promising, or finds a dated event. After 4 runs with nothing useful a beat is retired (keep it with the reason). Every 5th run, propose one NEW beat nobody covers yet (status 'trial').",
+ "beats": {
+  "short_interest": {
+   "status": "active",
+   "runs": 0,
+   "useful": 0,
+   "focus": "FINRA short interest (twice a month), days to cover, short-volume ratios and any public borrow-fee data for our names; crowded shorts that could squeeze, and what squeezes did before"
+  },
+  "etf_flows": {
+   "status": "active",
+   "runs": 0,
+   "useful": 0,
+   "focus": "URA, URNM, NLR and the Sprott uranium funds: shares outstanding (creations and redemptions), holdings changes, SPUT's at-the-market buying of physical uranium"
+  },
+  "dilution": {
+   "status": "active",
+   "runs": 0,
+   "useful": 0,
+   "focus": "share offerings, at-the-market programs, S-3 shelves, convertibles and lockup expiries for OKLO, NNE, SMR, LTBR, ASPI, UUUU, UEC, DNN, NXE (SEC EDGAR full-text search)"
+  },
+  "power_fuel_markets": {
+   "status": "active",
+   "runs": 0,
+   "useful": 0,
+   "focus": "Henry Hub gas, PJM/ERCOT power and capacity prices and forwards, SWU and conversion prices (enrichment matters for LEU), uranium term vs spot"
+  },
+  "earnings_language": {
+   "status": "active",
+   "runs": 0,
+   "useful": 0,
+   "focus": "earnings calls, investor days and press releases: guidance changes, new contracts, tone shifts, promises with dates (company IR pages, SEC 8-K exhibits)"
+  },
+  "global_supply": {
+   "status": "active",
+   "runs": 0,
+   "useful": 0,
+   "focus": "Kazatomprom, Niger and Orano, Russian enrichment ban waivers, China and India reactor approvals, mine restarts and outages"
+  },
+  "credit_macro": {
+   "status": "active",
+   "runs": 0,
+   "useful": 0,
+   "focus": "high-yield spreads, 10-year yields, the dollar and utility-sector flows (FRED and Treasury official data): the regime our rebound rules depend on"
+  },
+  "datacenter_buildout": {
+   "status": "active",
+   "runs": 0,
+   "useful": 0,
+   "focus": "hyperscaler capex guidance, data-center projects next to nuclear plants, grid interconnection queues, power purchase agreements"
+  },
+  "social_web": {
+   "status": "active",
+   "runs": 0,
+   "useful": 0,
+   "focus": "what search engines surface from X, Instagram, TikTok and YouTube about our names: CEOs, well-known uranium investors and analysts, politicians. Summarize notable posts with links; never scrape a platform"
+  },
+  "anomaly_hunter": {
+   "status": "active",
+   "runs": 0,
+   "useful": 0,
+   "focus": "look at the bot's own data (state.json, data/social, data/intraday, data/pattern_lab/ledger.json, the feed) for anything unusual, and turn it into 1-3 patterns queued for the Pattern Lab"
+  }
+ }
+}

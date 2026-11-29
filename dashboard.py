@@ -20,6 +20,24 @@ def slim(state):
     s["orders_log"] = (state.get("orders_log") or [])[-60:]
     s["chats"] = (state.get("chats") or [])[-80:]
     s["feed"] = (state.get("feed") or [])[-200:]
+    s["calls"] = (state.get("calls") or [])[-150:]
+    try:  # the team book, the Pattern Lab and the social pulse, trimmed to what the page shows
+        import teambook
+        s["team_board"] = teambook.board(state)
+    except Exception as e:
+        print("team board", e)
+    s.pop("team_pools", None)
+    s["team_picks"] = (state.get("team_picks") or [])[-20:]
+    pb = state.get("pattern_book") or {}
+    s["pattern_book"] = {k: pb.get(k) for k in ("view", "latest", "trials", "hurdle")}
+    so = state.get("social") or {}
+    if so:
+        s["social"] = {"at": so.get("at"), "spikes": so.get("spikes"), "sources": so.get("sources"),
+                       "pulse": {t: {"st": ((p.get("stocktwits") or {}).get("per_hour")), "x": p.get("vs_normal"),
+                                     "bull": (p.get("stocktwits") or {}).get("bull"), "bear": (p.get("stocktwits") or {}).get("bear"),
+                                     "posts": sum((p.get(k) or {}).get("posts", 0) for k in ("reddit", "bluesky", "youtube"))}
+                                 for t, p in (so.get("pulse") or {}).items()},
+                       "follow": {src: sorted(f, key=lambda a: -(f[a]["eng"] + 5 * f[a]["posts"]))[:5] for src, f in (so.get("follow") or {}).items()}}
     return s
 
 
