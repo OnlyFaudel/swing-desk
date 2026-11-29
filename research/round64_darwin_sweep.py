@@ -1,4 +1,5 @@
 """Round 64 (2026-11-29): the Darwin audit of the live rules, on the whole-account simulator.
+Data: run research/round64_data.py first in a fresh environment (it rebuilds the /tmp files below with yfinance).
 
 One simulator runs every live rule together (panic rebound, sharp drop incl. the tier-2 list and the slot swap, comeback,
 fear fading, AI power day, year-end, Thanksgiving) with parking (SSO above the S&P 200-day, T-bills below), 10% cash kept,
