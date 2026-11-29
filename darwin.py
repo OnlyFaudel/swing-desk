@@ -19,7 +19,7 @@ NAMES = {"panic_rebound": "Panic rebound", "sharp_drop": "Sharp-drop rebound", "
          "fear_fade": "Fear fading", "ai_power": "AI power day", "year_end": "Year-end bounce",
          "thanksgiving": "Thanksgiving run-up", "ah_dip": "After-hours dip", "earnings_pop": "Earnings-pop drift",
          "patient_level": "Patient Levels", "uranium_momentum": "Uranium momentum", "discovery": "Discovery trade",
-         "conviction": "Team conviction trade"}
+         "conviction": "Team conviction trade", "team_idea": "Team picks (judgment)"}
 SAY = {"waiting": "no trades yet", "collecting": "too early to judge", "healthy": "in line with its backtest",
        "ahead": "ahead of its backtest (likely luck)", "weakening": "running below its backtest",
        "broken": "BEHIND its backtest", "no_backtest": "no backtest to compare"}
