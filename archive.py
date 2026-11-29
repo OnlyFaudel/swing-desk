@@ -28,6 +28,7 @@ SECTOR = {  # these land on the whole basket ("_basket")
     "Kazakhstan and supply": 'Kazatomprom OR "Kazakhstan uranium" OR Niger uranium OR Orano',
     "Sprott and funds": '"Sprott Physical Uranium" OR "uranium ETF" OR "Yellow Cake"',
     "AI power and reactors": 'nuclear ("data center" OR SMR OR "small modular" OR restart)',
+    "data-center power and politics": '("data center" OR "data centers") (moratorium OR pause OR ERCOT OR PJM OR Texas OR "power demand")',
     "world new builds": 'nuclear reactor (China OR India OR Korea OR Poland OR Saudi OR Turkey OR Egypt) (approves OR construction OR plan)',
     "defense and geopolitics": '(Iran OR "North Korea" OR Zaporizhzhia OR AUKUS OR NNSA) (uranium OR nuclear)',
 }
