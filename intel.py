@@ -19,7 +19,8 @@ import numpy as np
 import pandas as pd
 import yfinance as yf
 
-UA = {"User-Agent": "SwingDesk personal research swingdesk.bot@gmail.com"}
+import contact
+UA = {"User-Agent": contact.ua()}
 PEERS = {"MU": ["000660.KS", "005930.KS", "SMH"], "CCJ": ["KAP.L", "URNM", "SRUUF", "^N225"], "PLTR": ["IGV", "QQQ"],
          "LEU": ["SRUUF", "BWXT", "URNM"], "CEG": ["VST", "TLN", "XLU", "9503.T"],
          "TSM": ["2330.TW", "SMH", "NVDA"], "ETN": ["VRT", "PWR", "XLI"]}
