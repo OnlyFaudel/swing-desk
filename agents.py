@@ -79,6 +79,8 @@ ROLE_CRAFT = {
     "filings": "Filings craft: 8-K items, S-3 and 424B (dilution), Form 4 codes (P = open-market buy, S = sale, the 10b5-1 flag), 13D vs 13G.",
     "hunter": "Pattern Hunter craft: every pattern needs a reason someone is forced to buy or sell; simple beats clever; most ideas fail, "
               "and a failure that teaches the team something is still useful.",
+    "radar": "Radar Scout craft: a big move with no news is a hole in our net. Find the real driver in primary or reputable sources, then "
+             "name the search that would have caught it early. Specific beats broad, and 'not found' beats a guess.",
 }
 
 
@@ -244,7 +246,7 @@ class Desk:
         les = [x["lesson"] for x in self.state.get("lessons", []) if x.get("lesson")][-6:]
         if les and isinstance(payload, dict):  # what the desk learned from its own mistakes, in every agent's head
             payload = {**payload, "desk_lessons_from_our_mistakes": les}
-        mates = feed.teammates()
+        mates = feed.teammates(role)
         if mates:
             payload = ({**payload, "teammates_said": mates} if isinstance(payload, dict)
                        else f"{payload}\n\nTEAMMATES SAID:\n" + "\n".join(mates))
@@ -338,7 +340,9 @@ class Desk:
     # ---------------- 1 scout
     def scout(self, items):
         lines = "\n".join(f'{i["id"]} | {i["ticker"]} | {i["source"]} | {i["title"]} | {i["summary"][:180]}' for i in items)
-        return self.ask("scout", "fast",
+        rec = ((self.state.get("radar") or {}).get("record") or {}).get("summary")
+        mine = (f"Your own record on material calls so far: {rec}. Calibrate to it. " if rec else "")
+        return self.ask("scout", "fast", mine +
                         "News Scout. Score each headline 0-10 for how likely it moves that stock several % over days. "
                         "7+ only for genuinely NEW, company- or sector-specific information (earnings/guidance, share "
                         "sales/dilution, big contracts, policy, M&A, major analyst moves, executive changes). Opinion "
