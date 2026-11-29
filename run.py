@@ -3145,13 +3145,13 @@ def radar_daily(st, desk, data, today, now):
     rc = CFG.get("radar") or {}
     if not rc.get("enabled") or "SPY" not in data:
         return
-    first = not (st.get("radar") or {}).get("backfilled")
+    first = not (st.get("news_radar") or {}).get("backfilled")
     if not first and (now.weekday() >= 5 or now.time() < dt.time(16, 20) or st["flags"].get(f"radar:{today}")):
         return
     st["flags"][f"radar:{today}"] = True
     lines, backfill = radar.daily(st, desk, data, today, list(T), {**rc, "_topics": (CFG.get("news_sources") or {}).get("topics", {})},
                                   sessions_after=sessions_after, research_queue=st.setdefault("research_queue", []))
-    rec = ((st.get("radar") or {}).get("record") or {}).get("summary")
+    rec = ((st.get("news_radar") or {}).get("record") or {}).get("summary")
     n = sum(1 for l in lines if "S&P on" in l)
     if lines or backfill:
         head = "Radar, looking back over the last 20 sessions" if backfill else "Radar tonight"
