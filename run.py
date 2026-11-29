@@ -17,7 +17,7 @@ THE PREPARATION:
 import sys, json, os, re, time, traceback, datetime as dt
 import urllib.request
 
-import gate, signals, feed, shadow, options_rec, inbox, research_lab, desk_memory, collector, reactors, archive, discovery, dossier, jobs, peers, world, uprice, congress, price_events, people, notes, plant, optspec, sput, catalysts, redteam, earnings, weekly, weather, shocks, licenses, deals, radarlog, watchdog, recent, judgment, afterhours, market, news, intel, account, learning, ops, memory, patient, broker as brk, dashboard
+import gate, signals, feed, shadow, options_rec, inbox, research_lab, desk_memory, collector, reactors, archive, discovery, dossier, jobs, peers, world, uprice, congress, price_events, people, notes, plant, optspec, sput, catalysts, redteam, earnings, weekly, weather, shocks, licenses, deals, radarlog, watchdog, recent, judgment, afterhours, market, news, intel, account, learning, ops, memory, patient, broker as brk, dashboard, darwin
 from agents import Desk, Budget, MOCK
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
@@ -172,6 +172,17 @@ class Exec:
 
     def buy_limit(self, t, qty, limit, tag, meta, note):
         self.ensure_cash(qty * limit)
+        # same hard rule as market buys (2026-11-29 audit): never spend more than our own free cash. The paper broker
+        # lends money, so on Nov 24 the book went $353 negative; a live cash account would just reject the order.
+        have = free_cash(self.st, market.now_et().date())
+        if qty * limit > have + 0.5:
+            if have >= 5 and limit > 0:
+                feed.post("exec", f"{t}: limit buy wanted ${qty * limit:.0f}, only ${have:.0f} of our own money is free, so it's "
+                          f"${have:.0f}.", [t], kind="alert")
+                qty = round(have / limit, 6)
+            else:
+                feed.post("exec", f"{t}: limit buy skipped ({note}); no free cash of our own (${have:.0f}).", [t], kind="alert")
+                return None
         try:
             o = self.br.limit_buy(t, qty, limit, tag)
         except Exception as e:
@@ -194,6 +205,8 @@ class Exec:
                           "This override gets scored against the plain rule.", [t], kind="decision")
             if notional < 5:
                 return None
+        if price and meta and tag != "pk":  # the price the rule saw, so the scoreboard can measure slippage
+            meta = {**meta, "signal_px": round(float(price), 4)}
         if tag != "pk":
             self.ensure_cash(notional)
         # hard $1,000 rule: the broker paper account holds $100k, so it would happily lend us money. Our own books decide.
@@ -874,7 +887,7 @@ def memory_daily(st, data=None):
 def research_run(st, desk):
     if not CFG.get("research_lab", {}).get("enabled", True) or not desk.available:
         return
-    have = sum(1 for t in (st.get("shadow_desk") or {}).get("trades", []) if "ret5d_pct" in t)
+    have = sum(1 for t in shadow.trades(st) if "ret5d_pct" in t)
     if have < 120:  # practice trades recorded before the lab existed have no market context: replay them once
         try:
             sh = shadow.run_daily(st, rebuild=True)
@@ -3869,6 +3882,11 @@ def review(st, desk, data, prices, today, brk_state):
         day_entry = None
         print("day attribution", e)
     evaluate_setups(st, data)
+    try:  # Darwin scoreboard: each rule's live trades vs its backtest (flags only)
+        spy = {str(d)[:10]: float(c) for d, c in data["SPY"]["Close"].dropna().tail(600).items()} if "SPY" in data else None
+        st["scoreboard"] = darwin.build(st, spy)
+    except Exception as e:
+        print("scoreboard", e)
     memory.fill_reactions(st, data)
     grade_theses(st, prices)
     officer = {"settled_cash": round(account.settled_cash(book, today), 2), "cash": round(book["cash"], 2),
@@ -3929,6 +3947,16 @@ def review(st, desk, data, prices, today, brk_state):
                           art={"big": "This week's lessons", "sub": f"{len(lr['patterns'])} pattern(s) held up twice. Still unproven."})
         except Exception as e:
             feed.post("system", f"Learn report failed: {e}"[:200])
+    if is_weekly and st.get("scoreboard"):  # Darwin: every rule's live record vs its backtest, once a week
+        try:
+            sb = st["scoreboard"]
+            feed.post("drift", darwin.post_text(sb), kind="data",
+                      art={"big": "Rule scoreboard", "sub": f"Behind their backtest: {', '.join(sb['broken'])}" if sb["broken"] else
+                           ("Running below their backtest: " + ", ".join(sb["weakening"]) if sb["weakening"] else "No rule behind its backtest")})
+            if sb["broken"]:
+                notify("Rule behind its backtest", sb["line"][:250], tags="chart_with_downwards_trend")
+        except Exception as e:
+            print("scoreboard post", e)
     if is_weekly:  # feedback loop: is each live signal still behaving like its research said?
         try:
             dr = signals.weekly_drift(st)

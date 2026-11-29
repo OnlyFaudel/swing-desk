@@ -9,7 +9,12 @@ def slim(state):
     s = {k: v for k, v in state.items() if k not in ("cache", "seen_news", "intel_handed", "alpaca_seen_fills", "audits", "learning_log",
                                                      "setup_log", "research_candidates", "stocktwits", "intel_history", "event_memory")}
     sh = state.get("shadow_desk") or {}
-    s["shadow_desk"] = {"trades": (sh.get("trades") or [])[-50:], "last_run": sh.get("last_run")}
+    try:
+        import shadow
+        recent = shadow.trades(state)[-50:] if not sh.get("trades") else sh["trades"][-50:]
+    except Exception:
+        recent = (sh.get("trades") or [])[-50:]
+    s["shadow_desk"] = {"trades": recent, "last_run": sh.get("last_run"), "count": sh.get("count")}
     s["news_feed"] = (state.get("news_feed") or [])[-30:]
     s["desk_log"] = (state.get("desk_log") or [])[-15:]
     s["orders_log"] = (state.get("orders_log") or [])[-60:]

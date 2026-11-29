@@ -215,7 +215,8 @@ def build_one(t, st, data=None):
     rel = lambda s: "(all our stocks)" in s["event"] or any(f"({g})" in s["event"] for g in grp) or "whole basket" in s["event"]
     S["Discoveries"] = {"holding_up": [s for s in disc.get("survivors", []) if rel(s)][:10],
                         "closest_misses": [s for s in disc.get("closest_misses", []) if rel(s)][:6]}
-    sh = [x for x in (st.get("shadow_desk") or {}).get("trades", []) if x.get("tk") == t]
+    import shadow
+    sh = [x for x in shadow.trades(st) if x.get("tk") == t]
     R = [x["R"] for x in sh]
     S["Our trades"] = {"setup_status": (st.get("setup_status") or {}).get(t), "no_new_buys_until": (st.get("avoid") or {}).get(t),
                        "favored_until": (st.get("favor") or {}).get(t),

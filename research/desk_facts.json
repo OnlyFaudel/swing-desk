@@ -1,65 +1,111 @@
 {
- "updated": "2026-11-25",
+ "updated": "2026-11-29",
  "facts": [
   {
    "topic": "TLN COO Brad Berryman's Nov 17 sale (~$19.8M)",
    "answer": "The SEC Form 4 for the Nov 17 TLN sales says one or more transactions were made under a Rule 10b5-1(c) trading plan: a pre-scheduled sale, not a signal. Separately, across 129 officer open-market sales in our names (2024-2026) the stock did about the same as our basket over the next 20 days (-0.16%, t -0.1). Give it no weight.",
-   "source": "https://www.sec.gov/Archives/edgar/data/0001622536/000162828026075082/wk-form4_1795122659.xml"
+   "source": "https://www.sec.gov/Archives/edgar/data/0001622536/000162828026075082/wk-form4_1795122659.xml",
+   "verdict": "Nov 17 TLN COO sale was a pre-planned 10b5-1 sale, not a signal; officer sales in our names don't predict returns.",
+   "status": "context",
+   "tickers": [
+    "TLN"
+   ]
   },
   {
    "topic": "PJM 2029/30 capacity auction delay",
    "answer": "No FERC ruling on the new delay request was found as of Nov 25. The 2029/30 base residual auction is scheduled to close Dec 15, under the price collar (floor and cap) FERC extended to the 2028/29 and 2029/30 auctions. A Nov 3 2026 complaint (EL27-11) explicitly does not seek to disrupt the 2029/30 auction. Until a ruling appears, assume the Dec 15 auction goes ahead; it is on the calendar.",
-   "source": "https://insidelines.pjm.com/ferc-approves-capacity-auction-price-collar-to-next-two-capacity-auctions/"
+   "source": "https://insidelines.pjm.com/ferc-approves-capacity-auction-price-collar-to-next-two-capacity-auctions/",
+   "verdict": "PJM's 2029/30 base auction closes Dec 15 under the price collar; no FERC ruling on the delay found as of Nov 25. The main event risk for TLN, VST and CEG.",
+   "status": "event",
+   "expires": "2026-12-31",
+   "tickers": [
+    "TLN",
+    "VST",
+    "CEG",
+    "NRG",
+    "PEG",
+    "EXC"
+   ]
   },
   {
    "topic": "Discovery engine survivors checked on 2008-2026 vs the S&P",
    "answer": "3 down days: lost 2008-18, paid 2019-26 (practice book only). New 52-week high: inconsistent (5 days from the same close: miners -1.76%/-1.21% vs S&P; 10 days from the next close: -0.48%/+1.35%): do not use it either way. New 52-week low: flips between eras, no edge. Offering dilution: already a live exit rule.",
-   "source": "research/trial_ledger.json: night_round_10_2026_11_25"
+   "source": "research/trial_ledger.json: night_round_10_2026_11_25",
+   "verdict": "Discovery-engine patterns (3 down days, new 52-week highs and similar) did not hold in both eras; 3 down days is practice-book only.",
+   "status": "rejected",
+   "tickers": []
   },
   {
    "topic": "Insider sales in general",
    "answer": "Officer open-market sales in our names carry no predictive weight (129 cases, -0.16% vs basket over 20 days). Insider BUYS are rare here (11 in 2 years in our 14 names).",
-   "source": "research/trial_ledger.json: night_round_10_2026_11_25, insider_buys"
+   "source": "research/trial_ledger.json: night_round_10_2026_11_25, insider_buys",
+   "verdict": "Officer open-market SALES in our names predict nothing (129 cases); insider BUYS are rare here and worth flagging.",
+   "status": "context",
+   "tickers": []
   },
   {
    "topic": "News and filings that do NOT predict our stocks",
    "answer": "Checked on 2008-2026: a cheered company filing (+3% day) is not a reliable sell signal (-5.4% vs S&P 2008-18 but +0.4% 2019-26); protest/opposition news, analyst upgrades, downgrades and new coverage have no lasting effect. Do not trade or size off them. What DOES carry: a +8% earnings reaction day keeps drifting up for ~20 sessions (live rule 'earnings_pop').",
-   "source": "research/trial_ledger.json: night_round_11_2026_11_25, earnings_pop_drift"
+   "source": "research/trial_ledger.json: night_round_11_2026_11_25, earnings_pop_drift",
+   "verdict": "Cheered filings, protests, analyst upgrades/downgrades and new coverage have no lasting effect on our stocks; don't trade them.",
+   "status": "context",
+   "tickers": []
   },
   {
    "topic": "Earnings-pop drift (live rule 'earnings_pop'): what to expect",
    "answer": "Checked on 620 earnings pops in 137 big US stocks: the drift after a +8% earnings day is real but small, about +1% vs the S&P over 20 days and beating it only ~51-52% of the time. Treat each trade as a slight edge, not a sure thing; never size it up on conviction alone.",
-   "source": "research/trial_ledger.json: earnings_pop_drift"
+   "source": "research/trial_ledger.json: earnings_pop_drift",
+   "verdict": "Live rule earnings_pop: after a +8% earnings day the stock drifts about +1% vs the S&P over 20 days; a slight edge, ~51% hit rate.",
+   "status": "live",
+   "tickers": []
   },
   {
    "topic": "The recurring pattern: buying weakness in our names",
    "answer": "Across nearly every 'buy after weakness' signal (3 down days, stock-level panic days, sector selloffs, volume spikes, 52-week lows), our stocks LOST vs the S&P in 2008-2018 and GAINED in 2019-2026. The live rules that buy crashes (panic, sharp drop, comeback) passed in both eras; looser versions only work in the AI era. If the market regime turns like 2008-2018, the loose versions would hurt: that is why they stay in the practice book.",
-   "source": "research/trial_ledger.json: night_round_12_2026_11_25, night_round_4/5/10"
+   "source": "research/trial_ledger.json: night_round_12_2026_11_25, night_round_4/5/10",
+   "verdict": "Generic buy-after-weakness signals lost in 2008-18 and won in 2019-26; only the tested rules (panic, sharp drop, comeback) buy crashes.",
+   "status": "context",
+   "tickers": []
   },
   {
    "topic": "Seasons for our basket (vs the S&P, 2008-2026)",
    "answer": "January-February has been the best stretch: our 10 beat the S&P by +3.7% (2008-18, 6 of 11 years) and +5.7% (2019-26, 7 of 8); related stocks +0.7% / +3.7%. November has been mildly weak in both eras for both groups (our 10 -1.2% / -3.1%). March was weak for our 10 (-7.9% / -3.2%) but not for related stocks, so treat that as noise. Only ~19 years per month: use as a tilt in the daily stance, not a trade.",
-   "source": "research/trial_ledger.json: night_round_14_2026_11_25"
+   "source": "research/trial_ledger.json: night_round_14_2026_11_25",
+   "verdict": "January-February is our basket's best stretch vs the S&P in both eras; November is mildly weak.",
+   "status": "context",
+   "tickers": []
   },
   {
    "topic": "Fear gauges beyond the VIX",
    "answer": "SKEW (crash pricing) and VIX9D-over-VIX (short-term panic) did not predict our basket vs the S&P in either era. A VVIX spike (top 5% of the past year) flipped: -3.0% in 2008-18, +3.3% in 2019-26 over 10 days; it is in the practice book, no money.",
-   "source": "research/trial_ledger.json: night_round_14_2026_11_25"
+   "source": "research/trial_ledger.json: night_round_14_2026_11_25",
+   "verdict": "SKEW and VIX9D/VIX don't predict our basket; a VVIX spike flips sign by era (practice only).",
+   "status": "rejected",
+   "tickers": []
   },
   {
    "topic": "Reactor restart news: sell-the-news",
    "answer": "After restart headlines (Japan, Palisades, Three Mile Island and others), the named stock lagged the S&P over the next 5 days in every sample: -2.8% (2019-22, n 30, t -2.4), -2.2% (2023-26, n 134, t -3.7), -2.1% (2008-18, only 6 cases). Restarts are anticipated long before the headline. Don't open new buys in a stock for 5 sessions after its restart news; don't treat the headline as a reason to add.",
-   "source": "research/trial_ledger.json: night_round_15_2026_11_25"
+   "source": "research/trial_ledger.json: night_round_15_2026_11_25",
+   "verdict": "Reactor-restart headlines: the named stock lags the S&P by about 2-3% over the next 5 days in every era (sell the news).",
+   "status": "context",
+   "tickers": []
   },
   {
    "topic": "Other news types (archive 2019-2026)",
    "answer": "Contract, disruption, geopolitics, jobs, opposition, politics and production headlines show no consistent effect on the named stock over 5 or 20 days. Regulation news for power names leaned positive (+2.0% / +2.3% over 20 days in 2019-22 / 2023-26) but not strongly enough to trade. There is no free daily uranium futures history (UX=F on Yahoo has only today's price).",
-   "source": "research/trial_ledger.json: night_round_15_2026_11_25"
+   "source": "research/trial_ledger.json: night_round_15_2026_11_25",
+   "verdict": "Contract, disruption, geopolitics, jobs and politics headlines show no consistent effect; regulation news for power names leaned positive.",
+   "status": "context",
+   "tickers": []
   },
   {
    "topic": "After-hours moves overshoot (minute data 2016-2026, our stocks)",
    "answer": "When one of our stocks drops 3%+ after hours on a normal night, the next morning recovers about half of it (live rule 'ah_dip': +1.9% a trade 2016-23, about +0.8% in 2024-26 after the limit buffer and costs, n 42; still positive but smaller). On EARNINGS nights the after-hours move is real news and does not reverse; the rule skips them. After-hours JUMPS used to fade by the morning, but not since 2024 (+0.1% from selling into them), so the after-hours bank rule is off. Heavy buying in the last 30 minutes fades slightly the next day.",
-   "source": "research/trial_ledger.json: after_hours_dip, order_flow_early_2026_11_25"
+   "source": "research/trial_ledger.json: after_hours_dip, order_flow_early_2026_11_25",
+   "verdict": "Live rule ah_dip: after a 3%+ after-hours drop on a normal night, the next morning recovers about half; about +0.8% a trade since 2024, skip earnings nights.",
+   "status": "live",
+   "tickers": []
   },
   {
    "topic": "Your notebook ideas on Patient Levels fills (vol_pct>4, open_fill, Wednesday, group_up False, ret5d>10, AI power better, BWXT worse)",
@@ -71,6 +117,11 @@
     "researcher",
     "strategist",
     "questioner"
+   ],
+   "verdict": "Patient Levels practice trades average +0.23R; 9:30 open fills and a few filters held in both halves, practice only.",
+   "status": "practice",
+   "tickers": [
+    "BWXT"
    ]
   },
   {
@@ -82,7 +133,10 @@
     "strategist",
     "researcher",
     "scout"
-   ]
+   ],
+   "verdict": "Breakouts from tight ranges (NR7, inside days, squeezes) lose after costs in both eras.",
+   "status": "rejected",
+   "tickers": []
   },
   {
    "topic": "How to read the team's own predictions so far (calls list, Nov 23-25)",
@@ -97,7 +151,10 @@
     "whale",
     "researcher",
     "strategist"
-   ]
+   ],
+   "verdict": "The team's predictions skew heavily 'down'; many calls on one market move are one bet, not many. Base rate: about half of 5-day windows rise.",
+   "status": "context",
+   "tickers": []
   },
   {
    "topic": "What PJM capacity-auction results do to the power stocks (VST, NRG, CEG, TLN, PEG, EXC), for the Dec 15 2029/30 auction",
@@ -110,6 +167,18 @@
     "level",
     "questioner",
     "strategist"
+   ],
+   "verdict": "When the PJM auction price jumps, power stocks pop for 2 days then fade about 3% over 20 sessions (4 of 5 times).",
+   "status": "event",
+   "expires": "2027-01-31",
+   "tickers": [
+    "CEG",
+    "EXC",
+    "NRG",
+    "PEG",
+    "TLN",
+    "VST",
+    "XLU"
    ]
   },
   {
@@ -121,6 +190,15 @@
     "researcher",
     "strategist",
     "investigator"
+   ],
+   "verdict": "Uranium spot rising while miners lag gives no catch-up; the long-term contract price matters more than spot.",
+   "status": "rejected",
+   "tickers": [
+    "CCJ",
+    "DNN",
+    "NXE",
+    "UEC",
+    "UUUU"
    ]
   },
   {
@@ -133,7 +211,10 @@
     "questioner",
     "strategist",
     "researcher"
-   ]
+   ],
+   "verdict": "Junk-bond stress and the sector leader cracking first did NOT hurt our basket vs the S&P; not warning signs for us.",
+   "status": "rejected",
+   "tickers": []
   },
   {
    "topic": "Price landmarks: all-time highs, round numbers ($50, $100...), fallen stocks turning, and Canadian holidays",
@@ -145,6 +226,13 @@
     "strategist",
     "researcher",
     "scout"
+   ],
+   "verdict": "All-time highs, round numbers and fallen-stock turns give no edge either way.",
+   "status": "rejected",
+   "tickers": [
+    "CCJ",
+    "DNN",
+    "NXE"
    ]
   },
   {
@@ -157,7 +245,10 @@
     "strategist",
     "investigator",
     "risk"
-   ]
+   ],
+   "verdict": "Dilution and buybacks show no consistent pattern; 'Sprott issuing units while miners rise' is practice-only.",
+   "status": "practice",
+   "tickers": []
   },
   {
    "topic": "Calendar and ranking ideas checked: jobs-report Fridays, quarterly index expiration (quad witching), lottery/volatility/reversal rankings",
@@ -168,7 +259,10 @@
     "strategist",
     "researcher",
     "risk"
-   ]
+   ],
+   "verdict": "Jobs-report Fridays, quad witching and index rebalances give no reliable edge after costs.",
+   "status": "rejected",
+   "tickers": []
   },
   {
    "topic": "How and when our rebound trades should sell (checked against the live rules)",
@@ -179,7 +273,10 @@
     "level",
     "strategist",
     "researcher"
-   ]
+   ],
+   "verdict": "The live rebound exit (sell at a +10% close, else after the hold) earns about +1.5% vs the S&P a trade in both eras; other exits weren't better.",
+   "status": "live",
+   "tickers": []
   },
   {
    "topic": "When the panic rule and the sharp-drop rule want the same money, and whether to wait a day before buying a panic",
@@ -189,7 +286,10 @@
     "risk",
     "strategist",
     "researcher"
-   ]
+   ],
+   "verdict": "A stock that qualifies for both the panic and the sharp-drop rule isn't better than either alone; don't wait a day to buy.",
+   "status": "live",
+   "tickers": []
   },
   {
    "topic": "When one nuclear stock jumps on its earnings, what its peers do (sympathy moves)",
@@ -202,6 +302,20 @@
     "investigator",
     "strategist",
     "researcher"
+   ],
+   "verdict": "When a peer jumps 5%+ on earnings, our related stocks jump the same day and give some back; don't cut live rebound trades for it.",
+   "status": "context",
+   "tickers": [
+    "BWXT",
+    "CCJ",
+    "CEG",
+    "DNN",
+    "LEU",
+    "NXE",
+    "TLN",
+    "UEC",
+    "UUUU",
+    "VST"
    ]
   },
   {
@@ -213,7 +327,10 @@
     "risk",
     "strategist",
     "researcher"
-   ]
+   ],
+   "verdict": "Patient Levels fills below the stock's 200-day average earn much less in every split (practice book).",
+   "status": "practice",
+   "tickers": []
   },
   {
    "topic": "Rebound trades that aren't working by day 3, and sharp drops that land at a new 4-6 month low",
@@ -223,7 +340,10 @@
     "risk",
     "strategist",
     "researcher"
-   ]
+   ],
+   "verdict": "Cutting rebound trades that are 5%+ under water at day 3 barely helps; keep the plain exits.",
+   "status": "rejected",
+   "tickers": []
   },
   {
    "topic": "Sharp-drop rebounds in the speculative reactor/fuel names (OKLO, SMR, NNE, LTBR, ASPI, URG, LEU)",
@@ -232,6 +352,17 @@
     "pm",
     "risk",
     "strategist"
+   ],
+   "verdict": "Speculative reactor names (OKLO, SMR, NNE, LTBR) rebound as well on average but their worst losses are twice as bad: base size only, no adds.",
+   "status": "live",
+   "tickers": [
+    "ASPI",
+    "LEU",
+    "LTBR",
+    "NNE",
+    "OKLO",
+    "SMR",
+    "URG"
    ]
   },
   {
@@ -245,7 +376,10 @@
     "level",
     "strategist",
     "researcher"
-   ]
+   ],
+   "verdict": "Buying news gaps at 9:35-9:45 earns about 0% that day and -4 to -5% over 20 days: the news is priced in at the open.",
+   "status": "rejected",
+   "tickers": []
   },
   {
    "topic": "Panic / sharp-drop trades that would hold through the stock's own earnings report",
@@ -254,7 +388,10 @@
     "pm",
     "risk",
     "strategist"
-   ]
+   ],
+   "verdict": "Rebound trades held through the stock's own earnings did worse in 2010-18 but fine since 2019: no rule change.",
+   "status": "context",
+   "tickers": []
   },
   {
    "topic": "AI scare days (NVIDIA -6%+): is buying the power names a real pattern or AI-era luck?",
@@ -266,6 +403,13 @@
     "strategist",
     "researcher",
     "investigator"
+   ],
+   "verdict": "NVIDIA -6% days: buying the power names worked in the AI era but not in past hype cycles, so it stays practice-only.",
+   "status": "practice",
+   "tickers": [
+    "CEG",
+    "TLN",
+    "VST"
    ]
   },
   {
@@ -280,6 +424,11 @@
     "investigator",
     "exec",
     "level"
+   ],
+   "verdict": "The Nov 25 recovery came from lots already held, not a deliberate dip buy; a bigger cash reserve and morning gap-down buys both failed tests.",
+   "status": "rejected",
+   "tickers": [
+    "SPY"
    ]
   },
   {
@@ -294,7 +443,10 @@
     "investigator",
     "exec",
     "level"
-   ]
+   ],
+   "verdict": "Thanksgiving week is calmer and stronger than usual, not a dip week; tg_week_dip and holiday_dip are practice-only.",
+   "status": "practice",
+   "tickers": []
   },
   {
    "topic": "Selling a trade that is doing well to fund a better new signal (owner's idea, tested 2026-11-25)",
@@ -305,7 +457,10 @@
     "strategist",
     "researcher",
     "exec"
-   ]
+   ],
+   "verdict": "Live: when all 3 sharp-drop slots are full, swap the open sharp-drop lot that is up 6%+ for a fresh 15% drop; never swap panic lots.",
+   "status": "live",
+   "tickers": []
   },
   {
    "topic": "Do people sell before holidays and buy back after? (owner's father's idea, tested 2026-11-25)",
@@ -316,7 +471,10 @@
     "macro",
     "strategist",
     "researcher"
-   ]
+   ],
+   "verdict": "Markets rise into holidays (pre-holiday effect, 1950-2026), they don't fall; our stocks +0.8-1.5% in the 3 days before. Not yet a rule.",
+   "status": "context",
+   "tickers": []
   },
   {
    "topic": "Should we run a day-trading bot on candles? (owner's idea, tested 2026-11-25)",
@@ -328,6 +486,14 @@
     "researcher",
     "exec",
     "level"
+   ],
+   "verdict": "Day trading our stocks (13 setups on minute data) has no edge after costs.",
+   "status": "rejected",
+   "tickers": [
+    "LEU",
+    "NXE",
+    "OKLO",
+    "VST"
    ]
   },
   {
@@ -340,6 +506,11 @@
     "researcher",
     "exec",
     "level"
+   ],
+   "verdict": "Day trading on 15-minute candles (opening-range breakouts, VWAP and 16 more) has no edge for us, even before costs.",
+   "status": "rejected",
+   "tickers": [
+    "SPY"
    ]
   },
   {
@@ -352,6 +523,16 @@
     "researcher",
     "exec",
     "level"
+   ],
+   "verdict": "Day trading on 5-minute candles (15 scalping setups) has no edge for us, even before costs.",
+   "status": "rejected",
+   "tickers": [
+    "BWXT",
+    "CCJ",
+    "CEG",
+    "LEU",
+    "OKLO",
+    "VST"
    ]
   },
   {
@@ -363,7 +544,10 @@
     "strategist",
     "researcher",
     "exec"
-   ]
+   ],
+   "verdict": "Stocks-in-play opening-range breakout: real but tiny gross edge, fading since 2024, loses everything at retail costs; not for a $1k account.",
+   "status": "rejected",
+   "tickers": []
   },
   {
    "topic": "Is the Nov 25 SPY parking halt still in force? Any stale orders from the rejected sales? (ops status, 2026-11-27)",
@@ -378,7 +562,41 @@
     "exec",
     "level",
     "questioner"
+   ],
+   "verdict": "The Nov 25 halt is over (ops.halted False); sells are capped at what Alpaca holds; nothing stale at the broker.",
+   "status": "ops",
+   "expires": "2026-12-15",
+   "tickers": [
+    "SGOV",
+    "SPY",
+    "SSO"
    ]
+  },
+  {
+   "topic": "Darwin audit of the live rules (2026-11-29): which rules earn their place, the settings sweep, smaller panic sizes, the sharp-drop second buy switched off, and how live results are judged",
+   "answer": "Whole-account simulator with every live rule together, the live stock lists (incl. tier-2), parking, 10% cash kept and 0.2% costs, 2008-2026 (research/round64_darwin_sweep.py). Old settings: 24.4%/yr (2008-18 16.3%, 2019-26 36.5%), worst drop -39.3%. Leave one rule out: without sharp drop 21.0%/yr, comeback 22.0, AI power 22.8, panic 22.9 (2008-18 better without it, 18.0 vs 16.3; 2019-26 much worse, 30.1 vs 36.5), fear fading 23.5, year-end 24.3, Thanksgiving 24.5. Year-end and Thanksgiving add about nothing because parking already earns those weeks: harmless, but they deserve no extra money. Settings sweep (55 one-at-a-time changes to exits, holds, thresholds and sizes of every rule, and cash kept): almost every live setting sits on a plateau (neighbors within about 1%/yr), so the rules are not knife-edge fits. Clearly worse: a 4-session panic hold (20.6%/yr) and sharp-drop holds other than 10 sessions (worst drop -49% to -52%). The one change that won in both eras: smaller panic sizes. At 3/4 size: 26.1%/yr, better in all four sub-periods (2008-12 17.1% vs 12.4%, 2013-18 19.3 vs 19.0, 2019-22 36.5 vs 35.6, 2023-26 38.3 vs 37.8), worst drop -36.9%; also better in all four without the slot swap. Half size made 26.6%/yr but lost in 2023-26 and without the tier-2 list. ADOPTED 2026-11-29: panic size_steps [7.5, 11.25, 18.75, 30, 37.5] (was [10, 15, 25, 40, 50]). The sharp-drop slot swap with the tier-2 list: better as eras with the new panic size (2008-18 18.7 vs 17.4, 2019-26 37.2 vs 36.5, worst -36.9 vs -40.5) but only 2 of 4 sub-periods; kept, watch it.  Darwin scoreboard (darwin.py, yardsticks in research/signals_registry.json live_rules): each rule's live buy days vs its backtest, after costs. The edges are small next to the swings, so live results need years to PROVE a rule (panic about 9.5, sharp drop about 20, comeback about 36), but a broken rule shows up within about 10 buy days. Limits: the simulator leaves out the small rules (after-hours dip, earnings pop, year-end wide, discovery, conviction, Patient Levels) and the sharp-drop second buy; they are small but use the same cash. SHARP-DROP SECOND BUY switched off the same day: it wins per trade (+2.5% vs the S&P per add in both eras), but in the whole-account simulator with the live 45% cap it costs money in 2008-18 (14.4%/yr vs 18.7%) and deepens the worst drop (-44.8% vs -36.9%); it only helps 2019-26 (40.7% vs 37.2%), mostly 2023-26. Only while the S&P is above its 200-day: 2008-18 still 14.8%. A recent-era-only pattern, so it fails the two-era rule; re-test yearly. Live settings before vs after this audit: 24.0%/yr (2008-12 12.5, 2013-18 14.8, 2019-22 33.8, 2023-26 45.4), worst -46.5% -> 26.1%/yr (17.1, 19.3, 36.5, 38.3), worst -36.9%: better in three of four sub-periods and a much smaller worst drop, but about 7 points a year less in the 2023-26 boom. About 80 variants tried in this audit.",
+   "verdict": "Sharp drop, comeback, AI power and panic earn their place; year-end and Thanksgiving add ~0; panic sizes cut to 3/4 and the sharp-drop second buy switched off (it only helped 2019-26): 26.1%/yr vs 24.0%, worst drop -36.9% vs -46.5%, but less in a 2023-26-style boom.",
+   "status": "live",
+   "tickers": [],
+   "source": "research/round64_darwin_sweep.py; darwin.py; research/signals_registry.json (live_rules)"
+  },
+  {
+   "topic": "Does buying at ~3:30-3:40 PM (live) instead of at the close (backtests) change the rules' results? (tested 2026-11-29)",
+   "answer": "Signals rebuilt at 15:30 prices, no look-ahead, collected minute summaries 2016-2026 (research/round65_entry_timing.py). Average move from 15:30 to the close on each rule's buy days, per day: panic days -0.02% (2016-20) and +0.21% (2021-26, the only one near significance); sharp-drop days -0.04% and +0.07%; comeback days +0.16% and +0.09%; all days about 0.00%. Nothing holds in both eras, so the backtests' close fills are a fair stand-in for the live 3:30-3:58 PM entries and the Darwin scoreboard's yardsticks need no timing adjustment. No change to entry times. 5 measurements.",
+   "verdict": "Buying at 3:30-3:40 PM instead of the close makes no consistent difference (all within +-0.2%); backtest fills are fair, no change.",
+   "status": "context",
+   "tickers": [],
+   "roles": [
+    "pm",
+    "risk",
+    "exec",
+    "researcher",
+    "strategist",
+    "review",
+    "engineer"
+   ],
+   "source": "research/round65_entry_timing.py"
   }
- ]
+ ],
+ "format": "Each fact: topic, answer (full evidence), verdict (one line), status (live | practice | rejected | context | event | ops), tickers, roles, optional expires (YYYY-MM-DD). factbook.py sends each agent the full answer only for the few facts relevant to what it is looking at, one line for the rest, and the rejected ideas as a do-not-propose list."
 }
