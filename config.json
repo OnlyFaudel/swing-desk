@@ -563,10 +563,11 @@
     "deep_drop_pct": 20,
     "deep_size_pct": 15,
     "add": {
-      "enabled": true,
+      "enabled": false,
       "drop_pct": 10,
       "max_total_pct": 45,
-      "note": "Second buy (same dollars, once) when an open sharp-drop trade falls another 10%. Research 2026-11-24: sharp_drop_add."
+      "note": "Second buy (same dollars, once) when an open sharp-drop trade falls another 10%. Research 2026-11-24: sharp_drop_add.",
+      "off_2026_11_29": "Switched off by the round64 Darwin audit. The second buy wins per trade, but in the whole-account simulator (all rules, live lists, 45% cap, panic at 3/4 size) it costs money in 2008-18 (14.4%/yr vs 18.7%) and deepens the worst drop to -44.8% from -36.9%; it only helps 2019-26 (40.7% vs 37.2%), mostly 2023-26. A recent-era-only pattern fails the desk's two-era rule. Adding only while the S&P is above its 200-day also failed 2008-18 (14.8%). Re-test once a year; turn back on only if it holds in both eras."
     },
     "tier2_universe": [
       "AA",
