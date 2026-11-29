@@ -1104,6 +1104,31 @@
     "LEU",
     "BWXT"
    ]
+  },
+  {
+   "topic": "Hydrogen and fuel cells as the second desk: do our crash-rebound rules work there? (Sector Scout round 75, 2026-11-29)",
+   "answer": "research/next_sector/round75_hydrogen.py, same rule code as round 70 (live exits: sharp = down 15%+ in 5 sessions, sell at a +10% close or after 10; panic = S&P -2% and stock -3% and 15%+ under its 20-day high, +10% or 6), 0.2% costs, trades averaged per day, vs SPY, vs PBW (no hydrogen ETF before 2021) and vs the other basket names. Core US basket (PLUG, FCEL, BLDP, BE, CLNE, GEVO, HYLN + APD, LIN, CMI): sharp at the signal close -0.60% (t -0.7), 2008-18 -1.45, 2019-26 -0.22; at the next close -1.64 / +0.08. Panic at the signal close +0.80 / +0.66 (t 0.8) but at the next close +0.98 / -0.31: fails the both-entries bar. Pure plays (PLUG, FCEL, BLDP, BE): sharp -0.69 / +0.33 (signal close); panic +2.23 / +1.51 at the signal close (71 days, t 1.2) but +0.92 / -0.74 at the next close. Small/mid only (7): sharp -2.39 / -0.30. Only 3 pure plays have 2008 data and none passes the liquidity filter ($3, $5M a day) on most 2008-12 days; the only liquid 2008 names are CLNE and the big industrial-gas/engine makers (APD, LIN, CMI), which rarely crash. European pure plays (ITM, Ceres, Nel, PowerCell; not tradable on Alpaca) as a side check: sharp +1.84 at the signal close but -1.84 at the next close. Hydrogen small/mid basket correlates 0.30 (2010-18) and 0.50 (2019-26) with our nuclear core. 48 combinations. Context: by 2026 the hydrogen trade narrowed to Bloom (a data-center power story); PLUG and BLDP trade near $1.",
+   "verdict": "Hydrogen and fuel cells fail the first check: the sharp-drop rule loses money vs the S&P, the panic rule is positive only at the signal close (fails at the next close in 2019-26), and there are only 3 pure plays with 2008 history, none liquid in 2008-12.",
+   "status": "rejected",
+   "tickers": [
+    "PLUG",
+    "FCEL",
+    "BLDP",
+    "BE",
+    "CLNE",
+    "GEVO",
+    "HYLN",
+    "APD",
+    "LIN",
+    "CMI",
+    "PBW"
+   ],
+   "roles": [
+    "strategist",
+    "questioner",
+    "investigator"
+   ],
+   "source": "research/next_sector/round75_hydrogen.py; research/next_sector/candidates.md; https://247wallst.com/investing/2026/08/26/plug-power-sinks-5-bloom-and-fuelcell-slip-is-the-hydrogen-trade-narrowing-to-one-name/"
   }
  ],
  "format": "Each fact: topic, answer (full evidence), verdict (one line), status (live | practice | rejected | context | event | ops), tickers, roles, optional expires (YYYY-MM-DD). factbook.py sends each agent the full answer only for the few facts relevant to what it is looking at, one line for the rest, and the rejected ideas as a do-not-propose list."
