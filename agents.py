@@ -283,14 +283,24 @@ class Desk:
             kw["output_config"] = {"effort": "low"}
             kw["max_tokens"] = max(max_tokens, 2500)
         if web_search:
-            kw["tools"] = [{"type": "web_search_20260209", "name": "web_search", "max_uses": web_search}]
+            # basic, direct search (web_search_20250305). The newer 20260209 version runs searches from inside code execution
+            # by default ("dynamic filtering"), which our models refused: every Radar Scout search on Nov 29 came back as an
+            # error. The newer version with allowed_callers ["direct"] is the fallback.
+            kw["tools"] = [{"type": "web_search_20250305", "name": "web_search", "max_uses": web_search}]
+        wh = self.state.setdefault("web_search_health", {"ok": 0, "errors": {}}) if web_search else None
         try:
             resp = self.client.messages.create(**kw)
         except Exception as e:
             msg = str(e).lower()
             if web_search and "tool" in msg:
-                kw.pop("tools")
-                resp = self.client.messages.create(**kw)
+                wh["refused"] = {"at": dt.datetime.now().strftime("%Y-%m-%d %H:%M"), "model": model, "error": str(e)[:300]}
+                try:
+                    kw["tools"] = [{"type": "web_search_20260209", "name": "web_search", "max_uses": web_search, "allowed_callers": ["direct"]}]
+                    resp = self.client.messages.create(**kw)
+                except Exception as e2:
+                    wh["refused"]["fallback_error"] = str(e2)[:300]
+                    kw.pop("tools")  # answer without the web rather than not at all (the prompt says never to invent)
+                    resp = self.client.messages.create(**kw)
             elif "thinking" in msg or "output_config" in msg or "effort" in msg:  # model refused the setting: give it room instead
                 kw.pop("thinking", None); kw.pop("output_config", None)
                 kw["max_tokens"] = max(kw["max_tokens"], 3000)
@@ -302,6 +312,24 @@ class Desk:
             searches = resp.usage.server_tool_use.web_search_requests or 0
         except Exception:
             pass
+        if wh is not None:  # did the searches really work? (errors come back inside the answer, not as an exception)
+            try:
+                ok_n, errs = 0, {}
+                for b in resp.content:
+                    if getattr(b, "type", "") == "web_search_tool_result":
+                        c = getattr(b, "content", None)
+                        if isinstance(c, list):
+                            ok_n += 1
+                        else:
+                            code = getattr(c, "error_code", None) or (c.get("error_code") if isinstance(c, dict) else None) or "error"
+                            errs[code] = errs.get(code, 0) + 1
+                wh["ok"] = wh.get("ok", 0) + ok_n
+                for k_, v_ in errs.items():
+                    wh.setdefault("errors", {})[k_] = wh["errors"].get(k_, 0) + v_
+                wh["last"] = {"at": dt.datetime.now().strftime("%Y-%m-%d %H:%M"), "role": role, "model": model, "searches_ok": ok_n,
+                              "errors": errs, "tool": (kw.get("tools") or [{}])[0].get("type", "none")}
+            except Exception as e_:
+                print("web search health", e_)
         cost = self._charge(role, model, resp.usage, searches)
         text = "".join(b.text for b in resp.content if getattr(b, "type", "") == "text")
         if not text.strip() or getattr(resp, "stop_reason", "") == "max_tokens":  # ran out of room: one retry with more
