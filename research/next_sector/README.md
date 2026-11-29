@@ -3,4 +3,33 @@
 The owner wants a second desk built exactly like Swing Desk for another sector with big upside, niche, and workable
 (liquid stocks, public catalysts, data back to 2008 so the rules can be tested in both eras). Candidates and the
 quantitative check (our crash-rebound rules run on each sector's basket, 2008-2026, vs the S&P after costs) live here.
-The decision goes in decision.md once the owner picks; after that the new desk's own chat takes over.
+The decision goes in decision.md once a sector passes and the owner picks it; after that the new desk's own chat takes over.
+
+## Faudel's decision (2026-11-29, noon)
+
+Keep testing sectors with the SAME machine until one passes. When one does, it gets a desk built exactly like this one,
+learning and progressing the same way. Once both desks have live data, the AIs learn from both sides and the knowledge
+gets combined into one better trading program. Until a sector passes, there is no decision.md, so the Night Shift keeps
+every third run on this thread.
+
+## The pass bar (all must hold; this is how precious metals and grid equipment were judged)
+
+1. Screen: a sharp-drop or panic rule beats the S&P after 0.2% costs in BOTH 2008-18 and 2019-26 (live exits, entry at
+   the signal close and at the next close).
+2. New names: the same rule on names NOT in the screening basket (juniors, mid-tiers, recent listings) is positive in
+   both eras. This guards against a basket picked with hindsight.
+3. Whole account: in the account simulator (research/round64_darwin_sweep.py, unchanged, live settings) a desk on that
+   sector beats parking alone in all four stretches: 2008-12, 2013-18, 2019-22, 2023-26. The nuclear desk does.
+4. Its own bet: that account's daily returns move less than 0.6 with the nuclear desk's (otherwise it's the same desk twice).
+5. Not required: beating its own sector fund. Our own desk mostly rides group bounces too (round 70); record the group
+   share as a diagnostic, not a veto.
+6. Count everything: 21 baskets and roughly 450 variants so far (rounds 66-71, 68). The more baskets tested, the more
+   likely one passes by luck, so checks 2 and 3 are never skipped.
+
+## What "like ours" means (test these first)
+
+A theme group that booms and busts together on policy, commodity prices or hype; small and mid caps with heavy retail
+interest and high short interest; a long-term demand story, so crashes get bought back; at least 8-10 liquid names with
+2008 history. Untested sectors that fit: hydrogen and fuel cells (PLUG, FCEL, BLDP, BE), lithium on its own, steel,
+fertilizers and potash (MOS, CF, NTR, IPI), uranium-adjacent Canadian juniors (if data is reachable). Weaker fit (no
+long-term story): airlines, casinos.

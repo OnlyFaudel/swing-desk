@@ -166,6 +166,19 @@ with our power names. Tankers: VLCC rates came off record highs in November on g
 [Seatrade on DHT's Q4 bookings](https://www.seatrade-maritime.com/tankers/dht-books-68-of-vlcc-q4-spot-days-at-a-staggering-579-900-average?linkId=1034834510)):
 a war-distorted cycle, which is the opposite of what a 2008-2026 rule test can lean on.
 
+## Cancer vaccines / mRNA / oncology (round 68, Faudel's idea, 2026-11-29)
+
+Script: research/next_sector/round68_cancer_mrna_scan.py (22 variants). vs the S&P and vs XBI, next-close entry, 0.2% costs.
+
+| Basket | Sharp drop vs XBI: all / 08-18 / 19-26 | Panic vs XBI: all / without 2020 | Crash on its OWN news vs XBI | Names with 2008 data |
+|---|---|---|---|---|
+| Oncology, RNA and genomics with long history (14) | +0.14% (t 0.2) / -0.86 / +1.40 | +1.62% (t 1.8) / **+0.19% (t 0.3)** | +0.52% (t 0.6) | 14 of 14 loaded |
+| mRNA, cancer vaccines, cell and gene therapy (14) | -0.21% / -0.67 / -0.09 | +4.21% (t 2.3) / **+0.86% (t 0.9)** | **-1.20%** | 2 of 14 |
+
+Verdict: rejected. A biotech crash is usually a failed trial or an FDA rejection, real news that keeps sinking the stock;
+the only strong number (panic) was the 2020 vaccine boom. A great long-term story (Moderna's Phase 3 win) is a reason to
+own a company, not evidence that buying its crashes works. That is a different machine (trend or momentum), untested here.
+
 ## Where this leaves the search (after rounds 66-71: 19 baskets)
 
 Every sector so far either (a) beats the S&P only because the whole group bounces (precious metals, rare earths,
@@ -185,5 +198,6 @@ remaining candidates that are both niche and testable are few; the alternative i
 5. Live-desk follow-up (not this thread): a group-level crash rule (URNM or the core basket down 10-15% in 5 sessions)
    vs the stock-level sharp/panic rules, whole-account simulator, both eras (URA from 2010; LOO basket before).
 6. Still untested and niche: steel (CLF, NUE, STLD, X gone), lithium on its own, water utilities, airlines, gaming/casinos,
-   uranium-adjacent Canadian juniors on TSX-V (data access). Before testing more of the same, a decision.md draft with
-   Faudel on whether "same machine, new sector" is still the goal is probably worth more than another basket.
+   uranium-adjacent Canadian juniors on TSX-V (data access), plus hydrogen and fuel cells and fertilizers/potash.
+   Faudel answered on 2026-11-29: keep testing with the same machine until one passes (see README.md for the pass bar
+   and the "like ours" traits to test first). Cancer vaccines / mRNA / oncology done (round 68): rejected.
