@@ -957,7 +957,8 @@
   "questioner:2026-11-28:8": true,
   "notecheck:2026-11-28": true,
   "earnread:2026-11-28": true,
-  "questioner:2026-11-28:9": true
+  "questioner:2026-11-28:9": true,
+  "questioner:2026-11-28:10": true
  },
  "benchmark": {
   "shares": {
@@ -10974,26 +10975,26 @@
  },
  "spend": {
   "day": "2026-11-28",
-  "day_usd": 0.07035,
+  "day_usd": 0.08029,
   "month": "2026-11",
-  "month_usd": 2.90959,
-  "total_usd": 2.90959,
+  "month_usd": 2.91953,
+  "total_usd": 2.91953,
   "by_role": {
    "macro": 0.25206,
-   "whale": 0.02631,
+   "whale": 0.02905,
    "crowd": 0.01703,
    "level": 0.35552,
-   "scout": 0.28401,
+   "scout": 0.28445,
    "review": 0.23667,
    "auditor": 0.04723,
    "strategist": 0.18937,
    "pm": 0.45311,
-   "risk": 0.26598,
+   "risk": 0.26969,
    "investigator": 0.40061,
    "postmortem": 0.01905,
    "researcher": 0.03207,
    "engineer": 0.11897,
-   "questioner": 0.2116
+   "questioner": 0.21465
   }
  },
  "desk_log": [
@@ -11264,7 +11265,7 @@
   "SPY": 725.92,
   "SGOV": 100.71
  },
- "last_cycle": "2026-11-28 19:07 ET",
+ "last_cycle": "2026-11-28 20:07 ET",
  "ops": {
   "rejects": [
    1795639259.8065941,
@@ -60686,6 +60687,7 @@
  "seen_news": [
   "87e0a287df49cd52",
   "52dee3d37e759da2",
+  "ed5f4b9f02c999eb",
   "05752eb0e8aadb3e",
   "b695f296dd2e61f0",
   "04e5c0526493eb7e",
@@ -60996,6 +60998,7 @@
   "bc7af840aa242e64",
   "1be96b3daf4578d3",
   "6e29a5daa673e380",
+  "e33548173a1bb303",
   "068e5507f464ca6e",
   "2ade75a8237021d6",
   "dd8554223115749d",
@@ -61524,10 +61527,9 @@
   "1e9ac2ee38a1003f",
   "8868199eaca25050",
   "0e6fc088c11522c8",
-  "12fc0c7a240e4fef",
-  "e33548173a1bb303"
+  "12fc0c7a240e4fef"
  ],
- "news_slow_at": 1795910896.087806,
+ "news_slow_at": 1795914535.4131818,
  "officer": {
   "settled_cash": 82.44,
   "cash": 721.07,
@@ -219880,6 +219882,41 @@
    ],
    "practice": false,
    "end": "18:07"
+  },
+  {
+   "id": "20261128200759596364",
+   "title": "The Questioner, Nov 28 20:07",
+   "tickers": [],
+   "kind": "research",
+   "start": "2026-11-28 20:07",
+   "msgs": [
+    {
+     "t": "20:08",
+     "who": "questioner",
+     "to": "risk",
+     "text": "Several things in the notes are stale or contradict each other, and I want the team to check them before anyone acts. The 'SPY parking halt' note says it was lifted Nov 25, but the 'latest_posts' still mention it, and the 'Thanksgiving run-up' buys broke the basket gate, which the review already flagged as process. I also see that LIVE_ORDERS_RIGHT_NOW is empty, so nothing is resting, and the 'coming_up' list still shows TLN and BWXT reminders for orders that were already canceled.",
+     "outcome": false,
+     "notes": "question: The 'coming_up' list still has reminders for the BWXT and TLN buys, but both were canceled and LIVE_ORDERS_RIGHT_NOW is empty. Should those reminders be removed so nobody tries to act on a dead order?\nwhy it might matter: A stale reminder can lead someone to re-enter a level that the basket gate currently blocks, which is exactly the process error the review just flagged.\nask: risk\nkind: odd\nquestion: The Thanksgiving run-up and panic_rebound trades broke the 'no buys while the basket is below its 10-day average' rule. Is that gate enforced in code before every buy, or only written in the notes?\nwhy it might matter: The review admitted these trades skipped the gate. If the gate lives only in notes, the same error can repeat next week.\nask: risk\nkind: unexplained\nquestion: The PJM 2029/30 capacity auction is still scheduled to close Dec 15, and no FERC ruling on the delay is in "
+    },
+    {
+     "t": "20:08",
+     "who": "risk",
+     "to": "questioner",
+     "text": "Yes, the BWXT and TLN reminders should go. Both orders were canceled and nothing is resting, so a leftover reminder could prompt someone to re-enter a level the basket gate currently blocks, which is the process error the review flagged. I agree with the Questioner that these are stale.",
+     "outcome": false,
+     "notes": "verdict: relevant\naction: tell_owner\nwhy: LIVE_ORDERS_RIGHT_NOW is empty and the recently canceled list shows only the TLN $355.66 and BWXT $115.83 buys, so both reminders point at orders that no longer exist. The basket is also below its 10-day average, so re-entering either level would break the gate; removing the reminders is the safe move, and the owner should confirm the removal."
+    },
+    {
+     "t": "20:08",
+     "who": "whale",
+     "to": "questioner",
+     "text": "I checked the desk files on the Dec 15 PJM auction. Nothing in them shows anyone sizing CEG, VST or TLN for a pop-and-fade into that date, and no planned trim exists. The 'cap pattern' is a claim from the notes, but the files contain no test showing it reliably repeats, so we're holding the power names at whatever size they're at with no explicit decision made for that date.",
+     "outcome": false,
+     "notes": "verdict: relevant\naction: tell_owner\nwatch date: 2026-12-15\nresearch test: Test whether past PJM capacity-auction release days produced a pop and a 20-session fade in CEG/VST/TLN, and whether the pop was larger than the usual daily move, before deciding to trim into it.\nwhy: The power names carry real exposure into a known calendar event, and the desk has no recorded sizing decision for it. The desk's own history on post-event fades is thin, so this should be decided by the owner rather than assumed.\nfiles read: TLN Snapshot, CEG Snapshot, CEG Options and big money, PJM 2029/30 capacity auction delay, LIVE_ORDERS_RIGHT_NOW"
+    }
+   ],
+   "practice": false,
+   "end": "20:08"
   }
  ],
  "feed": [
@@ -226637,6 +226674,45 @@
     "sub": "What nobody had noticed yet, checked"
    },
    "thread": null
+  },
+  {
+   "t": "2026-11-28 20:08",
+   "who": "questioner",
+   "kind": "alert",
+   "title": null,
+   "text": "Worth your attention: The 'coming_up' list still has reminders for the BWXT and TLN buys, but both were canceled and LIVE_ORDERS_RIGHT_NOW is empty. Should those reminders be removed so nobody tries to act on a dead order?\n\nRisk Manager: Yes, the BWXT and TLN reminders should go. Both orders were canceled and nothing is resting, so a leftover reminder could prompt someone to re-enter a level the basket gate currently blocks, which is the process error the review flagged. I agree with the Questioner that these are stale.",
+   "tickers": [],
+   "art": {
+    "big": "Something we almost missed",
+    "sub": "The Questioner"
+   },
+   "thread": "20261128200759596364"
+  },
+  {
+   "t": "2026-11-28 20:08",
+   "who": "questioner",
+   "kind": "alert",
+   "title": null,
+   "text": "Worth your attention: The 'notes_used' and 'already_asked' lists both cite a Dec 15 PJM auction 'cap' pattern: the auction clears at the cap and the power stocks pop then fade. Has anyone sized any CEG, VST or TLN position into that date, or are the power names currently held at full size into it?\n\nWhale Watcher: I checked the desk files on the Dec 15 PJM auction. Nothing in them shows anyone sizing CEG, VST or TLN for a pop-and-fade into that date, and no planned trim exists. The 'cap pattern' is a claim from the notes, but the files contain no test showing it reliably repeats, so we're holding the power names at whatever size they're at with no explicit decision made for that date.",
+   "tickers": [],
+   "art": {
+    "big": "Something we almost missed",
+    "sub": "The Questioner"
+   },
+   "thread": "20261128200759596364"
+  },
+  {
+   "t": "2026-11-28 20:08",
+   "who": "questioner",
+   "kind": "learn",
+   "title": null,
+   "text": "Asked the team: The 'coming_up' list still has reminders for the BWXT and TLN buys, but both were canceled and LIVE_ORDERS_RIGHT_NOW is empty. Should those reminders be removed so nobody tries to act on a dead order? -> relevant | The 'notes_used' and 'already_asked' lists both cite a Dec 15 PJM auction 'cap' pattern: the auction clears at the cap and the power stocks pop then fade. Has anyone sized any CEG, VST or TLN position into that date, or are the power names currently held at full size into it? -> relevant",
+   "tickers": [],
+   "art": {
+    "big": "The Questioner",
+    "sub": "What nobody had noticed yet, checked"
+   },
+   "thread": null
   }
  ],
  "feed_people": {
@@ -227624,9 +227700,9 @@
    "lesson": "A panic_rebound buy must pass the basket-below-10-day-average block before entry, even when the stock looks oversold and the trade later wins."
   }
  ],
- "intel_at": 1795910849.2769318,
+ "intel_at": 1795914488.3339262,
  "intel_health": {
-  "at": "2026-11-28 19:08",
+  "at": "2026-11-28 20:08",
   "sources": {
    "Cigar Lake": 0,
    "McArthur River / Key Lake": 1,
@@ -227635,51 +227711,51 @@
    "Rook I / Arrow": 4,
    "Wheeler River / Phoenix": 3,
    "Port Hope / Blind River": 0,
-   "Westinghouse": 4,
-   "Kazakhstan": 28,
-   "Niger": 6,
-   "Namibia": 14,
+   "Westinghouse": 3,
+   "Kazakhstan": 29,
+   "Niger": 7,
+   "Namibia": 17,
    "Russia supply": 4,
    "Piketon": 14,
-   "HALEU": 10,
-   "Wyoming ISR": 10,
+   "HALEU": 9,
+   "Wyoming ISR": 20,
    "South Texas ISR": 1,
    "White Mesa / Utah": 8,
    "Rare earths (Energy Fuels)": 11,
    "Lynchburg / Erwin": 0,
-   "Naval reactors": 11,
+   "Naval reactors": 10,
    "Crane / Three Mile Island": 2,
    "Susquehanna": 5,
    "Comanche Peak": 7,
-   "PJM grid": 7,
+   "PJM grid": 8,
    "ERCOT grid": 10,
    "Data-center nuclear deals": 10,
    "Japan restarts": 11,
-   "China new builds": 6,
-   "Congress and laws": 28,
+   "China new builds": 7,
+   "Congress and laws": 36,
    "NRC decisions": 7,
-   "Energy Department": 17,
-   "White House and executive orders": 15,
+   "Energy Department": 27,
+   "White House and executive orders": 14,
    "Tariffs and trade": 5,
-   "India": 14,
+   "India": 15,
    "South Korea": 100,
    "Europe new builds": 52,
-   "France and UK": 8,
-   "Middle East": 28,
+   "France and UK": 9,
+   "Middle East": 61,
    "Asia newcomers": 40,
    "Canada SMRs": 7,
-   "Big tech power deals": 49,
-   "Iran": 49,
+   "Big tech power deals": 48,
+   "Iran": 50,
    "North Korea": 100,
-   "War zones": 14,
+   "War zones": 28,
    "AUKUS and navies": 26,
-   "Weapons programs": 18,
-   "Stockpiles and reserves": 17,
+   "Weapons programs": 19,
+   "Stockpiles and reserves": 16,
    "Sprott trust": 2,
    "Uranium price": 24,
    "US policy": 0,
-   "Lawsuits and investigations": 71,
-   "Workers and jobs": 20,
+   "Lawsuits and investigations": 33,
+   "Workers and jobs": 19,
    "CBC Saskatchewan": 20,
    "World Nuclear News": 52,
    "Federal Register (uranium)": 10,
@@ -227689,16 +227765,16 @@
   "failed": []
  },
  "intel_view": {
-  "updated": "2026-11-28 19:08",
+  "updated": "2026-11-28 20:08",
   "total": 1066,
-  "week": 610,
+  "week": 609,
   "places": {
    "South Korea": 61,
    "Uranium price": 59,
    "Kazakhstan": 46,
    "Asia newcomers": 33,
    "Workers and jobs": 31,
-   "AUKUS and navies": 30,
+   "AUKUS and navies": 29,
    "Weapons programs": 26,
    "War zones": 24,
    "Europe new builds": 23,
@@ -227708,7 +227784,7 @@
   },
   "bursts": [],
   "health": {
-   "at": "2026-11-28 19:08",
+   "at": "2026-11-28 20:08",
    "sources": {
     "Cigar Lake": 0,
     "McArthur River / Key Lake": 1,
@@ -227717,51 +227793,51 @@
     "Rook I / Arrow": 4,
     "Wheeler River / Phoenix": 3,
     "Port Hope / Blind River": 0,
-    "Westinghouse": 4,
-    "Kazakhstan": 28,
-    "Niger": 6,
-    "Namibia": 14,
+    "Westinghouse": 3,
+    "Kazakhstan": 29,
+    "Niger": 7,
+    "Namibia": 17,
     "Russia supply": 4,
     "Piketon": 14,
-    "HALEU": 10,
-    "Wyoming ISR": 10,
+    "HALEU": 9,
+    "Wyoming ISR": 20,
     "South Texas ISR": 1,
     "White Mesa / Utah": 8,
     "Rare earths (Energy Fuels)": 11,
     "Lynchburg / Erwin": 0,
-    "Naval reactors": 11,
+    "Naval reactors": 10,
     "Crane / Three Mile Island": 2,
     "Susquehanna": 5,
     "Comanche Peak": 7,
-    "PJM grid": 7,
+    "PJM grid": 8,
     "ERCOT grid": 10,
     "Data-center nuclear deals": 10,
     "Japan restarts": 11,
-    "China new builds": 6,
-    "Congress and laws": 28,
+    "China new builds": 7,
+    "Congress and laws": 36,
     "NRC decisions": 7,
-    "Energy Department": 17,
-    "White House and executive orders": 15,
+    "Energy Department": 27,
+    "White House and executive orders": 14,
     "Tariffs and trade": 5,
-    "India": 14,
+    "India": 15,
     "South Korea": 100,
     "Europe new builds": 52,
-    "France and UK": 8,
-    "Middle East": 28,
+    "France and UK": 9,
+    "Middle East": 61,
     "Asia newcomers": 40,
     "Canada SMRs": 7,
-    "Big tech power deals": 49,
-    "Iran": 49,
+    "Big tech power deals": 48,
+    "Iran": 50,
     "North Korea": 100,
-    "War zones": 14,
+    "War zones": 28,
     "AUKUS and navies": 26,
-    "Weapons programs": 18,
-    "Stockpiles and reserves": 17,
+    "Weapons programs": 19,
+    "Stockpiles and reserves": 16,
     "Sprott trust": 2,
     "Uranium price": 24,
     "US policy": 0,
-    "Lawsuits and investigations": 71,
-    "Workers and jobs": 20,
+    "Lawsuits and investigations": 33,
+    "Workers and jobs": 19,
     "CBC Saskatchewan": 20,
     "World Nuclear News": 52,
     "Federal Register (uranium)": 10,
@@ -228396,8 +228472,8 @@
   "afd8290622043c62",
   "971d34934a9a192f",
   "133ace46214fa2bd",
-  "5b727c8ffe748b88",
   "3c2851f76c7e4fb9",
+  "5b727c8ffe748b88",
   "9072aaac75f7221f",
   "e350e3c2ce700f95",
   "da0462559a103d97",
@@ -230999,7 +231075,7 @@
    }
   ]
  },
- "dossier_at": 1795910891.5156488,
+ "dossier_at": 1795914530.4604843,
  "sector_prices": {
   "_at": 1795894547.2770412,
   "Sprott Physical Uranium Trust (follows the uranium spot price)": {
@@ -231057,80 +231133,80 @@
    "name": "Cameco",
    "price": 63.56,
    "week_pct": 3.48,
-   "built": "2026-11-28 19:08"
+   "built": "2026-11-28 20:08"
   },
   {
    "ticker": "NXE",
    "name": "NexGen Energy",
    "price": 7.28,
    "week_pct": 5.05,
-   "built": "2026-11-28 19:08"
+   "built": "2026-11-28 20:08"
   },
   {
    "ticker": "UEC",
    "name": "Uranium Energy Corp",
    "price": 5.93,
    "week_pct": 2.86,
-   "built": "2026-11-28 19:08"
+   "built": "2026-11-28 20:08"
   },
   {
    "ticker": "DNN",
    "name": "Denison Mines",
    "price": 1.91,
    "week_pct": 5.8,
-   "built": "2026-11-28 19:08"
+   "built": "2026-11-28 20:08"
   },
   {
    "ticker": "UUUU",
    "name": "Energy Fuels",
    "price": 5.66,
    "week_pct": 3.28,
-   "built": "2026-11-28 19:08"
+   "built": "2026-11-28 20:08"
   },
   {
    "ticker": "LEU",
    "name": "Centrus Energy",
    "price": 84.79,
    "week_pct": -5.47,
-   "built": "2026-11-28 19:08"
+   "built": "2026-11-28 20:08"
   },
   {
    "ticker": "BWXT",
    "name": "BWX Technologies",
    "price": 115.57,
    "week_pct": -1.27,
-   "built": "2026-11-28 19:08"
+   "built": "2026-11-28 20:08"
   },
   {
    "ticker": "CEG",
    "name": "Constellation Energy",
    "price": 238.15,
    "week_pct": -5.51,
-   "built": "2026-11-28 19:08"
+   "built": "2026-11-28 20:08"
   },
   {
    "ticker": "VST",
    "name": "Vistra",
    "price": 122.35,
    "week_pct": -1.45,
-   "built": "2026-11-28 19:08"
+   "built": "2026-11-28 20:08"
   },
   {
    "ticker": "TLN",
    "name": "Talen Energy",
    "price": 359.64,
    "week_pct": 1.05,
-   "built": "2026-11-28 19:08"
+   "built": "2026-11-28 20:08"
   },
   {
    "ticker": "SECTOR",
    "name": "The nuclear sector",
    "price": null,
    "week_pct": null,
-   "built": "2026-11-28 19:08"
+   "built": "2026-11-28 20:08"
   }
  ],
- "heartbeat": "2026-11-28 19:07",
+ "heartbeat": "2026-11-28 20:07",
  "boss_watch": {
   "BWXT": "2026-12-01",
   "TLN": "2026-12-01"
@@ -231371,15 +231447,15 @@
  },
  "notes_audit": {
   "scout": {
-   "asked": 537,
-   "used": 494,
+   "asked": 538,
+   "used": 495,
    "notes": {
     "TLN Deals and contracts": 22,
     "CCJ Deals and contracts": 87,
     "BWXT Deals and contracts": 59,
-    "SECTOR Government and laws": 154,
+    "SECTOR Government and laws": 155,
     "UUUU Deals and contracts": 50,
-    "SECTOR Countries": 161,
+    "SECTOR Countries": 162,
     "CEG Deals and contracts": 73,
     "NXE Legal": 26,
     "NXE Deals and contracts": 19,
@@ -231699,8 +231775,8 @@
    "since": "2026-11-23"
   },
   "whale": {
-   "asked": 7,
-   "used": 7,
+   "asked": 8,
+   "used": 8,
    "notes": {
     "TLN Legal": 1,
     "SECTOR Uranium market": 2,
@@ -231709,7 +231785,7 @@
     "UUUU Snapshot": 1,
     "UUUU Options and big money": 1,
     "TLN Leadership and insiders": 1,
-    "TLN Snapshot": 1,
+    "TLN Snapshot": 2,
     "CCJ Ownership and analysts": 3,
     "CCJ Leadership and insiders": 3,
     "CCJ Options and big money": 3,
@@ -231719,7 +231795,11 @@
     "NXE Options and big money": 3,
     "UEC Ownership and analysts": 2,
     "SECTOR": 1,
-    "desk_notes already_checked_facts (TLN 10b5-1 sale, officer s": 1
+    "desk_notes already_checked_facts (TLN 10b5-1 sale, officer s": 1,
+    "CEG Snapshot": 1,
+    "CEG Options and big money": 1,
+    "PJM 2029/30 capacity auction delay": 1,
+    "LIVE_ORDERS_RIGHT_NOW": 1
    },
    "since": "2026-11-23"
   },
@@ -231743,7 +231823,7 @@
    "since": "2026-11-23"
   },
   "risk": {
-   "asked": 122,
+   "asked": 123,
    "used": 119,
    "notes": {
     "BWXT Price behavior": 3,
@@ -231835,7 +231915,7 @@
    "since": "2026-11-23"
   },
   "questioner": {
-   "asked": 73,
+   "asked": 74,
    "used": 73,
    "notes": {
     "TLN Snapshot": 49,
@@ -236867,6 +236947,24 @@
    "answer": "Checked the desk files for any plan to trim CEG, VST or TLN into a pop before Dec 15. Nothing in our files shows a planned trim, and the desk's own history says pops on auction release get sold, so holding or trimming into strength is a judgment call for the owner, not a current trade. The PJM Dec 15 auction is on the calendar with no delay ruling, so it is a real exposure for all three names.",
    "verdict": "relevant",
    "action": "watch"
+  },
+  {
+   "t": "2026-11-28 20:07",
+   "question": "The 'coming_up' list still has reminders for the BWXT and TLN buys, but both were canceled and LIVE_ORDERS_RIGHT_NOW is empty. Should those reminders be removed so nobody tries to act on a dead order?",
+   "kind": "odd",
+   "asked": "risk",
+   "answer": "Yes, the BWXT and TLN reminders should go. Both orders were canceled and nothing is resting, so a leftover reminder could prompt someone to re-enter a level the basket gate currently blocks, which is the process error the review flagged. I agree with the Questioner that these are stale.",
+   "verdict": "relevant",
+   "action": "tell_owner"
+  },
+  {
+   "t": "2026-11-28 20:07",
+   "question": "The 'notes_used' and 'already_asked' lists both cite a Dec 15 PJM auction 'cap' pattern: the auction clears at the cap and the power stocks pop then fade. Has anyone sized any CEG, VST or TLN position into that date, or are the power names currently held at full size into it?",
+   "kind": "missed",
+   "asked": "whale",
+   "answer": "I checked the desk files on the Dec 15 PJM auction. Nothing in them shows anyone sizing CEG, VST or TLN for a pop-and-fade into that date, and no planned trim exists. The 'cap pattern' is a claim from the notes, but the files contain no test showing it reliably repeats, so we're holding the power names at whatever size they're at with no explicit decision made for that date.",
+   "verdict": "relevant",
+   "action": "tell_owner"
   }
  ],
  "reactor_view": {
@@ -240022,8 +240120,8 @@
   }
  ],
  "movers": {
-  "at": 1795907216.816349,
-  "time": "2026-11-28 18:06",
+  "at": 1795914479.5943747,
+  "time": "2026-11-28 20:07",
   "list": [
    {
     "ticker": "LEU",
@@ -240280,7 +240378,7 @@
  },
  "watchdog": {},
  "watchdog_since": "2026-11-23 16:09",
- "watchdog_last": "2026-11-28 19:07",
+ "watchdog_last": "2026-11-28 20:07",
  "earnings_read": [
   "0001193125-26-439858",
   "0001062993-26-005762",
