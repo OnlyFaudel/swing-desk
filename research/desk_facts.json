@@ -1263,6 +1263,41 @@
     "investigator"
    ],
    "source": "research/next_sector/round79_fertilizers.py; research/next_sector/candidates.md; https://www.fertilizerdaily.com/20261005-u-s-fertilizer-prices-split-sharply-as-urea-jumps-9-and-uan28-falls-11/md/"
+  },
+  {
+   "topic": "Sprott uranium trust selling new units (and so buying uranium) as a signal for our miners (Explorer round 80, 2026-11-29)",
+   "answer": "Data: SPUT units outstanding from Yahoo (SRUUF share history, Jul 2021 - Nov 2026, 787 points; 75.2M units Jul 2021 -> 344,156,215 now). Signal: units up >= 0.25/0.5/1/2% over 10 sessions, using the count known 2 sessions earlier (no look-ahead), buy at the next close, hold 5/10/20 sessions, CCJ NXE UEC DNN UUUU URA URNM LEU minus SPY, 0.2% costs, clustered by entry day; momentum control = same number of days picked by the miners' own 10-day gain. Result: nothing reaches t 1.5 (best: >=1% growth, 20 sessions, +4.5% vs SPY, t 1.5, 29 days, against +1.5% for any 20-session window). The momentum control does about as well (+0.8 to +2.3%), so issuance mostly marks hot uranium sentiment, not extra buying power. It also decayed: >=1%/20 sessions was +10.0% (t 2.2, 13 days) in 2021-23 and -0.0% (16 days) in 2024-26; >=0.5%/10 sessions +2.2% then +0.4%. 30 variants tried. No 2008-18 era exists (the trust took its current form Jul 2021), so it could never pass the house test anyway. Current state: no new units since at least Aug 20 2026 (count unchanged), 0 premium days in Q3 2026 and 6 in Q2, and Nov 27 2026 price $18.00 vs NAV $21.45 (-16.1%), holding 81,697,348 lb U3O8; it cannot issue at a discount, so the trust is not a buyer now and turns into one only after the discount closes.",
+   "source": "research/round80_sput_issuance.py; yfinance SRUUF share history; sprott.com Sprott Physical Uranium Trust page (as of Nov 27 2026); SPUT Q3 2026 quarterly portfolio disclosure",
+   "verdict": "SPUT issuing new units does not predict our miners beyond plain uranium momentum and stopped working after 2023; don't trade it, just note that the trust is not buying while it trades at a ~16% discount.",
+   "status": "rejected",
+   "tickers": [
+    "CCJ",
+    "NXE",
+    "UEC",
+    "DNN",
+    "UUUU",
+    "LEU"
+   ]
+  },
+  {
+   "topic": "Index-fund flow days in December 2026: Russell reconstitution Dec 11, S&P/FTSE quarterly rebalance and quad witching Dec 18",
+   "answer": "Russell US indexes (now reconstituted twice a year; this is the first December one): rank day Oct 30, preliminary lists Nov 13 with updates Nov 20, Nov 27 and Dec 4, lock-down from Mon Nov 30, changes implemented at the close of Fri Dec 11 (NYSE closing auction / Nasdaq closing cross), new indexes from the open Mon Dec 14. Russell 1000/2000 breakpoint ~$5.8B; banding keeps members inside $2.5B-$9.8B where they are, so a Russell 1000 member moves down only below ~$2.5B and a Russell 2000 member moves up only above ~$9.8B. Russell 2000: 121-125 adds, 75-100 deletes; the June 2026 recon traded a record $553.9B at the close. None of our names is named in FTSE Russell's press material (the full lists are on its website; not read here). Our own rank-day estimates (Yahoo share counts x Oct 30 close, approximate): UUUU $2.0B, LEU $2.1B, SMR $2.3B (all under the $2.5B band: if any sat in the Russell 1000 it would drop to the Russell 2000, which usually means net index buying at the Dec 11 close), UEC $3.8B, OKLO $4.9B (inside the band: stay put), BWXT $12.0B, TLN $14.9B, NRG $20.2B (Russell 1000); LTBR $0.20B, ASPI $0.31B, URG $0.34B (Russell 2000 range, above the $144M floor). Then Fri Dec 18 close: quarterly options/futures expiration plus S&P 500/400/600 rebalance and FTSE Global Equity quarterly changes, all effective before the open Mon Dec 21 (S&P membership changes are usually announced the first Friday evening, i.e. ~Dec 4; not yet confirmed). Expect heavy closing volume and odd closing prints on Dec 11 and Dec 18 in our small names: closing-price signals (sharp drop, panic) on those two days can be flow-distorted. Earlier desk test: quad-witching days themselves showed no edge (rejected fact), so treat these as volume/execution days, not trade signals.",
+   "source": "LSEG/FTSE Russell press releases Sep 1 and Nov 13 2026 and insight Nov 25 2026 (lseg.com); FTSE Russell notice 'December 2026 Quarterly Changes' (Nov 13 2026); S&P DJI sector-index methodology note Nov 17 2026 (effective Dec 21); yfinance prices and share counts",
+   "verdict": "Dec 11 (Russell) and Dec 18 (S&P/FTSE rebalance + quad witching) are index-flow closes: expect distorted closing prices in our small names and check any signal fired on those closes twice; whether UUUU, LEU or SMR change Russell index is still unconfirmed.",
+   "status": "event",
+   "tickers": [
+    "UUUU",
+    "LEU",
+    "SMR",
+    "UEC",
+    "OKLO",
+    "NNE",
+    "LTBR",
+    "ASPI",
+    "URG",
+    "TLN"
+   ],
+   "expires": "2026-12-22"
   }
  ],
  "format": "Each fact: topic, answer (full evidence), verdict (one line), status (live | practice | rejected | context | event | ops), tickers, roles, optional expires (YYYY-MM-DD). factbook.py sends each agent the full answer only for the few facts relevant to what it is looking at, one line for the rest, and the rejected ideas as a do-not-propose list."

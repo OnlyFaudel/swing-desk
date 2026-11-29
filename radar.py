@@ -18,7 +18,7 @@ VST about 16% in November, because its only Vistra search was "Vistra nuclear".
 5. Web sweep (AI + 3 web searches, about 4 cents each): once an hour in market hours, a web search for anything big on our
    stocks and their drivers that the feeds missed. Off until there is credit for it (config radar.web_sweep.enabled).
 
-State: st["radar"] = {topics, spots, calls, record, inbox, backfilled}. Searches live in the state (not config.json), so
+State: st["news_radar"] = {topics, spots, calls, record, inbox, backfilled} (st["radar"] is the older options radar). Searches live in the state (not config.json), so
 the bot can grow them without anyone editing files.
 """
 import datetime as dt, hashlib, re, time
@@ -37,7 +37,7 @@ TOO_BROAD = {"stock", "stocks", "shares", "nuclear", "uranium", "power", "energy
 
 
 def _r(st):
-    r = st.setdefault("radar", {})
+    r = st.setdefault("news_radar", {})
     for k, v in (("topics", {}), ("spots", []), ("calls", []), ("record", {}), ("inbox", [])):
         r.setdefault(k, v)
     return r
