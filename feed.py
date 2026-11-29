@@ -48,6 +48,8 @@ PEOPLE = {
     "strategist": ("Strategist", "weekly theses", 2),
     "postmortem": ("Postmortem", "why a trade won or lost", 3),
     "researcher": ("Research Lead", "proposes ideas and writes the notebook", 5),
+    "hunter":    ("Pattern Hunter", "proposes patterns; code tests them on 2008-2026", 6),
+    "social":    ("Social Listener", "Reddit, YouTube, Bluesky and StockTwits: who's talking and why", 7),
     "system":    ("System", "plumbing and errors", 8),
 }
 
