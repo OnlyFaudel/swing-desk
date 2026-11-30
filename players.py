@@ -10,7 +10,7 @@ months. Measured from the close of the action day: the first-day jump is not cre
 Neutral starts (Hold, Equal-Weight) and unchanged targets are logged but not graded. A grade is final once its 6 months
 are up, and is never recomputed (so grades from Yahoo's long history survive the move to Alpaca's, which starts in 2016).
 
-Follow / bench (players with 10+ graded calls): right 60%+ of the time with an average edge -> follow (their items go
+Follow / bench (players with 10+ graded calls): right 60%+ of the time with an average edge of 2+ points -> follow (their items go
 to the front of the news queue and the team sees the record); right half the time or less, or no average edge -> bench
 (their rating headlines stop reaching the agents unless we hold the stock or have a buy waiting; they stay in the log
 and keep being graded, and come back only by being right on new calls). In between -> watch. Under 10 -> new.
@@ -37,6 +37,7 @@ CLAIMS = os.path.join(ROOT, "memory", "claims.json")
 NEWS_ACTIONS = os.path.join(ROOT, "memory", "analyst_actions.json")  # analyst_news.py (Alpaca/Benzinga, official)
 CORE = ["CCJ", "NXE", "UEC", "DNN", "UUUU", "LEU", "BWXT", "CEG", "VST", "TLN"]
 MIN_N = 10
+FOLLOW_EDGE = 2.0  # points vs the group over 3 months, on average: a 60% hit rate with no real edge is not worth following
 H3, H6, PRE, RUN = 63, 126, 20, 10.0  # trading days for 3 and 6 months; 20 days before; a 10-point run = chasing
 
 BUY = {"buy", "outperform", "outperformer", "overweight", "sector outperform", "market outperform", "speculative buy",
@@ -375,7 +376,7 @@ def status(rec):
         return "new"
     hit = rec["right_3m"] / n
     edge = rec.get("avg_edge_3m_pts")
-    if hit >= 0.6 and (edge is None or edge > 0):
+    if hit >= 0.6 and (edge is None or edge >= FOLLOW_EDGE):
         return "follow"
     if hit <= 0.5 or (edge is not None and edge <= 0):
         return "bench"
@@ -418,6 +419,114 @@ def record_line(name, rec, ticker=None):
     return s
 
 
+# ------------------------------------------------------------------ funds: their 13F adds and cuts, graded
+ETF_MGR = re.compile(r"MIRAE ASSET|GLOBAL X|VAN ECK|VANECK|SPROTT|ALPS ADVISORS|RANGE FUND|AMPLIFY|EXCHANGE TRADED CONCEPTS|"
+                     r"PROSHARES|DIREXION|INVESCO|ISHARES|WISDOMTREE|FIRST TRUST", re.I)
+# banks, brokers, wealth platforms and market makers: their 13F is clients' money, hedges and inventory, not a view
+NOT_VIEWS = re.compile(r"GOLDMAN SACHS GROUP|JPMORGAN CHASE|MORGAN STANLEY|BANK OF AMERICA|CITIGROUP|WELLS FARGO|UBS GROUP|UBS AG|"
+                       r"BNP PARIBAS|BARCLAYS|CREDIT SUISSE|ROYAL BANK OF CANADA|TORONTO.DOMINION|BANK OF MONTREAL|CANADIAN IMPERIAL|"
+                       r"BANK OF NOVA SCOTIA|NATIONAL BANK OF CANADA|NOMURA|MIZUHO|HSBC|SOCIETE GENERALE|MITSUBISHI UFJ|SUMITOMO MITSUI|"
+                       r"JANE STREET|CITADEL SECURITIES|SUSQUEHANNA|VIRTU|OPTIVER|\bIMC\b|HUDSON RIVER|JUMP FINANCIAL|TWO SIGMA SECURITIES|"
+                       r"GTS SECURITIES|FLOW TRADERS|WOLVERINE|PEAK6|SIMPLEX|\bXTX\b|\bDRW\b|TOWER RESEARCH|CUBIST|"
+                       r"RAYMOND JAMES FIN|STIFEL FIN|LPL FINANCIAL|AMERIPRISE|EDWARD JONES|ENVESTNET|INTERACTIVE BROKERS|"
+                       r"CHARLES SCHWAB|COMMONWEALTH EQUITY|CETERA|OSAIC|CANADA LIFE|SUN LIFE|MANULIFE|PRUDENTIAL FIN|METLIFE", re.I)
+OURS = CORE + ["OKLO", "SMR", "NNE"]
+
+
+def _fund_path():
+    import bigdata
+    return bigdata.path("sec13f", "fund_grades.json")  # VM disk: tens of thousands of rows, never saved to GitHub
+
+
+def grade_funds(px):
+    """Each fund's 13F move in one of our stocks (new position, sold out, +25% or more, -25% or more; index giants and
+    ETF managers left out: they follow money, not views), graded from the day after its 13F went public: the stock vs
+    its group over 3 and 6 months. Small stakes (under 0.3% of the stock's 13F-reported shares) are skipped."""
+    import holders13f
+    path = _fund_path()
+    doc = _load(path, {"grades": {}})
+    g_all = doc.setdefault("grades", {})
+    qs = holders13f.quarters()
+    lines = {}
+    for (p0, q0), (p1, q1) in zip(qs, qs[1:]):
+        gap = (dt.date.fromisoformat(p1) - dt.date.fromisoformat(p0)).days
+        if not 80 <= gap <= 100:
+            continue
+        filed = q1.get("filed") or {}
+        for t in OURS:
+            if px is None or t not in px:
+                continue
+            now_h, old_h = (q1.get("holders") or {}).get(t) or {}, (q0.get("holders") or {}).get(t) or {}
+            tot = max(sum(h[1] for h in now_h.values()), sum(h[1] for h in old_h.values()), 1.0)
+            for cik in set(now_h) | set(old_h):
+                n, o = now_h.get(cik) or [None, 0.0, 0.0], old_h.get(cik) or [None, 0.0, 0.0]
+                mgr = n[0] or o[0] or "?"
+                if holders13f.INDEX.search(mgr) or ETF_MGR.search(mgr) or NOT_VIEWS.search(mgr) or max(n[1], o[1]) / tot < 0.003:
+                    continue
+                if o[1] <= 0:
+                    d, what = 1, "new position"
+                elif n[1] <= 0:
+                    d, what = -1, "sold out"
+                else:
+                    ch = n[1] / o[1] - 1
+                    if abs(ch) < 0.25:
+                        continue
+                    d, what = (1, f"added {ch:.0%}") if ch > 0 else (-1, f"cut {-ch:.0%}")
+                key = f"{cik}|{t}|{p1}"
+                if (g_all.get(key) or {}).get("final"):
+                    continue
+                pub = filed.get(cik) or str(dt.date.fromisoformat(p1) + dt.timedelta(days=45))
+                if t not in lines:
+                    c = px[t].dropna()
+                    gi, gname = _group_index(px, t)
+                    lines[t] = (c, gi.reindex(c.index).ffill())
+                r = _grade_one({"date": str(dt.date.fromisoformat(pub) + dt.timedelta(days=1))}, *lines[t])
+                if r is None:
+                    continue
+                r.update({"dir": d, "firm": mgr, "cik": cik, "ticker": t, "date": pub, "period": p1, "what": what, "kind": "13F",
+                          "share_of_13f": round(max(n[1], o[1]) / tot, 4)})
+                for h in ("3m", "6m"):
+                    v = r.get(f"vs_group_{h}")
+                    if v is not None:
+                        r[f"right_{h}"] = bool(d * v > 0)
+                r["after_a_run"] = bool(d * r["before_20d_vs_group"] >= RUN)
+                g_all[key] = r
+    doc["built"] = dt.datetime.now().strftime("%Y-%m-%d %H:%M")
+    doc["quarters"] = [p for p, _ in qs]
+    _save(path, doc)
+    return doc
+
+
+def fund_records(doc=None):
+    doc = doc or _load(_fund_path(), {"grades": {}})
+    by = {}
+    for r in (doc.get("grades") or {}).values():
+        by.setdefault(r["cik"], []).append(r)
+    out = {}
+    for cik, rows in by.items():
+        rec = _rec(rows)
+        rec.update({"name": sorted(rows, key=lambda r: r["date"])[-1]["firm"], "covers": sorted({r["ticker"] for r in rows}),
+                    "by_stock": {t: _rec([r for r in rows if r["ticker"] == t]) for t in sorted({r["ticker"] for r in rows})}})
+        out[cik] = rec
+    return out
+
+
+def fund_moves(ticker, doc=None, recs=None, top=3):
+    """The latest quarter's 13F moves in this stock by funds with 10+ graded 13F moves (followed first), for the team."""
+    doc = doc or _load(_fund_path(), {"grades": {}})
+    recs = recs or fund_records(doc)
+    rows = [r for r in (doc.get("grades") or {}).values() if r["ticker"] == ticker]
+    if not rows:
+        return None
+    last = max(r["period"] for r in rows)
+    mv = [r for r in rows if r["period"] == last and (recs.get(r["cik"]) or {}).get("status") in ("follow", "watch", "bench")]
+    order = {"follow": 0, "watch": 1, "bench": 2}
+    mv.sort(key=lambda r: (order.get(recs[r["cik"]]["status"], 2), -r.get("share_of_13f", 0)))
+    out = [f"{r['firm'].title()} {r['what']} in {ticker} (13F for {last}, public {r['date']}); its past 13F moves in our stocks: "
+           + record_line("x", recs[r["cik"]]).split(": ", 1)[1] for r in mv[:top]]
+    return out or None
+
+
 # ------------------------------------------------------------------ the registry
 def _patterns(p):
     """News patterns: case-sensitive proper names (headlines capitalise them), plus a case-blind match for long ones."""
@@ -453,6 +562,12 @@ def build(px=None):
     gdoc = grade(px) if px is not None else _load(GRADES, {})
     recs = records(gdoc)
     try:
+        fdoc = grade_funds(px) if px is not None else _load(_fund_path(), {"grades": {}})
+        frec = fund_records(fdoc)
+    except Exception as e:
+        print("fund grading", e)
+        fdoc, frec = {"grades": {}}, {}
+    try:
         ingest_hunter_claims()
         crec = claim_records(grade_claims(px))
     except Exception as e:
@@ -475,7 +590,21 @@ def build(px=None):
         q = dict(p)
         q["holds"] = _holder_stakes(p.get("holder_match"), ppl, so)
         q["source"] = "seed"
+        if p.get("holder_match") and p.get("graded") and frec:  # a seed fund's 13F moves, across its filing entities
+            rx = re.compile("|".join(re.escape(m) for m in p["holder_match"]), re.I)
+            rows = [r for r in (fdoc.get("grades") or {}).values() if rx.search(r.get("firm") or "")]
+            if rows:
+                q["record"] = _rec(rows)
+                q["record"]["graded_on"] = "its 13F adds and cuts in our stocks"
         players[q["id"]] = q
+    seed_rx = [re.compile("|".join(re.escape(m) for m in p["holder_match"]), re.I) for p in seed if p.get("holder_match")]
+    for cik, rec in frec.items():  # other funds with a real record (8+ graded 13F moves)
+        if rec.get("n", 0) >= 8 and not any(rx.search(rec["name"]) for rx in seed_rx):
+            pid = f"fund:{cik}"
+            players[pid] = {"id": pid, "name": rec["name"].title(), "kind": "fund (13F)", "role": f"13F filer holding {', '.join(rec['covers'][:6])}",
+                            "news": [], "symbols": [], "tickers": rec["covers"], "graded": True, "record": rec, "status": "confirmed",
+                            "source": "SEC 13F data sets", "makes_money_from": "fees and performance",
+                            "forced_moves": "13F within 45 days of each quarter end"}
     for f, rec in recs.items():  # every analyst firm that covers our stocks, from the actions on file
         pid = "firm:" + _norm(f).replace(" ", "-")
         players[pid] = {"id": pid, "name": f, "kind": "bank analyst", "role": f"covers {', '.join(rec['covers'])}",
@@ -520,9 +649,12 @@ def build(px=None):
     _INDEX.clear()
     fl = sorted((p["name"] for p in players.values() if p.get("follow") == "follow"))
     bn = sorted((p["name"] for p in players.values() if p.get("follow") == "bench"))
+    qs = fdoc.get("quarters") or []
     return {"built": doc["built"], "players": len(players), "confirmed": sum(1 for p in players.values() if p.get("status") == "confirmed"),
             "to_confirm": sum(1 for p in players.values() if p.get("status") == "to confirm"),
             "analyst_calls_graded": sum(1 for g in (gdoc.get("grades") or {}).values() if g.get("dir") and g.get("right_3m") is not None),
+            "fund_moves_graded": sum(1 for g in (fdoc.get("grades") or {}).values() if g.get("right_3m") is not None),
+            "quarters_13f": {"n": len(qs), "oldest": qs[0] if qs else None, "newest": qs[-1] if qs else None},
             "follow": fl, "bench": bn}
 
 
