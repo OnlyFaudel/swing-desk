@@ -2874,6 +2874,24 @@ def intel_tick(st, today, force=False):
             st["flags"][f"analyst_news_up:{today}"] = True
             subprocess.Popen(["nice", "-n", "15", sys.executable, "analyst_news.py", "update"], cwd=ROOT, start_new_session=True,
                              stdout=open("/tmp/analyst_news.log", "a"), stderr=subprocess.STDOUT)
+        # insider trades from the SEC's Form 4s (insiders.py): back to 2016 at night until done, then each evening's new filings
+        if (not st["flags"].get("insiders_backfilled") and (now.weekday() >= 5 or now.time() >= dt.time(21, 0) or now.time() < dt.time(5, 30))
+                and time.time() - st["flags"].get("insiders_bf_t", 0) > 3600):
+            st["flags"]["insiders_bf_t"] = time.time()
+            try:
+                import insiders as _ins
+                bf = _ins._load().get("backfill") or {}
+                if bf and all(bf.get(x) == "done" for x in _ins.US):
+                    st["flags"]["insiders_backfilled"] = True
+                else:
+                    subprocess.Popen(["nice", "-n", "15", sys.executable, "insiders.py", "backfill"], cwd=ROOT, start_new_session=True,
+                                     stdout=open("/tmp/insiders.log", "a"), stderr=subprocess.STDOUT)
+            except Exception as e_:
+                print("insiders launch", e_)
+        if (st["flags"].get("insiders_backfilled") and now.time() >= dt.time(17, 30) and not st["flags"].get(f"insiders_up:{today}")):
+            st["flags"][f"insiders_up:{today}"] = True
+            subprocess.Popen(["nice", "-n", "15", sys.executable, "insiders.py", "update"], cwd=ROOT, start_new_session=True,
+                             stdout=open("/tmp/insiders.log", "a"), stderr=subprocess.STDOUT)
         if now.time() >= dt.time(21, 30) and not st["flags"].get(f"daytrade:{today}"):  # the paper day-trading lab (daytrade.py)
             st["flags"][f"daytrade:{today}"] = True
             subprocess.Popen(["nice", "-n", "15", sys.executable, "daytrade.py", "nightly"], cwd=ROOT, start_new_session=True,

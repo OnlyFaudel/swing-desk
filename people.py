@@ -95,6 +95,23 @@ def one(t):
                 print("analyst compare", t, e)
     holders = _rows(getattr(tk, "institutional_holders", None), 15)
     year_ago = str(dt.date.today() - dt.timedelta(days=365))
+    try:  # U.S. filers: the SEC's own Form 4s (insiders.py) replace Yahoo's table after the switch; compared until then
+        import insiders
+        if t in insiders.US:
+            sec = insiders.trades(t)
+            sec_tr = [{"date": r["date"], "who": r["who"], "role": r["role"], "kind": {"P": "buy", "S": "sell"}.get(r["code"], "award/other"),
+                       "shares": r["shares"], "value_usd": r.get("value_usd"), "what": r["kind"] + (" (pre-set 10b5-1 plan)" if r.get("plan_10b5_1") else ""),
+                       "plan_10b5_1": r.get("plan_10b5_1"), "source": "SEC Form 4"} for r in sec]
+            if yf.mode() == "official" and sec:
+                trades = sec_tr
+            elif sec and trades:
+                cut = str(dt.date.today() - dt.timedelta(days=90))
+                ys = sorted(x["date"] for x in trades if x["kind"] == "sell" and x["date"] >= cut)
+                ss = sorted(x["date"] for x in sec_tr if x["kind"] == "sell" and x["date"] >= cut)
+                yf._note("insider_trades", abs(len(ys) - len(ss)) <= max(1, len(ys) // 10),
+                         f"{t}: Yahoo {len(ys)} sales in 90 days, SEC Form 4 {len(ss)}")
+    except Exception as e:
+        print("insiders", t, e)
     sold = sum((x["value_usd"] or 0) for x in trades if x["kind"] == "sell" and x["date"] >= year_ago)
     bought = sum((x["value_usd"] or 0) for x in trades if x["kind"] == "buy" and x["date"] >= year_ago)
     def _is_ceo(o):
