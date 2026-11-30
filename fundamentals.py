@@ -10,8 +10,8 @@ Yahoo). Used after the switch by yfshim's Ticker(t).info.
 - Holders: 13F-reported shares / shares outstanding (holders13f.py); insiders' latest reported holdings (Form 4).
 - The company profile (name, description, website, head office, officers) doesn't come from a feed: the last one Yahoo
   gave during the side-by-side is kept (memory/profiles.json, with its date); leadership changes reach the team as news.
-- Short interest and the governance scores have no official free feed yet (the Hunter is looking): the last known values
-  are kept with their date.
+- Short interest: FINRA's twice-monthly settlement figures (shortint.py), as % of shares outstanding (FINRA has no float).
+- The governance scores have no official free feed: the last known values are kept with their date.
 
 memory/fundamentals.json   per ticker: the numbers above with as-of dates (refreshed weekly at night)
 """
@@ -236,6 +236,13 @@ def info(t, price=None):
                     "recommendationKey": None if mb is None else ("buy" if mb > 0.33 else "sell" if mb < -0.33 else "hold")})
     except Exception as e:
         print("consensus", t, e)
+    try:  # short interest: FINRA's last settlement (shortint.py) replaces the kept Yahoo values, all four keys together
+        import shortint
+        si = shortint.info_fields(t, sh)
+        if si:
+            out.update(si)
+    except Exception as e:
+        print("short interest", t, e)
     try:  # holders: 13F-reported shares vs shares outstanding
         import holders13f
         n = ((holders13f.load().get("names") or {}).get(t) or {})

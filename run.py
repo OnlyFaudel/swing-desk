@@ -2676,6 +2676,64 @@ def auto_check(st, desk, ex, data, prices, today, brk_state, now):
 
 
 # ======================================================================= intel collector (free, no AI)
+def launch_records(st, now, today):
+    """Public records (records.py): FINRA short interest, lobbying reports (LDA.gov), federal awards (USAspending.gov) and
+    House members' trade reports, each weekday evening after 5:40 PM (relaunched hourly if a restart cut it short); older
+    House reports hourly at night (and on weekends) until 2024 onward is read."""
+    import subprocess
+    status = os.path.join(ROOT, "memory", "records_status.json")
+    if (now.weekday() < 5 and now.time() >= dt.time(17, 40) and not st["flags"].get(f"records:{today}")
+            and time.time() - st["flags"].get("records_t", 0) > 3600):
+        st["flags"]["records_t"] = time.time()
+        try:
+            rs = json.load(open(status))
+        except Exception:
+            rs = {}
+        if rs.get("evening_done") == str(today):
+            st["flags"][f"records:{today}"] = True
+            return "done"
+        subprocess.Popen(["nice", "-n", "15", sys.executable, "records.py", "evening"], cwd=ROOT, start_new_session=True,
+                         stdout=open("/tmp/records.log", "a"), stderr=subprocess.STDOUT)
+        return "evening"
+    if (not st["flags"].get("house_backfill_done") and (now.weekday() >= 5 or now.time() < dt.time(5, 0)
+                                                       or (now.time() >= dt.time(21, 30) and st["flags"].get(f"records:{today}")))
+            and time.time() - st["flags"].get("house_bf_t", 0) > 3600):
+        st["flags"]["house_bf_t"] = time.time()
+        try:
+            hb = json.load(open(status)).get("house_backfill") or {}
+        except Exception:
+            hb = {}
+        if hb.get("done"):
+            st["flags"]["house_backfill_done"] = True
+            return "backfill done"
+        subprocess.Popen(["nice", "-n", "15", sys.executable, "records.py", "house_backfill", "150"], cwd=ROOT, start_new_session=True,
+                         stdout=open("/tmp/records.log", "a"), stderr=subprocess.STDOUT)
+        return "backfill"
+    return None
+
+
+def post_records(st):
+    """The lines the public-records run left for the feed (memory/records_status.json), posted once each."""
+    try:
+        rp = os.path.join(ROOT, "memory", "records_status.json")
+        mt = os.path.getmtime(rp) if os.path.exists(rp) else 0
+        if mt <= st["flags"].get("records_mtime", 0):
+            return 0
+        st["flags"]["records_mtime"] = mt
+        done = list(st["flags"].get("records_posted") or [])
+        n = 0
+        for it in (json.load(open(rp)).get("to_post") or []):
+            if it.get("id") and it["id"] not in done and it.get("text"):
+                done.append(it["id"])
+                feed.post(it.get("who") or "filings", it["text"], [x for x in it.get("tickers") or [] if x in T], kind="data")
+                n += 1
+        st["flags"]["records_posted"] = done[-80:]
+        return n
+    except Exception as e:
+        print("records post", e)
+        return 0
+
+
 def intel_tick(st, today, force=False):
     """Every ~30 min: local + official news by place, tagged by rules. Once a day: every reactor's power level."""
     cfg = CFG.get("intel", {})
@@ -2910,6 +2968,8 @@ def intel_tick(st, today, force=False):
             st["flags"][f"insiders_up:{today}"] = True
             subprocess.Popen(["nice", "-n", "15", sys.executable, "insiders.py", "update"], cwd=ROOT, start_new_session=True,
                              stdout=open("/tmp/insiders.log", "a"), stderr=subprocess.STDOUT)
+        launch_records(st, now, today)  # public records (records.py), each weekday evening; older House reports at night
+        post_records(st)
         # Asia as it trades (signals.py): the Asia ETFs in Alpaca's overnight session, hourly from 8:30 PM to 4 AM on
         # weeknights (Sunday included); a big move is posted once a night (information only, like the nowcast)
         if ((now.time() >= dt.time(20, 30) or now.time() < dt.time(4, 0)) and (now.weekday() < 4 or now.weekday() == 6 or (now.weekday() == 4 and now.time() < dt.time(4, 0)))

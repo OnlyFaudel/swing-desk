@@ -31,9 +31,12 @@ def _short(info):
     pct = info.get("shortPercentOfFloat"); dtc = info.get("shortRatio"); now, prev = info.get("sharesShort"), info.get("sharesShortPriorMonth")
     pct = round(pct * 100, 1) if isinstance(pct, (int, float)) else None
     level = None if pct is None else ("very high" if pct >= 20 else "high" if pct >= 12 else "normal" if pct >= 4 else "low")
-    return {"pct_of_float": pct, "days_to_cover": dtc, "level": level,
-            "change_vs_last_month_pct": round((now / prev - 1) * 100, 1) if now and prev else None,
-            "squeeze_watch": bool((pct is not None and pct >= 12) or (dtc or 0) >= 5)}
+    out = {"pct_of_float": pct, "days_to_cover": dtc, "level": level,
+           "change_vs_last_month_pct": round((now / prev - 1) * 100, 1) if now and prev else None,
+           "squeeze_watch": bool((pct is not None and pct >= 12) or (dtc or 0) >= 5)}
+    if info.get("shortSource"):  # FINRA (after the switch): a % of shares outstanding, dated by its settlement
+        out.update({"source": info["shortSource"], "as_of": info.get("shortInterestDate"), "basis": info.get("shortBasis")})
+    return out
 
 
 CANADA = {"CCJ": "CCO.TO", "NXE": "NXE.TO", "DNN": "DML.TO"}
