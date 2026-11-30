@@ -405,6 +405,47 @@ hyped, retail-heavy theme group after a crash, with SSO parking in between", and
 different theme mostly adds the same parking and the same market risk. If Faudel still wants a second desk, the
 remaining candidates that are both niche and testable are few; the alternative is a desk built on a DIFFERENT machine.
 
+## The opposite: what rises when uranium falls? (round 86, chat session, 2026-11-30)
+
+Faudel, Nov 30: "what if we do the complete opposite, finding a sector that moves up when uranium is down". Scripts:
+research/next_sector/round86_opposite_data.py (daily closes 2007-2026, yfinance, 120 of 123 symbols),
+round86_opposite_screen.py (results in round86_results.json) and round86_trend.py. The yardstick is the nuclear core basket
+(equal weight of the 10 core names that existed each day): -3.3%/yr in 2008-18 (worst -84%), +41.8%/yr in 2019-26 (worst
+-54%). Its drawdowns of 25%+: 2008 (-83%), Feb 2011-Jan 2016 (-84%), Nov 2021-Jan 2022 (-35%), Apr-May 2022 (-34%), May-Aug
+2024 (-26%), Jan-Apr 2025 (-40%), Oct-Nov 2025 (-26%), and Jan 28-Nov 20 2026 (-54%, still open: URA -57%, UUUU -82%, LEU
+-76%, while SPY was flat).
+
+Screen of ~90 funds (no trading rule; "does it go the other way, and does it pay to hold"), both eras:
+
+| Group | Daily corr with the basket (08-18 / 19-26) | On the basket's worst 5% of days | Basket drawdowns it gained in | Own %/yr (08-18 / 19-26) | 50/50 with the basket, 2019-26: %/yr, worst |
+|---|---|---|---|---|---|
+| Every stock sector, industry and country fund (about 70: staples, health care, utilities, defense, gold miners, REITs, banks...) | +0.20 to +0.67 | all fall (staples -0.5 to -0.9%, utilities -1.2%) | 0-5 of 9 | mostly positive | 22-39%, -32 to -66% |
+| Short S&P (SH; short Nasdaq PSQ is similar) | -0.52 / -0.56 | +1.8% / +1.9% | 8 of 9 (median +7%) | -10.2 / -13.1 | 15.0%, -29.6% |
+| Anti-beta (BTAL, from 2011) | -0.17 / -0.49 | +0.7% / +1.6% | 6 of 7 | -1.2 / -4.4 | 20.6%, -30.6% |
+| VIX futures (VIXY) / tail-risk (TAIL) | -0.44 / -0.47 | +5% to +7% (VIXY) | 5 of 7 | -48 / -47 (VIXY) | -4.6%, -57.7% (VIXY) |
+| US dollar (UUP) | -0.27 / -0.17 | +0.4% / +0.2% | 7 of 9 | +0.8 / +4.2 | 24.6%, -27.3% |
+| Long Treasuries (TLT) | -0.29 / -0.09 | +1.0% / 0.0% | 5 of 9 | +5.7 / -2.1 | 20.9%, -32.5% |
+| Gold (GLD) | +0.18 / +0.29 | -0.6% / -1.1% | 3 of 9 | +3.6 / +13.7 | 29.5%, -44.7% |
+| T-bills (BIL) | -0.08 / -0.02 | 0 | 7 of 9 (tiny) | +0.4 / +2.7 | **23.4%, -30.3%** |
+| Basket alone | 1 | about -5% | 0 | -3.3 / +41.8 | 41.8%, -54.0% |
+
+Trend following (round86_trend.py; the trend funds DBMF/KMLM/CTA only exist since 2019-22, so our own long-only version on
+13 funds that exist since 2007: each month hold what beat T-bills over 12 months, equal risk, next-close trades, 0.1%
+costs): +1.1%/yr in 2008-18 (worst -12.6%), +5.7%/yr in 2019-26 (worst -17.3%); correlation 0.11 / 0.37 with the basket. It
+held up in the crashes (2008: +2% while the basket fell 83%; 2011-16: +12%; 2026: -2% vs -54%), but it earns about what
+cash earns, so 50/50 with the basket (25.0%/yr, -32.1% in 2019-26) is no better than 50/50 with T-bills (23.4%, -30.3%).
+
+**Verdict: no "opposite sector" exists, and the opposite funds don't pay.** No stock group rises when uranium falls: every
+one moves with it and falls on its worst days, because the basket's bad days are mostly market bad days. What does rise
+(short-market funds, anti-beta, VIX, tail hedges, the dollar, and long Treasuries before 2019) is insurance: it loses
+money the rest of the time (SH -10 to -13%/yr, VIX -48%/yr). Half in any of them cut the 2019-26 worst drop from -54% to
+about -30%, and so did half in plain T-bills, which kept more of the return (23.4%/yr vs 15.0% with SH). The trend
+machine is a stable, nearly uncorrelated asset that earns about cash. For this basket the "opposite" that works is being
+out of uranium (in cash) during its down-trends: a timing question for the nuclear desk, not a second desk.
+Next (proposed to Faudel): a slower uranium trend gate in the whole-account simulator (out of the core names and parked in
+T-bills, not SSO, while the basket is below its 100- or 200-day average), both eras, against the live desk.
+Counted: 1 round, about 95 funds screened (no trading rule tuned) plus 1 trend rule (one setting, not tuned).
+
 ## Open (for the Night Shift)
 
 1. ~~Precious metals with live exits, whole-account simulator, juniors and silver separately~~ done (round 67): rejected.
