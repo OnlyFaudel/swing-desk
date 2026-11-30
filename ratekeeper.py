@@ -158,8 +158,16 @@ def _get(url, headers, data, timeout):
             egress.add("fetch", out_bytes + 1500 * new)
             raise urllib.error.HTTPError(url, r.status, r.reason, r.headers, None)
         raw = r.data
-    # a new connection sends ~1.5 KB (TCP + TLS handshake); every response costs ~2.5% of its size in acknowledgements
-    egress.add("fetch", out_bytes + 1500 * new + int(len(raw) * 0.025))
+        enc = str(r.headers.get("Content-Encoding") or "").lower()
+        try:
+            wire = int(r.headers.get("Content-Length") or 0) or (len(raw) // 4 if enc in ("gzip", "deflate", "br") else len(raw))
+        except ValueError:
+            wire = len(raw)
+        egress.add("fetch", out_bytes + 80 + 1500 * new + int(wire * 0.018))
+        egress.add("fetch_new_connections", 0, new)
+        return raw
+    # urllib path (tests, proxies): a new connection each time, no compression
+    egress.add("fetch", out_bytes + 80 + 1500 * new + int(len(raw) * 0.018))
     egress.add("fetch_new_connections", 0, new)
     return raw
 

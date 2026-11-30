@@ -292,7 +292,9 @@
         "Kazatomprom",
         "\"Sprott Physical Uranium\"",
         "Westinghouse reactor",
-        "\"McArthur River\" OR \"Cigar Lake\" uranium"
+        "\"McArthur River\" OR \"Cigar Lake\" uranium",
+        "\"Fermi America\" nuclear",
+        "(Senate OR House) nuclear permitting vote"
       ],
       "LEU": [
         "\"Centrus Energy\"",
@@ -306,7 +308,9 @@
         "nuclear power data center deal",
         "NRC license renewal",
         "data center moratorium",
-        "PJM capacity auction"
+        "PJM capacity auction",
+        "site:energy.gov \"202(c)\" OR \"emergency order\" grid PJM",
+        "(Hochul OR NYSERDA OR \"New York Power Authority\") nuclear"
       ],
       "NXE": [
         "\"NexGen Energy\""
@@ -328,12 +332,16 @@
         "Vistra nuclear",
         "Texas data center moratorium",
         "ERCOT data centers",
-        "\"Public Utility Commission of Texas\" data center"
+        "\"Public Utility Commission of Texas\" data center",
+        "\"Fermi America\" OR \"Project Matador\"",
+        "\"Project 59999\" OR \"large load interconnection agreement\" PUCT",
+        "ERCOT \"large load\" OR \"data center\" notice"
       ],
       "TLN": [
         "\"Talen Energy\"",
         "PJM capacity auction",
-        "Susquehanna data center"
+        "Susquehanna data center",
+        "site:energy.gov \"202(c)\" PJM emergency order"
       ]
     },
     "keywords": {
@@ -349,7 +357,9 @@
         "athabasca",
         "u3o8",
         "yellowcake",
-        "inkai"
+        "inkai",
+        "fermi america",
+        "project matador"
       ],
       "LEU": [
         "centrus",
@@ -378,7 +388,10 @@
         "pjm",
         "capacity auction",
         "data center moratorium",
-        "data-center moratorium"
+        "data-center moratorium",
+        "202(c)",
+        "nyserda",
+        "new york power authority"
       ],
       "NXE": [
         "nexgen",
@@ -421,7 +434,11 @@
         "hinojosa",
         "large load",
         "public utility commission of texas",
-        "texas puc"
+        "texas puc",
+        "fermi america",
+        "project matador",
+        "project 59999",
+        "202(c)"
       ],
       "TLN": [
         "talen",
@@ -429,7 +446,8 @@
         "pjm",
         "capacity auction",
         "data center moratorium",
-        "data-center moratorium"
+        "data-center moratorium",
+        "202(c)"
       ]
     },
     "max_items_per_run": 60,
@@ -451,7 +469,8 @@
     "slow_lane_minutes": 5,
     "_coverage_note_2026_11_29": "Widened after the bot missed the Texas data-center moratorium story (Nov 3-7): VST used to search only 'Vistra nuclear'. VST/TLN/CEG now also watch data-center politics, ERCOT/Texas PUC and PJM.",
     "_sources_note_2026_11_29": "Nov 29: every feed goes through ratekeeper.py (15 s timeout; a site that pushes back with 429/403/503 waits 2, 4, 8... up to 60 min while the rest keep running; a dead page is retried every 6 h and flagged) and every entry, routed or not, is saved by vault.py. The fast lane runs every minute around the clock (between full cycles at night and on weekends too), the slow lane every 5 min. Added: Utility Dive, PJM Inside Lines, Data Center Dynamics, POWER Magazine, IAEA, and Google News searches pinned to the Texas Tribune, the power trade press, Reuters, Bloomberg, FERC/ERCOT/PJM/Texas PUC and elections + data-center power (the Nov 3 Texas governor result that cut VST 14% came from exactly that corner).",
-    "night_batch_minutes": 10
+    "night_batch_minutes": 10,
+    "_sources_note_2026_11_29_hunter": "Added from the Hunter's inbox test (research/hunt/sources.json, Nov 29): DOE 202(c) emergency orders, New York's nuclear plan, Fermi America / Project Matador and the Texas PUC large-load rules (Project 59999) were stories our searches missed or got late; ERCOT market notices are read from ERCOT's own notice archive (pages.py)."
   },
   "hawk": {
     "stream_extra": [
