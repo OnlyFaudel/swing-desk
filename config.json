@@ -987,5 +987,7 @@
   "keyed": {
     "pjm_enabled": false,
     "note": "Free sources that need a free key (keyed.py). PJM's Data Miner terms forbid sharing its data or anything derived from it without a PJM license, and our repo and page are public, so PJM data stays on the VM disk only and runs only when pjm_enabled is true (Faudel's call). EIA's hourly grid data (public) covers PJM and ERCOT demand, forecasts and nuclear output."
-  }
+  },
+  "data_source": "compare",
+  "_data_source_note": "Nov 29 2026, Faudel: 'Yahoo: move off it now. Start the side-by-side this week and switch only after a clean week.' yfshim.py: yahoo = plain yfinance; compare = yfinance answers while a sample of the same calls is repeated on Alpaca's official API, Cboe's VIX file and Alpaca crypto, differences logged in memory/sidebyside.json; five clean trading days in a row switch the core calls (prices, extended hours, option chains, last price) to official (memory/data_source.json)."
 }

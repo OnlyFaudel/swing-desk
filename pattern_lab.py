@@ -81,7 +81,7 @@ def load(cfg, max_age_days=2, need_date=None):
         if not need_date or ("SPY" in cached and str(cached["SPY"].index[-1].date()) >= str(need_date)):
             return cached
         del cached
-    import yfinance as yf
+    import yfshim as yf
     names = sorted(set(universe(cfg)["all"]) | {"SPY", "^VIX"})
     raw = yf.download(names, start="2007-01-01", auto_adjust=True, progress=False, threads=True)
     data = {}

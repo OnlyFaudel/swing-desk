@@ -245,7 +245,7 @@ def _market(st):
     if c and time.time() - c.get("_at", 0) < 6 * 3600:
         return c
     try:
-        import yfinance as yf
+        import yfshim as yf
         px = yf.download(list(MARKET), period="1y", auto_adjust=True, progress=False)["Close"]
         out = {"_at": time.time()}
         for t, name in MARKET.items():

@@ -376,7 +376,7 @@ def weekly_rank(st, force=False):
     wk = "%d-W%02d" % dt.date.today().isocalendar()[:2]
     if st.get("ranking", {}).get("week") == wk and not force:
         return
-    import yfinance as yf
+    import yfshim as yf
     hourly = {}
     for t in CFG["watchlist"]:
         try:
@@ -882,7 +882,7 @@ def nightly_builders(st, px=None):
     the bench, data gaps and the paper day-trading desk. Runs inside memory_daily every evening, and once at start-up off
     hours when the cards don't exist yet (so the first cards are ready before the next session)."""
     if px is None:
-        import yfinance as yf
+        import yfshim as yf
         px = yf.download(list(T), start="2006-01-01", auto_adjust=True, progress=False)["Close"]
         px["_basket"] = (px[list(T)].pct_change().mean(axis=1).fillna(0) + 1).cumprod()
     try:  # playbook cards for every kind of event, graded against what happened, thin ones sent to the Hunter
@@ -909,7 +909,7 @@ def nightly_builders(st, px=None):
     except Exception as e:
         print("conditions failed", e)
     try:  # every failure saved with what we expected, what happened and why (failures.py)
-        import yfinance as _yf
+        import yfshim as _yf
         hl = _yf.download(sorted({v.get("ticker") for v in (st.get("vp_skipped") or [])[-200:] if v.get("ticker")}) or ["SPY"],
                           period="3mo", auto_adjust=True, progress=False)
         st["failures"] = {"new": failures.sync(st, dt.date.today(), {"high": hl["High"], "low": hl["Low"]}), **failures.summary()}
@@ -943,7 +943,7 @@ def memory_daily(st, data=None):
         feed.post("researcher", f"Loaded {n:,} company events from SEC filings since 2019 into the desk's long-term memory "
                   "(contracts, earnings, share offerings, leadership changes), with what each stock did afterwards.", kind="learn",
                   art={"big": f"{n:,} past events remembered", "sub": "Long-term memory loaded from SEC filings since 2019"})
-    import yfinance as yf
+    import yfshim as yf
     px = yf.download(list(T), start="2006-01-01", auto_adjust=True, progress=False)["Close"]  # deep history: events back to 2007
     px["_basket"] = (px[list(T)].pct_change().mean(axis=1).fillna(0) + 1).cumprod()
     desk_memory.fill(px)
@@ -1309,7 +1309,7 @@ def panic_check(st, desk, ex, data, prices, today, brk_state, now, force=False):
     rel = cfg.get("related_universe") or []
     if len(hits) < cfg.get("max_names", 3) and rel:  # nuclear first; empty slots go to the related stocks (tested: more trades, same quality)
         try:
-            import yfinance as yf
+            import yfshim as yf
             raw = yf.download(rel, period="4mo", auto_adjust=True, progress=False)
             extra = []
             for t in rel:
@@ -1333,14 +1333,14 @@ def panic_check(st, desk, ex, data, prices, today, brk_state, now, force=False):
         return
     vix = None
     try:
-        import yfinance as yf
+        import yfshim as yf
         vix = float(yf.download("^VIX", period="5d", auto_adjust=True, progress=False)["Close"].dropna().iloc[-1].squeeze())
     except Exception as e:
         print("vix", e)
     steps = cfg.get("size_steps", [10, 15, 25, 40, 50])
     below_trend = False
     try:  # crash brake: research 2026-11-23 (panic_rule_2008): S&P under its 200-day average -> smallest size only
-        import yfinance as yf
+        import yfshim as yf
         sc = yf.download("SPY", period="14mo", auto_adjust=True, progress=False)["Close"].dropna().squeeze()
         below_trend = bool(sc.iloc[-1] < sc.rolling(200).mean().iloc[-1])
     except Exception as e:
@@ -1784,7 +1784,7 @@ def park_check(st, ex, prices, today, now):
     st["flags"][f"park:{today}"] = True
     if cfg.get("mode") == "trend_2x":
         try:  # once a day: is the S&P above its 200-day average?
-            import yfinance as yf
+            import yfshim as yf
             sc = yf.download("SPY", period="14mo", auto_adjust=True, progress=False)["Close"].dropna().squeeze()
             last = float(prices.get("SPY") or sc.iloc[-1])
             sma = float(sc.tail(200).mean())
@@ -1888,7 +1888,7 @@ def seasonal_check(st, ex, data, prices, today, now):
         try:  # second tier (research 2026-11-24, year_end_wide): the 5 worst year-to-date among related + big stocks, small size
             ye = CFG.get("year_end_wide", {})
             if ye.get("enabled"):
-                import yfinance as yf
+                import yfshim as yf
                 pool = [t for t in dict.fromkeys((CFG.get("panic_rebound", {}).get("related_universe") or [])
                                                  + (CFG.get("sharp_drop", {}).get("tier2_universe") or [])) if t not in T]
                 raw = yf.download(pool, start=f"{today.year}-01-01", auto_adjust=True, progress=False)["Close"]
@@ -1950,7 +1950,7 @@ def comeback_buy(st, ex, today, brk_state, comebacks, cb):
         tr = st.get("park_trend") or {}
         if not tr.get("date") or tr["date"] < str(today - dt.timedelta(days=4)):
             try:
-                import yfinance as yf
+                import yfshim as yf
                 sc = yf.download("SPY", period="14mo", auto_adjust=True, progress=False)["Close"].dropna().squeeze()
                 tr = {"date": str(today), "above": float(sc.iloc[-1]) > float(sc.tail(200).mean())}
             except Exception:
@@ -2000,7 +2000,7 @@ def sharp_drop_add(st, ex, prices, today, cfg):
         px = prices.get(t)
         if not px:
             try:
-                import yfinance as yf
+                import yfshim as yf
                 px = float(yf.Ticker(t).fast_info["last_price"])
             except Exception:
                 continue
@@ -2069,7 +2069,7 @@ def sharp_drop_check(st, ex, prices, today, brk_state, now):
     t1set = set(tier1)
     hits, comebacks, cb = [], [], CFG.get("comeback", {})
     try:
-        import yfinance as yf
+        import yfshim as yf
         raw = yf.download(names, period="2mo", auto_adjust=True, progress=False)
         for t in names:
             if t not in raw["Close"]:
@@ -2167,7 +2167,7 @@ def signal_trades(st, ex, prices, today, brk_state, now):
     st["flags"][f"signals:{today}"] = True
     if brk_state.get("no_new_today") and not unleashed():
         return
-    import yfinance as yf
+    import yfshim as yf
     book = st["book"]
 
     def today_move(sym):
@@ -2258,7 +2258,7 @@ def earnings_pop_check(st, ex, prices, today, now, brk_state):
     if open_n >= cfg.get("max_open", 2):
         return
     names = list(dict.fromkeys(list(T) + (CFG.get("panic_rebound", {}).get("related_universe") or [])))
-    import yfinance as yf
+    import yfshim as yf
     try:
         raw = yf.download(names, period="1mo", auto_adjust=True, progress=False)["Close"]
     except Exception as e:
@@ -2326,7 +2326,7 @@ def earnings_tonight(st, t, today):
         cache.clear(); cache["_date"] = str(today)
     if t not in cache:
         try:
-            import yfinance as yf
+            import yfshim as yf
             ed = yf.Ticker(t).get_earnings_dates(limit=8)
             cache[t] = bool(ed is not None and any(d.date() in (today, today + dt.timedelta(days=1)) for d in ed.index))
         except Exception:
@@ -3123,7 +3123,7 @@ def _prev_close_px(st, t):
     if cache.get(t):
         return cache[t]
     try:
-        import yfinance as yf
+        import yfshim as yf
         h = yf.Ticker(t).history(period="5d")["Close"].dropna()
         h = h[[d < market.now_et().date() for d in h.index.date]]
         v = float(h.iloc[-1]) if len(h) else None
@@ -3356,7 +3356,7 @@ def radar_sweep(st, desk, today, now):
 
 def _ext_prices(tickers):
     """Latest pre-market or after-hours price per ticker (Yahoo 5-minute bars with extended hours), today only."""
-    import yfinance as yf
+    import yfshim as yf
     raw = yf.download(sorted(set(tickers)), period="1d", interval="5m", prepost=True, progress=False, auto_adjust=True)
     out = {}
     if raw is None or raw.empty:
@@ -3556,6 +3556,27 @@ def keep_records(st, today, now):
                       "bench. The team pulls the card for each news item before it discusses.", kind="learn")
         except Exception as ex_:
             print("first build", ex_)
+    try:  # off Yahoo (yfshim.py): each trading day's side-by-side verdict after the close; 5 clean days in a row switch at 8 PM
+        import yfshim
+        if now.weekday() < 5 and not market.is_holiday(today) and now.time() >= dt.time(16, 45) and st["flags"].get("sbs_day") != str(today):
+            st["flags"]["sbs_day"] = str(today)
+            v = yfshim.close_day(today)
+            if v:
+                st["sidebyside"] = {**v, "mode": yfshim.mode()}
+                if not v["clean"] and yfshim.mode() == "compare":
+                    feed.post("system", "Yahoo side-by-side, " + str(today) + ": not clean yet (" + "; ".join(v["why"][:3])
+                              + f"). Clean days in a row: {v['streak']} of 5.", [], kind="data")
+        sb = st.get("sidebyside") or {}
+        if (yfshim.mode() == "compare" and sb.get("streak", 0) >= 5 and now.time() >= dt.time(20, 0)
+                and not st["flags"].get("sbs_switched")):
+            st["flags"]["sbs_switched"] = str(today)
+            yfshim.switch(f"5 clean trading days in a row through {sb.get('day')}")
+            notify_once(st, "sbs_switch", "Off Yahoo: switched",
+                        "Five clean trading days in a row: prices, extended hours, last prices and option chains now come from "
+                        "Alpaca's official API and the VIX from Cboe. Company info, earnings dates, holders and analyst actions "
+                        "still come from Yahoo until their SEC and news replacements are built.")
+    except Exception as ex_:
+        print("side-by-side", ex_)
     if time.time() - st.get("keyed_at", 0) >= 3600:  # free sources that need a free key (keyed.py): silent until the key is in
         st["keyed_at"] = time.time()
         try:
@@ -3884,7 +3905,7 @@ def mover_radar(st, now):
         return m.get("list", [])
     out = []
     try:
-        import yfinance as yf, numpy as np
+        import yfshim as yf, numpy as np
         names = list(T) + [t for t in CFG.get("panic_rebound", {}).get("related_universe", []) if t not in T]
         raw = yf.download(names, period="4mo", auto_adjust=True, progress=False)
         for t in names:

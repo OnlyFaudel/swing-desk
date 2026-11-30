@@ -3,7 +3,7 @@ import datetime as dt
 from zoneinfo import ZoneInfo
 import numpy as np
 import pandas as pd
-import yfinance as yf
+import yfshim as yf
 
 ET = ZoneInfo("America/New_York")
 INTRADAY = {}  # latest 5-minute bars per ticker (used by the simulator to fill resting orders)

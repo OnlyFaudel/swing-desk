@@ -50,7 +50,7 @@ def history_moves(kind="offering_dilution"):
 
 def quote_put(t, days_min=9, days_max=40):
     """The nearest at-the-money put expiring 9-40 days out, with its real bid/ask and implied volatility."""
-    import yfinance as yf
+    import yfshim as yf
     tk = yf.Ticker(t)
     spot = float(tk.history(period="1d", interval="5m").Close.iloc[-1])
     today = dt.date.today()
@@ -87,7 +87,7 @@ def evaluate(q, moves, hold_days=5):
 def quote_spread(t, days_min=9, days_max=40, width_pcts=(5, 8, 10, 15)):
     """Bear put spreads: buy the at-the-money put, sell a cheaper lower-strike put. Max gain = width - cost; max loss = cost.
     Returns every candidate width with its real cost (buy at the ask, sell at the bid)."""
-    import yfinance as yf
+    import yfshim as yf
     tk = yf.Ticker(t)
     spot = float(tk.history(period="1d", interval="5m").Close.iloc[-1])
     today = dt.date.today()
@@ -156,7 +156,7 @@ def is_trigger(titles):
 
 def mark(q_contract, t, side="bid"):
     """Today's bid (or ask) for a contract we hold (practice)."""
-    import yfinance as yf
+    import yfshim as yf
     sym = q_contract
     exp = "20" + sym[len(t):len(t) + 6]
     e = f"{exp[:4]}-{exp[4:6]}-{exp[6:8]}"
