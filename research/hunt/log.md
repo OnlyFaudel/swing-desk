@@ -481,3 +481,40 @@ One entry per run, newest at the bottom: time, item id and kind, what was found 
   2. Dates for the 2027 Piper Sandler Energy, BMO Metals & Mining (late Feb), Raymond James (early Mar), Morgan Stanley and UBS energy and power, BofA and JPMorgan (May-June), Bernstein (late May), and EEI Financial (Nov) conferences.
   3. Vistra's event list, the Sprott symposium date and Ciampaglia's podcasts, and Yellow Cake's late-January operating update.
   The next run should take req-claims-log or req-bigtech-transcripts instead.
+
+## 2026-11-30 17:45 ET: req-bigtech-transcripts (request, priority 3): where the big power buyers publish call transcripts, and their next results days. Run 1, part-done
+
+- Picked it because no priority-5 or -4 work is open (req-x-retest waits until Dec 14), req-conference-calendar run 3 waits until about Dec 14, and the 16:36 run named this or req-claims-log next. This one finishes cleanly in one run apart from the dates that aren't announced yet.
+- **What each company publishes (8 sources.json entries, "for": "req-bigtech-transcripts"):**
+  - **Microsoft: yes, HTML.** The full transcript is inline on the quarter's event page, microsoft.com/en-us/investor/events/fy-<YYYY>/earnings-fy-<YYYY>-q<n>, plus a Word copy (aka.ms/transcriptfy27q1 -> cdn-dynmedia-1.microsoft.com/is/content/microsoftcorp/TranscriptFY<yy>Q<n>, a .docx).
+  - **Alphabet: yes, as a PDF** on its IR host, s206.q4cdn.com/479360582/files/doc_events/<YYYY>/<Mon>/<DD>/<YYYY>_Q<n>_Earnings_Transcript.pdf (same pattern for 2025 Q3 and 2026 Q3). The CEO's prepared remarks also go up as HTML on blog.google during the call (2026-10-28 21:05 UTC).
+  - **Meta: yes, as PDFs**, s21.q4cdn.com/399680738/files/content_files/META-Q<n>-<YYYY>-Earnings-Call-Transcript.pdf and ...-Prepared-Remarks.pdf.
+  - **SpaceX: yes**, its own "Edited Transcript" PDF on s21.q4cdn.com/184289198/. The folder and file name changed between Q2 and Q3, so the link has to be found, not built. Date notice about 15 days ahead (Jul 20 for Aug 4).
+  - **Nvidia: partly.** Its own CFO commentary PDF goes up about 1:20 PM PT, before the call (Q3 FY27: "Securing land, power and shell for data centers has become the next critical phase in the AI infrastructure buildout."). The call transcript on its IR host is made by FactSet CallStreet (copyright FactSet, "no reproduction"), so it is for internal reading at most.
+  - **Amazon: no transcript**, webcast only ("at least three months at amazon.com/ir").
+  - **Oracle: no transcript mentioned**, webcast only. It announces its results day 8 days ahead (Sep 2 for Sep 10 2026; Dec 2 for Dec 10 2025).
+  - **Tesla: none found.** Searches showed only third-party transcripts and its update deck; ir.tesla.com was not opened.
+  - **How soon:** Microsoft, Alphabet, Meta and SpaceX transcripts were all findable on the results day or the day after. Alphabet's PDF folder is dated the call day. Exact posting hours weren't checked.
+- **Terms: not settled.** The Microsoft, Google, NVIDIA and Meta terms pages each asked for an approval, so they were skipped, not retried. None of the IR pages read forbids reading. SpaceX's "Privacy and Legal" page has no terms of use at all. terms_ok is null in every entry. Safe use: read once per quarter with the bot's identified User-Agent, and never republish.
+- **Wrote 5 calendar.json entries** (confirmed, kind "results day", with "ticker" set to the big-tech company and "tickers" CEG, VST, TLN) for the latest calls: MSFT Oct 28, GOOGL Oct 28, META Oct 21, SPCX Oct 20, NVDA Nov 17.
+  - Only MSFT (the event page) and GOOGL (the blog remarks) got a "transcript_url", because those are HTML.
+  - The PDFs went in "transcript_pdf" (and "prepared_remarks_pdf" for Meta), so the bot doesn't use them up (see the fix below).
+  - Checked with mechanics.hunter_dates(): no card changed (agency_day 128, index_rebalance 50, political_day 23, sprott_purchase 9). bigtech.power_sentences() catches both SpaceX Musk lines.
+- **FIX PROPOSAL for bigtech.check_transcripts() (Faudel or a code session; I don't change .py):**
+  - Today it decodes whatever it fetches as text and strips HTML. On a PDF or .docx that yields only compressed bytes, so power_sentences() finds nothing (tested: an empty list).
+  - Worse, the URL is then added to "seen", so it is never read again.
+  - The fix: if the bytes start with b"%PDF", use house_trades.text_of() (pypdf is already in requirements.txt). If they start with b"PK", read word/document.xml from the zip. Also read r.get("transcript_pdf") and r.get("prepared_remarks_pdf") along with "transcript_url".
+  - Until that ships, Meta, SpaceX, Nvidia and Alphabet's full transcript are on the calendar but not read. SpaceX matters most: its Oct 20 call ("the constraint ... is more in power and cooling and infrastructure than it is in chips"; "an incremental 20 GW of power, cooling, and infrastructure next year") is the one that moved BE, CEG, VST and TLN on Oct 21.
+- **Next results days: none announced yet**, so no confirmed future entries. Expected from last year's pattern:
+  - Oracle Q2 FY27: about Dec 8-10 2026, with the notice around Dec 1-3.
+  - Microsoft, Meta and Tesla: late January 2027; notices in early January.
+  - Alphabet and Amazon: early February 2027.
+  - Nvidia Q4 FY27: late February 2027; last year's notice came Jan 28 for Feb 25.
+  - SpaceX Q4: a notice about 15 days ahead.
+- Sources: https://www.microsoft.com/en-us/investor/events/fy-2027/earnings-fy-2027-q1, https://cdn-dynmedia-1.microsoft.com/is/content/microsoftcorp/TranscriptFY26Q1, https://abc.xyz/investor/events/event-details/2025/2025-Q3-Earnings-Call-2025-4OI4Bac_Q9/, https://s206.q4cdn.com/479360582/files/doc_events/2026/Oct/28/2026_Q3_Earnings_Transcript.pdf, https://blog.google/company-news/inside-google/message-ceo/alphabet-earnings-q3-2026/, https://investor.atmeta.com/investor-news/press-release-details/2026/Meta-Reports-Third-Quarter-2026-Results/default.aspx, https://s21.q4cdn.com/399680738/files/content_files/META-Q3-2026-Earnings-Call-Transcript.pdf, https://s21.q4cdn.com/184289198/files/content_files/SpaceX-Third-Quarter-2026-Webcast-Transcript.pdf, https://s21.q4cdn.com/184289198/files/doc_financials/2026/q2/SpaceX-Q2-2026-Earnings_Transcript-FINAL.pdf, https://ir.spacex.com/updates/releases-details/2026/SpaceX-to-Post-Second-Quarter-2026-Results-and-Host-Webcast-on-August-4-2026-2026-g8layJlbFm/default.aspx, https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Announces-Financial-Results-for-Third-Quarter-Fiscal-2027/default.aspx, https://s201.q4cdn.com/141608511/files/doc_financials/2027/Q327/Q3FY27-CFO-Commentary.pdf, https://s201.q4cdn.com/141608511/files/doc_financials/2026/q4/NVDA-Q4-2026-Earnings-Call-25-February-2026-5_00-PM-ET.pdf, https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Sets-Conference-Call-for-Fourth-Quarter-Financial-Results/default.aspx, https://aboutamazon.com/news/company-news/amazon-earnings-q3-2026-report, https://investor.oracle.com/investor-news/news-details/2026/Oracle-Sets-the-Date-for-its-First-Quarter-Fiscal-Year-2027-Earnings-Announcement/default.aspx, https://investor.oracle.com/investor-news/news-details/2025/Oracle-Sets-the-Date-for-its-Second-Quarter-Fiscal-Year-2026-Earnings-Announcement/default.aspx, https://www.fool.com/investing/2026/10/21/why-spacex-stock-popped-after-earnings
+- Still open for run 2:
+  1. **About Dec 2-4:** add Oracle's Q2 FY27 results day (confirmed, from its "Oracle Sets the Date" release).
+  2. **About Jan 5-15:** add the Microsoft, Meta, Tesla, Alphabet, Amazon and SpaceX results days as their notices come out. Nvidia's notice comes late January.
+  3. **After each call:** add the transcript links. Use "transcript_url" for HTML; for PDFs use "transcript_url" only once the PDF fix above has shipped.
+  4. Open ir.tesla.com for a deck or transcript, and retry the terms pages only if a search result gives a fetchable copy.
+  Until about Dec 2, the next run should take req-claims-log.
