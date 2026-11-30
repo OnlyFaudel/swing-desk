@@ -442,9 +442,22 @@ money the rest of the time (SH -10 to -13%/yr, VIX -48%/yr). Half in any of them
 about -30%, and so did half in plain T-bills, which kept more of the return (23.4%/yr vs 15.0% with SH). The trend
 machine is a stable, nearly uncorrelated asset that earns about cash. For this basket the "opposite" that works is being
 out of uranium (in cash) during its down-trends: a timing question for the nuclear desk, not a second desk.
-Next (proposed to Faudel): a slower uranium trend gate in the whole-account simulator (out of the core names and parked in
-T-bills, not SSO, while the basket is below its 100- or 200-day average), both eras, against the live desk.
-Counted: 1 round, about 95 funds screened (no trading rule tuned) plus 1 trend rule (one setting, not tuned).
+
+Quick basket-level check of that timing (round86_gate.py: hold the basket only while it closed above its N-day average the
+day before, otherwise T-bills, 0.2% per switch):
+
+| Gate | 2008-18 %/yr, worst (basket: -3.3, -84%) | 2019-26 %/yr, worst (basket: +41.8, -54%) | Days in uranium (08-18 / 19-26) |
+|---|---|---|---|
+| 50-day average | +8.4, -49% | +28.8, -44% | 47% / 60% |
+| 100-day | -0.8, -65% | +20.6, -56% | 46% / 67% |
+| 150-day | +0.2, -73% | +20.7, -51% | 43% / 73% |
+| 200-day | +2.5, -67% | +22.3, -60% | 47% / 77% |
+
+Only the 50-day gate helped the bad era much, and it gave up 13 points a year in 2019-26; the slower gates lost most of
+the 2019-26 gain to whipsaws without cutting the worst drop. From Jan 28 2026 the 200-day gate lost 21% vs the basket's
+45%. So timing is not free either. The live desk does not hold the basket all the time (it buys crashes and parks in
+SSO), so any gate has to be judged in the whole-account simulator, not on the basket.
+Counted: 1 round, about 95 funds screened (no trading rule tuned), 1 trend rule (one setting) and 4 gate lengths.
 
 ## Open (for the Night Shift)
 
