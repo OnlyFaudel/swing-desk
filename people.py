@@ -93,7 +93,32 @@ def one(t):
                          f"{t}: official feed has {hit} of Yahoo's {len(recent)} actions in 90 days")
             except Exception as e:
                 print("analyst compare", t, e)
-    holders = _rows(getattr(tk, "institutional_holders", None), 15)
+    if yf.mode() == "official":  # the SEC's 13F data sets (holders13f.py) instead of Yahoo's holder table
+        holders = []
+        try:
+            import holders13f
+            so = holders13f.load()
+            for h in ((so.get("names") or {}).get(t) or {}).get("top", [])[:15]:
+                holders.append({"Date Reported": so.get("period"), "Holder": h["manager"], "pctHeld": None,
+                                "share_of_13f": h["share_of_13f"], "Value": h["value_usd"], "source": "SEC 13F data sets"})
+        except Exception as e:
+            print("13F holders", t, e)
+    else:
+        holders = _rows(getattr(tk, "institutional_holders", None), 15)
+    consensus = {"target_mean": info.get("targetMeanPrice"), "rating": info.get("recommendationKey"), "count": info.get("numberOfAnalystOpinions")}
+    if yf.mode() == "official" and official:  # from the Benzinga actions: each firm's latest target and rating in 12 months
+        last = {}
+        for a in sorted(official, key=lambda a: a["date"]):
+            if a["date"] >= str(dt.date.today() - dt.timedelta(days=365)):
+                last[a["firm"]] = a
+        tg = [a["target"] for a in last.values() if a.get("target")]
+        import players as _pl
+        b = [_pl.bucket(a.get("to")) for a in last.values() if a.get("to")]
+        b = [x for x in b if x is not None]
+        mean_b = (sum(b) / len(b)) if b else None
+        consensus = {"target_mean": round(sum(tg) / len(tg), 2) if tg else None,
+                     "rating": None if mean_b is None else ("buy" if mean_b > 0.33 else "sell" if mean_b < -0.33 else "hold"),
+                     "count": len(last), "source": "Benzinga via Alpaca: each firm's latest call in 12 months"}
     year_ago = str(dt.date.today() - dt.timedelta(days=365))
     try:  # U.S. filers: the SEC's own Form 4s (insiders.py) replace Yahoo's table after the switch; compared until then
         import insiders
@@ -131,7 +156,7 @@ def one(t):
             "insider_trades": trades[:80], "top_holders": holders,
             "analysts": {"latest": analysts[:25], "upgrades_12m": sum(1 for a in analysts if a["date"] >= year_ago and (a["action"] or "").lower() == "up"),
                          "downgrades_12m": sum(1 for a in analysts if a["date"] >= year_ago and (a["action"] or "").lower() == "down"),
-                         "target_mean": info.get("targetMeanPrice"), "rating": info.get("recommendationKey"), "count": info.get("numberOfAnalystOpinions")},
+                         **consensus},
             "financials": {k: info.get(k) for k in FIN if info.get(k) is not None},
             "short_interest": _short(info)}, trades, analysts
 
