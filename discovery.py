@@ -32,8 +32,11 @@ def _load(p, d):
         return d
 
 
+HUNTED = os.path.join(ROOT, "memory", "hunted_events.json")  # past examples the Hunter found (playbook.py)
+
+
 def _events():
-    ev = desk_memory.events() + _load(ARCHIVE, []) + _load(PRICE, []) + _load(HISTORY, []) + _load(PEOPLE, [])
+    ev = desk_memory.events() + _load(ARCHIVE, []) + _load(PRICE, []) + _load(HISTORY, []) + _load(PEOPLE, []) + _load(HUNTED, [])
     one = {}
     for e in ev:  # the same kind of event on the same stock and day counts once
         one.setdefault((e["ticker"], e["date"], e["type"]), e)
