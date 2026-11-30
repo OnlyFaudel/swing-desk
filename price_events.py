@@ -82,18 +82,78 @@ def _macro_etf(tickers, start):
     return out
 
 
+EIA_EVENTS = {"gas": ("natural gas", 0.05, "NYMEX gas front month"), "oil": ("oil", 0.04, "NYMEX WTI front month")}
+
+
+def _eia_events(tickers, start):
+    """Gas and oil from EIA's official daily prices (keyed.py; Faudel, Nov 30 2026: "switch gas and oil to EIA's official
+    prices"): the NYMEX front months, as before, without their expiry jumps; same event names and sizes. Returns (events,
+    last EIA day per key), or (None, {}) while the EIA history isn't there."""
+    try:
+        import keyed
+    except Exception:
+        return None, {}
+    out, last = [], {}
+    for key, (name, thr, label) in EIA_EVENTS.items():
+        c1id, c2id, rule = keyed.EVENT_SERIES[key]
+        c1, c2 = keyed.series(c1id), keyed.series(c2id)
+        if c1 is None or c2 is None or len(c1) < 500:
+            return None, {}
+        ch, _ = keyed.front_month_returns(c1, c2, rule)
+        ch = ch[ch.index >= max(start, "2006-01-01")]
+        last[key] = str(c1.index[-1].date())
+        for way, m in (("up", ch >= thr), ("down", ch <= -thr)):
+            for d in m.index[m.fillna(False).values]:
+                if str(d.date()) < "2007-01-01":
+                    continue
+                title = f"Big day for {name}: {way} ({label} {ch[d] * 100:+.1f}%, EIA)"
+                for t in list(tickers) + ["_basket"]:
+                    out.append({"ticker": t, "date": str(d.date()), "title": title, "type": f"macro_{key}_{way}", "source": "EIA (official)",
+                                "r0": None, "r1": None, "r5": None, "r20": None, "r60": None, "x5": None, "x20": None})
+    return out, last
+
+
+def _with_eia(out, tickers, start, mode):
+    """Gas and oil: EIA's official prices replace the other source up to EIA's last published day; later days (EIA posts
+    weekly) keep the other source's events until EIA catches up."""
+    eia, last = _eia_events(tickers, start)
+    if eia is None:
+        return out, False
+    keep = [e for e in out if not any(e.get("type", "").startswith(f"macro_{k}_") and e["date"] <= last[k] for k in EIA_EVENTS)]
+    if mode == "compare":  # side by side: does EIA flag the same big days as the futures (Yahoo)?
+        try:
+            import yfshim as yf
+            for k in EIA_EVENTS:
+                a = {(e["date"], e["type"]) for e in out if e["ticker"] == "_basket" and e["type"].startswith(f"macro_{k}_")
+                     and OFFICIAL_FROM <= e["date"] <= last[k]}
+                b = {(e["date"], e["type"]) for e in eia if e["ticker"] == "_basket" and e["type"].startswith(f"macro_{k}_")
+                     and e["date"] >= OFFICIAL_FROM}
+                j = len(a & b) / max(1, len(a | b))
+                yf._note("eia_macro", True, f"{k}: Yahoo futures {len(a)} big days since 2016, EIA {len(b)}, same day {len(a & b)} ({j:.0%})")
+            yf._flush()
+        except Exception as e:
+            print("eia compare", e)
+    return keep + eia, True
+
+
 def _macro(tickers, start):
     """The economy's big daily moves, attached to every stock (so the engine can see which group they help or hurt) and
     to the basket: gas sets power prices (CEG/VST/TLN), rates hit builders and miners raising money, the dollar and oil move commodities.
-    After the switch: the ETF stand-ins from 2016, the futures-based events before 2016 kept as they were; until then
-    the futures (Yahoo), with the ETF version compared day by day (yfshim's side-by-side)."""
+    Gas and oil come from EIA's official daily prices once its history is in (keyed.py), whatever the data source mode.
+    After the switch off Yahoo: the ETF stand-ins from 2016 for the dollar and the 10-year, the futures-based events
+    before 2016 kept as they were; until then the futures (Yahoo), with the ETF version compared day by day."""
     import yfshim as yf
     if yf.mode() == "official":
         try:
             old = [e for e in json.load(open(PATH)) if e.get("type", "").startswith("macro_") and e["date"] < OFFICIAL_FROM]
         except Exception:
             old = []
-        return old + _macro_etf(tickers, start)
+        return _with_eia(old + _macro_etf(tickers, start), tickers, start, "official")[0]
+    return _with_eia(_macro_futures(tickers, start), tickers, start, yf.mode())[0]
+
+
+def _macro_futures(tickers, start):
+    import yfshim as yf
     px = yf.download(list(MACRO), start=start, auto_adjust=True, progress=False)["Close"]
     out = []
     for sym, (name, thr) in MACRO.items():
