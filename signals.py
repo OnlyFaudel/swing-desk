@@ -21,7 +21,7 @@ def registry():
 
 
 def _closes(tickers, period="3y"):
-    import yfinance as yf
+    import yfshim as yf
     raw = yf.download(list(tickers), period=period, auto_adjust=True, progress=False)
     out = {}
     for t in tickers:

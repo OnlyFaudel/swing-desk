@@ -15,7 +15,7 @@ COLS = ["contractSymbol", "strike", "lastPrice", "bid", "ask", "volume", "openIn
 
 
 def record(tickers, max_days=70, today=None, out=None, name=None, pace=0.0):
-    import yfinance as yf
+    import yfshim as yf
     today = today or dt.date.today()
     out = out or OUT
     os.makedirs(out, exist_ok=True)

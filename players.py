@@ -1,0 +1,740 @@
+"""The players: who the big money in our sector is, what forces their hand, and whether they turn out right (Faudel,
+Nov 29 2026: "I want the bot to understand how the big money in our sector thinks and decides... Grade the people too...
+We follow more of the ones who are right and early, and the rest go to the bench." Plan, approved 9:27 PM:
+https://claude.ai/artifact/14NDJAzhfmwyaj2LAQZuxw).
+
+Grading, the same idea as our own agents: an analyst's rating or price-target change is a call on the stock against
+its group. It is right when the stock then beats its group (or lags it, for a bearish call) over 3 months, and over 6
+months. Measured from the close of the action day: the first-day jump is not credited, since nobody could trade it.
+"After a run" = the stock had already moved 10+ points the same way vs its group in the 20 days before (chasing).
+Neutral starts (Hold, Equal-Weight) and unchanged targets are logged but not graded. A grade is final once its 6 months
+are up, and is never recomputed (so grades from Yahoo's long history survive the move to Alpaca's, which starts in 2016).
+
+Follow / bench (players with 10+ graded calls): right 60%+ of the time with an average edge -> follow (their items go
+to the front of the news queue and the team sees the record); right half the time or less, or no average edge -> bench
+(their rating headlines stop reaching the agents unless we hold the stock or have a buy waiting; they stay in the log
+and keep being graded, and come back only by being right on new calls). In between -> watch. Under 10 -> new.
+
+memory/players.json         the registry: research/players_seed.json + what our files show (13F holders, analyst firms)
+                            + what the Hunter confirmed (research/hunt/players.json), each with its record
+memory/analyst_grades.json  every analyst action, graded once its window is complete
+memory/claims.json          the claims log: who said what, when, about which stock, the source, the talk-vs-holdings checks
+"""
+import datetime as dt
+import glob
+import hashlib
+import json
+import os
+import re
+
+import numpy as np
+
+ROOT = os.path.dirname(os.path.abspath(__file__))
+SEED = os.path.join(ROOT, "research", "players_seed.json")
+OUT = os.path.join(ROOT, "memory", "players.json")
+GRADES = os.path.join(ROOT, "memory", "analyst_grades.json")
+CLAIMS = os.path.join(ROOT, "memory", "claims.json")
+NEWS_ACTIONS = os.path.join(ROOT, "memory", "analyst_actions.json")  # analyst_news.py (Alpaca/Benzinga, official)
+CORE = ["CCJ", "NXE", "UEC", "DNN", "UUUU", "LEU", "BWXT", "CEG", "VST", "TLN"]
+MIN_N = 10
+H3, H6, PRE, RUN = 63, 126, 20, 10.0  # trading days for 3 and 6 months; 20 days before; a 10-point run = chasing
+
+BUY = {"buy", "outperform", "outperformer", "overweight", "sector outperform", "market outperform", "speculative buy",
+       "strong buy", "accumulate", "positive", "top pick", "add", "conviction buy", "long-term buy", "speculative outperform",
+       "moderate buy", "outperform (speculative)", "buy (speculative)"}
+SELL = {"sell", "underperform", "underweight", "reduce", "negative", "sector underperform", "market underperform",
+        "strong sell", "underperformer"}
+HOLD = {"hold", "neutral", "equal-weight", "equal weight", "market perform", "sector perform", "peer perform", "sector weight",
+        "in-line", "in line", "perform", "market weight", "mixed", "tender", "speculative hold"}
+
+# analyst firms: one name per research team (mergers kept together), and how headlines spell them
+FIRMS = {
+    "BofA": ["B of A Securities", "BofA Securities", "BofA", "Bank of America", "Merrill Lynch"],
+    "JPMorgan": ["JP Morgan", "J.P. Morgan", "JPMorgan"],
+    "Goldman Sachs": ["Goldman Sachs", "Goldman"],
+    "Morgan Stanley": ["Morgan Stanley"],
+    "Jefferies": ["Jefferies"],
+    "Wells Fargo": ["Wells Fargo"],
+    "Barclays": ["Barclays"],
+    "UBS": ["UBS"],
+    "CIBC": ["CIBC"],
+    "TD Cowen": ["TD Cowen", "Cowen & Co.", "Cowen and Company", "Cowen"],
+    "TD Securities": ["TD Securities"],
+    "Scotiabank": ["Scotiabank", "Scotia Capital"],
+    "Roth": ["Roth MKM", "Roth Capital"],
+    "Truist": ["Truist Securities", "Truist", "SunTrust Robinson Humphrey", "SunTrust"],
+    "HSBC": ["HSBC"],
+    "Mizuho": ["Mizuho"],
+    "H.C. Wainwright": ["HC Wainwright & Co.", "H.C. Wainwright", "HC Wainwright"],
+    "BMO Capital": ["BMO Capital", "BMO"],
+    "RBC Capital": ["RBC Capital", "RBC"],
+    "Raymond James": ["Raymond James"],
+    "Canaccord Genuity": ["Canaccord Genuity", "Canaccord"],
+    "Citigroup": ["Citigroup", "Citi"],
+    "KeyBanc": ["Keybanc", "KeyBanc"],
+    "Guggenheim": ["Guggenheim"],
+    "Wolfe Research": ["Wolfe Research"],
+    "Evercore ISI": ["Evercore ISI Group", "Evercore ISI", "Evercore"],
+    "Stifel": ["Stifel"],
+    "Bernstein": ["Bernstein"],
+    "Seaport": ["Seaport Global", "Seaport Research"],
+    "Craig-Hallum": ["Craig-Hallum"],
+    "Northland": ["Northland Capital Markets", "Northland Securities"],
+    "Lake Street": ["Lake Street"],
+    "Benchmark": ["The Benchmark Company", "Benchmark Co"],
+    "Needham": ["Needham"],
+    "Baird": ["Baird"],
+    "BTIG": ["BTIG"],
+    "B. Riley": ["B. Riley Securities", "B. Riley", "B Riley"],
+    "Daiwa": ["Daiwa Capital", "Daiwa"],
+    "Deutsche Bank": ["Deutsche Bank"],
+    "BNP Paribas": ["BNP Paribas", "Exane"],
+    "CLSA": ["CLSA"],
+    "Maxim Group": ["Maxim Group"],
+    "Argus": ["Argus Research"],
+    "Melius": ["Melius Research", "Melius"],
+    "Vertical Research": ["Vertical Research"],
+    "William Blair": ["William Blair"],
+    "Cantor Fitzgerald": ["Cantor Fitzgerald"],
+    "Sidoti": ["Sidoti & Co.", "Sidoti"],
+    "Noble Capital": ["Noble Capital Markets"],
+    "Janney": ["Janney Montgomery Scott", "Janney"],
+    "Alembic": ["Alembic Global"],
+    "Drexel Hamilton": ["Drexel Hamilton"],
+    "Cormark": ["Cormark Securities", "Cormark"],
+    "Dundee": ["Dundee Capital", "Dundee"],
+    "Salman Partners": ["Salman Partners"],
+    "GLJ Research": ["GLJ Research"],
+    "Credit Suisse": ["Credit Suisse"],
+    "Macquarie": ["Macquarie"],
+    "National Bank": ["National Bank Financial", "National Bankshares", "NBF"],
+    "Haywood": ["Haywood Securities", "Haywood"],
+    "Desjardins": ["Desjardins"],
+    "Oppenheimer": ["Oppenheimer"],
+    "Piper Sandler": ["Piper Sandler"],
+    "Citizens JMP": ["Citizens JMP", "JMP Securities"],
+    "Wedbush": ["Wedbush"],
+    "Loop Capital": ["Loop Capital"],
+    "Ladenburg Thalmann": ["Ladenburg Thalmann"],
+    "Morningstar": ["Morningstar"],
+}
+_FIRM_KEY = {}
+
+
+def _norm(s):
+    return re.sub(r"[^a-z0-9]+", " ", str(s or "").lower()).strip()
+
+
+for _canon, _alts in FIRMS.items():
+    for _a in [_canon] + _alts:
+        _FIRM_KEY[_norm(_a)] = _canon
+
+
+def canon_firm(name):
+    """One name per research team: 'B of A Securities' and 'BofA' -> 'BofA'; unknown firms keep their own name."""
+    n = _norm(name)
+    if not n:
+        return None
+    if n in _FIRM_KEY:
+        return _FIRM_KEY[n]
+    for k in sorted(_FIRM_KEY, key=len, reverse=True):  # 'jefferies llc' -> Jefferies
+        if len(k) >= 4 and (n.startswith(k + " ") or n == k):
+            return _FIRM_KEY[k]
+    return re.sub(r"\s+", " ", str(name)).strip()
+
+
+def bucket(rating):
+    r = _norm(rating).replace(" ", "-") if rating else ""
+    r2 = _norm(rating)
+    if r2 in BUY or r in BUY:
+        return 1
+    if r2 in SELL or r in SELL:
+        return -1
+    if r2 in HOLD or r in HOLD or r2.replace(" ", "-") in HOLD:
+        return 0
+    return None
+
+
+def _load(p, d):
+    try:
+        return json.load(open(p))
+    except Exception:
+        return d
+
+
+def _save(p, obj, indent=0):
+    os.makedirs(os.path.dirname(p), exist_ok=True)
+    json.dump(obj, open(p + ".tmp", "w"), indent=indent)
+    os.replace(p + ".tmp", p)
+
+
+# ------------------------------------------------------------------ analyst actions (every source, merged)
+def actions():
+    """Every analyst action we have, one per (ticker, day, firm): Yahoo's history as filed by people.py (until the
+    switch), and Alpaca's Benzinga news (official; analyst_news.py). Each: ticker, date, firm, action, from, to, target,
+    prior_target, analyst, source."""
+    out = {}
+
+    def put(a):
+        if not a.get("firm") or not a.get("ticker") or not re.match(r"\d{4}-\d{2}-\d{2}", str(a.get("date", ""))):
+            return
+        a["firm"] = canon_firm(a["firm"])
+        k = (a["ticker"], a["date"][:10], a["firm"])
+        if k not in out and a.get("source") == "benzinga":  # the same action dated a day apart by the two sources
+            d = dt.date.fromisoformat(a["date"][:10])
+            for dd in (-1, 1):
+                k2 = (a["ticker"], str(d + dt.timedelta(days=dd)), a["firm"])
+                if k2 in out:
+                    k = k2
+                    break
+        old = out.get(k)
+        if not old:
+            out[k] = a
+            return
+        for f, v in a.items():  # same action from two sources: keep every field either one has
+            if old.get(f) in (None, "", 0, 0.0) and v not in (None, ""):
+                old[f] = v
+        old["source"] = "+".join(sorted(set(str(old.get("source", "")).split("+")) | {str(a.get("source", ""))}))
+
+    for e in _load(os.path.join(ROOT, "memory", "people_events.json"), []):
+        if not str(e.get("type", "")).startswith("analyst_"):
+            continue
+        m = re.match(r"(.+?): (\w+) (.*?) -> (.*)$", e.get("title") or "")
+        if m:
+            put({"ticker": e["ticker"], "date": e["date"][:10], "firm": m.group(1), "action": m.group(2).lower(),
+                 "from": m.group(3).strip(), "to": m.group(4).strip(), "target": None, "source": "yahoo"})
+    for p in glob.glob(os.path.join(ROOT, "memory", "people", "*.json")):
+        d = _load(p, {})
+        for a in ((d.get("analysts") or {}).get("latest") or []):
+            put({"ticker": d.get("ticker"), "date": str(a.get("date", ""))[:10], "firm": a.get("firm"),
+                 "action": str(a.get("action") or "").lower(), "from": a.get("from") or "", "to": a.get("to") or "",
+                 "target": a.get("target") or None, "source": "yahoo"})
+    for a in _load(NEWS_ACTIONS, {}).get("actions", []):
+        put({**a, "source": a.get("source") or "benzinga"})
+    rows = sorted(out.values(), key=lambda a: (a["ticker"], a["firm"], a["date"]))
+    last = {}
+    for a in rows:  # a target change needs the firm's previous target on the same stock
+        k = (a["ticker"], a["firm"])
+        if a.get("target") and not a.get("prior_target") and k in last:
+            a["prior_target"] = last[k]
+        if a.get("target"):
+            last[k] = a["target"]
+    return sorted(rows, key=lambda a: a["date"])
+
+
+def direction(a):
+    """+1 bullish call, -1 bearish, 0 not a call (neutral start, unchanged target), None unreadable."""
+    act = str(a.get("action") or "").lower()
+    to = bucket(a.get("to"))
+    if act in ("up", "upgrade", "upgrades"):
+        return 1
+    if act in ("down", "downgrade", "downgrades"):
+        return -1
+    if act in ("init", "initiated", "initiates", "assumed", "assumes", "reinstated", "reinstates", "resumed", "resumes"):
+        return to if to is not None else None
+    t, pt = a.get("target"), a.get("prior_target")
+    if a.get("target_dir") in (1, -1) and not pt:  # Benzinga's headline says 'Raises/Lowers Price Target'
+        return a["target_dir"]
+    if t and pt:
+        ch = float(t) / float(pt) - 1
+        if ch >= 0.02:
+            return 1
+        if ch <= -0.02:
+            return -1
+        return 0
+    return 0 if act in ("main", "reit", "maintains", "reiterates") else None
+
+
+def kind_of(a):
+    act = str(a.get("action") or "").lower()
+    if act.startswith(("up", "down")):
+        return "rating change"
+    if act.startswith(("init", "assum", "reinst", "resum")):
+        return "new coverage"
+    return "target change"
+
+
+# ------------------------------------------------------------------ grading
+def _groups():
+    try:
+        import discovery
+        return discovery.GROUPS
+    except Exception:
+        return {"miners": ["CCJ", "NXE", "UEC", "DNN", "UUUU"], "fuel and tech": ["LEU", "BWXT"], "power": ["CEG", "VST", "TLN"]}
+
+
+def _group_index(px, t):
+    """The stock's group as one price line: its sub-group without it (2+ names), else every other name we follow."""
+    mates = next((g for g in _groups().values() if t in g), [])
+    mates = [m for m in mates if m != t and m in px]
+    name = "its sub-group (" + ", ".join(mates) + ")"
+    if len(mates) < 2:
+        mates = [m for m in px.columns if m != t and not str(m).startswith("_") and m in CORE]
+        name = "the other nuclear names we follow"
+    r = px[mates].pct_change(fill_method=None).mean(axis=1, skipna=True).fillna(0)
+    return (1 + r).cumprod(), name
+
+
+def _grade_one(a, c, g):
+    """c: the stock's closes, g: its group line (same index). None if we can't place the day."""
+    idx = c.index.values
+    i = int(np.searchsorted(idx, np.datetime64(a["date"][:10])))
+    if i <= PRE or i >= len(c):
+        return None
+    out = {"base_day": str(c.index[i])[:10], "d0_vs_group": round(((c.iloc[i] / c.iloc[i - 1]) - (g.iloc[i] / g.iloc[i - 1])) * 100, 2),
+           "before_20d_vs_group": round(((c.iloc[i - 1] / c.iloc[i - 1 - PRE]) - (g.iloc[i - 1] / g.iloc[i - 1 - PRE])) * 100, 2)}
+    for name, h in (("vs_group_3m", H3), ("vs_group_6m", H6)):
+        if i + h < len(c):
+            out[name] = round(((c.iloc[i + h] / c.iloc[i]) - (g.iloc[i + h] / g.iloc[i])) * 100, 2)
+    out["final"] = "vs_group_6m" in out
+    return out
+
+
+def akey(a):
+    return f"{a['ticker']}|{a['date'][:10]}|{a['firm']}"
+
+
+def grade(px):
+    """Grade every action whose window is complete; finished grades are kept as they are. px: daily closes."""
+    doc = _load(GRADES, {"grades": {}})
+    g_all = doc.setdefault("grades", {})
+    lines = {}
+    for a in actions():
+        k = akey(a)
+        if (g_all.get(k) or {}).get("final"):
+            continue
+        t = a["ticker"]
+        if px is None or t not in px:
+            continue
+        if t not in lines:
+            c = px[t].dropna()
+            if len(c) < PRE + 5:
+                continue
+            gi, gname = _group_index(px, t)
+            lines[t] = (c, gi.reindex(c.index).ffill(), gname)
+        c, gi, gname = lines[t]
+        r = _grade_one(a, c, gi)
+        if r is None:
+            continue
+        d = direction(a)
+        r.update({"ticker": t, "date": a["date"][:10], "firm": a["firm"], "kind": kind_of(a), "dir": d, "group": gname,
+                  "what": f"{a.get('action') or ''} {a.get('from') or ''}->{a.get('to') or ''}".strip()
+                          + (f", target {a.get('prior_target') or '?'}->{a['target']}" if a.get("target") else ""),
+                  "analyst": a.get("analyst"), "source": a.get("source")})
+        if d:
+            for h in ("3m", "6m"):
+                v = r.get(f"vs_group_{h}")
+                if v is not None:
+                    r[f"right_{h}"] = bool(d * v > 0)
+            r["after_a_run"] = bool(d * r["before_20d_vs_group"] >= RUN)
+        g_all[k] = r
+    doc["built"] = dt.datetime.now().strftime("%Y-%m-%d %H:%M")
+    doc["method"] = __doc__.split("\n\n")[1]
+    _save(GRADES, doc)
+    return doc
+
+
+def _distinct(rows, days=90):
+    """Repeat calls count once: the same firm, stock and direction within 90 days of its last counted call (a third
+    target raise in two months is the same call, not three)."""
+    keep, last = [], {}
+    for r in sorted(rows, key=lambda r: r["date"]):
+        k = (r.get("firm"), r["ticker"], r.get("dir"))
+        d = dt.date.fromisoformat(r["date"][:10])
+        if k in last and (d - last[k]).days <= days:
+            continue
+        last[k] = d
+        keep.append(r)
+    return keep
+
+
+def _rec(rows):
+    """One record from graded calls (dir != 0), repeats counted once."""
+    rows = _distinct([r for r in rows if r.get("dir")])
+    c3 = [r for r in rows if r.get("right_3m") is not None]
+    c6 = [r for r in rows if r.get("right_6m") is not None]
+    if not c3:
+        return {"n": 0, "status": "new"}
+    e3 = [r["dir"] * r["vs_group_3m"] for r in c3 if r.get("vs_group_3m") is not None]
+    out = {"n": len(c3), "right_3m": sum(bool(r["right_3m"]) for r in c3),
+           "avg_edge_3m_pts": round(float(np.mean(e3)), 1) if e3 else None,
+           "median_edge_3m_pts": round(float(np.median(e3)), 1) if e3 else None,
+           "after_a_run": sum(1 for r in c3 if r.get("after_a_run")),
+           "first": min(r["date"] for r in c3), "last": max(r["date"] for r in c3)}
+    e6 = [r["dir"] * r["vs_group_6m"] for r in c6 if r.get("vs_group_6m") is not None]
+    if c6:
+        out.update({"n_6m": len(c6), "right_6m": sum(bool(r["right_6m"]) for r in c6),
+                    "avg_edge_6m_pts": round(float(np.mean(e6)), 1) if e6 else None})
+    out["status"] = status(out)
+    return out
+
+
+def status(rec):
+    n = rec.get("n", 0)
+    if n < MIN_N:
+        return "new"
+    hit = rec["right_3m"] / n
+    edge = rec.get("avg_edge_3m_pts")
+    if hit >= 0.6 and (edge is None or edge > 0):
+        return "follow"
+    if hit <= 0.5 or (edge is not None and edge <= 0):
+        return "bench"
+    return "watch"
+
+
+def records(doc=None):
+    """Per firm: overall, by kind of call, and per stock."""
+    doc = doc or _load(GRADES, {})
+    by = {}
+    for r in (doc.get("grades") or {}).values():
+        by.setdefault(r["firm"], []).append(r)
+    out = {}
+    for f, rows in by.items():
+        rec = _rec(rows)
+        rec["calls_logged"] = len(rows)
+        rec["by_kind"] = {k: _rec([r for r in rows if r["kind"] == k]) for k in sorted({r["kind"] for r in rows})}
+        rec["by_stock"] = {t: _rec([r for r in rows if r["ticker"] == t]) for t in sorted({r["ticker"] for r in rows})}
+        rec["covers"] = sorted({r["ticker"] for r in rows})
+        rec["analysts"] = sorted({r["analyst"] for r in rows if r.get("analyst")})[:6]
+        out[f] = rec
+    return out
+
+
+def record_line(name, rec, ticker=None):
+    """'Jefferies: right 8 of 13 calls on our stocks vs their group over 3 months (avg +4.2 pts) ...'"""
+    if not rec or not rec.get("n"):
+        return f"{name}: no graded calls on our stocks yet"
+    s = f"{name}: right {rec['right_3m']} of {rec['n']} calls on our stocks vs their group over 3 months"
+    if rec.get("avg_edge_3m_pts") is not None:
+        s += f" (avg {rec['avg_edge_3m_pts']:+.1f} pts)"
+    if rec.get("n_6m"):
+        s += f", {rec['right_6m']} of {rec['n_6m']} over 6 months"
+    if rec.get("after_a_run"):
+        s += f"; {rec['after_a_run']} came after a 10-pt run the same way (late)"
+    t = (rec.get("by_stock") or {}).get(ticker) if ticker else None
+    if t and t.get("n"):
+        s += f"; on {ticker}: {t['right_3m']} of {t['n']}"
+    s += f" [{({'follow': 'FOLLOW', 'bench': 'BENCHED: no better than chance', 'watch': 'watch', 'new': 'too few to judge'})[rec['status']]}]"
+    return s
+
+
+# ------------------------------------------------------------------ the registry
+def _patterns(p):
+    """News patterns: case-sensitive proper names (headlines capitalise them), plus a case-blind match for long ones."""
+    pats = []
+    for a in (p.get("news") or []):
+        a = str(a).strip()
+        if len(a) >= 3:
+            pats.append(re.compile(r"(?<![A-Za-z0-9])" + re.escape(a) + r"(?![A-Za-z0-9])", 0 if len(a) < 9 else re.I))
+    for s in (p.get("symbols") or []):
+        pats.append(re.compile(r"(?<![A-Za-z0-9$.])\$?" + re.escape(s) + r"(?![A-Za-z0-9])"))
+    return pats
+
+
+def _holder_stakes(match, ppl=None, so=None):
+    """{ticker: share held} for holder-name patterns, from the holder lists (people.py) and the 13F data sets."""
+    out = {}
+    if not match:
+        return out
+    rx = re.compile("|".join(re.escape(m) for m in match), re.I)
+    for d in (ppl or []):
+        for h in (d.get("top_holders") or []):
+            if rx.search(str(h.get("Holder") or "")) and h.get("pctHeld") is not None:
+                out[d["ticker"]] = max(out.get(d["ticker"], 0), round(float(h["pctHeld"]), 4))
+    for t, n in ((so or {}).get("names") or {}).items():
+        for h in (n.get("top") or []):
+            if rx.search(str(h.get("manager") or "")):
+                out.setdefault(t + " (13F share)", round(float(h.get("share_of_13f") or 0), 4))
+    return out
+
+
+def build(px=None):
+    """Nightly: grade the analysts, merge the seed, our files and the Hunter's confirmations into memory/players.json."""
+    gdoc = grade(px) if px is not None else _load(GRADES, {})
+    recs = records(gdoc)
+    try:
+        ingest_hunter_claims()
+        crec = claim_records(grade_claims(px))
+    except Exception as e:
+        print("claims", e)
+        crec = {}
+    seed = _load(SEED, {}).get("players", [])
+    ppl = [_load(p, {}) for p in glob.glob(os.path.join(ROOT, "memory", "people", "*.json"))]
+    try:
+        import holders13f
+        so = holders13f.load()
+    except Exception:
+        so = {}
+    try:
+        import hunt
+        confirmed = hunt.results("players")
+    except Exception:
+        confirmed = []
+    players = {}
+    for p in seed:
+        q = dict(p)
+        q["holds"] = _holder_stakes(p.get("holder_match"), ppl, so)
+        q["source"] = "seed"
+        players[q["id"]] = q
+    for f, rec in recs.items():  # every analyst firm that covers our stocks, from the actions on file
+        pid = "firm:" + _norm(f).replace(" ", "-")
+        players[pid] = {"id": pid, "name": f, "kind": "bank analyst", "role": f"covers {', '.join(rec['covers'])}",
+                        "news": FIRMS.get(f, [f]), "symbols": [], "tickers": rec["covers"], "graded": True,
+                        "makes_money_from": "its bank's trading and underwriting",
+                        "forced_moves": "ratings cluster around earnings and deals; a bank that just underwrote an offering usually starts or keeps a Buy",
+                        "record": rec, "status": "confirmed", "source": "analyst actions on file", "analysts": rec.get("analysts")}
+    names = {_norm(p["name"]): pid for pid, p in players.items()}
+    for h in confirmed:  # the Hunter's checks: confirmed with a source, where they publish
+        n = _norm(h.get("name"))
+        if not n:
+            continue
+        pid = names.get(n) or next((pid for k, pid in names.items() if n in k or k in n), None)
+        if not pid:
+            pid = "hunter:" + n.replace(" ", "-")[:40]
+            players[pid] = {"id": pid, "name": h["name"], "news": [h["name"]], "symbols": [], "graded": h.get("kind") not in ("ETF", "regulator", "customer"),
+                            "source": "Hunter"}
+            names[n] = pid
+        p = players[pid]
+        for f in ("kind", "role", "tickers", "makes_money_from", "forced_moves", "publishes", "note"):
+            if h.get(f):
+                p[f] = h[f]
+        if h.get("confirmed") and (h.get("sources") or h.get("source")):
+            p["status"] = "confirmed"
+            p["sources"] = h.get("sources") or [h.get("source")]
+            p.pop("to_confirm", None)
+        elif h.get("confirmed") is False:
+            p["status"] = "not confirmed"
+            p["hunter_note"] = h.get("note")
+    for p in players.values():
+        cr = crec.get(_norm(p.get("name")))
+        if cr and cr.get("n") and p.get("kind") != "bank analyst":
+            p["record"] = cr
+        if p.get("graded") and "record" not in p:
+            p["record"] = {"n": 0, "status": "new", "note": "graded once its calls are logged (claims log; 13F adds and cuts)"}
+        if p.get("record"):
+            p["follow"] = p["record"].get("status", "new")
+    doc = {"built": dt.datetime.now().strftime("%Y-%m-%d %H:%M"), "about": __doc__.split("\n\n")[0],
+           "how_graded": __doc__.split("\n\n")[1], "follow_bench_rule": __doc__.split("\n\n")[2],
+           "players": players}
+    _save(OUT, doc)
+    _INDEX.clear()
+    fl = sorted((p["name"] for p in players.values() if p.get("follow") == "follow"))
+    bn = sorted((p["name"] for p in players.values() if p.get("follow") == "bench"))
+    return {"built": doc["built"], "players": len(players), "confirmed": sum(1 for p in players.values() if p.get("status") == "confirmed"),
+            "to_confirm": sum(1 for p in players.values() if p.get("status") == "to confirm"),
+            "analyst_calls_graded": sum(1 for g in (gdoc.get("grades") or {}).values() if g.get("dir") and g.get("right_3m") is not None),
+            "follow": fl, "bench": bn}
+
+
+def load():
+    return _load(OUT, {}).get("players") or {}
+
+
+_INDEX = {}
+
+
+def _index():
+    """Confirmed players and their headline patterns (rebuilt when the file changes)."""
+    try:
+        m = os.path.getmtime(OUT)
+    except Exception:
+        return []
+    if _INDEX.get("m") != m:
+        ps = [p for p in load().values() if p.get("status") == "confirmed"]
+        _INDEX.clear()
+        _INDEX.update({"m": m, "rows": [(p, _patterns(p)) for p in ps]})
+    return _INDEX["rows"]
+
+
+def mentions(text):
+    text = text or ""
+    return [p for p, pats in _index() if any(x.search(text) for x in pats)]
+
+
+RATING_HEADLINE = re.compile(r"upgrad|downgrad|initiat|coverage|reiterat|maintain|price target|\bPT\b|outperform|overweight|"
+                             r"underweight|underperform|equal.weight|\bneutral\b|\bbuy rating|sell rating|target to \$", re.I)
+
+
+def note(p, ticker=None):
+    """One plain line for the team: who, what they are, and their record (or why they aren't graded)."""
+    s = f"{p['name']} ({p.get('kind', 'player')}: {p.get('role', '')})"
+    if p.get("holds"):
+        hs = sorted(((k, v) for k, v in p["holds"].items() if "13F" not in k), key=lambda kv: -kv[1])[:4]
+        if hs:
+            s += "; holds " + ", ".join(f"{k} {v:.1%}" for k, v in hs)
+    if p.get("forced_moves") and p.get("kind") != "bank analyst":
+        s += f"; forced to act by: {p['forced_moves']}"
+    if p.get("record") and p["record"].get("n"):
+        s += ". Record: " + record_line(p["name"], p["record"], ticker).split(": ", 1)[1]
+    elif p.get("graded") is False and p.get("why_not_graded"):
+        s += f". Not graded: {p['why_not_graded']}"
+    return s
+
+
+def _relevant(p, ticker, text):
+    if p.get("in_map"):
+        return False  # agencies and partners already reach the team through the sector map
+    if p.get("kind") in ("customer", "partner", "producer") and ticker and ticker not in (p.get("tickers") or []):
+        return False
+    return True
+
+
+def for_news(mat, ticker=None):
+    """Players named in the news the team is about to discuss, each with its record. None when nobody is named."""
+    seen, lines = set(), []
+    for m in mat[:4]:
+        text = f"{m.get('title') or ''} {m.get('summary') or ''}"
+        for p in mentions(text):
+            if p["id"] in seen or not _relevant(p, ticker, text):
+                continue
+            seen.add(p["id"])
+            lines.append(note(p, ticker))
+    if not lines:
+        return None
+    return {"players": lines[:5], "how_to_use": ("Who is behind this news and their record on our stocks (graded vs each stock's group over "
+                                                 "3 and 6 months, from the day after; 'late' = after a 10-pt run). Funds that publish to "
+                                                 "attract investors usually talk up what they own. A benched player's call is no better than chance.")}
+
+
+def queue_rank(item):
+    """+1 if a FOLLOW player is named (front of the news queue), -1 if only benched ones are, else 0."""
+    ps = [p for p in mentions(f"{item.get('title') or ''} {item.get('summary') or ''}") if p.get("follow")]
+    if any(p["follow"] == "follow" for p in ps):
+        return 1
+    if ps and all(p["follow"] == "bench" for p in ps):
+        return -1
+    return 0
+
+
+def scout_tag(item):
+    """A short tag for the News Scout's line when a graded player is named, e.g. '[Jefferies: right 8 of 13, 3 months]'."""
+    tags = []
+    for p in mentions(f"{item.get('title') or ''}"):
+        r = p.get("record") or {}
+        if r.get("n"):
+            tags.append(f"{p['name']}: right {r['right_3m']} of {r['n']} vs group over 3 months, {r['status']}")
+    return (" [" + "; ".join(tags[:2]) + "]") if tags else ""
+
+
+def hold_back(item, active=False):
+    """True when a headline is only a benched firm's rating or target call and we hold nothing in the stock: it is
+    logged (and keeps being graded) but doesn't reach the agents."""
+    if active:
+        return False
+    title = item.get("title") or ""
+    if not RATING_HEADLINE.search(title):
+        return False
+    ps = [p for p in mentions(title) if p.get("kind") == "bank analyst"]
+    return bool(ps) and all(p.get("follow") == "bench" for p in ps)
+
+
+# ------------------------------------------------------------------ the claims log + talk against holdings
+def claim(who, ticker, when, said, kind="statement", direction=None, source=None, url=None, due=None, by=None):
+    """Log one public claim (who, when, which stock, what they said, the source). Deduped by who+stock+day+words."""
+    doc = _load(CLAIMS, {"claims": []})
+    cid = hashlib.sha1(f"{who}|{ticker}|{str(when)[:10]}|{_norm(said)[:120]}".encode()).hexdigest()[:12]
+    if any(c.get("id") == cid for c in doc["claims"]):
+        return cid
+    c = {"id": cid, "who": who, "ticker": ticker, "when": str(when)[:16], "said": str(said)[:300], "kind": kind,
+         "dir": direction, "source": source, "url": url, "due": due, "logged_by": by or "bot", "checks": {}}
+    c["checks"].update(talk_vs_holdings(c))
+    doc["claims"].append(c)
+    del doc["claims"][:-3000]
+    _save(CLAIMS, doc)
+    return cid
+
+
+def talk_vs_holdings(c, reg=None, so=None):
+    """Do they hold it (a bullish claim from a holder is 'talking their book')? What did their next 13F show (said
+    one thing, did another)?"""
+    reg = reg if reg is not None else load()
+    p = reg.get(c.get("who")) or next((q for q in reg.values() if _norm(q.get("name")) == _norm(c.get("who"))), None)
+    out = {}
+    if not p or not c.get("ticker"):
+        return out
+    if p.get("kind") == "bank analyst":
+        return out  # a bank's 13F is mostly its clients' money, not a book its analysts talk
+    held = {k.split(" ")[0]: v for k, v in (p.get("holds") or {}).items()}
+    if c["ticker"] in held:
+        out["holds_it"] = held[c["ticker"]]
+        if c.get("dir") == 1:
+            out["talking_their_book"] = True
+    try:
+        import holders13f
+        so = so or holders13f.load()
+    except Exception:
+        so = so or {}
+    rx = re.compile("|".join(re.escape(m) for m in (p.get("holder_match") or [])) or r"(?!x)x", re.I)
+    for ch in ((so.get("changes_vs_prev") or {}).get(c["ticker"]) or []):
+        if rx.search(str(ch.get("manager") or "")) and so.get("period", "") >= str(c.get("when", ""))[:10]:
+            did = 1 if ch["shares_change"] > 0 else -1
+            out["next_13f"] = f"{'added' if did > 0 else 'cut'} {abs(ch['shares_change']):,} shares by {so['period']}"
+            if c.get("dir") and did != c["dir"]:
+                out["said_one_thing_did_another"] = True
+    return out
+
+
+def grade_claims(px):
+    """Claims about a stock with a direction are graded like analyst calls (vs its group over 3 and 6 months from the
+    day after); claims the Hunter checked against what happened by their own date ("outcome": true/false) count as
+    right or wrong. Extra credit is noted when the claim came before our other sources had the story."""
+    doc = _load(CLAIMS, {"claims": []})
+    lines = {}
+    for c in doc["claims"]:
+        if (c.get("grade") or {}).get("final"):
+            continue
+        if c.get("outcome") is not None:
+            c["grade"] = {"final": True, "right_3m": bool(c["outcome"]), "dir": c.get("dir") or 1, "date": str(c["when"])[:10],
+                          "ticker": c.get("ticker") or "-", "firm": c.get("who"), "by_own_date": True}
+            continue
+        t, d = c.get("ticker"), c.get("dir")
+        if not t or not d or px is None or t not in px:
+            continue
+        if t not in lines:
+            cl = px[t].dropna()
+            gi, gname = _group_index(px, t)
+            lines[t] = (cl, gi.reindex(cl.index).ffill())
+        r = _grade_one({"date": str(c["when"])[:10]}, *lines[t])
+        if r is None:
+            continue
+        r.update({"dir": d, "date": str(c["when"])[:10], "ticker": t, "firm": c.get("who")})
+        for h in ("3m", "6m"):
+            v = r.get(f"vs_group_{h}")
+            if v is not None:
+                r[f"right_{h}"] = bool(d * v > 0)
+        r["after_a_run"] = bool(d * r["before_20d_vs_group"] >= RUN)
+        c["grade"] = r
+    _save(CLAIMS, doc)
+    return doc
+
+
+def claim_records(doc=None):
+    doc = doc or _load(CLAIMS, {"claims": []})
+    by = {}
+    for c in doc.get("claims") or []:
+        if c.get("grade"):
+            by.setdefault(_norm(c.get("who")), []).append(c["grade"])
+    return {w: _rec(rows) for w, rows in by.items()}
+
+
+def ingest_hunter_claims():
+    """Claims the Hunter logged (research/hunt/claims.json) go into the claims log with their checks."""
+    try:
+        import hunt
+        found = hunt.results("claims")
+    except Exception:
+        found = []
+    n = 0
+    for h in found:
+        if h.get("who") and h.get("when") and h.get("said"):
+            claim(h["who"], (h.get("ticker") or "").upper() or None, h["when"], h["said"], h.get("kind") or "statement",
+                  {"up": 1, "down": -1}.get(str(h.get("direction")).lower()), h.get("source"), h.get("url"), h.get("due"), by="Hunter")
+            n += 1
+    return n
+
+
+if __name__ == "__main__":
+    import sys
+    if len(sys.argv) > 1 and sys.argv[1] == "records":
+        for f, r in sorted(records().items(), key=lambda kv: -kv[1].get("n", 0)):
+            print(record_line(f, r))

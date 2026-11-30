@@ -63,7 +63,7 @@ def _rsi2(c):
 
 def run(lineup, related, today=None, breadth=None):
     """Call once after the close (prices final). Returns a short list of what happened."""
-    import yfinance as yf
+    import yfshim as yf
     import pandas as pd
     today = today or dt.date.today()
     b = _load()

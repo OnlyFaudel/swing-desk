@@ -27,7 +27,8 @@ DIR = os.path.join(ROOT, "research", "hunt")
 QUEUE = os.path.join(DIR, "queue.json")
 KINDS = ("unanswered", "thin_card", "data_gap", "agent_rewrite", "failure_pattern", "bench_recheck", "inbox_test")
 RESULT_FILES = {"events": "events.json", "answers": "answers.json", "sources": "sources.json",
-                "agent_candidates": "agent_candidates.json", "map_additions": "map_additions.json"}
+                "agent_candidates": "agent_candidates.json", "map_additions": "map_additions.json",
+                "players": "players.json", "calendar": "calendar.json", "claims": "claims.json"}
 
 
 def _load(p, default):

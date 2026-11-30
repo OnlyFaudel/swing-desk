@@ -17,7 +17,7 @@ SCENARIOS = {
 
 def stress(book, prices, start_capital):
     """What each historical shock would do to the positions we hold right now (stocks that didn't exist then are skipped)."""
-    import yfinance as yf
+    import yfshim as yf
     pos = {}
     for t, lots in (book.get("lots") or {}).items():
         v = sum(l.get("qty", 0) for l in lots.values()) * prices.get(t, 0)

@@ -70,7 +70,7 @@ GROUP = {t: g for g, ts in UNIVERSE.items() for t in ts}
 
 
 def _bars(tickers, period="60d"):
-    import yfinance as yf
+    import yfshim as yf
     out = {}
     for i in range(0, len(tickers), 20):
         ch = tickers[i:i + 20]

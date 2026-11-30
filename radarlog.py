@@ -39,7 +39,7 @@ def log(results, prices, today=None):
 
 def resolve(today=None):
     """Fill in the real move for readings whose option has expired. Returns the newly resolved ones."""
-    import yfinance as yf
+    import yfshim as yf
     today = today or dt.date.today()
     d, done = _load(), []
     for k, r in d.items():
