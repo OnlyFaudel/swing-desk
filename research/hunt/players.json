@@ -98,7 +98,7 @@
   "for": "req-players-verify",
   "name": "Range Nuclear Renaissance Index ETF (NUKZ)",
   "kind": "ETF",
-  "role": "Nuclear ETF from Range ETFs tracking the VettaFi Nuclear Renaissance Index (formerly the Range Nuclear Renaissance Index); 52 companies, Cameco the top weight (8.6%) at Oct 30 2026",
+  "role": "Nuclear ETF in the Exchange Traded Concepts Trust (adviser Exchange Traded Concepts, LLC; no sub-adviser; PMs Andrew Serowik, Todd Alberico, Gabriel Tan, Brian Cooper since 2023 inception; fee 0.85%), tracking the VettaFi Nuclear Renaissance Index (formerly the Range Nuclear Renaissance Index; calculated by Indxx); 52 companies, Cameco the top weight (8.6%) at Oct 30 2026",
   "tickers": [
    "CCJ",
    "NXE",
@@ -115,7 +115,7 @@
    "NNE"
   ],
   "makes_money_from": "a fee on the ETF's assets",
-  "forced_moves": "index rebalances on the 3rd Friday of March and September (VettaFi factsheet); flows buy/sell every holding in proportion",
+  "forced_moves": "index reconstituted and rebalanced semi-annually 'at the end of March and September' (summary prospectus, Mar 30 2026); the VettaFi factsheet says the 3rd Friday of March and September. Treat the 3rd Friday as the effective date until a VettaFi rebalance notice settles it; new names are only added at rebalances, deletions can happen any time",
   "publishes": [
    {
     "where": "VettaFi index page and monthly factsheet",
@@ -130,11 +130,12 @@
   ],
   "sources": [
    "https://www.vettafi.com/indexing/index/nukzx",
-   "https://index-docs.vettafi.com/Factsheets/NUKZX%20Factsheet.pdf"
+   "https://index-docs.vettafi.com/Factsheets/NUKZX%20Factsheet.pdf",
+   "https://www.sec.gov/Archives/edgar/data/1452937/000121390026036350/ea0282657-07_497k.htm"
   ],
   "confirmed": true,
-  "note": "ETF's own adviser/trust not read yet (rangeetfs.com/nukz is linked from VettaFi but was not fetched this run). Index page says 'Formerly the Range Nuclear Renaissance Index'; index launch date given as 16 Feb 2026 (re-based under VettaFi).",
-  "found_at": "2026-11-30 00:20"
+  "note": "Adviser confirmed from the SEC 497K summary prospectus dated Mar 30 2026 (CIK 1452937, Exchange Traded Concepts Trust). The 13F filer for its holdings would be Exchange Traded Concepts, LLC, so a 13F line under that name mixes NUKZ with the trust's other ETFs. Index composition in the prospectus is as of Mar 3 2026.",
+  "found_at": "2026-11-30 01:19"
  },
  {
   "for": "req-players-verify",
@@ -454,21 +455,27 @@
    {
     "where": "Press releases",
     "url": "https://www.uranium.info/press_releases.php",
-    "rss": "https://www.uranium.info/uranium.xml"
+    "rss": null
    },
    {
     "where": "Weekly spot indicator page (current value behind login)",
     "url": "https://www.uranium.info/weekly_U3O8_spot_price_indicator.php",
+    "rss": null
+   },
+   {
+    "where": "Site RSS (3 undated third-party headlines, no prices)",
+    "url": "https://www.uranium.info/uranium.xml",
     "rss": "https://www.uranium.info/uranium.xml"
    }
   ],
   "sources": [
    "https://www.uranium.info/press_releases.php",
-   "https://www.uranium.info/uranium_price_definitions.php"
+   "https://www.uranium.info/uranium_price_definitions.php",
+   "https://uranium.info/copyright_and_disclaimer.php"
   ],
   "confirmed": true,
-  "note": "Latest releases: Nov 2 2026 'Uranium Long-Term Price at Milestone High'; Oct 2 2026 long-term at $97.00 four months running. The RSS feed is the easy plug-in: the VM can poll it for long-term price releases (terms not read yet).",
-  "found_at": "2026-11-30 00:20"
+  "note": "Latest releases: Nov 2 2026 'Uranium Long-Term Price at Milestone High'; Oct 2 2026 long-term at $97.00 four months running. CORRECTION (Nov 30 01:19): the RSS feed is not TradeTech's press releases. On Nov 30 it held 3 items with no dates, all third-party news (NexGen, Framatome, a Yahoo story on BWXT), and no prices, so it is no use for long-term price releases. Terms (copyright_and_disclaimer.php): no content 'may be reproduced, redistributed, or utilized for commercial use without TradeTech's prior authorization', 'including ... prices'. Nothing on automated reading. So: reading the public press-release page for a headline and date is fine; storing or reusing its prices beyond a short fact needs TradeTech's OK. Better route for the long-term price: Cameco's quarterly reports and the WNN/press coverage that quote it.",
+  "found_at": "2026-11-30 01:19"
  },
  {
   "for": "req-players-verify",
@@ -558,5 +565,205 @@
   "confirmed": false,
   "note": "Former role confirmed, but no current public role or channel found (no 2026 quotes in E&E's Feb 2026 NRC piece, which quoted Macfarlane and Steve Burns instead). Suggest benching him and adding Steve Burns (former NRC chair, quoted Feb 2026) in his place.",
   "found_at": "2026-11-30 00:20"
+ },
+ {
+  "for": "req-players-verify",
+  "name": "Ethan Howland",
+  "kind": "reporter",
+  "role": "Senior Reporter, Utility Dive; covers FERC, Congress and electricity markets (PJM, MISO, large-load interconnection)",
+  "tickers": [
+   "CEG",
+   "VST",
+   "TLN"
+  ],
+  "makes_money_from": "salary (Utility Dive, Informa TechTarget)",
+  "forced_moves": "covers each FERC open meeting and PJM filing within a day; Nov 2026 stories: 'Grid operators file closely watched large load interconnection reforms at FERC' (Nov 17), 'PJM urged to delay base capacity auction until data centers cut from forecast' (Nov 19), 'Midterms provide clarity on data center development: Vistra CEO' (Nov 24)",
+  "publishes": [
+   {
+    "where": "Utility Dive author page",
+    "url": "https://www.utilitydive.com/editors/ehowland/",
+    "rss": null
+   },
+   {
+    "where": "X",
+    "url": "https://www.twitter.com/ethanhowland27",
+    "rss": null
+   }
+  ],
+  "sources": [
+   "https://www.utilitydive.com/editors/ehowland/"
+  ],
+  "confirmed": true,
+  "note": "Most active byline on our power names' regulatory news (8 stories Nov 16-25 2026 on the author page, 1,295 in all). No author RSS seen; the bot already polls Utility Dive as a feed, so watch for his byline there rather than adding a new source. X handle only through what search engines surface.",
+  "found_at": "2026-11-30 01:19"
+ },
+ {
+  "for": "req-players-verify",
+  "name": "Jeff St. John",
+  "kind": "reporter",
+  "role": "Chief Reporter and Policy Specialist, Canary Media; grid technologies, PJM, virtual power plants, batteries, data-center load",
+  "tickers": [
+   "CEG",
+   "VST",
+   "TLN"
+  ],
+  "makes_money_from": "salary (Canary Media, nonprofit newsroom)",
+  "forced_moves": "none; Oct 2026 stories include 'Google plans big virtual power plant in energy-strapped PJM grid' (Oct 22) and 'PJM desperately needs grid batteries' (Oct 29)",
+  "publishes": [
+   {
+    "where": "Canary Media author page",
+    "url": "https://canarymedia.com/about/people/jeff-st-john/p2",
+    "rss": "https://www.canarymedia.com/rss.rss"
+   },
+   {
+    "where": "X",
+    "url": "https://www.twitter.com/jeffsaintjohn",
+    "rss": null
+   },
+   {
+    "where": "Canary newsletters",
+    "url": "https://www.canarymedia.com/subscribe-to-our-newsletters",
+    "rss": null
+   }
+  ],
+  "sources": [
+   "https://canarymedia.com/about/people/jeff-st-john/p2"
+  ],
+  "confirmed": true,
+  "note": "The RSS link is site-wide, not his own. He writes more on grid and PJM than on nuclear itself; Canary's nuclear stories (e.g. the Constellation-Google uprates) need a separate byline check. canarymedia.com refused fetches in earlier runs but served this page on Nov 30.",
+  "found_at": "2026-11-30 01:19"
+ },
+ {
+  "for": "req-players-verify",
+  "name": "Robinson Meyer",
+  "kind": "reporter",
+  "role": "Founding executive editor, Heatmap News; writes the big policy pieces (byline on 'Trump's Big Nuclear Play Is Here', Jun 23 2026, the DOE loan program of up to $17.5B for up to 10 AP1000s; and 'Exclusive: Local Opposition to Data Centers Explodes in 2026', May 6 2026)",
+  "tickers": [
+   "CEG",
+   "VST",
+   "TLN",
+   "OKLO",
+   "SMR",
+   "BWXT"
+  ],
+  "makes_money_from": "salary (Heatmap); also hosts the Shift Key podcast",
+  "forced_moves": "none",
+  "publishes": [
+   {
+    "where": "Heatmap author page",
+    "url": "https://heatmap.news/u/robinsonmeyer",
+    "rss": null
+   },
+   {
+    "where": "Heatmap newsletters",
+    "url": "https://heatmap.news/st/newsletter",
+    "rss": null
+   }
+  ],
+  "sources": [
+   "https://heatmap.news/daily/trumps-big-nuclear-play-is-here",
+   "https://heatmap.news/politics/local-opposition-data-center-cancellations"
+  ],
+  "confirmed": true,
+  "note": "Title and podcast are from his public Heatmap profile as known, not re-read this run; bylines and dates were read from the two articles. Heatmap articles are partly paywalled and heatmap.news/am refused automated fetches before, so the newsletter (email) is the practical channel.",
+  "found_at": "2026-11-30 01:19"
+ },
+ {
+  "for": "req-players-verify",
+  "name": "Matthew Zeitlin",
+  "kind": "reporter",
+  "role": "Heatmap News correspondent on energy economics, power markets and data centers",
+  "tickers": [
+   "CEG",
+   "VST",
+   "TLN",
+   "OKLO"
+  ],
+  "makes_money_from": "salary (Heatmap)",
+  "forced_moves": "none",
+  "publishes": [
+   {
+    "where": "Heatmap",
+    "url": "https://heatmap.news/economy/advanced-nuclear-data-centers",
+    "rss": null
+   }
+  ],
+  "sources": [
+   "https://heatmap.news/economy/advanced-nuclear-data-centers"
+  ],
+  "confirmed": false,
+  "note": "Only a Mar 22 2024 byline was read ('The Advanced Nuclear Industry Would Like to Power Your Data Center'). Not confirmed as still covering this beat in 2026; recheck from a 2026 byline.",
+  "found_at": "2026-11-30 01:19"
+ },
+ {
+  "for": "req-players-verify",
+  "name": "Will Wade",
+  "kind": "reporter",
+  "role": "Bloomberg News energy reporter (nuclear, power equipment, data-center power)",
+  "tickers": [
+   "CEG",
+   "VST",
+   "TLN",
+   "OKLO",
+   "SMR",
+   "NNE",
+   "BWXT"
+  ],
+  "makes_money_from": "salary (Bloomberg)",
+  "forced_moves": "none",
+  "publishes": [
+   {
+    "where": "Bloomberg author RSS",
+    "url": "https://www.bloomberg.com/authors/AQKkcaEIb6M/will-wade",
+    "rss": "https://www.bloomberg.com/authors/AQKkcaEIb6M/will-wade.rss"
+   }
+  ],
+  "sources": [
+   "https://www.bloomberg.com/authors/AQKkcaEIb6M/will-wade.rss"
+  ],
+  "confirmed": false,
+  "note": "Author feed works but is stale: last build May 11 2026, newest items May 2026 ('New Brookfield Venture May Restart Abandoned US Nuclear Project' May 4; 'US Air Force Selects Three Microreactor Companies to Power Bases' Apr 22; 'Blue Energy Raises $380 Million to Build Nukes for Data Centers' Apr 21). The beat is right, but whether he is still on it after May is unconfirmed. If the bot adds the feed, headlines only (Bloomberg stories are paywalled). Bloomberg author RSS pages exist, so other Bloomberg energy reporters' feeds can be found the same way once their author pages show up in a search.",
+  "found_at": "2026-11-30 01:19"
+ },
+ {
+  "for": "req-players-verify",
+  "name": "World Nuclear News",
+  "kind": "reporter",
+  "role": "Trade news service of the World Nuclear Association; no bylines on articles (staff copy)",
+  "tickers": [
+   "CCJ",
+   "NXE",
+   "UEC",
+   "DNN",
+   "UUUU",
+   "LEU",
+   "BWXT",
+   "CEG",
+   "VST",
+   "TLN",
+   "OKLO",
+   "SMR",
+   "NNE"
+  ],
+  "makes_money_from": "funded by the World Nuclear Association (industry members)",
+  "forced_moves": "none; publishes on UK mornings, e.g. 'Centrus, Oklo deal secures fuel for Ohio reactor deployment' at 10:41 on Nov 13 2026 (a day after the company news)",
+  "publishes": [
+   {
+    "where": "Site RSS",
+    "url": "https://world-nuclear-news.org/?rss=feed",
+    "rss": "https://world-nuclear-news.org/?rss=feed"
+   },
+   {
+    "where": "X",
+    "url": "https://x.com/W_Nuclear_News",
+    "rss": null
+   }
+  ],
+  "sources": [
+   "https://www.world-nuclear-news.org/articles/centrus-oklo-deal-secures-fuel-for-ohio-reactor-deployment"
+  ],
+  "confirmed": true,
+  "note": "WNN has no named reporters to follow, so the outlet itself is the player. It is already our second-biggest intel outlet (54 items since Nov 17). It is usually a day behind company releases, so it confirms news rather than breaking it.",
+  "found_at": "2026-11-30 01:19"
  }
 ]
