@@ -35,7 +35,7 @@ PROG = os.path.join(OUT, "_progress.json")
 UNIVERSE = os.path.join(ROOT, "research", "official_universe.json")
 COLS = ["t", "date", "open", "high", "low", "close", "volume", "ret", "ron"]
 START = dt.date(2016, 1, 1)
-PACE = 0.4  # seconds between requests (Alpaca's free plan allows 200 a minute)
+PACE = 0.6  # seconds between requests (the free plan allows 200 a minute; the bot itself needs room too)
 
 
 def universe():

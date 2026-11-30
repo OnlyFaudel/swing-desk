@@ -29,7 +29,7 @@ OUT = os.path.join(ROOT, "data", "labs")
 LAB = ["CCJ", "NXE", "UEC", "DNN", "UUUU", "LEU", "BWXT", "CEG", "VST", "TLN", "OKLO", "SMR", "NNE", "URNM", "URA", "NLR", "SPY", "SMH"]
 EVERY = 10  # every 10th trading day for the quote sample
 WINDOWS = {"open": (dt.time(9, 31, 0), dt.time(9, 31, 30)), "close": (dt.time(15, 59, 0), dt.time(15, 59, 30))}
-PACE = 0.32
+PACE = 0.45  # about 100 requests a minute: the free plan allows 200 and the bot needs room too
 COLS = ["t", "date", "o1", "c1", "vo", "vc", "cx", "ar_open", "ar_close", "dvol"]
 
 
