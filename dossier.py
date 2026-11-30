@@ -142,6 +142,13 @@ def build_one(t, st, data=None):
                                    if e["ticker"] == t and e["type"] == "leadership_change"][-10:]}
         S["Ownership and analysts"] = {"top_holders": pp.get("top_holders"), "analysts": pp.get("analysts"), "short_interest": pp.get("short_interest")}
         S["Financials"] = {**(pp.get("financials") or {}), "as_of": pp.get("updated")}
+    try:  # read after the close (records.py): FINRA short interest, lobbying, federal awards, House members' trade reports
+        import records
+        pr = records.for_ticker(t)
+        if pr:
+            S["Public records"] = pr
+    except Exception as e:
+        print("dossier public records", t, e)
     keys = NAME_KEYS.get(t, (t.lower(),))
     named = lambda s: any(k in (s or "").lower() for k in keys)
     S["Legal"] = {"news": [x for x in _items(t, 365, tags=["legal"]) if named(x.get("title"))][:20],
