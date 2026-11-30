@@ -543,5 +543,96 @@
    "https://www.trumpstruth.org/statuses/42533"
   ],
   "found_at": "2026-11-30 09:21"
+ },
+ {
+  "for": "req-canada-insiders",
+  "need": "(canada) Canadian insider trades for CCJ, NXE, DNN: (1) CSA DDS, the official bulk SEDI feed, re-checked",
+  "source": "CSA Data Distribution Services (DDS)",
+  "url": "https://www.securities-administrators.ca/?p=33446",
+  "cost": "unpublished (quote only); no free, research or academic tier listed",
+  "how": "structured files to a secure endpoint (SFTP), SEDI delivered daily, after a scoping call",
+  "terms_ok": true,
+  "plug_in": "If Faudel approves a quote: one daily SFTP pull on the VM, filter the 'insider transaction reports' to Cameco, NexGen and Denison, and map them to insiders.py's Form 4 shape (insider, role, transaction date, filing date, nature, shares, price, holdings after). The page doesn't list fields, so check during scoping that the filing time is included (count from filing, not trade date).",
+  "status": "paid (needs Faudel's OK)",
+  "note": "Page wording (Nov 30 2026): 'DDS provides bulk access to the data held in three CSA national systems: SEDAR+, NRD, and SEDI. You can subscribe to one, two, or all three.' SEDI content: 'Insider profiles and reporting relationships', 'Insider transaction reports', 'Securities holdings and changes in holdings', 'Issuer-insider linkages'. 'NRD and SEDI data are delivered daily.' History 'from the launch of each current system forward' (so not back to 2003). No price: pricing and licensing are shared 'during the scoping conversation'; licences include 'internal organizational use, commercial redistribution, and hybrid uses'. Contact: data-distribution-services@csa-acvm.ca (an email from Faudel; no sign-up). Likely priced for firms, not a $1k paper account; ask for the internal-use price for 3 issuers.",
+  "sources": [
+   "https://www.securities-administrators.ca/?p=33446",
+   "https://www.securities-administrators.ca/?p=114"
+  ],
+  "found_at": "2026-11-30 14:20"
+ },
+ {
+  "for": "req-canada-insiders",
+  "need": "(canada) Canadian insider trades for CCJ, NXE, DNN: (4) TMX exchange data product",
+  "source": "TMX Datalinx 'Canadian Insider Transaction Feed' (a pass-through file of SEDI)",
+  "url": "https://tmxinfoservices.com/corporate-and-reference-data/regulatory-and-disclosure-data/canadian-insider-transaction-feed",
+  "cost": "unpublished ('contact a member of our team'); no trial for this product",
+  "how": "daily .csv (delimiter ASCII 168) by sFTP or 'Direct Download (TMX Webstore)'; Daily Update File generated 1:00 AM ET with the prior business day's reports; Weekly Change Log Mondays 1:00 AM ET; history from 2003",
+  "terms_ok": null,
+  "plug_in": "If Faudel approves a price: fetch the daily file at about 1:15 AM ET, filter to the three issuers, keep Original/Amended/Deleted rows, map to the Form 4 shape. Next-day only, so a SEDI filing made at 10:00 reaches the bot about 15 hours later. Backfill from 2003 would fill the insider card's history for CCJ, NXE and DNN, which DDS can't (DDS starts at the current system's launch).",
+  "status": "paid (needs Faudel's OK)",
+  "note": "Second official-source choice after DDS, and the only one found with history back to 2003. The feed's licence is a separate agreement that wasn't readable. The TMX website terms (view and print for non-commercial use only) don't govern the feed. The Webstore page asked for an approval, so it was skipped: whether an individual can buy it there without a sales contract is still unknown. An older TSX product (2008, 'Insider Trade Marker', broker markers at trade time) is gone.",
+  "sources": [
+   "https://tmxinfoservices.com/tmx-datalinx?lang=en",
+   "https://tmxinfoservices.com/corporate-and-reference-data/regulatory-and-disclosure-data/canadian-insider-transaction-feed",
+   "https://tmxinfoservices.com/terms-of-use",
+   "https://mondovisione.com/news/tsx-datalinx-to-offer-unique-same-day-insider-trading-information-2011124"
+  ],
+  "found_at": "2026-11-30 14:20"
+ },
+ {
+  "for": "req-canada-insiders",
+  "need": "(canada) Canadian insider trades for CCJ, NXE, DNN: (2) what the companies publish themselves",
+  "source": "Management information circulars (annual), filed on EDGAR as 6-K exhibits",
+  "url": "https://www.sec.gov/Archives/edgar/data/1063259/000165495425004018/denison-circular2025agmvf.htm",
+  "cost": "free",
+  "how": "once a year, on EDGAR (6-K exhibit 99.x) and the company site, about 6 weeks before the AGM",
+  "terms_ok": true,
+  "plug_in": "Low value; optional. When a CCJ/NXE/DNN 6-K carries a circular (March to May), read each director's 'Shares:' count as of the record date and diff it against last year's circular: a director whose share count rose with no option exercise is a yearly 'net buyer'. EDGAR rules already handled by the bot (fair access, declared User-Agent).",
+  "status": "proposed",
+  "note": "Checked Denison's 2025 circular (record date Mar 24 2025): per director 'Shares:', 'Options:', 'Share Units:', 'Total Value', with no prior-year or change column, and no word on SEDI or insider trades during the year. It says no one holds over 10%. A yearly snapshot, too slow for a trading signal; it only helps confirm the long-run direction. None of the three companies issues press releases for routine insider trades. NexGen's March 2026 6-K exhibits 99.2/99.3 are the MD&A and financials, not the circular (NexGen's circular is at https://s28.q4cdn.com/891672792/files/doc_downloads/2026/05/NXE_MIC_Master_051926.pdf, not read). Cameco's: https://www.cameco.com/sites/default/files/documents/cameco-2026-management-proxy-circular.pdf (not read).",
+  "sources": [
+   "https://www.sec.gov/Archives/edgar/data/1063259/000165495425004018/denison-circular2025agmvf.htm",
+   "https://denisonmines.com/agm2026/assets/pdf/Denison-Circular-2026-AGM-vFinal.pdf",
+   "https://www.newsfilecorp.com/release/298355"
+  ],
+  "found_at": "2026-11-30 14:20"
+ },
+ {
+  "for": "req-canada-insiders",
+  "need": "(canada) Canadian insider trades for CCJ, NXE, DNN: (3) SEDAR+ early warning and alternative monthly reports",
+  "source": "SEDAR+ public website (CSA)",
+  "url": "https://systems.securities-administrators.ca/?p=4978",
+  "cost": "free",
+  "how": "browser lookups only; email alerts exist for 'financial disclosure documents', cease-trade orders and the disciplined list; no RSS, no API",
+  "terms_ok": false,
+  "plug_in": "No scripted route. SEDAR+ terms (updated Apr 28 2023): you may not 'engage in any ‘scraping’ or the use of any automated means to use or reproduce multiple pieces of Public Information', may not 'use any or all of the Public Information to construct a database of any kind', and 'will not perform automated searches' (bots). The allowed route for 10% holders: an early-warning filer under NI 62-103 must also issue a news release, which goes out on the wires the bot already reads. Add the words 'early warning' and the three issuers' names to the news search, and 'early warning report' to the 13D/13G card's search terms. Over-5% holders of CCJ, NXE and DNN also file 13D/13G on EDGAR, which the bot already reads.",
+  "status": "proposed",
+  "note": "Covers 10% holders only, not directors' and officers' trades. Denison's 2025 circular says no one holds over 10%, so early-warning releases will be rare for our three names.",
+  "sources": [
+   "https://systems.securities-administrators.ca/?p=4978",
+   "https://www.sedarplus.ca/onlinehelp/general-help/getting-started/general-public-access"
+  ],
+  "found_at": "2026-11-30 14:20"
+ },
+ {
+  "for": "req-canada-insiders",
+  "need": "(canada) Canadian insider trades for CCJ, NXE, DNN: (5) Canadian regulator open data (OSC, CIRO, BCSC)",
+  "source": "OSC open data catalogue and the weekly OSC Bulletin",
+  "url": "https://www.osc.ca/en/open-data",
+  "cost": "free",
+  "how": "OSC open data (Open Government Licence – Ontario); OSC Bulletin PDFs weekly",
+  "terms_ok": null,
+  "plug_in": "No route found. The first 20 of the 44 OSC datasets (derivatives, exempt distributions, fund filings, service standards) hold no insider data; the other 24 weren't listed in what loaded. The OSC Bulletin's 'Insider Reporting' chapter (Chapter 7, later B.7, about 90-160 pages a week) is copyright CDS Inc., and the OSC says it is 'available in the print version' and on Thomson Reuters' paid SecuritiesSource, so it isn't an open feed. The OSC's own answer to 'Where can I find insider trading reports?' points only to the free SEDI website (manual lookups; its bot check blocks scripts). CIRO and BCSC: nothing found.",
+  "status": "proposed",
+  "note": "Only the OSC was checked in depth. 'Reports are available to the public within five minutes of being filed on SEDI', but only on sedi.ca.",
+  "sources": [
+   "https://www.osc.ca/en/open-data",
+   "https://osc.gov.on.ca/en/19854.htm",
+   "https://www.osc.ca/en/sedi",
+   "https://www.osc.ca/en/securities-law/osc-bulletin",
+   "https://www.osc.ca/sites/default/files/2023-03/20230323_oscb_4612.pdf"
+  ],
+  "found_at": "2026-11-30 14:20"
  }
 ]
