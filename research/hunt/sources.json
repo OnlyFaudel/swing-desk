@@ -333,15 +333,16 @@
   "url": "https://www.cameco.com/sites/default/files/documents/CCO-transcript-2025-Q4-call.pdf",
   "cost": "free",
   "how": "PDF on the company site, one per quarterly call; archive back to at least 2019",
-  "terms_ok": null,
+  "terms_ok": true,
   "plug_in": "After each Cameco results call (dates in earnings_dates), look for the new transcript link on Cameco's quarterly-results page rather than building the address (seen patterns: /sites/default/files/documents/CCO-transcript-YYYY-QN-call.pdf for 2024-25 and /sites/default/files/2024-03/CCO-transcript-YYYY-QN-call.pdf for older ones). Extract text, split prepared remarks from Q&A, store with the call's date and time (Q4 2025 call: Feb 13 2026, 8:00 AM ET). Use it for the claims log (management guidance and price remarks) and as text for the agents; the transcript itself appears hours to days after the call, so it is never first news.",
-  "status": "proposed (cameco.com terms not read yet)",
-  "note": "Checked: the Q4 2025 file is a full transcript (prepared remarks and Q&A); its cover has a typo ('Fourth Quarter 2026'). Also found Q4 2024, Q4 2022, Q4 2021 and a 2019 Q4 transcript-with-slides file. cameco.com's legal/terms page wasn't read this run.",
+  "status": "proposed (internal reading only; cameco.com terms read 2026-11-30)",
+  "note": "Checked: the Q4 2025 file is a full transcript (prepared remarks and Q&A); its cover has a typo ('Fourth Quarter 2026'). Also found Q4 2024, Q4 2022, Q4 2021 and a 2019 Q4 transcript-with-slides file. cameco.com's legal/terms page wasn't read this run. cameco.com Terms of Use (read 2026-11-30, no last-updated date): content is licensed 'for personal, non-commercial use only' (view or print without alterations); 'The copying, redistribution, use or publication by you of any such Content or any part of this Site is prohibited' without Cameco's express written consent. No clause on bots, crawlers or AI. So: the bot may read and keep the text for its own analysis, but must never republish, share or sell it, and if the desk ever runs money for anyone else, ask Cameco first.",
   "sources": [
    "https://www.cameco.com/sites/default/files/documents/CCO-transcript-2025-Q4-call.pdf",
    "https://cameco.com/sites/default/files/documents/CCO-transcript-2024-Q4-call.pdf",
    "https://prod.cameco.com/sites/default/files/2024-03/CCO-transcript-2022-Q4-call.pdf",
-   "https://cameco.com/sites/default/files/2024-03/CCO-transcript-2021-Q4-call.pdf"
+   "https://cameco.com/sites/default/files/2024-03/CCO-transcript-2021-Q4-call.pdf",
+   "https://www.cameco.com/terms-of-use"
   ],
   "found_at": "2026-11-30 06:22"
  },
@@ -354,12 +355,101 @@
   "how": "PDF on the company IR site (static-files/<uuid>), one per quarterly call",
   "terms_ok": null,
   "plug_in": "The file addresses are random IDs, so the bot must read the link from BWXT's quarterly-results / events page after each call, not build it. Seen: Q3 2025 call (Nov 3 2025): static-files/283d1aef-223b-4574-8a21-4f0bd029cd54; Q4 2025 call (Feb 23 2026, 16 pages): static-files/606dbf1b-7837-481f-96df-0e8bb5af25f5. Same use as Cameco's.",
-  "status": "proposed (investors.bwxt.com terms not read yet)",
-  "note": "These are FactSet CallStreet 'corrected transcripts', redistributed by BWXT itself. FactSet's copyright notice sits on them, so keep them for internal reading only; never republish.",
+  "status": "proposed (internal reading only; no BWXT site terms page found)",
+  "note": "These are FactSet CallStreet 'corrected transcripts', redistributed by BWXT itself. FactSet's copyright notice sits on them, so keep them for internal reading only; never republish. 2026-11-30: searched for a terms-of-use page for investors.bwxt.com and bwxt.com and found only the privacy notice; no clause on automated reading was found. The FactSet copyright on the transcripts is the binding limit: internal reading only.",
   "sources": [
    "https://investors.bwxt.com/static-files/283d1aef-223b-4574-8a21-4f0bd029cd54",
-   "https://investors.bwxt.com/static-files/606dbf1b-7837-481f-96df-0e8bb5af25f5"
+   "https://investors.bwxt.com/static-files/606dbf1b-7837-481f-96df-0e8bb5af25f5",
+   "https://www.bwxt.com/privacy-policy/"
   ],
   "found_at": "2026-11-30 06:22"
+ },
+ {
+  "for": "req-legal-sources",
+  "need": "Earnings-call transcripts for UUUU (company posts them)",
+  "source": "Energy Fuels investor relations: full call transcripts as PDFs, prepared by Cision, hosted on filecache.investorroom.com",
+  "url": "https://filecache.investorroom.com/mr5ircnw_energyfuels/1458/Energy-Fuels-Inc.-Q1-2026-Conference-Call%20May-7-2026.pdf",
+  "cost": "free",
+  "how": "text PDF on the company's IR file host, one per quarterly call (seen: FY2025 call Feb 27 2026, Q1 2026 call May 7 2026)",
+  "terms_ok": null,
+  "plug_in": "After each Energy Fuels results call, take the transcript link from investors.energyfuels.com's events / news page (the file host uses numbered folders, /1444/, /1458/, so never build the address). Extract the text, split remarks from Q&A, store with the call date and time (Q1 2026: May 7 2026, 11:00 AM ET, 55 min). Same use as Cameco's: the claims log and agent reading, never first news.",
+  "status": "proposed (internal reading only; energyfuels.com legal page not read)",
+  "note": "Checked 2026-11-30: the Q1 2026 file is a full speaker-by-speaker 'FINAL TRANSCRIPT' with a Cision disclaimer (no warranty that it is error-free); no FactSet or S&P copyright seen in the part read (~76% read verbatim). The FY2025 file (folder 1444) surfaced in search but wasn't opened. energyfuels.com/legal/ was found in search but the fetch was refused, so its terms are unread; treat as internal reading only until checked.",
+  "sources": [
+   "https://filecache.investorroom.com/mr5ircnw_energyfuels/1458/Energy-Fuels-Inc.-Q1-2026-Conference-Call%20May-7-2026.pdf",
+   "https://filecache.investorroom.com/mr5ircnw_energyfuels/1444/Energy%20Fuels%20Inc.%20Annual%20Earnings%20Conference%20Call%20and%20Webcast%20February%2027%202026.pdf"
+  ],
+  "found_at": "2026-11-30 07:25"
+ },
+ {
+  "for": "req-legal-sources",
+  "need": "Earnings-call transcripts for SMR (company posts them)",
+  "source": "NuScale Power investor relations: S&P Global Market Intelligence transcripts posted as PDFs on nuscalepower.com",
+  "url": "https://www.nuscalepower.com/hubfs/Website/Investors/2026/SMR-2Q26-Transcript.pdf?hsLang=en",
+  "cost": "free",
+  "how": "text PDF on the company site, one per quarterly call; 2024 files sit under /-/media/nuscale/pdf/investors/2024/smr-NqYY-transcripts.pdf, 2026 files under /hubfs/Website/Investors/2026/",
+  "terms_ok": true,
+  "plug_in": "After each NuScale results call, take the transcript link from NuScale's investor page (the path changed between 2024 and 2026, so never build it). Store text with call date and time (Q2 2026: Aug 5 2026, 6:00 PM ET, 14 pages). Internal reading only.",
+  "status": "proposed (internal reading only)",
+  "note": "Checked 2026-11-30: full transcript (presentation and Q&A). Printed notice: 'COPYRIGHT (c) 2026 S&P Global Market Intelligence ... All rights reserved' and no content 'may be modified, reverse engineered, reproduced or distributed in any form by any means' without written permission. Reading it for our own analysis is fine; storing a private copy for the agents is the edge of that wording, so keep only extracted quotes and summaries in the repo, never the full text, and never republish. nuscalepower.com has no terms page that search surfaced.",
+  "sources": [
+   "https://www.nuscalepower.com/hubfs/Website/Investors/2026/SMR-2Q26-Transcript.pdf?hsLang=en",
+   "https://nuscalepower.com/-/media/nuscale/pdf/investors/2024/smr-3q24-transcripts.pdf",
+   "https://www.nuscalepower.com/-/media/nuscale/pdf/investors/2024/smr-1q24-transcripts.pdf"
+  ],
+  "found_at": "2026-11-30 07:25"
+ },
+ {
+  "for": "req-legal-sources",
+  "need": "Earnings-call transcripts for DNN",
+  "source": "Denison Mines: no quarterly transcripts on denisonmines.com; only one-off special-call transcripts (e.g. the Sept 2018 Wheeler River PFS call)",
+  "url": "https://www.denisonmines.com/site/assets/files/5657/2018-09-23_wheeler_river_pfs_conference_call_final.pdf",
+  "cost": "free",
+  "how": "none for quarterly calls (webcast only); occasional PDF for special calls",
+  "terms_ok": null,
+  "plug_in": "Nothing to poll for quarterly calls. Use Denison's results press releases (6-K on EDGAR) instead. If Denison holds a special call (feasibility study, FID, licence), check its event page for a transcript PDF.",
+  "status": "no free official transcript",
+  "note": "2026-11-30: site-filtered searches of denisonmines.com surfaced only the 2018 PFS call transcript and a replay page; every quarterly transcript found was on third-party sites (Seeking Alpha, Quartr summaries).",
+  "sources": [
+   "https://www.denisonmines.com/site/assets/files/5657/2018-09-23_wheeler_river_pfs_conference_call_final.pdf",
+   "https://denisonmines.com/investors/event-information/wheeler-river-conference-call-replay"
+  ],
+  "found_at": "2026-11-30 07:25"
+ },
+ {
+  "for": "req-legal-sources",
+  "need": "Earnings-call transcripts for NXE, UEC, LEU, CEG, VST, TLN, OKLO, NNE",
+  "source": "None of these 8 companies posts call transcripts on its own site (webcast replays only)",
+  "url": "https://ir.talenenergy.com/events/event-details/talen-energy-corporation-q2-2026-earnings-call",
+  "cost": "free (webcast audio) / paid (licensed transcript feeds)",
+  "how": "webcast replay on each IR events page; transcripts only on third-party sites",
+  "terms_ok": false,
+  "plug_in": "No free, allowed text route. Options: (1) keep using each company's results press release and 8-K / 6-K slides (already free and allowed) for the numbers and guidance; (2) news write-ups of the call (Nasdaq/Barchart 'earnings call highlights' items that already reach our news feeds); (3) a licensed transcript feed, paid (needs Faudel's OK), price not checked this run.",
+  "status": "no free official source",
+  "note": "2026-11-30: site-filtered searches (nexgenenergy.ca, uraniumenergy.com, investors.centrusenergy.com, investors.constellationenergy.com, investor.vistracorp.com, ir.talenenergy.com, oklo.com, nanonuclearenergy.com) found no transcript files, only webcast event pages, press releases and 8-Ks. The CEG static file that looked like one (static-files/1072eff8-...) is the Feb 24 2026 8-K with the Q4 2025 press release, not a transcript. Every transcript surfaced was on Seeking Alpha, Motley Fool, stockanalysis.com, GuruFocus, Investing.com, Insider Monkey, Webull, Benzinga or AOL.",
+  "sources": [
+   "https://investors.constellationenergy.com/static-files/1072eff8-8b24-4063-9f5d-f0f354cf559e",
+   "https://ir.talenenergy.com/events/event-details/talen-energy-corporation-q3-2025-earnings-call",
+   "https://oklo.com/newsroom/news-details/2025/Oklo-Announces-Date-for-Second-Quarter-2025-Financial-Results-and-Business-Update-Call/default.aspx",
+   "https://stockanalysis.com/stocks/leu/transcripts/"
+  ],
+  "found_at": "2026-11-30 07:25"
+ },
+ {
+  "for": "req-legal-sources",
+  "need": "Free third-party transcript sites: may the bot read them automatically?",
+  "source": "stockanalysis.com (terms read), fool.com (operative terms not readable here), Seeking Alpha (paywall)",
+  "url": "https://stockanalysis.com/terms-of-use",
+  "cost": "free to view (some paywalled)",
+  "how": "web pages",
+  "terms_ok": false,
+  "plug_in": "Don't plug any of them in. stockanalysis.com: 'You may not use bots, scripts, scrapers, browser automations or any other automated or programmatic methods to access the platform' (with an exception only for 'search engines, AI agents, or other crawlers that follow our robots.txt file'); 'not allowed to republish our content in full'; and no use of its data 'to train AI or machine learning models' (terms updated Sept 18 2026). The robots-following-AI-agent exception is narrow and the bot would be storing full transcripts, so treat it as not allowed. fool.com: the index page doesn't hold the clauses, and the operative 'Fool Rules' page couldn't be read (approval timeout), so unknown = no. Seeking Alpha and GuruFocus transcripts sit behind paywalls; getting around those is off-limits.",
+  "status": "rejected (terms forbid or unknown)",
+  "note": "Read 2026-11-30. If Faudel wants full text for all 13 names, the only clean route is a paid licensed feed.",
+  "sources": [
+   "https://stockanalysis.com/terms-of-use",
+   "https://www.fool.com/legal/terms-and-conditions"
+  ],
+  "found_at": "2026-11-30 07:25"
  }
 ]
