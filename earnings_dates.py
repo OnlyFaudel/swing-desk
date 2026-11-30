@@ -1,0 +1,163 @@
+"""Next earnings dates from official sources (replaces Yahoo's calendar, which market.next_earnings read; Faudel Nov 29
+2026: move off Yahoo). The trading rules use this date to avoid holding a trade through results, so it says how sure it is.
+
+1. Announced: each company announces its results date in a press release some weeks ahead ("Cameco to report fourth
+   quarter results on February 12"). Those reach us through Alpaca's Benzinga news (official, analyst_news.py reads the
+   same feed every evening) and are saved here with the article.
+2. Estimated, when nothing is announced yet: the same quarter's release a year earlier, moved 52 weeks (same weekday),
+   from the company's own filings (SEC 8-K item 2.02 for U.S. filers) and the results days in our event history (Canadian
+   filers' results come as 6-Ks). Marked "estimate".
+
+memory/earnings_dates.json   {"announced": {ticker: [{"date", "seen", "headline"}]}, "past": {ticker: [dates]}, "built": ...}
+"""
+import datetime as dt
+import json
+import os
+import re
+
+ROOT = os.path.dirname(os.path.abspath(__file__))
+OUT = os.path.join(ROOT, "memory", "earnings_dates.json")
+TICKERS = ["CCJ", "NXE", "UEC", "DNN", "UUUU", "LEU", "BWXT", "CEG", "VST", "TLN", "OKLO", "SMR", "NNE"]
+ANNOUNCE = re.compile(r"\b(to (report|announce|release|host|hold|present)|will (report|announce|release|host|hold)|sets? (the )?date|"
+                      r"schedules?|announces? (the )?(date|timing)|conference call (date|and webcast))\b.{0,90}?"
+                      r"\b(results|earnings|conference call|webcast)\b|\b(results|earnings)\b.{0,40}\b(date|on (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec))", re.I)
+MONTHS = {m: i for i, m in enumerate(["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"], 1)}
+DATE = re.compile(r"\b(Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|June?|July?|Aug(?:ust)?|Sep(?:t(?:ember)?)?|Oct(?:ober)?|"
+                  r"Nov(?:ember)?|Dec(?:ember)?)\.? (\d{1,2})(?:st|nd|rd|th)?(?:,? (20\d\d))?", re.I)
+
+
+def _load():
+    try:
+        return json.load(open(OUT))
+    except Exception:
+        return {"announced": {}, "past": {}}
+
+
+def _save(doc):
+    doc["built"] = dt.datetime.now().strftime("%Y-%m-%d %H:%M")
+    os.makedirs(os.path.dirname(OUT), exist_ok=True)
+    json.dump(doc, open(OUT + ".tmp", "w"), indent=0)
+    os.replace(OUT + ".tmp", OUT)
+
+
+def parse_announcement(text, seen):
+    """'... to report fourth quarter results on February 12, 2027' -> '2027-02-12' (the first date after the article)."""
+    t = re.sub(r"\s+", " ", str(text or ""))
+    if not ANNOUNCE.search(t):
+        return None
+    try:
+        base = dt.date.fromisoformat(str(seen)[:10])
+    except Exception:
+        base = dt.date.today()
+    for m in DATE.finditer(t):
+        mon = MONTHS[m.group(1)[:3].lower()]
+        day = int(m.group(2))
+        years = [int(m.group(3))] if m.group(3) else [base.year, base.year + 1]
+        for y in years:
+            try:
+                d = dt.date(y, mon, day)
+            except ValueError:
+                continue
+            if base - dt.timedelta(days=1) <= d <= base + dt.timedelta(days=120):
+                return str(d)
+    return None
+
+
+def add_news(ticker, items):
+    """Benzinga items for one stock (from analyst_news): keep any that announce a results date."""
+    doc = _load()
+    n = 0
+    cut = str(dt.datetime.utcnow() - dt.timedelta(days=200))
+    for it in items or []:
+        if str(it.get("created_at") or "") < cut:
+            continue
+        text = f"{it.get('headline') or ''}. {it.get('summary') or ''}"
+        d = parse_announcement(text, it.get("created_at"))
+        if not d:
+            continue
+        rows = doc["announced"].setdefault(ticker, [])
+        if not any(r["date"] == d for r in rows):
+            rows.append({"date": d, "seen": str(it.get("created_at"))[:16], "headline": str(it.get("headline") or "")[:200]})
+            n += 1
+    if n:
+        _save(doc)
+    return n
+
+
+CANADA = ("CCJ", "NXE", "DNN")  # results come as 6-Ks: each new 6-K's text is checked once for a results release
+
+
+def refresh_past(tickers=TICKERS, max_6k=40):
+    """Past results days: SEC 8-K item 2.02 filings (U.S.), results 6-Ks (Canadian filers), and 'earnings' events in our
+    history."""
+    import time
+    import earnings
+    doc = _load()
+    checked = set(doc.setdefault("checked_6k", []))
+    reads = 0
+    for t in tickers:
+        days = set(doc["past"].get(t) or [])
+        try:
+            c = earnings.cik(t)
+            if c:
+                r = earnings._get(f"https://data.sec.gov/submissions/CIK{c}.json")["filings"]["recent"]
+                cut = str(dt.date.today() - dt.timedelta(days=800))
+                for f, d, items, acc, prim in zip(r["form"], r["filingDate"], r.get("items") or [""] * len(r["form"]),
+                                                  r["accessionNumber"], r["primaryDocument"]):
+                    if f == "8-K" and "2.02" in str(items):
+                        days.add(d)
+                    elif f == "6-K" and t in CANADA and d >= cut and acc not in checked and reads < max_6k:
+                        try:
+                            head = earnings._text(c, acc, prim)[:5000].lower()
+                            reads += 1
+                            checked.add(acc)
+                            if re.search(r"(first|second|third|fourth|q[1-4]|quarter|annual|year[- ]end).{0,60}(results|financial statements|earnings)", head):
+                                days.add(d)
+                        except Exception as e:
+                            print("6-K", t, acc, e)
+                        time.sleep(0.15)
+        except Exception as e:
+            print("earnings past", t, e)
+        doc["past"][t] = sorted(days)[-24:]
+    doc["checked_6k"] = sorted(checked)[-600:]
+    try:  # results days in our own event history (Canadian filers' 6-Ks, news of results)
+        hist = json.load(open(os.path.join(ROOT, "memory", "history_events.json")))
+        for e in hist if isinstance(hist, list) else []:
+            if e.get("type") == "earnings" and e.get("ticker") in tickers and re.match(r"\d{4}-\d{2}-\d{2}", str(e.get("date", ""))):
+                doc["past"].setdefault(e["ticker"], [])
+                if e["date"][:10] not in doc["past"][e["ticker"]]:
+                    doc["past"][e["ticker"]] = sorted(set(doc["past"][e["ticker"]]) | {e["date"][:10]})[-24:]
+    except Exception as e:
+        print("earnings history", e)
+    _save(doc)
+    return {t: len(v) for t, v in doc["past"].items()}
+
+
+def next_date(t, today=None, doc=None):
+    """{"date", "how": "announced" | "estimate", "detail"} or None."""
+    today = today or dt.date.today()
+    doc = doc or _load()
+    ann = [r for r in (doc["announced"].get(t) or []) if r["date"] >= str(today)]
+    if ann:
+        r = min(ann, key=lambda r: r["date"])
+        return {"date": r["date"], "how": "announced", "detail": r["headline"]}
+    past = sorted(dt.date.fromisoformat(d) for d in (doc["past"].get(t) or []))
+    # one release per ~quarter: drop same-week repeats (an 8-K and a news story of the same results)
+    uniq = []
+    for d in past:
+        if not uniq or (d - uniq[-1]).days > 20:
+            uniq.append(d)
+    if uniq and (today - uniq[-1]).days > 100:  # this quarter's results are due and no date is out yet: treat as close
+        return {"date": str(today + dt.timedelta(days=3)), "how": "estimate",
+                "detail": f"overdue: last results {uniq[-1]} ({(today - uniq[-1]).days} days ago), no date announced yet"}
+    cands = [d + dt.timedelta(days=364) for d in uniq if today - dt.timedelta(days=1) <= d + dt.timedelta(days=364) <= today + dt.timedelta(days=200)]
+    if not cands:
+        return None
+    d = min(cands)
+    return {"date": str(d), "how": "estimate", "detail": f"52 weeks after {d - dt.timedelta(days=364)}"}
+
+
+if __name__ == "__main__":
+    print(refresh_past())
+    for t in TICKERS:
+        print(t, next_date(t))

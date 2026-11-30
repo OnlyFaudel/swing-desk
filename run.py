@@ -912,6 +912,11 @@ def nightly_builders(st, px=None):
                           "3 and 6 months (memory/players.json).", [], kind="learn")
     except Exception as e:
         print("players failed", e)
+    try:  # past results days for the official earnings calendar (earnings_dates.py)
+        import earnings_dates
+        earnings_dates.refresh_past(list(T) + ["OKLO", "SMR", "NNE"])
+    except Exception as e:
+        print("earnings dates", e)
     try:
         st["sector_map"] = sector_map.build()
     except Exception as e:
