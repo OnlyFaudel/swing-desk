@@ -1,0 +1,103 @@
+{
+ "updated": "2026-11-29 22:09",
+ "setups": {
+  "orb5": {
+   "status": "testing",
+   "days": 400,
+   "trades": 18777,
+   "avg_pct_per_day": -0.065,
+   "older_half": -0.053,
+   "newer_half": -0.076,
+   "t_stat": -1.68,
+   "first": "2025-04-28",
+   "last": "2026-11-27",
+   "by_conditions": {
+    "falling/nervous": {
+     "n": 7,
+     "avg": -0.19,
+     "win_share": 0.29
+    },
+    "flat/nervous": {
+     "n": 56,
+     "avg": -0.1,
+     "win_share": 0.34
+    },
+    "flat/calm": {
+     "n": 113,
+     "avg": -0.06,
+     "win_share": 0.36
+    },
+    "rising/nervous": {
+     "n": 82,
+     "avg": -0.15,
+     "win_share": 0.29
+    },
+    "rising/calm": {
+     "n": 120,
+     "avg": -0.02,
+     "win_share": 0.45
+    },
+    "rising/panicky": {
+     "n": 6,
+     "avg": 0.84,
+     "win_share": 0.67
+    },
+    "falling/calm": {
+     "n": 16,
+     "avg": -0.12,
+     "win_share": 0.44
+    }
+   }
+  },
+  "vwap": {
+   "status": "testing",
+   "days": 347,
+   "trades": 1956,
+   "avg_pct_per_day": -0.293,
+   "older_half": -0.238,
+   "newer_half": -0.348,
+   "t_stat": -3.51,
+   "first": "2025-04-28",
+   "last": "2026-11-27",
+   "by_conditions": {
+    "falling/nervous": {
+     "n": 7,
+     "avg": 0.67,
+     "win_share": 0.71
+    },
+    "flat/nervous": {
+     "n": 49,
+     "avg": -0.57,
+     "win_share": 0.33
+    },
+    "flat/calm": {
+     "n": 99,
+     "avg": -0.3,
+     "win_share": 0.34
+    },
+    "rising/nervous": {
+     "n": 67,
+     "avg": -0.37,
+     "win_share": 0.33
+    },
+    "rising/calm": {
+     "n": 105,
+     "avg": -0.28,
+     "win_share": 0.34
+    },
+    "rising/panicky": {
+     "n": 5,
+     "avg": 0.61,
+     "win_share": 0.4
+    },
+    "falling/calm": {
+     "n": 15,
+     "avg": 0.06,
+     "win_share": 0.6
+    }
+   }
+  }
+ },
+ "rules": "Status ladder: collecting (not enough history: 500+ stock-days per setup) -> testing -> paper (passed: its trades are\nrecorded every evening as practice trades) -> money only after the promotion gate (gate.py) passes on the PAPER record.\nAccount note: the account is under $2,000, so it trades as a cash account (FINRA's 2026 rule change removed the old\n$25,000 pattern-day-trader minimum; margin needs $2,000): only settled cash can be used, and sales settle the next day.",
+ "account_note": "Status ladder: collecting (not enough history: 500+ stock-days per setup) -> testing -> paper (passed: its trades are\nrecorded every evening as practice trades) -> money only after the promotion gate (gate.py) passes on the PAPER record.\nAccount note: the account is under $2,000, so it trades as a cash account (FINRA's 2026 rule change removed the old\n$25,000 pattern-day-trader minimum; margin needs $2,000): only settled cash can be used, and sales settle the next day."
+}
