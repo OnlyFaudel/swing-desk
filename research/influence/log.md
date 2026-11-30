@@ -95,3 +95,34 @@ lease news found.
 - Next run: thread 4 (ownership and boards: 13D/13G changes, activists, interlocking boards, proxy comp targets). First check:
   did the House pass BAAJA (update the BAAJA fact; if it failed, is it on the Dec 11 CR?), Dec 3 PUC vote on 59399, Dec 10 ERCOT
   reports, and whether Cameco's Q4 LDA filing (due Jan 20) keeps Section 232 on its list.
+
+## 2026-11-30 ~evening UTC, thread 4 (ownership and boards)
+First checks: BAAJA still not voted (Rules Committee Nov 30 4 pm, floor as early as Dec 1 under a RULE, not suspension; GOP 218 of
+433) -> appended to the BAAJA fact. Dec 3 PUC, Dec 10 ERCOT, Dec 15 PJM, Dec 17 FERC still ahead. No Centrus lease news.
+- Built on Creator's 13G/13F facts (not redone). Went to proxies, lock-ups and big-holder sell-downs instead.
+- Big holders: Fluor is fully OUT of SMR (111M shares sold Sep 2025 - Apr 23 2026, ~$2.43B; zero at Sep 30 per its 10-Q) = the
+  SMR overhang is gone. CEG: Calpine sellers (ECP + co-investors) got 50M CEG shares Jan 7 2026; half unlocked Jun 30 2026, the rest
+  unlocks Jun 30 2027; ECP sold 11M in the Jun 1 2026 secondary (CEG bought 2M, ~$558M). Remaining ECP holding not verified.
+- Test research/round98_holder_selldowns.py (3 sell-down announcements + 1 unlock, 2025-26 only, vs SPY and peers, entry after the
+  news, 0.2% cost): mean -2.6% vs peers across the news, -5.3% at 20 sessions; CEG -7.1% vs peers in the 5 sessions before the Jun 30
+  unlock, +18.1% in the 20 after. n tiny, one era -> context, nothing queued.
+- Pay targets: TLN PSUs on absolute adjusted equity value/share (2026 hurdles ~$453/486/521), VST PSUs on FCFbG/share + rel. TSR;
+  neither pays for data-center deals as such (supports buybacks). SMR 2025 bonus wanted 12 module orders and $247.5M revenue, got 0
+  and $51M. OKLO and SMR equity is time-vested only. LEU LTIP = cumulative net income.
+- Boards: OKLO (Mark Peters ex-INL, Poneman ex-Centrus CEO/Deputy Energy Sec.), SMR (Dale Klein ex-NRC chair, Southern Co board),
+  LEU (Kirkland Donald = HII chairman; BWXT holds LEU Class B), VST (QIA 5.5%; ex-NEI CNO director), TLN (Rubric 7.8% + MFN 6.6%).
+  LEU's 4.99% Section 382 rights plan runs to Jun 30 2029 = activists blocked. No activist 13D in any of our names in 2026.
+- Written: 3 desk facts (big-holder sell-downs = event to 2027-07-31; boards/pay = context to 2027-06-30; 2027 proxy calendar =
+  event to 2027-07-01), BAAJA fact updated, 7 map entities, 4 upcoming decisions (Jan 1 TLN CEO, ~Mar 31 proxies, Jun 30 2027 CEG
+  unlock, Jun 30 2029 LEU rights plan).
+- Verdict: nothing tradeable now. The one dated ownership event with size is CEG's Jun 30 2027 unlock; SMR lost its biggest overhang.
+- Access notes: curl from the sandbox was blocked this run; the web-fetch subagent worked for sec.gov, company IR pages, boardroomalpha.
+  Long proxies were only partly read verbatim (fetch tool summarises the rest): items marked * in the board fact need checking.
+- DATA REQUESTS FOR THE VM: (1) every underwritten secondary / registered block sale by SELLING STOCKHOLDERS (no company proceeds)
+  in the 85-stock universe 2008-2026 from EDGAR 424B2/424B4/424B7 filings (date, holder, shares, price) -> research/holder_selldowns.csv,
+  so round98 can be run properly in both eras; (2) the 13G/A filings by ECP ControlCo / Calpine co-investors in CEG since Jan 2026
+  (current holding before the Jun 30 2027 unlock); (3) 8-K Item 5.07 vote results for SMR's Dec 16 2025 special meeting (authorized
+  shares to 662M?) and the 2026 annual meetings of SMR, OKLO, LEU, TLN, VST; (4) EDGAR full-text search for new SC 13D filings in our
+  tickers weekly.
+- Next run: thread 5 (contracts, grants, courts, jobs, patents). First check: House BAAJA outcome (Dec 1-3), Dec 3 PUC vote on 59399,
+  Dec 10 ERCOT reports, Dec 15 PJM auction, Dec 17 FERC meeting, Centrus lease news.
