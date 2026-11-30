@@ -1570,6 +1570,53 @@
     "pm"
    ],
    "expires": "2027-01-13"
+  },
+  {
+   "topic": "Basket gate for EVERY rule: block all new buys (panic, sharp drop, Thanksgiving, comeback, fear, AI day, year-end) while the 10-stock nuclear basket is below its 10-day average? (Night Shift round 86, 2026-11-30)",
+   "answer": "Whole-account simulator (research/round86_basket_gate.py = round64_darwin_sweep.py unchanged + a gate), live settings (WIDE=1 RES=0.1 SLOTSWAP=sharp GMIN=0.06, panic size x0.75), parking, 10% cash, 0.2% costs, 2008-2026 daily Yahoo data. Basket = equal-weight daily return of CCJ NXE UEC DNN UUUU LEU BWXT CEG VST TLN, judged at the signal-day close (the close the rules buy at). It sits below its 10-day average on 49% of days, and the rebound rules fire mostly on exactly those days: 196 of 253 panic trades and 489 of 790 sharp-drop trades. No gate: 24.8%/yr (2008-18 16.8%, 2019-26 36.7%), worst drop -39.1%, sub-periods 12.4 / 19.8 / 34.2 / 39.9%/yr. Gate on every rule: 19.3%/yr (12.5 / 29.5), worst -41.2%; 2.5 / 20.8 / 30.9 / 28.7: lower return AND a deeper worst drop, worse in 3 of 4 sub-periods. Same gate with a 5-day average 16.6%/yr, worst -44.8%; 20-day 22.2%/yr, worst -34.2%. Half size instead of blocking: 21.4%/yr, worst -35.6%. Gate on panic only: 20.5%/yr, worst -42.5% (the worst variant for drawdown, because it removes the trades that bounce hardest). Sharp drop only: 22.5%/yr, worst -39.5%. Comeback only: 23.9%. Everything except panic and fear: 21.0%/yr (10-day), 22.9%/yr worst -33.5% (20-day). Thanksgiving only: 25.0%/yr vs 24.8, worst unchanged (it touched 9 Thanksgivings; noise). Do the blocked trades earn money? Every closed trade split by the basket's state at entry, averaged per entry day: panic below its average +2.6% a trade (2008-18, 64 days, t 1.9) and +3.1% (2019-26, 44 days, t 1.9); panic ABOVE its average -7.2% (2008-18, t -3.4) and +6.4% (2019-26). Sharp drop below +0.8% / +1.0%, above +0.2% / +1.3% (all t under 1.4). Thanksgiving below -1.7% (2008-18, 6 years) / +0.2% (2019-26, 3 years), above +2.2% / +1.2%: points the gate's way but 9 events. Fear and AI-day trades did better below the average. Average return per trade does rise under some gates (20-day gate without panic/fear: +2.78% vs +1.91%) only because fewer trades happen and the money sits parked; the account earns less. The question's rule (adopt if return per trade is equal or better and the worst drop smaller) is met only by the 20-day version without panic and fear, which still costs 1.9 pts/yr (16.0/33.3 vs 16.8/36.7) and loses 3 of 4 sub-periods; it was the best of 3 average lengths, so it is also a pick after the fact. The existing account brake (half size 25% below peak) already covers drawdowns. 17 account runs + the trade split. Part two (stop closer than 0.5% to entry): the live arming check already skips a level buy whose price is within 0.75% of its stop (min_stop_room_pct, since the Nov 20 CEG fill); no explicit entry-to-stop minimum exists, and the practice-book trades needed to test one are not in the repo (Engineer item).",
+   "verdict": "Don't gate every rule on the basket's 10-day average: it cuts the account from 24.8% to 19.3% a year and deepens the worst drop, because panic and sharp-drop rebounds earn their money on exactly those falling-basket days; keep the gate for level buys only.",
+   "status": "rejected",
+   "tickers": [
+    "CCJ",
+    "NXE",
+    "UEC",
+    "DNN",
+    "UUUU",
+    "LEU",
+    "BWXT",
+    "CEG",
+    "VST",
+    "TLN"
+   ],
+   "source": "research/round86_basket_gate.py (Night Shift 2026-11-30)",
+   "answers_question": "Mistakes review fix: Add a hard code-level gate: no order of ANY setup (patient_level, panic_rebound, thanksgiving or other calendar rules) can open while the nuclear basket is below its 10-day average. Also reject any patient-level fill where the computed stop is under 0.5% from entry. Test: Replay the last 3-5 years of all setups with and without the gate. Adopt if the gated version has equal or better average return per trade and a smaller worst drawdown. Check specifically whether panic_rebound and Thanksgiving still earn money when blocked, because if the gate removes most of their profits, those rules need an explicit, tested exception rather than silently skipping the check."
+  },
+  {
+   "topic": "Where the basket-below-10-day-average check runs in the code, and would it have blocked the Nov 20 panic and Nov 24 Thanksgiving buys? (Night Shift, 2026-11-30)",
+   "answer": "Code read 2026-11-30 (main @56dd8f9): the check is sync_state() in run.py (equal-weight hourly basket of the 10 names vs its 70-hour average, config sync.pulse_filter=true). It is used in two places, both for Patient Levels only: the setup finder marks ready setups PAUSED (run.py ~line 434) and arm() cancels resting level orders and places none while pulse_up is False (~line 589). panic_check(), sharp_drop_check(), the comeback path and holiday_trades() (Thanksgiving) do not read it, and broker.py has no basket check at all (it only places and syncs orders). So by design panic, sharp-drop and Thanksgiving buys are NOT blocked when the basket is falling. Replay on daily closes: basket vs its 10-day average was -14.4% on Nov 20 2026 (basket -7.4%, S&P -3.6%: the panic buys) and -7.5% on Tue Nov 24 (the Thanksgiving and sharp-drop buys), so a gate on every rule would have blocked both; the basket then rose +7.0% on Nov 23 and +4.2% on Nov 27, the day those lots were sold. Whether to extend the gate is answered by the round-86 fact (no: on 2008-26 it costs about 5 pts/yr and deepens the worst drop). Not done here: the Engineer's live dry-run (feed a seasonal signal on a falling-basket day and confirm zero orders) needs the bot itself.",
+   "verdict": "The falling-basket check guards level buys only; panic, sharp-drop and Thanksgiving buys skip it on purpose and it would have blocked both Nov 20 and Nov 24 buys, which history says is the wrong call.",
+   "status": "ops",
+   "tickers": [
+    "CCJ",
+    "NXE",
+    "UEC",
+    "DNN",
+    "UUUU",
+    "LEU",
+    "BWXT",
+    "CEG",
+    "VST",
+    "TLN"
+   ],
+   "roles": [
+    "engineer",
+    "risk",
+    "questioner",
+    "pm",
+    "review"
+   ],
+   "source": "run.py sync_state/arm/panic_check/sharp_drop_check/holiday_trades; research/round86_basket_gate.py",
+   "answers_question": "Questioner: Read the order-placement path in broker.py and the setup/seasonal trade code and confirm there is a hard check on basket price versus its 10-day average that runs before any buy is sent. Then replay the Thanksgiving and panic_rebound trades through that check to confirm it would have blocked both; log the result in the desk notes."
   }
  ],
  "format": "Each fact: topic, answer (full evidence), verdict (one line), status (live | practice | rejected | context | event | ops), tickers, roles, optional expires (YYYY-MM-DD). factbook.py sends each agent the full answer only for the few facts relevant to what it is looking at, one line for the rest, and the rejected ideas as a do-not-propose list."
