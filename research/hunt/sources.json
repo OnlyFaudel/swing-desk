@@ -160,5 +160,86 @@
   "terms_ok": null,
   "plug_in": "One-time read, not a feed. Year totals: purchases 2021 (Jul 19-Dec 31) 22.4M lb (UxC) / US$990.5M; 2022 ~17.99M lb (41,280,707 -> 59,269,000 held) / US$911.9M; 2023 ~3.89M lb (-> 63,161,826) / US$232.5M; 2024 3,058,500 lb (-> 66,220,326) / US$276.5M; 2025 8,569,078 lb. ATM units: 88.3M (2021, US$997.6M), 73.9M (2022, US$930.9M), 18.4M (2023, US$268.3M), 14.1M (2024, US$310.6M). The prospectus Prior Sales table gives dated unit issues from May 2025, which the VM can turn into likely buying days (purchases follow raises). Dated buying days before that come only from news (calendar.json).",
   "status": "proposed"
+ },
+ {
+  "for": "req-yahoo-gaps",
+  "need": "(1) Short interest for NYSE- and Nasdaq-listed stocks, twice a month (replaces Yahoo's short % of float and days to cover in intel.py)",
+  "source": "FINRA Query API, dataset Consolidated Short Interest (group otcMarket, name consolidatedShortInterest)",
+  "url": "https://developer.finra.org/docs#query_api-equity-consolidated_short_interest",
+  "cost": "free",
+  "how": "JSON API (GET or POST). The bot already calls it: research/round73_short_interest.py POSTs to https://api.finra.org/data/group/otcMarket/name/consolidatedShortInterest with a compareFilters on symbolCode, and got history back to 2017-12-29 with no key",
+  "terms_ok": true,
+  "plug_in": "Twice a month, on FINRA's publication day after 4:40 PM ET (FINRA: 'available via the dataset by 4:40 PM ET on the publication date'; next ones Dec 9, Dec 24 2026, Jan 12 2027 per the desk fact), POST {\"limit\": 5000, \"compareFilters\": [{\"compareType\": \"EQUAL\", \"fieldName\": \"settlementDate\", \"fieldValue\": \"<latest settlement>\"}]} (or one call per ticker on symbolCode) and keep for our tickers: symbolCode, settlementDate, currentShortPositionQuantity, previousShortPositionQuantity, changePercent, averageDailyVolumeQuantity, daysToCoverQuantity, revisionFlag. Days to cover comes straight from FINRA. For '% short', divide by shares outstanding from SEC filings (US filers: XBRL dei:EntityCommonStockSharesOutstanding in the companyfacts JSON the bot already reads; CCJ/NXE/DNN: the 40-F cover, e.g. DNN 901,610,950 at 2025-12-31), and label it '% of shares outstanding', since FINRA has no float. CCJ, NXE and DNN figures are US positions only. Fetch once per publication day (FINRA's responsible-use guideline 7 says repeated polling of the same data gets blocked).",
+  "status": "proposed",
+  "note": "Coverage: FINRA's catalog says 'a single, aggregate view of short interest submissions across exchange-listed and OTC equity securities'. Access: FINRA's docs say 'An API Credential is required', but the dataset answered the VM's unauthenticated calls in round 73. If it ever starts refusing, Faudel can create a free Individual account (FINRA Gateway), which issues 'Public' credentials. The fee matrix lists Public at $0/month. Individual accounts are 'not intended for commercial purposes', which fits a personal paper bot. Terms: the Equity Specific Terms (Dec 20 2022) cover every otcMarket dataset and allow 'non-commercial personal or professional use'. Redistribution is allowed free of charge with FINRA named as owner and source. The API Terms of Service (Mar 19 2026) 3.3(d) ban scraping tools, and the API is the permitted channel. Limits: 1,200 requests/min per IP; 5,000 records per synchronous request. Context: short interest was already tested and rejected as a trading signal (desk fact, round 73), so this feed is for the dossiers and risk context, not a rule. Not read this run: FINRA's static file page (finra.org/finra-data/browse-catalog/equity-short-interest/files); the fetch was refused here, so the API is the documented route.",
+  "sources": [
+   "https://developer.finra.org/catalog",
+   "https://developer.finra.org/docs#query_api-equity-consolidated_short_interest",
+   "https://developer.finra.org/fees/public",
+   "https://developer.finra.org/specific-terms-equity-data",
+   "https://developer.finra.org/finra-api-terms-service",
+   "https://api.finra.org/metadata/group/otcmarket/name/consolidatedShortInterestMock"
+  ],
+  "found_at": "2026-11-30 05:25"
+ },
+ {
+  "for": "req-yahoo-gaps",
+  "need": "(7) Canadian insider trades for CCJ, NXE, DNN: why they are not on EDGAR as Form 4s in 2026 (background for insiders.py)",
+  "source": "SEC exemptive order of March 5 2026 (file 34-104931) under the Holding Foreign Insiders Accountable Act",
+  "url": "https://www.sec.gov/files/34-104903-fact-sheet.pdf",
+  "cost": "free",
+  "how": "rule background, nothing to read automatically",
+  "terms_ok": true,
+  "plug_in": "No feed. It explains the gap. Since Mar 18 2026, directors and officers of foreign private issuers must file Forms 3/4/5 with the SEC; 10% holders are excluded. Source: SEC fact sheet 34-104903, 'The rules take effect on March 18, 2026'. But the SEC's Mar 5 2026 order exempts D&Os of issuers in qualifying jurisdictions (Canada, the EEA, UK, Switzerland, Korea, Chile) who report under a 'qualifying regulation'. For Canada that is NI 55-104 via SEDI, provided reports are public in English within two business days. So Cameco, NexGen and Denison insiders keep filing on SEDI only. Check: StockTitan's CCJ filing list for Mar-May 2026 shows no Form 3/4/5 after Mar 18, and DNN's Feb-Mar 2026 list shows none either. Eligibility is per person (Venable: 'some directors and Section 16 Officers may be able to rely on the exemption while others may not'). So an occasional Form 4 can still show up on EDGAR; see the Form 144 entry for the cheap catch.",
+  "status": "context",
+  "sources": [
+   "https://www.sec.gov/files/34-104903-fact-sheet.pdf",
+   "https://www.venable.com/insights/publications/2026/03/sec-grants-conditional-section-16a-relief",
+   "https://www.jdsupra.com/legalnews/sec-exempts-d-os-of-canadian-issuers-1130996/",
+   "https://www.dwpv.com/insights/2026/insider-reporting-in-the-us",
+   "https://www.cozen.com/news-resources/publications/2026/u-s-insider-reporting-rules-expand-to-foreign-private-issuers-what-canadian-companies-and-directors-need-to-know",
+   "https://www.stocktitan.net/sec-filings/CCJ/page-2.html",
+   "https://www.stocktitan.net/sec-filings/DNN/page-2.html"
+  ],
+  "found_at": "2026-11-30 05:25"
+ },
+ {
+  "for": "req-yahoo-gaps",
+  "need": "(7) Canadian insider SALES on the NYSE for CCJ, NXE, DNN: the part that does reach EDGAR (Form 144 notices, plus any Form 4 from an insider the SEC exemption doesn't cover)",
+  "source": "SEC EDGAR: Form 144 (notice of proposed sale) and Forms 3/4/5 listed under the issuer's CIK",
+  "url": "https://www.sec.gov/Archives/edgar/data/0001009001/000208393826000002/xsl144X01/primary_doc.xml",
+  "cost": "free",
+  "how": "the same EDGAR submissions JSON insiders.py already reads for U.S. filers (data.sec.gov/submissions/CIK##########.json), filtered to form '144' (and '3', '4', '5'); the Form 144 itself is XML (primary_doc.xml without the xsl144X01 viewer prefix)",
+  "terms_ok": true,
+  "plug_in": "In insiders.py (VM; the Hunter doesn't touch .py), run CCJ (CIK 1009001), NXE and DNN through the same filing-list pass as the U.S. names. Keep form 144: seller name, relationship ('Officer'/'Director'), shares to be sold, aggregate market value, approximate sale date, exchange, and the 'securities sold during the past 3 months' table. Store them as kind 'planned sale (Form 144)', not as a completed trade. Also keep any Form 4/3/5 that turns up. Evening, with the U.S. update; SEC fair-access rules (10 requests/s, declared User-Agent) already handled by ratekeeper/contact. Example found: Cameco officer Ronald Liam Mooney, 2,000 shares (US$216,080) on the NYSE via Solium Financial, notice accepted 2026-03-24 19:48 ET; the same form lists 4,000 shares sold 2026-01-05. Limits: Form 144 only covers sales of restricted or affiliate stock through a US broker, so it misses buys and TSX trades. It is a partial view, not a SEDI replacement.",
+  "status": "proposed",
+  "sources": [
+   "https://www.stocktitan.net/sec-filings/CCJ/144-cameco-corp-sec-filing-48ac3f7c5776.html",
+   "https://www.sec.gov/Archives/edgar/data/0001009001/000208393826000002/xsl144X01/primary_doc.xml"
+  ],
+  "found_at": "2026-11-30 05:25"
+ },
+ {
+  "for": "req-yahoo-gaps",
+  "need": "(7) Canadian insider trades for CCJ, NXE, DNN: the full record (SEDI)",
+  "source": "CSA Data Distribution Services (DDS): official bulk SEDI data (insider profiles, insider transaction reports, holdings and changes, issuer-insider links)",
+  "url": "https://www.securities-administrators.ca/?p=33446",
+  "cost": "price on request (not published); contact data-distribution-services@csa-acvm.ca",
+  "how": "daily structured files by SFTP after a guided subscription ('SEDAR+ is real time, NRD and SEDI are daily'; data 'from the launch of each current system forward')",
+  "terms_ok": null,
+  "plug_in": "If Faudel approves the price: one daily SFTP pull on the VM. Filter the transaction reports to the three issuers. Map each report to {insider, role, date of transaction, date filed, nature (open-market buy/sale, option exercise, grant), shares, price, holdings after}, the same shape as insiders.py's Form 4 records. Count from the SEDI filing time, not the trade date (insiders have 5 calendar days to file).",
+  "status": "paid (needs Faudel's OK)",
+  "note": "This is the only official route to all of SEDI found so far. The free public SEDI site is no route for a bot. Both its public-filings page and its terms page (sedi.ca/sedi/disclaimer_en.html) redirect automated readers to a ShieldSquare bot check (validate.perfdrive.com), so the terms couldn't be read here. Its sister system, SEDAR+, run by the same CSA, bans 'using any robot, spider or other automatic device' and using the public information 'to construct a database of any kind'. So scripted reading of sedi.ca is out; manual lookups only. Asking DDS for a quote is an email from Faudel (no sign-up). Paid third-party alternative, not official: InsiderScreener (SEDI data since Jan 2023, processed several times a day). Web plans: Plus US$17/month or US$129/year, Pro US$29/US$229, Premium US$59/US$469; exports of 1,000/10,000/50,000 transactions a month. API: Starter US$49/month (1,000 credits, 1 req/s), Pro US$149, Research US$499, 'internal use only'. Its terms page wasn't readable here, and the API page doesn't say Canada is covered. Second choice after DDS.",
+  "sources": [
+   "https://www.securities-administrators.ca/?p=33446",
+   "https://www.securities-administrators.ca/?p=2406",
+   "https://systems.securities-administrators.ca/?p=4978",
+   "https://www.sedi.ca/sedi/new_help/english/public/PDF_en/FAQs_Factsheet_-SEDI_(FINAL).pdf",
+   "https://www.insiderscreener.com/en/canada/",
+   "https://www.insiderscreener.com/en/pricing",
+   "https://www.insiderscreener.com/en/api-pricing",
+   "https://cds.ca/solutions/data-products"
+  ],
+  "found_at": "2026-11-30 05:25"
  }
 ]
