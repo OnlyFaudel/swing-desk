@@ -1,8 +1,8 @@
 {
-"built": "2026-11-29 22:19",
+"built": "2026-11-30 08:02",
 "about": "The players: who the big money in our sector is, what forces their hand, and whether they turn out right (Faudel,\nNov 29 2026: \"I want the bot to understand how the big money in our sector thinks and decides... Grade the people too...\nWe follow more of the ones who are right and early, and the rest go to the bench.\" Plan, approved 9:27 PM:\nhttps://claude.ai/artifact/14NDJAzhfmwyaj2LAQZuxw).",
 "how_graded": "Grading, the same idea as our own agents: an analyst's rating or price-target change is a call on the stock against\nits group. It is right when the stock then beats its group (or lags it, for a bearish call) over 3 months, and over 6\nmonths. Measured from the close of the action day: the first-day jump is not credited, since nobody could trade it.\n\"After a run\" = the stock had already moved 10+ points the same way vs its group in the 20 days before (chasing).\nNeutral starts (Hold, Equal-Weight) and unchanged targets are logged but not graded. A grade is final once its 6 months\nare up, and is never recomputed (so grades from Yahoo's long history survive the move to Alpaca's, which starts in 2016).",
-"follow_bench_rule": "Follow / bench (players with 10+ graded calls): right 60%+ of the time with an average edge -> follow (their items go\nto the front of the news queue and the team sees the record); right half the time or less, or no average edge -> bench\n(their rating headlines stop reaching the agents unless we hold the stock or have a buy waiting; they stay in the log\nand keep being graded, and come back only by being right on new calls). In between -> watch. Under 10 -> new.",
+"follow_bench_rule": "Follow / bench (players with 10+ graded calls). The luck check is the bot's own (pattern_lab's hurdle, discovery's\nhalves): with many players graded, a few look great by chance, so a record counts as skill only when its hit rate beats\nluck by z >= max(2, sqrt(2 ln N)), N = every player of that kind ever graded (68 banks -> 2.9), AND it holds in both\nits older and newer half. Every record shows how sure it is: how often luck alone does this well, and how many of the\nN would by chance. Follow = right 60%+ with a 2+ point average edge AND past the luck check (its items go to the front\nof the news queue). Bench = right half the time or less, or no average edge (its rating headlines stop reaching the\nagents unless we hold the stock or have a buy waiting; still logged and graded; back only by being right on new\ncalls). In between, including good records luck could explain -> watch. Under 10 -> new.",
 "players": {
 "global-x": {
 "id": "global-x",
@@ -103,7 +103,7 @@
 "id": "sprott-etfs",
 "name": "Sprott Asset Management (URNM, URNJ)",
 "kind": "ETF manager",
-"role": "runs the uranium miners ETFs URNM and URNJ",
+"role": "Adviser (Sprott Asset Management USA, Inc.) of the Sprott Uranium Miners ETF (URNM) and Sprott Junior Uranium Miners ETF (URNJ); its Canadian parent also manages the Sprott Physical Uranium Trust",
 "holder_match": [
 "SPROTT",
 "ALPS ADVISORS"
@@ -116,23 +116,72 @@
 "URNM",
 "URNJ"
 ],
-"makes_money_from": "a fee on the ETFs' assets",
-"forced_moves": "flows force buying or selling of every holding; index rebalances on set dates",
+"makes_money_from": "a fee on the ETFs' and the trust's assets",
+"forced_moves": "ETF flows force proportional buying/selling via the sub-adviser; index rebalances on set dates (see req-etf-mechanics)",
 "cards": [
 "etf_rebalance",
 "etf_flow"
 ],
 "graded": false,
 "why_not_graded": "follows its index, not a view",
-"status": "to confirm",
-"to_confirm": "whether ALPS Advisors is the U.S. adviser behind the ETFs' 13F stakes (DNN 5.5%, NXE 4.2%, UUUU 4.2%)",
+"status": "confirmed",
 "holds": {
 "NXE": 0.0416,
 "UUUU": 0.0418,
 "UEC": 0.0227,
 "DNN": 0.0548
 },
-"source": "seed"
+"source": "seed",
+"tickers": [
+"CCJ",
+"NXE",
+"UEC",
+"DNN",
+"UUUU",
+"LEU"
+],
+"publishes": [
+{
+"where": "Sprott Radio Podcast",
+"url": "https://sprott.com/podcast/",
+"rss": null
+},
+{
+"where": "Spotify",
+"url": "https://open.spotify.com/show/7c1XbShVfLoCs3TOBEa37a",
+"rss": null
+},
+{
+"where": "Apple Podcasts",
+"url": "https://podcasts.apple.com/ca/podcast/sprott-gold-talk-radio/id1552721685",
+"rss": null
+},
+{
+"where": "Sprott Uranium Watch (articles, videos, podcasts)",
+"url": "https://www.sprott.com/uranium-watch",
+"rss": null
+},
+{
+"where": "Sprott Insights (email sign-up)",
+"url": "https://sprott.com/subscribe/",
+"rss": null
+},
+{
+"where": "YouTube",
+"url": "https://www.youtube.com/user/sprottgroup/",
+"rss": null
+},
+{
+"where": "X (corporate)",
+"url": "https://twitter.com/sprott",
+"rss": null
+}
+],
+"note": "No RSS feed link on sprott.com pages; Uranium Watch latest item 2026-11-17 (Sprott Radio ep. 103, 'Fixing the Nuclear Duration Mismatch').",
+"sources": [
+"https://api.sprott.com/media/gtkh5alc/etfs-statement-of-additional-information.pdf",
+"https://sprott.com/podcast/ep85/"
+]
 },
 "nukz": {
 "id": "nukz",
@@ -164,24 +213,53 @@
 "yellow-cake": {
 "id": "yellow-cake",
 "name": "Yellow Cake plc",
-"kind": "physical uranium fund",
-"role": "holds physical uranium; listed in London (YCA)",
+"kind": "physical fund",
+"role": "London-listed (AIM: YCA) holder of physical uranium: 24,374,996 lb U3O8 after the 2026 Kazatomprom delivery (Jul 27 2026 update); NAV GBP6.34/share at Jun 30 2026",
 "holder_match": [],
 "news": [
 "Yellow Cake"
 ],
 "symbols": [],
-"makes_money_from": "the uranium price on its holdings",
-"forced_moves": "raises money when its shares trade above asset value, then buys uranium; a yearly option to buy from Kazatomprom",
+"makes_money_from": "a management fee; shareholders hold it for exposure to the uranium price",
+"forced_moves": "Kazatomprom option: 'the right to purchase up to USD100 million of U3O8 a year to end-2027', at a price agreed before the purchase is announced ('undisturbed spot'); the 2026 option was exercised in Feb 2026 (1,160,766 lb at USD86.15/lb, delivery 2H 2026), only the 2027 option remains, and the agreement 'may not be extended beyond its expiration on 31 December 2027'. Raises equity only 'at or above its net asset value' (placings Sept 2025 ~23.0M shares at GBP5.64; Feb 17 2026 ~12.8M at GBP6.29), then buys uranium with the proceeds; may buy back shares at a significant discount (USD10M buyback Jun 15 - Jul 10 2026, 1,363,976 shares at 544.41p).",
 "cards": [
 "yellow_cake"
 ],
 "graded": false,
 "why_not_graded": "follows its premium, not a view",
-"status": "to confirm",
-"to_confirm": "the Kazatomprom purchase option's terms and dates",
+"status": "confirmed",
 "holds": {},
-"source": "seed"
+"source": "seed",
+"tickers": [
+"CCJ",
+"NXE",
+"UEC",
+"DNN",
+"UUUU"
+],
+"publishes": [
+{
+"where": "RNS announcements (London Stock Exchange; mirrored on Investegate)",
+"url": "https://www.investegate.co.uk/announcement/rns/yellow-cake--yca/quarterly-operating-update-/9538148",
+"rss": null
+},
+{
+"where": "Annual report (company site)",
+"url": "https://www.yellowcakeplc.com/wp-content/uploads/2026/07/Yellow-Cake-IAR-2026_9b-1.pdf",
+"rss": null
+},
+{
+"where": "Quarterly operating updates (late Jan/Apr/Jul/Oct)",
+"url": "https://www.tradingview.com/news/reuters.com%2C2026-07-27%3Anewsml_RSa9494Na%3A0-reg-yellow-cake-plc-quarterly-operating-update/",
+"rss": null
+}
+],
+"note": "Watch for the 2027 option exercise (the last one) and any replacement agreement. 2025 option: 1.33M lb at USD75.08/lb, agreed Sept 2025, delivered Mar 16 2026. Daily NAV estimate exists but its page wasn't found. Price-date events go to req-etf-mechanics/calendar.",
+"sources": [
+"https://www.yellowcakeplc.com/wp-content/uploads/2026/07/Yellow-Cake-IAR-2026_9b-1.pdf",
+"https://www.tradingview.com/news/reuters.com%2C2026-07-27%3Anewsml_RSa9494Na%3A0-reg-yellow-cake-plc-quarterly-operating-update/",
+"https://www.ajbell.co.uk/news/articles/brief-yellow-cake-uranium-pile-rises-takes-kazatomprom-delivery"
+]
 },
 "blackrock": {
 "id": "blackrock",
@@ -687,8 +765,8 @@
 "segra": {
 "id": "segra",
 "name": "Segra Capital Management",
-"kind": "specialist fund",
-"role": "uranium specialist fund (Arthur Hyde)",
+"kind": "hedge fund",
+"role": "Palm Beach, FL fund investing in nuclear power and uranium (SEC CIK 1607512); portfolio manager Arthur (Art) Hyde",
 "holder_match": [
 "SEGRA"
 ],
@@ -697,14 +775,38 @@
 "Arthur Hyde"
 ],
 "symbols": [],
-"makes_money_from": "performance fees",
-"forced_moves": "redemptions; 13F if large enough",
+"makes_money_from": "management and performance fees",
+"forced_moves": "files 13F quarterly (45 days after quarter end) and 13G when it passes 5% of a company (13G/A on Ur-Energy, Feb 13 2025); uses options both ways (Q1 2026 13F: CEG and VST calls, NXE put, GEV put)",
 "cards": [],
 "graded": true,
-"status": "to confirm",
-"to_confirm": "still active and who runs it; where it publishes",
+"status": "confirmed",
 "holds": {},
 "source": "seed",
+"tickers": [
+"CEG",
+"VST",
+"NXE",
+"UEC",
+"CCJ"
+],
+"publishes": [
+{
+"where": "SEC EDGAR filings (13F, 13G)",
+"url": "https://www.sec.gov/Archives/edgar/data/1607512/0001607512-25-000002-index.html",
+"rss": null
+},
+{
+"where": "X: @segracapital (firm, named in Hyde's bio; search-engine/news relays only)",
+"url": "https://threadreaderapp.com/user/JekyllCapital",
+"rss": null
+}
+],
+"note": "Still active: Q1 2026 13F (14 positions; Amentum top, cut 66.9%; built NexGen). No public website or letter archive found. The memory/holders13f backfill should read CIK 1607512 directly.",
+"sources": [
+"https://www.sec.gov/Archives/edgar/data/1607512/0001607512-25-000002-index.html",
+"https://13foresight.com/fund/segra-capital-management-llc/holdings",
+"https://threadreaderapp.com/user/JekyllCapital"
+],
 "record": {
 "n": 0,
 "status": "new",
@@ -715,8 +817,8 @@
 "tribeca": {
 "id": "tribeca",
 "name": "Tribeca Investment Partners",
-"kind": "specialist fund",
-"role": "runs a nuclear energy fund",
+"kind": "hedge fund",
+"role": "Australian boutique manager (Tribeca Investment Partners Pty Ltd); runs the Tribeca Nuclear Energy Opportunities Fund (APIR ETL8237AU, inception 31 Jul 2018), portfolio manager Guy Keller",
 "holder_match": [
 "TRIBECA INVESTMENT"
 ],
@@ -724,14 +826,43 @@
 "Tribeca Investment"
 ],
 "symbols": [],
-"makes_money_from": "performance fees",
-"forced_moves": "redemptions",
+"makes_money_from": "management and performance fees",
+"forced_moves": "none fixed; invests 'primarily in equities' with exposure 'via ETFs, commodity swaps and debt' (no physical uranium stated); not a US 13F filer as far as found",
 "cards": [],
 "graded": true,
-"status": "to confirm",
-"to_confirm": "the fund's name, size and public letters",
+"status": "confirmed",
 "holds": {},
 "source": "seed",
+"tickers": [
+"CCJ",
+"NXE",
+"DNN",
+"UEC",
+"UUUU",
+"LEU"
+],
+"publishes": [
+{
+"where": "Fund page (Tribeca site)",
+"url": "https://d3m5sk5z210z28.cloudfront.net/strategies/nuclear-energy-opportunities-fund",
+"rss": null
+},
+{
+"where": "InvestSMART fund profile (monthly performance)",
+"url": "https://www.investsmart.com.au/managed-funds/fund/tribeca-nuclear-energy-opps-stgy-a/44813",
+"rss": null
+},
+{
+"where": "Interviews: The Assay 'Mining Masters' (Guy Keller, Oct 3 2025)",
+"url": "https://www.theassay.com/articles/guy-keller-on-the-global-uranium-crunch-and-the-new-nuclear-investment-wave/",
+"rss": null
+}
+],
+"note": "Firm website tribecaip.com (from the fund page's metadata). No podcast or public letter archive found.",
+"sources": [
+"https://www.investsmart.com.au/managed-funds/fund/tribeca-nuclear-energy-opps-stgy-a/44813",
+"https://www.theassay.com/articles/guy-keller-on-the-global-uranium-crunch-and-the-new-nuclear-investment-wave/"
+],
 "record": {
 "n": 0,
 "status": "new",
@@ -1021,21 +1152,60 @@
 "john-ciampaglia": {
 "id": "john-ciampaglia",
 "name": "John Ciampaglia",
-"kind": "sector insider",
-"role": "CEO of Sprott Asset Management; speaks often about the uranium trust",
+"kind": "manager",
+"role": "Chief Executive Officer, Sprott Asset Management, and Senior Managing Partner, Sprott Inc.; the main public voice of the Sprott Physical Uranium Trust",
 "holder_match": [],
 "news": [
 "Ciampaglia"
 ],
 "symbols": [],
-"makes_money_from": "Sprott's fees",
-"forced_moves": "talks up uranium (his trust holds it)",
+"makes_money_from": "Sprott's fees on the trust and the uranium ETFs",
+"forced_moves": "his trust can only raise money (and buy uranium) when units trade at a premium to NAV",
 "cards": [],
 "graded": true,
-"status": "to confirm",
-"to_confirm": "still in the role; where he publishes and speaks",
+"status": "confirmed",
 "holds": {},
 "source": "seed",
+"tickers": [
+"CCJ",
+"NXE",
+"UEC",
+"DNN",
+"UUUU",
+"LEU"
+],
+"publishes": [
+{
+"where": "Sprott Radio Podcast",
+"url": "https://sprott.com/podcast/",
+"rss": null
+},
+{
+"where": "Spotify",
+"url": "https://open.spotify.com/show/7c1XbShVfLoCs3TOBEa37a",
+"rss": null
+},
+{
+"where": "Apple Podcasts",
+"url": "https://podcasts.apple.com/ca/podcast/sprott-gold-talk-radio/id1552721685",
+"rss": null
+},
+{
+"where": "Sprott Uranium Watch (articles, videos, podcasts)",
+"url": "https://www.sprott.com/uranium-watch",
+"rss": null
+},
+{
+"where": "Sprott people page (lists his latest insights)",
+"url": "https://sprott.com/people/john-ciampaglia/",
+"rss": null
+}
+],
+"note": "Latest insight on his page dated Sept 24 2026; WNA Symposium talk Sept 10 2026.",
+"sources": [
+"https://sprott.com/people/john-ciampaglia/",
+"https://sprott.com/uranium-watch/world-nuclear-symposium-2026-capital-returns-to-uranium/"
+],
 "record": {
 "n": 0,
 "status": "new",
@@ -1046,21 +1216,44 @@
 "arthur-hyde": {
 "id": "arthur-hyde",
 "name": "Arthur Hyde",
-"kind": "sector insider",
-"role": "uranium specialist fund manager (Segra Capital)",
+"kind": "manager",
+"role": "Portfolio manager at Segra Capital Management (bio: 'PM @ Segra Capital Managment (@segracapital). We invest in nuclear power.')",
 "holder_match": [],
 "news": [
 "Arthur Hyde"
 ],
 "symbols": [],
-"makes_money_from": "his fund's returns",
-"forced_moves": "talks his book",
+"makes_money_from": "Segra's fees and performance",
+"forced_moves": "none fixed; his positions show up in Segra's 13F with a 45-day lag",
 "cards": [],
 "graded": true,
-"status": "to confirm",
-"to_confirm": "role and where he publishes",
+"status": "confirmed",
 "holds": {},
 "source": "seed",
+"tickers": [
+"CEG",
+"VST",
+"NXE",
+"UEC",
+"CCJ"
+],
+"publishes": [
+{
+"where": "X: @JekyllCapital (only via news/search relays; never opened). Latest thread archived on Thread Reader: Aug 23 2024",
+"url": "https://threadreaderapp.com/user/JekyllCapital",
+"rss": null
+},
+{
+"where": "Podcast guest appearances (Decouple 'Nuclear: the ultimate ESG investment'; Real Vision live with Adam Rodman)",
+"url": "https://www.audioscrape.com/podcast/decouple/episode/nuclear-the-ultimate-esg-investment-feat-arthur-hyde-91491",
+"rss": null
+}
+],
+"note": "Low public output since 2024; most useful through Segra's 13F, not his words.",
+"sources": [
+"https://threadreaderapp.com/user/JekyllCapital",
+"https://www.realvision.com/shows/live/videos/uranium-the-underappreciated-clean-energy-transition-trade-live-with-adam-rodman-and-arthur-hyde"
+],
 "record": {
 "n": 0,
 "status": "new",
@@ -1071,21 +1264,49 @@
 "per-jander": {
 "id": "per-jander",
 "name": "Per Jander",
-"kind": "sector insider",
-"role": "uranium trader and commentator (WMC Energy)",
+"kind": "insider",
+"role": "Director, Nuclear Fuel and Investor Services at WMC (independent physical commodity merchant); WMC is Technical Advisor to the Sprott Physical Uranium Trust and Jander leads that advisory work",
 "holder_match": [],
 "news": [
 "Per Jander"
 ],
 "symbols": [],
-"makes_money_from": "trading uranium",
-"forced_moves": "",
+"makes_money_from": "WMC's trading and advisory fees (including from Sprott)",
+"forced_moves": "none fixed; his view feeds the trust's buying, so his comments on term vs spot are worth logging",
 "cards": [],
 "graded": true,
-"status": "to confirm",
-"to_confirm": "role and where he publishes",
+"status": "confirmed",
 "holds": {},
 "source": "seed",
+"tickers": [
+"CCJ",
+"NXE",
+"UEC",
+"DNN",
+"UUUU"
+],
+"publishes": [
+{
+"where": "Sprott Uranium Watch / Sprott Radio (regular uranium market updates, e.g. Mar 28 2026, Jul 13 2026 'Uranium update from Per's cabin: the sequel')",
+"url": "https://sprott.com/people/per-jander",
+"rss": null
+},
+{
+"where": "Conference talks (PDAC presenter)",
+"url": "https://pdac.ca/per-jander",
+"rss": null
+},
+{
+"where": "The Assay interview",
+"url": "https://www.theassay.com/mining-masters-inside-investment-strategies/powering-tomorrow-per-jander-discusses-nuclears-critical-role-wmc/",
+"rss": null
+}
+],
+"note": "Current title line says 'WMC', older pages 'WMC Energy'; same firm.",
+"sources": [
+"https://sprott.com/people/per-jander",
+"https://sprottetfs.com/insights/uranium-update-from-pers-cabin-the-sequel/"
+],
 "record": {
 "n": 0,
 "status": "new",
@@ -1096,24 +1317,48 @@
 "uxc": {
 "id": "uxc",
 "name": "UxC",
-"kind": "price reporter",
-"role": "publishes the industry's uranium spot and term price averages",
+"kind": "reporter",
+"role": "Price reporter: publishes the Ux U3O8 spot price daily since Sept 2021 (most competitive offer known, 2:30 pm ET cut-off) and a long-term indicator; spokespeople: President Jonathan Hinze, EVP International Anna Bryndza",
 "holder_match": [],
 "news": [
 "UxC",
 "Ux Consulting"
 ],
 "symbols": [],
-"makes_money_from": "subscriptions",
-"forced_moves": "weekly and month-end price publications",
+"makes_money_from": "subscriptions (Ux Weekly) and consulting",
+"forced_moves": "month-end spot and long-term indicators (with TradeTech's) set the averages Cameco publishes and many contracts reference",
 "cards": [
 "uranium_price"
 ],
 "graded": true,
-"status": "to confirm",
-"to_confirm": "who speaks for it in public",
+"status": "confirmed",
 "holds": {},
 "source": "seed",
+"tickers": [
+"CCJ",
+"NXE",
+"UEC",
+"DNN",
+"UUUU",
+"LEU"
+],
+"publishes": [
+{
+"where": "uxc.com public price (shown 'at UxC's discretion'; daily prices are subscriber-only)",
+"url": "https://www.uxc.com/p/data/about-uranium-prices",
+"rss": null
+},
+{
+"where": "WNN podcast (Anna Bryndza, Aug 13 2026)",
+"url": "https://wnn.world-nuclear.org/articles/podcast-the-intersection-of-economics-and-policy---how-price-reporting-informs-the-fuel-cycle",
+"rss": null
+}
+],
+"note": "Hinze quoted as UxC President (via WSJ) in Crux, Sept 10 2026. Free route to the numbers: Cameco's month-end averages page, not uxc.com.",
+"sources": [
+"https://www.uxc.com/p/data/about-uranium-prices",
+"https://www.cruxinvestor.com/posts/uranium-contract-price-hits-96-50-deeper-supply-deficits-ahead"
+],
 "record": {
 "n": 0,
 "status": "new",
@@ -1124,23 +1369,52 @@
 "tradetech": {
 "id": "tradetech",
 "name": "TradeTech",
-"kind": "price reporter",
-"role": "publishes uranium spot and term price averages",
+"kind": "reporter",
+"role": "Price reporter (Denver area): weekly U3O8 spot indicator as of each Friday since 1996, daily since 2011, plus mid- and long-term indicators; spokesperson President Treva Klingbiel",
 "holder_match": [],
 "news": [
 "TradeTech"
 ],
 "symbols": [],
-"makes_money_from": "subscriptions",
-"forced_moves": "weekly and month-end price publications",
+"makes_money_from": "subscriptions (Nuclear Market Review, published Friday evenings)",
+"forced_moves": "its month-end long-term indicator is one of the two contract references; press releases at month start when the long-term price moves",
 "cards": [
 "uranium_price"
 ],
 "graded": true,
-"status": "to confirm",
-"to_confirm": "who speaks for it in public",
+"status": "confirmed",
 "holds": {},
 "source": "seed",
+"tickers": [
+"CCJ",
+"NXE",
+"UEC",
+"DNN",
+"UUUU"
+],
+"publishes": [
+{
+"where": "Press releases",
+"url": "https://www.uranium.info/press_releases.php",
+"rss": null
+},
+{
+"where": "Weekly spot indicator page (current value behind login)",
+"url": "https://www.uranium.info/weekly_U3O8_spot_price_indicator.php",
+"rss": null
+},
+{
+"where": "Site RSS (3 undated third-party headlines, no prices)",
+"url": "https://www.uranium.info/uranium.xml",
+"rss": "https://www.uranium.info/uranium.xml"
+}
+],
+"note": "Latest releases: Nov 2 2026 'Uranium Long-Term Price at Milestone High'; Oct 2 2026 long-term at $97.00 four months running. CORRECTION (Nov 30 01:19): the RSS feed is not TradeTech's press releases. On Nov 30 it held 3 items with no dates, all third-party news (NexGen, Framatome, a Yahoo story on BWXT), and no prices, so it is no use for long-term price releases. Terms (copyright_and_disclaimer.php): no content 'may be reproduced, redistributed, or utilized for commercial use without TradeTech's prior authorization', 'including ... prices'. Nothing on automated reading. So: reading the public press-release page for a headline and date is fine; storing or reusing its prices beyond a short fact needs TradeTech's OK. Better route for the long-term price: Cameco's quarterly reports and the WNN/press coverage that quote it.",
+"sources": [
+"https://www.uranium.info/press_releases.php",
+"https://www.uranium.info/uranium_price_definitions.php",
+"https://uranium.info/copyright_and_disclaimer.php"
+],
 "record": {
 "n": 0,
 "status": "new",
@@ -1151,24 +1425,48 @@
 "allison-macfarlane": {
 "id": "allison-macfarlane",
 "name": "Allison Macfarlane",
-"kind": "ex-regulator",
-"role": "former NRC chair; comments on licensing",
+"kind": "regulator",
+"role": "Former NRC chair (Jul 9 2012 - Dec 31 2014); now Director of the School of Public Policy and Global Affairs, University of British Columbia; critic of the NRC's loss of independence under the current administration",
 "holder_match": [],
 "news": [
 "Allison Macfarlane",
 "Macfarlane"
 ],
 "symbols": [],
-"makes_money_from": "academic and advisory work",
-"forced_moves": "",
+"makes_money_from": "academic post (no fund)",
+"forced_moves": "none; her value is as an early voice on NRC process changes",
 "cards": [
 "reactor_approval"
 ],
 "graded": true,
-"status": "to confirm",
-"to_confirm": "current role; where she publishes",
+"status": "confirmed",
 "holds": {},
 "source": "seed",
+"tickers": [
+"OKLO",
+"SMR",
+"NNE",
+"LEU",
+"CEG"
+],
+"publishes": [
+{
+"where": "Kleinman Center 'Energy Policy Now' podcast (Nov 18 2025)",
+"url": "https://kleinmanenergy.upenn.edu/commentary/podcast/how-the-trump-administration-is-reshaping-nuclear-oversight/",
+"rss": null
+},
+{
+"where": "Quoted in E&E News 'How the NRC lost its independence' (Feb 17 2026)",
+"url": "https://www.eenews.net/articles/how-the-nrc-lost-its-independence/",
+"rss": null
+}
+],
+"note": "No personal site, Substack or Bluesky found. Speaks via interviews and op-eds; catch her through news searches.",
+"sources": [
+"https://en.wikipedia.org/wiki/Allison_Macfarlane",
+"https://kleinmanenergy.upenn.edu/commentary/podcast/how-the-trump-administration-is-reshaping-nuclear-oversight/",
+"https://www.eenews.net/articles/how-the-nrc-lost-its-independence/"
+],
 "record": {
 "n": 0,
 "status": "new",
@@ -1179,24 +1477,46 @@
 "gregory-jaczko": {
 "id": "gregory-jaczko",
 "name": "Gregory Jaczko",
-"kind": "ex-regulator",
-"role": "former NRC chair; critic of new reactors",
+"kind": "regulator",
+"role": "Former NRC chair (May 13 2009 - Jul 9 2012); founder of Rexan LLC and Clear Strategy LLC (nuclear policy advice); teaches at Princeton SPIA; now an opponent of new reactors",
 "holder_match": [],
 "news": [
 "Jaczko"
 ],
 "symbols": [],
-"makes_money_from": "advisory work",
-"forced_moves": "",
+"makes_money_from": "consulting and teaching",
+"forced_moves": "none; speaks for anti-nuclear groups at state fights (May 27 2026 press conference backing New York's proposed moratorium bill)",
 "cards": [
 "reactor_approval",
 "opposition"
 ],
 "graded": true,
-"status": "to confirm",
-"to_confirm": "current role; where he publishes",
+"status": "confirmed",
 "holds": {},
 "source": "seed",
+"tickers": [
+"OKLO",
+"SMR",
+"NNE",
+"CEG"
+],
+"publishes": [
+{
+"where": "illuminem voices profile",
+"url": "https://illuminem.com/illuminemvoicesprofile/gregory-jaczko",
+"rss": null
+},
+{
+"where": "Quoted in ExchangeMonitor (May 29 2026)",
+"url": "https://www.exchangemonitor.com/new-york-should-pump-the-brakes-on-adding-new-nuclear-power-former-nrc-chair-jaczko-says/",
+"rss": null
+}
+],
+"note": "No own Substack/blog found. Grade him as a contrarian voice: his calls are against the stocks.",
+"sources": [
+"https://illuminem.com/illuminemvoicesprofile/gregory-jaczko",
+"https://www.exchangemonitor.com/new-york-should-pump-the-brakes-on-adding-new-nuclear-power-former-nrc-chair-jaczko-says/"
+],
 "record": {
 "n": 0,
 "status": "new",
@@ -1207,24 +1527,31 @@
 "jeff-baran": {
 "id": "jeff-baran",
 "name": "Jeff Baran",
-"kind": "ex-regulator",
-"role": "former NRC commissioner",
+"kind": "regulator",
+"role": "Former NRC commissioner (Oct 14 2014 - Jun 30 2023); renomination dropped Jan 2024; later worked at DOE and left federal service on the deferred-resignation offer (Feb 2025)",
 "holder_match": [],
 "news": [
 "Jeff Baran",
 "Commissioner Baran"
 ],
 "symbols": [],
-"makes_money_from": "advisory work",
-"forced_moves": "",
+"makes_money_from": "unknown since Feb 2025",
+"forced_moves": "none",
 "cards": [
 "reactor_approval"
 ],
 "graded": true,
-"status": "to confirm",
+"status": "not confirmed",
 "to_confirm": "current role; where he publishes",
 "holds": {},
 "source": "seed",
+"tickers": [
+"OKLO",
+"SMR",
+"NNE"
+],
+"note": "Former role confirmed, but no current public role or channel found (no 2026 quotes in E&E's Feb 2026 NRC piece, which quoted Macfarlane and Steve Burns instead). Suggest benching him and adding Steve Burns (former NRC chair, quoted Feb 2026) in his place.",
+"hunter_note": "Former role confirmed, but no current public role or channel found (no 2026 quotes in E&E's Feb 2026 NRC piece, which quoted Macfarlane and Steve Burns instead). Suggest benching him and adding Steve Burns (former NRC chair, quoted Feb 2026) in his place.",
 "record": {
 "n": 0,
 "status": "new",
@@ -1266,6 +1593,7 @@
 "n_6m": 5,
 "right_6m": 2,
 "avg_edge_6m_pts": -6.1,
+"halves_agree": null,
 "status": "new",
 "calls_logged": 17,
 "by_kind": {
@@ -1280,6 +1608,7 @@
 "n_6m": 3,
 "right_6m": 1,
 "avg_edge_6m_pts": -0.1,
+"halves_agree": null,
 "status": "new"
 },
 "rating change": {
@@ -1293,6 +1622,7 @@
 "n_6m": 1,
 "right_6m": 0,
 "avg_edge_6m_pts": -30.1,
+"halves_agree": null,
 "status": "new"
 },
 "target change": {
@@ -1306,6 +1636,7 @@
 "n_6m": 1,
 "right_6m": 1,
 "avg_edge_6m_pts": 0.1,
+"halves_agree": null,
 "status": "new"
 }
 },
@@ -1318,6 +1649,7 @@
 "after_a_run": 0,
 "first": "2026-07-27",
 "last": "2026-07-27",
+"halves_agree": null,
 "status": "new"
 },
 "CCJ": {
@@ -1331,6 +1663,7 @@
 "n_6m": 1,
 "right_6m": 0,
 "avg_edge_6m_pts": -30.1,
+"halves_agree": null,
 "status": "new"
 },
 "CEG": {
@@ -1344,6 +1677,7 @@
 "n_6m": 1,
 "right_6m": 0,
 "avg_edge_6m_pts": -27.8,
+"halves_agree": null,
 "status": "new"
 },
 "LEU": {
@@ -1354,6 +1688,7 @@
 "after_a_run": 0,
 "first": "2026-07-29",
 "last": "2026-07-29",
+"halves_agree": null,
 "status": "new"
 },
 "NXE": {
@@ -1371,6 +1706,7 @@
 "n_6m": 1,
 "right_6m": 1,
 "avg_edge_6m_pts": 32.6,
+"halves_agree": null,
 "status": "new"
 },
 "VST": {
@@ -1384,6 +1720,7 @@
 "n_6m": 2,
 "right_6m": 1,
 "avg_edge_6m_pts": -2.5,
+"halves_agree": null,
 "status": "new"
 }
 },
@@ -1396,7 +1733,14 @@
 "TLN",
 "VST"
 ],
-"analysts": []
+"analysts": [],
+"p_luck": 0.7734,
+"z": -0.75,
+"hurdle_z": 2.86,
+"graded_in_family": 59,
+"family": "banks",
+"lucky_expected": 45.6,
+"beats_luck": false
 },
 "status": "confirmed",
 "source": "analyst actions on file",
@@ -1431,6 +1775,7 @@
 "n_6m": 3,
 "right_6m": 1,
 "avg_edge_6m_pts": 0.8,
+"halves_agree": null,
 "status": "new",
 "calls_logged": 3,
 "by_kind": {
@@ -1445,6 +1790,7 @@
 "n_6m": 1,
 "right_6m": 0,
 "avg_edge_6m_pts": -1.5,
+"halves_agree": null,
 "status": "new"
 },
 "rating change": {
@@ -1458,6 +1804,7 @@
 "n_6m": 2,
 "right_6m": 1,
 "avg_edge_6m_pts": 2.0,
+"halves_agree": null,
 "status": "new"
 }
 },
@@ -1473,6 +1820,7 @@
 "n_6m": 2,
 "right_6m": 1,
 "avg_edge_6m_pts": 2.0,
+"halves_agree": null,
 "status": "new"
 },
 "DNN": {
@@ -1486,6 +1834,7 @@
 "n_6m": 1,
 "right_6m": 0,
 "avg_edge_6m_pts": -1.5,
+"halves_agree": null,
 "status": "new"
 }
 },
@@ -1493,7 +1842,14 @@
 "CCJ",
 "DNN"
 ],
-"analysts": []
+"analysts": [],
+"p_luck": 1.0,
+"z": -9.0,
+"hurdle_z": 2.86,
+"graded_in_family": 59,
+"family": "banks",
+"lucky_expected": 59.0,
+"beats_luck": false
 },
 "status": "confirmed",
 "source": "analyst actions on file",
@@ -1529,6 +1885,7 @@
 "n_6m": 5,
 "right_6m": 3,
 "avg_edge_6m_pts": 3.3,
+"halves_agree": null,
 "status": "new",
 "calls_logged": 5,
 "by_kind": {
@@ -1543,6 +1900,7 @@
 "n_6m": 2,
 "right_6m": 2,
 "avg_edge_6m_pts": 12.8,
+"halves_agree": null,
 "status": "new"
 },
 "rating change": {
@@ -1556,6 +1914,7 @@
 "n_6m": 2,
 "right_6m": 1,
 "avg_edge_6m_pts": 0.8,
+"halves_agree": null,
 "status": "new"
 },
 "target change": {
@@ -1569,6 +1928,7 @@
 "n_6m": 1,
 "right_6m": 0,
 "avg_edge_6m_pts": -10.6,
+"halves_agree": null,
 "status": "new"
 }
 },
@@ -1584,6 +1944,7 @@
 "n_6m": 1,
 "right_6m": 1,
 "avg_edge_6m_pts": 13.7,
+"halves_agree": null,
 "status": "new"
 },
 "CEG": {
@@ -1597,6 +1958,7 @@
 "n_6m": 1,
 "right_6m": 1,
 "avg_edge_6m_pts": 5.4,
+"halves_agree": null,
 "status": "new"
 },
 "DNN": {
@@ -1610,6 +1972,7 @@
 "n_6m": 2,
 "right_6m": 0,
 "avg_edge_6m_pts": -11.3,
+"halves_agree": null,
 "status": "new"
 },
 "TLN": {
@@ -1623,6 +1986,7 @@
 "n_6m": 1,
 "right_6m": 1,
 "avg_edge_6m_pts": 20.1,
+"halves_agree": null,
 "status": "new"
 }
 },
@@ -1632,7 +1996,14 @@
 "DNN",
 "TLN"
 ],
-"analysts": []
+"analysts": [],
+"p_luck": 0.5,
+"z": 0.0,
+"hurdle_z": 2.86,
+"graded_in_family": 59,
+"family": "banks",
+"lucky_expected": 29.5,
+"beats_luck": false
 },
 "status": "confirmed",
 "source": "analyst actions on file",
@@ -1668,6 +2039,7 @@
 "n_6m": 6,
 "right_6m": 3,
 "avg_edge_6m_pts": 1.1,
+"halves_agree": null,
 "status": "new",
 "calls_logged": 7,
 "by_kind": {
@@ -1682,6 +2054,7 @@
 "n_6m": 3,
 "right_6m": 1,
 "avg_edge_6m_pts": -9.8,
+"halves_agree": null,
 "status": "new"
 },
 "rating change": {
@@ -1695,6 +2068,7 @@
 "n_6m": 3,
 "right_6m": 2,
 "avg_edge_6m_pts": 12.0,
+"halves_agree": null,
 "status": "new"
 }
 },
@@ -1710,6 +2084,7 @@
 "n_6m": 2,
 "right_6m": 1,
 "avg_edge_6m_pts": -5.6,
+"halves_agree": null,
 "status": "new"
 },
 "DNN": {
@@ -1723,6 +2098,7 @@
 "n_6m": 1,
 "right_6m": 1,
 "avg_edge_6m_pts": 5.1,
+"halves_agree": null,
 "status": "new"
 },
 "LEU": {
@@ -1740,6 +2116,7 @@
 "n_6m": 3,
 "right_6m": 1,
 "avg_edge_6m_pts": 4.2,
+"halves_agree": null,
 "status": "new"
 }
 },
@@ -1749,7 +2126,14 @@
 "LEU",
 "UEC"
 ],
-"analysts": []
+"analysts": [],
+"p_luck": 0.3438,
+"z": 0.4,
+"hurdle_z": 2.86,
+"graded_in_family": 59,
+"family": "banks",
+"lucky_expected": 20.3,
+"beats_luck": false
 },
 "status": "confirmed",
 "source": "analyst actions on file",
@@ -1785,6 +2169,7 @@
 "n_6m": 3,
 "right_6m": 2,
 "avg_edge_6m_pts": 31.9,
+"halves_agree": null,
 "status": "new",
 "calls_logged": 4,
 "by_kind": {
@@ -1799,6 +2184,7 @@
 "n_6m": 3,
 "right_6m": 2,
 "avg_edge_6m_pts": 31.9,
+"halves_agree": null,
 "status": "new"
 }
 },
@@ -1814,6 +2200,7 @@
 "n_6m": 2,
 "right_6m": 1,
 "avg_edge_6m_pts": 5.8,
+"halves_agree": null,
 "status": "new"
 },
 "LEU": {
@@ -1831,6 +2218,7 @@
 "n_6m": 1,
 "right_6m": 1,
 "avg_edge_6m_pts": 84.0,
+"halves_agree": null,
 "status": "new"
 }
 },
@@ -1839,7 +2227,14 @@
 "LEU",
 "UUUU"
 ],
-"analysts": []
+"analysts": [],
+"p_luck": 0.875,
+"z": -1.15,
+"hurdle_z": 2.86,
+"graded_in_family": 59,
+"family": "banks",
+"lucky_expected": 51.6,
+"beats_luck": false
 },
 "status": "confirmed",
 "source": "analyst actions on file",
@@ -1881,6 +2276,7 @@
 "n_6m": 21,
 "right_6m": 10,
 "avg_edge_6m_pts": 0.5,
+"halves_agree": false,
 "status": "bench",
 "calls_logged": 29,
 "by_kind": {
@@ -1895,6 +2291,7 @@
 "n_6m": 2,
 "right_6m": 2,
 "avg_edge_6m_pts": 38.7,
+"halves_agree": null,
 "status": "new"
 },
 "rating change": {
@@ -1908,6 +2305,7 @@
 "n_6m": 18,
 "right_6m": 8,
 "avg_edge_6m_pts": -2.7,
+"halves_agree": false,
 "status": "bench"
 },
 "target change": {
@@ -1921,6 +2319,7 @@
 "n_6m": 1,
 "right_6m": 0,
 "avg_edge_6m_pts": -18.3,
+"halves_agree": null,
 "status": "new"
 }
 },
@@ -1936,6 +2335,7 @@
 "n_6m": 6,
 "right_6m": 3,
 "avg_edge_6m_pts": -9.7,
+"halves_agree": null,
 "status": "new"
 },
 "CCJ": {
@@ -1949,6 +2349,7 @@
 "n_6m": 7,
 "right_6m": 3,
 "avg_edge_6m_pts": 0.4,
+"halves_agree": null,
 "status": "new"
 },
 "CEG": {
@@ -1962,6 +2363,7 @@
 "n_6m": 2,
 "right_6m": 0,
 "avg_edge_6m_pts": -2.7,
+"halves_agree": null,
 "status": "new"
 },
 "LEU": {
@@ -1975,6 +2377,7 @@
 "n_6m": 2,
 "right_6m": 2,
 "avg_edge_6m_pts": 25.2,
+"halves_agree": null,
 "status": "new"
 },
 "TLN": {
@@ -1988,6 +2391,7 @@
 "n_6m": 1,
 "right_6m": 1,
 "avg_edge_6m_pts": 47.3,
+"halves_agree": null,
 "status": "new"
 },
 "VST": {
@@ -2001,6 +2405,7 @@
 "n_6m": 3,
 "right_6m": 1,
 "avg_edge_6m_pts": -8.6,
+"halves_agree": null,
 "status": "new"
 }
 },
@@ -2012,7 +2417,14 @@
 "TLN",
 "VST"
 ],
-"analysts": []
+"analysts": [],
+"p_luck": 0.7383,
+"z": -0.64,
+"hurdle_z": 2.86,
+"graded_in_family": 59,
+"family": "banks",
+"lucky_expected": 43.6,
+"beats_luck": false
 },
 "status": "confirmed",
 "source": "analyst actions on file",
@@ -2046,6 +2458,7 @@
 "n_6m": 1,
 "right_6m": 1,
 "avg_edge_6m_pts": 22.3,
+"halves_agree": null,
 "status": "new",
 "calls_logged": 1,
 "by_kind": {
@@ -2060,6 +2473,7 @@
 "n_6m": 1,
 "right_6m": 1,
 "avg_edge_6m_pts": 22.3,
+"halves_agree": null,
 "status": "new"
 }
 },
@@ -2075,13 +2489,21 @@
 "n_6m": 1,
 "right_6m": 1,
 "avg_edge_6m_pts": 22.3,
+"halves_agree": null,
 "status": "new"
 }
 },
 "covers": [
 "CCJ"
 ],
-"analysts": []
+"analysts": [],
+"p_luck": 1.0,
+"z": -9.0,
+"hurdle_z": 2.86,
+"graded_in_family": 59,
+"family": "banks",
+"lucky_expected": 59.0,
+"beats_luck": false
 },
 "status": "confirmed",
 "source": "analyst actions on file",
@@ -2119,6 +2541,7 @@
 "n_6m": 3,
 "right_6m": 2,
 "avg_edge_6m_pts": 10.3,
+"halves_agree": null,
 "status": "new",
 "calls_logged": 10,
 "by_kind": {
@@ -2133,6 +2556,7 @@
 "n_6m": 2,
 "right_6m": 1,
 "avg_edge_6m_pts": 1.6,
+"halves_agree": null,
 "status": "new"
 },
 "rating change": {
@@ -2146,6 +2570,7 @@
 "n_6m": 1,
 "right_6m": 1,
 "avg_edge_6m_pts": 27.6,
+"halves_agree": null,
 "status": "new"
 },
 "target change": {
@@ -2165,6 +2590,7 @@
 "n_6m": 1,
 "right_6m": 1,
 "avg_edge_6m_pts": 27.6,
+"halves_agree": null,
 "status": "new"
 },
 "CEG": {
@@ -2178,6 +2604,7 @@
 "n_6m": 1,
 "right_6m": 1,
 "avg_edge_6m_pts": 12.8,
+"halves_agree": null,
 "status": "new"
 },
 "DNN": {
@@ -2199,6 +2626,7 @@
 "n_6m": 1,
 "right_6m": 0,
 "avg_edge_6m_pts": -9.6,
+"halves_agree": null,
 "status": "new"
 }
 },
@@ -2209,7 +2637,14 @@
 "TLN",
 "VST"
 ],
-"analysts": []
+"analysts": [],
+"p_luck": 0.5,
+"z": 0.0,
+"hurdle_z": 2.86,
+"graded_in_family": 59,
+"family": "banks",
+"lucky_expected": 29.5,
+"beats_luck": false
 },
 "status": "confirmed",
 "source": "analyst actions on file",
@@ -2246,6 +2681,7 @@
 "n_6m": 7,
 "right_6m": 6,
 "avg_edge_6m_pts": 10.9,
+"halves_agree": null,
 "status": "new",
 "calls_logged": 10,
 "by_kind": {
@@ -2260,6 +2696,7 @@
 "n_6m": 2,
 "right_6m": 1,
 "avg_edge_6m_pts": -0.5,
+"halves_agree": null,
 "status": "new"
 },
 "rating change": {
@@ -2273,6 +2710,7 @@
 "n_6m": 5,
 "right_6m": 5,
 "avg_edge_6m_pts": 15.5,
+"halves_agree": null,
 "status": "new"
 },
 "target change": {
@@ -2292,6 +2730,7 @@
 "n_6m": 4,
 "right_6m": 4,
 "avg_edge_6m_pts": 13.5,
+"halves_agree": null,
 "status": "new"
 },
 "UEC": {
@@ -2305,6 +2744,7 @@
 "n_6m": 2,
 "right_6m": 2,
 "avg_edge_6m_pts": 17.5,
+"halves_agree": null,
 "status": "new"
 },
 "UUUU": {
@@ -2315,6 +2755,7 @@
 "after_a_run": 0,
 "first": "2026-08-14",
 "last": "2026-08-14",
+"halves_agree": null,
 "status": "new"
 },
 "VST": {
@@ -2328,6 +2769,7 @@
 "n_6m": 1,
 "right_6m": 0,
 "avg_edge_6m_pts": -12.5,
+"halves_agree": null,
 "status": "new"
 }
 },
@@ -2337,7 +2779,14 @@
 "UUUU",
 "VST"
 ],
-"analysts": []
+"analysts": [],
+"p_luck": 0.1445,
+"z": 1.06,
+"hurdle_z": 2.86,
+"graded_in_family": 59,
+"family": "banks",
+"lucky_expected": 8.5,
+"beats_luck": false
 },
 "status": "confirmed",
 "source": "analyst actions on file",
@@ -2374,6 +2823,7 @@
 "n_6m": 9,
 "right_6m": 5,
 "avg_edge_6m_pts": 4.9,
+"halves_agree": null,
 "status": "new",
 "calls_logged": 10,
 "by_kind": {
@@ -2388,6 +2838,7 @@
 "n_6m": 3,
 "right_6m": 2,
 "avg_edge_6m_pts": 5.0,
+"halves_agree": null,
 "status": "new"
 },
 "rating change": {
@@ -2401,6 +2852,7 @@
 "n_6m": 6,
 "right_6m": 3,
 "avg_edge_6m_pts": 4.8,
+"halves_agree": null,
 "status": "new"
 }
 },
@@ -2416,6 +2868,7 @@
 "n_6m": 2,
 "right_6m": 2,
 "avg_edge_6m_pts": 37.6,
+"halves_agree": null,
 "status": "new"
 },
 "CCJ": {
@@ -2429,6 +2882,7 @@
 "n_6m": 1,
 "right_6m": 1,
 "avg_edge_6m_pts": 0.8,
+"halves_agree": null,
 "status": "new"
 },
 "CEG": {
@@ -2442,6 +2896,7 @@
 "n_6m": 2,
 "right_6m": 0,
 "avg_edge_6m_pts": -14.9,
+"halves_agree": null,
 "status": "new"
 },
 "DNN": {
@@ -2455,6 +2910,7 @@
 "n_6m": 2,
 "right_6m": 0,
 "avg_edge_6m_pts": -9.1,
+"halves_agree": null,
 "status": "new"
 },
 "VST": {
@@ -2468,6 +2924,7 @@
 "n_6m": 2,
 "right_6m": 2,
 "avg_edge_6m_pts": 8.0,
+"halves_agree": null,
 "status": "new"
 }
 },
@@ -2478,7 +2935,14 @@
 "DNN",
 "VST"
 ],
-"analysts": []
+"analysts": [],
+"p_luck": 0.9102,
+"z": -1.34,
+"hurdle_z": 2.86,
+"graded_in_family": 59,
+"family": "banks",
+"lucky_expected": 53.7,
+"beats_luck": false
 },
 "status": "confirmed",
 "source": "analyst actions on file",
@@ -2511,6 +2975,7 @@
 "n_6m": 2,
 "right_6m": 1,
 "avg_edge_6m_pts": -8.4,
+"halves_agree": null,
 "status": "new",
 "calls_logged": 2,
 "by_kind": {
@@ -2525,6 +2990,7 @@
 "n_6m": 2,
 "right_6m": 1,
 "avg_edge_6m_pts": -8.4,
+"halves_agree": null,
 "status": "new"
 }
 },
@@ -2540,13 +3006,21 @@
 "n_6m": 2,
 "right_6m": 1,
 "avg_edge_6m_pts": -8.4,
+"halves_agree": null,
 "status": "new"
 }
 },
 "covers": [
 "CCJ"
 ],
-"analysts": []
+"analysts": [],
+"p_luck": 0.75,
+"z": -0.67,
+"hurdle_z": 2.86,
+"graded_in_family": 59,
+"family": "banks",
+"lucky_expected": 44.2,
+"beats_luck": false
 },
 "status": "confirmed",
 "source": "analyst actions on file",
@@ -2587,6 +3061,7 @@
 "n_6m": 3,
 "right_6m": 2,
 "avg_edge_6m_pts": -1.5,
+"halves_agree": null,
 "status": "new",
 "calls_logged": 11,
 "by_kind": {
@@ -2601,6 +3076,7 @@
 "n_6m": 2,
 "right_6m": 1,
 "avg_edge_6m_pts": -3.3,
+"halves_agree": null,
 "status": "new"
 },
 "rating change": {
@@ -2614,6 +3090,7 @@
 "n_6m": 1,
 "right_6m": 1,
 "avg_edge_6m_pts": 2.2,
+"halves_agree": null,
 "status": "new"
 },
 "target change": {
@@ -2624,6 +3101,7 @@
 "after_a_run": 0,
 "first": "2026-07-27",
 "last": "2026-07-27",
+"halves_agree": null,
 "status": "new"
 }
 },
@@ -2639,6 +3117,7 @@
 "n_6m": 1,
 "right_6m": 1,
 "avg_edge_6m_pts": 2.2,
+"halves_agree": null,
 "status": "new"
 },
 "CEG": {
@@ -2652,6 +3131,7 @@
 "n_6m": 1,
 "right_6m": 0,
 "avg_edge_6m_pts": -26.7,
+"halves_agree": null,
 "status": "new"
 },
 "LEU": {
@@ -2673,6 +3153,7 @@
 "n_6m": 1,
 "right_6m": 1,
 "avg_edge_6m_pts": 20.1,
+"halves_agree": null,
 "status": "new"
 },
 "VST": {
@@ -2683,6 +3164,7 @@
 "after_a_run": 0,
 "first": "2026-07-27",
 "last": "2026-07-27",
+"halves_agree": null,
 "status": "new"
 }
 },
@@ -2694,7 +3176,14 @@
 "UEC",
 "VST"
 ],
-"analysts": []
+"analysts": [],
+"p_luck": 0.5,
+"z": 0.0,
+"hurdle_z": 2.86,
+"graded_in_family": 59,
+"family": "banks",
+"lucky_expected": 29.5,
+"beats_luck": false
 },
 "status": "confirmed",
 "source": "analyst actions on file",
@@ -2731,6 +3220,7 @@
 "n_6m": 2,
 "right_6m": 1,
 "avg_edge_6m_pts": -0.2,
+"halves_agree": null,
 "status": "new",
 "calls_logged": 8,
 "by_kind": {
@@ -2745,6 +3235,7 @@
 "n_6m": 1,
 "right_6m": 0,
 "avg_edge_6m_pts": -4.6,
+"halves_agree": null,
 "status": "new"
 },
 "rating change": {
@@ -2758,6 +3249,7 @@
 "n_6m": 1,
 "right_6m": 1,
 "avg_edge_6m_pts": 4.2,
+"halves_agree": null,
 "status": "new"
 },
 "target change": {
@@ -2777,6 +3269,7 @@
 "n_6m": 1,
 "right_6m": 1,
 "avg_edge_6m_pts": 4.2,
+"halves_agree": null,
 "status": "new"
 },
 "CEG": {
@@ -2794,6 +3287,7 @@
 "n_6m": 1,
 "right_6m": 0,
 "avg_edge_6m_pts": -4.6,
+"halves_agree": null,
 "status": "new"
 },
 "TLN": {
@@ -2812,7 +3306,14 @@
 "TLN",
 "VST"
 ],
-"analysts": []
+"analysts": [],
+"p_luck": 1.0,
+"z": -9.0,
+"hurdle_z": 2.86,
+"graded_in_family": 59,
+"family": "banks",
+"lucky_expected": 59.0,
+"beats_luck": false
 },
 "status": "confirmed",
 "source": "analyst actions on file",
@@ -2851,6 +3352,7 @@
 "n_6m": 6,
 "right_6m": 3,
 "avg_edge_6m_pts": 4.4,
+"halves_agree": null,
 "status": "new",
 "calls_logged": 12,
 "by_kind": {
@@ -2865,6 +3367,7 @@
 "n_6m": 5,
 "right_6m": 3,
 "avg_edge_6m_pts": 5.4,
+"halves_agree": null,
 "status": "new"
 },
 "target change": {
@@ -2878,6 +3381,7 @@
 "n_6m": 2,
 "right_6m": 0,
 "avg_edge_6m_pts": -27.7,
+"halves_agree": null,
 "status": "new"
 }
 },
@@ -2893,6 +3397,7 @@
 "n_6m": 4,
 "right_6m": 2,
 "avg_edge_6m_pts": -3.6,
+"halves_agree": null,
 "status": "new"
 },
 "CEG": {
@@ -2906,6 +3411,7 @@
 "n_6m": 1,
 "right_6m": 1,
 "avg_edge_6m_pts": 57.1,
+"halves_agree": null,
 "status": "new"
 },
 "TLN": {
@@ -2916,6 +3422,7 @@
 "after_a_run": 1,
 "first": "2026-06-18",
 "last": "2026-06-18",
+"halves_agree": null,
 "status": "new"
 },
 "UEC": {
@@ -2933,6 +3440,7 @@
 "n_6m": 1,
 "right_6m": 0,
 "avg_edge_6m_pts": -16.3,
+"halves_agree": null,
 "status": "new"
 },
 "VST": {
@@ -2948,7 +3456,14 @@
 "UUUU",
 "VST"
 ],
-"analysts": []
+"analysts": [],
+"p_luck": 0.6367,
+"z": -0.35,
+"hurdle_z": 2.86,
+"graded_in_family": 59,
+"family": "banks",
+"lucky_expected": 37.6,
+"beats_luck": false
 },
 "status": "confirmed",
 "source": "analyst actions on file",
@@ -2985,6 +3500,7 @@
 "n_6m": 13,
 "right_6m": 4,
 "avg_edge_6m_pts": -9.6,
+"halves_agree": false,
 "status": "bench",
 "calls_logged": 20,
 "by_kind": {
@@ -2999,6 +3515,7 @@
 "n_6m": 3,
 "right_6m": 1,
 "avg_edge_6m_pts": -7.6,
+"halves_agree": null,
 "status": "new"
 },
 "rating change": {
@@ -3012,6 +3529,7 @@
 "n_6m": 7,
 "right_6m": 2,
 "avg_edge_6m_pts": -7.2,
+"halves_agree": null,
 "status": "new"
 },
 "target change": {
@@ -3025,6 +3543,7 @@
 "n_6m": 3,
 "right_6m": 1,
 "avg_edge_6m_pts": -17.3,
+"halves_agree": null,
 "status": "new"
 }
 },
@@ -3040,6 +3559,7 @@
 "n_6m": 3,
 "right_6m": 0,
 "avg_edge_6m_pts": -13.0,
+"halves_agree": null,
 "status": "new"
 },
 "LEU": {
@@ -3053,6 +3573,7 @@
 "n_6m": 4,
 "right_6m": 1,
 "avg_edge_6m_pts": -7.9,
+"halves_agree": null,
 "status": "new"
 },
 "UEC": {
@@ -3066,6 +3587,7 @@
 "n_6m": 3,
 "right_6m": 2,
 "avg_edge_6m_pts": -11.9,
+"halves_agree": null,
 "status": "new"
 },
 "UUUU": {
@@ -3079,6 +3601,7 @@
 "n_6m": 3,
 "right_6m": 1,
 "avg_edge_6m_pts": -6.2,
+"halves_agree": null,
 "status": "new"
 }
 },
@@ -3088,7 +3611,14 @@
 "UEC",
 "UUUU"
 ],
-"analysts": []
+"analysts": [],
+"p_luck": 0.8666,
+"z": -1.11,
+"hurdle_z": 2.86,
+"graded_in_family": 59,
+"family": "banks",
+"lucky_expected": 51.1,
+"beats_luck": false
 },
 "status": "confirmed",
 "source": "analyst actions on file",
@@ -3122,6 +3652,7 @@
 "n_6m": 1,
 "right_6m": 1,
 "avg_edge_6m_pts": 6.8,
+"halves_agree": null,
 "status": "new",
 "calls_logged": 1,
 "by_kind": {
@@ -3136,6 +3667,7 @@
 "n_6m": 1,
 "right_6m": 1,
 "avg_edge_6m_pts": 6.8,
+"halves_agree": null,
 "status": "new"
 }
 },
@@ -3151,13 +3683,21 @@
 "n_6m": 1,
 "right_6m": 1,
 "avg_edge_6m_pts": 6.8,
+"halves_agree": null,
 "status": "new"
 }
 },
 "covers": [
 "BWXT"
 ],
-"analysts": []
+"analysts": [],
+"p_luck": 1.0,
+"z": -9.0,
+"hurdle_z": 2.86,
+"graded_in_family": 59,
+"family": "banks",
+"lucky_expected": 59.0,
+"beats_luck": false
 },
 "status": "confirmed",
 "source": "analyst actions on file",
@@ -3190,6 +3730,7 @@
 "n_6m": 1,
 "right_6m": 0,
 "avg_edge_6m_pts": -20.2,
+"halves_agree": null,
 "status": "new",
 "calls_logged": 2,
 "by_kind": {
@@ -3208,6 +3749,7 @@
 "n_6m": 1,
 "right_6m": 0,
 "avg_edge_6m_pts": -20.2,
+"halves_agree": null,
 "status": "new"
 }
 },
@@ -3223,13 +3765,21 @@
 "n_6m": 1,
 "right_6m": 0,
 "avg_edge_6m_pts": -20.2,
+"halves_agree": null,
 "status": "new"
 }
 },
 "covers": [
 "BWXT"
 ],
-"analysts": []
+"analysts": [],
+"p_luck": 1.0,
+"z": -9.0,
+"hurdle_z": 2.86,
+"graded_in_family": 59,
+"family": "banks",
+"lucky_expected": 59.0,
+"beats_luck": false
 },
 "status": "confirmed",
 "source": "analyst actions on file",
@@ -3268,6 +3818,7 @@
 "n_6m": 7,
 "right_6m": 3,
 "avg_edge_6m_pts": -1.7,
+"halves_agree": false,
 "status": "bench",
 "calls_logged": 16,
 "by_kind": {
@@ -3282,6 +3833,7 @@
 "n_6m": 1,
 "right_6m": 1,
 "avg_edge_6m_pts": 35.6,
+"halves_agree": null,
 "status": "new"
 },
 "rating change": {
@@ -3295,6 +3847,7 @@
 "n_6m": 4,
 "right_6m": 2,
 "avg_edge_6m_pts": -9.0,
+"halves_agree": null,
 "status": "new"
 },
 "target change": {
@@ -3308,6 +3861,7 @@
 "n_6m": 2,
 "right_6m": 0,
 "avg_edge_6m_pts": -5.7,
+"halves_agree": null,
 "status": "new"
 }
 },
@@ -3323,6 +3877,7 @@
 "n_6m": 6,
 "right_6m": 2,
 "avg_edge_6m_pts": -5.8,
+"halves_agree": null,
 "status": "new"
 },
 "CCJ": {
@@ -3333,6 +3888,7 @@
 "after_a_run": 0,
 "first": "2026-07-14",
 "last": "2026-07-14",
+"halves_agree": null,
 "status": "new"
 },
 "LEU": {
@@ -3343,6 +3899,7 @@
 "after_a_run": 0,
 "first": "2026-07-14",
 "last": "2026-07-14",
+"halves_agree": null,
 "status": "new"
 },
 "VST": {
@@ -3356,6 +3913,7 @@
 "n_6m": 1,
 "right_6m": 1,
 "avg_edge_6m_pts": 23.0,
+"halves_agree": null,
 "status": "new"
 }
 },
@@ -3365,7 +3923,14 @@
 "LEU",
 "VST"
 ],
-"analysts": []
+"analysts": [],
+"p_luck": 0.623,
+"z": -0.31,
+"hurdle_z": 2.86,
+"graded_in_family": 59,
+"family": "banks",
+"lucky_expected": 36.8,
+"beats_luck": false
 },
 "status": "confirmed",
 "source": "analyst actions on file",
@@ -3403,6 +3968,7 @@
 "n_6m": 4,
 "right_6m": 2,
 "avg_edge_6m_pts": 4.2,
+"halves_agree": null,
 "status": "new",
 "calls_logged": 23,
 "by_kind": {
@@ -3417,6 +3983,7 @@
 "n_6m": 2,
 "right_6m": 1,
 "avg_edge_6m_pts": -2.0,
+"halves_agree": null,
 "status": "new"
 },
 "rating change": {
@@ -3430,6 +3997,7 @@
 "n_6m": 1,
 "right_6m": 1,
 "avg_edge_6m_pts": 25.2,
+"halves_agree": null,
 "status": "new"
 },
 "target change": {
@@ -3443,6 +4011,7 @@
 "n_6m": 1,
 "right_6m": 0,
 "avg_edge_6m_pts": -4.2,
+"halves_agree": null,
 "status": "new"
 }
 },
@@ -3458,6 +4027,7 @@
 "n_6m": 2,
 "right_6m": 2,
 "avg_edge_6m_pts": 28.8,
+"halves_agree": null,
 "status": "new"
 },
 "CCJ": {
@@ -3468,6 +4038,7 @@
 "after_a_run": 0,
 "first": "2026-07-16",
 "last": "2026-07-16",
+"halves_agree": null,
 "status": "new"
 },
 "CEG": {
@@ -3481,6 +4052,7 @@
 "n_6m": 1,
 "right_6m": 0,
 "avg_edge_6m_pts": -36.5,
+"halves_agree": null,
 "status": "new"
 },
 "LEU": {
@@ -3498,6 +4070,7 @@
 "n_6m": 1,
 "right_6m": 0,
 "avg_edge_6m_pts": -4.2,
+"halves_agree": null,
 "status": "new"
 },
 "VST": {
@@ -3513,7 +4086,14 @@
 "TLN",
 "VST"
 ],
-"analysts": []
+"analysts": [],
+"p_luck": 0.6562,
+"z": -0.4,
+"hurdle_z": 2.86,
+"graded_in_family": 59,
+"family": "banks",
+"lucky_expected": 38.7,
+"beats_luck": false
 },
 "status": "confirmed",
 "source": "analyst actions on file",
@@ -3549,6 +4129,7 @@
 "n_6m": 4,
 "right_6m": 2,
 "avg_edge_6m_pts": 0.1,
+"halves_agree": null,
 "status": "new",
 "calls_logged": 7,
 "by_kind": {
@@ -3563,6 +4144,7 @@
 "n_6m": 1,
 "right_6m": 1,
 "avg_edge_6m_pts": 9.1,
+"halves_agree": null,
 "status": "new"
 },
 "rating change": {
@@ -3576,6 +4158,7 @@
 "n_6m": 2,
 "right_6m": 0,
 "avg_edge_6m_pts": -11.2,
+"halves_agree": null,
 "status": "new"
 },
 "target change": {
@@ -3589,6 +4172,7 @@
 "n_6m": 1,
 "right_6m": 1,
 "avg_edge_6m_pts": 13.9,
+"halves_agree": null,
 "status": "new"
 }
 },
@@ -3604,6 +4188,7 @@
 "n_6m": 2,
 "right_6m": 0,
 "avg_edge_6m_pts": -11.2,
+"halves_agree": null,
 "status": "new"
 },
 "LEU": {
@@ -3617,6 +4202,7 @@
 "n_6m": 1,
 "right_6m": 1,
 "avg_edge_6m_pts": 13.9,
+"halves_agree": null,
 "status": "new"
 },
 "VST": {
@@ -3630,6 +4216,7 @@
 "n_6m": 1,
 "right_6m": 1,
 "avg_edge_6m_pts": 9.1,
+"halves_agree": null,
 "status": "new"
 }
 },
@@ -3638,7 +4225,14 @@
 "LEU",
 "VST"
 ],
-"analysts": []
+"analysts": [],
+"p_luck": 0.9375,
+"z": -1.53,
+"hurdle_z": 2.86,
+"graded_in_family": 59,
+"family": "banks",
+"lucky_expected": 55.3,
+"beats_luck": false
 },
 "status": "confirmed",
 "source": "analyst actions on file",
@@ -3676,6 +4270,7 @@
 "n_6m": 2,
 "right_6m": 2,
 "avg_edge_6m_pts": 60.3,
+"halves_agree": null,
 "status": "new",
 "calls_logged": 5,
 "by_kind": {
@@ -3690,6 +4285,7 @@
 "n_6m": 2,
 "right_6m": 2,
 "avg_edge_6m_pts": 60.3,
+"halves_agree": null,
 "status": "new"
 },
 "target change": {
@@ -3713,6 +4309,7 @@
 "n_6m": 1,
 "right_6m": 1,
 "avg_edge_6m_pts": 103.6,
+"halves_agree": null,
 "status": "new"
 },
 "TLN": {
@@ -3730,6 +4327,7 @@
 "n_6m": 1,
 "right_6m": 1,
 "avg_edge_6m_pts": 17.1,
+"halves_agree": null,
 "status": "new"
 }
 },
@@ -3739,7 +4337,14 @@
 "TLN",
 "VST"
 ],
-"analysts": []
+"analysts": [],
+"p_luck": 0.25,
+"z": 0.67,
+"hurdle_z": 2.86,
+"graded_in_family": 59,
+"family": "banks",
+"lucky_expected": 14.8,
+"beats_luck": false
 },
 "status": "confirmed",
 "source": "analyst actions on file",
@@ -3772,6 +4377,7 @@
 "n_6m": 3,
 "right_6m": 1,
 "avg_edge_6m_pts": -4.0,
+"halves_agree": null,
 "status": "new",
 "calls_logged": 3,
 "by_kind": {
@@ -3786,6 +4392,7 @@
 "n_6m": 1,
 "right_6m": 0,
 "avg_edge_6m_pts": -6.7,
+"halves_agree": null,
 "status": "new"
 },
 "rating change": {
@@ -3799,6 +4406,7 @@
 "n_6m": 2,
 "right_6m": 1,
 "avg_edge_6m_pts": -2.6,
+"halves_agree": null,
 "status": "new"
 }
 },
@@ -3814,13 +4422,21 @@
 "n_6m": 3,
 "right_6m": 1,
 "avg_edge_6m_pts": -4.0,
+"halves_agree": null,
 "status": "new"
 }
 },
 "covers": [
 "BWXT"
 ],
-"analysts": []
+"analysts": [],
+"p_luck": 0.875,
+"z": -1.15,
+"hurdle_z": 2.86,
+"graded_in_family": 59,
+"family": "banks",
+"lucky_expected": 51.6,
+"beats_luck": false
 },
 "status": "confirmed",
 "source": "analyst actions on file",
@@ -3856,6 +4472,7 @@
 "n_6m": 5,
 "right_6m": 2,
 "avg_edge_6m_pts": 2.3,
+"halves_agree": null,
 "status": "new",
 "calls_logged": 17,
 "by_kind": {
@@ -3870,6 +4487,7 @@
 "n_6m": 4,
 "right_6m": 2,
 "avg_edge_6m_pts": 3.7,
+"halves_agree": null,
 "status": "new"
 },
 "rating change": {
@@ -3880,6 +4498,7 @@
 "after_a_run": 0,
 "first": "2026-08-27",
 "last": "2026-08-27",
+"halves_agree": null,
 "status": "new"
 },
 "target change": {
@@ -3893,6 +4512,7 @@
 "n_6m": 1,
 "right_6m": 0,
 "avg_edge_6m_pts": -3.0,
+"halves_agree": null,
 "status": "new"
 }
 },
@@ -3908,6 +4528,7 @@
 "n_6m": 1,
 "right_6m": 1,
 "avg_edge_6m_pts": 16.1,
+"halves_agree": null,
 "status": "new"
 },
 "CEG": {
@@ -3921,6 +4542,7 @@
 "n_6m": 1,
 "right_6m": 0,
 "avg_edge_6m_pts": -7.7,
+"halves_agree": null,
 "status": "new"
 },
 "TLN": {
@@ -3934,6 +4556,7 @@
 "n_6m": 2,
 "right_6m": 1,
 "avg_edge_6m_pts": 4.4,
+"halves_agree": null,
 "status": "new"
 },
 "VST": {
@@ -3947,6 +4570,7 @@
 "n_6m": 1,
 "right_6m": 0,
 "avg_edge_6m_pts": -5.5,
+"halves_agree": null,
 "status": "new"
 }
 },
@@ -3956,7 +4580,14 @@
 "TLN",
 "VST"
 ],
-"analysts": []
+"analysts": [],
+"p_luck": 0.2266,
+"z": 0.75,
+"hurdle_z": 2.86,
+"graded_in_family": 59,
+"family": "banks",
+"lucky_expected": 13.4,
+"beats_luck": false
 },
 "status": "confirmed",
 "source": "analyst actions on file",
@@ -3994,7 +4625,8 @@
 "n_6m": 10,
 "right_6m": 9,
 "avg_edge_6m_pts": 13.1,
-"status": "follow",
+"halves_agree": false,
+"status": "watch",
 "calls_logged": 14,
 "by_kind": {
 "new coverage": {
@@ -4008,6 +4640,7 @@
 "n_6m": 3,
 "right_6m": 3,
 "avg_edge_6m_pts": 38.8,
+"halves_agree": null,
 "status": "new"
 },
 "rating change": {
@@ -4021,6 +4654,7 @@
 "n_6m": 3,
 "right_6m": 3,
 "avg_edge_6m_pts": 18.2,
+"halves_agree": null,
 "status": "new"
 },
 "target change": {
@@ -4034,6 +4668,7 @@
 "n_6m": 4,
 "right_6m": 3,
 "avg_edge_6m_pts": -10.1,
+"halves_agree": null,
 "status": "new"
 }
 },
@@ -4049,6 +4684,7 @@
 "n_6m": 6,
 "right_6m": 5,
 "avg_edge_6m_pts": 0.5,
+"halves_agree": null,
 "status": "new"
 },
 "CEG": {
@@ -4062,6 +4698,7 @@
 "n_6m": 2,
 "right_6m": 2,
 "avg_edge_6m_pts": 38.5,
+"halves_agree": null,
 "status": "new"
 },
 "TLN": {
@@ -4075,6 +4712,7 @@
 "n_6m": 1,
 "right_6m": 1,
 "avg_edge_6m_pts": 20.4,
+"halves_agree": null,
 "status": "new"
 },
 "UEC": {
@@ -4092,6 +4730,7 @@
 "n_6m": 1,
 "right_6m": 1,
 "avg_edge_6m_pts": 30.2,
+"halves_agree": null,
 "status": "new"
 }
 },
@@ -4102,12 +4741,19 @@
 "UEC",
 "VST"
 ],
-"analysts": []
+"analysts": [],
+"p_luck": 0.1133,
+"z": 1.21,
+"hurdle_z": 2.86,
+"graded_in_family": 59,
+"family": "banks",
+"lucky_expected": 6.7,
+"beats_luck": false
 },
 "status": "confirmed",
 "source": "analyst actions on file",
 "analysts": [],
-"follow": "follow"
+"follow": "watch"
 },
 "firm:seaport": {
 "id": "firm:seaport",
@@ -4138,6 +4784,7 @@
 "n_6m": 6,
 "right_6m": 3,
 "avg_edge_6m_pts": -2.5,
+"halves_agree": null,
 "status": "new",
 "calls_logged": 9,
 "by_kind": {
@@ -4152,6 +4799,7 @@
 "n_6m": 2,
 "right_6m": 1,
 "avg_edge_6m_pts": -33.8,
+"halves_agree": null,
 "status": "new"
 },
 "rating change": {
@@ -4165,6 +4813,7 @@
 "n_6m": 4,
 "right_6m": 2,
 "avg_edge_6m_pts": 13.1,
+"halves_agree": null,
 "status": "new"
 }
 },
@@ -4180,6 +4829,7 @@
 "n_6m": 3,
 "right_6m": 1,
 "avg_edge_6m_pts": -24.6,
+"halves_agree": null,
 "status": "new"
 },
 "CEG": {
@@ -4193,6 +4843,7 @@
 "n_6m": 2,
 "right_6m": 2,
 "avg_edge_6m_pts": 33.9,
+"halves_agree": null,
 "status": "new"
 },
 "VST": {
@@ -4206,6 +4857,7 @@
 "n_6m": 1,
 "right_6m": 0,
 "avg_edge_6m_pts": -9.1,
+"halves_agree": null,
 "status": "new"
 }
 },
@@ -4214,7 +4866,14 @@
 "CEG",
 "VST"
 ],
-"analysts": []
+"analysts": [],
+"p_luck": 0.7734,
+"z": -0.75,
+"hurdle_z": 2.86,
+"graded_in_family": 59,
+"family": "banks",
+"lucky_expected": 45.6,
+"beats_luck": false
 },
 "status": "confirmed",
 "source": "analyst actions on file",
@@ -4250,6 +4909,7 @@
 "n_6m": 2,
 "right_6m": 2,
 "avg_edge_6m_pts": 15.5,
+"halves_agree": null,
 "status": "new",
 "calls_logged": 11,
 "by_kind": {
@@ -4268,6 +4928,7 @@
 "n_6m": 2,
 "right_6m": 2,
 "avg_edge_6m_pts": 15.5,
+"halves_agree": null,
 "status": "new"
 },
 "target change": {
@@ -4278,6 +4939,7 @@
 "after_a_run": 0,
 "first": "2026-08-19",
 "last": "2026-08-19",
+"halves_agree": null,
 "status": "new"
 }
 },
@@ -4297,6 +4959,7 @@
 "n_6m": 1,
 "right_6m": 1,
 "avg_edge_6m_pts": 17.6,
+"halves_agree": null,
 "status": "new"
 },
 "LEU": {
@@ -4307,6 +4970,7 @@
 "after_a_run": 0,
 "first": "2026-08-19",
 "last": "2026-08-19",
+"halves_agree": null,
 "status": "new"
 },
 "VST": {
@@ -4320,6 +4984,7 @@
 "n_6m": 1,
 "right_6m": 1,
 "avg_edge_6m_pts": 13.4,
+"halves_agree": null,
 "status": "new"
 }
 },
@@ -4329,7 +4994,14 @@
 "LEU",
 "VST"
 ],
-"analysts": []
+"analysts": [],
+"p_luck": 0.5,
+"z": 0.0,
+"hurdle_z": 2.86,
+"graded_in_family": 59,
+"family": "banks",
+"lucky_expected": 29.5,
+"beats_luck": false
 },
 "status": "confirmed",
 "source": "analyst actions on file",
@@ -4365,6 +5037,7 @@
 "n_6m": 5,
 "right_6m": 2,
 "avg_edge_6m_pts": 0.1,
+"halves_agree": null,
 "status": "new",
 "calls_logged": 7,
 "by_kind": {
@@ -4379,6 +5052,7 @@
 "n_6m": 1,
 "right_6m": 0,
 "avg_edge_6m_pts": -7.8,
+"halves_agree": null,
 "status": "new"
 },
 "rating change": {
@@ -4392,6 +5066,7 @@
 "n_6m": 3,
 "right_6m": 2,
 "avg_edge_6m_pts": 3.3,
+"halves_agree": null,
 "status": "new"
 },
 "target change": {
@@ -4405,6 +5080,7 @@
 "n_6m": 1,
 "right_6m": 0,
 "avg_edge_6m_pts": -1.3,
+"halves_agree": null,
 "status": "new"
 }
 },
@@ -4420,6 +5096,7 @@
 "n_6m": 1,
 "right_6m": 0,
 "avg_edge_6m_pts": -7.8,
+"halves_agree": null,
 "status": "new"
 },
 "CCJ": {
@@ -4433,6 +5110,7 @@
 "n_6m": 3,
 "right_6m": 2,
 "avg_edge_6m_pts": 3.3,
+"halves_agree": null,
 "status": "new"
 },
 "DNN": {
@@ -4446,6 +5124,7 @@
 "n_6m": 1,
 "right_6m": 0,
 "avg_edge_6m_pts": -1.3,
+"halves_agree": null,
 "status": "new"
 },
 "UEC": {
@@ -4459,7 +5138,14 @@
 "DNN",
 "UEC"
 ],
-"analysts": []
+"analysts": [],
+"p_luck": 0.5,
+"z": 0.0,
+"hurdle_z": 2.86,
+"graded_in_family": 59,
+"family": "banks",
+"lucky_expected": 29.5,
+"beats_luck": false
 },
 "status": "confirmed",
 "source": "analyst actions on file",
@@ -4492,6 +5178,7 @@
 "n_6m": 2,
 "right_6m": 2,
 "avg_edge_6m_pts": 15.0,
+"halves_agree": null,
 "status": "new",
 "calls_logged": 3,
 "by_kind": {
@@ -4506,6 +5193,7 @@
 "n_6m": 1,
 "right_6m": 1,
 "avg_edge_6m_pts": 8.0,
+"halves_agree": null,
 "status": "new"
 },
 "rating change": {
@@ -4519,6 +5207,7 @@
 "n_6m": 1,
 "right_6m": 1,
 "avg_edge_6m_pts": 21.9,
+"halves_agree": null,
 "status": "new"
 },
 "target change": {
@@ -4538,13 +5227,21 @@
 "n_6m": 2,
 "right_6m": 2,
 "avg_edge_6m_pts": 15.0,
+"halves_agree": null,
 "status": "new"
 }
 },
 "covers": [
 "BWXT"
 ],
-"analysts": []
+"analysts": [],
+"p_luck": 0.25,
+"z": 0.67,
+"hurdle_z": 2.86,
+"graded_in_family": 59,
+"family": "banks",
+"lucky_expected": 14.8,
+"beats_luck": false
 },
 "status": "confirmed",
 "source": "analyst actions on file",
@@ -4579,6 +5276,7 @@
 "n_6m": 3,
 "right_6m": 3,
 "avg_edge_6m_pts": 33.9,
+"halves_agree": null,
 "status": "new",
 "calls_logged": 18,
 "by_kind": {
@@ -4593,6 +5291,7 @@
 "n_6m": 3,
 "right_6m": 3,
 "avg_edge_6m_pts": 33.9,
+"halves_agree": null,
 "status": "new"
 },
 "target change": {
@@ -4603,6 +5302,7 @@
 "after_a_run": 0,
 "first": "2026-08-21",
 "last": "2026-08-21",
+"halves_agree": null,
 "status": "new"
 }
 },
@@ -4618,6 +5318,7 @@
 "n_6m": 1,
 "right_6m": 1,
 "avg_edge_6m_pts": 54.3,
+"halves_agree": null,
 "status": "new"
 },
 "TLN": {
@@ -4631,6 +5332,7 @@
 "n_6m": 1,
 "right_6m": 1,
 "avg_edge_6m_pts": 43.0,
+"halves_agree": null,
 "status": "new"
 },
 "VST": {
@@ -4644,6 +5346,7 @@
 "n_6m": 1,
 "right_6m": 1,
 "avg_edge_6m_pts": 4.4,
+"halves_agree": null,
 "status": "new"
 }
 },
@@ -4652,7 +5355,14 @@
 "TLN",
 "VST"
 ],
-"analysts": []
+"analysts": [],
+"p_luck": 0.5,
+"z": 0.0,
+"hurdle_z": 2.86,
+"graded_in_family": 59,
+"family": "banks",
+"lucky_expected": 29.5,
+"beats_luck": false
 },
 "status": "confirmed",
 "source": "analyst actions on file",
@@ -4685,6 +5395,7 @@
 "n_6m": 2,
 "right_6m": 2,
 "avg_edge_6m_pts": 16.0,
+"halves_agree": null,
 "status": "new",
 "calls_logged": 2,
 "by_kind": {
@@ -4699,6 +5410,7 @@
 "n_6m": 2,
 "right_6m": 2,
 "avg_edge_6m_pts": 16.0,
+"halves_agree": null,
 "status": "new"
 }
 },
@@ -4714,13 +5426,21 @@
 "n_6m": 2,
 "right_6m": 2,
 "avg_edge_6m_pts": 16.0,
+"halves_agree": null,
 "status": "new"
 }
 },
 "covers": [
 "UUUU"
 ],
-"analysts": []
+"analysts": [],
+"p_luck": 0.75,
+"z": -0.67,
+"hurdle_z": 2.86,
+"graded_in_family": 59,
+"family": "banks",
+"lucky_expected": 44.2,
+"beats_luck": false
 },
 "status": "confirmed",
 "source": "analyst actions on file",
@@ -4754,6 +5474,7 @@
 "n_6m": 1,
 "right_6m": 1,
 "avg_edge_6m_pts": 107.4,
+"halves_agree": null,
 "status": "new",
 "calls_logged": 1,
 "by_kind": {
@@ -4768,6 +5489,7 @@
 "n_6m": 1,
 "right_6m": 1,
 "avg_edge_6m_pts": 107.4,
+"halves_agree": null,
 "status": "new"
 }
 },
@@ -4783,13 +5505,21 @@
 "n_6m": 1,
 "right_6m": 1,
 "avg_edge_6m_pts": 107.4,
+"halves_agree": null,
 "status": "new"
 }
 },
 "covers": [
 "LEU"
 ],
-"analysts": []
+"analysts": [],
+"p_luck": 1.0,
+"z": -9.0,
+"hurdle_z": 2.86,
+"graded_in_family": 59,
+"family": "banks",
+"lucky_expected": 59.0,
+"beats_luck": false
 },
 "status": "confirmed",
 "source": "analyst actions on file",
@@ -4822,6 +5552,7 @@
 "n_6m": 1,
 "right_6m": 0,
 "avg_edge_6m_pts": -11.5,
+"halves_agree": null,
 "status": "new",
 "calls_logged": 1,
 "by_kind": {
@@ -4836,6 +5567,7 @@
 "n_6m": 1,
 "right_6m": 0,
 "avg_edge_6m_pts": -11.5,
+"halves_agree": null,
 "status": "new"
 }
 },
@@ -4851,13 +5583,21 @@
 "n_6m": 1,
 "right_6m": 0,
 "avg_edge_6m_pts": -11.5,
+"halves_agree": null,
 "status": "new"
 }
 },
 "covers": [
 "VST"
 ],
-"analysts": []
+"analysts": [],
+"p_luck": 1.0,
+"z": -9.0,
+"hurdle_z": 2.86,
+"graded_in_family": 59,
+"family": "banks",
+"lucky_expected": 59.0,
+"beats_luck": false
 },
 "status": "confirmed",
 "source": "analyst actions on file",
@@ -4890,6 +5630,7 @@
 "n_6m": 2,
 "right_6m": 1,
 "avg_edge_6m_pts": -17.9,
+"halves_agree": null,
 "status": "new",
 "calls_logged": 3,
 "by_kind": {
@@ -4904,6 +5645,7 @@
 "n_6m": 1,
 "right_6m": 1,
 "avg_edge_6m_pts": 1.9,
+"halves_agree": null,
 "status": "new"
 },
 "rating change": {
@@ -4917,6 +5659,7 @@
 "n_6m": 1,
 "right_6m": 0,
 "avg_edge_6m_pts": -37.6,
+"halves_agree": null,
 "status": "new"
 },
 "target change": {
@@ -4936,13 +5679,21 @@
 "n_6m": 2,
 "right_6m": 1,
 "avg_edge_6m_pts": -17.9,
+"halves_agree": null,
 "status": "new"
 }
 },
 "covers": [
 "LEU"
 ],
-"analysts": []
+"analysts": [],
+"p_luck": 0.25,
+"z": 0.67,
+"hurdle_z": 2.86,
+"graded_in_family": 59,
+"family": "banks",
+"lucky_expected": 14.8,
+"beats_luck": false
 },
 "status": "confirmed",
 "source": "analyst actions on file",
@@ -4979,6 +5730,7 @@
 "n_6m": 3,
 "right_6m": 1,
 "avg_edge_6m_pts": 16.2,
+"halves_agree": null,
 "status": "new",
 "calls_logged": 6,
 "by_kind": {
@@ -4993,6 +5745,7 @@
 "n_6m": 1,
 "right_6m": 0,
 "avg_edge_6m_pts": -12.9,
+"halves_agree": null,
 "status": "new"
 },
 "rating change": {
@@ -5006,6 +5759,7 @@
 "n_6m": 2,
 "right_6m": 1,
 "avg_edge_6m_pts": 30.7,
+"halves_agree": null,
 "status": "new"
 },
 "target change": {
@@ -5029,6 +5783,7 @@
 "n_6m": 1,
 "right_6m": 1,
 "avg_edge_6m_pts": 69.8,
+"halves_agree": null,
 "status": "new"
 },
 "LEU": {
@@ -5046,6 +5801,7 @@
 "n_6m": 1,
 "right_6m": 0,
 "avg_edge_6m_pts": -12.9,
+"halves_agree": null,
 "status": "new"
 },
 "VST": {
@@ -5059,6 +5815,7 @@
 "n_6m": 1,
 "right_6m": 0,
 "avg_edge_6m_pts": -8.4,
+"halves_agree": null,
 "status": "new"
 }
 },
@@ -5069,7 +5826,14 @@
 "TLN",
 "VST"
 ],
-"analysts": []
+"analysts": [],
+"p_luck": 0.875,
+"z": -1.15,
+"hurdle_z": 2.86,
+"graded_in_family": 59,
+"family": "banks",
+"lucky_expected": 51.6,
+"beats_luck": false
 },
 "status": "confirmed",
 "source": "analyst actions on file",
@@ -5103,6 +5867,7 @@
 "n_6m": 2,
 "right_6m": 2,
 "avg_edge_6m_pts": 27.2,
+"halves_agree": null,
 "status": "new",
 "calls_logged": 2,
 "by_kind": {
@@ -5117,6 +5882,7 @@
 "n_6m": 1,
 "right_6m": 1,
 "avg_edge_6m_pts": 36.5,
+"halves_agree": null,
 "status": "new"
 },
 "rating change": {
@@ -5130,6 +5896,7 @@
 "n_6m": 1,
 "right_6m": 1,
 "avg_edge_6m_pts": 18.0,
+"halves_agree": null,
 "status": "new"
 }
 },
@@ -5145,6 +5912,7 @@
 "n_6m": 1,
 "right_6m": 1,
 "avg_edge_6m_pts": 36.5,
+"halves_agree": null,
 "status": "new"
 },
 "VST": {
@@ -5158,6 +5926,7 @@
 "n_6m": 1,
 "right_6m": 1,
 "avg_edge_6m_pts": 18.0,
+"halves_agree": null,
 "status": "new"
 }
 },
@@ -5165,7 +5934,14 @@
 "TLN",
 "VST"
 ],
-"analysts": []
+"analysts": [],
+"p_luck": 1.0,
+"z": -9.0,
+"hurdle_z": 2.86,
+"graded_in_family": 59,
+"family": "banks",
+"lucky_expected": 59.0,
+"beats_luck": false
 },
 "status": "confirmed",
 "source": "analyst actions on file",
@@ -5197,6 +5973,7 @@
 "after_a_run": 0,
 "first": "2026-08-24",
 "last": "2026-08-24",
+"halves_agree": null,
 "status": "new",
 "calls_logged": 4,
 "by_kind": {
@@ -5208,6 +5985,7 @@
 "after_a_run": 0,
 "first": "2026-08-24",
 "last": "2026-08-24",
+"halves_agree": null,
 "status": "new"
 },
 "target change": {
@@ -5228,6 +6006,7 @@
 "after_a_run": 0,
 "first": "2026-08-24",
 "last": "2026-08-24",
+"halves_agree": null,
 "status": "new"
 },
 "VST": {
@@ -5238,6 +6017,7 @@
 "after_a_run": 0,
 "first": "2026-08-24",
 "last": "2026-08-24",
+"halves_agree": null,
 "status": "new"
 }
 },
@@ -5246,7 +6026,14 @@
 "TLN",
 "VST"
 ],
-"analysts": []
+"analysts": [],
+"p_luck": 0.75,
+"z": -0.67,
+"hurdle_z": 2.86,
+"graded_in_family": 59,
+"family": "banks",
+"lucky_expected": 44.2,
+"beats_luck": false
 },
 "status": "confirmed",
 "source": "analyst actions on file",
@@ -5281,6 +6068,7 @@
 "n_6m": 3,
 "right_6m": 2,
 "avg_edge_6m_pts": -18.1,
+"halves_agree": null,
 "status": "new",
 "calls_logged": 6,
 "by_kind": {
@@ -5295,6 +6083,7 @@
 "n_6m": 1,
 "right_6m": 1,
 "avg_edge_6m_pts": 1.7,
+"halves_agree": null,
 "status": "new"
 },
 "rating change": {
@@ -5308,6 +6097,7 @@
 "n_6m": 2,
 "right_6m": 1,
 "avg_edge_6m_pts": -28.0,
+"halves_agree": null,
 "status": "new"
 },
 "target change": {
@@ -5327,6 +6117,7 @@
 "n_6m": 2,
 "right_6m": 1,
 "avg_edge_6m_pts": -28.0,
+"halves_agree": null,
 "status": "new"
 },
 "VST": {
@@ -5340,6 +6131,7 @@
 "n_6m": 1,
 "right_6m": 1,
 "avg_edge_6m_pts": 1.7,
+"halves_agree": null,
 "status": "new"
 }
 },
@@ -5347,7 +6139,14 @@
 "CEG",
 "VST"
 ],
-"analysts": []
+"analysts": [],
+"p_luck": 0.5,
+"z": 0.0,
+"hurdle_z": 2.86,
+"graded_in_family": 59,
+"family": "banks",
+"lucky_expected": 29.5,
+"beats_luck": false
 },
 "status": "confirmed",
 "source": "analyst actions on file",
@@ -5380,6 +6179,7 @@
 "n_6m": 3,
 "right_6m": 2,
 "avg_edge_6m_pts": 8.9,
+"halves_agree": null,
 "status": "new",
 "calls_logged": 3,
 "by_kind": {
@@ -5394,6 +6194,7 @@
 "n_6m": 1,
 "right_6m": 1,
 "avg_edge_6m_pts": 7.1,
+"halves_agree": null,
 "status": "new"
 },
 "rating change": {
@@ -5407,6 +6208,7 @@
 "n_6m": 2,
 "right_6m": 1,
 "avg_edge_6m_pts": 9.9,
+"halves_agree": null,
 "status": "new"
 }
 },
@@ -5422,13 +6224,21 @@
 "n_6m": 3,
 "right_6m": 2,
 "avg_edge_6m_pts": 8.9,
+"halves_agree": null,
 "status": "new"
 }
 },
 "covers": [
 "BWXT"
 ],
-"analysts": []
+"analysts": [],
+"p_luck": 0.875,
+"z": -1.15,
+"hurdle_z": 2.86,
+"graded_in_family": 59,
+"family": "banks",
+"lucky_expected": 51.6,
+"beats_luck": false
 },
 "status": "confirmed",
 "source": "analyst actions on file",
@@ -5461,6 +6271,7 @@
 "n_6m": 2,
 "right_6m": 1,
 "avg_edge_6m_pts": 8.4,
+"halves_agree": null,
 "status": "new",
 "calls_logged": 2,
 "by_kind": {
@@ -5475,6 +6286,7 @@
 "n_6m": 2,
 "right_6m": 1,
 "avg_edge_6m_pts": 8.4,
+"halves_agree": null,
 "status": "new"
 }
 },
@@ -5490,13 +6302,21 @@
 "n_6m": 2,
 "right_6m": 1,
 "avg_edge_6m_pts": 8.4,
+"halves_agree": null,
 "status": "new"
 }
 },
 "covers": [
 "BWXT"
 ],
-"analysts": []
+"analysts": [],
+"p_luck": 0.75,
+"z": -0.67,
+"hurdle_z": 2.86,
+"graded_in_family": 59,
+"family": "banks",
+"lucky_expected": 44.2,
+"beats_luck": false
 },
 "status": "confirmed",
 "source": "analyst actions on file",
@@ -5533,6 +6353,7 @@
 "n_6m": 10,
 "right_6m": 3,
 "avg_edge_6m_pts": -1.6,
+"halves_agree": false,
 "status": "bench",
 "calls_logged": 31,
 "by_kind": {
@@ -5547,6 +6368,7 @@
 "n_6m": 1,
 "right_6m": 1,
 "avg_edge_6m_pts": 64.9,
+"halves_agree": null,
 "status": "new"
 },
 "target change": {
@@ -5560,6 +6382,7 @@
 "n_6m": 9,
 "right_6m": 2,
 "avg_edge_6m_pts": -9.0,
+"halves_agree": null,
 "status": "new"
 }
 },
@@ -5575,6 +6398,7 @@
 "n_6m": 1,
 "right_6m": 1,
 "avg_edge_6m_pts": 64.9,
+"halves_agree": null,
 "status": "new"
 },
 "UEC": {
@@ -5588,6 +6412,7 @@
 "n_6m": 5,
 "right_6m": 1,
 "avg_edge_6m_pts": -1.3,
+"halves_agree": null,
 "status": "new"
 },
 "UUUU": {
@@ -5601,6 +6426,7 @@
 "n_6m": 4,
 "right_6m": 1,
 "avg_edge_6m_pts": -18.7,
+"halves_agree": null,
 "status": "new"
 }
 },
@@ -5609,7 +6435,14 @@
 "UEC",
 "UUUU"
 ],
-"analysts": []
+"analysts": [],
+"p_luck": 0.9453,
+"z": -1.6,
+"hurdle_z": 2.86,
+"graded_in_family": 59,
+"family": "banks",
+"lucky_expected": 55.8,
+"beats_luck": false
 },
 "status": "confirmed",
 "source": "analyst actions on file",
@@ -5645,6 +6478,7 @@
 "n_6m": 2,
 "right_6m": 0,
 "avg_edge_6m_pts": -11.5,
+"halves_agree": null,
 "status": "new",
 "calls_logged": 7,
 "by_kind": {
@@ -5659,6 +6493,7 @@
 "n_6m": 1,
 "right_6m": 0,
 "avg_edge_6m_pts": -2.0,
+"halves_agree": null,
 "status": "new"
 },
 "target change": {
@@ -5672,6 +6507,7 @@
 "n_6m": 1,
 "right_6m": 0,
 "avg_edge_6m_pts": -21.0,
+"halves_agree": null,
 "status": "new"
 }
 },
@@ -5691,6 +6527,7 @@
 "n_6m": 2,
 "right_6m": 0,
 "avg_edge_6m_pts": -11.5,
+"halves_agree": null,
 "status": "new"
 }
 },
@@ -5698,7 +6535,14 @@
 "LEU",
 "UUUU"
 ],
-"analysts": []
+"analysts": [],
+"p_luck": 0.5,
+"z": 0.0,
+"hurdle_z": 2.86,
+"graded_in_family": 59,
+"family": "banks",
+"lucky_expected": 29.5,
+"beats_luck": false
 },
 "status": "confirmed",
 "source": "analyst actions on file",
@@ -5733,6 +6577,7 @@
 "n_6m": 2,
 "right_6m": 1,
 "avg_edge_6m_pts": 9.8,
+"halves_agree": null,
 "status": "new",
 "calls_logged": 2,
 "by_kind": {
@@ -5747,6 +6592,7 @@
 "n_6m": 2,
 "right_6m": 1,
 "avg_edge_6m_pts": 9.8,
+"halves_agree": null,
 "status": "new"
 }
 },
@@ -5762,6 +6608,7 @@
 "n_6m": 1,
 "right_6m": 0,
 "avg_edge_6m_pts": -7.1,
+"halves_agree": null,
 "status": "new"
 },
 "VST": {
@@ -5775,6 +6622,7 @@
 "n_6m": 1,
 "right_6m": 1,
 "avg_edge_6m_pts": 26.7,
+"halves_agree": null,
 "status": "new"
 }
 },
@@ -5782,7 +6630,14 @@
 "BWXT",
 "VST"
 ],
-"analysts": []
+"analysts": [],
+"p_luck": 0.75,
+"z": -0.67,
+"hurdle_z": 2.86,
+"graded_in_family": 59,
+"family": "banks",
+"lucky_expected": 44.2,
+"beats_luck": false
 },
 "status": "confirmed",
 "source": "analyst actions on file",
@@ -5816,6 +6671,7 @@
 "n_6m": 2,
 "right_6m": 1,
 "avg_edge_6m_pts": 3.4,
+"halves_agree": null,
 "status": "new",
 "calls_logged": 2,
 "by_kind": {
@@ -5830,6 +6686,7 @@
 "n_6m": 2,
 "right_6m": 1,
 "avg_edge_6m_pts": 3.4,
+"halves_agree": null,
 "status": "new"
 }
 },
@@ -5845,6 +6702,7 @@
 "n_6m": 1,
 "right_6m": 1,
 "avg_edge_6m_pts": 10.1,
+"halves_agree": null,
 "status": "new"
 },
 "CCJ": {
@@ -5858,6 +6716,7 @@
 "n_6m": 1,
 "right_6m": 0,
 "avg_edge_6m_pts": -3.4,
+"halves_agree": null,
 "status": "new"
 }
 },
@@ -5865,7 +6724,14 @@
 "BWXT",
 "CCJ"
 ],
-"analysts": []
+"analysts": [],
+"p_luck": 0.75,
+"z": -0.67,
+"hurdle_z": 2.86,
+"graded_in_family": 59,
+"family": "banks",
+"lucky_expected": 44.2,
+"beats_luck": false
 },
 "status": "confirmed",
 "source": "analyst actions on file",
@@ -5898,6 +6764,7 @@
 "n_6m": 2,
 "right_6m": 0,
 "avg_edge_6m_pts": -10.1,
+"halves_agree": null,
 "status": "new",
 "calls_logged": 7,
 "by_kind": {
@@ -5912,6 +6779,7 @@
 "n_6m": 1,
 "right_6m": 0,
 "avg_edge_6m_pts": -8.7,
+"halves_agree": null,
 "status": "new"
 },
 "target change": {
@@ -5925,6 +6793,7 @@
 "n_6m": 1,
 "right_6m": 0,
 "avg_edge_6m_pts": -11.5,
+"halves_agree": null,
 "status": "new"
 }
 },
@@ -5940,13 +6809,21 @@
 "n_6m": 2,
 "right_6m": 0,
 "avg_edge_6m_pts": -10.1,
+"halves_agree": null,
 "status": "new"
 }
 },
 "covers": [
 "BWXT"
 ],
-"analysts": []
+"analysts": [],
+"p_luck": 0.75,
+"z": -0.67,
+"hurdle_z": 2.86,
+"graded_in_family": 59,
+"family": "banks",
+"lucky_expected": 44.2,
+"beats_luck": false
 },
 "status": "confirmed",
 "source": "analyst actions on file",
@@ -5985,6 +6862,7 @@
 "n_6m": 4,
 "right_6m": 2,
 "avg_edge_6m_pts": 5.5,
+"halves_agree": null,
 "status": "new",
 "calls_logged": 10,
 "by_kind": {
@@ -5999,6 +6877,7 @@
 "n_6m": 2,
 "right_6m": 1,
 "avg_edge_6m_pts": 11.6,
+"halves_agree": null,
 "status": "new"
 },
 "rating change": {
@@ -6012,6 +6891,7 @@
 "n_6m": 2,
 "right_6m": 1,
 "avg_edge_6m_pts": -0.6,
+"halves_agree": null,
 "status": "new"
 },
 "target change": {
@@ -6047,6 +6927,7 @@
 "n_6m": 1,
 "right_6m": 0,
 "avg_edge_6m_pts": -6.0,
+"halves_agree": null,
 "status": "new"
 },
 "UEC": {
@@ -6064,6 +6945,7 @@
 "n_6m": 3,
 "right_6m": 2,
 "avg_edge_6m_pts": 9.4,
+"halves_agree": null,
 "status": "new"
 }
 },
@@ -6076,7 +6958,14 @@
 "UEC",
 "VST"
 ],
-"analysts": []
+"analysts": [],
+"p_luck": 0.6875,
+"z": -0.49,
+"hurdle_z": 2.86,
+"graded_in_family": 59,
+"family": "banks",
+"lucky_expected": 40.6,
+"beats_luck": false
 },
 "status": "confirmed",
 "source": "analyst actions on file",
@@ -6110,6 +6999,7 @@
 "n_6m": 1,
 "right_6m": 1,
 "avg_edge_6m_pts": 2.8,
+"halves_agree": null,
 "status": "new",
 "calls_logged": 1,
 "by_kind": {
@@ -6124,6 +7014,7 @@
 "n_6m": 1,
 "right_6m": 1,
 "avg_edge_6m_pts": 2.8,
+"halves_agree": null,
 "status": "new"
 }
 },
@@ -6139,13 +7030,21 @@
 "n_6m": 1,
 "right_6m": 1,
 "avg_edge_6m_pts": 2.8,
+"halves_agree": null,
 "status": "new"
 }
 },
 "covers": [
 "TLN"
 ],
-"analysts": []
+"analysts": [],
+"p_luck": 0.5,
+"z": 0.0,
+"hurdle_z": 2.86,
+"graded_in_family": 59,
+"family": "banks",
+"lucky_expected": 29.5,
+"beats_luck": false
 },
 "status": "confirmed",
 "source": "analyst actions on file",
@@ -6178,6 +7077,7 @@
 "n_6m": 1,
 "right_6m": 1,
 "avg_edge_6m_pts": 5.1,
+"halves_agree": null,
 "status": "new",
 "calls_logged": 3,
 "by_kind": {
@@ -6192,6 +7092,7 @@
 "n_6m": 1,
 "right_6m": 1,
 "avg_edge_6m_pts": 5.1,
+"halves_agree": null,
 "status": "new"
 }
 },
@@ -6207,13 +7108,21 @@
 "n_6m": 1,
 "right_6m": 1,
 "avg_edge_6m_pts": 5.1,
+"halves_agree": null,
 "status": "new"
 }
 },
 "covers": [
 "CCJ"
 ],
-"analysts": []
+"analysts": [],
+"p_luck": 0.5,
+"z": 0.0,
+"hurdle_z": 2.86,
+"graded_in_family": 59,
+"family": "banks",
+"lucky_expected": 29.5,
+"beats_luck": false
 },
 "status": "confirmed",
 "source": "analyst actions on file",
@@ -6246,6 +7155,7 @@
 "n_6m": 1,
 "right_6m": 1,
 "avg_edge_6m_pts": 283.7,
+"halves_agree": null,
 "status": "new",
 "calls_logged": 1,
 "by_kind": {
@@ -6260,6 +7170,7 @@
 "n_6m": 1,
 "right_6m": 1,
 "avg_edge_6m_pts": 283.7,
+"halves_agree": null,
 "status": "new"
 }
 },
@@ -6275,13 +7186,21 @@
 "n_6m": 1,
 "right_6m": 1,
 "avg_edge_6m_pts": 283.7,
+"halves_agree": null,
 "status": "new"
 }
 },
 "covers": [
 "LEU"
 ],
-"analysts": []
+"analysts": [],
+"p_luck": 0.5,
+"z": 0.0,
+"hurdle_z": 2.86,
+"graded_in_family": 59,
+"family": "banks",
+"lucky_expected": 29.5,
+"beats_luck": false
 },
 "status": "confirmed",
 "source": "analyst actions on file",
@@ -6316,6 +7235,7 @@
 "n_6m": 3,
 "right_6m": 2,
 "avg_edge_6m_pts": 8.5,
+"halves_agree": null,
 "status": "new",
 "calls_logged": 3,
 "by_kind": {
@@ -6330,6 +7250,7 @@
 "n_6m": 3,
 "right_6m": 2,
 "avg_edge_6m_pts": 8.5,
+"halves_agree": null,
 "status": "new"
 }
 },
@@ -6345,6 +7266,7 @@
 "n_6m": 1,
 "right_6m": 0,
 "avg_edge_6m_pts": -24.9,
+"halves_agree": null,
 "status": "new"
 },
 "CCJ": {
@@ -6358,6 +7280,7 @@
 "n_6m": 1,
 "right_6m": 1,
 "avg_edge_6m_pts": 12.0,
+"halves_agree": null,
 "status": "new"
 },
 "LEU": {
@@ -6371,6 +7294,7 @@
 "n_6m": 1,
 "right_6m": 1,
 "avg_edge_6m_pts": 38.5,
+"halves_agree": null,
 "status": "new"
 }
 },
@@ -6379,7 +7303,14 @@
 "CCJ",
 "LEU"
 ],
-"analysts": []
+"analysts": [],
+"p_luck": 0.5,
+"z": 0.0,
+"hurdle_z": 2.86,
+"graded_in_family": 59,
+"family": "banks",
+"lucky_expected": 29.5,
+"beats_luck": false
 },
 "status": "confirmed",
 "source": "analyst actions on file",
@@ -6414,6 +7345,7 @@
 "n_6m": 2,
 "right_6m": 1,
 "avg_edge_6m_pts": 1.2,
+"halves_agree": null,
 "status": "new",
 "calls_logged": 4,
 "by_kind": {
@@ -6428,6 +7360,7 @@
 "n_6m": 2,
 "right_6m": 1,
 "avg_edge_6m_pts": 1.2,
+"halves_agree": null,
 "status": "new"
 },
 "target change": {
@@ -6447,6 +7380,7 @@
 "n_6m": 1,
 "right_6m": 0,
 "avg_edge_6m_pts": -2.7,
+"halves_agree": null,
 "status": "new"
 },
 "LEU": {
@@ -6460,6 +7394,7 @@
 "n_6m": 1,
 "right_6m": 1,
 "avg_edge_6m_pts": 5.2,
+"halves_agree": null,
 "status": "new"
 }
 },
@@ -6467,7 +7402,14 @@
 "BWXT",
 "LEU"
 ],
-"analysts": []
+"analysts": [],
+"p_luck": 0.75,
+"z": -0.67,
+"hurdle_z": 2.86,
+"graded_in_family": 59,
+"family": "banks",
+"lucky_expected": 44.2,
+"beats_luck": false
 },
 "status": "confirmed",
 "source": "analyst actions on file",
@@ -6500,6 +7442,7 @@
 "n_6m": 1,
 "right_6m": 0,
 "avg_edge_6m_pts": -13.2,
+"halves_agree": null,
 "status": "new",
 "calls_logged": 2,
 "by_kind": {
@@ -6514,6 +7457,7 @@
 "n_6m": 1,
 "right_6m": 0,
 "avg_edge_6m_pts": -13.2,
+"halves_agree": null,
 "status": "new"
 },
 "target change": {
@@ -6533,13 +7477,21 @@
 "n_6m": 1,
 "right_6m": 0,
 "avg_edge_6m_pts": -13.2,
+"halves_agree": null,
 "status": "new"
 }
 },
 "covers": [
 "LEU"
 ],
-"analysts": []
+"analysts": [],
+"p_luck": 0.5,
+"z": 0.0,
+"hurdle_z": 2.86,
+"graded_in_family": 59,
+"family": "banks",
+"lucky_expected": 29.5,
+"beats_luck": false
 },
 "status": "confirmed",
 "source": "analyst actions on file",
@@ -6574,6 +7526,7 @@
 "n_6m": 2,
 "right_6m": 1,
 "avg_edge_6m_pts": 5.1,
+"halves_agree": null,
 "status": "new",
 "calls_logged": 2,
 "by_kind": {
@@ -6588,6 +7541,7 @@
 "n_6m": 2,
 "right_6m": 1,
 "avg_edge_6m_pts": 5.1,
+"halves_agree": null,
 "status": "new"
 }
 },
@@ -6603,6 +7557,7 @@
 "n_6m": 1,
 "right_6m": 0,
 "avg_edge_6m_pts": -4.0,
+"halves_agree": null,
 "status": "new"
 },
 "TLN": {
@@ -6616,6 +7571,7 @@
 "n_6m": 1,
 "right_6m": 1,
 "avg_edge_6m_pts": 14.2,
+"halves_agree": null,
 "status": "new"
 }
 },
@@ -6623,7 +7579,14 @@
 "CEG",
 "TLN"
 ],
-"analysts": []
+"analysts": [],
+"p_luck": 0.25,
+"z": 0.67,
+"hurdle_z": 2.86,
+"graded_in_family": 59,
+"family": "banks",
+"lucky_expected": 14.8,
+"beats_luck": false
 },
 "status": "confirmed",
 "source": "analyst actions on file",
@@ -6656,6 +7619,7 @@
 "n_6m": 1,
 "right_6m": 0,
 "avg_edge_6m_pts": -39.9,
+"halves_agree": null,
 "status": "new",
 "calls_logged": 5,
 "by_kind": {
@@ -6670,6 +7634,7 @@
 "n_6m": 1,
 "right_6m": 0,
 "avg_edge_6m_pts": -39.9,
+"halves_agree": null,
 "status": "new"
 },
 "target change": {
@@ -6680,6 +7645,7 @@
 "after_a_run": 0,
 "first": "2026-07-09",
 "last": "2026-07-09",
+"halves_agree": null,
 "status": "new"
 }
 },
@@ -6695,13 +7661,21 @@
 "n_6m": 1,
 "right_6m": 0,
 "avg_edge_6m_pts": -39.9,
+"halves_agree": null,
 "status": "new"
 }
 },
 "covers": [
 "LEU"
 ],
-"analysts": []
+"analysts": [],
+"p_luck": 0.75,
+"z": -0.67,
+"hurdle_z": 2.86,
+"graded_in_family": 59,
+"family": "banks",
+"lucky_expected": 44.2,
+"beats_luck": false
 },
 "status": "confirmed",
 "source": "analyst actions on file",
@@ -6734,6 +7708,7 @@
 "n_6m": 1,
 "right_6m": 0,
 "avg_edge_6m_pts": -7.5,
+"halves_agree": null,
 "status": "new",
 "calls_logged": 1,
 "by_kind": {
@@ -6748,6 +7723,7 @@
 "n_6m": 1,
 "right_6m": 0,
 "avg_edge_6m_pts": -7.5,
+"halves_agree": null,
 "status": "new"
 }
 },
@@ -6763,13 +7739,21 @@
 "n_6m": 1,
 "right_6m": 0,
 "avg_edge_6m_pts": -7.5,
+"halves_agree": null,
 "status": "new"
 }
 },
 "covers": [
 "CEG"
 ],
-"analysts": []
+"analysts": [],
+"p_luck": 1.0,
+"z": -9.0,
+"hurdle_z": 2.86,
+"graded_in_family": 59,
+"family": "banks",
+"lucky_expected": 59.0,
+"beats_luck": false
 },
 "status": "confirmed",
 "source": "analyst actions on file",
@@ -6842,6 +7826,7 @@
 "after_a_run": 1,
 "first": "2026-06-11",
 "last": "2026-06-11",
+"halves_agree": null,
 "status": "new",
 "calls_logged": 1,
 "by_kind": {
@@ -6853,6 +7838,7 @@
 "after_a_run": 1,
 "first": "2026-06-11",
 "last": "2026-06-11",
+"halves_agree": null,
 "status": "new"
 }
 },
@@ -6865,13 +7851,21 @@
 "after_a_run": 1,
 "first": "2026-06-11",
 "last": "2026-06-11",
+"halves_agree": null,
 "status": "new"
 }
 },
 "covers": [
 "UEC"
 ],
-"analysts": []
+"analysts": [],
+"p_luck": 1.0,
+"z": -9.0,
+"hurdle_z": 2.86,
+"graded_in_family": 59,
+"family": "banks",
+"lucky_expected": 59.0,
+"beats_luck": false
 },
 "status": "confirmed",
 "source": "analyst actions on file",
@@ -6902,6 +7896,7 @@
 "after_a_run": 0,
 "first": "2026-06-16",
 "last": "2026-06-17",
+"halves_agree": null,
 "status": "new",
 "calls_logged": 6,
 "by_kind": {
@@ -6913,6 +7908,7 @@
 "after_a_run": 0,
 "first": "2026-06-16",
 "last": "2026-06-17",
+"halves_agree": null,
 "status": "new"
 },
 "target change": {
@@ -6929,6 +7925,7 @@
 "after_a_run": 0,
 "first": "2026-06-17",
 "last": "2026-06-17",
+"halves_agree": null,
 "status": "new"
 },
 "VST": {
@@ -6939,6 +7936,7 @@
 "after_a_run": 0,
 "first": "2026-06-16",
 "last": "2026-06-16",
+"halves_agree": null,
 "status": "new"
 }
 },
@@ -6946,7 +7944,14 @@
 "CEG",
 "VST"
 ],
-"analysts": []
+"analysts": [],
+"p_luck": 0.25,
+"z": 0.67,
+"hurdle_z": 2.86,
+"graded_in_family": 59,
+"family": "banks",
+"lucky_expected": 14.8,
+"beats_luck": false
 },
 "status": "confirmed",
 "source": "analyst actions on file",
@@ -6976,6 +7981,7 @@
 "after_a_run": 1,
 "first": "2026-06-22",
 "last": "2026-06-22",
+"halves_agree": null,
 "status": "new",
 "calls_logged": 1,
 "by_kind": {
@@ -6987,6 +7993,7 @@
 "after_a_run": 1,
 "first": "2026-06-22",
 "last": "2026-06-22",
+"halves_agree": null,
 "status": "new"
 }
 },
@@ -6999,13 +8006,21 @@
 "after_a_run": 1,
 "first": "2026-06-22",
 "last": "2026-06-22",
+"halves_agree": null,
 "status": "new"
 }
 },
 "covers": [
 "TLN"
 ],
-"analysts": []
+"analysts": [],
+"p_luck": 1.0,
+"z": -9.0,
+"hurdle_z": 2.86,
+"graded_in_family": 59,
+"family": "banks",
+"lucky_expected": 59.0,
+"beats_luck": false
 },
 "status": "confirmed",
 "source": "analyst actions on file",
@@ -7076,6 +8091,7 @@
 "after_a_run": 1,
 "first": "2026-08-18",
 "last": "2026-08-18",
+"halves_agree": null,
 "status": "new",
 "calls_logged": 1,
 "by_kind": {
@@ -7087,6 +8103,7 @@
 "after_a_run": 1,
 "first": "2026-08-18",
 "last": "2026-08-18",
+"halves_agree": null,
 "status": "new"
 }
 },
@@ -7099,13 +8116,21 @@
 "after_a_run": 1,
 "first": "2026-08-18",
 "last": "2026-08-18",
+"halves_agree": null,
 "status": "new"
 }
 },
 "covers": [
 "CEG"
 ],
-"analysts": []
+"analysts": [],
+"p_luck": 0.5,
+"z": 0.0,
+"hurdle_z": 2.86,
+"graded_in_family": 59,
+"family": "banks",
+"lucky_expected": 29.5,
+"beats_luck": false
 },
 "status": "confirmed",
 "source": "analyst actions on file",
@@ -7135,6 +8160,7 @@
 "after_a_run": 0,
 "first": "2026-08-20",
 "last": "2026-08-20",
+"halves_agree": null,
 "status": "new",
 "calls_logged": 1,
 "by_kind": {
@@ -7146,6 +8172,7 @@
 "after_a_run": 0,
 "first": "2026-08-20",
 "last": "2026-08-20",
+"halves_agree": null,
 "status": "new"
 }
 },
@@ -7158,13 +8185,21 @@
 "after_a_run": 0,
 "first": "2026-08-20",
 "last": "2026-08-20",
+"halves_agree": null,
 "status": "new"
 }
 },
 "covers": [
 "VST"
 ],
-"analysts": []
+"analysts": [],
+"p_luck": 1.0,
+"z": -9.0,
+"hurdle_z": 2.86,
+"graded_in_family": 59,
+"family": "banks",
+"lucky_expected": 59.0,
+"beats_luck": false
 },
 "status": "confirmed",
 "source": "analyst actions on file",
@@ -7479,6 +8514,486 @@
 "status": "confirmed",
 "source": "analyst actions on file",
 "analysts": [],
+"follow": "new"
+},
+"hunter:alps-advisors-inc-sub-adviser-to-sprott-": {
+"id": "hunter:alps-advisors-inc-sub-adviser-to-sprott-",
+"name": "ALPS Advisors, Inc. (sub-adviser to Sprott's US uranium ETFs)",
+"news": [
+"ALPS Advisors, Inc. (sub-adviser to Sprott's US uranium ETFs)"
+],
+"symbols": [],
+"graded": true,
+"source": "Hunter",
+"kind": "manager",
+"role": "Sub-adviser to URNM and URNJ: its portfolio managers (Ryan Mischker, Kyle Kleckner) do the day-to-day trading that tracks each index. The adviser is Sprott Asset Management USA, Inc.; the distributor is a sister company, ALPS Distributors, Inc. (both ALPS firms are SS&C units).",
+"tickers": [
+"CCJ",
+"NXE",
+"UEC",
+"DNN",
+"UUUU",
+"LEU"
+],
+"makes_money_from": "a sub-advisory fee paid by Sprott out of the ETFs' fees",
+"forced_moves": "executes creations/redemptions and the index rebalances, so it has no discretion: it buys or sells every holding in proportion to flows, and on rebalance days (URNM's index historically semi-annual, March and September; 2026 schedule not confirmed on the 2026 SAI pages read)",
+"publishes": [
+{
+"where": "Fund documents (prospectus, SAI)",
+"url": "https://api.sprott.com/media/gtkh5alc/etfs-statement-of-additional-information.pdf",
+"rss": null
+},
+{
+"where": "SEC EDGAR, Sprott Funds Trust (CIK 1728683): 485BPOS, 497K, N-PORT",
+"url": "https://www.sec.gov/Archives/edgar/data/1728683/000138713123008328/urnm-497k_070323.htm",
+"rss": null
+}
+],
+"note": "SAI dated Apr 30 2026 (supplement Aug 27 2026): each fund 'is managed by Sprott Asset Management USA, Inc.' and 'sub-advised by ALPS Advisors, Inc.' The holder_match 'ALPS ADVISORS' in memory/players.json sprott-etfs is right: 13F/N-PORT lines under ALPS are these ETFs' holdings, not ALPS's own bets. Index name for 2026 is unclear in the SAI text (2023 prospectus: North Shore Global Uranium Mining Index, calculated by Indxx); req-etf-mechanics should settle it.",
+"status": "confirmed",
+"sources": [
+"https://api.sprott.com/media/gtkh5alc/etfs-statement-of-additional-information.pdf",
+"https://www.sec.gov/Archives/edgar/data/1728683/000138713123008328/urnm-497k_070323.htm"
+],
+"record": {
+"n": 0,
+"status": "new",
+"note": "graded once its calls are logged (claims log; 13F adds and cuts)"
+},
+"follow": "new"
+},
+"hunter:range-nuclear-renaissance-index-etf-nukz": {
+"id": "hunter:range-nuclear-renaissance-index-etf-nukz",
+"name": "Range Nuclear Renaissance Index ETF (NUKZ)",
+"news": [
+"Range Nuclear Renaissance Index ETF (NUKZ)"
+],
+"symbols": [],
+"graded": false,
+"source": "Hunter",
+"kind": "ETF",
+"role": "Nuclear ETF in the Exchange Traded Concepts Trust (adviser Exchange Traded Concepts, LLC; no sub-adviser; PMs Andrew Serowik, Todd Alberico, Gabriel Tan, Brian Cooper since 2023 inception; fee 0.85%), tracking the VettaFi Nuclear Renaissance Index (formerly the Range Nuclear Renaissance Index; calculated by Indxx); 52 companies, Cameco the top weight (8.6%) at Oct 30 2026",
+"tickers": [
+"CCJ",
+"NXE",
+"UEC",
+"DNN",
+"UUUU",
+"LEU",
+"BWXT",
+"CEG",
+"VST",
+"TLN",
+"OKLO",
+"SMR",
+"NNE"
+],
+"makes_money_from": "a fee on the ETF's assets",
+"forced_moves": "index reconstituted and rebalanced semi-annually 'at the end of March and September' (summary prospectus, Mar 30 2026); the VettaFi factsheet says the 3rd Friday of March and September. Treat the 3rd Friday as the effective date until a VettaFi rebalance notice settles it; new names are only added at rebalances, deletions can happen any time",
+"publishes": [
+{
+"where": "VettaFi index page and monthly factsheet",
+"url": "https://www.vettafi.com/indexing/index/nukzx",
+"rss": null
+},
+{
+"where": "Factsheet PDF",
+"url": "https://index-docs.vettafi.com/Factsheets/NUKZX%20Factsheet.pdf",
+"rss": null
+}
+],
+"note": "Adviser confirmed from the SEC 497K summary prospectus dated Mar 30 2026 (CIK 1452937, Exchange Traded Concepts Trust). The 13F filer for its holdings would be Exchange Traded Concepts, LLC, so a 13F line under that name mixes NUKZ with the trust's other ETFs. Index composition in the prospectus is as of Mar 3 2026.",
+"status": "confirmed",
+"sources": [
+"https://www.vettafi.com/indexing/index/nukzx",
+"https://index-docs.vettafi.com/Factsheets/NUKZX%20Factsheet.pdf",
+"https://www.sec.gov/Archives/edgar/data/1452937/000121390026036350/ea0282657-07_497k.htm"
+]
+},
+"hunter:guy-keller": {
+"id": "hunter:guy-keller",
+"name": "Guy Keller",
+"news": [
+"Guy Keller"
+],
+"symbols": [],
+"graded": true,
+"source": "Hunter",
+"kind": "manager",
+"role": "Portfolio Manager, Tribeca Nuclear Energy Opportunities Fund",
+"tickers": [
+"CCJ",
+"NXE",
+"DNN",
+"UEC"
+],
+"makes_money_from": "Tribeca's fees and performance",
+"forced_moves": "none fixed",
+"publishes": [
+{
+"where": "The Assay interviews",
+"url": "https://www.theassay.com/mining-masters-inside-investment-strategies/guy-keller-on-the-global-uranium-crunch-and-the-new-nuclear-investment-wave-tribeca-investment-partners/",
+"rss": null
+}
+],
+"note": "Add to memory/players.json as the Tribeca person to grade (the fund's public voice).",
+"status": "confirmed",
+"sources": [
+"https://www.theassay.com/articles/guy-keller-on-the-global-uranium-crunch-and-the-new-nuclear-investment-wave/"
+],
+"record": {
+"n": 0,
+"status": "new",
+"note": "graded once its calls are logged (claims log; 13F adds and cuts)"
+},
+"follow": "new"
+},
+"hunter:ethan-howland": {
+"id": "hunter:ethan-howland",
+"name": "Ethan Howland",
+"news": [
+"Ethan Howland"
+],
+"symbols": [],
+"graded": true,
+"source": "Hunter",
+"kind": "reporter",
+"role": "Senior Reporter, Utility Dive; covers FERC, Congress and electricity markets (PJM, MISO, large-load interconnection)",
+"tickers": [
+"CEG",
+"VST",
+"TLN"
+],
+"makes_money_from": "salary (Utility Dive, Informa TechTarget)",
+"forced_moves": "covers each FERC open meeting and PJM filing within a day; Nov 2026 stories: 'Grid operators file closely watched large load interconnection reforms at FERC' (Nov 17), 'PJM urged to delay base capacity auction until data centers cut from forecast' (Nov 19), 'Midterms provide clarity on data center development: Vistra CEO' (Nov 24)",
+"publishes": [
+{
+"where": "Utility Dive author page",
+"url": "https://www.utilitydive.com/editors/ehowland/",
+"rss": null
+},
+{
+"where": "X",
+"url": "https://www.twitter.com/ethanhowland27",
+"rss": null
+}
+],
+"note": "Most active byline on our power names' regulatory news (8 stories Nov 16-25 2026 on the author page, 1,295 in all). No author RSS seen; the bot already polls Utility Dive as a feed, so watch for his byline there rather than adding a new source. X handle only through what search engines surface.",
+"status": "confirmed",
+"sources": [
+"https://www.utilitydive.com/editors/ehowland/"
+],
+"record": {
+"n": 0,
+"status": "new",
+"note": "graded once its calls are logged (claims log; 13F adds and cuts)"
+},
+"follow": "new"
+},
+"hunter:jeff-st-john": {
+"id": "hunter:jeff-st-john",
+"name": "Jeff St. John",
+"news": [
+"Jeff St. John"
+],
+"symbols": [],
+"graded": true,
+"source": "Hunter",
+"kind": "reporter",
+"role": "Chief Reporter and Policy Specialist, Canary Media; grid technologies, PJM, virtual power plants, batteries, data-center load",
+"tickers": [
+"CEG",
+"VST",
+"TLN"
+],
+"makes_money_from": "salary (Canary Media, nonprofit newsroom)",
+"forced_moves": "none; Oct 2026 stories include 'Google plans big virtual power plant in energy-strapped PJM grid' (Oct 22) and 'PJM desperately needs grid batteries' (Oct 29)",
+"publishes": [
+{
+"where": "Canary Media author page",
+"url": "https://canarymedia.com/about/people/jeff-st-john/p2",
+"rss": "https://www.canarymedia.com/rss.rss"
+},
+{
+"where": "X",
+"url": "https://www.twitter.com/jeffsaintjohn",
+"rss": null
+},
+{
+"where": "Canary newsletters",
+"url": "https://www.canarymedia.com/subscribe-to-our-newsletters",
+"rss": null
+}
+],
+"note": "The RSS link is site-wide, not his own. He writes more on grid and PJM than on nuclear itself; Canary's nuclear stories (e.g. the Constellation-Google uprates) need a separate byline check. canarymedia.com refused fetches in earlier runs but served this page on Nov 30.",
+"status": "confirmed",
+"sources": [
+"https://canarymedia.com/about/people/jeff-st-john/p2"
+],
+"record": {
+"n": 0,
+"status": "new",
+"note": "graded once its calls are logged (claims log; 13F adds and cuts)"
+},
+"follow": "new"
+},
+"hunter:robinson-meyer": {
+"id": "hunter:robinson-meyer",
+"name": "Robinson Meyer",
+"news": [
+"Robinson Meyer"
+],
+"symbols": [],
+"graded": true,
+"source": "Hunter",
+"kind": "reporter",
+"role": "Founding executive editor, Heatmap News; writes the big policy pieces (byline on 'Trump's Big Nuclear Play Is Here', Jun 23 2026, the DOE loan program of up to $17.5B for up to 10 AP1000s; and 'Exclusive: Local Opposition to Data Centers Explodes in 2026', May 6 2026)",
+"tickers": [
+"CEG",
+"VST",
+"TLN",
+"OKLO",
+"SMR",
+"BWXT"
+],
+"makes_money_from": "salary (Heatmap); also hosts the Shift Key podcast",
+"forced_moves": "none",
+"publishes": [
+{
+"where": "Heatmap author page",
+"url": "https://heatmap.news/u/robinsonmeyer",
+"rss": null
+},
+{
+"where": "Heatmap newsletters",
+"url": "https://heatmap.news/st/newsletter",
+"rss": null
+}
+],
+"note": "Title and podcast are from his public Heatmap profile as known, not re-read this run; bylines and dates were read from the two articles. Heatmap articles are partly paywalled and heatmap.news/am refused automated fetches before, so the newsletter (email) is the practical channel.",
+"status": "confirmed",
+"sources": [
+"https://heatmap.news/daily/trumps-big-nuclear-play-is-here",
+"https://heatmap.news/politics/local-opposition-data-center-cancellations"
+],
+"record": {
+"n": 0,
+"status": "new",
+"note": "graded once its calls are logged (claims log; 13F adds and cuts)"
+},
+"follow": "new"
+},
+"hunter:matthew-zeitlin": {
+"id": "hunter:matthew-zeitlin",
+"name": "Matthew Zeitlin",
+"news": [
+"Matthew Zeitlin"
+],
+"symbols": [],
+"graded": true,
+"source": "Hunter",
+"kind": "reporter",
+"role": "Heatmap News correspondent on energy economics, power prices, PJM and data-center load",
+"tickers": [
+"CEG",
+"VST",
+"TLN",
+"OKLO"
+],
+"makes_money_from": "salary (Heatmap)",
+"forced_moves": "none",
+"publishes": [
+{
+"where": "Heatmap",
+"url": "https://heatmap.news/energy/electricity-price-hub-pjm",
+"rss": null
+}
+],
+"note": "Confirmed on the beat in 2026: 'Electricity Price Increases Hit Different in Virginia' (Apr 1 2026, 08:55 UTC; PJM capacity costs, data-center hub, with Heatmap/MIT Electricity Price Hub data). Also 'The Summer of Load Has Arrived' (Jun 24 2025; PJM/NYISO grid strain). He writes analysis of power prices and PJM rather than scoops, so he matters more for context than for being first. Main channel is Heatmap's email newsletter; no author RSS found.",
+"status": "confirmed",
+"sources": [
+"https://heatmap.news/economy/advanced-nuclear-data-centers",
+"https://heatmap.news/energy/electricity-price-hub-pjm",
+"https://heatmap.news/energy/summer-of-load"
+],
+"record": {
+"n": 0,
+"status": "new",
+"note": "graded once its calls are logged (claims log; 13F adds and cuts)"
+},
+"follow": "new"
+},
+"hunter:will-wade": {
+"id": "hunter:will-wade",
+"name": "Will Wade",
+"news": [
+"Will Wade"
+],
+"symbols": [],
+"graded": true,
+"source": "Hunter",
+"kind": "reporter",
+"role": "Bloomberg News energy reporter (nuclear, power equipment, data-center power)",
+"tickers": [
+"CEG",
+"VST",
+"TLN",
+"OKLO",
+"SMR",
+"NNE",
+"BWXT"
+],
+"makes_money_from": "salary (Bloomberg)",
+"forced_moves": "none",
+"publishes": [
+{
+"where": "Bloomberg author RSS",
+"url": "https://www.bloomberg.com/authors/AQKkcaEIb6M/will-wade",
+"rss": "https://www.bloomberg.com/authors/AQKkcaEIb6M/will-wade.rss"
+},
+{
+"where": "Bloomberg Law author page (syndicated Bloomberg News, newest first)",
+"url": "https://news.bloomberglaw.com/author/will-wade-16950385",
+"rss": null
+}
+],
+"note": "Confirmed still on the beat (recheck Nov 30 2026). The bloomberg.com author RSS is stale (last build May 11 2026), but his Bloomberg Law syndication page lists newer stories: 'US Offers Constellation $5 Billion Financing to Spur Nuclear' (Oct 27 2026, 21:07 UTC; CEG), 'Nuclear Startup Kairos Raises $643 Million for Tennessee Project' (Oct 14 2026), 'US Orders Biggest Grid to Overhaul Flawed Data-Center Plan' (Sep 30 2026; PJM), 'GE Vernova to Pay $9 Billion for Trench Group' (Oct 28), 'Democrats Ride Anger Over Power Bills to Take Georgia Board' (Nov 4 2026). Earlier 2026 bylines: Oklo-Centrus fuel venture talks (Mar 9 2026 15:06 UTC, with Matthew Miller and Dani Burger) and the DOE plutonium-fuel pick of Oklo (May 26 2026 20:23 UTC, with Ari Natter and Emily Forgash). Stories are paywalled; headlines and times only. The RSS may simply be broken, so the Bloomberg Law author page is the better place to see his latest headlines (no feed found).",
+"status": "confirmed",
+"sources": [
+"https://www.bloomberg.com/authors/AQKkcaEIb6M/will-wade.rss",
+"https://news.bloomberglaw.com/author/will-wade-16950385",
+"https://news.bloomberglaw.com/capital-markets/oklo-and-centrus-plan-venture-to-supply-advanced-nuclear-fuel",
+"https://news.bloomberglaw.com/environment-and-energy/altman-backed-nuclear-firm-oklo-rises-on-us-reactor-fuel-program"
+],
+"record": {
+"n": 0,
+"status": "new",
+"note": "graded once its calls are logged (claims log; 13F adds and cuts)"
+},
+"follow": "new"
+},
+"hunter:world-nuclear-news": {
+"id": "hunter:world-nuclear-news",
+"name": "World Nuclear News",
+"news": [
+"World Nuclear News"
+],
+"symbols": [],
+"graded": true,
+"source": "Hunter",
+"kind": "reporter",
+"role": "Trade news service of the World Nuclear Association; no bylines on articles (staff copy)",
+"tickers": [
+"CCJ",
+"NXE",
+"UEC",
+"DNN",
+"UUUU",
+"LEU",
+"BWXT",
+"CEG",
+"VST",
+"TLN",
+"OKLO",
+"SMR",
+"NNE"
+],
+"makes_money_from": "funded by the World Nuclear Association (industry members)",
+"forced_moves": "none; publishes on UK mornings, e.g. 'Centrus, Oklo deal secures fuel for Ohio reactor deployment' at 10:41 on Nov 13 2026 (a day after the company news)",
+"publishes": [
+{
+"where": "Site RSS",
+"url": "https://world-nuclear-news.org/?rss=feed",
+"rss": "https://world-nuclear-news.org/?rss=feed"
+},
+{
+"where": "X",
+"url": "https://x.com/W_Nuclear_News",
+"rss": null
+}
+],
+"note": "WNN has no named reporters to follow, so the outlet itself is the player. It is already our second-biggest intel outlet (54 items since Nov 17). It is usually a day behind company releases, so it confirms news rather than breaking it.",
+"status": "confirmed",
+"sources": [
+"https://www.world-nuclear-news.org/articles/centrus-oklo-deal-secures-fuel-for-ohio-reactor-deployment"
+],
+"record": {
+"n": 0,
+"status": "new",
+"note": "graded once its calls are logged (claims log; 13F adds and cuts)"
+},
+"follow": "new"
+},
+"hunter:kavya-balaraman": {
+"id": "hunter:kavya-balaraman",
+"name": "Kavya Balaraman",
+"news": [
+"Kavya Balaraman"
+],
+"symbols": [],
+"graded": true,
+"source": "Hunter",
+"kind": "reporter",
+"role": "Reuters energy reporter (US power markets, PJM, data-center power deals)",
+"tickers": [
+"VST",
+"CEG",
+"TLN"
+],
+"makes_money_from": "salary (Reuters)",
+"forced_moves": "none",
+"publishes": [
+{
+"where": "Reuters (syndicated copies carry the 'Reporting by' line)",
+"url": "https://www.stockopedia.com/share-prices/vistra-NYQ:VST/news/pjm-plan-could-accelerate-data-center-power-deals-analysts-say-019e6a0c-b7f1-7d9f-954f-56c673de3f13/",
+"rss": null
+}
+],
+"note": "Byline on Reuters' 'PJM plan could accelerate data center power deals, analysts say' (Feb 13 2026 13:52, time zone not shown), with Sumit Saha; edited by Nathan Crooks and Saumyadeb Chakrabarty. Reuters bylines aren't indexed by the search engines available here, so how often this reporter is first on our stocks is not measured; the byline-capture idea in log.md (Nov 30 01:19) would measure it.",
+"status": "confirmed",
+"sources": [
+"https://www.stockopedia.com/share-prices/vistra-NYQ:VST/news/pjm-plan-could-accelerate-data-center-power-deals-analysts-say-019e6a0c-b7f1-7d9f-954f-56c673de3f13/"
+],
+"record": {
+"n": 0,
+"status": "new",
+"note": "graded once its calls are logged (claims log; 13F adds and cuts)"
+},
+"follow": "new"
+},
+"hunter:laila-kearney": {
+"id": "hunter:laila-kearney",
+"name": "Laila Kearney",
+"news": [
+"Laila Kearney"
+],
+"symbols": [],
+"graded": true,
+"source": "Hunter",
+"kind": "reporter",
+"role": "Reuters US power and utilities reporter (Constellation, co-location, FERC)",
+"tickers": [
+"CEG",
+"TLN",
+"VST"
+],
+"makes_money_from": "salary (Reuters)",
+"forced_moves": "none",
+"publishes": [
+{
+"where": "Reuters (syndicated copies)",
+"url": "https://www.thestar.com.my/tech/tech-news/2025/05/06/constellation-refocusing-on-grid-connected-ai-data-center-power-projects",
+"rss": null
+}
+],
+"note": "Reporting by Laila Kearney on 'Constellation refocusing on grid-connected AI data center power projects' (May 6 2025, 15:04 UTC from the page's +08:00 time) and 'Constellation seeks data centers at power plants despite regulatory setback' (after FERC rejected the Talen-Amazon co-location expansion; CEG fell about 10% that Monday; page shows no date). No 2026 byline found, so not confirmed as current.",
+"status": "not confirmed",
+"hunter_note": "Reporting by Laila Kearney on 'Constellation refocusing on grid-connected AI data center power projects' (May 6 2025, 15:04 UTC from the page's +08:00 time) and 'Constellation seeks data centers at power plants despite regulatory setback' (after FERC rejected the Talen-Amazon co-location expansion; CEG fell about 10% that Monday; page shows no date). No 2026 byline found, so not confirmed as current.",
+"record": {
+"n": 0,
+"status": "new",
+"note": "graded once its calls are logged (claims log; 13F adds and cuts)"
+},
 "follow": "new"
 }
 }
