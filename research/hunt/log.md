@@ -244,3 +244,36 @@ One entry per run, newest at the bottom: time, item id and kind, what was found 
   - The terms of free third-party transcript sites (fool.com and others that searches surface), and whether any allow automated reading.
   - The cameco.com and investors.bwxt.com terms.
   - Then close the request.
+
+## 2026-11-30 07:27 ET: req-legal-sources (request, priority 4): which player-data sources allow automated reading. Run 2, FINISHED
+
+- I picked it because the 06:26 run left it part-done and named it next. No priority-5 work is open. At priority 4, a request goes before the two unanswered moves.
+- **Transcripts, all 13 names now covered.** Only 4 companies post call transcripts on their own sites:
+  - **CCJ:** Cameco posts its own PDFs.
+  - **BWXT:** posts FactSet CallStreet PDFs.
+  - **UUUU (new):** Energy Fuels posts Cision-prepared "FINAL TRANSCRIPT" PDFs on filecache.investorroom.com (FY2025 call Feb 27 2026; Q1 2026 call May 7 2026, 11:00 ET).
+  - **SMR (new):** NuScale posts S&P Global Market Intelligence PDFs on nuscalepower.com (2024 and 2026 files; Q2 2026 call Aug 5 2026). Each carries S&P's copyright and a no-reproduce, no-distribute notice.
+  - **DNN:** only one-off special-call transcripts (the 2018 Wheeler River PFS call). Its quarterly calls are webcast-only.
+  - **NXE, UEC, LEU, CEG, VST, TLN, OKLO, NNE:** none post transcripts, only webcast replays. The CEG "static-files" PDF that looked like a transcript is the Feb 24 2026 8-K press release.
+- **Terms:**
+  - **cameco.com:** content is for "personal, non-commercial use only", and copying, redistribution or publication needs Cameco's written consent. There is no clause on bots or AI. So the bot may read it for its own analysis but must never republish it. CCJ is now terms_ok true (internal only).
+  - **BWXT:** no terms page found, only the privacy notice. FactSet's copyright is the limit.
+  - **NuScale:** the S&P notice is the limit. Keep quotes and summaries in the repo, not the full text.
+  - **Energy Fuels:** its legal page was found, but the fetch was refused, so it's still unread. Treat it as internal reading only.
+- **Third-party transcript sites: no.**
+  - stockanalysis.com (terms updated Sept 18 2026) bans "bots, scripts, scrapers, browser automations or any other automated or programmatic methods". The only exception is for crawlers that follow robots.txt. It also bans republishing in full and bans using its data "to train AI or machine learning models".
+  - fool.com: the index page has no clauses, and the operative "Fool Rules" page timed out on approval, so it's treated as unknown, which means no.
+  - Seeking Alpha and GuruFocus are paywalled, and getting around a paywall is off-limits.
+  - So the only clean way to get full text for all 13 is a paid licensed feed (needs Faudel's OK; I didn't check prices).
+- I wrote 5 new sources.json entries (UUUU, SMR, DNN, the 8 with no transcripts, and third-party sites) and updated the CCJ and BWXT entries.
+- Sources: https://filecache.investorroom.com/mr5ircnw_energyfuels/1458/Energy-Fuels-Inc.-Q1-2026-Conference-Call%20May-7-2026.pdf, https://www.nuscalepower.com/hubfs/Website/Investors/2026/SMR-2Q26-Transcript.pdf?hsLang=en, https://nuscalepower.com/-/media/nuscale/pdf/investors/2024/smr-3q24-transcripts.pdf, https://www.denisonmines.com/site/assets/files/5657/2018-09-23_wheeler_river_pfs_conference_call_final.pdf, https://investors.constellationenergy.com/static-files/1072eff8-8b24-4063-9f5d-f0f354cf559e, https://ir.talenenergy.com/events/event-details/talen-energy-corporation-q2-2026-earnings-call, https://www.cameco.com/terms-of-use, https://stockanalysis.com/terms-of-use, https://www.fool.com/legal/terms-and-conditions
+- Not read:
+  - https://www.fool.com/legal/terms-and-conditions/fool-rules/ (approval timeout).
+  - https://energyfuels.com/legal/ and energyfuels.com/llms.txt (fetch refused).
+- VERDICT for the whole request:
+  - House PTRs, LDA (lda.gov) and USAspending: plug in (free, allowed).
+  - Senate eFD: needs Faudel's OK (statutory click-through).
+  - SEDI: no (CSA DDS is the paid route).
+  - Transcripts: read the 4 company-posted ones (CCJ, BWXT, UUUU, SMR) for internal use only. The other 9 have no free, allowed route, so use press releases, 8-K/6-K slides and news write-ups of the calls.
+- Still open, not blocking: read the Energy Fuels legal page on the VM; have the VM check the House ZIP index file. Request req-legal-sources is closed.
+- Next run: the two priority-4 unanswered moves (CCJ -7.9% Oct 30 is older, then VST +10.6% Nov 6), or the priority-4 requests req-reddit-test and req-truth-social-official. Requests come first at equal priority, so next is req-truth-social-official or req-reddit-test (both untouched; truth-social was added later, so reddit-test first).

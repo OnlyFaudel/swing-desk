@@ -405,7 +405,7 @@
   },
   {
    "topic": "AI scare days (NVIDIA -6%+): is buying the power names a real pattern or AI-era luck?",
-   "answer": "Checked 2026-11-25 against past hype booms with the same setup (leader crashes, buy its picks-and-shovels names at the close, 10 sessions, vs the S&P after costs, compared with any day in that boom). AI 2024-26 (NVIDIA -6% -> CEG/VST/TLN): +8.6% vs a normal +1.3%, up 9 of 11 times (edge +7.4%, t 3.3). Dot-com 1998-2002 (Cisco -6% -> network/chip suppliers): edge +0.2% (36 scares). EVs 2019-23 (Tesla -6% -> lithium/battery/charging): -0.5% (34). Crypto 2017-22 (bitcoin -10% -> miners): -3.5% (11). So the pattern is NOT a general law of hype cycles; it has only worked for the AI-power names, possibly because power has real contracted demand while the others were pure sentiment, or because 11 events can be luck. Treat an AI scare day as a good, not guaranteed, setup for the power names: normal size, never oversized. It stays in the practice book (ai_scare) and today (Nov 25, NVIDIA about -8%) is a live test.",
+   "answer": "Checked 2026-11-25 against past hype booms with the same setup (leader crashes, buy its picks-and-shovels names at the close, 10 sessions, vs the S&P after costs, compared with any day in that boom). AI 2024-26 (NVIDIA -6% -> CEG/VST/TLN): +8.6% vs a normal +1.3%, up 9 of 11 times (edge +7.4%, t 3.3). Dot-com 1998-2002 (Cisco -6% -> network/chip suppliers): edge +0.2% (36 scares). EVs 2019-23 (Tesla -6% -> lithium/battery/charging): -0.5% (34). Crypto 2017-22 (bitcoin -10% -> miners): -3.5% (11). So the pattern is NOT a general law of hype cycles; it has only worked for the AI-power names, possibly because power has real contracted demand while the others were pure sentiment, or because 11 events can be luck. Treat an AI scare day as a good, not guaranteed, setup for the power names: normal size, never oversized. It stays in the practice book (ai_scare) and today (Nov 25, NVIDIA about -8%) is a live test. Live out-of-sample check (Creator, 2026-11-30): NVDA -9.3% on Nov 5 2026 -> CEG/VST/TLN +11.6% vs SPY over the next 10 sessions (a win); NVDA -14.0% on Nov 20 and -5.9% on Nov 24 are still open (Nov 20 -> Nov 27: -0.7% vs SPY after 4 sessions).",
    "roles": [
     "pm",
     "risk",
@@ -1836,6 +1836,61 @@
     "NRG"
    ],
    "source": "research/round93_reactor_outage_owner.py (yfinance prices, NRC power status, run 2026-11-30)"
+  },
+  {
+   "topic": "Jensen Huang's Nvidia exit (Nov 12 2026) and return (Nov 23 2026): what it did to our stocks, and how tightly our names now move with AI chips",
+   "answer": "Timeline (CBS News timeline Nov 23; Nvidia 8-Ks Nov 11 and Nov 22; Fortune Nov 27): Nov 8 (Sun) Huang emailed staff admitting an extramarital affair and the board opened an independent investigation after reports he was the target of a foreign intelligence effort (Alice Huang / Megaspeed, alleged China links; allegations, not findings). Nov 12 (Thu) the board announced his resignation effective immediately; CFO Colette Kress became interim CEO; on the Nov 17 earnings call chair Harvey Jones said the board did not intend to reinstate him. Nov 22-23 the board unanimously reinstated him after 'input from senior levels of the United States government' (Trump said he gave a personal assurance). The board's investigation is still open (no end date); it created a national-security committee and is hiring a chief compliance officer. What our names did (daily close-to-close %, Yahoo): Nov 12: NVDA -4.3, miners CCJ -3.4 UEC -5.9 NXE -5.4 DNN -4.6, LEU -7.4, OKLO -5.5, SMR -7.8, but power held up (CEG +2.8, VST +0.8, TLN +2.1). Nov 20 (AI selloff peak): NVDA -14.0, SMH -10.6, SPY -3.6; our names -5% to -12% (SMR -11.8, UUUU -9.5, LEU -9.2, NNE -8.7, UEC -8.0). Nov 23 (reinstatement day): NVDA +31.5, SMH +15.0, SPY +4.7; CCJ +6.0, UEC +10.2, UUUU +5.2, TLN +9.6, VST +7.5, CEG +6.0, LEU +6.6, OKLO +4.6 (Northern Miner had CCJ +7.4%, UUUU +11% intraday). Nov 11 close -> Nov 27 close: NVDA -13.4, SMH -13.2, SPY -4.1, URNM -12.1, CCJ -13.9, UEC -17.3, UUUU -17.6, LEU -23.8, OKLO -19.4, SMR -33.5, NNE -17.7, CEG -13.2, VST -8.1, TLN -5.0, BWXT -7.0. How tight the tie is (round94_ai_tether.py, daily returns vs the SMH chip fund, Yahoo 2008-2026): correlation in 2026 = miners +0.59 (highest since 2011), fuel/reactor names (LEU, BWXT, OKLO, SMR, NNE) +0.64 (highest on record; was 0.0-0.4 in 2013-2024), power (CEG, VST, TLN) +0.55 (2025 +0.69). Beta to SMH in 2026: miners 0.8, fuel/reactor 1.0, power 0.6. On days SMH fell 1.5%+ in 2026 the miners fell 88% of the time, fuel/reactor 90%, power 83% (58 such days). Red Cloud analyst David Talbot (Northern Miner, Nov 23): 'Uranium stocks used to trade on uranium. Now they trade with AI'; his 88% claim for URNM checks out roughly: URNM fell on 79% of 76 SMH -1.5% days since Jul 2025 vs 50% of all days. Caveat: miners were already 0.4-0.6 correlated with chips in 2008-2012 (risk-on/off), so a high tie is not new for them; it is new for the reactor/fuel names. Whether chip down days can be traded is a separate, rejected test (see the round 94 rejected fact).",
+   "source": "https://www.cbsnews.com/news/jensen-huang-nvidia-resignation-scandal-timeline/ ; https://fortune.com/2026/11/27/nvidia-jensen-huang-succession-test-board-failed-andrea-petrone/ ; https://www.northernminer.com/news/uranium-stocks-rally-as-huang-returns-to-nvidia/1003898133/ ; https://www.sec.gov/Archives/edgar/data/0001045810/000104581026000090/nov23pressrelease.htm ; research/round94_ai_tether.py, research/round94_ai_tether.json",
+   "verdict": "Our nuclear names now move with Nvidia and the chip stocks more tightly than ever (2026: down on ~9 of 10 big chip down days, record tie for the reactor/fuel names), so news about AI leaders, including their people, moves our stocks as much as nuclear news does; size and correlation limits should treat our book plus any AI-chip holding as one bet.",
+   "status": "context",
+   "expires": "2027-03-31",
+   "tickers": [
+    "CCJ",
+    "NXE",
+    "UEC",
+    "DNN",
+    "UUUU",
+    "URG",
+    "LEU",
+    "BWXT",
+    "OKLO",
+    "SMR",
+    "NNE",
+    "CEG",
+    "VST",
+    "TLN",
+    "URNM",
+    "URA",
+    "NVDA",
+    "SMH"
+   ]
+  },
+  {
+   "topic": "Trading our names off chip/AI down days (SMH or NVIDIA down 1.5%+ or 3%+): buy the group at the close, split by whether it fell with AI or held up (Creator round 94, tested 2026-11-30)",
+   "answer": "Test (research/round94_ai_tether.py, Yahoo daily 2008-2026): signal = SMH or NVDA close-to-close <= -1.5% or <= -3% (known at the close, no look-ahead); buy the equal-weight group (miners CCJ/UEC/DNN/UUUU/NXE/URG; fuel/reactor LEU/BWXT/OKLO/SMR/NNE; power CEG/VST/TLN) at that close; hold 1/5/10/20 sessions vs SPY minus 0.2%; splits: all, group fell at least half as much as the leader ('fell with AI'), group up on the day ('held up'); eras 2008-18 vs 2019-26; one observation per day, t on non-overlapping windows vs the any-day base. 36 variants (2 leaders x 2 thresholds x 3 groups x 3 splits, each at 4 horizons). Result: nothing holds in both eras with the same sign. Miners after SMH -1.5%: next day -0.66% vs base (t -4.9) in 2008-18 but -0.04% in 2019-26; 20 sessions -0.05% vs +1.20% (t 0.2). Best-looking recent cell, miners that fell with an SMH -3% day, 20 sessions: +4.75% edge in 2019-26 (t 0.9) but +0.33% in 2008-18. Fuel/reactor names after AI down days lag in both eras at 10-20 sessions (-0.7% to -2.1%, t under 1.6). Power names: +0.4% to +1.9% at 20 sessions, t under 1.6. Independent re-check (per-stock, clustered by date, raw returns instead of the group index, SMH -3%): 5 sessions -1.92% vs base -0.16% (t -1.4) in 2008-18, +0.60% vs +0.31% (t 0.4) in 2019-26; 20 sessions t 0.3 and 0.6. Not run in the whole-account simulator because nothing passed the standalone test. This does NOT touch the separate practice-book rule ai_scare (NVIDIA -6% or worse -> power names 10 sessions), which its first live case passed: NVDA -9.3% on Nov 5 2026 -> CEG/VST/TLN +11.6% vs SPY over the next 10 sessions; the Nov 20 (-14.0%) and Nov 24 (-5.9%) cases are still open.",
+   "source": "research/round94_ai_tether.py ; research/round94_ai_tether.json",
+   "verdict": "Ordinary chip/AI down days (1.5-3%) give no reliable buy or avoid signal for our miners, reactor/fuel or power names in both 2008-18 and 2019-26, so don't build a rule on them; only the separate NVIDIA -6% practice rule stays.",
+   "status": "rejected",
+   "tickers": [
+    "CCJ",
+    "NXE",
+    "UEC",
+    "DNN",
+    "UUUU",
+    "URG",
+    "LEU",
+    "BWXT",
+    "OKLO",
+    "SMR",
+    "NNE",
+    "CEG",
+    "VST",
+    "TLN",
+    "URNM",
+    "URA",
+    "NVDA",
+    "SMH"
+   ]
   }
  ],
  "format": "Each fact: topic, answer (full evidence), verdict (one line), status (live | practice | rejected | context | event | ops), tickers, roles, optional expires (YYYY-MM-DD). factbook.py sends each agent the full answer only for the few facts relevant to what it is looking at, one line for the rest, and the rejected ideas as a do-not-propose list."
