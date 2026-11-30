@@ -55,3 +55,24 @@ One entry per run: time, what was picked up (and from which log), what was found
 - Still open: after 19 baskets no sector passes; worth asking Faudel whether "same machine, new sector" is still the
   goal before more baskets (steel, lithium alone, airlines, casinos untested). Live-desk idea: a group-level crash rule
   (URNM / core basket) vs the stock-level rules in the account simulator. Faudel's call on the slot swap still pending.
+
+## 2026-11-30 ~06:30 UTC (run 4, live-desk follow-up)
+- Owner questions: none open (no research_queue item has "from": "owner"). Pattern Lab ledger still absent, pattern queue empty.
+- Picked: research_queue "Mistakes review fix" (Nov 27: a hard basket-below-10-day-average gate on EVERY setup, incl. panic and
+  Thanksgiving; adopt if return per trade is equal/better and the worst drop smaller) plus the Questioner's Nov 28 code-path /
+  replay items. Chosen over the radar's earnings-drift question and blind spots because it would change every buy the desk makes.
+- Did: code read (run.py sync_state/arm/panic_check/sharp_drop_check/holiday_trades, broker.py); research/round86_basket_gate.py
+  (round64 simulator unchanged + GATE/GATEN/GMULT/SPLIT); fresh round64_data.py download; live settings incl. panic x0.75.
+  17 account runs (gate all / half size / per rule / without panic+fear; 5, 10, 20-day averages) + every trade split by gate state.
+- Found: the gate only guards level buys today; panic, sharp-drop, Thanksgiving and broker.py skip it. Basket is below its 10-day
+  average on 49% of days and 196/253 panic trades fire then (+2.6% / +3.1% a trade in 2008-18 / 2019-26). Gate on every rule:
+  24.8%/yr -> 19.3%/yr, worst drop -39.1% -> -41.2%; panic-only gate 20.5%, worst -42.5%. Only the 20-day gate without panic and
+  fear trims the worst drop (-33.5%) but costs 1.9 pts/yr and loses 3 of 4 sub-periods (and was picked from 3 lengths).
+  Thanksgiving-only gate: +0.2 pts/yr from 9 events (noise). Nov 20 (-14.4% vs avg) and Nov 24 (-7.5%) buys would both have been blocked.
+- Verdict: REJECTED (desk fact answers the Mistakes-review question); ops fact answers the Questioner's broker.py/replay question.
+- Still open: Engineer's live dry-run (seasonal signal on a falling-basket day -> zero orders) needs the bot; no explicit
+  entry-to-stop minimum exists for level fills (only the 0.75% price-to-stop check), untested because practice-book trades
+  aren't in the repo; the Questioner's half-size replay of the 9,844 practice-book trades also needs that file (DATA REQUEST: commit
+  the practice-book trade list, or run that replay on the VM). Next candidates: radar's earnings-beat drift question for CEG/VST/TLN
+  and the four "cause not found" blind spots (LEU/VST Nov 6, BWXT group Nov 4, CCJ Oct 30: likely earnings days); red team's
+  AMD+SMR+NNE 25% cap test.
