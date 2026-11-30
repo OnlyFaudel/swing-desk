@@ -37,6 +37,11 @@ HUNTED = os.path.join(ROOT, "memory", "hunted_events.json")  # past examples the
 
 def _events():
     ev = desk_memory.events() + _load(ARCHIVE, []) + _load(PRICE, []) + _load(HISTORY, []) + _load(PEOPLE, []) + _load(HUNTED, [])
+    try:  # SEC Form 4: open-market buys, sales outside a pre-set plan, planned sales (insiders.py)
+        import insiders
+        ev += insiders.events()
+    except Exception as e:
+        print("insider events", e)
     one = {}
     for e in ev:  # the same kind of event on the same stock and day counts once
         one.setdefault((e["ticker"], e["date"], e["type"]), e)

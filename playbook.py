@@ -67,6 +67,10 @@ CARDS = {
                         r"\b13D\b|\b13G\b|(takes|discloses|reports|acquires|builds|raises|boosts|cuts) (an? )?\d+(\.\d+)?% stake|"
                         r"stake (of|to) \d+(\.\d+)?%|activist|beneficial owner", None),
     "coverage_after_offering": ("New analyst coverage after a share offering", (), None, None),
+    # SEC Form 4 (insiders.py): the pre-set plan flag splits sales the insider timed from sales set up months before
+    "insider_sale_no_plan": ("Insider sales outside a pre-set plan (the insider chose the moment)", ("insider_sale_no_plan",), None, None),
+    "insider_sale_planned": ("Insider sales under a pre-set 10b5-1 plan", ("insider_sale_planned",), None, None),
+    "insider_open_market_buy": ("Insider open-market buys (SEC Form 4)", ("insider_open_market_buy",), None, None),
 }
 
 
@@ -355,8 +359,10 @@ def thin_to_hunt(cards=None, max_items=6):
     import hunt
     cards = cards or load()
     n = 0
+    self_filling = {"insider_sale_no_plan", "insider_sale_planned", "insider_open_market_buy", "coverage_after_offering"}  # data backfills fill these
     for cid, c in sorted(cards.items(), key=lambda kv: kv[1]["examples_total"]):
-        if not c.get("thin") or n >= max_items or (c.get("kind") == "calendar" and cid not in ("sprott_purchase", "agency_day", "political_day")):
+        if (not c.get("thin") or n >= max_items or cid in self_filling
+                or (c.get("kind") == "calendar" and cid not in ("sprott_purchase", "agency_day", "political_day"))):
             continue
         if c.get("kind") == "calendar":
             hunt.add("thin_card", cid, f"Thin calendar card: {c['name']} ({c['examples_total']} dated days)",

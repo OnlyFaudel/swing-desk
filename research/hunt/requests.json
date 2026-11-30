@@ -64,6 +64,14 @@
    "added": "2026-11-29 22:20",
    "title": "Past dates for the calendar cards (FERC, PJM, Russell, ETF rebalances, Sprott buying, political days)",
    "detail": "The bot builds calendar cards from dates (mechanics.py). Rules give it the 13F deadlines, quarter ends, third Fridays, DOE's year end and big-tech results days. It needs sourced past dates since 2016 for the rest: FERC open meetings; PJM base residual auction result days; Russell reconstitution days (and the first December one under the semi-annual schedule, if confirmed); URA, URNM and NLR index rebalance days; the Sprott Physical Uranium Trust's buying periods (from its news releases: dates and pounds); election nights, inaugurations and Texas/Pennsylvania legislative session starts. One research/hunt/calendar.json entry per date with source and confirmed: true. Upcoming dates for the next 12 months too."
+  },
+  {
+   "id": "req-yahoo-gaps",
+   "priority": 4,
+   "status": "open",
+   "added": "2026-11-29 22:35",
+   "title": "Official, free sources for what still comes from Yahoo",
+   "detail": "Faudel wants the bot off Yahoo (switch after a clean side-by-side week). Prices, option chains, analyst actions (Alpaca's Benzinga news), U.S. insider trades (SEC Form 4) and holders (SEC 13F) are already moved. For each item below, find an official free source whose terms allow automated reading, and how to read it (API, bulk file, RSS); write sources.json entries with terms_ok and plug_in: (1) short interest for NYSE- and Nasdaq-listed stocks, twice a month (FINRA's equity short interest files? the exchanges' own?); (2) daily closes of the Nikkei 225, KOSPI, Hang Seng and S&P/ASX 200 (the pre-open nowcast uses them; index providers or exchanges); (3) Henry Hub natural gas and WTI oil daily prices (EIA's API, which needs the free key Faudel hasn't added yet, or FRED); (4) the 10-year Treasury yield (Treasury's daily par yield curve file); (5) a dollar index (the Fed's H.10 broad dollar via FRED or the Fed's own download); (6) upcoming earnings dates for our 13 companies (their IR pages or the wire releases that announce the date; say which publish first); (7) Canadian insider trades for CCJ, NXE, DNN (SEDI) if req-legal-sources hasn't covered it."
   }
  ]
 }
