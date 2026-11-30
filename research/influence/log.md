@@ -60,3 +60,38 @@ Dec 3 PUC vote (59399) and Dec 10 ERCOT reports have not happened yet; next run 
   Circuit Talen ISA appeal is still pending (CourtListener). PJM's own filing PDF returned "page not found" here.
 - Next run: thread 3 (political money and lobbying: Senate LDA, OpenFEC). First check: Dec 3 PUC vote on 59399 (update the
   fact), Dec 10 ERCOT audit reports, Dec 15 PJM auction, Dec 17 FERC agenda, and whether DOE/Centrus announced the lease.
+
+## 2026-11-30 ~UTC midday, thread 3 (political money and lobbying)
+Dec 3 PUC vote, Dec 10 ERCOT reports, Dec 15 PJM auction, Dec 17 FERC meeting: all still ahead (today is Nov 30). No DOE/Centrus
+lease news found.
+- The dated item THIS WEEK: the House takes up the Senate-passed BAAJA permitting bill (Senate 62-33 Nov 19; vehicle H.R. 2347).
+  Rules Committee Nov 30 4 pm and floor Dec 1-3 (secondary sources: DebateUS, Heatmap/Politico Pro). Johnson tries suspension
+  (two-thirds, needs ~71 Dems), fallback a rule; New Dems lean yes, Progressive Caucus and Huffman no, Jeffries uncommitted;
+  TD Cowen odds 75%. Failure -> Capito/Whitehouse want it on the Dec 11 funding bill; after Jan 3 it starts over.
+- The structural change: Democrats take both chambers Jan 3 2027. Likely chairs: Pallone (House E&C; called for a national AI
+  data-center moratorium Jun 2026, softened to "guardrails"), Huffman (Natural Resources), DeLauro (Approps); Senate Whitehouse
+  (EPW/NRC; "hostile takeover" of NRC by DOE, pulled support for Wright's renomination 2025), Heinrich (ENR; data-center demand
+  agenda, GAO probe of federal mining finance), Murray (Approps), Wyden (Finance), Reed (Armed Services). Ratepayer Protection Act
+  (data centers pay grid costs) passed the House 417-3 Sep 16; expect a tougher 2027 version.
+- Money: Constellation lobbies ~$2.4M/quarter (Q3 2026: fuel/enrichment bills, NRC hearings, ARC Act, data-center ratepayer
+  bills, RTO design, tariffs). Cameco tripled to $180k in Q3 2026 and added Section 232 tariffs + DOE uranium stockpile = the
+  uranium import-remedy fight is live. Centrus vs Urenco both lobby HALEU money and Russian-ban waivers. Uranium Producers of
+  America pushes the miners' side. Small: Oklo $50k, LTBR $52.5k (ADVANCE Act amendment), Vistra $50k (fights are in Austin).
+  CEG's employee PAC: $910k given Jan 2025-Oct 2026, ~77% Republican (Guthrie, Jason Smith, LaHood...): the industry's access
+  was built around the majority that leaves Jan 3.
+- Test research/round91_congress_votes.py: 14 congressional floor votes/bill texts 2018-26 + 4 chamber-flip elections, basket vs
+  SPY, one obs per event, entry at first close after the news, 0.2% cost. Raw 20-session drift looks good (fuel +9.9%, power +6.6%,
+  t 2.2/2.9) but it is overlapping 2025 OBBBA windows; one event per bill: fuel +2.7% vs +3.3% 2019-26 baseline, power +3.1% vs
+  +1.8% (final vote per bill power +7.7%, n 6, t 2.1). Only one 2008-18 event, so no cross-era check. Senate BAAJA pass itself:
+  fuel -4.7%, power -2.4%. Chamber flips: day-after fuel -1.0%, power -2.1%, no follow-through. Verdict: context, nothing queued.
+- Written: 3 desk facts (BAAJA House vote = event to 2027-01-05; new Congress chairs = event to 2027-03-31; lobbying/PAC = context),
+  10 map entities, 4 upcoming decisions (Dec 1 BAAJA, Jan 3 new Congress, Jan 20 Q4 LDA reports, Jan 31 FEC year-end).
+- DATA REQUESTS FOR THE VM (direct API calls were refused here): (1) Senate LDA API lda.senate.gov/api/v1/filings/ for clients
+  Constellation, Vistra, Talen, NRG, Cameco, Centrus, Oklo, NuScale, BWXT, Energy Fuels, Uranium Energy, NEI, Data Center
+  Coalition, 2019-2026: quarterly amounts + issue codes + bill numbers, into research/influence/lda_filings.csv; (2) OpenFEC
+  schedule_b for CEPAC C00793711, NEI PAC C00239848 and the Vistra/NRG/BWXT/Talen corporate PACs (find ids via /committees/?q=),
+  2025-26 recipients, to see post-election shifts toward Pallone/Whitehouse/Heinrich/Murray; (3) congress.gov API: actions on
+  H.R. 2347 (BAAJA) Dec 1-11 and the status of PN786 (LaCerte FERC full term) - returned to the President on Jan 3 if unconfirmed?
+- Next run: thread 4 (ownership and boards: 13D/13G changes, activists, interlocking boards, proxy comp targets). First check:
+  did the House pass BAAJA (update the BAAJA fact; if it failed, is it on the Dec 11 CR?), Dec 3 PUC vote on 59399, Dec 10 ERCOT
+  reports, and whether Cameco's Q4 LDA filing (due Jan 20) keeps Section 232 on its list.
