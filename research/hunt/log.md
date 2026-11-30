@@ -518,3 +518,32 @@ One entry per run, newest at the bottom: time, item id and kind, what was found 
   3. **After each call:** add the transcript links. Use "transcript_url" for HTML; for PDFs use "transcript_url" only once the PDF fix above has shipped.
   4. Open ir.tesla.com for a deck or transcript, and retry the terms pages only if a search result gives a fetchable copy.
   Until about Dec 2, the next run should take req-claims-log.
+
+## 2026-11-30 18:35 ET: req-claims-log (request, priority 3): log the players' public claims and grade them when due. Run 1, part-done
+
+- Picked it because no priority-5 or -4 work is open (req-x-retest waits until Dec 14), req-conference-calendar waits until about Dec 14, req-bigtech-transcripts waits for Oracle's date notice (about Dec 2), and the 17:45 run named this one next.
+- **Started research/hunt/claims.json: 10 claims ("for": "req-claims-log").** Each has a link, a short paraphrase, a direction, a due date where the speaker gave a horizon, outcome null, and a "note" with interim facts. The interim facts are not outcomes.
+  - **In the 8-week window (Oct 5 - Nov 30), 3 claims:**
+    - Ciampaglia, Nov 4 (Sprott Inc. Q3 call): supply deficit until the early 2030s. Due 2032-12-31.
+    - Ciampaglia, Nov 4 (same call): investors used the uranium-stock weakness to add to positions. A statement; check against URNM flows.
+    - Sprott Asset Management (Paul Wong), Oct 28: the miners' fall is "a liquidity shock, not a broken thesis". A statement with no horizon.
+  - **Older than the window, but logged because they come due this month (Dec 31):**
+    - Ciampaglia, Sep 10 (WNS video): the rest of 2026 "much more constructive"; $90 spot is attractive.
+    - Ciampaglia, Sep 10: SPUT will get "another spurt of capital raising". Interim: SPUT sat at about a 15-20% discount to NAV through Oct-Nov, so it could not raise money. Baseline: 81.70M lb held at Sep 30.
+    - Per Jander, Mar 28: prices higher as 2026 goes on (spot about $85 then).
+    - Sprott/Jacob White, Sep 24: seasonal pickup in term contracting after the Symposium.
+  - **Also logged, but with no horizon given, so they can't be graded on a date:** Ciampaglia, Sep 28 (podcast ep. 100), that prices go "only higher from here", and that the U.S. government will step up buying, perhaps with a floor price for U.S.-origin pounds (matters for UEC and UUUU).
+  - **One claim is already past due but not graded:** Jacob White, Aug 18, "contracting momentum expected to improve in September". No September or Q3 2026 term volume was found, so the outcome stays null rather than guessed.
+  - **Prices for grading at Dec 31:**
+    - TradeTech spot: $90.02 on Nov 20; $89 in Thanksgiving week.
+    - TradeTech long-term: $99 on Nov 17, a nominal record (mid-term $95).
+    - Sprott, as of Oct 31: spot $92.74 and long-term $97; the VettaFi uranium miners index -10.4% in October and -21.5% YTD.
+- **No in-window claims found** for Guy Keller (Tribeca; latest dated interview Oct 2025), Arthur Hyde/Segra, Yellow Cake (its Oct 27 RNS body didn't load on the LSE page), UxC or TradeTech (price prints only, no forecasts), or the ex-NRC chairs Macfarlane and Jaczko. The bank analysts were left out as the request says.
+- Sources: https://www.fool.com/earnings/call-transcripts/2026/11/04/sprott-sii-q3-2026-earnings-call-transcript/, https://sprott.com/uranium-watch/uranium-miners-a-liquidity-shock-not-a-broken-thesis/, https://www.kitco.com/opinion/2026-10-30/uranium-miners-liquidity-shock-not-broken-thesis, https://sprott.com/insights/world-nuclear-symposium-2026-capital-returns-to-uranium/, https://sprott.com/uranium-watch/sprott-sprott-radio-podcast-wns-2026-and-the-new-buyer/, https://sprott.com/insights/uranium-market-update-why-stability-may-signal-strength/, https://sprott.com/uranium-watch/record-term-prices-mark-a-new-phase-for-uranium/, https://sprott.com/uranium-watch/on-the-cusp-of-a-new-contracting-cycle/, https://sprott.com/uranium-watch/critical-materials-mining-monthly-october-2026/, https://fnarena.com/2026/12/01/uranium-week-ai-sell-off-ignores-future-deficit/, https://discoveryalert.com/analysis/uranium-market-outlook-term-price-november-2026/, https://sprott.com/media/ttzpepac/sprott-physical-uranium-trust-investor-presentation.pdf, https://www.sec.gov/Archives/edgar/data/0001009001/000119312526439858/d106072dex991.htm, https://www.theassay.com/articles/guy-keller-on-the-global-uranium-crunch-and-the-new-nuclear-investment-wave/
+- Not read: the body of Yellow Cake's Oct 27 2026 RNS (the LSE page showed only its gate); the middle of Energy Fuels' Q3 10-Q; the mining.com "Sprott CEO" article (paywall, likely late 2024).
+- No rule variants were tested (no trials).
+- Still open for run 2:
+  1. Yellow Cake's Oct 27 operating update, through a mirror such as Investegate if a search shows it.
+  2. Sprott's November/December uranium report and any new Ciampaglia or Jander talks.
+  3. **About Jan 2-10:** grade the four claims due Dec 31 (spot and long-term at year-end, SPUT pounds bought and money raised from Sep 10 to Dec 31, and UxC's Q4 term volume), plus the Aug 18 September-contracting claim.
+  This request stays open as a standing job. The next run can take a priority-3 queue item (unanswered-3a4a5a14ff or a thin card) instead.
