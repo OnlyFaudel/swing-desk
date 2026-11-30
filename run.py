@@ -3039,6 +3039,15 @@ def intel_tick(st, today, force=False):
             st["flags"][f"insiders_up:{today}"] = True
             subprocess.Popen(["nice", "-n", "15", sys.executable, "insiders.py", "update"], cwd=ROOT, start_new_session=True,
                              stdout=open("/tmp/insiders.log", "a"), stderr=subprocess.STDOUT)
+        if now.time() >= dt.time(18, 20) and not st["flags"].get(f"trialbox:{today}"):  # researchers' tests join the trial ledger
+            st["flags"][f"trialbox:{today}"] = True
+            try:
+                import trialbox
+                got_ = trialbox.apply_inbox()
+                if got_:
+                    print("trial ledger: added", ", ".join(f"{g['family']} +{g['n']}" for g in got_), flush=True)
+            except Exception as e_:
+                print("trialbox", e_)
         launch_records(st, now, today)  # public records (records.py), each weekday evening; older House reports at night
         post_records(st)
         try:
