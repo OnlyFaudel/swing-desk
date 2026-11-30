@@ -243,6 +243,8 @@ def run(st, tickers, apewisdom=None):
         for t, r in apewisdom.items():
             if t in pulse and isinstance(r, dict):
                 pulse[t]["reddit_mentions"] = {"rank": r.get("rank"), "mentions_24h": r.get("mentions_24h"), "prev_24h": r.get("mentions_prev_24h")}
+        if isinstance(apewisdom.get("_by_forum"), dict):
+            _save_forums(apewisdom, universe, now)
     # each stock against its own normal: StockTwits messages per hour vs the median of the last ~3 weeks of passes
     spikes = []
     for t, p in pulse.items():
@@ -282,6 +284,26 @@ def _trim_follow(S, keep=60):
         if len(f) > keep:
             best = sorted(f.items(), key=lambda kv: -(kv[1]["eng"] + 5 * kv[1]["posts"]))[:keep]
             S["follow"][src] = dict(best)
+
+
+def _save_forums(ape, universe, now):
+    """Hourly: ApeWisdom's mention counts for every stock we follow, on all its lists and on WallStreetBets and 4chan
+    separately, for the Reddit/4chan re-test (Hunter, Nov 30 2026: 're-test around 2027-01-25, when 8 weeks of the bot's
+    own history exist'). A stock missing from a list had no mentions there (0)."""
+    os.makedirs(DIR, exist_ok=True)
+    path = os.path.join(DIR, "apewisdom-" + dt.date.today().strftime("%Y-%m") + ".csv")
+    new = not os.path.exists(path)
+    lists = {"all-stocks": {k: v for k, v in ape.items() if not k.startswith("_")}, **ape["_by_forum"]}
+    with open(path, "a") as fh:
+        if new:
+            fh.write("ts,ticker,list,rank,mentions_24h,mentions_prev_24h,upvotes\n")
+        for name, rows in lists.items():
+            if not isinstance(rows, dict) or "error" in rows:
+                continue
+            for t in universe:
+                r = rows.get(t) or {}
+                fh.write(",".join(str(x if x is not None else "") for x in (now, t, name, r.get("rank"), r.get("mentions_24h") or 0,
+                                                                           r.get("mentions_prev_24h"), r.get("upvotes"))) + "\n")
 
 
 def _save(pulse, now):
