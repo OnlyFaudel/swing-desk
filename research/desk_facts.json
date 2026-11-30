@@ -1535,6 +1535,41 @@
     "questioner"
    ],
    "expires": "2027-02-17"
+  },
+  {
+   "topic": "Natural-gas moves as a trading signal for the power stocks (VST, CEG, TLN, NRG, PEG): does a gas rally lift the nuclear/merchant generators a few days later? (Explorer round 85, 2026-11-30)",
+   "answer": "Idea: gas plants set the marginal power price in PJM and ERCOT, so a gas rally should raise what nuclear and other merchant generators earn per MWh; if the market prices that slowly, a gas move today predicts power-stock returns over the next 5-20 sessions. Test (research/round85_gas_power.py, yfinance daily 2008-2026): gas signal = UNG (continuous) and, as an independent check, NG=F front month with roll jumps removed; power group = NRG, PEG, EXC (to Jan 2022, before the Constellation spin), VST (Oct 2016+), CEG (Feb 2022+), TLN (Jul 2023+), averaged per day (clustered), buy the close after the signal, hold 5/10/20 sessions, non-overlapping, 0.2% costs, vs SPY and vs XLU; signals = gas 1/5/20-day change in its top or bottom 5%/10% of the prior 2 years (no look-ahead). 144 variants; hurdle t 3.15. RESULT: nothing passes. Best t 2.12 (UNG 5-day top-5%, hold 5, vs XLU: 2019-26 +1.05%/trade, n 52) but 2008-18 +0.13% (t 0.46); only 2 of 144 agree in both eras at t>=1 and neither reaches t 1.7. The uranium miners (CCJ, DNN, UEC), which have no reason to care about gas, did BETTER after the same gas-rally days in 2019-26 (+1.19% average vs +0.74% for the power group), so the recent 'edge' is a general risk-on day, not gas economics. Gas-drop days: no lag effect either (best t -1.26). Monthly-sampled gas 20-day change vs next-20-day power excess: corr +0.01 (2008-18), -0.06 (2019-26). Same-day link has faded: yearly correlation of the power group's excess-over-XLU with UNG was 0.10-0.27 in 2008-2017, 0.06-0.16 in 2019-2024, -0.01 in 2025 and -0.06 in 2026 (data-center contracts now drive these stocks, not fuel). Live example: NG=F rose from $2.86 (Nov 2) to $3.46 (Nov 30) while VST fell $134.61 -> $123.87 and CEG $256.86 -> $251.72 (TLN rose for its own reasons). Cold-snap episodes (5 storms 2021-2026) also give no consistent direction: Uri Feb 2021 VST +6.5% during then -22.2% the next 10 sessions (its ~$1.6B storm loss); Elliott Dec 2022 CEG/VST -2% then -4%; Jan 2024 cold VST/CEG +11-13% the next 10 sessions; Jan 2025 PJM record peak CEG +10.2% during then -10.8%; Fern Jan 2026 mixed (VST +3.5%, CEG -2.2%, TLN -2.4%).",
+   "verdict": "Gas price moves don't predict the power stocks (144 variants, no era-stable result, the same days lift uranium miners more); don't buy or sell VST/CEG/TLN/NRG on gas rallies, drops or cold-snap headlines.",
+   "status": "rejected",
+   "tickers": [
+    "VST",
+    "CEG",
+    "TLN",
+    "NRG",
+    "PEG"
+   ]
+  },
+  {
+   "topic": "Fuel and power market calendar, winter 2026-27: gas forecasts, EIA dates, PJM winter peak, uranium month-end prices (Explorer, read 2026-11-30)",
+   "answer": "GAS: EIA's Nov 10 2026 Short-Term Energy Outlook put Henry Hub at $2.87/MMBtu for Nov-Mar (16% below its October forecast, 36% below last winter), $3.37 for 2026 and $2.88 for 2027 (cut 8.8%); it assumes a warmer-than-normal northern winter (NOAA) and says severe Jan-Feb cold could spike prices. Futures disagree: NG=F front month closed $3.46 on Nov 30 (Dec contract was $3.22 on Nov 11; $2.86 on Nov 2). Storage 3,801 Bcf on Oct 30, 1.4% above the 5-year average; LNG feedgas record 20.3 Bcf/d on Nov 7 (AGA, Nov 12). NEXT STEO: Dec 8 2026, then Jan 12 2027, Feb 9, Mar 9 (EIA release schedule). EIA weekly storage report: Thursdays 10:30 ET (holiday weeks shift). POWER: PJM's Nov 5 winter outlook forecasts a ~147,500 MW peak (+~3,200 MW exports), which would be a new winter record (old: 143,700 MW on Jan 22 2025); it studied up to 152,200 MW and says Elliott-scale outages (~46,000 MW) could cause outages; demand response was called 15 times in 2025-26 vs 8 in the prior 8 years; tight zones BGE, Pepco, Dominion. Reminder from history: big cold snaps move VST/CEG/TLN/NRG in no consistent direction (see the round-85 gas fact); the one clear damage case was a generator failing during the storm (VST after Uri, -22% in 10 sessions). URANIUM: TradeTech's long-term price indicator hit $99.00/lb on Oct 31 2026, the highest since 1996 (prior four month-ends $97); next reading Nov 30 2026. Cameco's Q3 realized price was $65.78/lb. Spot, conversion and SWU prices are subscriber-only at UxC (weekly spot free with a delay up to 72 hours); none were read this run.",
+   "verdict": "Dated context only: EIA's next outlook is Dec 8 and the winter-peak risk is in PJM, but neither gas nor weather has predicted our power stocks, so treat these dates as headline noise unless a generator reports storm losses.",
+   "status": "event",
+   "tickers": [
+    "VST",
+    "CEG",
+    "TLN",
+    "NRG",
+    "LEU",
+    "CCJ"
+   ],
+   "roles": [
+    "macro",
+    "risk",
+    "strategist",
+    "researcher",
+    "pm"
+   ],
+   "expires": "2027-01-13"
   }
  ],
  "format": "Each fact: topic, answer (full evidence), verdict (one line), status (live | practice | rejected | context | event | ops), tickers, roles, optional expires (YYYY-MM-DD). factbook.py sends each agent the full answer only for the few facts relevant to what it is looking at, one line for the rest, and the rejected ideas as a do-not-propose list."
