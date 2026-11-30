@@ -86,3 +86,31 @@ Rotation: 1 insiders/holders -> 2 government/regulators -> 3 people -> 4 idea la
 - New idea for later: raises CLUSTER near sector tops (May and Sep 2026). Test "3+ equity raises across the speculative names within
   10 sessions -> sector basket next 20/40 sessions" once the VM's offerings.csv exists (same script, extra few lines).
 - Next run: thread 5 (data scout) unless the VM has committed round78_funding_window.json, in which case finish thread 4 first.
+
+## 2026-11-30 ~01:00 UTC, thread 5 (data scout)
+- Owner questions: none open (no "from": "owner" items in research_queue). round78_funding_window.json not on main yet, so
+  thread 4's funding-window verdict still waits on the VM.
+- Inventory: compared candidate feeds with what the code already reads (EDGAR/EFTS, Federal Register, NRC status + yearly
+  archives, FINRA short data, EIA-930/ERCOT/CourtListener/PJM behind keys, GDELT, Google News, Sprott, congress.gov, Alpaca).
+- New and worth wiring: (1) Wikipedia page views (Wikimedia Analytics API, no key, CC0, daily per article since 2015-07) =
+  public attention gauge; (2) Kalshi market data (no login; markets, candlesticks, historical) = crowd odds on our federal
+  events. Context or redundant: SEC fails-to-deliver (short-interest family already rejected), USAspending awards (fact
+  checks), Census HS 2844 uranium imports by country (now needs a free Census key), EIA nuclear-outage routes (same data as
+  reactors.py). Still no feed: SEDI (Canadian insiders for CCJ/NXE/DNN) is a separate CSA system with no bulk/API.
+- Kalshi now (Nov 30): new US reactor license before 2027 = 2-3% Yes (~$0.9M traded); nuclear data center on a military base
+  before 2030 ~60% (thin); permitting-reform market unreadable (page says finalized, aggregator 42%). Event fact added.
+- Wrote research/round83_wiki_attention.py: download (VM) resolves Wikipedia titles for 16 tickers + 5 sector pages and
+  pulls daily views; test = (a) spikes >=3x 60-day median -> 5/20-session vs SPY, split rise/fall day; (b) the live
+  sharp-drop entry split "hot" (>=2x in the 5 UTC days before) vs quiet, live exits, trades averaged per day; (c) sector
+  attention >=2x -> nuclear basket. No look-ahead: UTC day D only used from the first session after D. Selftest on synthetic
+  views passes (plumbing only). Era 1 is 2015-07..2018 (no per-article data earlier), so a pass is at best practice-book.
+- Facts: feed inventory (ops, expires 2027-06-30), Kalshi nuclear odds (event, expires 2027-01-02). No rule; no variants run on
+  real data (3 families queued).
+- DATA REQUESTS FOR THE VM: (a) `SCR=/tmp/r83 python3 research/round83_wiki_attention.py download && python3
+  research/round83_wiki_attention.py test`, commit research/round83_wiki_attention.json; (b) still pending:
+  round78_funding_window.py download+test; (c) optional: a free Census API key (CENSUS_API_KEY) for monthly HS 284420
+  enriched-uranium imports by country; (d) optional: Kalshi /markets for series KXREACTOR, KXDATACENTER, KXPERMIT into
+  memory/intel daily (no key) so agents see the odds.
+- Next run: thread 1 (insiders/holders) with the Q3 2026 13F data set if the SEC has posted it (filings Sep-Nov 2026), plus
+  any December Form 4 buys; but first, if round83 or round78 JSON is on main, turn it into verdicts (and run
+  round64_darwin_sweep.py with a hot/quiet filter if the sharp-drop split holds in both eras).
