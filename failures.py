@@ -55,8 +55,10 @@ def log(kind, expected, happened, why="", tickers=(), tags=(), key=None, day=Non
     if any(x["id"] == fid for x in d["items"][-CAP:]):
         return False
     day = str(day or dt.date.today())
+    import secrets_guard  # error texts can carry a request URL with a key in it
     d["items"].append({"id": fid, "at": dt.datetime.now().strftime("%Y-%m-%d %H:%M"), "day": day, "kind": kind,
-                       "expected": str(expected)[:300], "happened": str(happened)[:300], "why": str(why)[:300],
+                       "expected": secrets_guard.scrub(str(expected))[:300], "happened": secrets_guard.scrub(str(happened))[:300],
+                       "why": secrets_guard.scrub(str(why))[:300],
                        "tickers": [t for t in tickers if t][:8], "tags": [t for t in tags if t][:8],
                        "cond": conditions.tag(day), "ref": ref or {}})
     d["counts"][kind] = d["counts"].get(kind, 0) + 1

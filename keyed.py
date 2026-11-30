@@ -33,6 +33,55 @@ def _health(st, name, ok, err="", items=None):
                **({"items": items} if items is not None else {})}
 
 
+def _eia_kind(e):
+    """Why EIA failed: 'key' (refused: revoked or wrong key), 'limit' (over its request limit), 'network' (no answer)."""
+    import re
+    code = getattr(e, "code", None)
+    txt = re.sub(r"api_key=[^&\s'\"]*", "", f"{type(e).__name__} {e}", flags=re.I).upper()  # the request URL isn't a reason
+    if code in (401, 403) or re.search(r"API_KEY_(INVALID|MISSING|DISABLED|UNAUTHORI[SZ]ED)|INVALID.{0,20}KEY", txt):
+        return "key"
+    if code == 429 or "OVER_RATE_LIMIT" in txt or ("RATE" in txt and "LIMIT" in txt) or "TOO MANY REQUESTS" in txt:
+        return "limit"
+    if isinstance(e, ratekeeper.Cooling):
+        return "cooling"
+    return "network"
+
+
+def _eia_result(st, ok, e=None):
+    """The EIA key's track record (st["eia_key"]): reset on success, counted on failure (Faudel, Nov 30: "If the EIA
+    key ever starts failing or hits its limit, alert me so I can swap it")."""
+    import secrets_guard
+    k = st.setdefault("eia_key", {"fails": 0})
+    now = dt.datetime.now().strftime("%Y-%m-%d %H:%M")
+    if ok:
+        k.update(fails=0, ok_at=now, kind="", error="", since="")
+        return
+    kind = _eia_kind(e)
+    if kind == "cooling":  # waiting after an earlier refusal: same reason as that one
+        kind = k.get("kind") or "network"
+    k.update(fails=k.get("fails", 0) + 1, kind=kind, at=now, error=secrets_guard.scrub(f"{type(e).__name__}: {e}")[:160])
+    if not k.get("since"):
+        k["since"] = now
+
+
+def eia_alert(st):
+    """(key, title, text) when the EIA key needs Faudel: refused or over its limit at once; no answer for 4+ checks in
+    a row (about 4 hours) as well. None while it works."""
+    k = st.get("eia_key") or {}
+    if not k.get("fails") or not os.environ.get("EIA_API_KEY"):
+        return None
+    swap = "Grid data and gas/oil prices stop until it works again: get a new key at eia.gov/opendata and add it with deploy/add-key.sh EIA_API_KEY."
+    if k.get("kind") == "key":
+        return ("eia_key", "EIA key refused", f"EIA turned the key down since {k.get('since')} ({k.get('error')}). {swap}")
+    if k.get("kind") == "limit":
+        return ("eia_limit", "EIA key hit its limit", f"EIA says the key is over its request limit since {k.get('since')}. "
+                f"It usually resets within an hour; if this alert comes back, someone else may be using the key. {swap}")
+    if k.get("fails", 0) >= 4:
+        return ("eia_down", "EIA not answering", f"{k['fails']} EIA checks in a row failed since {k.get('since')} ({k.get('error')}). "
+                f"If EIA's site is up, the key may be the problem. {swap}")
+    return None
+
+
 def missing():
     names = {"EIA": ["EIA_API_KEY"], "ERCOT": ["ERCOT_USERNAME", "ERCOT_PASSWORD", "ERCOT_SUBSCRIPTION_KEY"],
              "CourtListener": ["COURTLISTENER_TOKEN"], "PJM": ["PJM_API_KEY"]}
@@ -45,7 +94,10 @@ def _eia(route, params):
     q = [("api_key", key), ("frequency", "hourly"), ("data[0]", "value"), ("sort[0][column]", "period"),
          ("sort[0][direction]", "desc"), ("length", "5000")] + params
     raw = ratekeeper.fetch(f"https://api.eia.gov/v2/{route}/data/?" + urllib.parse.urlencode(q), UA, timeout=30)
-    return (json.loads(raw).get("response") or {}).get("data") or []
+    d = json.loads(raw)
+    if d.get("error"):  # EIA answers some refusals (bad key, over the limit) with an error body
+        raise RuntimeError(f"EIA error: {str(d.get('error'))[:200]}")
+    return (d.get("response") or {}).get("data") or []
 
 
 def eia(st):
@@ -85,9 +137,11 @@ def eia(st):
         os.makedirs(os.path.dirname(GRID), exist_ok=True)
         json.dump(prev, open(GRID, "w"), indent=1)
         _health(st, "EIA", bool(out), "" if out else "no rows", len(rows) + len(nuc))
+        _eia_result(st, True)
         return out
     except Exception as e:
         _health(st, "EIA", False, f"{type(e).__name__}: {e}")
+        _eia_result(st, False, e)
         return None
 
 
@@ -122,7 +176,10 @@ def _eia_daily(route, series, start, offset=0):
     q = [("api_key", os.environ.get("EIA_API_KEY")), ("frequency", "daily"), ("data[0]", "value"), ("facets[series][]", series),
          ("sort[0][column]", "period"), ("sort[0][direction]", "asc"), ("start", start), ("offset", offset), ("length", 5000)]
     raw = ratekeeper.fetch(f"https://api.eia.gov/v2/{route}/data/?" + urllib.parse.urlencode(q), UA, timeout=40)
-    resp = json.loads(raw).get("response") or {}
+    d = json.loads(raw)
+    if d.get("error"):
+        raise RuntimeError(f"EIA error: {str(d.get('error'))[:200]}")
+    resp = d.get("response") or {}
     return resp.get("data") or [], int(resp.get("total") or 0)
 
 
@@ -235,7 +292,7 @@ def eia_prices(st, every_hours=6, force=False):
         doc = json.load(open(_prices_path()))
     except Exception:
         doc = {"series": {}}
-    got, errors = {}, []
+    got, errors, last_err = {}, [], None
     for sid, (route, name, unit) in EIA_PRICES.items():
         have = doc["series"].get(sid) or {}
         start = str(dt.date.fromisoformat(max(have)) - dt.timedelta(days=21)) if have else "1986-01-01"
@@ -253,7 +310,9 @@ def eia_prices(st, every_hours=6, force=False):
                 if not rows or offset >= total or offset > 60000:
                     break
         except Exception as e:
-            errors.append(f"{sid}: {type(e).__name__} {str(e)[:100]}")
+            import secrets_guard
+            errors.append(secrets_guard.scrub(f"{sid}: {type(e).__name__} {str(e)[:100]}"))
+            last_err = e
         if have:
             doc["series"][sid] = have
         got[sid] = n
@@ -265,6 +324,10 @@ def eia_prices(st, every_hours=6, force=False):
     os.makedirs(os.path.dirname(PRICES_SUMMARY), exist_ok=True)
     json.dump(summ, open(PRICES_SUMMARY, "w"), indent=1)
     ok = all(doc["series"].get(c1) and doc["series"].get(c2) for c1, c2, _ in EVENT_SERIES.values())
+    if last_err is not None and not any(got.values()):
+        _eia_result(st, False, last_err)
+    elif any(got.values()):
+        _eia_result(st, True)
     _health(st, "EIA prices", ok, "; ".join(errors) if errors else ("" if ok else "no rows for gas or oil"), sum(got.values()))
     return {"rows": got, "errors": errors, "ok": ok, "latest": {k: v.get("date") for k, v in summ.get("series", {}).items()}}
 
