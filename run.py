@@ -2734,6 +2734,50 @@ def post_records(st):
         return 0
 
 
+def eia_switch(st, now):
+    """Once, after hours, when the EIA key works (Faudel, Nov 30 2026: "switch gas and oil to EIA's official prices"): read
+    EIA's whole daily price history, rebuild the macro events with it (price_events.py) and tell the team what changed.
+    Retried hourly until EIA answers."""
+    if not os.environ.get("EIA_API_KEY") or st["flags"].get("eia_switch_done"):
+        return None
+    if not (now.weekday() >= 5 or now.time() >= dt.time(16, 30) or now.time() < dt.time(7, 0)):
+        return None
+    if time.time() - st["flags"].get("eia_switch_t", 0) < 3600:
+        return None
+    st["flags"]["eia_switch_t"] = time.time()
+    import keyed
+    try:
+        old = [e for e in json.load(open(price_events.PATH)) if e.get("ticker") == "_basket" and e.get("type", "").startswith(("macro_gas_", "macro_oil_"))]
+    except Exception:
+        old = []
+    r = keyed.eia_prices(st, force=True)
+    if not r or not r.get("ok"):
+        print("eia switch: not yet", (r or {}).get("errors"))
+        return "waiting"
+    price_events.build(list(T))
+    try:
+        import yfshim as yf
+        px = yf.download(list(T), start="2006-01-01", auto_adjust=True, progress=False)["Close"]
+        px["_basket"] = (px[list(T)].pct_change().mean(axis=1).fillna(0) + 1).cumprod()
+        desk_memory.fill(px, price_events.PATH)
+    except Exception as e:
+        print("eia switch fill", e)
+    new = [e for e in json.load(open(price_events.PATH)) if e.get("ticker") == "_basket" and e.get("type", "").startswith(("macro_gas_", "macro_oil_"))]
+    st["flags"]["eia_switch_done"] = str(now.date())
+    count = lambda ev, k, src=None: sum(1 for e in ev if e["type"].startswith(f"macro_{k}_") and (src is None or e.get("source") == src))
+    same = lambda k: len({(e["date"], e["type"]) for e in old if e["type"].startswith(f"macro_{k}_")}
+                         & {(e["date"], e["type"]) for e in new if e["type"].startswith(f"macro_{k}_")})
+    pc = keyed.prices_context() or {}
+    lat = "; ".join(f"{k} {v}" for k, v in pc.items() if k != "source" and ("Henry Hub" in k or "WTI crude oil spot" in k))
+    feed.post("macro", "Gas and oil now come from EIA's official daily prices (the NYMEX front months, without the jumps on "
+              f"contract expiry days). Rebuilt the macro event history: {count(new, 'gas', 'EIA (official)')} big gas days and "
+              f"{count(new, 'oil', 'EIA (official)')} big oil days since 2007 from EIA (Yahoo's futures had {count(old, 'gas')} and "
+              f"{count(old, 'oil')}; {same('gas')} and {same('oil')} are the same days). EIA posts these prices about once a week, "
+              "so the days it hasn't posted yet come from UNG and USO on Alpaca until it catches up." + (f" Latest: {lat}." if lat else ""),
+              [], kind="learn")
+    return "done"
+
+
 def intel_tick(st, today, force=False):
     """Every ~30 min: local + official news by place, tagged by rules. Once a day: every reactor's power level."""
     cfg = CFG.get("intel", {})
@@ -2970,6 +3014,10 @@ def intel_tick(st, today, force=False):
                              stdout=open("/tmp/insiders.log", "a"), stderr=subprocess.STDOUT)
         launch_records(st, now, today)  # public records (records.py), each weekday evening; older House reports at night
         post_records(st)
+        try:
+            eia_switch(st, now)  # gas and oil to EIA's official prices, once the key answers (after hours)
+        except Exception as e_:
+            print("eia switch", e_)
         # Asia as it trades (signals.py): the Asia ETFs in Alpaca's overnight session, hourly from 8:30 PM to 4 AM on
         # weeknights (Sunday included); a big move is posted once a night (information only, like the nowcast)
         if ((now.time() >= dt.time(20, 30) or now.time() < dt.time(4, 0)) and (now.weekday() < 4 or now.weekday() == 6 or (now.weekday() == 4 and now.time() < dt.time(4, 0)))
@@ -4331,12 +4379,15 @@ def social_listen(st, today, now):
         return
     names = sorted(set(T) | set(social.NAMES))
     rd = None
+    forums = time.time() - S.get("ape_forums_at", 0) >= 3300  # hourly: WallStreetBets and 4chan on their own too (social.py log)
     try:
-        rd = intel.reddit(names)
+        rd = intel.reddit(names, forums=forums)
     except Exception:
         pass
     S = social.run(st, list(T), apewisdom=rd if isinstance(rd, dict) and "error" not in rd else None)
     S["last_run"] = time.time()
+    if forums:
+        S["ape_forums_at"] = time.time()
     posted = S.setdefault("posted", {})
     for d in [d for d in posted if d != str(today)]:
         posted.pop(d)
