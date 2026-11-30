@@ -35,12 +35,19 @@ BACKFILL_VERSION = 2  # Nov 29 first run stopped after one page per stock (and n
 VERBS = {"upgrades": "up", "upgraded": "up", "downgrades": "down", "downgraded": "down", "maintains": "main", "keeps": "main",
          "reiterates": "reit", "reaffirms": "reit", "initiates coverage on": "init", "initiates coverage of": "init",
          "initiates": "init", "starts": "init", "assumes": "init", "reinstates": "init", "resumes": "init",
-         "raises": "main", "boosts": "main", "lifts": "main", "lowers": "main", "cuts": "main", "trims": "main", "slashes": "main"}
+         "raises": "main", "boosts": "main", "lifts": "main", "lowers": "main", "cuts": "main", "trims": "main", "slashes": "main",
+         "begins coverage on": "init", "begins coverage of": "init", "starts coverage on": "init", "initiated at": "init"}
 _V = "|".join(sorted((re.escape(v.title()) for v in VERBS), key=len, reverse=True)).replace(r"\ ", " ")
-HEAD = re.compile(r"^(?P<firm>[A-Z][\w.&'/ -]{1,48}?) (?P<verb>" + _V + r")\b(?P<rest>.*)$")
+HEAD = re.compile(r"^(?P<firm>[A-Z][\w.&'/ -]{1,48}?) (?P<verb>" + _V + r")\b(?P<rest>.*)$", re.I)
+# rating sites that score stocks by formula, not analysts with a view: never graded as analysts
+NOT_ANALYSTS = re.compile(r"Wall Street Zen|Zacks|StockNews|Weiss Ratings|MarketBeat|TipRanks|Seeking Alpha Quant|ValuEngine|"
+                          r"Validea|GuruFocus|Morningstar Quant", re.I)
+# MarketBeat style: 'Cameco (NYSE:CCJ) Price Target Raised to $90.00 at Scotiabank'
+MB_PT = re.compile(r"Price Target (?P<dir>Raised|Lowered|Cut|Increased|Boosted|Trimmed|Reduced|Lifted)(?: by [^$]{1,30})? to \$(?P<pt>[\d,]+(?:\.\d+)?)"
+                   r".{0,40}? (?:at|by) (?:analysts? (?:at|from) )?(?P<firm>[A-Z][\w.&' -]{1,45}?)\s*$", re.I)
 RATING = r"(?P<to>(?:Strong |Speculative |Sector |Market |Peer |Long-Term )?(?:Buy|Sell|Hold|Neutral|Outperform(?:er)?|Underperform(?:er)?|Overweight|Underweight|Equal[- ]Weight|Market Perform|Sector Perform|Peer Perform|Sector Weight|In-Line|Perform|Accumulate|Reduce|Positive|Negative|Mixed|Top Pick|Add))"
-PT = re.compile(r"(?:Price Target (?:on .{1,40}? )?(?:to|of|at) \$(?P<a>[\d,]+(?:\.\d+)?))|(?:\$(?P<b>[\d,]+(?:\.\d+)?) (?:Price )?Target)", re.I)
-PT_DIR = re.compile(r"\b(Raises|Boosts|Lifts|Increases|Ups|Lowers|Cuts|Trims|Slashes|Reduces|Maintains|Keeps)\b[^,]*?Price Target", re.I)
+PT = re.compile(r"(?:(?:Price Target|PT) (?:on .{1,40}? )?(?:to|of|at) \$(?P<a>[\d,]+(?:\.\d+)?))|(?:\$(?P<b>[\d,]+(?:\.\d+)?) (?:Price )?(?:Target|PT))", re.I)
+PT_DIR = re.compile(r"\b(Raises|Boosts|Lifts|Increases|Ups|Lowers|Cuts|Trims|Slashes|Reduces|Maintains|Keeps)\b[^,]*?(?:Price Target|\bPT\b)", re.I)
 ROUNDUP = re.compile(r"Analysts? .{0,20}(Boost|Raise|Lift|Increase|Revise|Cut|Lower|Slash|Trim|Adjust)", re.I)
 BODY = re.compile(r"(?P<firm>(?:[A-Z][\w&'.-]*|of)(?: (?:[A-Z][\w&'.-]*|of|&)){0,4}) analyst (?P<who>[A-Z][\w.'-]+(?: [A-Z][\w.'-]+){1,3}) (?P<verb>maintained|upgraded|downgraded|reiterated|initiated|assumed|resumed)"
                   r"[^.]{0,120}?(?P<to>Buy|Sell|Hold|Neutral|Outperform|Underperform|Overweight|Underweight|Equal-Weight|Market Perform|Sector Perform|Peer Perform|Sector Outperform|Speculative Buy)"
@@ -64,9 +71,35 @@ def _et_day(when):
     return str(t.date() + dt.timedelta(days=1)) if (t.hour, t.minute) >= (16, 0) else str(t.date())
 
 
+def _firm_only(text):
+    """'BofA on Texas risk' -> 'BofA'; 'Analysts at Canaccord Genuity' -> 'Canaccord Genuity' (a known firm's name if one
+    starts the text, else the words up to the first lower-case word)."""
+    t = re.sub(r"^(?:analysts?|analyst)\s+(?:at|from)\s+", "", str(text or "").strip(), flags=re.I)
+    try:
+        import players
+        best = ""
+        for canon, alts in players.FIRMS.items():
+            for a in [canon] + alts:
+                if t.lower().startswith(a.lower()) and len(a) > len(best) and (len(t) == len(a) or not t[len(a)].isalnum()):
+                    best = a
+        if best:
+            return t[:len(best)]
+    except Exception:
+        pass
+    words = []
+    for w in t.split():
+        if words and (w[:1].islower() and w not in ("of", "&", "and")):
+            break
+        words.append(w)
+    return " ".join(words) or t
+
+
 def parse(headline, ticker=None, when=None):
     """One Benzinga rating headline -> an action dict, or None."""
     h = re.sub(r"\s+", " ", str(headline or "")).strip()
+    h = re.sub(r"\s*\((?:NYSE|NASDAQ|Nasdaq|NYSEAMERICAN|NYSE ?American|NYSEARCA|AMEX|TSX|TSXV|TSE|OTC)[^)]*\)", "", h)  # '(NYSE:CCJ)'
+    if re.match(r"^Analysts? at ", h, re.I):
+        h = re.sub(r"^Analysts? at ", "", h, flags=re.I)
     m = HEAD.match(h)
     if not m:
         return None
@@ -74,14 +107,16 @@ def parse(headline, ticker=None, when=None):
     if ticker and NAMES.get(ticker) and not re.search(NAMES[ticker], h, re.I) and not re.search(rf"\b{ticker}\b", h):
         return None  # about another company in the same article
     if verb in ("upgraded", "downgraded"):  # 'Cameco Upgraded to Buy at Jefferies'
-        fm = re.search(r"\b(?:at|by) (?P<f>[A-Z][\w.&' -]{1,40}?)(?:,|;| -|$)", rest)
+        fm = re.search(r"\b(?:at|by) (?:analysts? (?:at|from) )?(?P<f>[A-Z][\w.&' -]{1,40}?)(?:,|;| -|$)", rest, re.I)
         if not fm:
             return None
-        firm = fm.group("f").strip()
-    if re.search(r"\b(Analysts?|Shares|Stock|Earnings|Says|Report)\b", firm):
+        firm = _firm_only(fm.group("f"))
+    if re.search(r"\b(Analysts?|Shares|Stock|Earnings|Says|Report)\b", firm) or NOT_ANALYSTS.search(firm):
         return None
     act = VERBS.get(verb)
     if act is None:
+        return None
+    if act in ("up", "down") and not re.search(r"\bto\b|\b(at|by)\b", rest):
         return None
     to = None
     if act in ("up", "down"):
@@ -95,7 +130,7 @@ def parse(headline, ticker=None, when=None):
         to = mm.group("to") if mm else None
     pm = PT.search(rest)
     target = _f(pm.group("a") or pm.group("b")) if pm else None
-    if not to and target is None:
+    if not to and target is None and act not in ("up", "down"):  # an upgrade or downgrade is a call even without the new rating
         return None
     pt_dir = None
     dm = PT_DIR.search(rest)
@@ -108,6 +143,40 @@ def parse(headline, ticker=None, when=None):
         pt_dir = 0
     return {"ticker": ticker, "date": _et_day(when), "time": str(when or "")[:19], "firm": firm, "action": act,
             "from": "", "to": to or "", "target": target, "target_dir": pt_dir, "headline": h[:200], "source": "benzinga"}
+
+
+def parse_any(headline, ticker=None, when=None):
+    """Benzinga's style, or the other outlets' ('Cameco Upgraded at Jefferies', 'Jefferies upgrades Cameco stock rating to
+    Buy', 'Cameco (NYSE:CCJ) Price Target Raised to $90.00 at Scotiabank'). None if it isn't a rating action."""
+    h = re.sub(r"\s+", " ", str(headline or "")).strip()
+    h = re.sub(r"\s+-\s+[^-]{2,40}$", "", h)  # Google News adds ' - Outlet'
+    a = parse(h, ticker, when)
+    if a:
+        return a
+    h = re.sub(r"\s*\((?:NYSE|NASDAQ|Nasdaq|NYSEAMERICAN|NYSE ?American|NYSEARCA|AMEX|TSX|TSXV|TSE|OTC)[^)]*\)", "", h)
+    m = MB_PT.search(h)
+    if m and not NOT_ANALYSTS.search(m.group("firm")) and not NOT_ANALYSTS.search(h):
+        if ticker and NAMES.get(ticker) and not re.search(NAMES[ticker], h, re.I) and not re.search(rf"\b{ticker}\b", h):
+            return None
+        up = m.group("dir").lower() in ("raised", "increased", "boosted", "lifted")
+        return {"ticker": ticker, "date": _et_day(when), "time": str(when or "")[:19], "firm": _firm_only(m.group("firm")), "action": "main",
+                "from": "", "to": "", "target": _f(m.group("pt")), "target_dir": 1 if up else -1, "headline": h[:200], "source": "news headline"}
+    return None
+
+
+def add_from_news(ticker, title, ts, outlet=""):
+    """A rating headline from the news the bot already collects (any outlet): one more source of analyst actions, and the
+    only one for Cameco and Denison (Alpaca's free news feed has none for them)."""
+    when = dt.datetime.fromtimestamp(float(ts), dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ") if ts else None
+    a = parse_any(title, ticker, when)
+    if not a:
+        return None
+    a["source"] = f"news headline ({str(outlet)[:40]})" if outlet else "news headline"
+    doc = _load()
+    n = _add(doc, [a])
+    if n:
+        _save(doc)
+    return a if n else None
 
 
 def parse_body(text, ticker, when):
