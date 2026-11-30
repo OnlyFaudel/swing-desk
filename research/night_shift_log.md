@@ -76,3 +76,24 @@ One entry per run: time, what was picked up (and from which log), what was found
   the practice-book trade list, or run that replay on the VM). Next candidates: radar's earnings-beat drift question for CEG/VST/TLN
   and the four "cause not found" blind spots (LEU/VST Nov 6, BWXT group Nov 4, CCJ Oct 30: likely earnings days); red team's
   AMD+SMR+NNE 25% cap test.
+
+## 2026-11-30 ~07:30 UTC (run 5, live-desk follow-up)
+- Owner questions: none open. Pattern Lab ledger still absent (data/pattern_lab/ledger.json not in the repo), pattern queue empty.
+- Picked: research_queue item from the Radar (Nov 29): do earnings-beat-plus-guidance-raise days in CEG/VST/TLN drift over 5-20
+  sessions? Plus the Radar's four "cause not found" blind spots (run 4's next candidates).
+- Did: research/round87_power_earnings_drift.py: 2,579 Yahoo earnings reports 2008-26, power group CEG/VST/TLN/NRG/PEG/EXC, 25
+  utilities and our nuclear names as independent checks; beat = EPS surprise > 0, "raise" proxied by a +2/4/6/8% reaction vs S&P;
+  signal-close and next-close entries, 5/10/20 sessions, vs SPY and XLU, 0.2% costs, clustered by day. 300 variants. Read
+  run.py earnings_pop_check and memory/earnings_dates.json; Vistra's SEC 8-K; Cameco Q3 coverage.
+- Found: power beats don't drift (beat alone +0.5% / -0.4% over 20 sessions, t < 1). Best cell, beat & +4% reaction: +4.7% (n 8) /
+  +2.8% (n 15), t 1.8/1.3, best of 300, fails on utilities in 2019-26 (+0.1%) and on nuclear names in 2008-18 (-4.0%). Yahoo EPS
+  surprises for VST/TLN are GAAP-hedge noise (+331%, -497%). Side finding: Yahoo dates Vistra's reports ~3 days LATE (Q3: Nov 9 vs
+  the 8-K's Nov 6; Q2: Aug 10 vs Aug 7) and earnings_pop only looks for a date on/before the pop, so it would skip VST results-day
+  pops. Blind spots: CCJ Oct 30 = Cameco Q3 (adjusted loss, guidance top cut; the Q3 fact said "Oct 29, -0.5%": corrected to Oct 30,
+  -7.9%); Nov 4 group = post-midterm selloff (+ BWXT debt deal); VST Nov 6 = its Q3 beat/raise on a group rebound day; LEU Nov 6
+  +17.5% = group rebound, no LEU-specific news found.
+- Verdict: REJECTED (desk fact answers the Radar question): no power-name earnings rule, keep earnings_pop at 8%. Ops fact for the
+  Engineer: match earnings_pop on memory/earnings_dates.json announced dates, or allow a Yahoo date up to 3 days after the pop.
+- Still open: the Engineer's earnings_pop date fix (code, not touched); LEU's Nov 6 size of move; Questioner's Salem 1 outage/NRC
+  event-notification question (CEG); red team's AMD+SMR+NNE 25% cap test (the three open sharp-drop lots exit Dec 9); the
+  practice-book replay still needs the trade list from the VM (DATA REQUEST from run 4 still pending).
