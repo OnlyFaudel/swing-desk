@@ -412,6 +412,16 @@ def collect(cfg, max_age_days=4):
         for a in arts:
             if _route(a["title"], cfg, []):
                 raw.append({"title": a["title"], "outlet": a["outlet"], "summary": "", "link": a["link"], "ts": a["ts"], "place": name, "base": []})
+    try:  # new federal court dockets naming our companies (CourtListener, once its free token is in)
+        import keyed
+        cl = keyed.courtlistener()
+        if cl or os.environ.get("COURTLISTENER_TOKEN"):
+            health["CourtListener"] = len(cl)
+        if cl:
+            vault.save("intel", "CourtListener", cl)
+            raw += cl
+    except Exception as e:
+        print("courtlistener", e)
     xs = _x_posts()
     if xs:
         health["X"] = len(xs)

@@ -3530,6 +3530,13 @@ def keep_records(st, today, now):
             bench.run_searches(st)
         except Exception as ex_:
             print("bench searches", ex_)
+    if time.time() - st.get("keyed_at", 0) >= 3600:  # free sources that need a free key (keyed.py): silent until the key is in
+        st["keyed_at"] = time.time()
+        try:
+            import keyed
+            keyed.grid(st, CFG)
+        except Exception as ex_:
+            print("keyed sources", ex_)
     if time.time() - st.get("hunt_at", 0) >= 900:  # the Hunter's queue: open questions out, answers back in (hunt.py)
         st["hunt_at"] = time.time()
         try:
