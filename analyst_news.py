@@ -179,6 +179,11 @@ def _page(ticker, start, end=None, token=None, content=False, sort="desc"):
 
 
 def _read(items, ticker, roundups):
+    try:  # the same items also announce results dates (earnings_dates.py)
+        import earnings_dates
+        earnings_dates.add_news(ticker, items)
+    except Exception as e:
+        print("earnings dates", ticker, e)
     acts = []
     for it in items:
         a = parse(it.get("headline"), ticker, it.get("created_at"))

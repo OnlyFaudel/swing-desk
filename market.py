@@ -151,17 +151,35 @@ _earn_cache = {}
 
 
 def next_earnings(t):
+    """The next results date. After the switch: earnings_dates.py (the company's announced date from Alpaca's Benzinga
+    news, else an estimate from its own past releases); until then Yahoo's calendar, compared with ours."""
     if t in _earn_cache:
         return _earn_cache[t]
-    d = None
+    d, ours = None, None
     try:
-        cal = yf.Ticker(t).calendar
-        ds = cal.get("Earnings Date") if isinstance(cal, dict) else None
-        if ds:
-            future = [x for x in ds if x >= dt.date.today()]
-            d = str(future[0]) if future else None
+        import earnings_dates
+        ours = earnings_dates.next_date(t)
     except Exception:
         pass
+    if yf.mode() == "official" and ours:
+        d = ours["date"]
+    else:
+        try:
+            cal = yf.Ticker(t).calendar
+            ds = cal.get("Earnings Date") if isinstance(cal, dict) else None
+            if ds:
+                future = [x for x in ds if x >= dt.date.today()]
+                d = str(future[0]) if future else None
+        except Exception:
+            pass
+        if d and ours and yf.mode() == "compare":
+            try:
+                gap = abs((dt.date.fromisoformat(ours["date"]) - dt.date.fromisoformat(d)).days)
+                yf._note("earnings_dates", gap <= 3, f"{t}: Yahoo {d}, ours {ours['date']} ({ours['how']})")
+            except Exception:
+                pass
+        if not d and ours and yf.mode() == "official":
+            d = ours["date"]
     _earn_cache[t] = d
     return d
 
