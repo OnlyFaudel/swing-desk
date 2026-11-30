@@ -149,3 +149,19 @@ Rotation: 1 insiders/holders -> 2 government/regulators -> 3 people -> 4 idea la
 - Not done: Texas PUC Comanche Peak vote is Dec 3 (outcome not yet known); Salem 1 questioner item left to the Questioner/agents (not an owner question).
 - Next run: thread 3 (people): outcome of the Dec 3 PUC vote and the House permitting vote, NNE/SMR conference remarks (UBS, B. Riley early Dec),
   NXE Dec 16 first concrete; first turn any round78/83/84 JSON on main into verdicts (round64_darwin_sweep.py before calling anything a win).
+
+## 2026-11-30 ~13:00 UTC, thread 3 (people)
+- Owner questions: none open (research_queue holds 3 Questioner items, none "from": "owner"). round78/83/84 JSON still not on main.
+- Found a people event the desk had no fact on: Jensen Huang resigned as Nvidia CEO Nov 12 (affair + alleged foreign-intelligence
+  targeting, board probe opened Nov 8) and was reinstated Nov 23 after US-government input; probe still open, no end date.
+  Our names fell with NVDA on Nov 12 (miners -3 to -6%, LEU -7%, SMR -8%; power held up) and on the Nov 20 selloff (-5 to -12%),
+  then jumped Nov 23 (NVDA +31.5%, our names +4.6 to +10.2%). Nov 11 -> Nov 27: SMR -33.5%, LEU -23.8%, CCJ -13.9% vs SPY -4.1%.
+- round94_ai_tether.py: 2026 correlation with SMH is the highest on record for the reactor/fuel names (+0.64) and the highest since
+  2011 for miners (+0.59); our groups fell on 83-90% of SMH -1.5% days in 2026. Red Cloud's "uranium now trades with AI" claim checks
+  out (URNM down on 79% of 76 such days since Jul 2025 vs 50% base). Context fact (expires 2027-03-31).
+- Trade test (36 variants: SMH/NVDA -1.5%/-3% days, 3 groups, fell-with vs held-up, 1-20 sessions, both eras + independent per-stock
+  re-check): nothing holds in both eras -> REJECTED fact. ai_scare practice rule (NVDA -6%) got its first live win: Nov 5 -> power
+  trio +11.6% vs SPY in 10 sessions; Nov 20 and Nov 24 cases still open (noted on that fact).
+- Next run: thread 4 (idea lab). First turn any round78/83/84 JSON on main into verdicts. Otherwise candidate: whole-account check of
+  a correlation cap that counts AI-chip exposure (AMD/NVDA picks from sharp_drop) together with our nuclear names, since the tie is
+  now ~0.6+; also record the Dec 3 PUC and House permitting-vote outcomes if the Decision-makers routine has not.
