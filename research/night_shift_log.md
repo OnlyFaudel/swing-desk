@@ -155,3 +155,21 @@ One entry per run: time, what was picked up (and from which log), what was found
   Engineer flags it daily); practice-book replay still needs the trade list from the VM (DATA REQUEST, run 4); Faudel's call on the slot
   swap; Engineer's earnings_pop date fix; after Dec 9 compare the AMD/SMR/NNE lots' exits with the simulator; Part B's Oct 2026 quarter
   can be scored after Dec 1.
+
+## 2026-11-30 ~11:15 UTC (run 9, live-desk follow-up)
+- Owner questions: none open (no research_queue item has "from": "owner"). Pattern Lab ledger still absent, pattern queue empty.
+- Picked: research_queue Questioner item (Nov 28): Salem 1 NRC event notifications / tech-spec extensions since Oct 4, actual vs planned return,
+  CEG fleet running rate by Nov 30. Left open by runs 6-8; the Plant Engineer flags it daily.
+- Did: NRC power status (reactors.csv to Nov 25); searched nrc.gov, Federal Register, PSEG 8-K/earnings call, Utility Dive and ANS (which quote PSEG's
+  Q3 10-Q); sec.gov and the NRC daily-report pages needed approval, skipped. research/round93_reactor_outage_owner.py: 2019-26, 33 owner units,
+  owner stock (EXC/CEG/NRG/PEG/VST/TLN by date) vs XLU minus its own baseline, starts / trips / 1.25x-1.5x-normal overruns / day 45-60 / returns,
+  5 and 20 sessions, one number per stock-day, two eras, SPY check. 77 variants.
+- Found: Salem 1 at 0% Oct 4 - Nov 25 (day ~57 on Nov 30) vs 31-42 days for its last three refuelings; 10-Q: visual inspection found the reactor-
+  vessel thermal shield degraded, further testing, outage "expected to extend", no restart date or cost. No NRC event notification, relief request
+  or tech-spec extension found (only routine Sep 29 cobalt-60 amendments and a pending MUR amendment). CEG fleet 95.8% (24/25) on Nov 25, not 100%.
+  CEG's share ~490 MW, ~$15-21M pre-tax a month, ~0.4% of annual earnings; CEG reports fleet capacity factor excluding Salem/STP. PEG -2.1% on
+  Nov 3 (10-Q day), CEG +2.4%. Test: no outage event moves the owner (best |t| 1.2, eras disagree; 2-day reaction to trips -0.1%).
+- Verdict: event fact (answers the Questioner's question, expires 2027-01-31) + rejected fact (reactor outages as a trading signal).
+- Still open: Salem 1 restart date (watch reactors.csv for >= 80%; an NRC event report or a 2027-quarter repair would matter); DATA REQUEST: commit
+  reactors.csv daily so cloud runs see the latest status (file ends Nov 25); optional reactors.backfill(2008) on the VM for a 2008-18 era. Older
+  items unchanged: practice-book trade list (run 4), slot swap decision, Engineer's earnings_pop date fix, AMD/SMR/NNE exits after Dec 9.

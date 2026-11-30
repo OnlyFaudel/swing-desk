@@ -241,5 +241,125 @@
    "https://cds.ca/solutions/data-products"
   ],
   "found_at": "2026-11-30 05:25"
+ },
+ {
+  "for": "req-legal-sources",
+  "need": "US House members' stock trades (Periodic Transaction Reports) and annual financial disclosures",
+  "source": "Office of the Clerk, U.S. House of Representatives: Financial Disclosure Reports (disclosures-clerk.house.gov)",
+  "url": "https://disclosures-clerk.house.gov/FinancialDisclosure/ViewReport",
+  "cost": "free",
+  "how": "bulk file (one ZIP per year, 2008-2026) plus one PDF per filing",
+  "terms_ok": true,
+  "plug_in": "Once a day: download https://disclosures-clerk.house.gov/public_disc/financial-pdfs/{YEAR}FD.zip (link text is the year on the ViewReport page's 'DOWNLOAD FINANCIAL DISCLOSURE REPORTS BY YEAR' section). Read its filing index (expected: {YEAR}FD.xml / .txt with name, state-district, filing type, filing date and DocID; NOT verified here because the ZIP couldn't be opened from this sandbox, so check on the VM). Keep filing type P (PTR) rows not seen before, then fetch https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/{YEAR}/{DocID}.pdf. Electronic PTRs are text PDFs (checked 2 samples, 2020 and 2025): columns ID, Owner (SP/DC/JT), Asset ('Apple Inc. (AAPL) [ST]': ticker in parentheses, asset type in brackets; bonds show a CUSIP, no ticker), Transaction Type (P / S / S (partial) / E), Date, Notification Date, Amount (a range such as $1,001 - $15,000), Cap. Gains > $200?. Keep rows whose ticker is in our universe. Count each trade from the PDF's filing date (members have up to 45 days after the trade), never the trade date. Extraction can garble ticker case ('AAPl'), so uppercase before matching. Some older or paper filings are scans: skip any PDF with no extractable text.",
+  "status": "proposed",
+  "note": "Legal limit, printed on the House search page and in 5 U.S.C. 13107(c)(1) (formerly 5 U.S.C. app. 105(c)): it is unlawful to obtain or use a report (A) for any unlawful purpose, (B) for any commercial purpose other than by news media for dissemination to the general public, (C) to set anyone's credit rating, (D) to solicit money for any political, charitable or other purpose; civil penalty up to $10,000. A personal paper-trading bot reading the reports for its own research is not one of those listed uses, but the law doesn't define 'commercial purpose', so: never republish the data, never sell or offer it as a service, and ask Faudel before this feeds a real-money account run for anyone else. The House site's Terms of Service PDF (https://clerk.house.gov/member_info/Terms_of_Service.pdf, linked from the home page) could not be read here (approval timeout), so it is unread; the disclosure pages themselves show no robots or automation rules, and the yearly ZIPs are offered for download. The Creator found disclosures-clerk.house.gov reachable by plain HTTP (creator_log). Value check before building: congressional trades in our names are rare and small, and member trades are reported up to 45 days late.",
+  "sources": [
+   "https://disclosures-clerk.house.gov/",
+   "https://disclosures-clerk.house.gov/FinancialDisclosure/ViewReport",
+   "https://disclosures-clerk.house.gov/FinancialDisclosure/ViewSearch",
+   "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2025/20032080.pdf",
+   "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2020/20017924.pdf",
+   "https://www.law.cornell.edu/uscode/text/5/13107"
+  ],
+  "found_at": "2026-11-30 06:22"
+ },
+ {
+  "for": "req-legal-sources",
+  "need": "US Senators' stock trades (Periodic Transaction Reports) and annual financial disclosures",
+  "source": "U.S. Senate Office of Public Records: Electronic Financial Disclosures (eFD) search, efdsearch.senate.gov",
+  "url": "https://efdsearch.senate.gov/search/",
+  "cost": "free",
+  "how": "page only (search form behind a statutory acknowledgement); no API, no bulk file",
+  "terms_ok": false,
+  "plug_in": "None automatic for now. Before any search the site requires the reader to accept: 'I understand the prohibitions on obtaining and use of financial disclosure reports' (the 5 U.S.C. 13107(c) list: no unlawful, commercial (except news media), credit-rating or fundraising use; up to $10,000 civil penalty). A bot ticking that box would be accepting it in Faudel's name, which the Hunter's rules don't allow, and there is no API or bulk download. Options: (a) Faudel reads it himself when a question needs it (2012 to present, Senators and candidates); (b) Faudel decides whether the VM may accept the acknowledgement for personal, non-commercial research (his call, not ours); (c) rely on news coverage of Senators' trades, which search engines surface.",
+  "status": "needs Faudel's OK",
+  "note": "Paper copies are also available from the Secretary of the Senate's kiosk (Office of Public Records, 144 Hart). Same legal limit as the House reports. Senate PTRs, like House ones, are due up to 45 days after the trade, so they are slow signals.",
+  "sources": [
+   "https://efdsearch.senate.gov/",
+   "https://efdsearch.senate.gov/search/",
+   "https://www.law.cornell.edu/uscode/text/5/13107"
+  ],
+  "found_at": "2026-11-30 06:22"
+ },
+ {
+  "for": "req-legal-sources",
+  "need": "Federal lobbying reports (LD-1 registrations, LD-2 quarterly activity, LD-203 contributions) for our companies and their trade groups",
+  "source": "Senate Office of Public Records / House Clerk: Lobbying Disclosure Act REST API, now at LDA.gov",
+  "url": "https://lda.gov/api/",
+  "cost": "free",
+  "how": "JSON REST API; works without a key at 15 requests/minute, 120/minute with a registered key",
+  "terms_ok": true,
+  "plug_in": "Base URL https://lda.gov/api/v1/ (lda.senate.gov is retired: its pages say the site goes away after 06/30/2026 on the API page and 07/31/2026 on the terms page; the VM's earlier data request in research/influence/log.md still points at lda.senate.gov/api/v1/filings/, so switch it to lda.gov). Endpoint GET /filings/ with query parameters (names from the 'lobby' R package source, matching the filter labels on the API's browsable page): client_name, client_id, registrant_name, registrant_id, filing_year, filing_period (first_quarter ... fourth_quarter), filing_type (e.g. Q1-Q4, RR), filing_dt_posted_after / filing_dt_posted_before (yyyy-mm-dd), filing_specific_lobbying_issues (text search, e.g. a bill number), lobbyist_name, ordering=-dt_posted, page, page_size. Response: count, next, previous, results[] with filing_uuid, filing_type, filing_year, filing_period, income, expenses, dt_posted (exact posting time, the moment it became public), filing_document_url, registrant{name,id}, client{name,client_id,general_description}, lobbying_activities[]{general_issue_code (ENG = Energy/Nuclear, FUE = Fuel/Gas/Oil, UTI = Utilities, ...), description (free text with bill numbers), government_entities[], lobbyists[]}. Contributions (LD-203) have their own search on the same site. Poll once a day with filing_dt_posted_after = yesterday for the client list in the influence map (Constellation, Vistra, Talen, Cameco, Centrus, Oklo, NuScale, BWXT, Energy Fuels, Uranium Energy, NEI). Quarterly deadlines: Jan 20, Apr 20, Jul 20, Oct 20. If a key is wanted, send it as header 'Authorization: Token <key>' and keep it in the VM's secrets, never in the repo.",
+  "status": "proposed",
+  "note": "Key: the register page (https://lda.gov/api/register/) asks for email, name, optional organization, username and password plus 'I agree to the Terms of Service'; it shows no fee. Not needed: 15 requests/minute is plenty for a daily poll, so no sign-up is proposed. Terms (https://lda.gov/api/tos/, last modified Aug 22 2019): no ban on automated use; access limits apply and trying to get around them can get the user blocked; cite the date retrieved; don't alter content and still cite LDA.gov; the Senate 'cannot vouch for' derived analyses; don't use the Senate seal. The redoc page (https://lda.gov/api/redoc/v1/) needs JavaScript, so the parameter names come from the 'lobby' R package (rdrr.io mirror of its CRAN source, built Mar 3 2026); verify with one call on the VM. A sample filing (Van Ness Feldman for LA Dept. of Water and Power, Q1 2026, posted 2026-04-15 10:55 ET) confirmed the field list.",
+  "sources": [
+   "https://lda.gov/api/",
+   "https://lda.gov/api/tos/",
+   "https://lda.gov/api/register/",
+   "https://lda.senate.gov/api",
+   "https://lda.senate.gov/api/tos",
+   "https://lda.gov/api/v1/filings/?format=api",
+   "https://lda.gov/api/v1/filings/14f49db6-abac-4601-8f94-e4dd8dcb2689/",
+   "https://rdrr.io/cran/lobby/src/R/list_filings.R",
+   "https://rdrr.io/cran/lobby/src/R/api_url.R",
+   "https://rdrr.io/cran/lobby/src/R/utils.R"
+  ],
+  "found_at": "2026-11-30 06:22"
+ },
+ {
+  "for": "req-legal-sources",
+  "need": "Federal contracts and grants to our companies (DOE, DoD, NRC awards: BWXT naval and fuel work, Centrus HALEU, Oklo, NuScale, Energy Fuels)",
+  "source": "U.S. Treasury Bureau of the Fiscal Service: USAspending.gov API v2",
+  "url": "https://api.usaspending.gov/docs/endpoints",
+  "cost": "free",
+  "how": "JSON API, no key ('Endpoints do not currently require any authorization'); bulk CSV ZIPs on request",
+  "terms_ok": true,
+  "plug_in": "Base https://api.usaspending.gov. (1) POST /api/v2/autocomplete/recipient/ with {\"search_text\": \"BWX\"} once, to get each company's recipient names/UEI. (2) Daily: POST /api/v2/search/spending_by_award/ with {\"filters\": {\"award_type_codes\": [\"A\",\"B\",\"C\",\"D\"] (contracts; grants are 02-05), \"recipient_search_text\": [<names>], \"time_period\": [{\"start_date\": <30 days ago>, \"end_date\": <today>}]}, \"fields\": [\"Award ID\",\"Recipient Name\",\"Start Date\",\"End Date\",\"Award Amount\",\"Awarding Agency\",\"Awarding Sub Agency\",\"Award Type\",\"Description\"], \"sort\": \"Award Amount\", \"order\": \"desc\", \"limit\": 100}. 'award_type_codes', 'agencies', 'fields', 'sort', 'order' are in the official tutorial; 'recipient_search_text', 'time_period', 'Description' and 'limit' were not on the pages read, so test them in one call on the VM. (3) Detail: GET /api/v2/awards/<generated_award_id>/. (4) Changes to existing contracts (modifications) come through POST /api/v2/search/spending_by_transaction/. History: POST /api/v2/download/awards/ makes a CSV ZIP. Lag warning: agencies report contract actions to FPDS within days but USAspending posts them later, and DoD contract data is delayed 90 days, so this is a slow, confirming source; for first news, DoD's daily contract announcements and company press releases come first.",
+  "status": "proposed",
+  "note": "No rate limits or usage terms are stated on the API pages. No explicit licence on the API docs, the 'About the Data' guide (updated Oct 6 2026) or the data.gov catalog entry (Access Level: public, no License field). It is federal government data published for public access under the DATA Act, so reuse for our own research is fine; cite USAspending.gov as the source.",
+  "sources": [
+   "https://api.usaspending.gov/",
+   "https://api.usaspending.gov/docs/intro-tutorial",
+   "https://api.usaspending.gov/docs/endpoints",
+   "https://www.usaspending.gov/data/about-the-data-download.pdf",
+   "https://catalog.data.gov/dataset/usaspending-gov-federal-award-subaward-and-account-data"
+  ],
+  "found_at": "2026-11-30 06:22"
+ },
+ {
+  "for": "req-legal-sources",
+  "need": "Earnings-call transcripts for CCJ (company posts them first)",
+  "source": "Cameco investor relations: full call transcripts as PDFs on cameco.com",
+  "url": "https://www.cameco.com/sites/default/files/documents/CCO-transcript-2025-Q4-call.pdf",
+  "cost": "free",
+  "how": "PDF on the company site, one per quarterly call; archive back to at least 2019",
+  "terms_ok": null,
+  "plug_in": "After each Cameco results call (dates in earnings_dates), look for the new transcript link on Cameco's quarterly-results page rather than building the address (seen patterns: /sites/default/files/documents/CCO-transcript-YYYY-QN-call.pdf for 2024-25 and /sites/default/files/2024-03/CCO-transcript-YYYY-QN-call.pdf for older ones). Extract text, split prepared remarks from Q&A, store with the call's date and time (Q4 2025 call: Feb 13 2026, 8:00 AM ET). Use it for the claims log (management guidance and price remarks) and as text for the agents; the transcript itself appears hours to days after the call, so it is never first news.",
+  "status": "proposed (cameco.com terms not read yet)",
+  "note": "Checked: the Q4 2025 file is a full transcript (prepared remarks and Q&A); its cover has a typo ('Fourth Quarter 2026'). Also found Q4 2024, Q4 2022, Q4 2021 and a 2019 Q4 transcript-with-slides file. cameco.com's legal/terms page wasn't read this run.",
+  "sources": [
+   "https://www.cameco.com/sites/default/files/documents/CCO-transcript-2025-Q4-call.pdf",
+   "https://cameco.com/sites/default/files/documents/CCO-transcript-2024-Q4-call.pdf",
+   "https://prod.cameco.com/sites/default/files/2024-03/CCO-transcript-2022-Q4-call.pdf",
+   "https://cameco.com/sites/default/files/2024-03/CCO-transcript-2021-Q4-call.pdf"
+  ],
+  "found_at": "2026-11-30 06:22"
+ },
+ {
+  "for": "req-legal-sources",
+  "need": "Earnings-call transcripts for BWXT (company posts them first)",
+  "source": "BWX Technologies investor relations: FactSet CallStreet corrected transcripts posted as static files on investors.bwxt.com",
+  "url": "https://investors.bwxt.com/static-files/606dbf1b-7837-481f-96df-0e8bb5af25f5",
+  "cost": "free",
+  "how": "PDF on the company IR site (static-files/<uuid>), one per quarterly call",
+  "terms_ok": null,
+  "plug_in": "The file addresses are random IDs, so the bot must read the link from BWXT's quarterly-results / events page after each call, not build it. Seen: Q3 2025 call (Nov 3 2025): static-files/283d1aef-223b-4574-8a21-4f0bd029cd54; Q4 2025 call (Feb 23 2026, 16 pages): static-files/606dbf1b-7837-481f-96df-0e8bb5af25f5. Same use as Cameco's.",
+  "status": "proposed (investors.bwxt.com terms not read yet)",
+  "note": "These are FactSet CallStreet 'corrected transcripts', redistributed by BWXT itself. FactSet's copyright notice sits on them, so keep them for internal reading only; never republish.",
+  "sources": [
+   "https://investors.bwxt.com/static-files/283d1aef-223b-4574-8a21-4f0bd029cd54",
+   "https://investors.bwxt.com/static-files/606dbf1b-7837-481f-96df-0e8bb5af25f5"
+  ],
+  "found_at": "2026-11-30 06:22"
  }
 ]

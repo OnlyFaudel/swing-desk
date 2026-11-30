@@ -1802,6 +1802,40 @@
    ],
    "source": "research/round92_datacenter_deals.py (yfinance prices and Yahoo earnings dates, run 2026-11-30); deal dates: Vistra 8-K Sep 29 2025 (power-eng.com, WNN Feb 27 2026), Axios Jan 9 2026, Constellation IR Feb 9 2026, Bloomberg via energyconnects Oct 6 2026, Stocktwits Sep 30 2026, Utility Dive Aug 6 2026, desk archive_events.json",
    "answers_question": "Test whether a 'database uplift' / data-center-demand angle has any predictive edge for VST, NRG, CEG, TLN versus the S&P, using the desk's existing event files before any trade is proposed."
+  },
+  {
+   "topic": "Salem 1 (CEG 42.6%, PSEG 57% and operator) extended outage since Oct 4 2026: thermal shield degradation, no restart date, what it costs CEG (Night Shift, 2026-11-30)",
+   "answer": "STATUS: NRC daily power status (memory/intel/reactors.csv) shows Salem 1 at 100% on Oct 3 and 0% every day Oct 4 - Nov 25 2026 (latest file; 52 days on Nov 25, ~57 on Nov 30). CEG's other 24 units were all at 100% on Nov 20-25, so CEG's fleet running rate is 95.8% (24 of 25 units) and stays there until Salem 1 returns; it does NOT reach 100% by Nov 30. CAUSE: PSEG's Q3 2026 10-Q (filed Nov 2 after the close; quoted by Utility Dive Nov 3 and ANS Nuclear Newswire Nov 5): during the scheduled refueling outage a visual inspection 'revealed that the thermal shield inside the reactor vessel is degraded'; 'We have initiated further testing, which is ongoing and is expected to extend the refueling outage'; 'The impact ... will depend on the timing and results of the inspection and necessary repairs.' The Nov 2 earnings release and call (CEO Ralph LaRossa) only said Salem 1 'recently entered its fall refueling following a 491-day breaker to breaker run'. PLANNED END: no planned end date was ever published by PSEG or Constellation (NukeWorker's unsourced timeline label says Oct 4 - Nov 30); Salem 1's own past refuelings ran 31-42 days (2020-02 31, 2022-04 42, 2023-10 38; median of priors 40), so by that yardstick it is ~2-3 weeks late, and the one comparable long outage was Oct 3 - Dec 21 2020 (79 days). NRC: no event notification, relief request, license amendment or tech-spec extension tied to this outage was found (searched nrc.gov and the Federal Register; ANS/Morning Overview also found none). The only fall-2026 Salem NRC actions are routine: Amendments 357/339 (Sep 29 2026) allowing cobalt-60 production with eight COBA assemblies to be loaded during this Unit 1 outage, and a pending measurement-uncertainty-recapture (small uprate) amendment noticed Apr 21 2026; PSEG has told the NRC it intends to seek 20-year license extensions for Salem and Hope Creek, and both owners plan a ~200 MW Salem uprate (88 MW to CEG). A thermal-shield repair would normally be done under existing ASME/vessel-internals programs without an NRC event report unless a safety system is affected, so absence of a report is not news. Constellation reports its fleet capacity factor EXCLUDING Salem and South Texas (Q3 2026: 97.2%), so this outage will not show in CEG's headline fleet number. SIZE FOR CEG: 1,146 MWe x 42.6% = ~490 MW, ~350 GWh per month offline; at ~$45-60/MWh PJM-East winter prices that is ~$15-21M pre-tax per month, about 0.3-0.5% of CEG's ~$4.5B 2026 adjusted earnings (guidance $12.50-12.80/share), ~$0.03-0.05/share per month. For PSEG (57%, ~650 MW) it is ~1% of annual earnings per month. Whether insurance (NEIL) covers any of it has not been disclosed. MARKET: PEG fell 2.1% on Nov 3 (XLU -0.6%) the day after the 10-Q; CEG rose 2.4%. Since Oct 2, PEG +10.6% vs XLU +9.8%; CEG -7.4% is the AI-power selloff, not Salem. TEST (research/round93_reactor_outage_owner.py, 2019-26, our 33 owner units, owner stock EXC/CEG/NRG/PEG/VST/TLN vs XLU minus the stock's own any-day baseline, entry the session after the NRC day, one number per stock-day, 77 variants): outage starts in refuel season n 160: +0.0% at 5 sessions, +0.3% at 20 (t 0.3); off-season starts (mostly trips) n 64: +0.0% / +0.7% (t 0.4), 2-day reaction -0.1%; outages running 1.25x the unit's normal length n 15: -0.7% at 20 (t -0.3), 1.5x n 9: +1.1% (t 0.4); day 45 n 9: -0.6%; return to service n 110: -1.0% (t -1.2, 2019-22 0.0 / 2023-26 -2.1, opposite in the 5-day window). No 2008-18 era (reactors.csv starts 2019).",
+   "verdict": "Salem 1 is still offline (day ~57) with a degraded thermal shield and no restart date, but it is ~0.4% of CEG's earnings per month and reactor outages, long or short, have not moved the owners' stocks, so it is not a reason to trade CEG; watch only for an NRC event report or a multi-quarter repair (a 2027 earnings cut).",
+   "status": "event",
+   "tickers": [
+    "CEG",
+    "PEG"
+   ],
+   "roles": [
+    "plant",
+    "risk",
+    "strategist",
+    "researcher",
+    "pm"
+   ],
+   "expires": "2027-01-31",
+   "source": "NRC Power Reactor Status (memory/intel/reactors.csv to 2026-11-25); PSEG Q3 2026 10-Q via Utility Dive (Nov 3 2026) and ANS Nuclear Newswire (Nov 5 2026); PSEG Q3 earnings release/call Nov 2 2026; NRC ML26257A516 (Amendments 357/339, Sep 29 2026), ML26271A070; Federal Register 2026-07704 (Apr 21 2026); ANS on Constellation Q3 (Nov 12 2026); research/round93_reactor_outage_owner.py",
+   "answers_question": "Questioner: Pull the NRC event notifications and any license/Technical Specification extension requests for Salem 1 since Oct 4 2026, and compare the actual return date against the originally planned end date. Check whether the fleet running rate for CEG recovers toward 100% by Nov 30."
+  },
+  {
+   "topic": "Reactor outages as a trading signal for the owner's stock (starts, trips, outages running past normal length, returns to service; Night Shift round 93, 2026-11-30)",
+   "answer": "research/round93_reactor_outage_owner.py: NRC daily power status for our 33 owner units 2019-01 to 2026-11 (memory/intel/reactors.csv), outage = power from >=80% to <=30%, owner by date (EXC to Feb 2022 then CEG; NRG then CEG for South Texas from Nov 2023; PEG for Salem; VST for Comanche Peak and for Beaver Valley/Davis-Besse/Perry from Mar 2024; TLN for Susquehanna), entry at the close of the first session after the NRC report day, owner minus XLU minus the stock's own any-day average, 5 and 20 sessions, one number per stock-day, eras 2019-22 / 2023-26, SPY check. 77 variants. Results (20 sessions): refuel-season starts n 160 +0.3% (t 0.3; 2019-22 +1.2, 2023-26 -0.7); off-season starts n 64 +0.7% (t 0.4; +1.5 / -0.2); 1.25x normal length n 15 -0.7% (t -0.3; +1.9 / -2.2); 1.5x n 9 +1.1%; day 45 n 9 -0.6%; day 60 n 4 +2.9%; back to service n 110 -1.0% (t -1.2; 0.0 / -2.1). Two-day reaction to a start: +0.4% (season) / -0.1% (off-season): even surprise trips don't dent the stock. CEG-only since 2022: nothing beyond t 0.5 except two day-45 events. One unit is 1-4% of CEG's 25-unit fleet and well under 1% of a quarter's earnings per month of outage. Caveat: no 2008-18 data in the file; reactors.backfill() could pull NRC yearly files back to 2008 on the VM, but with Exelon a utility-heavy owner before 2022 the test would be weaker still.",
+   "verdict": "Rejected: reactor outages (trips, refuelings, overruns, restarts) don't predict CEG, VST, TLN, PEG or NRG over 5-20 sessions; keep the reactor watch as context for the Plant Engineer, not as a buy or sell signal.",
+   "status": "rejected",
+   "tickers": [
+    "CEG",
+    "VST",
+    "TLN",
+    "PEG",
+    "NRG"
+   ],
+   "source": "research/round93_reactor_outage_owner.py (yfinance prices, NRC power status, run 2026-11-30)"
   }
  ],
  "format": "Each fact: topic, answer (full evidence), verdict (one line), status (live | practice | rejected | context | event | ops), tickers, roles, optional expires (YYYY-MM-DD). factbook.py sends each agent the full answer only for the few facts relevant to what it is looking at, one line for the rest, and the rejected ideas as a do-not-propose list."
