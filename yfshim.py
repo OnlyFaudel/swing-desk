@@ -27,7 +27,10 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 LOG = os.path.join(ROOT, "memory", "sidebyside.json")
 OVERRIDE = os.path.join(ROOT, "memory", "data_source.json")
 CORE = ("daily_bars", "intraday_bars", "last_price", "options")
-TOL = {"daily_bars": 0.002, "intraday_bars": 0.005, "last_price": 0.005, "options_oi": 0.05, "options_mid": 0.10}
+# measured on the VM's first night (Nov 29): Alpaca's close is the last regular-session print, Yahoo's sometimes the closing
+# auction; a 0.3% gap on CCJ and a cent on $2 stocks are not errors. A cent (or 0.5%) is the bar for the latest close.
+TOL = {"daily_bars": 0.005, "intraday_bars": 0.005, "last_price": 0.005, "options_oi": 0.05, "options_mid": 0.10}
+CENT = 0.011
 _L = threading.Lock()
 _AGG = {}
 _LAST = {}
@@ -155,10 +158,21 @@ def _bars(symbols, start, end, interval="1d", auto_adjust=True, prepost=False):
 def _official_download(tickers, start=None, end=None, period=None, interval="1d", auto_adjust=True, prepost=False, **kw):
     import pandas as pd
     syms = [tickers] if isinstance(tickers, str) else list(tickers)
-    a, b = _span(start, end, period if period else (None if start else "1mo"))
+    sessions = None
+    if not start and period in ("1d", "2d", "5d") and _TF.get(interval, "1Day") not in ("1Day", "1Week", "1Month"):
+        sessions = int(period[0])  # Yahoo's '1d' at 15-minute bars = the last session, also on a Sunday
+        a, b = _span(None, end, {1: "7d", 2: "7d", 5: "15d"}[sessions])
+    else:
+        a, b = _span(start, end, period if period else (None if start else "1mo"))
     got = _bars(syms, a, b, interval, auto_adjust, prepost)
     if not got:
         return pd.DataFrame()
+    if sessions:
+        for s_ in list(got):
+            df_ = got[s_]
+            if len(df_):
+                days_ = sorted({ix.date() for ix in df_.index})[-sessions:]
+                got[s_] = df_[[ix.date() in days_ for ix in df_.index]]
     fields = ["Close", "High", "Low", "Open", "Volume"]
     cols = {(f, s): got[s][f] for f in fields for s in syms if s in got}
     df = pd.DataFrame(cols)
@@ -332,11 +346,14 @@ def _cmp_frames(kind, yres, tickers, kw):
                 _note(kind, False, f"{t}: official has {len(common)} of {len(a)} bars"); continue
             if not len(common):
                 continue
-            last_gap = abs(b.loc[common[-1]] - a.loc[common[-1]]) / abs(a.loc[common[-1]])
+            px_ = abs(float(a.loc[common[-1]])) or 1.0
+            last_gap = abs(b.loc[common[-1]] - a.loc[common[-1]]) / px_
             ra, rb = a.loc[common].pct_change().dropna(), b.loc[common].pct_change().dropna()
-            ret_ok = float(((ra - rb).abs() <= 0.003).mean()) if len(ra) else 1.0
-            _note(kind, last_gap <= tol and ret_ok >= 0.98,
-                  f"{t}: latest close gap {last_gap:.2%}, daily moves within 0.3 points {ret_ok:.0%} of {len(ra)}")
+            lvl = a.loc[common].abs().shift(1).reindex(ra.index)  # a cent on each of two closes, in return terms
+            rtol = (2 * CENT / lvl).clip(lower=0.003).fillna(0.003)
+            ret_ok = float(((ra - rb).abs() <= rtol).mean()) if len(ra) else 1.0
+            _note(kind, last_gap <= max(tol, CENT / px_) and ret_ok >= 0.98,
+                  f"{t}: latest close gap {last_gap:.2%}, daily moves within 0.3 points (or 2 cents) {ret_ok:.0%} of {len(ra)}")
     except Exception as e:
         _note(kind, False, error=f"{type(e).__name__}: {str(e)[:160]}")
 
