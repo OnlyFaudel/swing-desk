@@ -451,5 +451,23 @@
    "https://www.fool.com/legal/terms-and-conditions"
   ],
   "found_at": "2026-11-30 07:25"
+ },
+ {
+  "for": "req-reddit-test",
+  "need": "History of Reddit/4chan mention counts for our tickers, so a crowd spike can be checked against moves and our first news",
+  "source": "ApeWisdom public API (the bot already reads it free in intel.py)",
+  "url": "https://oanor.com/api/apewisdom-api/llms.txt",
+  "cost": "free",
+  "how": "JSON API, no key (as intel.py already uses it)",
+  "terms_ok": true,
+  "plug_in": "Use the address intel.py already calls (apewisdom.io/api/v1.0/filter/<filter>/page/<n>). Each hour, for the filters all-stocks, wallstreetbets and 4chan, page through ALL pages (not just 1-5), and append one row per ticker per filter to data/social: ts, filter, ticker, rank, mentions, mentions_24h_ago, upvotes. Write an explicit 0 when the ticker is absent. Check why CCJ/DNN/UUUU showed a constant 1 across 19 hourly snapshots (Nov 29-30): is it a stale cache or the real tail? The API has no history, so history only exists from the day logging starts. Re-test reddit_test.md around 2027-01-25.",
+  "status": "proposed",
+  "note": "ApeWisdom's own terms page did not surface in search, so it is unread. Its feed is public and keyless, and a NexusFi listing calls it free with no authentication. oanor.com is a third-party paid wrapper (free tier 24k calls/month with a key), which we don't need. AltIndex shows only a 24-hour snapshot, and its terms and API weren't read. Don't use either.",
+  "sources": [
+   "https://oanor.com/api/apewisdom-api/llms.txt",
+   "https://nexusfi.com/d/data-providers/ape-wisdom/",
+   "https://altindex.com/toplist/reddit-mentions"
+  ],
+  "found_at": "2026-11-30 08:15"
  }
 ]
