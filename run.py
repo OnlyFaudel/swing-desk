@@ -3044,6 +3044,11 @@ def intel_tick(st, today, force=False):
             putbook.tick(st, today, now, lambda txt, tk: feed.post("optspec", txt, tk, kind="learn"))
         except Exception as e_:
             print("putbook", type(e_).__name__, str(e_)[:160])
+        try:  # the hedges on the bench, re-tested each quarter on new data (hedgebench.py, Nov 30)
+            import hedgebench
+            hedgebench.tick(st, today, now, lambda txt: feed.post("researcher", txt, [], kind="learn"), hunt.add)
+        except Exception as e_:
+            print("hedgebench", type(e_).__name__, str(e_)[:160])
         if now.time() >= dt.time(18, 20) and not st["flags"].get(f"trialbox:{today}"):  # researchers' tests join the trial ledger
             st["flags"][f"trialbox:{today}"] = True
             try:
