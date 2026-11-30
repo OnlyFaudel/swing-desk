@@ -82,18 +82,114 @@ def _macro_etf(tickers, start):
     return out
 
 
+EIA_EVENTS = {"gas": ("natural gas", 0.05, "NYMEX gas front month"), "oil": ("oil", 0.04, "NYMEX WTI front month")}
+
+
+def _eia_events(tickers, start):
+    """Gas and oil from EIA's official daily prices (keyed.py; Faudel, Nov 30 2026: "switch gas and oil to EIA's official
+    prices"): the NYMEX front months, as before, without their expiry jumps; same event names and sizes. Returns (events,
+    last EIA day per key), or (None, {}) while the EIA history isn't there."""
+    try:
+        import keyed
+    except Exception:
+        return None, {}
+    out, last = [], {}
+    for key, (name, thr, label) in EIA_EVENTS.items():
+        c1id, c2id, rule = keyed.EVENT_SERIES[key]
+        c1, c2 = keyed.series(c1id), keyed.series(c2id)
+        if c1 is None or c2 is None or len(c1) < 500:
+            return None, {}
+        ch, _ = keyed.front_month_returns(c1, c2, rule)
+        ch = ch[ch.index >= max(start, "2006-01-01")]
+        last[key] = str(c1.index[-1].date())
+        for way, m in (("up", ch >= thr), ("down", ch <= -thr)):
+            for d in m.index[m.fillna(False).values]:
+                if str(d.date()) < "2007-01-01":
+                    continue
+                title = f"Big day for {name}: {way} ({label} {ch[d] * 100:+.1f}%, EIA)"
+                for t in list(tickers) + ["_basket"]:
+                    out.append({"ticker": t, "date": str(d.date()), "title": title, "type": f"macro_{key}_{way}", "source": "EIA (official)",
+                                "r0": None, "r1": None, "r5": None, "r20": None, "r60": None, "x5": None, "x20": None})
+    return out, last
+
+
+ALPACA_FILL = {"gas": "UNG", "oil": "USO"}
+
+
+def _alpaca_fill(tickers, last):
+    """The days after EIA's last published day: the UNG and USO stand-ins from Alpaca, whatever the data mode (Faudel, Nov 30
+    2026: "For the recent days EIA hasn't published yet, use the USO and UNG stand-ins from Alpaca, not Yahoo. EIA fills
+    in the history once it catches up."). Same event names and sizes; replaced by EIA's own days at the next rebuild after
+    EIA posts them."""
+    import datetime as dt
+    import yfshim
+    try:
+        since = dt.date.fromisoformat(min(last.values())) - dt.timedelta(days=10)
+        px = yfshim._official_download(list(ALPACA_FILL.values()), start=str(since), auto_adjust=True)["Close"]
+    except Exception as e:
+        print("alpaca fill", type(e).__name__, str(e)[:120])
+        return []
+    out = []
+    for key, sym in ALPACA_FILL.items():
+        if sym not in px:
+            continue
+        name, thr, _ = EIA_EVENTS[key]
+        s_ = px[sym].dropna()
+        ch = s_.pct_change()
+        for way, m in (("up", ch >= thr), ("down", ch <= -thr)):
+            for d in m.index[m.fillna(False).values]:
+                if str(d.date()) <= last[key]:
+                    continue
+                title = f"Big day for {name}: {way} ({sym} {ch[d] * 100:+.1f}%, Alpaca, until EIA posts the day)"
+                for t in list(tickers) + ["_basket"]:
+                    out.append({"ticker": t, "date": str(d.date()), "title": title, "type": f"macro_{key}_{way}",
+                                "source": f"markets ({sym}, Alpaca)", "r0": None, "r1": None, "r5": None, "r20": None, "r60": None,
+                                "x5": None, "x20": None})
+    return out
+
+
+def _with_eia(out, tickers, start, mode):
+    """Gas and oil: EIA's official prices up to EIA's last published day; the days after it (EIA posts about weekly) from
+    the UNG and USO stand-ins on Alpaca until EIA catches up. The other source's gas and oil events are dropped."""
+    eia, last = _eia_events(tickers, start)
+    if eia is None:
+        return out, False
+    keep = [e for e in out if not e.get("type", "").startswith(tuple(f"macro_{k}_" for k in EIA_EVENTS))]
+    if mode == "compare":  # side by side: does EIA flag the same big days as the futures (Yahoo)?
+        try:
+            import yfshim as yf
+            for k in EIA_EVENTS:
+                a = {(e["date"], e["type"]) for e in out if e["ticker"] == "_basket" and e["type"].startswith(f"macro_{k}_")
+                     and OFFICIAL_FROM <= e["date"] <= last[k]}
+                b = {(e["date"], e["type"]) for e in eia if e["ticker"] == "_basket" and e["type"].startswith(f"macro_{k}_")
+                     and e["date"] >= OFFICIAL_FROM}
+                j = len(a & b) / max(1, len(a | b))
+                yf._note("eia_macro", True, f"{k}: Yahoo futures {len(a)} big days since 2016, EIA {len(b)}, same day {len(a & b)} ({j:.0%})")
+            yf._flush()
+        except Exception as e:
+            print("eia compare", e)
+    return keep + eia + _alpaca_fill(tickers, last), True
+
+
 def _macro(tickers, start):
     """The economy's big daily moves, attached to every stock (so the engine can see which group they help or hurt) and
     to the basket: gas sets power prices (CEG/VST/TLN), rates hit builders and miners raising money, the dollar and oil move commodities.
-    After the switch: the ETF stand-ins from 2016, the futures-based events before 2016 kept as they were; until then
-    the futures (Yahoo), with the ETF version compared day by day (yfshim's side-by-side)."""
+    Gas and oil come from EIA's official daily prices once its history is in (keyed.py), whatever the data source mode,
+    and from UNG and USO on Alpaca for the days EIA hasn't posted yet.
+    After the switch off Yahoo: the ETF stand-ins from 2016 for the dollar and the 10-year, the futures-based events
+    before 2016 kept as they were; until then the futures (Yahoo), with the ETF version compared day by day."""
     import yfshim as yf
     if yf.mode() == "official":
         try:
             old = [e for e in json.load(open(PATH)) if e.get("type", "").startswith("macro_") and e["date"] < OFFICIAL_FROM]
         except Exception:
             old = []
-        return old + _macro_etf(tickers, start)
+        return _with_eia(old + _macro_etf(tickers, start), tickers, start, "official")[0]
+    return _with_eia(_macro_futures(tickers, start), tickers, start, yf.mode())[0]
+
+
+def _macro_futures(tickers, start):
+    import yfshim as yf
     px = yf.download(list(MACRO), start=start, auto_adjust=True, progress=False)["Close"]
     out = []
     for sym, (name, thr) in MACRO.items():
