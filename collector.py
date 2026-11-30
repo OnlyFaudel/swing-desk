@@ -203,6 +203,10 @@ GDELT = [
 # alone would match a trading firm's filings).
 import contact
 EFTS_UA = contact.ua()
+# forms that mention our companies only as a holding or as the underlying of a structured note (Nov 29: 40 of 40 hits
+# for "Cameco" in three days were mostly these)
+EFTS_SKIP = ("13F", "N-PORT", "NPORT", "N-CSR", "N-Q", "N-30", "N-MFP", "N-CEN", "485", "497", "40-17", "24F", "424B2", "FWP",
+             "ABS", "N-1A", "N-2", "POS AM", "S-6", "13H", "TA-", "X-17", "N-23C")
 EFTS = [
     ("Cameco", ["CCJ"]), ("Cigar Lake", ["CCJ"]), ("McArthur River", ["CCJ"]), ("Westinghouse Electric", ["CCJ"]),
     ("NexGen Energy", ["NXE"]), ("Rook I", ["NXE"]), ("Denison Mines", ["DNN"]), ("Wheeler River", ["DNN"]),
@@ -227,11 +231,14 @@ def _efts(phrase, days=3, own_ciks=()):
         return []
     own = {str(int(c)) for c in own_ciks if str(c).strip().isdigit()}
     out = []
-    for h in ((d.get("hits") or {}).get("hits") or [])[:40]:
+    for h in ((d.get("hits") or {}).get("hits") or [])[:100]:
         src = h.get("_source") or {}
         ciks = [str(int(c)) for c in (src.get("ciks") or []) if str(c).strip().isdigit()]
         if not ciks or set(ciks) <= own:
             continue  # only our own company filed it: the fast lane has it already
+        form0 = str(src.get("form") or ((src.get("root_forms") or [""])[0])).upper()
+        if form0.startswith(EFTS_SKIP):
+            continue  # funds listing the stock among their holdings, and banks' notes linked to it: noise, not news
         adsh = str(src.get("adsh") or "")
         fname = str(h.get("_id") or "").split(":", 1)[-1]
         who = [n for n in (src.get("display_names") or []) if n]
@@ -392,10 +399,12 @@ def collect(cfg, max_age_days=4):
             raw += [{"title": h["title"], "outlet": "SEC full-text search", "summary": h["summary"], "link": h["link"], "ts": h["ts"],
                      "place": f"SEC full-text: {phrase}", "base": [t for t in tk if t in cfg["tickers"]]} for h in hits]
         time.sleep(0.25)
-    for i, (name, q) in enumerate(GDELT):  # the world's news, every outlet GDELT sees; only items routed to our stocks are kept here
-        if i:
-            time.sleep(5.5)
-        arts = _gdelt(q)
+    # the world's news, every outlet GDELT sees; only items routed to our stocks are kept here. GDELT answered 2 of 3 queries
+    # with "429 too many requests" on Nov 29 (5.5 s apart), so ONE query per run, in turn, each looking back 50 minutes:
+    # every query is asked every 45 minutes, and the site sees one request every 15.
+    k = int(time.time() // 900) % len(GDELT)
+    for i, (name, q) in enumerate(GDELT[k:k + 1]):
+        arts = _gdelt(q, minutes=50)
         health[name] = None if arts is None else len(arts)
         if not arts:
             continue

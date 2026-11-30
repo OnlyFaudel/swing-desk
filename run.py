@@ -17,7 +17,7 @@ THE PREPARATION:
 import sys, json, math, os, re, time, traceback, datetime as dt
 import urllib.request
 
-import gate, signals, feed, shadow, options_rec, inbox, research_lab, desk_memory, collector, reactors, archive, discovery, dossier, jobs, peers, world, uprice, congress, price_events, people, notes, plant, optspec, sput, catalysts, redteam, earnings, weekly, weather, shocks, licenses, deals, radarlog, watchdog, recent, judgment, afterhours, market, news, intel, account, learning, ops, memory, patient, broker as brk, dashboard, darwin, teambook, pattern_lab, social, radar, ratekeeper, vault, ledger, bigdata, egress, hunt, failures, conditions
+import gate, signals, feed, shadow, options_rec, inbox, research_lab, desk_memory, collector, reactors, archive, discovery, dossier, jobs, peers, world, uprice, congress, price_events, people, notes, plant, optspec, sput, catalysts, redteam, earnings, weekly, weather, shocks, licenses, deals, radarlog, watchdog, recent, judgment, afterhours, market, news, intel, account, learning, ops, memory, patient, broker as brk, dashboard, darwin, teambook, pattern_lab, social, radar, ratekeeper, vault, ledger, bigdata, egress, hunt, failures, conditions, bench, playbook, sector_map, nonnews, datagaps, evolution
 from agents import Desk, Budget, MOCK
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
@@ -892,6 +892,12 @@ def memory_daily(st, data=None):
     except Exception as e:
         print("peer events failed", e)
     desk_memory.fill(px, archive.EVENTS)
+    try:  # past examples the Hunter found (research/hunt/events.json): outcomes from our own prices, never typed in
+        playbook._hunted()
+        if os.path.exists(playbook.HUNTED):
+            desk_memory.fill(px, playbook.HUNTED)
+    except Exception as e:
+        print("hunted events", e)
     desk_memory.fill(px, discovery.HISTORY)
     desk_memory.fill(px, discovery.PEOPLE)
     try:  # price action as events (rebuilt each day from prices), outcomes filled the same way
@@ -910,6 +916,24 @@ def memory_daily(st, data=None):
                       art={"big": "New pattern found", "sub": s["event"][:60]})
     except Exception as e:
         print("discovery failed", e)
+    try:  # playbook cards for every kind of event, graded against what happened, thin ones sent to the Hunter
+        doc = playbook.build(px)
+        graded = playbook.check(discovery._events())
+        st["playbook"] = {"built": doc["built"], "cards": len(doc["cards"]), "thin": [c["name"] for c in doc["cards"].values() if c.get("thin")],
+                          "graded_21d": len(graded), "held_21d": sum(1 for g in graded if g[5])}
+        playbook.thin_to_hunt(doc["cards"])
+    except Exception as e:
+        print("playbook failed", e)
+    try:
+        st["sector_map"] = sector_map.build()
+    except Exception as e:
+        print("sector map failed", e)
+    try:  # non-news causes for moves nobody explained yet (free checks), handed to the Hunter with the question
+        for sp in ((st.get("news_radar") or {}).get("spots") or [])[-40:]:
+            if sp.get("status") != "found" and sp.get("date") and "non_news" not in sp:
+                sp["non_news"] = nonnews.check(sp.get("tickers") or [sp.get("ticker")], sp["date"], px)
+    except Exception as e:
+        print("non-news checks", e)
     try:  # market conditions on every day since 1995 (uranium trend, calm/panicky market) for tagging every result
         st["conditions"] = {"days": conditions.build(), "today": conditions.tag(dt.date.today()),
                             "change": conditions.regime_change(dt.date.today())}
@@ -922,6 +946,26 @@ def memory_daily(st, data=None):
         st["failures"] = {"new": failures.sync(st, dt.date.today(), {"high": hl["High"], "low": hl["Low"]}), **failures.summary()}
     except Exception as e:
         print("failure log failed", e)
+    try:  # the bench: nothing is deleted; benched ideas run on paper and come back only on new data
+        st["bench_sync"] = bench.sync(st, dt.date.today(), CFG)
+        for role, ver, what in bench.agent_versions(st, dt.date.today()):
+            feed.post("gate", f"Rewritten {role} agent ({ver}) {what} after its graded calls on the bench "
+                      + ("beat the old version's." if what == "took over" else "did not beat the old version's."), [], kind="learn")
+    except Exception as e:
+        print("bench failed", e)
+    try:
+        datagaps.sync(st)
+    except Exception as e:
+        print("data gaps failed", e)
+    try:  # the paper day-trading desk: setups that passed their replay record today's trades as practice (no money)
+        import daytrade
+        new_dt = daytrade.paper_today(st)
+        lab = json.load(open(daytrade.OUT)) if os.path.exists(daytrade.OUT) else {}
+        st["daytrade_view"] = {k: {x: v.get(x) for x in ("status", "days", "trades", "avg_pct_per_day", "t_stat")} for k, v in (lab.get("setups") or {}).items()}
+        if new_dt:
+            st["daytrade_view"]["paper_today"] = len(new_dt)
+    except Exception as e:
+        print("daytrade paper", e)
     ev = desk_memory.events()
     st["memory_view"] = {"events": len(ev), "with_outcomes": sum(e.get("r20") is not None for e in ev),
                          "playbooks": desk_memory.all_playbooks(list(T)), "watch": desk_memory.watch_all()[-60:],
@@ -1459,10 +1503,45 @@ def score_calls(st, prices, today):
             teambook.score_move(c, prices)
         except Exception as e:
             print("call vs S&P", e)
+        try:  # graded expectations (Nov 29, #3): did the claim come true, the probability score, and right-for-the-wrong-reason
+            bk = c.get("bk") or {}
+            grp = next((tks for tks in discovery.GROUPS.values() if c["ticker"] in tks), list(bk))
+            mates = [g for g in grp if g != c["ticker"] and g in bk and g in prices and bk.get(g)]
+            gmove = sum(prices[g] / bk[g] - 1 for g in mates) / len(mates) if mates else None
+            c["group_move_pct"] = round(gmove * 100, 2) if gmove is not None else None
+            up = c["direction"] == "up"
+            vs = c.get("vs") or "abs"
+            if vs == "group" and gmove is not None:
+                hit = (move - gmove > 0) == up
+            elif vs == "spy" and c.get("excess_pct") is not None:
+                hit = (c["excess_pct"] > 0) == up
+            else:
+                hit = c["result"] == "right"
+            c["claim_true"] = bool(hit)
+            if c.get("p"):
+                c["brier"] = round((c["p"] - (1.0 if hit else 0.0)) ** 2, 4)
+            if c["result"] == "right" and vs == "abs" and gmove is not None and (move - gmove > 0) != up:
+                c["lucky"] = True  # the stock went the called way only because its whole group did
+        except Exception as e:
+            print("call grading", e)
         c.pop("bk", None)
         t = tr.setdefault(c["role"], {"calls": 0, "right": 0, "last": []})
         t["calls"] += 1
         t["right"] += c["result"] == "right"
+        if c.get("brier") is not None:
+            t["brier_n"] = t.get("brier_n", 0) + 1
+            t["brier_sum"] = round(t.get("brier_sum", 0.0) + c["brier"], 4)
+        if c.get("lucky"):
+            t["lucky"] = t.get("lucky", 0) + 1
+        try:  # an agent that keeps missing gets its instructions rewritten (by the Hunter), tested on the bench first
+            if "@" not in c["role"] and t.get("brier_n", 0) >= 20 and 1 - t["brier_sum"] / t["brier_n"] / 0.25 < -0.05:
+                misses = [x for x in st.get("calls", []) if x.get("role") == c["role"] and x.get("claim_true") is False][-12:]
+                hunt.add("agent_rewrite", f"{c['role']}|{today:%Y-%m}", f"The {c['role']} agent's calls score worse than a coin flip: rewrite its instructions",
+                         {"role": c["role"], "record": {k: t.get(k) for k in ("calls", "right", "brier_n", "brier_sum", "lucky")},
+                          "misses": [{k: x.get(k) for k in ("date", "ticker", "direction", "days", "p", "vs", "move_pct", "group_move_pct", "why")} for x in misses]},
+                         priority=4)
+        except Exception as e:
+            print("rewrite queue", e)
         t["last"] = (t["last"] + [f"{c['ticker']} {c['direction']} {c['days']}d: {c['move_pct']:+.1f}% ({c['result']})"])[-8:]
         if c["result"] == "wrong":
             wrong.append(c)
@@ -2736,6 +2815,10 @@ def intel_tick(st, today, force=False):
             st["flags"][f"candles1:{today}"] = True
             subprocess.Popen(["nice", "-n", "10", sys.executable, "candles.py", "daily"], cwd=ROOT, start_new_session=True,
                              env={**os.environ, "CANDLE_MIN": "1"}, stdout=open("/tmp/candles1_daily.log", "a"), stderr=subprocess.STDOUT)
+        if now.time() >= dt.time(21, 30) and not st["flags"].get(f"daytrade:{today}"):  # the paper day-trading lab (daytrade.py)
+            st["flags"][f"daytrade:{today}"] = True
+            subprocess.Popen(["nice", "-n", "15", sys.executable, "daytrade.py", "nightly"], cwd=ROOT, start_new_session=True,
+                             stdout=open("/tmp/daytrade.log", "a"), stderr=subprocess.STDOUT)
         if (now.weekday() < 5 and not market.is_holiday(today) and dt.time(15, 45) <= now.time() < dt.time(16, 0)
                 and not st["flags"].get(f"options_full:{today}") and (CFG.get("options_recorder") or {}).get("enabled", True)):
             st["flags"][f"options_full:{today}"] = True  # every expiry, every strike, while bids and asks are live
@@ -3235,7 +3318,7 @@ def radar_daily(st, desk, data, today, now):
             speed = (f" Speed: {sp['n']} important stories reached the team a median {sp['median_min']} minutes after they came out "
                      f"({srcs})." + (f" Slowest: {slow['ticker']} \"{slow['title'][:70]}\" via {slow['source'][:30]}, {slow['lag_min'] // 60} h."
                                      if slow and slow["lag_min"] >= 120 else ""))
-        feed.post("radar", f"Radar this week: learned searches {sm['trial']} on trial, {sm['kept']} kept, {sm['retired']} retired."
+        feed.post("radar", f"Radar this week: learned searches {sm['trial']} on trial, {sm['kept']} kept, {sm.get('bench', 0) + sm.get('retired', 0)} on the bench (still running on paper)."
                   + (f" The team's news reading: {rec}." if rec else "") + speed, list(T), kind="learn")
 
 
@@ -3441,6 +3524,12 @@ def keep_records(st, today, now):
             st["options_full"] = json.load(open(lf))
     except Exception:
         pass
+    if time.time() - st.get("bench_search_at", 0) >= 1800:  # benched searches keep reading the news, on paper (bench.py)
+        st["bench_search_at"] = time.time()
+        try:
+            bench.run_searches(st)
+        except Exception as ex_:
+            print("bench searches", ex_)
     if time.time() - st.get("hunt_at", 0) >= 900:  # the Hunter's queue: open questions out, answers back in (hunt.py)
         st["hunt_at"] = time.time()
         try:
@@ -3490,6 +3579,14 @@ def money_week(st, today, now):
     body = "\n".join(f"- {l}" for l in ledger.weekly_post(rep) + ([f"Budget moved: {m}" for m in moves] if moves else []))
     feed.post("gate", "What our AI cost this month and what it brought in (the money rule: spend only where it pays):\n\n" + body,
               [], kind="learn", art={"big": f"AI: ${rep['spent_usd']:.2f} this month", "sub": f"{rep['hurdle_pct_of_account']}% of the account. Cost vs value"})
+    try:  # the weekly evolution report (Nov 29, #9)
+        ev = evolution.report(st, today)
+        st["evolution_week"] = {"week": str(today), "lines": ev}
+        feed.post("gate", "Weekly evolution report: what was born, benched and came back, each agent's record, what we learned "
+                  "and what data we're hunting:\n\n" + "\n".join(f"- {l}" for l in ev), [], kind="learn",
+                  art={"big": "How the desk evolved this week", "sub": ev[0][:80] if ev else ""})
+    except Exception as e:
+        print("evolution report", e)
 
 
 def announce_answers(st, today, now):
@@ -4299,7 +4396,15 @@ def _convene_news(st, desk, ex, data, prices, today, t, mat):
     try:
         ch = market.snapshot(data[t], prices[t]) if t in data else {}
         material = [{k: m.get(k) for k in ("title", "summary", "source", "link", "materiality", "direction", "novelty", "event_type")} for m in mat]
-        entry["investigator"] = desk.investigator(t, material, [f["title"] for f in st["news_feed"] if f["ticker"] == t][-15:], ch)
+        card, ripple = {}, None
+        try:  # the team pulls the playbook card and traces the sector map BEFORE it discusses (Nov 29, #2 and #4)
+            card = playbook.for_news(mat[0], t)
+            ripple = sector_map.ripple_text(mat[0].get("title") or "")
+            entry["card"] = [k for k in card if k != "how_to_use"]
+        except Exception as e:
+            print("card/ripple", e)
+        entry["investigator"] = desk.investigator(t, material, [f["title"] for f in st["news_feed"] if f["ticker"] == t][-15:], ch,
+                                                  card=card or None, ripple=ripple)
         try:
             entry["engineer"] = desk.ask("engineer", "fast", "Plant Engineer: the team's expert on how nuclear plants, mines, mills, "
                                          "enrichment and power markets physically work. Using how_it_works and plants_now, explain to the "
@@ -4323,6 +4428,7 @@ def _convene_news(st, desk, ex, data, prices, today, t, mat):
                "short_squeeze_note": "If short interest is high and this news is clearly good and new, short sellers may be forced to buy back fast; that can add to a move (not tested on history yet, use judgment).",
                "desk_memory_playbook": memory.playbook(st, t), "active_theses": active_theses(st, t),
                "similar_past_events": desk_memory.similar(mat[0]["title"], t),
+               "playbook_card": card or None, "sector_ripple": ripple,
                "what_this_kind_of_event_did_before": desk_memory.playbook(mat[0].get("event_type") or "other", list(T)),
                "rules": "You may SELL an open trade on clearly bad durable news, SKIP to cancel a waiting buy, or BUY a CONVICTION "
                         "trade: your own call from the news plus everything in desk_notes (bosses, insiders, lawsuits, deals, history, "
