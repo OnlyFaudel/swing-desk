@@ -2,9 +2,12 @@
 spreads and fees, apply settled-cash rules, and check both halves of the history" for the pairs and day/night tests).
 
 Runs on the VM (Alpaca keys, the 1-minute history on its disk), at night, resumable:
-  quotes   the real quoted spread (SIP national best bid and offer) in the first 30 seconds of 9:31 AM and of 3:59 PM, on
-           every 10th trading day since 2016, for the lab's stocks and funds (Alpaca's historical quotes, free once 15+
-           minutes old): what a market order pays at the open and the close
+  quotes   on every 10th trading day since 2016, for the lab's stocks and funds (Alpaca's historical SIP data, free once
+           15+ minutes old): the real quoted spread (national best bid and offer) in the first 30 seconds of 3:59 PM that
+           day and of 9:31 AM the next trading day (what a market order pays at the close and the open), and the real
+           auction prints: that day's official closing auction price and the next day's official opening auction price
+           (trades marked as the listing market's official close/open), so a night held through the auctions is
+           measured exactly
   minutes  from bigdata/candles1 (Alpaca 1-minute bars, 2016 on), per stock and day: the first 5 minutes' average price
            (VWAP 9:30-9:34), the last 5 minutes' (15:55-15:59), the first and last minute's prints, the 4:00 PM bar's
            opening print (where the closing auction lands), and the Abdi-Ranaldo spread estimate from the high/low/close
@@ -83,15 +86,51 @@ def _quotes(cl, t, day, a, b):
     return round(float(((ask[ok] - bid[ok]) / mid).median()), 6)
 
 
+OPEN_CODES, CLOSE_CODES = ("Q", "O"), ("M", "6")  # official open / opening prints; official close / closing prints
+
+
+def _auction(cl, t, day, which):
+    """The listing market's official auction price that day: 'close' (4:00-4:01 PM prints) or 'open' (9:30-9:31 AM)."""
+    from alpaca.data.requests import StockTradesRequest
+    from alpaca.data.enums import DataFeed
+    from zoneinfo import ZoneInfo
+    et = ZoneInfo("America/New_York")
+    d = dt.date.fromisoformat(day)
+    a, b = (dt.time(16, 0), dt.time(16, 1)) if which == "close" else (dt.time(9, 30), dt.time(9, 31))
+    req = StockTradesRequest(symbol_or_symbols=t, start=dt.datetime.combine(d, a, et), end=dt.datetime.combine(d, b, et),
+                             feed=DataFeed.SIP, limit=5000)
+    df = cl.get_stock_trades(req).df
+    if df is None or df.empty or "conditions" not in df:
+        return None
+    codes = set(CLOSE_CODES if which == "close" else OPEN_CODES)
+    # every market center reports its own official print; the auction's is the one they cluster on: take the median
+    hit = df[[bool(codes & set(c or [])) for c in df["conditions"]]]
+    if not len(hit):
+        return None
+    return round(float(hit["price"].median()), 4)
+
+
+def _try(fn, *a):
+    for attempt in range(3):
+        try:
+            return fn(*a)
+        except Exception as e:
+            print("spreadlab", fn.__name__, a[1:], repr(e)[:120], flush=True)
+            time.sleep(5 * (attempt + 1))
+    return None
+
+
 def quote_sample(deadline=None):
-    """Resumable: one request per stock, sampled day and window. Stops at the deadline (a timestamp)."""
+    """Resumable. For every 10th trading day d and each stock: [9:31 spread on the next day, 3:59 spread on d, closing
+    auction on d, opening auction on the next day]. Stops at the deadline (a timestamp)."""
     import intraday
     p = _load_prog()
     done = p.setdefault("quotes", {})
-    days = trading_days()[::EVERY]
+    all_days = trading_days()
     cl = intraday._client()
     n = 0
-    for day in days:
+    for i in range(0, len(all_days) - 1, EVERY):
+        day, nxt = all_days[i], all_days[i + 1]
         for t in LAB:
             key = f"{t}|{day}"
             if key in done:
@@ -99,19 +138,15 @@ def quote_sample(deadline=None):
             if deadline and time.time() > deadline:
                 _save_prog(p)
                 return n
-            row = []
-            for w, (a, b) in WINDOWS.items():
-                v = None
-                for attempt in range(3):
-                    try:
-                        v = _quotes(cl, t, day, a, b)
-                        break
-                    except Exception as e:
-                        print("spreadlab quotes", t, day, w, repr(e)[:120], flush=True)
-                        time.sleep(5 * (attempt + 1))
-                time.sleep(PACE)
-                row.append(v)
-            done[key] = row
+            row = [_try(_quotes, cl, t, nxt, *WINDOWS["open"])]
+            time.sleep(PACE)
+            row.append(_try(_quotes, cl, t, day, *WINDOWS["close"]))
+            time.sleep(PACE)
+            row.append(_try(_auction, cl, t, day, "close"))
+            time.sleep(PACE)
+            row.append(_try(_auction, cl, t, nxt, "open"))
+            time.sleep(PACE)
+            done[key] = row + [nxt]
             n += 1
             if n % 50 == 0:
                 _save_prog(p)
@@ -212,12 +247,15 @@ def summary():
     import pandas as pd
     p = _load_prog()
     by = {}
+    nights = {}
     for key, row in (p.get("quotes") or {}).items():
         t, day = key.split("|")
         y = day[:4]
-        for w, v in zip(WINDOWS, row):
+        for w, v in zip(WINDOWS, row[:2]):
             if v is not None:
                 by.setdefault(t, {}).setdefault(y, {}).setdefault(w, []).append(v)
+        if len(row) >= 5 and row[2] and row[3]:
+            nights.setdefault(t, []).append([day, row[4], row[2], row[3]])
     import statistics
     med = lambda xs: round(statistics.median(xs), 6) if xs else None
     out = {"about": "Median quoted spread as a fraction of the price (0.002 = 0.2%), at 9:31 AM (open) and 3:59 PM (close), "
@@ -225,7 +263,10 @@ def summary():
                     "(every day). Half of the spread is what a market order pays on each side. spreadlab.py.",
            "built": dt.datetime.now().strftime("%Y-%m-%d %H:%M"), "quotes_complete": bool(p.get("quotes_complete")),
            "sample": {t: {y: {w: med(v.get(w, [])) for w in WINDOWS} | {"n": len(v.get("open", []))} for y, v in ys.items()}
-                      for t, ys in by.items()}, "ar": {}}
+                      for t, ys in by.items()}, "ar": {},
+           "auction_nights": {t: sorted(v) for t, v in nights.items()},
+           "auction_nights_about": "[day, next day, closing auction price that day, opening auction price the next day] for the "
+                                   "sampled nights (raw prices: adjust nothing; a split or dividend night shows as a jump)"}
     for f in sorted(os.listdir(OUT)) if os.path.exists(OUT) else []:
         if f.startswith("minute_exec_") and f.endswith(".csv.gz"):
             d = pd.read_csv(os.path.join(OUT, f), dtype={"t": str, "date": str})
