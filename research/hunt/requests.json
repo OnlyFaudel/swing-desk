@@ -1,0 +1,53 @@
+{
+ "about": "Research asks from Faudel's chat sessions (the players layer, Nov 29 2026; plan: https://claude.ai/artifact/14NDJAzhfmwyaj2LAQZuxw). Only chat sessions write this file; the Hunter answers with \"for\": the request id and never edits it.",
+ "items": [
+  {
+   "id": "req-players-verify",
+   "priority": 5,
+   "status": "open",
+   "added": "2026-11-29 21:30",
+   "title": "Confirm the players marked 'to confirm' and find where each one publishes",
+   "detail": "Confirm with a source (role, firm, still current): ALPS Advisors' role for Sprott's US uranium ETFs; Segra Capital (Arthur Hyde); Tribeca Investment Partners' nuclear fund; John Ciampaglia (Sprott Asset Management); Per Jander (WMC Energy); UxC and TradeTech (who speaks for them); former NRC chairs Allison Macfarlane and Gregory Jaczko and former commissioner Jeff Baran; Yellow Cake plc's purchase option with Kazatomprom. Name the energy reporters who most often break stories on our stocks (Reuters, Bloomberg, Utility Dive, World Nuclear News, Heatmap, Canary Media). For every player, list where they publish in public (Bluesky, Substack, podcast, own site, fund letters, X handle) with URLs, and an RSS feed URL when one exists. Write research/hunt/players.json (format in README)."
+  },
+  {
+   "id": "req-etf-mechanics",
+   "priority": 5,
+   "status": "open",
+   "added": "2026-11-29 21:30",
+   "title": "How the uranium and nuclear funds are forced to trade: ETF rebalances, the Sprott trust, Yellow Cake",
+   "detail": "For URA, URNM, URNJ, NLR and NUKZ: the index each tracks, its rebalance and reconstitution schedule (exact dates for 2025-2027 if published), the daily holdings file URL and format, and where shares outstanding are published. For the Sprott Physical Uranium Trust: how its at-the-market raises work (premium needed), where its purchases are announced, and the dates of its big buying periods since 2021. For Yellow Cake plc: its raises and purchases with dates. Write sources.json entries (how to read each file) and research/hunt/calendar.json entries for dated events (format in README)."
+  },
+  {
+   "id": "req-legal-sources",
+   "priority": 4,
+   "status": "open",
+   "added": "2026-11-29 21:30",
+   "title": "Which player-data sources allow automated reading, and how",
+   "detail": "Read each site's terms and say whether the bot may read it automatically, and how (API, bulk file, RSS, page): Canada's SEDI (insider reports for CCJ, NXE, DNN); the House Clerk's financial disclosure site and the Senate's eFD (members' trades); the Senate lobbying disclosure API (does it need a free key?); USAspending.gov's API; free, legal sources of earnings-call transcripts for our 13 companies (company IR pages that post them first). Write sources.json entries with terms_ok and plug_in."
+  },
+  {
+   "id": "req-conference-calendar",
+   "priority": 3,
+   "status": "open",
+   "added": "2026-11-29 21:30",
+   "title": "The yearly calendar of conferences where our sector's players speak",
+   "detail": "Uranium, nuclear fuel, mining and power conferences (and the big banks' energy and mining conferences) where our 13 companies or the funds above present: dates for the next 12 months, who presents, and where webcasts or transcripts appear. Write research/hunt/calendar.json entries."
+  },
+  {
+   "id": "req-x-test",
+   "priority": 4,
+   "status": "open",
+   "added": "2026-11-29 21:30",
+   "title": "Is X worth paying for? Test on news that cites X posts",
+   "detail": "Find news stories from the last 8 weeks that cite X posts about our stocks or the sector. For each, read the post's time from its link (an X post ID encodes its creation time: milliseconds = (id >> 22) + 1288834974657); never open X itself. Compare with when our sources first had the story (data/vault/*.jsonl.gz 'seen' times, state.json news_latency and news_feed). List accounts that beat us 3+ times, by how long. Write research/hunt/x_test.md with a table and a line starting VERDICT: (shortlist and posts/day, or not worth it). Never log in, scrape X or use unofficial readers."
+  },
+  {
+   "id": "req-reddit-test",
+   "priority": 4,
+   "status": "open",
+   "added": "2026-11-29 21:30",
+   "title": "Is Reddit (and 4chan) ever first? Test with ApeWisdom and search results",
+   "detail": "ApeWisdom counts mentions on WallStreetBets, r/stocks, r/investing, 4chan's /biz and more. For the big moves in our stocks over the last 8 weeks (news_radar spots, price events), check whether mention counts jumped before the move and before our news had the story (state.json social, data/social, ApeWisdom's public pages through search results). Also check Reddit threads that show up in search results, with their posting times. Write research/hunt/reddit_test.md with a table and a line starting VERDICT:. Never log in, scrape Reddit or 4chan, or use unofficial readers."
+  }
+ ]
+}

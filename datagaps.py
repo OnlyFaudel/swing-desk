@@ -83,11 +83,15 @@ def sync(st):
         g.setdefault("last", g["first"])
         g["source"] = {x: f.get(x) for x in ("source", "url", "cost", "how", "plug_in", "status", "terms_ok")}
         h = _host(f.get("url") or "")
-        paid = "paid" in str(f.get("status", "")).lower() or (str(f.get("cost", "")).strip().lower() not in ("", "free", "0", "$0"))
+        cost = str(f.get("cost", "")).strip().lower()
+        paid = "paid" in str(f.get("status", "")).lower() or not (cost in ("", "0", "$0") or cost.startswith("free"))
+        email = "email" in str(f.get("how", "")).lower() or "account" in cost
         if h and (sites.get(h) or {}).get("calls_24h", 0) > (sites.get(h) or {}).get("failed_24h", 0):
             g["status"] = "built"
         elif paid:
             g["status"] = "waiting: paid (the money rule asks Faudel first)"
+        elif email:
+            g["status"] = "waiting: email-only (needs the bot inbox, if the re-test says it's worth it)"
         elif "key" in str(f.get("status", "")).lower():
             g["status"] = "waiting: needs a free key"
         else:
