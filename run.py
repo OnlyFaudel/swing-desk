@@ -877,45 +877,14 @@ def hawk_events(st):
 
 
 # ======================================================================= desk memory (long-term)
-def memory_daily(st, data=None):
-    if not any(e.get("source") == "SEC (backfill)" for e in desk_memory.events()):  # not "if empty": news events can arrive first
-        n = desk_memory.backfill_sec(list(T))
-        feed.post("researcher", f"Loaded {n:,} company events from SEC filings since 2019 into the desk's long-term memory "
-                  "(contracts, earnings, share offerings, leadership changes), with what each stock did afterwards.", kind="learn",
-                  art={"big": f"{n:,} past events remembered", "sub": "Long-term memory loaded from SEC filings since 2019"})
-    import yfinance as yf
-    px = yf.download(list(T), start="2006-01-01", auto_adjust=True, progress=False)["Close"]  # deep history: events back to 2007
-    px["_basket"] = (px[list(T)].pct_change().mean(axis=1).fillna(0) + 1).cumprod()
-    desk_memory.fill(px)
-    try:
-        peers.run()  # related companies' filings (Oklo, NuScale...) as events on our whole basket
-    except Exception as e:
-        print("peer events failed", e)
-    desk_memory.fill(px, archive.EVENTS)
-    try:  # past examples the Hunter found (research/hunt/events.json): outcomes from our own prices, never typed in
-        playbook._hunted()
-        if os.path.exists(playbook.HUNTED):
-            desk_memory.fill(px, playbook.HUNTED)
-    except Exception as e:
-        print("hunted events", e)
-    desk_memory.fill(px, discovery.HISTORY)
-    desk_memory.fill(px, discovery.PEOPLE)
-    try:  # price action as events (rebuilt each day from prices), outcomes filled the same way
-        price_events.build(list(T))
-        desk_memory.fill(px, price_events.PATH)
-    except Exception as e:
-        print("price events failed", e)
-    try:  # the discovery engine: test every kind of event on everything collected, every night
-        res, new = discovery.run()
-        st["discovery"] = {k: res[k] for k in ("run_at", "events", "tests_tonight", "tests_ever")} | {"survivors": len(res["survivors"])}
-        for s in new[:3]:
-            feed.post("researcher", f"New pattern found by the discovery engine: {s['event']} -> {s['avg_pct']:+.2f}% "
-                      f"{discovery.PLAIN.get(s['metric'], s['metric'])} ({s['n']} cases; older half {s['older_avg']:+.2f}%, newer half "
-                      f"{s['newer_avg']:+.2f}%; it survived the correction for the {res['tests_tonight']} patterns tested tonight). "
-                      "It goes into every stock file and the agents' context.", kind="learn",
-                      art={"big": "New pattern found", "sub": s["event"][:60]})
-    except Exception as e:
-        print("discovery failed", e)
+def nightly_builders(st, px=None):
+    """Nov 29 build (Faudel's #1-#9): playbook cards, the sector map, non-news checks, market conditions, the failure log,
+    the bench, data gaps and the paper day-trading desk. Runs inside memory_daily every evening, and once at start-up off
+    hours when the cards don't exist yet (so the first cards are ready before the next session)."""
+    if px is None:
+        import yfinance as yf
+        px = yf.download(list(T), start="2006-01-01", auto_adjust=True, progress=False)["Close"]
+        px["_basket"] = (px[list(T)].pct_change().mean(axis=1).fillna(0) + 1).cumprod()
     try:  # playbook cards for every kind of event, graded against what happened, thin ones sent to the Hunter
         doc = playbook.build(px)
         graded = playbook.check(discovery._events())
@@ -966,6 +935,48 @@ def memory_daily(st, data=None):
             st["daytrade_view"]["paper_today"] = len(new_dt)
     except Exception as e:
         print("daytrade paper", e)
+
+
+def memory_daily(st, data=None):
+    if not any(e.get("source") == "SEC (backfill)" for e in desk_memory.events()):  # not "if empty": news events can arrive first
+        n = desk_memory.backfill_sec(list(T))
+        feed.post("researcher", f"Loaded {n:,} company events from SEC filings since 2019 into the desk's long-term memory "
+                  "(contracts, earnings, share offerings, leadership changes), with what each stock did afterwards.", kind="learn",
+                  art={"big": f"{n:,} past events remembered", "sub": "Long-term memory loaded from SEC filings since 2019"})
+    import yfinance as yf
+    px = yf.download(list(T), start="2006-01-01", auto_adjust=True, progress=False)["Close"]  # deep history: events back to 2007
+    px["_basket"] = (px[list(T)].pct_change().mean(axis=1).fillna(0) + 1).cumprod()
+    desk_memory.fill(px)
+    try:
+        peers.run()  # related companies' filings (Oklo, NuScale...) as events on our whole basket
+    except Exception as e:
+        print("peer events failed", e)
+    desk_memory.fill(px, archive.EVENTS)
+    try:  # past examples the Hunter found (research/hunt/events.json): outcomes from our own prices, never typed in
+        playbook._hunted()
+        if os.path.exists(playbook.HUNTED):
+            desk_memory.fill(px, playbook.HUNTED)
+    except Exception as e:
+        print("hunted events", e)
+    desk_memory.fill(px, discovery.HISTORY)
+    desk_memory.fill(px, discovery.PEOPLE)
+    try:  # price action as events (rebuilt each day from prices), outcomes filled the same way
+        price_events.build(list(T))
+        desk_memory.fill(px, price_events.PATH)
+    except Exception as e:
+        print("price events failed", e)
+    try:  # the discovery engine: test every kind of event on everything collected, every night
+        res, new = discovery.run()
+        st["discovery"] = {k: res[k] for k in ("run_at", "events", "tests_tonight", "tests_ever")} | {"survivors": len(res["survivors"])}
+        for s in new[:3]:
+            feed.post("researcher", f"New pattern found by the discovery engine: {s['event']} -> {s['avg_pct']:+.2f}% "
+                      f"{discovery.PLAIN.get(s['metric'], s['metric'])} ({s['n']} cases; older half {s['older_avg']:+.2f}%, newer half "
+                      f"{s['newer_avg']:+.2f}%; it survived the correction for the {res['tests_tonight']} patterns tested tonight). "
+                      "It goes into every stock file and the agents' context.", kind="learn",
+                      art={"big": "New pattern found", "sub": s["event"][:60]})
+    except Exception as e:
+        print("discovery failed", e)
+    nightly_builders(st, px)
     ev = desk_memory.events()
     st["memory_view"] = {"events": len(ev), "with_outcomes": sum(e.get("r20") is not None for e in ev),
                          "playbooks": desk_memory.all_playbooks(list(T)), "watch": desk_memory.watch_all()[-60:],
@@ -3530,6 +3541,17 @@ def keep_records(st, today, now):
             bench.run_searches(st)
         except Exception as ex_:
             print("bench searches", ex_)
+    if not os.path.exists(playbook.PATH) and not st["flags"].get("builders_boot") and (
+            now.weekday() >= 5 or now.time() >= dt.time(17, 0) or now.time() < dt.time(7, 0)):
+        st["flags"]["builders_boot"] = True  # first build of the Nov 29 pieces right away, not at the next evening review
+        try:
+            T[:] = st.get("active") or CFG["tickers"]
+            nightly_builders(st)
+            feed.post("researcher", f"Built {st.get('playbook', {}).get('cards', 0)} playbook cards from the event history (what each kind of "
+                      "event did next to each of our stocks), the sector map, market-condition tags since 1995, the failure log and the "
+                      "bench. The team pulls the card for each news item before it discusses.", kind="learn")
+        except Exception as ex_:
+            print("first build", ex_)
     if time.time() - st.get("keyed_at", 0) >= 3600:  # free sources that need a free key (keyed.py): silent until the key is in
         st["keyed_at"] = time.time()
         try:
