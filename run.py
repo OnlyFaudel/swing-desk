@@ -2870,18 +2870,19 @@ def intel_tick(st, today, force=False):
                              stdout=open("/tmp/holders13f.log", "a"), stderr=subprocess.STDOUT)
         # analyst actions from Alpaca's Benzinga news (official, analyst_news.py): back to 2015 at night until done, then
         # each evening's new items. The state file is read only when a launch is due.
-        if (not st["flags"].get("analyst_news_backfilled") and (now.weekday() >= 5 or now.time() >= dt.time(20, 30) or now.time() < dt.time(6, 0))
+        if (not st["flags"].get("analyst_news_backfilled_v2") and (now.weekday() >= 5 or now.time() >= dt.time(20, 30) or now.time() < dt.time(6, 0))
                 and time.time() - st["flags"].get("analyst_news_bf_t", 0) > 3600):
-            an_bf = ((json.load(open(os.path.join(ROOT, "memory", "analyst_actions.json"))).get("backfill") or {})
-                     if os.path.exists(os.path.join(ROOT, "memory", "analyst_actions.json")) else {})
+            an_doc = (json.load(open(os.path.join(ROOT, "memory", "analyst_actions.json")))
+                      if os.path.exists(os.path.join(ROOT, "memory", "analyst_actions.json")) else {})
+            an_bf = an_doc.get("backfill") or {}
             import analyst_news as _an
-            if an_bf and all(an_bf.get(x) == "done" for x in _an.TICKERS):
-                st["flags"]["analyst_news_backfilled"] = True
+            if an_doc.get("backfill_version") == _an.BACKFILL_VERSION and an_bf and all(an_bf.get(x) == "done" for x in _an.TICKERS):
+                st["flags"]["analyst_news_backfilled_v2"] = True
             else:
                 st["flags"]["analyst_news_bf_t"] = time.time()
                 subprocess.Popen(["nice", "-n", "15", sys.executable, "analyst_news.py", "backfill"], cwd=ROOT, start_new_session=True,
                                  stdout=open("/tmp/analyst_news.log", "a"), stderr=subprocess.STDOUT)
-        if (st["flags"].get("analyst_news_backfilled") and now.weekday() < 5 and not market.is_holiday(today) and now.time() >= dt.time(17, 0)
+        if (st["flags"].get("analyst_news_backfilled_v2") and now.weekday() < 5 and not market.is_holiday(today) and now.time() >= dt.time(17, 0)
                 and not st["flags"].get(f"analyst_news_up:{today}")):
             st["flags"][f"analyst_news_up:{today}"] = True
             subprocess.Popen(["nice", "-n", "15", sys.executable, "analyst_news.py", "update"], cwd=ROOT, start_new_session=True,
