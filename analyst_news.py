@@ -30,6 +30,7 @@ NAMES = {"CCJ": r"Cameco", "NXE": r"NexGen", "UEC": r"Uranium Energy", "DNN": r"
          "LEU": r"Centrus|USEC", "BWXT": r"BWX", "CEG": r"Constellation", "VST": r"Vistra", "TLN": r"Talen",
          "OKLO": r"Oklo", "SMR": r"NuScale", "NNE": r"Nano Nuclear|NANO Nuclear"}
 TICKERS = list(NAMES)
+BACKFILL_VERSION = 2  # Nov 29 first run stopped after one page per stock (and none for CCJ, DNN): re-run with a log
 
 VERBS = {"upgrades": "up", "upgraded": "up", "downgrades": "down", "downgraded": "down", "maintains": "main", "keeps": "main",
          "reiterates": "reit", "reaffirms": "reit", "initiates coverage on": "init", "initiates coverage of": "init",
@@ -179,6 +180,11 @@ def _page(ticker, start, end=None, token=None, content=False, sort="desc"):
 
 
 def _read(items, ticker, roundups):
+    try:  # the same items also announce results dates (earnings_dates.py)
+        import earnings_dates
+        earnings_dates.add_news(ticker, items)
+    except Exception as e:
+        print("earnings dates", ticker, e)
     acts = []
     for it in items:
         a = parse(it.get("headline"), ticker, it.get("created_at"))
@@ -206,37 +212,66 @@ def _roundup_bodies(ticker, roundups, pace):
 
 
 def backfill(tickers=TICKERS, pace=0.6, max_calls=900):
-    """Walk each ticker's news back to 2015 (newest first), one ticker at a time, resumable."""
+    """Walk each ticker's news back to 2015 (newest first), one ticker at a time, resumable. Writes a short log per
+    stock (pages, items, how far back, how many parsed, rating-like headlines it could not read, errors) in the file."""
     if not _lock(OUT + ".lock"):
         return {"skipped": "another backfill is running"}
     doc = _load()
+    if doc.get("backfill_version") != BACKFILL_VERSION:
+        doc["backfill"], doc["backfill_version"] = {}, BACKFILL_VERSION
+    dbg = doc.setdefault("debug", {})
     calls = 0
     for t in tickers:
         state = doc["backfill"].get(t)
         if state == "done":
             continue
+        g = dbg.setdefault(t, {"pages": 0, "items": 0, "parsed": 0, "oldest": None, "newest": None, "unread": [], "error": None,
+                               "stopped": None})
         end = state if state else None
         token, roundups, got = None, [], 0
-        while calls < max_calls:
-            d = _page(t, START, end=end, token=token)
-            calls += 1
-            items = d.get("news") or []
-            got += _add(doc, _read(items, t, roundups))
-            if items:
-                oldest = min(x["created_at"] for x in items)
-                doc["backfill"][t] = oldest
-                if not doc["cursor"].get(t):
-                    doc["cursor"][t] = max(x["created_at"] for x in items)
-            token = d.get("next_page_token")
-            if not token or not items:
-                doc["backfill"][t] = "done"
-                break
-            if calls % 20 == 0:
-                _save(doc)
-            time.sleep(pace)
+        try:
+            while calls < max_calls:
+                d = _page(t, START, end=end, token=token)
+                calls += 1
+                items = d.get("news") or []
+                g["pages"] += 1
+                g["items"] += len(items)
+                acts = _read(items, t, roundups)
+                g["parsed"] += len(acts)
+                for it in items:
+                    h = it.get("headline") or ""
+                    if len(g["unread"]) < 8 and re.search(r"Upgrade|Downgrade|Maintain|Reiterat|Initiat|Price Target", h) and not parse(h, t, it.get("created_at")):
+                        g["unread"].append(h[:160])
+                got += _add(doc, acts)
+                if items:
+                    oldest = min(x["created_at"] for x in items)
+                    newest = max(x["created_at"] for x in items)
+                    g["oldest"] = min(g["oldest"] or oldest, oldest)
+                    g["newest"] = max(g["newest"] or newest, newest)
+                    doc["backfill"][t] = oldest
+                    if not doc["cursor"].get(t):
+                        doc["cursor"][t] = newest
+                token = d.get("next_page_token")
+                if not items:
+                    g["stopped"] = "empty page"
+                    doc["backfill"][t] = "done"
+                    break
+                if not token:  # no page token: walk the window back by time instead, until 2015 or no progress
+                    oldest = min(x["created_at"] for x in items)
+                    if oldest <= "2015-01-02" or (end and oldest >= end):
+                        g["stopped"] = "reached 2015" if oldest <= "2015-01-02" else "no progress"
+                        doc["backfill"][t] = "done"
+                        break
+                    g["by_time"] = g.get("by_time", 0) + 1
+                    end = (dt.datetime.fromisoformat(oldest.replace("Z", "+00:00")) - dt.timedelta(seconds=1)).strftime("%Y-%m-%dT%H:%M:%SZ")
+                if calls % 20 == 0:
+                    _save(doc)
+                time.sleep(pace)
+        except Exception as e:
+            g["error"] = f"{type(e).__name__}: {str(e)[:200]}"
         got += _add(doc, _roundup_bodies(t, roundups, pace))
         _save(doc)
-        print(f"analyst news backfill {t}: {got} actions, {calls} calls so far", flush=True)
+        print(f"analyst news backfill {t}: {got} actions, {calls} calls so far; {g}", flush=True)
         if calls >= max_calls:
             break
     _save(doc)

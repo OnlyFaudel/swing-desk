@@ -511,9 +511,20 @@ def fund_records(doc=None):
     return out
 
 
+_FUND_CACHE = {}
+
+
 def fund_moves(ticker, doc=None, recs=None, top=3):
     """The latest quarter's 13F moves in this stock by funds with 10+ graded 13F moves (followed first), for the team."""
-    doc = doc or _load(_fund_path(), {"grades": {}})
+    if doc is None:  # the grades file is big after the backfill: read it once per change, not once per news item
+        try:
+            m = os.path.getmtime(_fund_path())
+        except Exception:
+            return None
+        if _FUND_CACHE.get("m") != m:
+            d_ = _load(_fund_path(), {"grades": {}})
+            _FUND_CACHE.update({"m": m, "doc": d_, "recs": fund_records(d_)})
+        doc, recs = _FUND_CACHE["doc"], recs or _FUND_CACHE["recs"]
     recs = recs or fund_records(doc)
     rows = [r for r in (doc.get("grades") or {}).values() if r["ticker"] == ticker]
     if not rows:

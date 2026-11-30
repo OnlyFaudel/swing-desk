@@ -27,7 +27,10 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 LOG = os.path.join(ROOT, "memory", "sidebyside.json")
 OVERRIDE = os.path.join(ROOT, "memory", "data_source.json")
 CORE = ("daily_bars", "intraday_bars", "last_price", "options")
-TOL = {"daily_bars": 0.002, "intraday_bars": 0.005, "last_price": 0.005, "options_oi": 0.05, "options_mid": 0.10}
+# measured on the VM's first night (Nov 29): Alpaca's close is the last regular-session print, Yahoo's sometimes the closing
+# auction; a 0.3% gap on CCJ and a cent on $2 stocks are not errors. A cent (or 0.5%) is the bar for the latest close.
+TOL = {"daily_bars": 0.005, "intraday_bars": 0.005, "last_price": 0.005, "options_oi": 0.05, "options_mid": 0.10}
+CENT = 0.011
 _L = threading.Lock()
 _AGG = {}
 _LAST = {}
@@ -58,6 +61,13 @@ def __getattr__(name):  # anything else (yf.Tickers, yf.__version__ ...) is plai
 
 
 # ---------------------------------------------------------------- official sources
+def _officially(sym):
+    """Symbols the official sources cover: U.S. stocks and ETFs, crypto (-USD), the VIX. Not foreign listings (.TO),
+    indices (^N225), futures or currencies (NG=F, CADUSD=X): those stay on Yahoo until the Hunter finds official ones."""
+    s = str(sym)
+    return s == "^VIX" or not (s.startswith("^") or "." in s or "=" in s)
+
+
 def _alpaca(url):
     import ratekeeper
     k, s = os.environ.get("ALPACA_KEY"), os.environ.get("ALPACA_SECRET")
@@ -155,10 +165,21 @@ def _bars(symbols, start, end, interval="1d", auto_adjust=True, prepost=False):
 def _official_download(tickers, start=None, end=None, period=None, interval="1d", auto_adjust=True, prepost=False, **kw):
     import pandas as pd
     syms = [tickers] if isinstance(tickers, str) else list(tickers)
-    a, b = _span(start, end, period if period else (None if start else "1mo"))
+    sessions = None
+    if not start and period in ("1d", "2d", "5d") and _TF.get(interval, "1Day") not in ("1Day", "1Week", "1Month"):
+        sessions = int(period[0])  # Yahoo's '1d' at 15-minute bars = the last session, also on a Sunday
+        a, b = _span(None, end, {1: "7d", 2: "7d", 5: "15d"}[sessions])
+    else:
+        a, b = _span(start, end, period if period else (None if start else "1mo"))
     got = _bars(syms, a, b, interval, auto_adjust, prepost)
     if not got:
         return pd.DataFrame()
+    if sessions:
+        for s_ in list(got):
+            df_ = got[s_]
+            if len(df_):
+                days_ = sorted({ix.date() for ix in df_.index})[-sessions:]
+                got[s_] = df_[[ix.date() in days_ for ix in df_.index]]
     fields = ["Close", "High", "Low", "Open", "Volume"]
     cols = {(f, s): got[s][f] for f in fields for s in syms if s in got}
     df = pd.DataFrame(cols)
@@ -318,7 +339,7 @@ def _cmp_frames(kind, yres, tickers, kw):
         yc, oc = yres["Close"], ores["Close"]
         tol = TOL["intraday_bars" if kind == "intraday_bars" else "daily_bars"]
         for t in (yc.columns if hasattr(yc, "columns") else []):
-            if str(t).startswith("^") and t != "^VIX" or "." in str(t):
+            if not _officially(t):
                 _note("still_yahoo", True, f"no official source for {t}")
                 continue
             if t not in oc.columns:
@@ -332,11 +353,14 @@ def _cmp_frames(kind, yres, tickers, kw):
                 _note(kind, False, f"{t}: official has {len(common)} of {len(a)} bars"); continue
             if not len(common):
                 continue
-            last_gap = abs(b.loc[common[-1]] - a.loc[common[-1]]) / abs(a.loc[common[-1]])
+            px_ = abs(float(a.loc[common[-1]])) or 1.0
+            last_gap = abs(b.loc[common[-1]] - a.loc[common[-1]]) / px_
             ra, rb = a.loc[common].pct_change().dropna(), b.loc[common].pct_change().dropna()
-            ret_ok = float(((ra - rb).abs() <= 0.003).mean()) if len(ra) else 1.0
-            _note(kind, last_gap <= tol and ret_ok >= 0.98,
-                  f"{t}: latest close gap {last_gap:.2%}, daily moves within 0.3 points {ret_ok:.0%} of {len(ra)}")
+            lvl = a.loc[common].abs().shift(1).reindex(ra.index)  # a cent on each of two closes, in return terms
+            rtol = (2 * CENT / lvl).clip(lower=0.003).fillna(0.003)
+            ret_ok = float(((ra - rb).abs() <= rtol).mean()) if len(ra) else 1.0
+            _note(kind, last_gap <= max(tol, CENT / px_) and ret_ok >= 0.98,
+                  f"{t}: latest close gap {last_gap:.2%}, daily moves within 0.3 points (or 2 cents) {ret_ok:.0%} of {len(ra)}")
     except Exception as e:
         _note(kind, False, error=f"{type(e).__name__}: {str(e)[:160]}")
 
@@ -347,13 +371,13 @@ def download(tickers, *args, **kw):
     kind = "daily_bars" if _TF.get(interval, "1Day") in ("1Day", "1Week", "1Month") else "intraday_bars"
     if m == "official":
         syms = [tickers] if isinstance(tickers, str) else list(tickers)
-        if all(not (s.startswith("^") and s != "^VIX") and "." not in s for s in syms):
+        if all(_officially(s) for s in syms):
             try:
                 return _official_download(tickers, **{k: v for k, v in kw.items() if k in ("start", "end", "period", "interval", "auto_adjust", "prepost")})
             except Exception as e:
                 _note(kind, False, error=f"official failed, used Yahoo: {type(e).__name__}: {str(e)[:120]}")
         else:
-            _note("still_yahoo", True, f"no official source: {[s for s in syms if s.startswith('^') or '.' in s][:5]}")
+            _note("still_yahoo", True, f"no official source: {[s for s in syms if not _officially(s)][:5]}")
     res = _yf.download(tickers, *args, **kw)
     if m == "compare" and res is not None and not getattr(res, "empty", True) and _sample(kind):
         _bg(_cmp_frames, kind, res, tickers, {k: v for k, v in kw.items() if k in ("start", "end", "period", "interval", "auto_adjust", "prepost")})
@@ -367,15 +391,42 @@ class Ticker:
         self._t = t
         self._y = _yf.Ticker(t, *a, **kw)
 
-    def __getattr__(self, k):  # info, calendar, holders, analyst actions, financials: still Yahoo (counted)
-        if k in ("info", "calendar", "institutional_holders", "major_holders", "mutualfund_holders", "upgrades_downgrades",
+    def __getattr__(self, k):  # calendar, holders, analyst actions, financials: still Yahoo (counted); info: see below
+        if k == "info":
+            return self._info()
+        if k in ("calendar", "institutional_holders", "major_holders", "mutualfund_holders", "upgrades_downgrades",
                  "financials", "balance_sheet", "cashflow", "insider_transactions", "earnings_dates", "recommendations"):
             _note("still_yahoo", True, f"{k}")
         return getattr(self._y, k)
 
+    def _info(self):
+        """After the switch: fundamentals.py (SEC XBRL, Alpaca prices, Benzinga analysts, 13F, the kept profile). During
+        the side-by-side: Yahoo's answer; its static part is kept for later, and its numbers are compared with ours."""
+        m = mode()
+        if m == "official" and _officially(self._t):
+            try:
+                import fundamentals
+                return fundamentals.info(self._t)
+            except Exception as e:
+                _note("company_info", False, error=f"official failed, used Yahoo: {type(e).__name__}: {str(e)[:120]}")
+        _note("still_yahoo", True, "info")
+        y = self._y.info
+        if m == "compare" and isinstance(y, dict) and y:
+            try:
+                import fundamentals
+                fundamentals.keep_profile(self._t, y)
+                o = fundamentals.info(self._t)
+                for k_, tol_ in (("marketCap", 0.15), ("totalRevenue", 0.15)):
+                    a_, b_ = y.get(k_), o.get(k_)
+                    if a_ and b_ and (k_ != "totalRevenue" or (o.get("financialCurrency") or "USD") == (y.get("financialCurrency") or "USD")):
+                        _note("company_info", abs(b_ / a_ - 1) <= tol_, f"{self._t} {k_}: Yahoo {a_:,.0f}, ours {b_:,.0f}")
+            except Exception as e:
+                _note("company_info", False, error=f"{type(e).__name__}: {str(e)[:120]}")
+        return y
+
     def history(self, *a, **kw):
         m = mode()
-        if m == "official" and not self._t.startswith("^") and "." not in self._t:
+        if m == "official" and _officially(self._t):
             try:
                 d = _official_download(self._t, **{k: v for k, v in kw.items() if k in ("start", "end", "period", "interval", "auto_adjust", "prepost")})
                 if d is not None and not d.empty:

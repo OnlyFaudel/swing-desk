@@ -58,5 +58,29 @@
   "plug_in": "Email only for reliable delivery; the archive listing refused our automated fetch. Conditional sign-up if the 2-week re-test still shows it ahead of our feeds.",
   "status": "proposed",
   "found_at": "2026-11-29 19:35"
+ },
+ {
+  "for": "req-x-test",
+  "need": "The President's Truth Social posts on data centers, power and nuclear (the Oct 21 2026 'make their own electricity' post came before a day when CEG rose 4.6% and VST 3.9%; we had nothing on it)",
+  "source": "The American Presidency Project (UCSB), 'Truth Social Posts of <date>' pages",
+  "url": "https://www.presidency.ucsb.edu/documents/truth-social-posts-september-1-2026",
+  "cost": "free",
+  "how": "page (one page per day; each post has its own PT/ET time and its truthsocial.com link)",
+  "terms_ok": null,
+  "plug_in": "History and next-day only, not real time. Once a day, read the newest 'Truth Social Posts of' pages listed on the archive and keep the posts that mention data center, electricity, power, grid, nuclear, uranium, reactor or one of our companies, with their ET times, as political_day evidence. The listing feed we found (taxonomy/term/423/all/feed) came back as plain text and stale (newest July 2025), so use the pages. Terms not read yet: the footer links UCSB's general terms of use; check them on the VM before automating. Real-time reading of truthsocial.com itself is not proposed (terms unclear; no official API found).",
+  "status": "proposed",
+  "found_at": "2026-11-29 23:40"
+ },
+ {
+  "for": "req-x-test",
+  "need": "Earnings-call remarks by big power buyers (SpaceX, Tesla, Nvidia, Microsoft, Alphabet, Amazon, Meta) about power limits and nuclear (Musk's Oct 20 2026 'power and cooling, not chips' remark moved BE, CEG, VST and TLN the next day; we had it 1-2 days late)",
+  "source": "Each company's own IR results page and its 8-K (Item 2.02) press release; the call itself is a public webcast",
+  "url": "https://www.sec.gov/cgi-bin/browse-edgar",
+  "cost": "free",
+  "how": "SEC EDGAR filings (8-K) plus the bot's existing news terms",
+  "terms_ok": true,
+  "plug_in": "Add these 7 companies' results days to the calendar (already among the rules' big-tech results days) and, for the evening after each call, add Google News terms '<company> earnings call power', '<company> nuclear', 'Musk power constraint'. Read the 8-K exhibit 99.1 for the words power, energy, electricity, nuclear, gigawatt. Transcripts behind logins stay out.",
+  "status": "proposed",
+  "found_at": "2026-11-29 23:40"
  }
 ]
