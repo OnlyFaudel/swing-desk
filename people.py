@@ -68,9 +68,31 @@ def one(t):
         trades.append({"date": (r.get("Start Date") or "")[:10], "who": r.get("Insider"), "role": r.get("Position"), "kind": kind,
                        "shares": r.get("Shares"), "value_usd": round(val * fx, 2) if isinstance(val, (int, float)) and val == val else None,
                        "what": r.get("Text"), "source": source})
-    ana = _rows(getattr(tk, "upgrades_downgrades", None), 400)
-    analysts = [{"date": (r.get("GradeDate") or r.get("index") or "")[:10], "firm": r.get("Firm"), "action": r.get("Action"),
-                 "from": r.get("FromGrade"), "to": r.get("ToGrade"), "target": r.get("currentPriceTarget")} for r in ana]
+    official = []
+    try:  # analyst actions from Alpaca's Benzinga news (official, analyst_news.py); Yahoo's table only until the switch
+        import analyst_news
+        official = [{"date": a["date"], "firm": a["firm"], "action": a.get("action"), "from": a.get("from") or "", "to": a.get("to") or "",
+                     "target": a.get("target"), "analyst": a.get("analyst")} for a in analyst_news.latest(t, 400)]
+    except Exception as e:
+        print("analyst news", t, e)
+    if yf.mode() == "official" and official:
+        analysts = official
+    else:
+        ana = _rows(getattr(tk, "upgrades_downgrades", None), 400)
+        analysts = [{"date": (r.get("GradeDate") or r.get("index") or "")[:10], "firm": r.get("Firm"), "action": r.get("Action"),
+                     "from": r.get("FromGrade"), "to": r.get("ToGrade"), "target": r.get("currentPriceTarget")} for r in ana]
+        if official and analysts:  # side by side: does the official feed have Yahoo's last 90 days of actions?
+            try:
+                import players as _pl
+                cut = str(dt.date.today() - dt.timedelta(days=90))
+                mine = {(a["date"], _pl.canon_firm(a["firm"])) for a in official}
+                near = lambda a: any((str(dt.date.fromisoformat(a["date"]) + dt.timedelta(days=k)), _pl.canon_firm(a["firm"])) in mine for k in (-1, 0, 1))
+                recent = [a for a in analysts if a["date"] >= cut and a.get("firm")]
+                hit = sum(1 for a in recent if near(a))
+                yf._note("analyst_actions", not recent or hit >= 0.9 * len(recent),
+                         f"{t}: official feed has {hit} of Yahoo's {len(recent)} actions in 90 days")
+            except Exception as e:
+                print("analyst compare", t, e)
     holders = _rows(getattr(tk, "institutional_holders", None), 15)
     year_ago = str(dt.date.today() - dt.timedelta(days=365))
     sold = sum((x["value_usd"] or 0) for x in trades if x["kind"] == "sell" and x["date"] >= year_ago)
