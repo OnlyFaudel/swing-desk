@@ -29,7 +29,8 @@ def _ts(e):
 def sec_filings(t, cik, cfg):
     """Company filings straight from the SEC (8-K, 6-K, 10-Q, offerings...)."""
     import json, datetime as dt
-    ua = f"SwingDesk personal research {cfg.get('sec_contact_email') or 'swingdesk.bot@gmail.com'}"
+    import contact
+    ua = contact.ua(cfg)
     url = f"https://data.sec.gov/submissions/CIK{cik}.json"
     try:
         r = json.loads(ratekeeper.fetch(url, {"User-Agent": ua}, timeout=20))["filings"]["recent"]
@@ -177,7 +178,7 @@ def sec_map(cache):
     m = cache.get("sec_map")
     if m and _t.time() - m.get("t", 0) < 7 * 86400:
         return m["map"]
-    req = urllib.request.Request("https://www.sec.gov/files/company_tickers.json", headers={"User-Agent": "SwingDesk research swingdesk.bot@gmail.com"})
+    req = urllib.request.Request("https://www.sec.gov/files/company_tickers.json", headers={"User-Agent": __import__("contact").ua()})
     d = json.load(urllib.request.urlopen(req, timeout=30))
     mp = {v["ticker"]: [str(v["cik_str"]).zfill(10), v["title"]] for v in d.values()}
     cache["sec_map"] = {"t": _t.time(), "map": mp}

@@ -17,7 +17,7 @@ THE PREPARATION:
 import sys, json, math, os, re, time, traceback, datetime as dt
 import urllib.request
 
-import gate, signals, feed, shadow, options_rec, inbox, research_lab, desk_memory, collector, reactors, archive, discovery, dossier, jobs, peers, world, uprice, congress, price_events, people, notes, plant, optspec, sput, catalysts, redteam, earnings, weekly, weather, shocks, licenses, deals, radarlog, watchdog, recent, judgment, afterhours, market, news, intel, account, learning, ops, memory, patient, broker as brk, dashboard, darwin, teambook, pattern_lab, social, radar, ratekeeper, vault, ledger
+import gate, signals, feed, shadow, options_rec, inbox, research_lab, desk_memory, collector, reactors, archive, discovery, dossier, jobs, peers, world, uprice, congress, price_events, people, notes, plant, optspec, sput, catalysts, redteam, earnings, weekly, weather, shocks, licenses, deals, radarlog, watchdog, recent, judgment, afterhours, market, news, intel, account, learning, ops, memory, patient, broker as brk, dashboard, darwin, teambook, pattern_lab, social, radar, ratekeeper, vault, ledger, bigdata, egress, hunt, failures, conditions
 from agents import Desk, Budget, MOCK
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
@@ -910,6 +910,18 @@ def memory_daily(st, data=None):
                       art={"big": "New pattern found", "sub": s["event"][:60]})
     except Exception as e:
         print("discovery failed", e)
+    try:  # market conditions on every day since 1995 (uranium trend, calm/panicky market) for tagging every result
+        st["conditions"] = {"days": conditions.build(), "today": conditions.tag(dt.date.today()),
+                            "change": conditions.regime_change(dt.date.today())}
+    except Exception as e:
+        print("conditions failed", e)
+    try:  # every failure saved with what we expected, what happened and why (failures.py)
+        import yfinance as _yf
+        hl = _yf.download(sorted({v.get("ticker") for v in (st.get("vp_skipped") or [])[-200:] if v.get("ticker")}) or ["SPY"],
+                          period="3mo", auto_adjust=True, progress=False)
+        st["failures"] = {"new": failures.sync(st, dt.date.today(), {"high": hl["High"], "low": hl["Low"]}), **failures.summary()}
+    except Exception as e:
+        print("failure log failed", e)
     ev = desk_memory.events()
     st["memory_view"] = {"events": len(ev), "with_outcomes": sum(e.get("r20") is not None for e in ev),
                          "playbooks": desk_memory.all_playbooks(list(T)), "watch": desk_memory.watch_all()[-60:],
@@ -2708,13 +2720,15 @@ def intel_tick(st, today, force=False):
             st["flags"][f"candles5:{today}"] = True
             subprocess.Popen([sys.executable, "candles.py", "daily"], cwd=ROOT, start_new_session=True,
                              env={**os.environ, "CANDLE_MIN": "5"}, stdout=open("/tmp/candles5_daily.log", "a"), stderr=subprocess.STDOUT)
-        c1 = {}  # 1-minute prices for the whole practice field (Nov 29: for the day-trading desk to come)
+        c1 = {}  # 1-minute prices for the whole practice field, back to 2016, kept on the VM's disk (bigdata/candles1)
         try:
-            c1 = json.load(open(os.path.join(ROOT, "data/candles1/_progress.json")))
+            c1 = json.load(open(os.path.join(bigdata.BIG, "candles1", "_progress_back.json")))
         except Exception:
             pass
+        st["candles1_backfill"] = {k: c1.get(k) for k in ("cursor", "weeks_done", "rows", "paused", "_complete", "last", "feed")}
+        night1 = now.weekday() >= 5 or now.time() >= dt.time(20, 0) or now.time() < dt.time(6, 30)
         last1 = st["flags"].get("candles1_backfill_t", 0)
-        if idle and not c1.get("_complete") and time.time() - (last1 if isinstance(last1, (int, float)) else 0) > 1800:
+        if night1 and not c1.get("_complete") and time.time() - (last1 if isinstance(last1, (int, float)) else 0) > 1800:
             st["flags"]["candles1_backfill_t"] = time.time()
             subprocess.Popen(["nice", "-n", "15", sys.executable, "candles.py", "backfill"], cwd=ROOT, start_new_session=True,
                              env={**os.environ, "CANDLE_MIN": "1"}, stdout=open("/tmp/candles1_backfill.log", "a"), stderr=subprocess.STDOUT)
@@ -2725,7 +2739,12 @@ def intel_tick(st, today, force=False):
         if (now.weekday() < 5 and not market.is_holiday(today) and dt.time(15, 45) <= now.time() < dt.time(16, 0)
                 and not st["flags"].get(f"options_full:{today}") and (CFG.get("options_recorder") or {}).get("enabled", True)):
             st["flags"][f"options_full:{today}"] = True  # every expiry, every strike, while bids and asks are live
-            subprocess.Popen(["nice", "-n", "5", sys.executable, "options_rec.py", "full"], cwd=ROOT, start_new_session=True,
+            subprocess.Popen(["nice", "-n", "5", sys.executable, "options_rec.py", "full", "sector"], cwd=ROOT, start_new_session=True,
+                             stdout=open("/tmp/options_full.log", "a"), stderr=subprocess.STDOUT)
+        if (now.weekday() < 5 and not market.is_holiday(today) and dt.time(16, 10) <= now.time() < dt.time(18, 0)
+                and not st["flags"].get(f"options_full_rest:{today}") and (CFG.get("options_recorder") or {}).get("enabled", True)):
+            st["flags"][f"options_full_rest:{today}"] = True  # every other practice-field stock, paced, after the close (VM disk)
+            subprocess.Popen(["nice", "-n", "10", sys.executable, "options_rec.py", "full", "rest"], cwd=ROOT, start_new_session=True,
                              stdout=open("/tmp/options_full.log", "a"), stderr=subprocess.STDOUT)
         op = {}
         try:
@@ -3382,16 +3401,34 @@ def keep_records(st, today, now):
         month = now.strftime("%Y-%m")
         if e.get("month") != month:
             e.update(month=month, bytes=0)
+        prev_bytes = e.get("bytes", 0)
         if e.get("last_tx") is not None:
             e["bytes"] = e.get("bytes", 0) + max(0, tx - e["last_tx"] if tx >= e["last_tx"] else tx)  # a reboot resets the counter
             e["since"] = e.get("since") or now.strftime("%Y-%m-%d %H:%M")
         e["last_tx"] = tx
+        # what each part sent (egress.py): GitHub saves, AI prompts, web requests; "other" = what no part claims
+        got = egress.take()
+        if got:
+            pm = e.setdefault("parts", {})
+            if pm.get("_month") != month:
+                pm.clear(); pm["_month"] = month; pm["_start_bytes"] = prev_bytes if e.get("month") == month else 0
+                pm["_since"] = now.strftime("%Y-%m-%d %H:%M")
+            for k, (b, c) in got.items():
+                v = pm.setdefault(k, [0, 0]); v[0] += b; v[1] += c
+            claimed = sum(v[0] for k, v in pm.items() if not k.startswith("_") and k != "fetch_new_connections")
+            pm["_other_bytes"] = max(0, e["bytes"] - pm.get("_start_bytes", 0) - claimed)
         import calendar as _cal
         days_in = _cal.monthrange(now.year, now.month)[1]
         tracked_days = max(0.25, (now - dt.datetime.fromisoformat(e["since"]).replace(tzinfo=now.tzinfo)).total_seconds() / 86400) if e.get("since") else 0
         if tracked_days >= 1:
             e["mb"] = round(e["bytes"] / 1e6, 1)
             e["projected_month_mb"] = round(e["bytes"] / 1e6 / tracked_days * days_in)
+            pm = e.get("parts") or {}
+            span = e["bytes"] - pm.get("_start_bytes", 0)
+            if span > 0:
+                e["split_pct"] = {k: round(100 * v[0] / span) for k, v in pm.items()
+                                  if not k.startswith("_") and k != "fetch_new_connections"}
+                e["split_pct"]["other"] = round(100 * pm.get("_other_bytes", 0) / span)
             if e["projected_month_mb"] > 900 and tracked_days >= 3:
                 notify_once(st, "egress", "VM data out heading past the free 1 GB",
                             f"At this pace the VM sends about {e['projected_month_mb']} MB this month; Google's free tier covers 1 GB, "
@@ -3399,11 +3436,27 @@ def keep_records(st, today, now):
     except Exception as ex_:
         print("egress meter", ex_)
     try:
-        lf = os.path.join(ROOT, "data", "options_full", "_last.json")
+        lf = os.path.join(bigdata.BIG, "options_full", "_last.json")
         if os.path.exists(lf):
             st["options_full"] = json.load(open(lf))
     except Exception:
         pass
+    if time.time() - st.get("hunt_at", 0) >= 900:  # the Hunter's queue: open questions out, answers back in (hunt.py)
+        st["hunt_at"] = time.time()
+        try:
+            hunt.sync(st, today)
+            hunt.alerts(st, notify_once, today)
+        except Exception as ex_:
+            print("hunt queue", ex_)
+    if time.time() - (st.get("disk") or {}).get("_t", 0) >= 6 * 3600:
+        try:
+            st["disk"] = {**bigdata.usage(), "_t": time.time()}
+            if st["disk"]["disk_free_gb"] < bigdata.MIN_FREE_GB + 1:
+                notify_once(st, f"disk:{today}", "VM disk almost full",
+                            f"{st['disk']['disk_free_gb']} GB free of {st['disk']['disk_total_gb']} GB. The 1-minute backfill and the "
+                            "full option chains pause below 3 GB free. Growing the VM's disk to 30 GB (standard) stays inside the free tier.")
+        except Exception as ex_:
+            print("disk usage", ex_)
     if time.time() - st.get("source_health_at", 0) >= 300:
         st["source_health_at"] = time.time()
         st["source_health"] = {"at": now.strftime("%Y-%m-%d %H:%M"), "sites": dict(list(ratekeeper.view().items())[:60])}
@@ -3427,6 +3480,10 @@ def money_week(st, today, now):
     if now.weekday() != 5 or now.time() < dt.time(11, 0) or st["flags"].get(f"ledger:{today}"):
         return
     st["flags"][f"ledger:{today}"] = True
+    try:
+        st["failures_week"] = failures.weekly(st, today)
+    except Exception as e:
+        print("failure clusters", e)
     rep = ledger.report(st, CFG, today)
     moves = ledger.rebalance(st, CFG, today)
     st["ledger_report"] = rep
@@ -5006,6 +5063,13 @@ def main():
                 except Exception as e:
                     traceback.print_exc()
                     notify_once(st, "cycle_error", "Desk cycle error", str(e)[:250])
+                    try:
+                        tb_ = traceback.extract_tb(e.__traceback__)[-1]
+                        failures.log("error", "the desk cycle runs clean", f"{type(e).__name__}: {str(e)[:200]}",
+                                     f"{os.path.basename(tb_.filename)}:{tb_.lineno} in {tb_.name}", tags=["cycle"],
+                                     key=f"err|{type(e).__name__}|{tb_.filename}|{tb_.lineno}|{now:%Y-%m-%d}")
+                    except Exception:
+                        pass
                 st["heartbeat"] = now.strftime("%Y-%m-%d %H:%M")
                 save_state(st)
                 if time.time() - last_dash > 300:
@@ -5018,14 +5082,20 @@ def main():
                 if os.environ.get("AUTO_GIT") == "1" and (time.time() - last_push > (600 if active else 3600) or (news and time.time() - last_push > 45)):
                     st["_pushed_feed"] = fresh
                     before = os.popen(f"git -C {ROOT} rev-parse HEAD").read().strip()
-                    rc = os.system(f"cd {ROOT} && for p in state.json docs orders data memory research/trial_ledger.json research/discoveries.json; do [ -e \"$p\" ] && git add -A \"$p\"; done; "
+                    rc = os.system(f"cd {ROOT} && for p in state.json docs orders data memory research/trial_ledger.json research/discoveries.json research/hunt/queue.json; do [ -e \"$p\" ] && git add -A \"$p\"; done; "
                                    f"git commit -qm 'desk {now:%F %H:%M}' >/dev/null 2>&1; "
                                    # a pull that stops halfway (as on Nov 25, 04:42) used to block every later save; clear it and fall back to a merge
                                    f"(test -d .git/rebase-merge -o -d .git/rebase-apply) && git rebase --abort >/dev/null 2>&1; "
                                    f"git pull -q --rebase --autostash -X theirs >/dev/null 2>&1 || {{ git rebase --abort >/dev/null 2>&1; "
-                                   f"git pull -q --no-rebase --no-edit -X ours >/dev/null 2>&1; }}; git push -q")
+                                   f"git pull -q --no-rebase --no-edit -X ours >/dev/null 2>&1; }}; git push --progress 2>/tmp/desk_push.log")
                     if rc:
                         notify_once(st, "git_push", "Desk can't save to GitHub", "The page won't update until the VM can push (check the deploy key).")
+                    try:  # what this save sent: git's own count of the pack, plus ~8 KB for the two SSH sessions (pull + push)
+                        m_ = re.findall(r"Writing objects: 100% \(\d+/\d+\), ([\d.]+) (bytes|KiB|MiB|GiB)", open("/tmp/desk_push.log").read())
+                        n_ = float(m_[-1][0]) * {"bytes": 1, "KiB": 1024, "MiB": 1048576, "GiB": 1073741824}[m_[-1][1]] if m_ else 0
+                        egress.add("git", int(n_) + 8000)
+                    except Exception:
+                        pass
                     last_push = time.time()
                     # research/ scripts never run inside the bot, and the scheduled researchers push them during market hours: no restart for those
                     changed = os.popen(f"git -C {ROOT} diff --name-only {before} HEAD -- '*.py' config.json requirements.txt deploy ':(exclude)research/'").read().strip()

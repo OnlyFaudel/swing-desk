@@ -14,7 +14,8 @@ import numpy as np, pandas as pd
 ROOT = os.path.dirname(os.path.abspath(__file__))
 DIR = os.path.join(ROOT, "memory")
 EV, WA = os.path.join(DIR, "events.json"), os.path.join(DIR, "watch.json")
-UA = "SwingDesk research swingdesk.bot@gmail.com"
+import contact
+UA = contact.ua()
 ITEMS = {"1.01": "contract_deal", "1.02": "contract_end", "2.01": "acquisition", "2.02": "earnings", "2.03": "new_debt",
          "3.02": "offering_dilution", "5.02": "leadership_change", "7.01": "company_update", "8.01": "company_update"}
 STOP = set("the a an and or of to in on for with at by from as is are was be its it this that after over new says inc corp co".split())

@@ -28,6 +28,7 @@ money when models also sized and executed. So agents advise, code enforces.
 Set DESK_MOCK=1 to run with fake answers (no key, no cost).
 """
 import json, os, re, datetime as dt
+import egress
 import feed
 
 MOCK = os.environ.get("DESK_MOCK") == "1"
@@ -137,6 +138,14 @@ class Desk:
         return self.cfg["agents_enabled"] and (MOCK or self.client is not None)
 
     # ---------------- plumbing
+    def _create(self, **kw):
+        """Every API call goes through here, so the VM's data-out meter can count the prompt text we send (egress.py)."""
+        try:
+            egress.add("ai", len(json.dumps(kw, default=str)) + 1500)
+        except Exception:
+            pass
+        return self.client.messages.create(**kw)
+
     def _check_budget(self, role=None):
         today, month = str(dt.date.today()), str(dt.date.today())[:7]
         if self.spend["day"] != today:
@@ -293,22 +302,22 @@ class Desk:
             kw["tools"] = [{"type": "web_search_20250305", "name": "web_search", "max_uses": web_search}]
         wh = self.state.setdefault("web_search_health", {"ok": 0, "errors": {}}) if web_search else None
         try:
-            resp = self.client.messages.create(**kw)
+            resp = self._create(**kw)
         except Exception as e:
             msg = str(e).lower()
             if web_search and "tool" in msg:
                 wh["refused"] = {"at": dt.datetime.now().strftime("%Y-%m-%d %H:%M"), "model": model, "error": str(e)[:300]}
                 try:
                     kw["tools"] = [{"type": "web_search_20260209", "name": "web_search", "max_uses": web_search, "allowed_callers": ["direct"]}]
-                    resp = self.client.messages.create(**kw)
+                    resp = self._create(**kw)
                 except Exception as e2:
                     wh["refused"]["fallback_error"] = str(e2)[:300]
                     kw.pop("tools")  # answer without the web rather than not at all (the prompt says never to invent)
-                    resp = self.client.messages.create(**kw)
+                    resp = self._create(**kw)
             elif "thinking" in msg or "output_config" in msg or "effort" in msg:  # model refused the setting: give it room instead
                 kw.pop("thinking", None); kw.pop("output_config", None)
                 kw["max_tokens"] = max(kw["max_tokens"], 3000)
-                resp = self.client.messages.create(**kw)
+                resp = self._create(**kw)
             else:
                 raise
         searches = 0
@@ -338,7 +347,7 @@ class Desk:
         text = "".join(b.text for b in resp.content if getattr(b, "type", "") == "text")
         if not text.strip() or getattr(resp, "stop_reason", "") == "max_tokens":  # ran out of room: one retry with more
             kw["max_tokens"] = int(max_tokens * 2.5)
-            resp = self.client.messages.create(**kw)
+            resp = self._create(**kw)
             cost += self._charge(role, model, resp.usage, 0)
             text = "".join(b.text for b in resp.content if getattr(b, "type", "") == "text") or text
         out = parse_json(text)
