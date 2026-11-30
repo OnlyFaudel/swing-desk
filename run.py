@@ -2972,6 +2972,24 @@ def intel_tick(st, today, force=False):
             st["flags"][f"candles1:{today}"] = True
             subprocess.Popen(["nice", "-n", "10", sys.executable, "candles.py", "daily"], cwd=ROOT, start_new_session=True,
                              env={**os.environ, "CANDLE_MIN": "1"}, stdout=open("/tmp/candles1_daily.log", "a"), stderr=subprocess.STDOUT)
+        # official daily prices for research (officialdaily.py, Nov 30: "keep yfinance out of all new work"): Alpaca daily
+        # bars for every research ticker since 2016, into data/daily; the first fill after the evening jobs, then a top-up
+        # each trading evening at 5:50 PM
+        try:
+            import officialdaily as _od
+            odone = _od.complete()
+            late = now.weekday() >= 5 or market.is_holiday(today) or now.time() >= dt.time(18, 10) or now.time() < dt.time(7, 30)
+            if not odone and late and time.time() - st["flags"].get("officialdaily_bf_t", 0) > 1800:
+                st["flags"]["officialdaily_bf_t"] = time.time()
+                subprocess.Popen(["nice", "-n", "15", sys.executable, "officialdaily.py", "backfill"], cwd=ROOT, start_new_session=True,
+                                 stdout=open("/tmp/officialdaily.log", "a"), stderr=subprocess.STDOUT)
+            elif (odone and now.weekday() < 5 and not market.is_holiday(today) and now.time() >= dt.time(17, 50)
+                  and not st["flags"].get(f"officialdaily:{today}")):
+                st["flags"][f"officialdaily:{today}"] = True
+                subprocess.Popen(["nice", "-n", "15", sys.executable, "officialdaily.py", "daily"], cwd=ROOT, start_new_session=True,
+                                 stdout=open("/tmp/officialdaily.log", "a"), stderr=subprocess.STDOUT)
+        except Exception as e_:
+            print("officialdaily launch", e_)
         so_age = (time.time() - os.path.getmtime(holders13f.OUT)) if os.path.exists(holders13f.OUT) else 1e9
         if ((now.weekday() >= 5 or now.time() >= dt.time(20, 0)) and so_age > 6 * 86400
                 and time.time() - st["flags"].get("holders13f_t", 0) > 2 * 3600):
