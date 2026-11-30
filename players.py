@@ -10,10 +10,14 @@ months. Measured from the close of the action day: the first-day jump is not cre
 Neutral starts (Hold, Equal-Weight) and unchanged targets are logged but not graded. A grade is final once its 6 months
 are up, and is never recomputed (so grades from Yahoo's long history survive the move to Alpaca's, which starts in 2016).
 
-Follow / bench (players with 10+ graded calls): right 60%+ of the time with an average edge of 2+ points -> follow (their items go
-to the front of the news queue and the team sees the record); right half the time or less, or no average edge -> bench
-(their rating headlines stop reaching the agents unless we hold the stock or have a buy waiting; they stay in the log
-and keep being graded, and come back only by being right on new calls). In between -> watch. Under 10 -> new.
+Follow / bench (players with 10+ graded calls). The luck check is the bot's own (pattern_lab's hurdle, discovery's
+halves): with many players graded, a few look great by chance, so a record counts as skill only when its hit rate beats
+luck by z >= max(2, sqrt(2 ln N)), N = every player of that kind ever graded (68 banks -> 2.9), AND it holds in both
+its older and newer half. Every record shows how sure it is: how often luck alone does this well, and how many of the
+N would by chance. Follow = right 60%+ with a 2+ point average edge AND past the luck check (its items go to the front
+of the news queue). Bench = right half the time or less, or no average edge (its rating headlines stop reaching the
+agents unless we hold the stock or have a buy waiting; still logged and graded; back only by being right on new
+calls). In between, including good records luck could explain -> watch. Under 10 -> new.
 
 memory/players.json         the registry: research/players_seed.json + what our files show (13F holders, analyst firms)
                             + what the Hunter confirmed (research/hunt/players.json), each with its record
@@ -349,6 +353,47 @@ def _distinct(rows, days=90):
     return keep
 
 
+def _tail(k, n):
+    """How often luck alone (a coin) gets k or more of n right."""
+    from math import comb
+    return sum(comb(n, i) for i in range(k, n + 1)) / 2 ** n if n else 1.0
+
+
+def hurdle(N):
+    """The luck hurdle for the best of N players (pattern_lab's rule): sqrt(2 ln N), never below 2."""
+    from math import log, sqrt
+    return round(max(2.0, sqrt(2 * log(max(N, 2)))), 2)
+
+
+def _halves(c3):
+    """Older and newer half of the graded calls: each must be right more than half the time with a positive edge."""
+    if len(c3) < MIN_N:
+        return None
+    rows = sorted(c3, key=lambda r: r["date"])
+    h = len(rows) // 2
+    out = []
+    for part in (rows[:h], rows[h:]):
+        e = [r["dir"] * r["vs_group_3m"] for r in part if r.get("vs_group_3m") is not None]
+        out.append(sum(bool(r["right_3m"]) for r in part) / len(part) > 0.5 and (not e or float(np.mean(e)) > 0))
+    return all(out)
+
+
+def luck(rec, N, family="players"):
+    """Add how sure a record is, given that N players of its kind were graded, and its final status."""
+    from statistics import NormalDist
+    n = rec.get("n", 0)
+    if not n:
+        return rec
+    p = _tail(rec["right_3m"], n)
+    z = NormalDist().inv_cdf(min(max(1 - p, 1e-12), 1 - 1e-12)) if p < 1 else -9.0
+    hz = hurdle(N)
+    rec.update({"p_luck": round(p, 4), "z": round(z, 2), "hurdle_z": hz, "graded_in_family": N, "family": family,
+                "lucky_expected": round(N * p, 1)})
+    rec["beats_luck"] = bool(n >= MIN_N and z >= hz and rec.get("halves_agree"))
+    rec["status"] = status(rec)
+    return rec
+
+
 def _rec(rows):
     """One record from graded calls (dir != 0), repeats counted once."""
     rows = _distinct([r for r in rows if r.get("dir")])
@@ -366,7 +411,8 @@ def _rec(rows):
     if c6:
         out.update({"n_6m": len(c6), "right_6m": sum(bool(r["right_6m"]) for r in c6),
                     "avg_edge_6m_pts": round(float(np.mean(e6)), 1) if e6 else None})
-    out["status"] = status(out)
+    out["halves_agree"] = _halves(c3)
+    out["status"] = status(out)  # 'follow' only once luck() has checked it against the others graded
     return out
 
 
@@ -376,11 +422,19 @@ def status(rec):
         return "new"
     hit = rec["right_3m"] / n
     edge = rec.get("avg_edge_3m_pts")
-    if hit >= 0.6 and (edge is None or edge >= FOLLOW_EDGE):
-        return "follow"
     if hit <= 0.5 or (edge is not None and edge <= 0):
         return "bench"
+    if hit >= 0.6 and (edge is None or edge >= FOLLOW_EDGE) and rec.get("beats_luck"):
+        return "follow"
     return "watch"
+
+
+def _family(recs, family):
+    """The luck check across one kind of player (banks, funds, people): N = every one graded."""
+    N = sum(1 for r in recs.values() if r.get("n"))
+    for r in recs.values():
+        luck(r, N, family)
+    return recs
 
 
 def records(doc=None):
@@ -398,7 +452,7 @@ def records(doc=None):
         rec["covers"] = sorted({r["ticker"] for r in rows})
         rec["analysts"] = sorted({r["analyst"] for r in rows if r.get("analyst")})[:6]
         out[f] = rec
-    return out
+    return _family(out, "banks")
 
 
 def record_line(name, rec, ticker=None):
@@ -415,7 +469,16 @@ def record_line(name, rec, ticker=None):
     t = (rec.get("by_stock") or {}).get(ticker) if ticker else None
     if t and t.get("n"):
         s += f"; on {ticker}: {t['right_3m']} of {t['n']}"
-    s += f" [{({'follow': 'FOLLOW', 'bench': 'BENCHED: no better than chance', 'watch': 'watch', 'new': 'too few to judge'})[rec['status']]}]"
+    if rec.get("p_luck") is not None and rec["right_3m"] / rec["n"] > 0.5:
+        fam = rec.get("family") or "players"
+        s += (f"; how sure: luck alone does this well {rec['p_luck']:.0%} of the time, so of the {rec['graded_in_family']} {fam} graded "
+              f"about {rec['lucky_expected']:g} would by chance")
+        if rec.get("beats_luck"):
+            s += f"; beats luck (z {rec['z']:.1f} vs the {rec['hurdle_z']:.1f} bar, both halves agree)"
+        elif rec.get("n", 0) >= MIN_N and rec["right_3m"] / rec["n"] > 0.5:
+            s += (f"; not proven (z {rec['z']:.1f}, the bar is {rec['hurdle_z']:.1f}"
+                  + ("" if rec.get("halves_agree") else ", and its two halves disagree") + ")")
+    s += f" [{({'follow': 'FOLLOW', 'bench': 'BENCHED: no better than chance', 'watch': 'watch: could be luck', 'new': 'too few to judge'})[rec['status']]}]"
     return s
 
 
@@ -508,7 +571,7 @@ def fund_records(doc=None):
         rec.update({"name": sorted(rows, key=lambda r: r["date"])[-1]["firm"], "covers": sorted({r["ticker"] for r in rows}),
                     "by_stock": {t: _rec([r for r in rows if r["ticker"] == t]) for t in sorted({r["ticker"] for r in rows})}})
         out[cik] = rec
-    return out
+    return _family(out, "funds")
 
 
 _FUND_CACHE = {}
@@ -605,7 +668,7 @@ def build(px=None):
             rx = re.compile("|".join(re.escape(m) for m in p["holder_match"]), re.I)
             rows = [r for r in (fdoc.get("grades") or {}).values() if rx.search(r.get("firm") or "")]
             if rows:
-                q["record"] = _rec(rows)
+                q["record"] = luck(_rec(rows), sum(1 for r in frec.values() if r.get("n")), "funds")
                 q["record"]["graded_on"] = "its 13F adds and cuts in our stocks"
         players[q["id"]] = q
     seed_rx = [re.compile("|".join(re.escape(m) for m in p["holder_match"]), re.I) for p in seed if p.get("holder_match")]
@@ -871,7 +934,7 @@ def claim_records(doc=None):
     for c in doc.get("claims") or []:
         if c.get("grade"):
             by.setdefault(_norm(c.get("who")), []).append(c["grade"])
-    return {w: _rec(rows) for w, rows in by.items()}
+    return _family({w: _rec(rows) for w, rows in by.items()}, "people")
 
 
 def ingest_hunter_claims():

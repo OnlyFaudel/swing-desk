@@ -905,11 +905,15 @@ def nightly_builders(st, px=None):
         st["players"] = players.build(px)
         if ((st["players"].get("quarters_13f") or {}).get("oldest") or "9999") <= "2016-06-30":
             st["flags"]["holders13f_history_done"] = True  # the 13F backfill reached 2016
-        for lab, key in (("now followed (right 60%+ of the time, with an edge)", "follow"), ("benched (no better than chance)", "bench")):
+        for lab, key in (("now followed (right 60%+ of the time with an edge, and past the luck check)", "follow"), ("benched (no better than chance)", "bench")):
             new_ = sorted(set(st["players"].get(key) or []) - set(before.get(key) or []))
             if new_ and before:
                 feed.post("gate", f"Players {lab}: {', '.join(new_[:8])}. Graded on their calls on our stocks vs each stock's group over "
                           "3 and 6 months (memory/players.json).", [], kind="learn")
+        gone = sorted(set(before.get("follow") or []) - set(st["players"].get("follow") or []))
+        if gone and before:
+            feed.post("gate", f"No longer followed: {', '.join(gone[:8])}. Their records could still be luck: with this many players graded, "
+                      "a few look great by chance, so a record has to clear the luck bar (and hold in both halves) to be followed.", [], kind="learn")
     except Exception as e:
         print("players failed", e)
     try:  # company numbers from the SEC's XBRL facts and Alpaca prices, weekly (fundamentals.py; Yahoo's 'info' after the switch)
@@ -2905,6 +2909,24 @@ def intel_tick(st, today, force=False):
             st["flags"][f"insiders_up:{today}"] = True
             subprocess.Popen(["nice", "-n", "15", sys.executable, "insiders.py", "update"], cwd=ROOT, start_new_session=True,
                              stdout=open("/tmp/insiders.log", "a"), stderr=subprocess.STDOUT)
+        # Asia as it trades (signals.py): the Asia ETFs in Alpaca's overnight session, hourly from 8:30 PM to 4 AM on
+        # weeknights (Sunday included); a big move is posted once a night (information only, like the nowcast)
+        if ((now.time() >= dt.time(20, 30) or now.time() < dt.time(4, 0)) and (now.weekday() < 4 or now.weekday() == 6 or (now.weekday() == 4 and now.time() < dt.time(4, 0)))
+                and time.time() - st["flags"].get("asia_live_t", 0) > 3600):
+            st["flags"]["asia_live_t"] = time.time()
+            try:
+                live = signals.etf_live()
+                comp, z = signals.etf_composite(live=live)
+                st["asia_live"] = {**live, "composite_z": None if z is None else round(z, 2)}
+                night = (now - dt.timedelta(hours=6)).date()
+                if z is not None and abs(z) >= 2.5 and not st["flags"].get(f"asia_big:{night}"):
+                    st["flags"][f"asia_big:{night}"] = True
+                    feed.post("nowcast", "Asia is moving tonight (" + live.get("where", "") + "): "
+                              + ", ".join(f"{k} {v * 100:+.1f}%" for k, v in live["moves"].items())
+                              + f" vs their close, {abs(z):.1f}x a normal night. Information only: the open will price it in.",
+                              [], kind="data")
+            except Exception as e_:
+                st["asia_live"] = {"error": str(e_)[:120]}
         if now.time() >= dt.time(21, 30) and not st["flags"].get(f"daytrade:{today}"):  # the paper day-trading lab (daytrade.py)
             st["flags"][f"daytrade:{today}"] = True
             subprocess.Popen(["nice", "-n", "15", sys.executable, "daytrade.py", "nightly"], cwd=ROOT, start_new_session=True,
@@ -3878,6 +3900,18 @@ def handle_news(st, desk, ex, data, prices, today, brk_state):
             continue
         seen_w.append((it.get("ticker"), w)); kept.append(it)
     fresh = kept
+    try:  # the news we already read also carries analyst actions and results dates (official replacements for Yahoo's)
+        import analyst_news, earnings_dates
+        for it in fresh:
+            title = it.get("title") or ""
+            if players.RATING_HEADLINE.search(title):
+                analyst_news.add_from_news(it.get("ticker"), title, it.get("ts"), it.get("source"))
+            if earnings_dates.ANNOUNCE.search(title):
+                ts_ = it.get("ts")
+                earnings_dates.add_news(it.get("ticker"), [{"headline": title, "summary": it.get("summary") or "",
+                                                            "created_at": dt.datetime.fromtimestamp(float(ts_), dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ") if ts_ else None}])
+    except Exception as e:
+        print("news -> analysts/earnings dates", e)
     try:  # the players layer: followed players first; a benched firm's rating call on a stock we don't hold is only logged
         active = {tk for tk in T if account.lot(st["book"], tk, "trade")["qty"] > 1e-6} | set(st.get("candidates") or {})
         held_back = [it for it in fresh if players.hold_back(it, it.get("ticker") in active)]
@@ -5360,8 +5394,13 @@ def main():
                                    f"(test -d .git/rebase-merge -o -d .git/rebase-apply) && git rebase --abort >/dev/null 2>&1; "
                                    f"git pull -q --rebase --autostash -X theirs >/dev/null 2>&1 || {{ git rebase --abort >/dev/null 2>&1; "
                                    f"git pull -q --no-rebase --no-edit -X ours >/dev/null 2>&1; }}; git push --progress 2>/tmp/desk_push.log")
-                    if rc:
-                        notify_once(st, "git_push", "Desk can't save to GitHub", "The page won't update until the VM can push (check the deploy key).")
+                    if rc:  # one failed save is usually a collision with a chat session's push; alert only if it keeps failing
+                        st["git_fail_since"] = st.get("git_fail_since") or time.time()
+                        if time.time() - st["git_fail_since"] > 900:
+                            notify_once(st, "git_push", "Desk can't save to GitHub", "Saves have failed for 15+ minutes: the page won't update until "
+                                        "the VM can push (check the deploy key).")
+                    else:
+                        st["git_fail_since"] = 0
                     try:  # what this save sent: git's own count of the pack, plus ~8 KB for the two SSH sessions (pull + push)
                         m_ = re.findall(r"Writing objects: 100% \(\d+/\d+\), ([\d.]+) (bytes|KiB|MiB|GiB)", open("/tmp/desk_push.log").read())
                         n_ = float(m_[-1][0]) * {"bytes": 1, "KiB": 1024, "MiB": 1048576, "GiB": 1073741824}[m_[-1][1]] if m_ else 0

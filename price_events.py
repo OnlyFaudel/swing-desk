@@ -49,12 +49,51 @@ def build(tickers, start="2006-01-01"):
 
 
 MACRO = {"NG=F": ("natural gas", 0.05), "CL=F": ("oil", 0.04), "DX-Y.NYB": ("the dollar", 0.008), "^TNX": ("the 10-year yield", None), "^VIX": ("the VIX fear gauge", None)}
+# official stand-ins on Alpaca (Faudel, Nov 29 2026): same event names, same size of move. IEF (7-10 year Treasuries,
+# about 7.5 years of duration) falls about 0.75% when the 10-year yield rises 10 basis points, so its sign is flipped.
+ETF_MACRO = {"UNG": ("natural gas", 0.05, 1), "USO": ("oil", 0.04, 1), "UUP": ("the dollar", 0.008, 1), "IEF": ("the 10-year yield", 0.0075, -1)}
+OFFICIAL_FROM = "2016-01-01"  # Alpaca's history starts here; the futures-based events before it are kept as they were
+
+
+def _macro_etf(tickers, start):
+    """The same macro events from the ETF stand-ins (and the VIX from Cboe), 2016 on."""
+    import yfshim as yf
+    px = yf.download(list(ETF_MACRO) + ["^VIX"], start=max(start, OFFICIAL_FROM), auto_adjust=True, progress=False)["Close"]
+    out = []
+    for sym, (name, thr, sign) in list(ETF_MACRO.items()) + [("^VIX", ("the VIX fear gauge", None, 1))]:
+        if sym not in px:
+            continue
+        s_ = px[sym].dropna()
+        ch = s_.pct_change()
+        if sym == "^VIX":
+            moves = {"up": ch >= 0.20, "down": ch <= -0.15}
+        elif sign < 0:
+            moves = {"up": ch <= -thr, "down": ch >= thr}  # IEF down = yields up
+        else:
+            moves = {"up": ch >= thr, "down": ch <= -thr}
+        key = name.split()[-1].replace("-", "")
+        for way, m in moves.items():
+            for d in m.index[m.fillna(False).values]:
+                title = (f"Big day for {name}: {way} ({sym} {ch[d] * 100:+.2f}%"
+                         + (f", about {-ch[d] / 0.075 * 100:+.0f} bp" if sym == "IEF" else "") + ")")
+                for t in list(tickers) + ["_basket"]:
+                    out.append({"ticker": t, "date": str(d.date()), "title": title, "type": f"macro_{key}_{way}", "source": f"markets ({sym}, Alpaca)",
+                                "r0": None, "r1": None, "r5": None, "r20": None, "r60": None, "x5": None, "x20": None})
+    return out
 
 
 def _macro(tickers, start):
     """The economy's big daily moves, attached to every stock (so the engine can see which group they help or hurt) and
-    to the basket: gas sets power prices (CEG/VST/TLN), rates hit builders and miners raising money, the dollar and oil move commodities."""
+    to the basket: gas sets power prices (CEG/VST/TLN), rates hit builders and miners raising money, the dollar and oil move commodities.
+    After the switch: the ETF stand-ins from 2016, the futures-based events before 2016 kept as they were; until then
+    the futures (Yahoo), with the ETF version compared day by day (yfshim's side-by-side)."""
     import yfshim as yf
+    if yf.mode() == "official":
+        try:
+            old = [e for e in json.load(open(PATH)) if e.get("type", "").startswith("macro_") and e["date"] < OFFICIAL_FROM]
+        except Exception:
+            old = []
+        return old + _macro_etf(tickers, start)
     px = yf.download(list(MACRO), start=start, auto_adjust=True, progress=False)["Close"]
     out = []
     for sym, (name, thr) in MACRO.items():
@@ -77,6 +116,18 @@ def _macro(tickers, start):
                 for t in list(tickers) + ["_basket"]:
                     out.append({"ticker": t, "date": str(d.date()), "title": title, "type": f"macro_{key}_{way}", "source": "markets",
                                 "r0": None, "r1": None, "r5": None, "r20": None, "r60": None, "x5": None, "x20": None})
+    if yf.mode() == "compare":  # side by side: do the ETFs flag the same big days as the futures (2016 on)?
+        try:
+            a = {(e["date"], e["type"]) for e in out if e["ticker"] == "_basket" and e["date"] >= OFFICIAL_FROM}
+            b = {(e["date"], e["type"]) for e in _macro_etf(tickers, start) if e["ticker"] == "_basket" and not e["type"].startswith("macro_gauge")}
+            a = {x for x in a if not x[1].startswith("macro_gauge")}
+            for kind in sorted({k for _, k in a | b}):
+                aa, bb = {d for d, k in a if k == kind}, {d for d, k in b if k == kind}
+                j = len(aa & bb) / max(1, len(aa | bb))
+                yf._note("macro_events", j >= 0.6, f"{kind}: futures {len(aa)} days, ETF {len(bb)}, same day {len(aa & bb)} ({j:.0%})")
+            yf._flush()
+        except Exception as e:
+            yf._note("macro_events", False, error=f"{type(e).__name__}: {str(e)[:120]}")
     return out
 
 

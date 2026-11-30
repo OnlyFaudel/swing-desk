@@ -59,6 +59,15 @@ PLACES = {  # place: (search, stocks it touches, must-mention: any one entry; an
     "China new builds": ('China approves nuclear reactors', ["CCJ"], [("china", "reactor"), ("china", "nuclear"), ("chinese", "nuclear")]),
     "Sprott trust": ('"Sprott Physical Uranium Trust"', ["CCJ", "NXE", "DNN", "UEC"], [("sprott", "uranium")]),
     "Uranium price": ('uranium spot price OR "uranium price"', ["CCJ", "NXE", "DNN", "UEC", "UUUU"], [("uranium",)]),
+    # the President's Truth Social posts reach us through the news that relays them (no reading of Truth Social itself;
+    # the Oct 21 2026 'make their own electricity' post came before CEG +4.6%, VST +3.9%, and we had nothing: Hunter's X test)
+    "Truth Social: power and nuclear": ('"Truth Social" ("data center" OR "data centers" OR electricity OR power OR grid OR nuclear OR uranium OR reactor)',
+                                        ["CEG", "VST", "TLN"], [("truth social",)]),
+    "Trump on data centers and power": ('Trump ("data center" OR "data centers" OR electricity OR "power prices" OR "power plants" OR grid) '
+                                        '(post OR posts OR posted OR wrote OR says OR order OR demands)', ["CEG", "VST", "TLN"],
+                                        [("trump", "data cent"), ("trump", "electric"), ("trump", "power plant"), ("trump", "grid")]),
+    "Trump on nuclear and uranium": ('Trump (nuclear OR uranium OR reactor OR reactors) (post OR posts OR posted OR wrote OR says OR order)',
+                                     ["CCJ", "LEU", "BWXT", "CEG"], [("trump", "@nuke")]),
     "US policy": ('"Section 232" uranium OR DOE uranium reserve OR uranium executive order', ["CCJ", "UEC", "UUUU", "LEU"],
                   [("section 232", "uranium"), ("energy department", "uranium"), ("doe", "uranium"), ("uranium", "executive order"), ("uranium", "reserve")]),
     "Congress and laws": ('(Senate OR House OR Congress) (nuclear OR uranium) (bill OR act OR vote)', ["CCJ", "LEU", "CEG", "UEC", "UUUU"],
@@ -379,11 +388,31 @@ class _PagesState(dict):
 _PAGES_STATE = _PagesState()
 
 
+_BIGTECH_T = {}
+
+
 def collect(cfg, max_age_days=4):
     """Fetch every source once. Returns (raw items, source health)."""
     raw, health = [], {}
     generic = ("Uranium price", "US policy", "Sprott trust", "Workers and jobs", "Lawsuits and investigations")  # broad searches last: specific places keep their stories
-    for place, (q, base, must) in sorted(PLACES.items(), key=lambda kv: kv[0] in generic):
+    places = dict(PLACES)
+    try:  # the big power buyers' results (bigtech.py): their releases and transcripts, and two days of news that relays the calls
+        import bigtech
+        now_ = time.time()
+        due_ = bigtech.due()
+        if now_ - _BIGTECH_T.get("all", 0) > 3 * 3600 or (due_ and now_ - _BIGTECH_T.get("due", 0) > 1200):
+            only = None if now_ - _BIGTECH_T.get("all", 0) > 3 * 3600 else due_
+            _BIGTECH_T["due" if only else "all"] = now_
+            bt = bigtech.check_filings(only=only) + (bigtech.check_transcripts() if only is None else [])
+            health["Big power buyers' results"] = len(bt)
+            if bt:
+                vault.save("filing", "Big power buyers' results", bt)
+                raw += [{k: v for k, v in b.items() if k != "company"} for b in bt]
+        for name, q, base, must in bigtech.relay_places():
+            places[name] = (q, base, must)
+    except Exception as e:
+        print("bigtech", e)
+    for place, (q, base, must) in sorted(places.items(), key=lambda kv: kv[0] in generic):
         ents = _feed(_gnews(q))
         health[place] = None if ents is None else len(ents)
         keep_all = []

@@ -1,1 +1,562 @@
-[]
+[
+ {
+  "for": "req-players-verify",
+  "name": "ALPS Advisors, Inc. (sub-adviser to Sprott's US uranium ETFs)",
+  "kind": "manager",
+  "role": "Sub-adviser to URNM and URNJ: its portfolio managers (Ryan Mischker, Kyle Kleckner) do the day-to-day trading that tracks each index. The adviser is Sprott Asset Management USA, Inc.; the distributor is a sister company, ALPS Distributors, Inc. (both ALPS firms are SS&C units).",
+  "tickers": [
+   "CCJ",
+   "NXE",
+   "UEC",
+   "DNN",
+   "UUUU",
+   "LEU"
+  ],
+  "makes_money_from": "a sub-advisory fee paid by Sprott out of the ETFs' fees",
+  "forced_moves": "executes creations/redemptions and the index rebalances, so it has no discretion: it buys or sells every holding in proportion to flows, and on rebalance days (URNM's index historically semi-annual, March and September; 2026 schedule not confirmed on the 2026 SAI pages read)",
+  "publishes": [
+   {
+    "where": "Fund documents (prospectus, SAI)",
+    "url": "https://api.sprott.com/media/gtkh5alc/etfs-statement-of-additional-information.pdf",
+    "rss": null
+   },
+   {
+    "where": "SEC EDGAR, Sprott Funds Trust (CIK 1728683): 485BPOS, 497K, N-PORT",
+    "url": "https://www.sec.gov/Archives/edgar/data/1728683/000138713123008328/urnm-497k_070323.htm",
+    "rss": null
+   }
+  ],
+  "sources": [
+   "https://api.sprott.com/media/gtkh5alc/etfs-statement-of-additional-information.pdf",
+   "https://www.sec.gov/Archives/edgar/data/1728683/000138713123008328/urnm-497k_070323.htm"
+  ],
+  "confirmed": true,
+  "note": "SAI dated Apr 30 2026 (supplement Aug 27 2026): each fund 'is managed by Sprott Asset Management USA, Inc.' and 'sub-advised by ALPS Advisors, Inc.' The holder_match 'ALPS ADVISORS' in memory/players.json sprott-etfs is right: 13F/N-PORT lines under ALPS are these ETFs' holdings, not ALPS's own bets. Index name for 2026 is unclear in the SAI text (2023 prospectus: North Shore Global Uranium Mining Index, calculated by Indxx); req-etf-mechanics should settle it.",
+  "found_at": "2026-11-30 00:20"
+ },
+ {
+  "for": "req-players-verify",
+  "name": "Sprott Asset Management (URNM, URNJ)",
+  "kind": "ETF manager",
+  "role": "Adviser (Sprott Asset Management USA, Inc.) of the Sprott Uranium Miners ETF (URNM) and Sprott Junior Uranium Miners ETF (URNJ); its Canadian parent also manages the Sprott Physical Uranium Trust",
+  "tickers": [
+   "CCJ",
+   "NXE",
+   "UEC",
+   "DNN",
+   "UUUU",
+   "LEU"
+  ],
+  "makes_money_from": "a fee on the ETFs' and the trust's assets",
+  "forced_moves": "ETF flows force proportional buying/selling via the sub-adviser; index rebalances on set dates (see req-etf-mechanics)",
+  "publishes": [
+   {
+    "where": "Sprott Radio Podcast",
+    "url": "https://sprott.com/podcast/",
+    "rss": null
+   },
+   {
+    "where": "Spotify",
+    "url": "https://open.spotify.com/show/7c1XbShVfLoCs3TOBEa37a",
+    "rss": null
+   },
+   {
+    "where": "Apple Podcasts",
+    "url": "https://podcasts.apple.com/ca/podcast/sprott-gold-talk-radio/id1552721685",
+    "rss": null
+   },
+   {
+    "where": "Sprott Uranium Watch (articles, videos, podcasts)",
+    "url": "https://www.sprott.com/uranium-watch",
+    "rss": null
+   },
+   {
+    "where": "Sprott Insights (email sign-up)",
+    "url": "https://sprott.com/subscribe/",
+    "rss": null
+   },
+   {
+    "where": "YouTube",
+    "url": "https://www.youtube.com/user/sprottgroup/",
+    "rss": null
+   },
+   {
+    "where": "X (corporate)",
+    "url": "https://twitter.com/sprott",
+    "rss": null
+   }
+  ],
+  "sources": [
+   "https://api.sprott.com/media/gtkh5alc/etfs-statement-of-additional-information.pdf",
+   "https://sprott.com/podcast/ep85/"
+  ],
+  "confirmed": true,
+  "note": "No RSS feed link on sprott.com pages; Uranium Watch latest item 2026-11-17 (Sprott Radio ep. 103, 'Fixing the Nuclear Duration Mismatch').",
+  "found_at": "2026-11-30 00:20"
+ },
+ {
+  "for": "req-players-verify",
+  "name": "Range Nuclear Renaissance Index ETF (NUKZ)",
+  "kind": "ETF",
+  "role": "Nuclear ETF from Range ETFs tracking the VettaFi Nuclear Renaissance Index (formerly the Range Nuclear Renaissance Index); 52 companies, Cameco the top weight (8.6%) at Oct 30 2026",
+  "tickers": [
+   "CCJ",
+   "NXE",
+   "UEC",
+   "DNN",
+   "UUUU",
+   "LEU",
+   "BWXT",
+   "CEG",
+   "VST",
+   "TLN",
+   "OKLO",
+   "SMR",
+   "NNE"
+  ],
+  "makes_money_from": "a fee on the ETF's assets",
+  "forced_moves": "index rebalances on the 3rd Friday of March and September (VettaFi factsheet); flows buy/sell every holding in proportion",
+  "publishes": [
+   {
+    "where": "VettaFi index page and monthly factsheet",
+    "url": "https://www.vettafi.com/indexing/index/nukzx",
+    "rss": null
+   },
+   {
+    "where": "Factsheet PDF",
+    "url": "https://index-docs.vettafi.com/Factsheets/NUKZX%20Factsheet.pdf",
+    "rss": null
+   }
+  ],
+  "sources": [
+   "https://www.vettafi.com/indexing/index/nukzx",
+   "https://index-docs.vettafi.com/Factsheets/NUKZX%20Factsheet.pdf"
+  ],
+  "confirmed": true,
+  "note": "ETF's own adviser/trust not read yet (rangeetfs.com/nukz is linked from VettaFi but was not fetched this run). Index page says 'Formerly the Range Nuclear Renaissance Index'; index launch date given as 16 Feb 2026 (re-based under VettaFi).",
+  "found_at": "2026-11-30 00:20"
+ },
+ {
+  "for": "req-players-verify",
+  "name": "Yellow Cake plc",
+  "kind": "physical fund",
+  "role": "London-listed (AIM: YCA) holder of physical uranium: 24,374,996 lb U3O8 after the 2026 Kazatomprom delivery (Jul 27 2026 update); NAV GBP6.34/share at Jun 30 2026",
+  "tickers": [
+   "CCJ",
+   "NXE",
+   "UEC",
+   "DNN",
+   "UUUU"
+  ],
+  "makes_money_from": "a management fee; shareholders hold it for exposure to the uranium price",
+  "forced_moves": "Kazatomprom option: 'the right to purchase up to USD100 million of U3O8 a year to end-2027', at a price agreed before the purchase is announced ('undisturbed spot'); the 2026 option was exercised in Feb 2026 (1,160,766 lb at USD86.15/lb, delivery 2H 2026), only the 2027 option remains, and the agreement 'may not be extended beyond its expiration on 31 December 2027'. Raises equity only 'at or above its net asset value' (placings Sept 2025 ~23.0M shares at GBP5.64; Feb 17 2026 ~12.8M at GBP6.29), then buys uranium with the proceeds; may buy back shares at a significant discount (USD10M buyback Jun 15 - Jul 10 2026, 1,363,976 shares at 544.41p).",
+  "publishes": [
+   {
+    "where": "RNS announcements (London Stock Exchange; mirrored on Investegate)",
+    "url": "https://www.investegate.co.uk/announcement/rns/yellow-cake--yca/quarterly-operating-update-/9538148",
+    "rss": null
+   },
+   {
+    "where": "Annual report (company site)",
+    "url": "https://www.yellowcakeplc.com/wp-content/uploads/2026/07/Yellow-Cake-IAR-2026_9b-1.pdf",
+    "rss": null
+   },
+   {
+    "where": "Quarterly operating updates (late Jan/Apr/Jul/Oct)",
+    "url": "https://www.tradingview.com/news/reuters.com%2C2026-07-27%3Anewsml_RSa9494Na%3A0-reg-yellow-cake-plc-quarterly-operating-update/",
+    "rss": null
+   }
+  ],
+  "sources": [
+   "https://www.yellowcakeplc.com/wp-content/uploads/2026/07/Yellow-Cake-IAR-2026_9b-1.pdf",
+   "https://www.tradingview.com/news/reuters.com%2C2026-07-27%3Anewsml_RSa9494Na%3A0-reg-yellow-cake-plc-quarterly-operating-update/",
+   "https://www.ajbell.co.uk/news/articles/brief-yellow-cake-uranium-pile-rises-takes-kazatomprom-delivery"
+  ],
+  "confirmed": true,
+  "note": "Watch for the 2027 option exercise (the last one) and any replacement agreement. 2025 option: 1.33M lb at USD75.08/lb, agreed Sept 2025, delivered Mar 16 2026. Daily NAV estimate exists but its page wasn't found. Price-date events go to req-etf-mechanics/calendar.",
+  "found_at": "2026-11-30 00:20"
+ },
+ {
+  "for": "req-players-verify",
+  "name": "Segra Capital Management",
+  "kind": "hedge fund",
+  "role": "Palm Beach, FL fund investing in nuclear power and uranium (SEC CIK 1607512); portfolio manager Arthur (Art) Hyde",
+  "tickers": [
+   "CEG",
+   "VST",
+   "NXE",
+   "UEC",
+   "CCJ"
+  ],
+  "makes_money_from": "management and performance fees",
+  "forced_moves": "files 13F quarterly (45 days after quarter end) and 13G when it passes 5% of a company (13G/A on Ur-Energy, Feb 13 2025); uses options both ways (Q1 2026 13F: CEG and VST calls, NXE put, GEV put)",
+  "publishes": [
+   {
+    "where": "SEC EDGAR filings (13F, 13G)",
+    "url": "https://www.sec.gov/Archives/edgar/data/1607512/0001607512-25-000002-index.html",
+    "rss": null
+   },
+   {
+    "where": "X: @segracapital (firm, named in Hyde's bio; search-engine/news relays only)",
+    "url": "https://threadreaderapp.com/user/JekyllCapital",
+    "rss": null
+   }
+  ],
+  "sources": [
+   "https://www.sec.gov/Archives/edgar/data/1607512/0001607512-25-000002-index.html",
+   "https://13foresight.com/fund/segra-capital-management-llc/holdings",
+   "https://threadreaderapp.com/user/JekyllCapital"
+  ],
+  "confirmed": true,
+  "note": "Still active: Q1 2026 13F (14 positions; Amentum top, cut 66.9%; built NexGen). No public website or letter archive found. The memory/holders13f backfill should read CIK 1607512 directly.",
+  "found_at": "2026-11-30 00:20"
+ },
+ {
+  "for": "req-players-verify",
+  "name": "Arthur Hyde",
+  "kind": "manager",
+  "role": "Portfolio manager at Segra Capital Management (bio: 'PM @ Segra Capital Managment (@segracapital). We invest in nuclear power.')",
+  "tickers": [
+   "CEG",
+   "VST",
+   "NXE",
+   "UEC",
+   "CCJ"
+  ],
+  "makes_money_from": "Segra's fees and performance",
+  "forced_moves": "none fixed; his positions show up in Segra's 13F with a 45-day lag",
+  "publishes": [
+   {
+    "where": "X: @JekyllCapital (only via news/search relays; never opened). Latest thread archived on Thread Reader: Aug 23 2024",
+    "url": "https://threadreaderapp.com/user/JekyllCapital",
+    "rss": null
+   },
+   {
+    "where": "Podcast guest appearances (Decouple 'Nuclear: the ultimate ESG investment'; Real Vision live with Adam Rodman)",
+    "url": "https://www.audioscrape.com/podcast/decouple/episode/nuclear-the-ultimate-esg-investment-feat-arthur-hyde-91491",
+    "rss": null
+   }
+  ],
+  "sources": [
+   "https://threadreaderapp.com/user/JekyllCapital",
+   "https://www.realvision.com/shows/live/videos/uranium-the-underappreciated-clean-energy-transition-trade-live-with-adam-rodman-and-arthur-hyde"
+  ],
+  "confirmed": true,
+  "note": "Low public output since 2024; most useful through Segra's 13F, not his words.",
+  "found_at": "2026-11-30 00:20"
+ },
+ {
+  "for": "req-players-verify",
+  "name": "Tribeca Investment Partners (Nuclear Energy Opportunities Fund)",
+  "kind": "hedge fund",
+  "role": "Australian boutique manager (Tribeca Investment Partners Pty Ltd); runs the Tribeca Nuclear Energy Opportunities Fund (APIR ETL8237AU, inception 31 Jul 2018), portfolio manager Guy Keller",
+  "tickers": [
+   "CCJ",
+   "NXE",
+   "DNN",
+   "UEC",
+   "UUUU",
+   "LEU"
+  ],
+  "makes_money_from": "management and performance fees",
+  "forced_moves": "none fixed; invests 'primarily in equities' with exposure 'via ETFs, commodity swaps and debt' (no physical uranium stated); not a US 13F filer as far as found",
+  "publishes": [
+   {
+    "where": "Fund page (Tribeca site)",
+    "url": "https://d3m5sk5z210z28.cloudfront.net/strategies/nuclear-energy-opportunities-fund",
+    "rss": null
+   },
+   {
+    "where": "InvestSMART fund profile (monthly performance)",
+    "url": "https://www.investsmart.com.au/managed-funds/fund/tribeca-nuclear-energy-opps-stgy-a/44813",
+    "rss": null
+   },
+   {
+    "where": "Interviews: The Assay 'Mining Masters' (Guy Keller, Oct 3 2025)",
+    "url": "https://www.theassay.com/articles/guy-keller-on-the-global-uranium-crunch-and-the-new-nuclear-investment-wave/",
+    "rss": null
+   }
+  ],
+  "sources": [
+   "https://www.investsmart.com.au/managed-funds/fund/tribeca-nuclear-energy-opps-stgy-a/44813",
+   "https://www.theassay.com/articles/guy-keller-on-the-global-uranium-crunch-and-the-new-nuclear-investment-wave/"
+  ],
+  "confirmed": true,
+  "note": "Firm website tribecaip.com (from the fund page's metadata). No podcast or public letter archive found.",
+  "found_at": "2026-11-30 00:20"
+ },
+ {
+  "for": "req-players-verify",
+  "name": "Guy Keller",
+  "kind": "manager",
+  "role": "Portfolio Manager, Tribeca Nuclear Energy Opportunities Fund",
+  "tickers": [
+   "CCJ",
+   "NXE",
+   "DNN",
+   "UEC"
+  ],
+  "makes_money_from": "Tribeca's fees and performance",
+  "forced_moves": "none fixed",
+  "publishes": [
+   {
+    "where": "The Assay interviews",
+    "url": "https://www.theassay.com/mining-masters-inside-investment-strategies/guy-keller-on-the-global-uranium-crunch-and-the-new-nuclear-investment-wave-tribeca-investment-partners/",
+    "rss": null
+   }
+  ],
+  "sources": [
+   "https://www.theassay.com/articles/guy-keller-on-the-global-uranium-crunch-and-the-new-nuclear-investment-wave/"
+  ],
+  "confirmed": true,
+  "note": "Add to memory/players.json as the Tribeca person to grade (the fund's public voice).",
+  "found_at": "2026-11-30 00:20"
+ },
+ {
+  "for": "req-players-verify",
+  "name": "John Ciampaglia",
+  "kind": "manager",
+  "role": "Chief Executive Officer, Sprott Asset Management, and Senior Managing Partner, Sprott Inc.; the main public voice of the Sprott Physical Uranium Trust",
+  "tickers": [
+   "CCJ",
+   "NXE",
+   "UEC",
+   "DNN",
+   "UUUU",
+   "LEU"
+  ],
+  "makes_money_from": "Sprott's fees on the trust and the uranium ETFs",
+  "forced_moves": "his trust can only raise money (and buy uranium) when units trade at a premium to NAV",
+  "publishes": [
+   {
+    "where": "Sprott Radio Podcast",
+    "url": "https://sprott.com/podcast/",
+    "rss": null
+   },
+   {
+    "where": "Spotify",
+    "url": "https://open.spotify.com/show/7c1XbShVfLoCs3TOBEa37a",
+    "rss": null
+   },
+   {
+    "where": "Apple Podcasts",
+    "url": "https://podcasts.apple.com/ca/podcast/sprott-gold-talk-radio/id1552721685",
+    "rss": null
+   },
+   {
+    "where": "Sprott Uranium Watch (articles, videos, podcasts)",
+    "url": "https://www.sprott.com/uranium-watch",
+    "rss": null
+   },
+   {
+    "where": "Sprott people page (lists his latest insights)",
+    "url": "https://sprott.com/people/john-ciampaglia/",
+    "rss": null
+   }
+  ],
+  "sources": [
+   "https://sprott.com/people/john-ciampaglia/",
+   "https://sprott.com/uranium-watch/world-nuclear-symposium-2026-capital-returns-to-uranium/"
+  ],
+  "confirmed": true,
+  "note": "Latest insight on his page dated Sept 24 2026; WNA Symposium talk Sept 10 2026.",
+  "found_at": "2026-11-30 00:20"
+ },
+ {
+  "for": "req-players-verify",
+  "name": "Per Jander",
+  "kind": "insider",
+  "role": "Director, Nuclear Fuel and Investor Services at WMC (independent physical commodity merchant); WMC is Technical Advisor to the Sprott Physical Uranium Trust and Jander leads that advisory work",
+  "tickers": [
+   "CCJ",
+   "NXE",
+   "UEC",
+   "DNN",
+   "UUUU"
+  ],
+  "makes_money_from": "WMC's trading and advisory fees (including from Sprott)",
+  "forced_moves": "none fixed; his view feeds the trust's buying, so his comments on term vs spot are worth logging",
+  "publishes": [
+   {
+    "where": "Sprott Uranium Watch / Sprott Radio (regular uranium market updates, e.g. Mar 28 2026, Jul 13 2026 'Uranium update from Per's cabin: the sequel')",
+    "url": "https://sprott.com/people/per-jander",
+    "rss": null
+   },
+   {
+    "where": "Conference talks (PDAC presenter)",
+    "url": "https://pdac.ca/per-jander",
+    "rss": null
+   },
+   {
+    "where": "The Assay interview",
+    "url": "https://www.theassay.com/mining-masters-inside-investment-strategies/powering-tomorrow-per-jander-discusses-nuclears-critical-role-wmc/",
+    "rss": null
+   }
+  ],
+  "sources": [
+   "https://sprott.com/people/per-jander",
+   "https://sprottetfs.com/insights/uranium-update-from-pers-cabin-the-sequel/"
+  ],
+  "confirmed": true,
+  "note": "Current title line says 'WMC', older pages 'WMC Energy'; same firm.",
+  "found_at": "2026-11-30 00:20"
+ },
+ {
+  "for": "req-players-verify",
+  "name": "UxC (Ux Consulting)",
+  "kind": "reporter",
+  "role": "Price reporter: publishes the Ux U3O8 spot price daily since Sept 2021 (most competitive offer known, 2:30 pm ET cut-off) and a long-term indicator; spokespeople: President Jonathan Hinze, EVP International Anna Bryndza",
+  "tickers": [
+   "CCJ",
+   "NXE",
+   "UEC",
+   "DNN",
+   "UUUU",
+   "LEU"
+  ],
+  "makes_money_from": "subscriptions (Ux Weekly) and consulting",
+  "forced_moves": "month-end spot and long-term indicators (with TradeTech's) set the averages Cameco publishes and many contracts reference",
+  "publishes": [
+   {
+    "where": "uxc.com public price (shown 'at UxC's discretion'; daily prices are subscriber-only)",
+    "url": "https://www.uxc.com/p/data/about-uranium-prices",
+    "rss": null
+   },
+   {
+    "where": "WNN podcast (Anna Bryndza, Aug 13 2026)",
+    "url": "https://wnn.world-nuclear.org/articles/podcast-the-intersection-of-economics-and-policy---how-price-reporting-informs-the-fuel-cycle",
+    "rss": null
+   }
+  ],
+  "sources": [
+   "https://www.uxc.com/p/data/about-uranium-prices",
+   "https://www.cruxinvestor.com/posts/uranium-contract-price-hits-96-50-deeper-supply-deficits-ahead"
+  ],
+  "confirmed": true,
+  "note": "Hinze quoted as UxC President (via WSJ) in Crux, Sept 10 2026. Free route to the numbers: Cameco's month-end averages page, not uxc.com.",
+  "found_at": "2026-11-30 00:20"
+ },
+ {
+  "for": "req-players-verify",
+  "name": "TradeTech",
+  "kind": "reporter",
+  "role": "Price reporter (Denver area): weekly U3O8 spot indicator as of each Friday since 1996, daily since 2011, plus mid- and long-term indicators; spokesperson President Treva Klingbiel",
+  "tickers": [
+   "CCJ",
+   "NXE",
+   "UEC",
+   "DNN",
+   "UUUU"
+  ],
+  "makes_money_from": "subscriptions (Nuclear Market Review, published Friday evenings)",
+  "forced_moves": "its month-end long-term indicator is one of the two contract references; press releases at month start when the long-term price moves",
+  "publishes": [
+   {
+    "where": "Press releases",
+    "url": "https://www.uranium.info/press_releases.php",
+    "rss": "https://www.uranium.info/uranium.xml"
+   },
+   {
+    "where": "Weekly spot indicator page (current value behind login)",
+    "url": "https://www.uranium.info/weekly_U3O8_spot_price_indicator.php",
+    "rss": "https://www.uranium.info/uranium.xml"
+   }
+  ],
+  "sources": [
+   "https://www.uranium.info/press_releases.php",
+   "https://www.uranium.info/uranium_price_definitions.php"
+  ],
+  "confirmed": true,
+  "note": "Latest releases: Nov 2 2026 'Uranium Long-Term Price at Milestone High'; Oct 2 2026 long-term at $97.00 four months running. The RSS feed is the easy plug-in: the VM can poll it for long-term price releases (terms not read yet).",
+  "found_at": "2026-11-30 00:20"
+ },
+ {
+  "for": "req-players-verify",
+  "name": "Allison Macfarlane",
+  "kind": "regulator",
+  "role": "Former NRC chair (Jul 9 2012 - Dec 31 2014); now Director of the School of Public Policy and Global Affairs, University of British Columbia; critic of the NRC's loss of independence under the current administration",
+  "tickers": [
+   "OKLO",
+   "SMR",
+   "NNE",
+   "LEU",
+   "CEG"
+  ],
+  "makes_money_from": "academic post (no fund)",
+  "forced_moves": "none; her value is as an early voice on NRC process changes",
+  "publishes": [
+   {
+    "where": "Kleinman Center 'Energy Policy Now' podcast (Nov 18 2025)",
+    "url": "https://kleinmanenergy.upenn.edu/commentary/podcast/how-the-trump-administration-is-reshaping-nuclear-oversight/",
+    "rss": null
+   },
+   {
+    "where": "Quoted in E&E News 'How the NRC lost its independence' (Feb 17 2026)",
+    "url": "https://www.eenews.net/articles/how-the-nrc-lost-its-independence/",
+    "rss": null
+   }
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Allison_Macfarlane",
+   "https://kleinmanenergy.upenn.edu/commentary/podcast/how-the-trump-administration-is-reshaping-nuclear-oversight/",
+   "https://www.eenews.net/articles/how-the-nrc-lost-its-independence/"
+  ],
+  "confirmed": true,
+  "note": "No personal site, Substack or Bluesky found. Speaks via interviews and op-eds; catch her through news searches.",
+  "found_at": "2026-11-30 00:20"
+ },
+ {
+  "for": "req-players-verify",
+  "name": "Gregory Jaczko",
+  "kind": "regulator",
+  "role": "Former NRC chair (May 13 2009 - Jul 9 2012); founder of Rexan LLC and Clear Strategy LLC (nuclear policy advice); teaches at Princeton SPIA; now an opponent of new reactors",
+  "tickers": [
+   "OKLO",
+   "SMR",
+   "NNE",
+   "CEG"
+  ],
+  "makes_money_from": "consulting and teaching",
+  "forced_moves": "none; speaks for anti-nuclear groups at state fights (May 27 2026 press conference backing New York's proposed moratorium bill)",
+  "publishes": [
+   {
+    "where": "illuminem voices profile",
+    "url": "https://illuminem.com/illuminemvoicesprofile/gregory-jaczko",
+    "rss": null
+   },
+   {
+    "where": "Quoted in ExchangeMonitor (May 29 2026)",
+    "url": "https://www.exchangemonitor.com/new-york-should-pump-the-brakes-on-adding-new-nuclear-power-former-nrc-chair-jaczko-says/",
+    "rss": null
+   }
+  ],
+  "sources": [
+   "https://illuminem.com/illuminemvoicesprofile/gregory-jaczko",
+   "https://www.exchangemonitor.com/new-york-should-pump-the-brakes-on-adding-new-nuclear-power-former-nrc-chair-jaczko-says/"
+  ],
+  "confirmed": true,
+  "note": "No own Substack/blog found. Grade him as a contrarian voice: his calls are against the stocks.",
+  "found_at": "2026-11-30 00:20"
+ },
+ {
+  "for": "req-players-verify",
+  "name": "Jeff Baran",
+  "kind": "regulator",
+  "role": "Former NRC commissioner (Oct 14 2014 - Jun 30 2023); renomination dropped Jan 2024; later worked at DOE and left federal service on the deferred-resignation offer (Feb 2025)",
+  "tickers": [
+   "OKLO",
+   "SMR",
+   "NNE"
+  ],
+  "makes_money_from": "unknown since Feb 2025",
+  "forced_moves": "none",
+  "publishes": [],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Jeff_Baran",
+   "https://www.exchangemonitor.com/ex-nrc-commissioner-baran-takes-buyout-option-leaves-doe-2/"
+  ],
+  "confirmed": false,
+  "note": "Former role confirmed, but no current public role or channel found (no 2026 quotes in E&E's Feb 2026 NRC piece, which quoted Macfarlane and Steve Burns instead). Suggest benching him and adding Steve Burns (former NRC chair, quoted Feb 2026) in his place.",
+  "found_at": "2026-11-30 00:20"
+ }
+]

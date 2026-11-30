@@ -36,10 +36,11 @@
   {
    "id": "req-x-test",
    "priority": 5,
-   "status": "open",
+   "status": "done",
    "added": "2026-11-29 21:30",
    "title": "Is X worth paying for? Test on news that cites X posts",
-   "detail": "Find news stories from the last 8 weeks that cite X posts about our stocks or the sector. For each, read the post's time from its link (an X post ID encodes its creation time: milliseconds = (id >> 22) + 1288834974657); never open X itself. Compare with when our sources first had the story (data/vault/*.jsonl.gz 'seen' times, state.json news_latency and news_feed). List accounts that beat us 3+ times, by how long. Write research/hunt/x_test.md with a table and a line starting VERDICT: (shortlist and posts/day, or not worth it). Never log in, scrape X or use unofficial readers. Faudel asked for the shortlist and the price (Nov 29, 9:27 PM): put the monthly cost for the shortlist in the VERDICT line."
+   "detail": "Find news stories from the last 8 weeks that cite X posts about our stocks or the sector. For each, read the post's time from its link (an X post ID encodes its creation time: milliseconds = (id >> 22) + 1288834974657); never open X itself. Compare with when our sources first had the story (data/vault/*.jsonl.gz 'seen' times, state.json news_latency and news_feed). List accounts that beat us 3+ times, by how long. Write research/hunt/x_test.md with a table and a line starting VERDICT: (shortlist and posts/day, or not worth it). Never log in, scrape X or use unofficial readers. Faudel asked for the shortlist and the price (Nov 29, 9:27 PM): put the monthly cost for the shortlist in the VERDICT line.",
+   "decision": "Faudel, Nov 29 11:32 PM: no on X for now (the $7/month officials-only list doesn't pay for itself on a $1,040 account). Re-test after Dec 13."
   },
   {
    "id": "req-reddit-test",
@@ -67,11 +68,36 @@
   },
   {
    "id": "req-yahoo-gaps",
-   "priority": 4,
+   "priority": 5,
    "status": "open",
    "added": "2026-11-29 22:35",
    "title": "Official, free sources for what still comes from Yahoo",
-   "detail": "Faudel wants the bot off Yahoo (switch after a clean side-by-side week). Prices, option chains, analyst actions (Alpaca's Benzinga news), U.S. insider trades (SEC Form 4) and holders (SEC 13F) are already moved. For each item below, find an official free source whose terms allow automated reading, and how to read it (API, bulk file, RSS); write sources.json entries with terms_ok and plug_in: (1) short interest for NYSE- and Nasdaq-listed stocks, twice a month (FINRA's equity short interest files? the exchanges' own?); (2) daily closes of the Nikkei 225, KOSPI, Hang Seng and S&P/ASX 200 (the pre-open nowcast uses them; index providers or exchanges); (3) Henry Hub natural gas and WTI oil daily prices (EIA's API, which needs the free key Faudel hasn't added yet, or FRED); (4) the 10-year Treasury yield (Treasury's daily par yield curve file); (5) a dollar index (the Fed's H.10 broad dollar via FRED or the Fed's own download); (6) upcoming earnings dates for our 13 companies (their IR pages or the wire releases that announce the date; say which publish first); (7) Canadian insider trades for CCJ, NXE, DNN (SEDI) if req-legal-sources hasn't covered it."
+   "detail": "Faudel wants the bot off Yahoo (switch after a clean side-by-side week). Prices, option chains, analyst actions (Alpaca's Benzinga news), U.S. insider trades (SEC Form 4) and holders (SEC 13F) are already moved. For each item below, find an official free source whose terms allow automated reading, and how to read it (API, bulk file, RSS); write sources.json entries with terms_ok and plug_in: (1) short interest for NYSE- and Nasdaq-listed stocks, twice a month (FINRA's equity short interest files? the exchanges' own?); (2) daily closes of the Nikkei 225, KOSPI, Hang Seng and S&P/ASX 200 (the pre-open nowcast uses them; index providers or exchanges); (3) Henry Hub natural gas and WTI oil daily prices (EIA's API, which needs the free key Faudel hasn't added yet, or FRED); (4) the 10-year Treasury yield (Treasury's daily par yield curve file); (5) a dollar index (the Fed's H.10 broad dollar via FRED or the Fed's own download); (6) upcoming earnings dates for our 13 companies (their IR pages or the wire releases that announce the date; say which publish first); (7) Canadian insider trades for CCJ, NXE, DNN (SEDI) if req-legal-sources hasn't covered it. UPDATE Nov 29, 11:45 PM: Faudel's call: oil, gas, the dollar, the 10-year and Asia now use ETF stand-ins on Alpaca (USO, UNG, UUP, IEF; EWJ, EWA, FXI, EWY), so items 2-5 are covered unless you find something clearly better. Keep looking for (1) short interest and (7) Canadian insider trades (SEDI): those have no stand-in."
+  },
+  {
+   "id": "req-x-retest",
+   "priority": 4,
+   "status": "open",
+   "added": "2026-11-29 23:45",
+   "not_before": "2026-12-14",
+   "title": "X re-test with the vault's minute-level 'seen' times (not before Dec 14)",
+   "detail": "Faudel said no on X for now (Nov 29). Re-run the X test from Dec 14 with data/vault/*.jsonl.gz first-seen times (they start Nov 29) and the officials list (Energy Secretary, DOE, NRC, White House, Interior; handles confirmed from their own pages). Same rules: never open X; post times from post IDs in news stories. Update x_test.md with a new VERDICT line and the monthly price."
+  },
+  {
+   "id": "req-truth-social-official",
+   "priority": 4,
+   "status": "open",
+   "added": "2026-11-29 23:45",
+   "title": "An official, allowed route to the President's Truth Social posts",
+   "detail": "Faudel: 'Truth Social ... same rule as X: official feeds, published transcripts, or news that relays the posts. No scraping.' The bot now reads news that relays the posts (Google News searches in collector.py). It will NOT read the American Presidency Project's daily pages: its robots.txt blocks AI crawlers (GPTBot, ClaudeBot, CCBot) and RSS paths, so feeding them to our agents goes against the site's wishes. Find out: (1) does Truth Social offer an official feed or API, and do its terms allow automated reading; (2) does the White House republish the posts on whitehouse.gov or another official channel with a feed; (3) which news outlets relay the President's posts fastest with public feeds (times vs the posts, using post IDs: ms = id >> 16). Write sources.json entries with terms_ok."
+  },
+  {
+   "id": "req-bigtech-transcripts",
+   "priority": 3,
+   "status": "open",
+   "added": "2026-11-29 23:45",
+   "title": "Where the big power buyers publish call transcripts, and their next results days",
+   "detail": "bigtech.py reads the results releases (8-K 2.02) of Microsoft, Alphabet, Amazon, Meta, Tesla, Nvidia, Oracle and SpaceX for power remarks, and relays of the calls through news searches. For each company: does it post the call transcript (or prepared remarks) on its own IR site, at what URL pattern, how soon after the call, and do its terms allow automated reading? Then add research/hunt/calendar.json entries for the next results days (confirmed, with source) and, once each call is out, an entry with \"transcript_url\": the company's own page (never a paywalled or login site)."
   }
  ]
 }
