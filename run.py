@@ -2845,19 +2845,21 @@ def intel_tick(st, today, force=False):
             st["flags"][f"candles1:{today}"] = True
             subprocess.Popen(["nice", "-n", "10", sys.executable, "candles.py", "daily"], cwd=ROOT, start_new_session=True,
                              env={**os.environ, "CANDLE_MIN": "1"}, stdout=open("/tmp/candles1_daily.log", "a"), stderr=subprocess.STDOUT)
-        if (now.weekday() >= 5 or now.time() >= dt.time(20, 0)) and time.time() - st["flags"].get("holders13f_t", 0) > 6 * 86400:
-            st["flags"]["holders13f_t"] = time.time()  # weekly: a new SEC 13F quarter? (shared owners, holders13f.py)
+        so_age = (time.time() - os.path.getmtime(holders13f.OUT)) if os.path.exists(holders13f.OUT) else 1e9
+        if ((now.weekday() >= 5 or now.time() >= dt.time(20, 0)) and so_age > 6 * 86400
+                and time.time() - st["flags"].get("holders13f_t", 0) > 2 * 3600):
+            st["flags"]["holders13f_t"] = time.time()  # weekly: a new SEC 13F quarter? (shared owners, holders13f.py); retried if a restart cut it short
             subprocess.Popen(["nice", "-n", "15", sys.executable, "holders13f.py", "update"], cwd=ROOT, start_new_session=True,
                              stdout=open("/tmp/holders13f.log", "a"), stderr=subprocess.STDOUT)
         elif ((now.weekday() >= 5 or now.time() >= dt.time(22, 0) or now.time() < dt.time(5, 0)) and not st["flags"].get("holders13f_history_done")
-              and time.time() - st["flags"].get("holders13f_bf_t", 0) > 20 * 3600):
-            st["flags"]["holders13f_bf_t"] = time.time()  # older 13F quarters back to 2016, 4 a night, for grading the funds (players.py)
+              and time.time() - st["flags"].get("holders13f_bf_t", 0) > 3600):
+            st["flags"]["holders13f_bf_t"] = time.time()  # older 13F quarters back to 2016, 4 per run, hourly at night, for grading the funds (players.py)
             subprocess.Popen(["nice", "-n", "15", sys.executable, "holders13f.py", "backfill", "4"], cwd=ROOT, start_new_session=True,
                              stdout=open("/tmp/holders13f.log", "a"), stderr=subprocess.STDOUT)
         # analyst actions from Alpaca's Benzinga news (official, analyst_news.py): back to 2015 at night until done, then
         # each evening's new items. The state file is read only when a launch is due.
         if (not st["flags"].get("analyst_news_backfilled") and (now.weekday() >= 5 or now.time() >= dt.time(20, 30) or now.time() < dt.time(6, 0))
-                and time.time() - st["flags"].get("analyst_news_bf_t", 0) > 20 * 3600):
+                and time.time() - st["flags"].get("analyst_news_bf_t", 0) > 3600):
             an_bf = ((json.load(open(os.path.join(ROOT, "memory", "analyst_actions.json"))).get("backfill") or {})
                      if os.path.exists(os.path.join(ROOT, "memory", "analyst_actions.json")) else {})
             import analyst_news as _an
