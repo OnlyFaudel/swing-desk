@@ -85,7 +85,9 @@ def load_state():
 def save_state(st):
     feed.flush(st)
     tmp = STATE_PATH + ".tmp"
-    json.dump(st, open(tmp, "w"), indent=1, default=str)
+    import secrets_guard  # the repo and the page are public: no key or private value is ever written (Nov 30 EIA leak)
+    with open(tmp, "w") as fh:
+        fh.write(secrets_guard.scrub(json.dumps(st, indent=1, default=str)))
     os.replace(tmp, STATE_PATH)
 
 
@@ -5511,6 +5513,11 @@ def main():
                     dashboard.build(st, CFG); last_dash = time.time()
                 if os.environ.get("AUTO_GIT") == "1" and (time.time() - last_push > (600 if active else 3600) or (news and time.time() - last_push > 45)):
                     st["_pushed_feed"] = fresh
+                    try:  # nothing with a key or a private value in it leaves the VM (state, page, memory, data)
+                        import secrets_guard
+                        secrets_guard.scrub_files(ROOT)
+                    except Exception as ex_:
+                        print("secrets guard", ex_)
                     before = os.popen(f"git -C {ROOT} rev-parse HEAD").read().strip()
                     rc = os.system(f"cd {ROOT} && for p in state.json docs orders data memory research/trial_ledger.json research/discoveries.json research/hunt/queue.json; do [ -e \"$p\" ] && git add -A \"$p\"; done; "
                                    f"git commit -qm 'desk {now:%F %H:%M}' >/dev/null 2>&1; "
