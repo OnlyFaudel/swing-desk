@@ -180,3 +180,22 @@ Rotation: 1 insiders/holders -> 2 government/regulators -> 3 people -> 4 idea la
 - Next run: thread 5 (data scout): check whether the VM wired Wikipedia views/Kalshi; look for a free source of Canadian insider
   filings (SEDI alternatives) and NRC ADAMS API access notes. First turn any round78/83/84 JSON on main into verdicts; record the
   Dec 3 Texas PUC Comanche Peak vote and the House permitting vote if no other routine has.
+
+## 2026-11-30 ~20:45 UTC, thread 5 (data scout: Canadian insiders, NRC API, CFTC)
+- Owner questions: none open (research_queue holds Questioner/review items only). round78/83/84 JSON still not on main; Wikipedia
+  views and Kalshi are still not wired (only research/round83_wiki_attention.py exists).
+- Canadian insiders: the HFIA (NDAA FY2026, Dec 18 2025) put foreign-issuer directors/officers under Form 4 from Mar 18 2026, but
+  the SEC's Mar 5 2026 order exempts Canada (and Chile, EEA, Korea, Switzerland, UK) if they report at home (SEDI). So CCJ/NXE/DNN
+  insiders stay off EDGAR (0 rows in the SEC data sets through Sep 30 2026, 0 in memory/insider_trades.json). sedi.ca is now behind a
+  ShieldSquare bot-check, no bulk/API. Yahoo (people.py route): CCJ and CCO.TO 0 rows; NXE newest Jul 3, DNN newest Aug 25 (stale).
+  Ops fact added: treat "no insider trades" on these three as unknown. Small impact (insider-buy rule already rejected).
+- NRC ADAMS Public Search API (Dec 2025): POST adams-api.nrc.gov/aps/api/search, header Ocp-Apim-Subscription-Key, free sign-up at
+  adams-api-developer.nrc.gov; filters DocketNumber / DocumentType / DateAddedTimestamp. Good for a daily "new documents on our
+  dockets" check. NRC News Releases RSS (feed=news) and plant-status RSS are not in collector.py FEEDS (event feed is).
+- CFTC COT: free PRE API, no token for light use; no uranium contract found in the index or 2016 file -> no U3O8 positioning data.
+- Feed-inventory fact updated (items 7-10). No trade rule, 0 variants.
+- DATA REQUESTS: (a) Faudel: create the free ADAMS APS key and put it on the VM (env name for the Engineer to pick); (b) Engineer,
+  after the close: add ("NRC news releases", "https://www.nrc.gov/public-involve/rss?feed=news", False) to collector.py FEEDS;
+  (c) VM: search publicreporting.cftc.gov contract names for URANIUM to confirm none; (d) still pending: round78, round83, round84 runs.
+- Next run: thread 1 (insiders/holders): new Form 4s Dec 1-7 for the U.S. names, any 13D/13G; record the Dec 3 Texas PUC Comanche Peak
+  vote and the House permitting vote if no other routine has; first turn any round78/83/84 JSON on main into verdicts.
