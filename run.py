@@ -903,6 +903,8 @@ def nightly_builders(st, px=None):
     try:  # the players: registry, analyst grades, claims log (players.py); follow/bench changes go to the feed
         before = {k: v for k, v in (st.get("players") or {}).items() if k in ("follow", "bench")}
         st["players"] = players.build(px)
+        if ((st["players"].get("quarters_13f") or {}).get("oldest") or "9999") <= "2016-06-30":
+            st["flags"]["holders13f_history_done"] = True  # the 13F backfill reached 2016
         for lab, key in (("now followed (right 60%+ of the time, with an edge)", "follow"), ("benched (no better than chance)", "bench")):
             new_ = sorted(set(st["players"].get(key) or []) - set(before.get(key) or []))
             if new_ and before:
@@ -2847,6 +2849,11 @@ def intel_tick(st, today, force=False):
             st["flags"]["holders13f_t"] = time.time()  # weekly: a new SEC 13F quarter? (shared owners, holders13f.py)
             subprocess.Popen(["nice", "-n", "15", sys.executable, "holders13f.py", "update"], cwd=ROOT, start_new_session=True,
                              stdout=open("/tmp/holders13f.log", "a"), stderr=subprocess.STDOUT)
+        elif ((now.weekday() >= 5 or now.time() >= dt.time(22, 0) or now.time() < dt.time(5, 0)) and not st["flags"].get("holders13f_history_done")
+              and time.time() - st["flags"].get("holders13f_bf_t", 0) > 20 * 3600):
+            st["flags"]["holders13f_bf_t"] = time.time()  # older 13F quarters back to 2016, 4 a night, for grading the funds (players.py)
+            subprocess.Popen(["nice", "-n", "15", sys.executable, "holders13f.py", "backfill", "4"], cwd=ROOT, start_new_session=True,
+                             stdout=open("/tmp/holders13f.log", "a"), stderr=subprocess.STDOUT)
         # analyst actions from Alpaca's Benzinga news (official, analyst_news.py): back to 2015 at night until done, then
         # each evening's new items. The state file is read only when a launch is due.
         if (not st["flags"].get("analyst_news_backfilled") and (now.weekday() >= 5 or now.time() >= dt.time(20, 30) or now.time() < dt.time(6, 0))
@@ -4552,6 +4559,7 @@ def _convene_news(st, desk, ex, data, prices, today, t, mat):
                "similar_past_events": desk_memory.similar(mat[0]["title"], t),
                "playbook_card": card or None, "sector_ripple": ripple,
                "players_named": players.for_news(mat, t),
+               "funds_latest_13f_moves": players.fund_moves(t),
                "calendar_this_week": mechanics.week_lines(tickers=[t]) or None,
                "shared_owners": holders13f.dragged_text(t), "shared_owners_note": "13F holdings (45+ days old): names that could get dragged along when these holders buy or sell. Inside a sub-group they explain part of how our names move together (research/shared_owners_test.md); not a timing signal.",
                "what_this_kind_of_event_did_before": desk_memory.playbook(mat[0].get("event_type") or "other", list(T)),
