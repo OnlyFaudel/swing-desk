@@ -61,6 +61,13 @@ def __getattr__(name):  # anything else (yf.Tickers, yf.__version__ ...) is plai
 
 
 # ---------------------------------------------------------------- official sources
+def _officially(sym):
+    """Symbols the official sources cover: U.S. stocks and ETFs, crypto (-USD), the VIX. Not foreign listings (.TO),
+    indices (^N225), futures or currencies (NG=F, CADUSD=X): those stay on Yahoo until the Hunter finds official ones."""
+    s = str(sym)
+    return s == "^VIX" or not (s.startswith("^") or "." in s or "=" in s)
+
+
 def _alpaca(url):
     import ratekeeper
     k, s = os.environ.get("ALPACA_KEY"), os.environ.get("ALPACA_SECRET")
@@ -332,7 +339,7 @@ def _cmp_frames(kind, yres, tickers, kw):
         yc, oc = yres["Close"], ores["Close"]
         tol = TOL["intraday_bars" if kind == "intraday_bars" else "daily_bars"]
         for t in (yc.columns if hasattr(yc, "columns") else []):
-            if str(t).startswith("^") and t != "^VIX" or "." in str(t):
+            if not _officially(t):
                 _note("still_yahoo", True, f"no official source for {t}")
                 continue
             if t not in oc.columns:
@@ -364,13 +371,13 @@ def download(tickers, *args, **kw):
     kind = "daily_bars" if _TF.get(interval, "1Day") in ("1Day", "1Week", "1Month") else "intraday_bars"
     if m == "official":
         syms = [tickers] if isinstance(tickers, str) else list(tickers)
-        if all(not (s.startswith("^") and s != "^VIX") and "." not in s for s in syms):
+        if all(_officially(s) for s in syms):
             try:
                 return _official_download(tickers, **{k: v for k, v in kw.items() if k in ("start", "end", "period", "interval", "auto_adjust", "prepost")})
             except Exception as e:
                 _note(kind, False, error=f"official failed, used Yahoo: {type(e).__name__}: {str(e)[:120]}")
         else:
-            _note("still_yahoo", True, f"no official source: {[s for s in syms if s.startswith('^') or '.' in s][:5]}")
+            _note("still_yahoo", True, f"no official source: {[s for s in syms if not _officially(s)][:5]}")
     res = _yf.download(tickers, *args, **kw)
     if m == "compare" and res is not None and not getattr(res, "empty", True) and _sample(kind):
         _bg(_cmp_frames, kind, res, tickers, {k: v for k, v in kw.items() if k in ("start", "end", "period", "interval", "auto_adjust", "prepost")})
@@ -396,7 +403,7 @@ class Ticker:
         """After the switch: fundamentals.py (SEC XBRL, Alpaca prices, Benzinga analysts, 13F, the kept profile). During
         the side-by-side: Yahoo's answer; its static part is kept for later, and its numbers are compared with ours."""
         m = mode()
-        if m == "official" and not self._t.startswith("^") and "." not in self._t:
+        if m == "official" and _officially(self._t):
             try:
                 import fundamentals
                 return fundamentals.info(self._t)
@@ -419,7 +426,7 @@ class Ticker:
 
     def history(self, *a, **kw):
         m = mode()
-        if m == "official" and not self._t.startswith("^") and "." not in self._t:
+        if m == "official" and _officially(self._t):
             try:
                 d = _official_download(self._t, **{k: v for k, v in kw.items() if k in ("start", "end", "period", "interval", "auto_adjust", "prepost")})
                 if d is not None and not d.empty:
