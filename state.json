@@ -501,7 +501,7 @@
     0.0
    ]
   ],
-  "peak": 1057.8181578776118,
+  "peak": 1058.0704398808018,
   "unsettled": [],
   "weeks": [
    {
@@ -14060,17 +14060,17 @@
  },
  "spend": {
   "day": "2026-11-30",
-  "day_usd": 0.35628,
+  "day_usd": 0.3577,
   "month": "2026-11",
-  "month_usd": 3.58191,
-  "total_usd": 3.58191,
+  "month_usd": 3.58333,
+  "total_usd": 3.58333,
   "by_role": {
    "macro": 0.30071,
    "whale": 0.04902,
    "crowd": 0.03314,
    "level": 0.52804,
    "scout": 0.34991,
-   "review": 0.2436,
+   "review": 0.24502,
    "auditor": 0.04723,
    "strategist": 0.18937,
    "pm": 0.50179,
@@ -14125,8 +14125,8 @@
      0
     ],
     "review": [
-     0.00693,
-     5,
+     0.00835,
+     6,
      0
     ],
     "investigator": [
@@ -14394,23 +14394,23 @@
  ],
  "broker": "alpaca-paper",
  "last_prices": {
-  "CCJ": 65.8,
-  "NXE": 7.51,
-  "UEC": 6.23,
-  "DNN": 2.01,
-  "UUUU": 6.0,
-  "LEU": 88.55,
-  "BWXT": 119.86,
-  "CEG": 239.55,
-  "VST": 126.13,
-  "TLN": 373.21,
-  "AMD": 433.46,
-  "SMR": 3.69,
-  "NNE": 10.19,
-  "SPY": 732.3,
+  "CCJ": 65.91,
+  "NXE": 7.54,
+  "UEC": 6.26,
+  "DNN": 2.02,
+  "UUUU": 6.02,
+  "LEU": 89.0,
+  "BWXT": 119.93,
+  "CEG": 239.91,
+  "VST": 126.31,
+  "TLN": 373.59,
+  "AMD": 434.81,
+  "SMR": 3.7,
+  "NNE": 10.2,
+  "SPY": 732.92,
   "SGOV": 100.72
  },
- "last_cycle": "2026-11-30 12:09 ET",
+ "last_cycle": "2026-11-30 12:11 ET",
  "ops": {
   "rejects": [
    1795639259.8065941,
@@ -14473,10 +14473,10 @@
   ]
  },
  "brakes": {
-  "equity": 1057.32,
-  "day_pct": 1.58,
-  "week_pct": 1.58,
-  "drawdown_pct": -0.05,
+  "equity": 1058.07,
+  "day_pct": 1.65,
+  "week_pct": 1.65,
+  "drawdown_pct": 0.0,
   "no_new_today": false,
   "no_new_week": false,
   "risk_mult": 1.0,
@@ -19642,6 +19642,10 @@
   [
    "2026-11-30 12:09",
    1057.32
+  ],
+  [
+   "2026-11-30 12:11",
+   1058.07
   ]
  ],
  "nowcast": {
@@ -64426,7 +64430,7 @@
     0.8485
    ]
   },
-  "time": "2026-11-30 12:09"
+  "time": "2026-11-30 12:11"
  },
  "gap_flags": {},
  "inbox_seen": [
@@ -64678,13 +64682,14 @@
   "3a571a82c67be4c1",
   "9afe81cd949bbe69",
   "840ab3f827d860d2",
+  "4045069ffe34905f",
   "1e9ac2ee38a1003f",
   "4347786eda1336c0",
   "0b72ff8258c89cb0",
-  "e816eb5c132a8209",
-  "64586fb72f88087f",
   "1fe9b8a9e95575d8",
   "c7de49c3980c6cbf",
+  "e816eb5c132a8209",
+  "64586fb72f88087f",
   "21888157b537cd9b",
   "9011e4e40713d5b3",
   "7857a65b500ce148",
@@ -64728,7 +64733,6 @@
   "82e06a4ced981af5",
   "3e8dd4ce58da4a9b",
   "bbef828d764dbb47",
-  "bb70a1f088013762",
   "fb6506584091d1d4",
   "d1148d05210e97b6",
   "6e7dff52f6fd70fc",
@@ -65423,7 +65427,7 @@
   "d6fca5435e577b9f",
   "48a608e975b439d8",
   "90a40619b0fcc5bb",
-  "4045069ffe34905f",
+  "bb70a1f088013762",
   "e5f9fd595f7d0f1e"
  ],
  "news_slow_at": 1796058592.3124037,
@@ -77268,6 +77272,27 @@
    ],
    "practice": false,
    "end": "12:00"
+  },
+  {
+   "id": "20261130121104275708",
+   "title": "Instant review: LEU ran +5.3% after we sold",
+   "tickers": [
+    "LEU"
+   ],
+   "kind": "postmortem",
+   "start": "2026-11-30 12:11",
+   "msgs": [
+    {
+     "t": "12:11",
+     "who": "review",
+     "to": "team",
+     "text": "This Black Friday exit on LEU made $5.83, so the money was real, but it was a sold_too_early exit, not a clean win. The desk's own rule says any calendar or seasonal trade, and any panic rebound buy, must first pass the basket-below-10-day-average gate, and this trade skipped that gate. It was also an early exit based on a seasonal pattern that the desk's research has not validated as an override. I agree with the flagged reasons, but the bigger problem is that the entry gate was ignored, which the team has now recorded in several past lessons.",
+     "outcome": false,
+     "notes": "lesson: Run the basket-below-10-day-average gate before any setup, seasonal or panic, opens a position; a winning trade that skipped the gate is still a bad trade.\nbad luck or bad rule: decision\nfix: Add an automated pre-trade check that blocks any new buy (including seasonal and panic_rebound setups) unless the nuclear basket is at or above its 10-day average, and log every blocked attempt so we can test whether the gate helps over 2008-2026 (research already shows the full gate costs return, so test the exact version before adopting it).\nwhy: The desk archive shows the basket gate was tested on 2008-2026 data: a full gate lowered the annual return and deepened the worst drawdown, so the lesson is about process discipline here, not proven edge. The exit timing concern is also covered by the archive's note that Thanksgiving-only effects did not change results.\nfiles read: LEU Snapshot, L"
+    }
+   ],
+   "practice": false,
+   "end": "12:11"
   }
  ],
  "feed": [
@@ -88160,6 +88185,21 @@
    "tickers": [],
    "art": null,
    "thread": null
+  },
+  {
+   "t": "2026-11-30 12:11",
+   "who": "review",
+   "kind": "learn",
+   "title": null,
+   "text": "This Black Friday exit on LEU made $5.83, so the money was real, but it was a sold_too_early exit, not a clean win. The desk's own rule says any calendar or seasonal trade, and any panic rebound buy, must first pass the basket-below-10-day-average gate, and this trade skipped that gate. It was also an early exit based on a seasonal pattern that the desk's research has not validated as an override. I agree with the flagged reasons, but the bigger problem is that the entry gate was ignored, which the team has now recorded in several past lessons.\n\nLesson: Run the basket-below-10-day-average gate before any setup, seasonal or panic, opens a position; a winning trade that skipped the gate is still a bad trade.\nFix to test Saturday: Add an automated pre-trade check that blocks any new buy (including seasonal and panic_rebound setups) unless the nuclear basket is at or above its 10-day average, and log every blocked attempt so we can test whether the gate helps over 2008-2026 (research already shows the full gate costs return, so test the exact version before adopting it).",
+   "tickers": [
+    "LEU"
+   ],
+   "art": {
+    "big": "LEU ran +5.3% after we sold",
+    "sub": "Instant review: the team learns from it right away"
+   },
+   "thread": null
   }
  ],
  "feed_people": {
@@ -89350,7 +89390,7 @@
   ]
  },
  "intel_view": {
-  "updated": "2026-11-30 12:09",
+  "updated": "2026-11-30 12:11",
   "total": 1516,
   "week": 685,
   "places": {
@@ -90041,8 +90081,8 @@
   "c411fb64ad470aeb",
   "2ac262d1779b4fad",
   "53627f4c0e7162ee",
-  "85de31670d4daf9d",
   "7baea97af7cc8870",
+  "85de31670d4daf9d",
   "21f82ecada6221ca",
   "971d34934a9a192f",
   "9fc86e3effd7da3b",
@@ -90084,8 +90124,8 @@
   "ecc9cf8f7327ef77",
   "06c0ff00fa161dd2",
   "b7a85779670ce939",
-  "26e6a63b15912db5",
   "43b41ce2f49469b8",
+  "26e6a63b15912db5",
   "0ad3ea7bae8b611c",
   "e439cb516547e99c",
   "a23df2d3730c8d3b",
@@ -92528,6 +92568,10 @@
   {
    "q": "Questioner: Before Dec 15, the desk should write an explicit rule for CEG, VST and TLN: whether any position is trimmed into a pop on the release day, and at what level. Then test it on past PJM capacity-auction days (pop on day 1-2, fade over 20 sessions) against holding through, and check that it passes the basket-below-10-day-average gate. Until that is written, nobody owns the decision.",
    "date": "2026-11-30"
+  },
+  {
+   "q": "Instant review fix (sold_too_early): Add an automated pre-trade check that blocks any new buy (including seasonal and panic_rebound setups) unless the nuclear basket is at or above its 10-day average, and log every blocked attempt so we can test whether the gate helps over 2008-2026 (research already shows the full gate costs return, so test the exact version before adopting it).",
+   "date": "2026-11-30"
   }
  ],
  "research_candidates": [
@@ -92874,7 +92918,7 @@
    "built": "2026-11-30 11:58"
   }
  ],
- "heartbeat": "2026-11-30 12:09",
+ "heartbeat": "2026-11-30 12:11",
  "boss_watch": {
   "BWXT": "2026-12-01",
   "TLN": "2026-12-01",
@@ -92882,7 +92926,7 @@
   "LEU": "2026-12-07",
   "VST": "2026-12-07"
  },
- "_pushed_feed": 844,
+ "_pushed_feed": 853,
  "people_view": {
   "CCJ": {
    "ceo": "Mr. Timothy S. Gitzel",
@@ -93113,11 +93157,11 @@
   ]
  },
  "boss_watch_px": {
-  "BWXT": 119.85990142822266,
-  "TLN": 373.21,
-  "CEG": 239.55,
-  "LEU": 88.55,
-  "VST": 126.13
+  "BWXT": 119.93,
+  "TLN": 373.59,
+  "CEG": 239.915,
+  "LEU": 89.0,
+  "VST": 126.31
  },
  "notes_audit": {
   "scout": {
@@ -93639,8 +93683,8 @@
    "since": "2026-11-23"
   },
   "review": {
-   "asked": 15,
-   "used": 12,
+   "asked": 16,
+   "used": 13,
    "notes": {
     "CEG Leadership and insiders": 1,
     "TLN Leadership and insiders": 1,
@@ -93650,8 +93694,8 @@
     "UUUU Snapshot": 4,
     "UUUU Leadership and insiders": 1,
     "UUUU Deals and contracts": 1,
-    "LEU Snapshot": 6,
-    "LEU Leadership and insiders": 1,
+    "LEU Snapshot": 7,
+    "LEU Leadership and insiders": 2,
     "LEU Deals and contracts": 2,
     "UUUU Legal": 2,
     "CCJ Snapshot": 1,
@@ -93663,9 +93707,10 @@
     "LEU Ownership and analysts": 1,
     "UEC Deals and contracts": 2,
     "UEC Discoveries": 1,
-    "desk_lessons_from_our_mistakes": 1,
+    "desk_lessons_from_our_mistakes": 2,
     "DNN Snapshot": 1,
-    "DNN Discoveries": 1
+    "DNN Discoveries": 1,
+    "SECTOR Basket gate for every rule": 1
    },
    "since": "2026-11-23"
   },
@@ -93958,7 +94003,7 @@
    ],
    [
     "2026-11-30",
-    65.8
+    65.91
    ]
   ],
   "NXE": [
@@ -94080,7 +94125,7 @@
    ],
    [
     "2026-11-30",
-    7.51
+    7.54
    ]
   ],
   "UEC": [
@@ -94202,7 +94247,7 @@
    ],
    [
     "2026-11-30",
-    6.23
+    6.26
    ]
   ],
   "DNN": [
@@ -94324,7 +94369,7 @@
    ],
    [
     "2026-11-30",
-    2.01
+    2.02
    ]
   ],
   "UUUU": [
@@ -94446,7 +94491,7 @@
    ],
    [
     "2026-11-30",
-    6.0
+    6.02
    ]
   ],
   "LEU": [
@@ -94568,7 +94613,7 @@
    ],
    [
     "2026-11-30",
-    88.55
+    89.0
    ]
   ],
   "BWXT": [
@@ -94690,7 +94735,7 @@
    ],
    [
     "2026-11-30",
-    119.86
+    119.93
    ]
   ],
   "CEG": [
@@ -94812,7 +94857,7 @@
    ],
    [
     "2026-11-30",
-    239.55
+    239.91
    ]
   ],
   "VST": [
@@ -94934,7 +94979,7 @@
    ],
    [
     "2026-11-30",
-    126.13
+    126.31
    ]
   ],
   "TLN": [
@@ -95056,7 +95101,7 @@
    ],
    [
     "2026-11-30",
-    373.21
+    373.59
    ]
   ],
   "AMD": [
@@ -95178,7 +95223,7 @@
    ],
    [
     "2026-11-30",
-    433.46
+    434.81
    ]
   ],
   "SMR": [
@@ -95300,7 +95345,7 @@
    ],
    [
     "2026-11-30",
-    3.69
+    3.7
    ]
   ],
   "NNE": [
@@ -95422,7 +95467,7 @@
    ],
    [
     "2026-11-30",
-    10.19
+    10.2
    ]
   ]
  },
@@ -97712,7 +97757,8 @@
    "date": "2026-11-27",
    "pnl": 5.83,
    "why_out": "Black Friday exit: our stocks fell from Black Friday's close to Monday in 15 of the last 22 years, and this trade was due to end within 3 sessions anyway",
-   "setup": "panic_rebound"
+   "setup": "panic_rebound",
+   "flagged": true
   }
  ],
  "cancels": [
@@ -101934,6 +101980,14 @@
    "lesson": "A trade that skips the basket-below-10-day-average gate is a bad trade even when it wins; run the gate before any setup opens a position.",
    "cause": "decision",
    "fix": "Hard-code the basket-below-10-day-average check as a precondition for every entry path (seasonal, panic, sharp-drop, earnings, AI-power), with a unit test that a setup cannot open when the gate fails; then re-run the Thanksgiving run-up rule on 2008-2026 with the gate applied and keep it only if it still passes both eras."
+  },
+  {
+   "date": "2026-11-30",
+   "kind": "sold_too_early",
+   "title": "LEU ran +5.3% after we sold",
+   "lesson": "Run the basket-below-10-day-average gate before any setup, seasonal or panic, opens a position; a winning trade that skipped the gate is still a bad trade.",
+   "cause": "decision",
+   "fix": "Add an automated pre-trade check that blocks any new buy (including seasonal and panic_rebound setups) unless the nuclear basket is at or above its 10-day average, and log every blocked attempt so we can test whether the gate helps over 2008-2026 (research already shows the full gate costs return, so test the exact version before adopting it)."
   }
  ],
  "shadow": [
@@ -102345,7 +102399,7 @@
  },
  "watchdog": {},
  "watchdog_since": "2026-11-23 16:09",
- "watchdog_last": "2026-11-30 12:09",
+ "watchdog_last": "2026-11-30 12:11",
  "earnings_read": [
   "0001193125-26-439858",
   "0001062993-26-005762",
@@ -105858,62 +105912,62 @@
  "news_pending": [],
  "egress": {
   "month": "2026-11",
-  "bytes": 146156293,
-  "last_tx": 698220102,
+  "bytes": 146308356,
+  "last_tx": 698372165,
   "since": "2026-11-29 18:35",
   "parts": {
    "_month": "2026-11",
    "_start_bytes": 9996154,
    "_since": "2026-11-29 19:08",
    "fetch": [
-    30871591,
-    42910
+    30889246,
+    42941
    ],
    "fetch_new_connections": [
     0,
     375
    ],
-   "_other_bytes": 95961548,
+   "_other_bytes": 96047586,
    "git": [
-    1296865,
-    54
+    1315473,
+    55
    ],
    "ai": [
-    8030135,
-    239
+    8059897,
+    240
    ]
   }
  },
- "source_health_at": 1796058367.3923326,
+ "source_health_at": 1796058668.7258997,
  "source_health": {
-  "at": "2026-11-30 12:06",
+  "at": "2026-11-30 12:11",
   "sites": {
    "news.google.com": {
-    "calls_24h": 15422,
-    "failed_24h": 234,
+    "calls_24h": 15508,
+    "failed_24h": 235,
     "status": "ok",
     "cool_min_left": 0,
     "last_error": "HTTP 429",
     "gone": [],
-    "last_ok": 1796058367
+    "last_ok": 1796058669
    },
    "feeds.finance.yahoo.com": {
-    "calls_24h": 11100,
+    "calls_24h": 11153,
     "failed_24h": 0,
     "status": "ok",
     "cool_min_left": 0,
     "last_error": "",
     "gone": [],
-    "last_ok": 1796058367
+    "last_ok": 1796058668
    },
    "data.sec.gov": {
-    "calls_24h": 8693,
+    "calls_24h": 8733,
     "failed_24h": 0,
     "status": "ok",
     "cool_min_left": 0,
     "last_error": "",
     "gone": [],
-    "last_ok": 1796058367
+    "last_ok": 1796058668
    },
    "efts.sec.gov": {
     "calls_24h": 1386,
@@ -105925,40 +105979,40 @@
     "last_ok": 1796057894
    },
    "api.stocktwits.com": {
-    "calls_24h": 1034,
+    "calls_24h": 1050,
     "failed_24h": 0,
     "status": "ok",
     "cool_min_left": 0,
     "last_error": "",
     "gone": [],
-    "last_ok": 1796057647
+    "last_ok": 1796058563
    },
    "www.cameco.com": {
-    "calls_24h": 871,
+    "calls_24h": 875,
     "failed_24h": 0,
     "status": "ok",
     "cool_min_left": 0,
     "last_error": "",
     "gone": [],
-    "last_ok": 1796058366
+    "last_ok": 1796058668
    },
    "api.bsky.app": {
-    "calls_24h": 768,
+    "calls_24h": 780,
     "failed_24h": 0,
     "status": "ok",
     "cool_min_left": 0,
     "last_error": "",
     "gone": [],
-    "last_ok": 1796057649
+    "last_ok": 1796058566
    },
    "www.federalregister.gov": {
-    "calls_24h": 508,
+    "calls_24h": 510,
     "failed_24h": 0,
     "status": "ok",
     "cool_min_left": 0,
     "last_error": "",
     "gone": [],
-    "last_ok": 1796058241
+    "last_ok": 1796058593
    },
    "data.alpaca.markets": {
     "calls_24h": 498,
@@ -105970,85 +106024,85 @@
     "last_ok": 1796057637
    },
    "apewisdom.io": {
-    "calls_24h": 325,
+    "calls_24h": 330,
     "failed_24h": 0,
     "status": "ok",
     "cool_min_left": 0,
     "last_error": "",
     "gone": [],
-    "last_ok": 1796057638
+    "last_ok": 1796058555
    },
    "www.world-nuclear-news.org": {
-    "calls_24h": 254,
+    "calls_24h": 255,
     "failed_24h": 0,
     "status": "ok",
     "cool_min_left": 0,
     "last_error": "",
     "gone": [],
-    "last_ok": 1796058242
+    "last_ok": 1796058593
    },
    "www.nrc.gov": {
-    "calls_24h": 254,
+    "calls_24h": 255,
     "failed_24h": 0,
     "status": "ok",
     "cool_min_left": 0,
     "last_error": "",
     "gone": [],
-    "last_ok": 1796058241
+    "last_ok": 1796058593
    },
    "www.ans.org": {
-    "calls_24h": 188,
+    "calls_24h": 189,
     "failed_24h": 0,
     "status": "ok",
     "cool_min_left": 0,
     "last_error": "",
     "gone": [],
-    "last_ok": 1796058241
+    "last_ok": 1796058592
    },
    "www.prnewswire.com": {
-    "calls_24h": 188,
+    "calls_24h": 189,
     "failed_24h": 0,
     "status": "ok",
     "cool_min_left": 0,
     "last_error": "",
     "gone": [],
-    "last_ok": 1796058241
+    "last_ok": 1796058592
    },
    "www.utilitydive.com": {
-    "calls_24h": 188,
+    "calls_24h": 189,
     "failed_24h": 0,
     "status": "ok",
     "cool_min_left": 0,
     "last_error": "",
     "gone": [],
-    "last_ok": 1796058241
+    "last_ok": 1796058592
    },
    "www.datacenterdynamics.com": {
-    "calls_24h": 188,
+    "calls_24h": 189,
     "failed_24h": 0,
     "status": "ok",
     "cool_min_left": 0,
     "last_error": "",
     "gone": [],
-    "last_ok": 1796058241
+    "last_ok": 1796058592
    },
    "www.powermag.com": {
-    "calls_24h": 188,
+    "calls_24h": 189,
     "failed_24h": 0,
     "status": "ok",
     "cool_min_left": 0,
     "last_error": "",
     "gone": [],
-    "last_ok": 1796058241
+    "last_ok": 1796058593
    },
    "www.iaea.org": {
-    "calls_24h": 188,
+    "calls_24h": 189,
     "failed_24h": 2,
     "status": "ok",
     "cool_min_left": 0,
     "last_error": "URLError",
     "gone": [],
-    "last_ok": 1796058241
+    "last_ok": 1796058593
    },
    "www.cbc.ca": {
     "calls_24h": 66,
@@ -106063,7 +106117,7 @@
     "calls_24h": 33,
     "failed_24h": 28,
     "status": "cooling",
-    "cool_min_left": 6,
+    "cool_min_left": 1,
     "last_error": "URLError",
     "gone": [],
     "last_ok": 1796035481
@@ -106219,7 +106273,7 @@
   "last": "2026-11-30 04:00",
   "feed": "sip"
  },
- "hunt_at": 1796057712.843987,
+ "hunt_at": 1796058668.721996,
  "hunt": {
   "open": 10,
   "closed_now": 0,
@@ -106227,7 +106281,7 @@
    "at": "2026-11-30 11:22",
    "item": "unanswered-ba79c79cdc",
    "trouble": "No failures. Hunter runs still show PENDING with no finish time, so their minutes come from commit times.",
-   "hours_since": 0.6,
+   "hours_since": 0.8,
    "siblings_failed": [],
    "research_minutes_today": 275
   },
@@ -106263,7 +106317,7 @@
   },
   "_t": 1796041260.339757
  },
- "radar_live_at": 1796058367.374275,
+ "radar_live_at": 1796058668.7027104,
  "overnight_health": {
   "at": "2026-11-30 03:50",
   "priced": [
