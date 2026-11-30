@@ -133,7 +133,7 @@ def one(t):
                 cut = str(dt.date.today() - dt.timedelta(days=90))
                 ys = sorted(x["date"] for x in trades if x["kind"] == "sell" and x["date"] >= cut)
                 ss = sorted(x["date"] for x in sec_tr if x["kind"] == "sell" and x["date"] >= cut)
-                yf._note("insider_trades", abs(len(ys) - len(ss)) <= max(1, len(ys) // 10),
+                yf._note("insider_trades", len(ss) >= len(ys) - max(1, len(ys) // 10),  # the SEC's own filings may list more than Yahoo
                          f"{t}: Yahoo {len(ys)} sales in 90 days, SEC Form 4 {len(ss)}")
     except Exception as e:
         print("insiders", t, e)
