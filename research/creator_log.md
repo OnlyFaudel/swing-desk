@@ -114,3 +114,24 @@ Rotation: 1 insiders/holders -> 2 government/regulators -> 3 people -> 4 idea la
 - Next run: thread 1 (insiders/holders) with the Q3 2026 13F data set if the SEC has posted it (filings Sep-Nov 2026), plus
   any December Form 4 buys; but first, if round83 or round78 JSON is on main, turn it into verdicts (and run
   round64_darwin_sweep.py with a hot/quiet filter if the sharp-drop split holds in both eras).
+
+## 2026-11-30 ~05:00 UTC, thread 1 (insiders and big holders: Q3 2026 13F)
+- Owner questions: none open. round78/round83 JSON still not on main (VM data requests from the last two runs still pending).
+- Access: sec.gov direct requests refused in this cloud run again; the SEC 13F data set page (read via search link) shows the
+  newest zip is 01jun2026-31aug2026 (Q3 holdings window 01sep-30nov not posted yet). Used Yahoo holder tables (yfinance) for
+  Q3 13F top-10 holders of 18 names, plus search-surfaced 13F news.
+- Found (13F as of Sep 30, public by Nov 16): Fidelity cut CCJ ~29% (FMR and FIL), NRG -45%, VST -15%; T. Rowe cut UUUU -25%
+  and UEC -5%; Sachem Head TLN -15%. Adders: Hancock Prospecting NXE +112%, Progeny 3 new CCJ ($205M), Segra new UEC,
+  BlackRock LEU +68%, MFN/Alger TLN. VanEck nuclear ETF outflows (UEC/DNN/LEU/NNE -10 to -20%); brokers piled into
+  OKLO/SMR/NNE. Situational Awareness cut its book $20.2B -> $1.58B, none of our names. Insiders Nov 24-30: no new buys
+  (ASPI director/COO sales only). Context fact added (expires 2027-02-17, when Q4 13Fs land).
+- Wrote research/round84_13f_ownership.py: does 13F ownership change predict our stocks? SEC 13F data sets 2013-2026,
+  30 names (nuclear + utilities), breadth / split-adjusted inst shares / net buyers, original 13F-HR filed by the 45-day
+  deadline only, signal = first session after the deadline. Cross-section top-minus-bottom third 20/60 sessions + extremes,
+  eras 2013-18 / 2019-26, t across quarters. Selftest passes (plumbing only). No real result yet, 0 variants run on data.
+- DATA REQUEST FOR THE VM: `SCR=/tmp/r84 python3 research/round84_13f_ownership.py download && python3
+  research/round84_13f_ownership.py build && python3 research/round84_13f_ownership.py test`, commit
+  research/round84_13f_ownership.json (still pending too: round78 funding window, round83 wiki attention).
+- Next run: thread 2 (government/regulators): Dec 3 Texas PUC Comanche Peak vote outcome, House permitting bill in the lame
+  duck, NRC December actions (Palisades/Crane, Oklo, TerraPower), any Section 232 uranium move. First turn any round78/83/84
+  JSON on main into verdicts (round64_darwin_sweep.py before calling anything a win).

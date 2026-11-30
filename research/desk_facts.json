@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-29",
+ "updated": "2026-11-30",
  "facts": [
   {
    "topic": "TLN COO Brad Berryman's Nov 17 sale (~$19.8M)",
@@ -1499,6 +1499,42 @@
     "VST",
     "TLN"
    ]
+  },
+  {
+   "topic": "Who added and who cut our names in Q3 2026 (13F holdings as of Sep 30 2026, public by the Nov 16 deadline)",
+   "answer": "Top-10 institutional holders per stock (13F as of Sep 30 2026 vs Jun 30, read via Yahoo's holder tables on Nov 30 2026; change = shares vs prior quarter). ACTIVE MANAGERS CUTTING POWER/URANIUM: Fidelity cut CCJ hard (FMR -29.5% to 1.29%, FIL -27.3% to 1.41%), NRG -44.6% (to 4.45%), VST -15.4% (to 3.53%), GEV -8.6%, CEG -3.6%; T. Rowe Price cut UEC -5.4% (still 14.3%, the biggest holder) and UUUU -25.1%; Sachem Head cut TLN -15.5% (to 1.96%); Capital World cut CCJ -3.5%. Situational Awareness LP (the AI-power fund) shrank its 13F book from $20.2B to $1.58B in Q3 (filed Nov 16) and holds none of our names; its only power line left is Bloom Energy calls. ADDERS: Hancock Prospecting (Gina Rinehart) more than doubled NXE (+112% to 2.88%), L1 Capital NXE +16% (6.07%); Progeny 3 opened 2.37M CCJ shares (~$205M, its largest holding; MarketBeat Nov 29); Segra Capital (uranium specialist) opened 550k UEC (MarketBeat Oct 29); MFN Partners TLN +8.3% (5.5%), Fred Alger TLN +14.9%, Rubric TLN unchanged at 6.1%; BlackRock LEU +68% (to 13.1%), UBS LEU +123%, Heights Capital new 2.2% of LEU; Capital International CEG +13.9%; Appaloosa reportedly added 2.1M VST (headline only, not verified). ETF HOUSES: VanEck's nuclear ETF shrank its holdings in Q3 (UEC -14.5%, DNN -10%, LEU -20.5%, NNE -20.4%, SMR -4.3%) = fund outflows; Global X (Mirae) added OKLO +13.7% and doubled SMR (+100%); brokers' books grew in the speculative names (Morgan Stanley OKLO +42%, SMR +52%, NNE +56%; Goldman OKLO +52%; UBS SMR +128%), which is mostly client/hedging flow, not conviction. Institutions own ~49% of OKLO and NNE vs 85-95% of CEG, VST, LEU, BWXT: the speculative names are retail-heavy. Insider check Nov 24-30: no new open-market buys in our US-filing names; ASPI director Todd Wider sold 200k at $1.18-1.22 (Nov 24) and COO Robert Ainscow 67.5k at $1.57 (Nov 16), TLN CFO gifted 7,445 shares (Nov 23). Caveats: 13F shows positions 7-11 weeks old, long US-listed shares only (no shorts, no Canadian listings), top-10 holders only. Whether ownership changes predict our stocks has NOT been tested yet: research/round84_13f_ownership.py (SEC 13F data sets 2013-2026, breadth and net-buyer changes, signal only after the 45-day deadline) waits for the VM to download the data.",
+   "source": "Yahoo Finance institutional/fund holder tables via yfinance (13F as of 2026-09-30); https://stockhub.kr/en/insights/situational-13f-2026-q3 ; https://www.marketbeat.com/instant-alerts/filing-progeny-3-inc-purchases-new-holdings-in-cameco-corporation-ccj-2026-11-29/ ; https://www.marketbeat.com/instant-alerts/filing-550000-shares-in-uranium-energy-corp-uec-acquired-by-segra-capital-management-llc-2026-10-29/ ; https://www.defenseworld.net/2026/11/29/2115272-shares-of-vistra-corp-vst-purchased-by-appaloosa-lp.html",
+   "verdict": "In Q3 2026 Fidelity and other active managers cut CCJ, NRG and VST while ETF outflows hit the small uranium names and brokers piled into OKLO/SMR; this is two-month-old positioning and untested as a signal, so don't trade on it.",
+   "status": "context",
+   "tickers": [
+    "CCJ",
+    "NXE",
+    "UEC",
+    "DNN",
+    "UUUU",
+    "LEU",
+    "BWXT",
+    "CEG",
+    "VST",
+    "TLN",
+    "OKLO",
+    "SMR",
+    "NNE",
+    "NRG",
+    "GEV",
+    "ASPI"
+   ],
+   "roles": [
+    "whale",
+    "pm",
+    "strategist",
+    "risk",
+    "researcher",
+    "investigator",
+    "scout",
+    "questioner"
+   ],
+   "expires": "2027-02-17"
   }
  ],
  "format": "Each fact: topic, answer (full evidence), verdict (one line), status (live | practice | rejected | context | event | ops), tickers, roles, optional expires (YYYY-MM-DD). factbook.py sends each agent the full answer only for the few facts relevant to what it is looking at, one line for the rest, and the rejected ideas as a do-not-propose list."
