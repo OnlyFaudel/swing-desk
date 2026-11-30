@@ -201,7 +201,8 @@ GDELT = [
 # A customer's 8-K, a partner's 10-Q, a fund's 13D, a lender's prospectus: our own filings already come every minute through
 # the fast lane, so a hit is kept only if someone else filed or co-filed it. Phrases are specific on purpose ("Susquehanna"
 # alone would match a trading firm's filings).
-EFTS_UA = "SwingDesk personal research swingdesk.bot@gmail.com"
+import contact
+EFTS_UA = contact.ua()
 EFTS = [
     ("Cameco", ["CCJ"]), ("Cigar Lake", ["CCJ"]), ("McArthur River", ["CCJ"]), ("Westinghouse Electric", ["CCJ"]),
     ("NexGen Energy", ["NXE"]), ("Rook I", ["NXE"]), ("Denison Mines", ["DNN"]), ("Wheeler River", ["DNN"]),

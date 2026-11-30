@@ -1,0 +1,61 @@
+# The Playbook & Data Hunter
+
+Runs every hour on Faudel's Claude plan (not API credit). It works the bot's open questions one at a time, deep, and
+writes what it finds where the bot reads it back. Faudel, Nov 29 2026: "'Couldn't find it' isn't an answer", "When data
+is missing, go get it", "Cards with few examples get marked thin, and the bot hunts for more history".
+
+## Who writes what
+
+- `queue.json`: the VM writes it (hunt.py). Never edit it here. Each item: `id`, `kind`, `title`, `detail`,
+  `priority` (5 = most valuable), `status` (open / done).
+- Everything else in this folder: the Hunter writes it. Every result names the queue item it answers in `"for"`
+  (the item's `id`), so the VM can close it.
+
+## Result files (JSON lists, append; keep `json.dump(..., indent=1)`)
+
+`events.json`: past examples for thin playbook cards. One entry per stock and date:
+```json
+{"for": "thin_card-1a2b3c4d5e", "card": "share_offering", "ticker": "UUUU", "date": "2021-02-04",
+ "title": "Energy Fuels prices $35M registered direct offering", "url": "https://...", "source": "SEC 8-K",
+ "published": "2021-02-04 07:30 ET", "found_at": "2026-11-29 20:10", "note": "first public report"}
+```
+The date is the first day the news was public (an evening release counts from the next session). The VM computes what
+each stock did afterwards from its own price history; never type in returns.
+
+`answers.json`: answers to questions the bot couldn't settle.
+```json
+{"for": "unanswered-9f8e7d6c5b", "question": "Why did LEU move +16.9% on 2026-11-06?",
+ "answer": "...", "cause_kind": "news | filing | regulator | flows | options_expiry | index_change | holder_selling | group_move | no_story",
+ "published": "2026-11-06 06:45 ET", "sources": ["https://..."], "checked": ["NRC press releases", "SEC full-text", "..."],
+ "confidence": "high | medium | low", "found_at": "..."}
+```
+Never make up a cause. If there is really no story, say `"cause_kind": "no_story"` and list everything you checked; the
+question stays on the bot's unanswered list and is retried when new sources come in.
+
+`sources.json`: where missing data lives.
+```json
+{"for": "data_gap-...", "need": "ERCOT large-load interconnection queue", "source": "ERCOT ...", "url": "https://...",
+ "cost": "free | $X/month", "how": "API with free key / RSS / page / email list", "terms_ok": true,
+ "plug_in": "what the bot would read and how often", "status": "proposed | needs key | paid (needs Faudel's OK)"}
+```
+Paid sources are only listed, with the price: they go through the money rule and Faudel's yes.
+
+`agent_candidates.json`: rewritten instructions for an agent that keeps missing.
+```json
+{"for": "agent_rewrite-...", "role": "scout", "version": "scout-v2", "text": "the added instructions, in plain words",
+ "why": "what its misses had in common", "based_on": ["the misses you read"], "written_at": "..."}
+```
+The bot runs the new version beside the old one on the bench; it only takes over by beating the old one on new
+predictions.
+
+`map_additions.json`: new links for the sector map:
+`{"for": "...", "from": "Texas PUC", "to": "VST", "relation": "regulates large loads in ERCOT", "sign": "-", "source": "https://..."}`
+
+`heartbeat.json` (overwrite each run):
+```json
+{"at": "2026-11-29 20:12", "item": "unanswered-...", "status": "done | partial | nothing open",
+ "siblings": [{"name": "Swing Desk: Creator", "status": "ROUTINE_RUN_STATUS_SUCCEEDED", "fired_at": "...", "finished_at": "..."}],
+ "research_minutes_today": 95, "trouble": ""}
+```
+
+`inbox_test.md`: the bot-inbox test (see the queue item), ending with a line that starts `VERDICT:`.
