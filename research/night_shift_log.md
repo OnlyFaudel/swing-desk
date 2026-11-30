@@ -137,3 +137,21 @@ One entry per run: time, what was picked up (and from which log), what was found
   question (CEG, Questioner Nov 28); the Nov 29 "data-center demand angle for VST/NRG/CEG/TLN" queue item (round81 FERC events are a start; a
   hyperscaler-deal event list 2023-26 vs XLU would close it); Faudel's call on the slot swap; Engineer's earnings_pop date fix; after Dec 9 compare
   the AMD/SMR/NNE lots' exits with the simulator.
+
+## 2026-11-30 ~10:30 UTC (run 8, live-desk follow-up)
+- Owner questions: none open (no research_queue item has "from": "owner"). Pattern Lab ledger still absent, pattern queue empty.
+- Picked: research_queue item (Nov 29, follows Faudel's "Texas and uplift of databases" question): does a data-center-demand angle predict
+  VST/NRG/CEG/TLN vs the S&P? Run 7's open list. Chosen over Salem 1 because it is a testable buy idea the team keeps circling.
+- Did: research/round92_datacenter_deals.py. Part A: the 10 data-center customer deals at our four names 2024-26 (dates checked via
+  Vistra 8-K, Constellation IR, Axios, Bloomberg, Utility Dive; independent check OKLO x2, NEE, D). Part B: hyperscaler earnings
+  ("capex week", MSFT/GOOGL/AMZN/META, 75 quarters 2008-26) vs a merchant basket and a utilities check. 0.2% costs, one number per
+  event/quarter, day-1-close entry, vs XLU and SPY, any-day baselines. ~80 variants.
+- Found: deal company +4.3% vs XLU in two days (t 1.4), peers +2.8% (t 2.1), then -3.7% over the next 20 sessions (t -1.3) vs a +1.7%
+  any-day baseline; VST-Meta -11.5% and CEG-Google -24.2% after. Capex week: 2008-18 -0.2%, 2019-26 +1.0% (t 1.3); the 20 sessions
+  after equal the baseline in every era (2019-26 +1.6% vs +1.5%); strong-week split n 12, t 0.9. Utilities: nothing.
+- Verdict: REJECTED (desk fact answers the queue question): don't buy power names on deal headlines or capex beats; a deal-day jump is
+  more likely to fade than run.
+- Still open: Salem 1 (CEG owns 42.6%, PSEG operates) NRC event-notification / return-to-service check (Questioner Nov 28; the Plant
+  Engineer flags it daily); practice-book replay still needs the trade list from the VM (DATA REQUEST, run 4); Faudel's call on the slot
+  swap; Engineer's earnings_pop date fix; after Dec 9 compare the AMD/SMR/NNE lots' exits with the simulator; Part B's Oct 2026 quarter
+  can be scored after Dec 1.
