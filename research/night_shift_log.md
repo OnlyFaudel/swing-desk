@@ -118,3 +118,22 @@ One entry per run: time, what was picked up (and from which log), what was found
   event-notification question (CEG); Questioner's rolling 6-month regime/half-size rule (testable in the round64 simulator: halve size after
   two negative months of buy-the-weakness trades); practice-book replay still needs the trade list from the VM (DATA REQUEST, run 4);
   Engineer's earnings_pop date fix (run 5). After Dec 9: compare the three lots' actual exits with the simulator's expectation.
+
+## 2026-11-30 ~09:50 UTC (run 7, live-desk follow-up)
+- Owner questions: none open (no research_queue item has "from": "owner"). Pattern Lab ledger still absent, pattern queue empty; no round78/83/84 JSON on main.
+- Picked: research_queue Questioner item (Nov 28): track buy-the-weakness results by stock vs 200-day and basket vs 10-day average on a rolling
+  6-month window; halve size after two negative months until they recover. Run 6's open list; it would change the size of every crash buy.
+- Did: research/round90_regime_halfsize.py (round64 simulator unchanged + REG/REC/REGWIN/REGMULT/REGSET/HALVE/REGW switches, flag set at month start
+  from trades already sold, SPLIT=1 per-trade tracking split, EQOUT equity dump); fresh round64_data.py download (baseline 24.8%/yr, worst -39.1%,
+  identical to round64). 24 account runs: calendar two-month flag (6), rolling 3-12 month flag (11), plain smaller-size controls (3), dumps/splits.
+- Found: literal rule 21.4%/yr, worst drop unchanged, worse in all four sub-periods. Trades bought while flagged earned MORE in both eras (2008-18
+  +5.4% vs -0.0%, 2019-26 +4.8% vs +1.7%): losing streaks come right before the best rebounds. Rolling-6-month flag: 24.3%/yr, worst -32.5% (2008
+  and 2020 bottoms cut), gives back 9-13 pts in 2009/2020, worse in 3 of 4 sub-periods; windows 4-12 months all 23.6-24.3%; beats a plain x0.7/x0.8
+  size cut, so it's crash insurance at ~0.5 pt/yr, not an edge. Flag is OFF today (last ON May 2026). Split: panic trades with basket above its
+  10-day: -8.7% (2008-18, t -3.4) vs +7.1% (2019-26, t 2.7), opposite signs; stock above/below 200-day: no consistent gap.
+- Verdict: REJECTED (desk fact answers the Questioner's question). The rolling version is Faudel's call if he wants to pay ~0.5 pt/yr to trim a
+  2008-type drop; not recommended.
+- Still open: level buys not covered (practice-book trade list still not in the repo: DATA REQUEST from run 4 stands); Salem 1 NRC event-notification
+  question (CEG, Questioner Nov 28); the Nov 29 "data-center demand angle for VST/NRG/CEG/TLN" queue item (round81 FERC events are a start; a
+  hyperscaler-deal event list 2023-26 vs XLU would close it); Faudel's call on the slot swap; Engineer's earnings_pop date fix; after Dec 9 compare
+  the AMD/SMR/NNE lots' exits with the simulator.

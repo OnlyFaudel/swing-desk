@@ -1709,6 +1709,26 @@
    ],
    "expires": "2027-01-31",
    "source": "https://www.congresscountdown.com/info/government-shutdown ; https://www.nrc.gov/docs/ML2527/ML25274A075.pdf ; https://rollcall.com/2026/11/25/johnson-banks-on-gop-unity-as-permitting-bill-vote-nears"
+  },
+  {
+   "topic": "Questioner's regime switch: halve the buy-the-weakness rules (panic, sharp drop, comeback) after two losing months until they recover, plus their results split by stock vs 200-day and basket vs 10-day average (Night Shift round 90, 2026-11-30)",
+   "answer": "TEST: research/round90_regime_halfsize.py = the round64 whole-account simulator unchanged (live settings WIDE=1 RES=0.1 SLOTSWAP=sharp GMIN=0.06 psize x0.75, 0.2% costs, parking, 2008-2026 daily, fresh Yahoo data; baseline reproduces round64/86: 24.8%/yr, 2008-18 16.9%, 2019-26 36.7%, worst drop -39.1% in 2008). The flag is set at each month start from trades whose exit was already known (no look-ahead). LITERAL RULE (two calendar months whose closed panic+sharp+comeback trades averaged below 0 -> half size until a positive month): 21.4%/yr (2008-18 14.2%, 2019-26 32.1%), worst drop unchanged -39.1%, worse in all four sub-periods (2008-12 7.8 vs 12.6, 2013-18 19.1 vs 19.8, 2019-22 26.2 vs 34.2, 2023-26 38.9 vs 39.9); on 565 of 4,757 days. Variants of it: recover on the rolling 6 months 22.6%/yr worst -31.2%; panic+sharp only 21.7% worst -41.9%; halve every rule 20.4%; stop buying instead of halving 18.0%. WHY IT FAILS: trades bought while the flag was ON earned MORE, not less: 2008-18 +5.4% a trade (n 78, 46 buy days, t 2.3) vs -0.0% when off (n 472); 2019-26 +4.8% (n 134, t 1.8) vs +1.7% (n 442). Losing streaks come right before the best rebounds, so the cut lands on the best trades. ROLLING-6-MONTH VERSION (flag ON when the 6-month average of closed weakness trades is below 0 at two month-ends in a row, OFF when it turns positive): 24.3%/yr (2008-18 16.9%, 2019-26 35.1%), worst drop -32.5% (2008 -30.5%, 2020 -32.5% vs -38.5%), but worse in 3 of 4 sub-periods (2008-12 14.2 better; 2013-18 18.5, 2019-22 31.5, 2023-26 39.5 worse); it cuts the 2008 and 2020 crash bottoms and then gives back 9 pts in 2009, 13 pts in 2020 and 7 pts in 2013. Window 4/5/8/9/12 months: 23.6-24.3%/yr, always below baseline; 2008 drop always ~-30%, 2020 drop cut in 4 of 6 windows. Trades bought while the rolling flag was ON also earned more (2008-18 +1.1% vs +0.5%, 2019-26 +4.5% vs +2.0%). It beats a plain always-smaller size (weakness sizes x0.7: 22.9%/yr worst -34.7%; x0.8: 22.7% / -36.5%), so it works as crash insurance that costs ~0.5 pt/yr, not as an edge. Rolling flag since 2024: ON only May 2026 (one month); OFF today. TRACKING SPLIT (track-only run, per buy day): stock above vs below its 200-day: 2008-18 +0.35% (n 98) vs +1.00% (n 419); 2019-26 +2.85% (n 173) vs +2.28% (n 380). Basket above vs below its 10-day average: 2008-18 -0.93% (n 149) vs +1.37% (n 401); 2019-26 +3.41% (n 231) vs +1.78% (n 345). Panic trades with the basket ABOVE its 10-day: 2008-18 -8.7% (n 29, t -3.4) but 2019-26 +7.1% (n 27, t 2.7): opposite signs, no rule (fits round 86). NOT COVERED: level buys (patient_levels) are not in the simulator and the 9,844 practice-book trades are not in the repo (data request still open). Variants: 24 account runs (6 calendar, 11 rolling incl. windows 3-12 and size 0.75, 3 size controls, 2 equity dumps, 2 track-only splits).",
+   "verdict": "Rejected: halving after two losing months costs 3.4 pts/yr and doesn't lower the worst drop, because trades bought during losing streaks earn more in both eras; a rolling-6-month version trims the worst drop (-39% to -32.5%) for ~0.5 pt/yr but loses 3 of 4 sub-periods, so it is crash insurance for Faudel to choose, not an edge.",
+   "status": "rejected",
+   "tickers": [
+    "CCJ",
+    "NXE",
+    "UEC",
+    "DNN",
+    "UUUU",
+    "LEU",
+    "BWXT",
+    "CEG",
+    "VST",
+    "TLN"
+   ],
+   "answers_question": "Questioner: Track level-buy and panic-rebound results split by whether the stock is above or below its 200-day average, and whether the basket is above or below its 10-day average, on a rolling 6-month window. Flag a regime shift if buy-the-weakness trades turn negative for two consecutive months, and cut size to half until they recover. Score the result against the 2008-18 vs 2019-26 split already in the notes.",
+   "source": "research/round90_regime_halfsize.py (Night Shift run 7, 2026-11-30)"
   }
  ],
  "format": "Each fact: topic, answer (full evidence), verdict (one line), status (live | practice | rejected | context | event | ops), tickers, roles, optional expires (YYYY-MM-DD). factbook.py sends each agent the full answer only for the few facts relevant to what it is looking at, one line for the rest, and the rejected ideas as a do-not-propose list."
