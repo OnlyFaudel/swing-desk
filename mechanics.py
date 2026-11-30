@@ -19,8 +19,8 @@ index_rebalance   third Friday of March, June, September and December: S&P and N
 doe_year_end      DOE's fiscal year ends Sept 30 and its awards cluster in September (the run-in, pre21).
 tax_loss          December tax-loss selling: the last trading day of the year (run-in = December), split by whether the
                   stock was down on the year on Dec 1; after = early January.
-bigtech_capex_day the first trading day after Microsoft, Alphabet, Amazon or Meta report (and set data-center spending),
-                  from their SEC 8-K item 2.02 filings.
+bigtech_capex_day the first trading day after a big power buyer reports (Microsoft, Alphabet, Amazon, Meta, Tesla,
+                  Nvidia, Oracle, SpaceX: data-center spending and power remarks), from their SEC 8-K item 2.02 filings.
 sprott_purchase   days the Sprott Physical Uranium Trust's pounds held rose (its daily page, from Nov 2026) and the buying
                   periods the Hunter dates.
 agency_day        FERC meetings, PJM auction results, NRC and DOE milestones (Hunter's calendar).
@@ -35,7 +35,8 @@ import numpy as np
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 CORE = ["CCJ", "NXE", "UEC", "DNN", "UUUU", "LEU", "BWXT", "CEG", "VST", "TLN"]
-BIGTECH = {"MSFT": 789019, "GOOGL": 1652044, "AMZN": 1018724, "META": 1326801}
+BIGTECH = {"MSFT": 789019, "GOOGL": 1652044, "AMZN": 1018724, "META": 1326801,  # the big power buyers (bigtech.py)
+           "TSLA": 1318605, "NVDA": 1045810, "ORCL": 1341439, "SPCX": 1181412}
 EIGHTK = os.path.join(ROOT, "memory", "bigtech_8k.json")
 THIN = 8
 SURE_T = 3.0
@@ -46,7 +47,8 @@ NAMES = {
     "index_rebalance": ("Index rebalance and quarterly expiry (third Friday of Mar/Jun/Sep/Dec)", "rule; Russell and ETF dates from the Hunter"),
     "doe_year_end": ("DOE fiscal year end (September awards)", "rule: Sept 30"),
     "tax_loss": ("December tax-loss selling", "rule: last trading day of the year"),
-    "bigtech_capex_day": ("Big-tech earnings day (data-center spending)", "SEC 8-K item 2.02 filings of MSFT, GOOGL, AMZN, META"),
+    "bigtech_capex_day": ("Big power buyers' results days (data-center spending, power remarks)",
+                          "SEC 8-K item 2.02 filings of MSFT, GOOGL, AMZN, META, TSLA, NVDA, ORCL, SPCX"),
     "sprott_purchase": ("Sprott trust buying uranium", "the trust's daily pounds held; the Hunter's dated buying periods"),
     "agency_day": ("Agency calendar days (FERC, PJM, NRC, DOE)", "the Hunter's calendar (confirmed entries)"),
     "political_day": ("Political calendar days (elections, inaugurations, sessions)", "the Hunter's calendar (confirmed entries)"),
@@ -107,7 +109,8 @@ def _adjust(card, days, d):
 def bigtech_days(refresh=False):
     """Earnings release days of MSFT, GOOGL, AMZN, META from their 8-K item 2.02 filings (data.sec.gov, monthly)."""
     doc = _load(EIGHTK, {})
-    if refresh or not doc.get("fetched") or doc["fetched"] < str(dt.date.today() - dt.timedelta(days=30)):
+    if (refresh or not doc.get("fetched") or doc["fetched"] < str(dt.date.today() - dt.timedelta(days=30))
+            or set(doc.get("companies") or []) != set(BIGTECH)):
         try:
             import contact
             import ratekeeper
@@ -126,7 +129,8 @@ def bigtech_days(refresh=False):
                         if form == "8-K" and "2.02" in str(items):
                             rows.append({"ticker": sym, "filed": fdate, "accepted": acc})
             if rows:
-                doc = {"fetched": str(dt.date.today()), "rows": sorted({(r["ticker"], r["filed"]): r for r in rows}.values(), key=lambda r: r["filed"])}
+                doc = {"fetched": str(dt.date.today()), "companies": sorted(BIGTECH),
+                       "rows": sorted({(r["ticker"], r["filed"]): r for r in rows}.values(), key=lambda r: r["filed"])}
                 json.dump(doc, open(EIGHTK, "w"), indent=0)
         except Exception as e:
             print("bigtech 8-K", e)
