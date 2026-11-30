@@ -4331,12 +4331,15 @@ def social_listen(st, today, now):
         return
     names = sorted(set(T) | set(social.NAMES))
     rd = None
+    forums = time.time() - S.get("ape_forums_at", 0) >= 3300  # hourly: WallStreetBets and 4chan on their own too (social.py log)
     try:
-        rd = intel.reddit(names)
+        rd = intel.reddit(names, forums=forums)
     except Exception:
         pass
     S = social.run(st, list(T), apewisdom=rd if isinstance(rd, dict) and "error" not in rd else None)
     S["last_run"] = time.time()
+    if forums:
+        S["ape_forums_at"] = time.time()
     posted = S.setdefault("posted", {})
     for d in [d for d in posted if d != str(today)]:
         posted.pop(d)

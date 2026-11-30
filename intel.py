@@ -207,17 +207,35 @@ def insiders(t, cik, cache, days=90):
 
 
 # ------------------------------------------------------------------ crowd
-@soft
-def reddit(tickers):
+APE_FORUMS = ("wallstreetbets", "4chan")  # read hourly as well, each on its own (the Hunter's Reddit test, Nov 30 2026)
+
+
+def _ape(flt, tickers, max_pages=12):
+    """Every page of one ApeWisdom list (our names sit deep in it, at 0-2 mentions a day)."""
     out = {}
-    for page in range(1, 6):
-        r = _get(f"https://apewisdom.io/api/v1.0/filter/all-stocks/page/{page}")
+    for page in range(1, max_pages + 1):
+        r = _get(f"https://apewisdom.io/api/v1.0/filter/{flt}/page/{page}")
         for x in r.get("results", []):
             if x["ticker"] in tickers:
                 out[x["ticker"]] = {"rank": x.get("rank"), "mentions_24h": x.get("mentions"),
                                     "mentions_prev_24h": x.get("mentions_24h_ago"), "upvotes": x.get("upvotes")}
         if len(out) == len(tickers) or page >= r.get("pages", 1):
             break
+    return out
+
+
+@soft
+def reddit(tickers, forums=False):
+    """ApeWisdom mention counts (Reddit's stock forums and 4chan's /biz/; free, no key). Every pass: all of its stock list.
+    forums=True (hourly): also WallStreetBets and 4chan on their own, under '_by_forum', for the hourly log."""
+    out = _ape("all-stocks", tickers)
+    if forums:
+        out["_by_forum"] = {}
+        for flt in APE_FORUMS:
+            try:
+                out["_by_forum"][flt] = _ape(flt, tickers)
+            except Exception as e:
+                out["_by_forum"][flt] = {"error": str(e)[:80]}
     return out
 
 
