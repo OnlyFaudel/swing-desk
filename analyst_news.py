@@ -1,0 +1,264 @@
+"""Analyst rating and price-target changes from an official source: Alpaca's news API (Benzinga's newswire, included with
+our Alpaca account, history from 2015). Replaces Yahoo's analyst table, which we read through an unofficial reader
+(Faudel, Nov 29 2026: move off Yahoo; "Public, legal sources only, with no getting around paywalls or site rules").
+
+Benzinga writes every rating action as a standard headline, e.g.
+  "Jefferies Upgrades Cameco to Buy, Raises Price Target to $77"
+  "Morgan Stanley Maintains Overweight on Constellation Energy, Raises Price Target to $311"
+  "Goldman Sachs Initiates Coverage On Oklo with Neutral Rating, Announces Price Target of $30"
+Each becomes one action (firm, action, rating, target). Its roundups ("These Analysts Boost Their Forecasts On X After
+Q3 Results") also name the analyst and the old target ("... analyst Jane Doe maintained a Buy rating and raised the
+price target from $70 to $80"); those are read from the article text.
+
+memory/analyst_actions.json   {"actions": [...], "cursor": {ticker: newest time seen}, "backfill": {ticker: "done" | oldest}}
+Night backfill (python analyst_news.py backfill): one ticker at a time back to 2015, paced; then each evening only new
+items (python analyst_news.py update).
+"""
+import datetime as dt
+import json
+import os
+import re
+import sys
+import time
+import urllib.parse
+
+ROOT = os.path.dirname(os.path.abspath(__file__))
+OUT = os.path.join(ROOT, "memory", "analyst_actions.json")
+URL = "https://data.alpaca.markets/v1beta1/news"
+START = "2015-01-01T00:00:00Z"
+NAMES = {"CCJ": r"Cameco", "NXE": r"NexGen", "UEC": r"Uranium Energy", "DNN": r"Denison", "UUUU": r"Energy Fuels",
+         "LEU": r"Centrus|USEC", "BWXT": r"BWX", "CEG": r"Constellation", "VST": r"Vistra", "TLN": r"Talen",
+         "OKLO": r"Oklo", "SMR": r"NuScale", "NNE": r"Nano Nuclear|NANO Nuclear"}
+TICKERS = list(NAMES)
+
+VERBS = {"upgrades": "up", "upgraded": "up", "downgrades": "down", "downgraded": "down", "maintains": "main", "keeps": "main",
+         "reiterates": "reit", "reaffirms": "reit", "initiates coverage on": "init", "initiates coverage of": "init",
+         "initiates": "init", "starts": "init", "assumes": "init", "reinstates": "init", "resumes": "init",
+         "raises": "main", "boosts": "main", "lifts": "main", "lowers": "main", "cuts": "main", "trims": "main", "slashes": "main"}
+_V = "|".join(sorted((re.escape(v.title()) for v in VERBS), key=len, reverse=True)).replace(r"\ ", " ")
+HEAD = re.compile(r"^(?P<firm>[A-Z][\w.&'/ -]{1,48}?) (?P<verb>" + _V + r")\b(?P<rest>.*)$")
+RATING = r"(?P<to>(?:Strong |Speculative |Sector |Market |Peer |Long-Term )?(?:Buy|Sell|Hold|Neutral|Outperform(?:er)?|Underperform(?:er)?|Overweight|Underweight|Equal[- ]Weight|Market Perform|Sector Perform|Peer Perform|Sector Weight|In-Line|Perform|Accumulate|Reduce|Positive|Negative|Mixed|Top Pick|Add))"
+PT = re.compile(r"(?:Price Target (?:on .{1,40}? )?(?:to|of|at) \$(?P<a>[\d,]+(?:\.\d+)?))|(?:\$(?P<b>[\d,]+(?:\.\d+)?) (?:Price )?Target)", re.I)
+PT_DIR = re.compile(r"\b(Raises|Boosts|Lifts|Increases|Ups|Lowers|Cuts|Trims|Slashes|Reduces|Maintains|Keeps)\b[^,]*?Price Target", re.I)
+ROUNDUP = re.compile(r"Analysts? .{0,20}(Boost|Raise|Lift|Increase|Revise|Cut|Lower|Slash|Trim|Adjust)", re.I)
+BODY = re.compile(r"(?P<firm>(?:[A-Z][\w&'.-]*|of)(?: (?:[A-Z][\w&'.-]*|of|&)){0,4}) analyst (?P<who>[A-Z][\w.'-]+(?: [A-Z][\w.'-]+){1,3}) (?P<verb>maintained|upgraded|downgraded|reiterated|initiated|assumed|resumed)"
+                  r"[^.]{0,120}?(?P<to>Buy|Sell|Hold|Neutral|Outperform|Underperform|Overweight|Underweight|Equal-Weight|Market Perform|Sector Perform|Peer Perform|Sector Outperform|Speculative Buy)"
+                  r"[^.]{0,120}?(?:price target|target)[^.]{0,40}?from \$(?P<old>[\d,.]+) to \$(?P<new>[\d,.]+)", re.I)
+
+
+def _f(x):
+    try:
+        return float(str(x).replace(",", ""))
+    except Exception:
+        return None
+
+
+def _et_day(when):
+    """The trading day an item belongs to: its New York date, or the next day if it came out after the 4 PM close."""
+    from zoneinfo import ZoneInfo
+    try:
+        t = dt.datetime.fromisoformat(str(when).replace("Z", "+00:00")).astimezone(ZoneInfo("America/New_York"))
+    except Exception:
+        return str(when or "")[:10]
+    return str(t.date() + dt.timedelta(days=1)) if (t.hour, t.minute) >= (16, 0) else str(t.date())
+
+
+def parse(headline, ticker=None, when=None):
+    """One Benzinga rating headline -> an action dict, or None."""
+    h = re.sub(r"\s+", " ", str(headline or "")).strip()
+    m = HEAD.match(h)
+    if not m:
+        return None
+    firm, verb, rest = m.group("firm").strip(), m.group("verb").lower(), m.group("rest")
+    if ticker and NAMES.get(ticker) and not re.search(NAMES[ticker], h, re.I) and not re.search(rf"\b{ticker}\b", h):
+        return None  # about another company in the same article
+    if verb in ("upgraded", "downgraded"):  # 'Cameco Upgraded to Buy at Jefferies'
+        fm = re.search(r"\b(?:at|by) (?P<f>[A-Z][\w.&' -]{1,40}?)(?:,|;| -|$)", rest)
+        if not fm:
+            return None
+        firm = fm.group("f").strip()
+    if re.search(r"\b(Analysts?|Shares|Stock|Earnings|Says|Report)\b", firm):
+        return None
+    act = VERBS.get(verb)
+    if act is None:
+        return None
+    to = None
+    if act in ("up", "down"):
+        mm = re.search(r"\bto " + RATING, rest)
+        to = mm.group("to") if mm else None
+    elif act == "init":
+        mm = re.search(r"(?:with|at) (?:an? )?" + RATING, rest) or re.search(RATING + r" (?:Rating )?on\b", rest)
+        to = mm.group("to") if mm else None
+    else:
+        mm = re.match(r"^ " + RATING + r"\b", rest)
+        to = mm.group("to") if mm else None
+    pm = PT.search(rest)
+    target = _f(pm.group("a") or pm.group("b")) if pm else None
+    if not to and target is None:
+        return None
+    pt_dir = None
+    dm = PT_DIR.search(rest)
+    w = (dm.group(1).lower() if dm else verb)
+    if w in ("raises", "boosts", "lifts", "increases", "ups"):
+        pt_dir = 1
+    elif w in ("lowers", "cuts", "trims", "slashes", "reduces"):
+        pt_dir = -1
+    elif w in ("maintains", "keeps") and target is not None:
+        pt_dir = 0
+    return {"ticker": ticker, "date": _et_day(when), "time": str(when or "")[:19], "firm": firm, "action": act,
+            "from": "", "to": to or "", "target": target, "target_dir": pt_dir, "headline": h[:200], "source": "benzinga"}
+
+
+def parse_body(text, ticker, when):
+    """Roundup articles: '<Firm> analyst <Name> maintained ... Buy ... raised the price target from $70 to $80'."""
+    out = []
+    t = re.sub(r"<[^>]+>", " ", str(text or ""))
+    t = re.sub(r"\s+", " ", t)
+    for m in BODY.finditer(t):
+        verb = m.group("verb").lower()
+        act = {"maintained": "main", "reiterated": "reit", "upgraded": "up", "downgraded": "down"}.get(verb, "init")
+        out.append({"ticker": ticker, "date": _et_day(when), "time": str(when)[:19], "firm": m.group("firm").strip(),
+                    "analyst": m.group("who"), "action": act, "from": "", "to": m.group("to"),
+                    "target": _f(m.group("new")), "prior_target": _f(m.group("old")), "headline": m.group(0)[:200], "source": "benzinga"})
+    return out
+
+
+def _get(params):
+    import yfshim
+    return yfshim._alpaca(URL + "?" + urllib.parse.urlencode(params))
+
+
+def _load():
+    try:
+        return json.load(open(OUT))
+    except Exception:
+        return {"actions": [], "cursor": {}, "backfill": {}}
+
+
+def _save(doc):
+    doc["updated"] = dt.datetime.now().strftime("%Y-%m-%d %H:%M")
+    doc["actions"].sort(key=lambda a: (a.get("time") or a["date"]))
+    os.makedirs(os.path.dirname(OUT), exist_ok=True)
+    json.dump(doc, open(OUT + ".tmp", "w"), separators=(",", ":"))
+    os.replace(OUT + ".tmp", OUT)
+
+
+def _add(doc, acts):
+    have = {(a["ticker"], a["date"], a["firm"], a.get("action"), a.get("target")) for a in doc["actions"]}
+    n = 0
+    for a in acts:
+        k = (a["ticker"], a["date"], a["firm"], a.get("action"), a.get("target"))
+        if k not in have:
+            have.add(k)
+            doc["actions"].append(a)
+            n += 1
+    return n
+
+
+def _page(ticker, start, end=None, token=None, content=False, sort="desc"):
+    p = {"symbols": ticker, "start": start, "limit": 50, "sort": sort, "include_content": str(content).lower(),
+         "exclude_contentless": "false"}
+    if end:
+        p["end"] = end
+    if token:
+        p["page_token"] = token
+    return _get(p)
+
+
+def _read(items, ticker, roundups):
+    acts = []
+    for it in items:
+        a = parse(it.get("headline"), ticker, it.get("created_at"))
+        if a:
+            acts.append(a)
+        elif ROUNDUP.search(it.get("headline") or ""):
+            roundups.append(it)
+    return acts
+
+
+def _roundup_bodies(ticker, roundups, pace):
+    acts = []
+    for it in roundups[:40]:
+        try:
+            ts = dt.datetime.fromisoformat(str(it["created_at"]).replace("Z", "+00:00"))
+            d = _page(ticker, (ts - dt.timedelta(seconds=2)).strftime("%Y-%m-%dT%H:%M:%SZ"),
+                      (ts + dt.timedelta(seconds=2)).strftime("%Y-%m-%dT%H:%M:%SZ"), content=True)
+            for x in d.get("news") or []:
+                if x.get("id") == it.get("id"):
+                    acts += parse_body(x.get("content") or x.get("summary"), ticker, x.get("created_at"))
+            time.sleep(pace)
+        except Exception as e:
+            print("roundup", ticker, e)
+    return acts
+
+
+def backfill(tickers=TICKERS, pace=0.6, max_calls=900):
+    """Walk each ticker's news back to 2015 (newest first), one ticker at a time, resumable."""
+    doc = _load()
+    calls = 0
+    for t in tickers:
+        state = doc["backfill"].get(t)
+        if state == "done":
+            continue
+        end = state if state else None
+        token, roundups, got = None, [], 0
+        while calls < max_calls:
+            d = _page(t, START, end=end, token=token)
+            calls += 1
+            items = d.get("news") or []
+            got += _add(doc, _read(items, t, roundups))
+            if items:
+                oldest = min(x["created_at"] for x in items)
+                doc["backfill"][t] = oldest
+                if not doc["cursor"].get(t):
+                    doc["cursor"][t] = max(x["created_at"] for x in items)
+            token = d.get("next_page_token")
+            if not token or not items:
+                doc["backfill"][t] = "done"
+                break
+            if calls % 20 == 0:
+                _save(doc)
+            time.sleep(pace)
+        got += _add(doc, _roundup_bodies(t, roundups, pace))
+        _save(doc)
+        print(f"analyst news backfill {t}: {got} actions, {calls} calls so far", flush=True)
+        if calls >= max_calls:
+            break
+    _save(doc)
+    return {"calls": calls, "actions": len(doc["actions"]), "done": [t for t, v in doc["backfill"].items() if v == "done"]}
+
+
+def update(tickers=TICKERS, pace=0.4):
+    """Each evening: only what came out since the newest item we have."""
+    doc = _load()
+    new = 0
+    for t in tickers:
+        since = doc["cursor"].get(t) or (dt.datetime.utcnow() - dt.timedelta(days=30)).strftime("%Y-%m-%dT%H:%M:%SZ")
+        token, roundups = None, []
+        for _ in range(10):
+            d = _page(t, since, token=token, sort="asc")
+            items = d.get("news") or []
+            new += _add(doc, _read(items, t, roundups))
+            if items:
+                doc["cursor"][t] = max(doc["cursor"].get(t) or "", max(x["created_at"] for x in items))
+            token = d.get("next_page_token")
+            if not token or not items:
+                break
+            time.sleep(pace)
+        new += _add(doc, _roundup_bodies(t, roundups, pace))
+        time.sleep(pace)
+    _save(doc)
+    return new
+
+
+def latest(ticker, n=25):
+    """The newest actions on one stock (what people.py showed from Yahoo), newest first."""
+    rows = [a for a in _load()["actions"] if a["ticker"] == ticker]
+    return sorted(rows, key=lambda a: a.get("time") or a["date"], reverse=True)[:n]
+
+
+if __name__ == "__main__":
+    if len(sys.argv) > 1 and sys.argv[1] == "backfill":
+        print("analyst news backfill:", backfill(), flush=True)
+    elif len(sys.argv) > 1 and sys.argv[1] == "update":
+        print("analyst news update:", update(), flush=True)

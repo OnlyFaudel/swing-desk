@@ -79,4 +79,18 @@ auctions, agency meetings):
 `{"for": "req-etf-mechanics", "date": "2026-12-19", "what": "URNM index rebalance effective", "players": ["URNM"],
 "tickers": ["CCJ", "NXE"], "source": "https://...", "confirmed": true}`
 
+`claims.json`: dated public claims by confirmed players (the claims log; the bot checks each against what the player
+holds and does, and grades it):
+```json
+{"for": "req-claims-log", "who": "John Ciampaglia", "when": "2026-11-20", "ticker": "CCJ", "said": "short paraphrase",
+ "direction": "up | down | none", "kind": "forecast | statement", "due": "2027-03-31", "source": "Sprott podcast, ep. 41",
+ "url": "https://...", "outcome": null, "outcome_source": null}
+```
+`ticker` is null for a sector or price claim. Fill `outcome` (true/false) and `outcome_source` once `due` has passed.
+
+`calendar.json` entries are read by mechanics.py: an entry counts only with `confirmed: true` and a `source`. The words in
+`what` pick the card: Russell/reconstitution/rebalance/MSCI/S&P index/URA/URNM/NLR/NUKZ -> index_rebalance; Sprott
+bought/purchased -> sprott_purchase; FERC/PJM/NRC/ERCOT/PUCT/DOE/capacity auction/open meeting -> agency_day;
+election/inauguration/legislature/session start -> political_day.
+
 `x_test.md`, `reddit_test.md`: each ends with a line starting `VERDICT:`.

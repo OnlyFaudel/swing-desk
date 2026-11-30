@@ -119,6 +119,28 @@ def build():
             nodes.setdefault(nid, {"name": nm, "kind": ent.get("kind") or "decision-maker", "aliases": [nm]})
             for t in tks:
                 edges.append([nid, t, str(ent.get("why") or ent.get("role") or "decides")[:80], "~", "influence map"])
+    try:  # shared owners (13F, holders13f.py): who holds what, and which names move with which when they trade
+        so = _load(os.path.join(ROOT, "memory", "shared_owners.json"), {})
+        alias = {"VAN ECK": ["VanEck", "Van Eck", "NLR"], "MIRAE": ["Global X", "Mirae", "URA ETF"], "SPROTT": ["Sprott", "URNM", "URNJ"],
+                 "ALPS": ["ALPS Advisors"]}
+        for t, sh in (so.get("shared") or {}).items():
+            if t not in nodes:
+                continue
+            for m in sh.get("shared_holders", [])[:3]:
+                nm = m["manager"]
+                mid = "holder:" + re.sub(r"\W+", "_", nm.lower())[:40]
+                al = next((v for k, v in alias.items() if k in nm.upper()), [" ".join(nm.split()[:2]).title()])
+                nodes.setdefault(mid, {"name": nm.title(), "kind": "holder", "aliases": al})
+                k = next(k for k in m if k.startswith("share_of_"))
+                edges.append([mid, t, f"holds {m[k]:.0%} of its 13F shares ({so.get('period')})", "+", "13F"])
+            for x in sh.get("dragged_along", [])[:3]:
+                b = x["ticker"]
+                if b not in nodes:
+                    nodes[b] = {"name": b, "kind": "company (not traded)", "aliases": [b]}
+                edges.append([t, b, f"shares holders: {x['shared_active']:.0%} of {t}'s institutional shares sit with non-index "
+                              f"holders that also own {b}", "+", "13F"])
+    except Exception as e:
+        print("sector map: shared owners", e)
     for a in _load(os.path.join(ROOT, "research", "hunt", "map_additions.json"), []):
         f, t = a.get("from"), a.get("to")
         if not f or not t:
@@ -169,7 +191,7 @@ def ripple(text, k=8, d=None):
                         continue
                     sgn = "~" if "~" in (sign, sg) else ("+" if sign == sg else "-")
                     step = path + [f"{d['nodes'].get(f, {}).get('name', f)} -> {d['nodes'].get(t, {}).get('name', t)} ({rel})"]
-                    if t in OURS:
+                    if t in OURS and t != s:
                         r = out.setdefault(t, {"ticker": t, "hops": len(step), "chains": [], "sign": sgn, "via": d["nodes"].get(s, {}).get("name", s)})
                         if len(r["chains"]) < 2 and step not in r["chains"]:
                             r["chains"].append(step)
@@ -177,7 +199,7 @@ def ripple(text, k=8, d=None):
                             r.update(hops=len(step), sign=sgn, via=d["nodes"].get(s, {}).get("name", s))
                     nxt.append((t, step, sgn))
             frontier = nxt
-        if s in OURS and s not in out:
+        if s in OURS:
             out[s] = {"ticker": s, "hops": 0, "chains": [["named directly"]], "sign": "+", "via": s}
     return sorted(out.values(), key=lambda r: (r["hops"], r["ticker"]))[:k]
 

@@ -34,7 +34,7 @@ def _uranium(spot, day):
 
 def build(start="1995-01-01"):
     """Every trading day's tags from free data (yfinance VIX and SPY, the uranium file). Returns the number of days."""
-    import yfinance as yf
+    import yfshim as yf
     px = yf.download(["^VIX", "SPY"], start=start, auto_adjust=True, progress=False)["Close"]
     try:
         spot = json.load(open(UPRICE)).get("spot") or {}

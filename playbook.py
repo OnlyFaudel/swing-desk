@@ -57,6 +57,16 @@ CARDS = {
     "uranium_price": ("Uranium price jumps and drops", ("uranium_spot_jump", "uranium_spot_drop", "uranium_long_term_jump", "uranium_long_term_new_high"), None, None),
     "acquisition": ("Acquisitions", ("acquisition", "peer_acquisition"), None, None),
     "opposition": ("Opposition and protests against projects", ("news_opposition", "intel_opposition"), None, None),
+    # the players layer (Nov 29): what forces the big money's hand, from headlines (calendar cards are in mechanics.py)
+    "yellow_cake": ("Yellow Cake raises and purchases", (), r"Yellow ?Cake", None),
+    "index_change": ("Index additions and removals", (),
+                     r"(join|added to|to replace|replac\w+ .{0,30} in|removed from|deleted from|dropped from|promot\w+ to|move\w* (up )?to)"
+                     r".{0,50}(S&P 500|S&P MidCap|S&P SmallCap|S&P/TSX|TSX 60|Russell (1000|2000|3000)|Nasdaq-100|MSCI)"
+                     r"|(S&P 500|S&P MidCap 400|Russell 2000|Russell 1000|Nasdaq-100|S&P/TSX).{0,30}(addition|inclusion|deletion|reconstitution)", None),
+    "stake_disclosed": ("5% stakes disclosed (13D/13G) and activists", (),
+                        r"\b13D\b|\b13G\b|(takes|discloses|reports|acquires|builds|raises|boosts|cuts) (an? )?\d+(\.\d+)?% stake|"
+                        r"stake (of|to) \d+(\.\d+)?%|activist|beneficial owner", None),
+    "coverage_after_offering": ("New analyst coverage after a share offering", (), None, None),
 }
 
 
@@ -177,10 +187,21 @@ def build(px=None, events=None, tickers=CORE):
                         big_cache[day] = (abs(b) >= 1.5 * sd, round(b, 2))
         return big_cache[day]
 
+    offers = {}
+    for e in events:  # share offerings by company, for 'new coverage after an offering'
+        if e.get("type") in ("offering_dilution",) or (e.get("type", "").startswith("news_financing") and re.search(r"offering|placement|bought deal", e.get("title") or "", re.I)):
+            offers.setdefault(e.get("ticker"), []).append(str(e.get("date", ""))[:10])
+
+    def _after_offering(e):
+        if e.get("type") != "analyst_new_coverage" or not e.get("date"):
+            return False
+        d = dt.date.fromisoformat(e["date"][:10])
+        return any(0 <= (d - dt.date.fromisoformat(o)).days <= 45 for o in offers.get(e.get("ticker"), []) if re.match(r"\d{4}-\d{2}-\d{2}$", o))
+
     for e in events:
         if not e.get("date"):
             continue
-        for cid in _cards_for(e):
+        for cid in _cards_for(e) + (["coverage_after_offering"] if _after_offering(e) else []):
             wk = dt.date.fromisoformat(e["date"][:10]).isocalendar()[:2]
             if e["ticker"] == "_basket":  # sector-wide news: what each of our stocks did, from its own prices
                 big, b0 = big_day(e["date"][:10])
@@ -226,6 +247,12 @@ def build(px=None, events=None, tickers=CORE):
                     "thin_for": thin_core, "broke": _broke(rows),
                     "latest": sorted(({k: r.get(k) for k in ("date", "ticker", "title", "r0", "r5")} for r in rows),
                                      key=lambda r: r["date"])[-5:]}
+    if px is not None:
+        try:  # the calendar cards: days rules force the big money to trade (mechanics.py)
+            import mechanics
+            out.update(mechanics.build(px, [t for t in tickers if t in px]))
+        except Exception as e:
+            print("calendar cards", e)
     doc = {"built": dt.datetime.now().strftime("%Y-%m-%d %H:%M"), "method": __doc__.split("\n\n")[1], "cards": out}
     os.makedirs(os.path.dirname(PATH), exist_ok=True)
     json.dump(doc, open(PATH + ".tmp", "w"), indent=0)
@@ -246,6 +273,11 @@ def card_text(cid, tickers=None, cards=None):
     c = cards.get(cid)
     if not c:
         return None
+    if c.get("kind") == "calendar":
+        import mechanics
+        lines = [f"{c['name']} ({c.get('dates_from')}): {c['examples_total']} past dates" + (" (THIN)" if c.get("thin") else "")]
+        lines += ["  " + x for x in (mechanics.card_line(c, t) for t in (tickers or CORE)) if x]
+        return "\n".join(lines)
     lines = [f"{c['name']}: {c['examples_total']} past examples" + (" (THIN: few examples, treat as a hint)" if c.get("thin") else "")]
     for t in (tickers or CORE):
         s = (c.get("stocks") or {}).get(t)
@@ -324,7 +356,17 @@ def thin_to_hunt(cards=None, max_items=6):
     cards = cards or load()
     n = 0
     for cid, c in sorted(cards.items(), key=lambda kv: kv[1]["examples_total"]):
-        if not c.get("thin") or n >= max_items:
+        if not c.get("thin") or n >= max_items or (c.get("kind") == "calendar" and cid not in ("sprott_purchase", "agency_day", "political_day")):
+            continue
+        if c.get("kind") == "calendar":
+            hunt.add("thin_card", cid, f"Thin calendar card: {c['name']} ({c['examples_total']} dated days)",
+                     {"card": cid, "name": c["name"], "have": c["examples_total"],
+                      "where": "Write research/hunt/calendar.json entries (format in README) for past days since 2016, each with a "
+                               "source URL and confirmed: true: for sprott_purchase the days or weeks the Sprott Physical Uranium "
+                               "Trust bought uranium (its news releases); for agency_day FERC open meetings and PJM capacity auction "
+                               "result days; for political_day election nights, inaugurations and Texas/Pennsylvania session starts."},
+                     priority=3)
+            n += 1
             continue
         hunt.add("thin_card", cid, f"Thin playbook card: {c['name']} ({c['examples_total']} examples; thin for {', '.join(c['thin_for'][:8])})",
                  {"card": cid, "name": c["name"], "needs_examples_for": c["thin_for"], "have": c["examples_total"],

@@ -72,7 +72,7 @@ def _group(tickers, day, px):
 
 def _etf(day):
     try:
-        import yfinance as yf
+        import yfshim as yf
         v = yf.download(ETFS, start=str(day - dt.timedelta(days=45)), end=str(day + dt.timedelta(days=1)), progress=False)["Volume"]
         hits = []
         for e in ETFS:

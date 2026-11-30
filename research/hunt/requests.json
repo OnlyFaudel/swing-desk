@@ -35,11 +35,11 @@
   },
   {
    "id": "req-x-test",
-   "priority": 4,
+   "priority": 5,
    "status": "open",
    "added": "2026-11-29 21:30",
    "title": "Is X worth paying for? Test on news that cites X posts",
-   "detail": "Find news stories from the last 8 weeks that cite X posts about our stocks or the sector. For each, read the post's time from its link (an X post ID encodes its creation time: milliseconds = (id >> 22) + 1288834974657); never open X itself. Compare with when our sources first had the story (data/vault/*.jsonl.gz 'seen' times, state.json news_latency and news_feed). List accounts that beat us 3+ times, by how long. Write research/hunt/x_test.md with a table and a line starting VERDICT: (shortlist and posts/day, or not worth it). Never log in, scrape X or use unofficial readers."
+   "detail": "Find news stories from the last 8 weeks that cite X posts about our stocks or the sector. For each, read the post's time from its link (an X post ID encodes its creation time: milliseconds = (id >> 22) + 1288834974657); never open X itself. Compare with when our sources first had the story (data/vault/*.jsonl.gz 'seen' times, state.json news_latency and news_feed). List accounts that beat us 3+ times, by how long. Write research/hunt/x_test.md with a table and a line starting VERDICT: (shortlist and posts/day, or not worth it). Never log in, scrape X or use unofficial readers. Faudel asked for the shortlist and the price (Nov 29, 9:27 PM): put the monthly cost for the shortlist in the VERDICT line."
   },
   {
    "id": "req-reddit-test",
@@ -48,6 +48,22 @@
    "added": "2026-11-29 21:30",
    "title": "Is Reddit (and 4chan) ever first? Test with ApeWisdom and search results",
    "detail": "ApeWisdom counts mentions on WallStreetBets, r/stocks, r/investing, 4chan's /biz and more. For the big moves in our stocks over the last 8 weeks (news_radar spots, price events), check whether mention counts jumped before the move and before our news had the story (state.json social, data/social, ApeWisdom's public pages through search results). Also check Reddit threads that show up in search results, with their posting times. Write research/hunt/reddit_test.md with a table and a line starting VERDICT:. Never log in, scrape Reddit or 4chan, or use unofficial readers."
+  },
+  {
+   "id": "req-claims-log",
+   "priority": 3,
+   "status": "open",
+   "added": "2026-11-29 22:20",
+   "title": "Log the players' public claims, and come back when they're due",
+   "detail": "For players in memory/players.json with status confirmed (funds, managers, sector insiders, price reporters, ex-regulators; not the bank analysts, whose ratings the bot grades itself): read what they said in public in the last 8 weeks (fund letters and commentary, interviews, podcasts and show notes, conference talks, Substack, Bluesky, their own sites) and log each dated claim about our stocks, uranium or power markets in research/hunt/claims.json (format in README). Keep the claim short and in your own words; a link to the source is required. Then, every run that has time left: find claims whose due date has passed and add outcome true/false with outcome_source. Never log private people, and never open X or Reddit."
+  },
+  {
+   "id": "req-calendar-history",
+   "priority": 3,
+   "status": "open",
+   "added": "2026-11-29 22:20",
+   "title": "Past dates for the calendar cards (FERC, PJM, Russell, ETF rebalances, Sprott buying, political days)",
+   "detail": "The bot builds calendar cards from dates (mechanics.py). Rules give it the 13F deadlines, quarter ends, third Fridays, DOE's year end and big-tech results days. It needs sourced past dates since 2016 for the rest: FERC open meetings; PJM base residual auction result days; Russell reconstitution days (and the first December one under the semi-annual schedule, if confirmed); URA, URNM and NLR index rebalance days; the Sprott Physical Uranium Trust's buying periods (from its news releases: dates and pounds); election nights, inaugurations and Texas/Pennsylvania legislative session starts. One research/hunt/calendar.json entry per date with source and confirmed: true. Upcoming dates for the next 12 months too."
   }
  ]
 }

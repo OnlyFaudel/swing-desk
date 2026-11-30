@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-30",
+ "updated": "2026-11-29",
  "facts": [
   {
    "topic": "TLN COO Brad Berryman's Nov 17 sale (~$19.8M)",
@@ -1478,6 +1478,27 @@
     "pm"
    ],
    "expires": "2027-01-02"
+  },
+  {
+   "topic": "Shared owners and group moves (13F, Jun 30 2026 holdings)",
+   "answer": "Across 190 pairs of 20 listed nuclear names (Aug 15-Nov 27 2026 daily returns, holdings public by Aug 14): shared ownership without index giants vs co-movement: rank correlation +0.51 (p<0.0001); after removing the group's daily move +0.27 (p=0.0002); regression with a same-sub-group control: shared owners +0.54 (t 2.6). Inside sub-groups (n=47) +0.53 (p<0.001), across sub-groups (n=143) +0.00. Nov 6 (OKLO +22.7%, LEU +17.5%): shared owners with OKLO vs each name's move +0.09 (p=0.71). VanEck and Global X's manager (Mirae) hold 8-11% of both LEU and OKLO. Details: research/shared_owners_test.md.",
+   "verdict": "Shared owners explain part of our names moving together inside sub-groups, but not the Nov 6 jump; use them to see who could get dragged along, not for timing.",
+   "status": "context",
+   "tickers": [
+    "LEU",
+    "OKLO",
+    "SMR",
+    "NNE",
+    "CCJ",
+    "NXE",
+    "UEC",
+    "DNN",
+    "UUUU",
+    "BWXT",
+    "CEG",
+    "VST",
+    "TLN"
+   ]
   }
  ],
  "format": "Each fact: topic, answer (full evidence), verdict (one line), status (live | practice | rejected | context | event | ops), tickers, roles, optional expires (YYYY-MM-DD). factbook.py sends each agent the full answer only for the few facts relevant to what it is looking at, one line for the rest, and the rejected ideas as a do-not-propose list."

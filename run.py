@@ -17,7 +17,7 @@ THE PREPARATION:
 import sys, json, math, os, re, time, traceback, datetime as dt
 import urllib.request
 
-import gate, signals, feed, shadow, options_rec, inbox, research_lab, desk_memory, collector, reactors, archive, discovery, dossier, jobs, peers, world, uprice, congress, price_events, people, notes, plant, optspec, sput, catalysts, redteam, earnings, weekly, weather, shocks, licenses, deals, radarlog, watchdog, recent, judgment, afterhours, market, news, intel, account, learning, ops, memory, patient, broker as brk, dashboard, darwin, teambook, pattern_lab, social, radar, ratekeeper, vault, ledger, bigdata, egress, hunt, failures, conditions, bench, playbook, sector_map, nonnews, datagaps, evolution
+import gate, signals, feed, shadow, options_rec, inbox, research_lab, desk_memory, collector, reactors, archive, discovery, dossier, jobs, peers, world, uprice, congress, price_events, people, notes, plant, optspec, sput, catalysts, redteam, earnings, weekly, weather, shocks, licenses, deals, radarlog, watchdog, recent, judgment, afterhours, market, news, intel, account, learning, ops, memory, patient, broker as brk, dashboard, darwin, teambook, pattern_lab, social, radar, ratekeeper, vault, ledger, bigdata, egress, hunt, failures, conditions, bench, playbook, sector_map, nonnews, datagaps, evolution, holders13f, players, mechanics
 from agents import Desk, Budget, MOCK
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
@@ -376,7 +376,7 @@ def weekly_rank(st, force=False):
     wk = "%d-W%02d" % dt.date.today().isocalendar()[:2]
     if st.get("ranking", {}).get("week") == wk and not force:
         return
-    import yfinance as yf
+    import yfshim as yf
     hourly = {}
     for t in CFG["watchlist"]:
         try:
@@ -723,6 +723,13 @@ def morning_prep(st, desk, data, prices, today, brk_state):
                           "so it never places a trade.", T, kind="data", art={"big": "Asia says: " + ", ".join(g), "sub": "Expected opening moves. Background only."})
         except Exception as e:
             st["nowcast"] = {"error": str(e)[:120]}
+        try:  # calendar cards (mechanics.py): 13F deadline, quarter end, index rebalance, big-tech results, agency days
+            wk = mechanics.week_lines(today=today)
+            st["calendar_week"] = wk
+            if wk:
+                feed.say("chief", "Days this week when rules force big money to trade: " + " | ".join(x[:220] for x in wk[:4]))
+        except Exception as e:
+            print("calendar week", e)
         earnings = {t: market.next_earnings(t) for t in T}
         b = intel.morning_brief(tcfg(st), st.setdefault("cache", {}), prices, earnings)
         st["brief"] = b
@@ -732,7 +739,7 @@ def morning_prep(st, desk, data, prices, today, brk_state):
         if desk.available:
             try:
                 mo["macro"] = desk.macro({**(b.get("market") or {}), "research_notebook": research_lab.highlights(st),
-                                          "overnight_news": ov}, b.get("calendar"))
+                                          "overnight_news": ov, "forced_trading_days_this_week": st.get("calendar_week") or None}, b.get("calendar"))
                 mo["whale"] = desk.whale_watcher({t: {k: b["tickers"][t].get(k) for k in ("price", "options", "short_volume", "insiders", "fundamentals")} for t in T})
                 twits = {}
                 if CFG.get("news_sources", {}).get("stocktwits"):
@@ -882,7 +889,7 @@ def nightly_builders(st, px=None):
     the bench, data gaps and the paper day-trading desk. Runs inside memory_daily every evening, and once at start-up off
     hours when the cards don't exist yet (so the first cards are ready before the next session)."""
     if px is None:
-        import yfinance as yf
+        import yfshim as yf
         px = yf.download(list(T), start="2006-01-01", auto_adjust=True, progress=False)["Close"]
         px["_basket"] = (px[list(T)].pct_change().mean(axis=1).fillna(0) + 1).cumprod()
     try:  # playbook cards for every kind of event, graded against what happened, thin ones sent to the Hunter
@@ -893,6 +900,16 @@ def nightly_builders(st, px=None):
         playbook.thin_to_hunt(doc["cards"])
     except Exception as e:
         print("playbook failed", e)
+    try:  # the players: registry, analyst grades, claims log (players.py); follow/bench changes go to the feed
+        before = {k: v for k, v in (st.get("players") or {}).items() if k in ("follow", "bench")}
+        st["players"] = players.build(px)
+        for lab, key in (("now followed (right 60%+ of the time, with an edge)", "follow"), ("benched (no better than chance)", "bench")):
+            new_ = sorted(set(st["players"].get(key) or []) - set(before.get(key) or []))
+            if new_ and before:
+                feed.post("gate", f"Players {lab}: {', '.join(new_[:8])}. Graded on their calls on our stocks vs each stock's group over "
+                          "3 and 6 months (memory/players.json).", [], kind="learn")
+    except Exception as e:
+        print("players failed", e)
     try:
         st["sector_map"] = sector_map.build()
     except Exception as e:
@@ -909,7 +926,7 @@ def nightly_builders(st, px=None):
     except Exception as e:
         print("conditions failed", e)
     try:  # every failure saved with what we expected, what happened and why (failures.py)
-        import yfinance as _yf
+        import yfshim as _yf
         hl = _yf.download(sorted({v.get("ticker") for v in (st.get("vp_skipped") or [])[-200:] if v.get("ticker")}) or ["SPY"],
                           period="3mo", auto_adjust=True, progress=False)
         st["failures"] = {"new": failures.sync(st, dt.date.today(), {"high": hl["High"], "low": hl["Low"]}), **failures.summary()}
@@ -943,7 +960,7 @@ def memory_daily(st, data=None):
         feed.post("researcher", f"Loaded {n:,} company events from SEC filings since 2019 into the desk's long-term memory "
                   "(contracts, earnings, share offerings, leadership changes), with what each stock did afterwards.", kind="learn",
                   art={"big": f"{n:,} past events remembered", "sub": "Long-term memory loaded from SEC filings since 2019"})
-    import yfinance as yf
+    import yfshim as yf
     px = yf.download(list(T), start="2006-01-01", auto_adjust=True, progress=False)["Close"]  # deep history: events back to 2007
     px["_basket"] = (px[list(T)].pct_change().mean(axis=1).fillna(0) + 1).cumprod()
     desk_memory.fill(px)
@@ -1309,7 +1326,7 @@ def panic_check(st, desk, ex, data, prices, today, brk_state, now, force=False):
     rel = cfg.get("related_universe") or []
     if len(hits) < cfg.get("max_names", 3) and rel:  # nuclear first; empty slots go to the related stocks (tested: more trades, same quality)
         try:
-            import yfinance as yf
+            import yfshim as yf
             raw = yf.download(rel, period="4mo", auto_adjust=True, progress=False)
             extra = []
             for t in rel:
@@ -1333,14 +1350,14 @@ def panic_check(st, desk, ex, data, prices, today, brk_state, now, force=False):
         return
     vix = None
     try:
-        import yfinance as yf
+        import yfshim as yf
         vix = float(yf.download("^VIX", period="5d", auto_adjust=True, progress=False)["Close"].dropna().iloc[-1].squeeze())
     except Exception as e:
         print("vix", e)
     steps = cfg.get("size_steps", [10, 15, 25, 40, 50])
     below_trend = False
     try:  # crash brake: research 2026-11-23 (panic_rule_2008): S&P under its 200-day average -> smallest size only
-        import yfinance as yf
+        import yfshim as yf
         sc = yf.download("SPY", period="14mo", auto_adjust=True, progress=False)["Close"].dropna().squeeze()
         below_trend = bool(sc.iloc[-1] < sc.rolling(200).mean().iloc[-1])
     except Exception as e:
@@ -1784,7 +1801,7 @@ def park_check(st, ex, prices, today, now):
     st["flags"][f"park:{today}"] = True
     if cfg.get("mode") == "trend_2x":
         try:  # once a day: is the S&P above its 200-day average?
-            import yfinance as yf
+            import yfshim as yf
             sc = yf.download("SPY", period="14mo", auto_adjust=True, progress=False)["Close"].dropna().squeeze()
             last = float(prices.get("SPY") or sc.iloc[-1])
             sma = float(sc.tail(200).mean())
@@ -1888,7 +1905,7 @@ def seasonal_check(st, ex, data, prices, today, now):
         try:  # second tier (research 2026-11-24, year_end_wide): the 5 worst year-to-date among related + big stocks, small size
             ye = CFG.get("year_end_wide", {})
             if ye.get("enabled"):
-                import yfinance as yf
+                import yfshim as yf
                 pool = [t for t in dict.fromkeys((CFG.get("panic_rebound", {}).get("related_universe") or [])
                                                  + (CFG.get("sharp_drop", {}).get("tier2_universe") or [])) if t not in T]
                 raw = yf.download(pool, start=f"{today.year}-01-01", auto_adjust=True, progress=False)["Close"]
@@ -1950,7 +1967,7 @@ def comeback_buy(st, ex, today, brk_state, comebacks, cb):
         tr = st.get("park_trend") or {}
         if not tr.get("date") or tr["date"] < str(today - dt.timedelta(days=4)):
             try:
-                import yfinance as yf
+                import yfshim as yf
                 sc = yf.download("SPY", period="14mo", auto_adjust=True, progress=False)["Close"].dropna().squeeze()
                 tr = {"date": str(today), "above": float(sc.iloc[-1]) > float(sc.tail(200).mean())}
             except Exception:
@@ -2000,7 +2017,7 @@ def sharp_drop_add(st, ex, prices, today, cfg):
         px = prices.get(t)
         if not px:
             try:
-                import yfinance as yf
+                import yfshim as yf
                 px = float(yf.Ticker(t).fast_info["last_price"])
             except Exception:
                 continue
@@ -2069,7 +2086,7 @@ def sharp_drop_check(st, ex, prices, today, brk_state, now):
     t1set = set(tier1)
     hits, comebacks, cb = [], [], CFG.get("comeback", {})
     try:
-        import yfinance as yf
+        import yfshim as yf
         raw = yf.download(names, period="2mo", auto_adjust=True, progress=False)
         for t in names:
             if t not in raw["Close"]:
@@ -2167,7 +2184,7 @@ def signal_trades(st, ex, prices, today, brk_state, now):
     st["flags"][f"signals:{today}"] = True
     if brk_state.get("no_new_today") and not unleashed():
         return
-    import yfinance as yf
+    import yfshim as yf
     book = st["book"]
 
     def today_move(sym):
@@ -2258,7 +2275,7 @@ def earnings_pop_check(st, ex, prices, today, now, brk_state):
     if open_n >= cfg.get("max_open", 2):
         return
     names = list(dict.fromkeys(list(T) + (CFG.get("panic_rebound", {}).get("related_universe") or [])))
-    import yfinance as yf
+    import yfshim as yf
     try:
         raw = yf.download(names, period="1mo", auto_adjust=True, progress=False)["Close"]
     except Exception as e:
@@ -2326,7 +2343,7 @@ def earnings_tonight(st, t, today):
         cache.clear(); cache["_date"] = str(today)
     if t not in cache:
         try:
-            import yfinance as yf
+            import yfshim as yf
             ed = yf.Ticker(t).get_earnings_dates(limit=8)
             cache[t] = bool(ed is not None and any(d.date() in (today, today + dt.timedelta(days=1)) for d in ed.index))
         except Exception:
@@ -2826,6 +2843,28 @@ def intel_tick(st, today, force=False):
             st["flags"][f"candles1:{today}"] = True
             subprocess.Popen(["nice", "-n", "10", sys.executable, "candles.py", "daily"], cwd=ROOT, start_new_session=True,
                              env={**os.environ, "CANDLE_MIN": "1"}, stdout=open("/tmp/candles1_daily.log", "a"), stderr=subprocess.STDOUT)
+        if (now.weekday() >= 5 or now.time() >= dt.time(20, 0)) and time.time() - st["flags"].get("holders13f_t", 0) > 6 * 86400:
+            st["flags"]["holders13f_t"] = time.time()  # weekly: a new SEC 13F quarter? (shared owners, holders13f.py)
+            subprocess.Popen(["nice", "-n", "15", sys.executable, "holders13f.py", "update"], cwd=ROOT, start_new_session=True,
+                             stdout=open("/tmp/holders13f.log", "a"), stderr=subprocess.STDOUT)
+        # analyst actions from Alpaca's Benzinga news (official, analyst_news.py): back to 2015 at night until done, then
+        # each evening's new items. The state file is read only when a launch is due.
+        if (not st["flags"].get("analyst_news_backfilled") and (now.weekday() >= 5 or now.time() >= dt.time(20, 30) or now.time() < dt.time(6, 0))
+                and time.time() - st["flags"].get("analyst_news_bf_t", 0) > 20 * 3600):
+            an_bf = ((json.load(open(os.path.join(ROOT, "memory", "analyst_actions.json"))).get("backfill") or {})
+                     if os.path.exists(os.path.join(ROOT, "memory", "analyst_actions.json")) else {})
+            import analyst_news as _an
+            if an_bf and all(an_bf.get(x) == "done" for x in _an.TICKERS):
+                st["flags"]["analyst_news_backfilled"] = True
+            else:
+                st["flags"]["analyst_news_bf_t"] = time.time()
+                subprocess.Popen(["nice", "-n", "15", sys.executable, "analyst_news.py", "backfill"], cwd=ROOT, start_new_session=True,
+                                 stdout=open("/tmp/analyst_news.log", "a"), stderr=subprocess.STDOUT)
+        if (st["flags"].get("analyst_news_backfilled") and now.weekday() < 5 and not market.is_holiday(today) and now.time() >= dt.time(17, 0)
+                and not st["flags"].get(f"analyst_news_up:{today}")):
+            st["flags"][f"analyst_news_up:{today}"] = True
+            subprocess.Popen(["nice", "-n", "15", sys.executable, "analyst_news.py", "update"], cwd=ROOT, start_new_session=True,
+                             stdout=open("/tmp/analyst_news.log", "a"), stderr=subprocess.STDOUT)
         if now.time() >= dt.time(21, 30) and not st["flags"].get(f"daytrade:{today}"):  # the paper day-trading lab (daytrade.py)
             st["flags"][f"daytrade:{today}"] = True
             subprocess.Popen(["nice", "-n", "15", sys.executable, "daytrade.py", "nightly"], cwd=ROOT, start_new_session=True,
@@ -3119,7 +3158,7 @@ def _prev_close_px(st, t):
     if cache.get(t):
         return cache[t]
     try:
-        import yfinance as yf
+        import yfshim as yf
         h = yf.Ticker(t).history(period="5d")["Close"].dropna()
         h = h[[d < market.now_et().date() for d in h.index.date]]
         v = float(h.iloc[-1]) if len(h) else None
@@ -3352,7 +3391,7 @@ def radar_sweep(st, desk, today, now):
 
 def _ext_prices(tickers):
     """Latest pre-market or after-hours price per ticker (Yahoo 5-minute bars with extended hours), today only."""
-    import yfinance as yf
+    import yfshim as yf
     raw = yf.download(sorted(set(tickers)), period="1d", interval="5m", prepost=True, progress=False, auto_adjust=True)
     out = {}
     if raw is None or raw.empty:
@@ -3541,6 +3580,20 @@ def keep_records(st, today, now):
             bench.run_searches(st)
         except Exception as ex_:
             print("bench searches", ex_)
+    if not os.path.exists(players.OUT) and not st["flags"].get("players_boot") and (
+            now.weekday() >= 5 or now.time() >= dt.time(17, 0) or now.time() < dt.time(7, 0)):
+        st["flags"]["players_boot"] = True  # the players layer (Nov 29): registry, analyst grades and calendar cards before Monday
+        try:
+            T[:] = st.get("active") or CFG["tickers"]
+            nightly_builders(st)
+            pl = st.get("players") or {}
+            feed.post("researcher", f"Built the player list ({pl.get('players', 0)} players: funds, ETFs, bank analysts, customers, insiders) and "
+                      f"graded {pl.get('analyst_calls_graded', 0)} analyst calls on our stocks against each stock's group over 3 and 6 months. "
+                      f"Followed: {', '.join(pl.get('follow') or []) or 'none yet'}. Benched: {', '.join(pl.get('bench') or []) or 'none'}. "
+                      "Calendar cards added: 13F deadlines, quarter ends, index rebalances, DOE's year end, December tax-loss selling, "
+                      "big-tech results days.", kind="learn")
+        except Exception as ex_:
+            print("players first build", ex_)
     if not os.path.exists(playbook.PATH) and not st["flags"].get("builders_boot") and (
             now.weekday() >= 5 or now.time() >= dt.time(17, 0) or now.time() < dt.time(7, 0)):
         st["flags"]["builders_boot"] = True  # first build of the Nov 29 pieces right away, not at the next evening review
@@ -3552,6 +3605,27 @@ def keep_records(st, today, now):
                       "bench. The team pulls the card for each news item before it discusses.", kind="learn")
         except Exception as ex_:
             print("first build", ex_)
+    try:  # off Yahoo (yfshim.py): each trading day's side-by-side verdict after the close; 5 clean days in a row switch at 8 PM
+        import yfshim
+        if now.weekday() < 5 and not market.is_holiday(today) and now.time() >= dt.time(16, 45) and st["flags"].get("sbs_day") != str(today):
+            st["flags"]["sbs_day"] = str(today)
+            v = yfshim.close_day(today)
+            if v:
+                st["sidebyside"] = {**v, "mode": yfshim.mode()}
+                if not v["clean"] and yfshim.mode() == "compare":
+                    feed.post("system", "Yahoo side-by-side, " + str(today) + ": not clean yet (" + "; ".join(v["why"][:3])
+                              + f"). Clean days in a row: {v['streak']} of 5.", [], kind="data")
+        sb = st.get("sidebyside") or {}
+        if (yfshim.mode() == "compare" and sb.get("streak", 0) >= 5 and now.time() >= dt.time(20, 0)
+                and not st["flags"].get("sbs_switched")):
+            st["flags"]["sbs_switched"] = str(today)
+            yfshim.switch(f"5 clean trading days in a row through {sb.get('day')}")
+            notify_once(st, "sbs_switch", "Off Yahoo: switched",
+                        "Five clean trading days in a row: prices, extended hours, last prices and option chains now come from "
+                        "Alpaca's official API and the VIX from Cboe. Company info, earnings dates, holders and analyst actions "
+                        "still come from Yahoo until their SEC and news replacements are built.")
+    except Exception as ex_:
+        print("side-by-side", ex_)
     if time.time() - st.get("keyed_at", 0) >= 3600:  # free sources that need a free key (keyed.py): silent until the key is in
         st["keyed_at"] = time.time()
         try:
@@ -3749,6 +3823,10 @@ def handle_news(st, desk, ex, data, prices, today, brk_state):
         if not pend or time.time() - st.get("news_batch_at", 0) < (CFG.get("news_sources") or {}).get("night_batch_minutes", 10) * 60:
             return
         st["news_batch_at"] = time.time()
+        try:
+            pend.sort(key=lambda it: -players.queue_rank(it))
+        except Exception:
+            pass
         fresh, st["news_pending"] = pend[:40], pend[40:][-200:]
     if not fresh:
         return
@@ -3760,10 +3838,25 @@ def handle_news(st, desk, ex, data, prices, today, brk_state):
             continue
         seen_w.append((it.get("ticker"), w)); kept.append(it)
     fresh = kept
+    try:  # the players layer: followed players first; a benched firm's rating call on a stock we don't hold is only logged
+        active = {tk for tk in T if account.lot(st["book"], tk, "trade")["qty"] > 1e-6} | set(st.get("candidates") or {})
+        held_back = [it for it in fresh if players.hold_back(it, it.get("ticker") in active)]
+        if held_back:
+            hb = st.setdefault("players_held_back", [])
+            hb += [{"ticker": it.get("ticker"), "title": str(it.get("title"))[:140], "at": int(time.time())} for it in held_back]
+            del hb[:-60]
+            fresh = [it for it in fresh if it not in held_back]
+        fresh.sort(key=lambda it: -players.queue_rank(it))
+    except Exception as e:
+        print("players queue", e)
     scored = {}
     if desk.available:
         try:
-            for s in desk.scout(fresh[:40]):
+            tagged = []
+            for it in fresh[:40]:
+                tg = players.scout_tag(it) if it.get("title") else ""
+                tagged.append({**it, "summary": (tg.strip() + " " + str(it.get("summary") or "")).strip()} if tg else it)
+            for s in desk.scout(tagged):
                 scored[s.get("id")] = s
         except Budget:
             pass
@@ -3880,7 +3973,7 @@ def mover_radar(st, now):
         return m.get("list", [])
     out = []
     try:
-        import yfinance as yf, numpy as np
+        import yfshim as yf, numpy as np
         names = list(T) + [t for t in CFG.get("panic_rebound", {}).get("related_universe", []) if t not in T]
         raw = yf.download(names, period="4mo", auto_adjust=True, progress=False)
         for t in names:
@@ -4458,6 +4551,9 @@ def _convene_news(st, desk, ex, data, prices, today, t, mat):
                "desk_memory_playbook": memory.playbook(st, t), "active_theses": active_theses(st, t),
                "similar_past_events": desk_memory.similar(mat[0]["title"], t),
                "playbook_card": card or None, "sector_ripple": ripple,
+               "players_named": players.for_news(mat, t),
+               "calendar_this_week": mechanics.week_lines(tickers=[t]) or None,
+               "shared_owners": holders13f.dragged_text(t), "shared_owners_note": "13F holdings (45+ days old): names that could get dragged along when these holders buy or sell. Inside a sub-group they explain part of how our names move together (research/shared_owners_test.md); not a timing signal.",
                "what_this_kind_of_event_did_before": desk_memory.playbook(mat[0].get("event_type") or "other", list(T)),
                "rules": "You may SELL an open trade on clearly bad durable news, SKIP to cancel a waiting buy, or BUY a CONVICTION "
                         "trade: your own call from the news plus everything in desk_notes (bosses, insiders, lawsuits, deals, history, "
