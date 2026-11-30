@@ -1036,7 +1036,10 @@
   "ahdip162:2026-11-30": true,
   "nightwatch162:2026-11-30": true,
   "ahdip163:2026-11-30": true,
-  "sbs_day": "2026-11-30"
+  "sbs_day": "2026-11-30",
+  "intraday:2026-11-30": true,
+  "candles:2026-11-30": true,
+  "ev:7acc8c67b15e": true
  },
  "benchmark": {
   "shares": {
@@ -8991,18 +8994,6 @@
  "news_feed": [
   {
    "ticker": "BWXT",
-   "source": "Local intel: ASDNews (Naval reactors)",
-   "title": "Major GBP8Bn Investment to Upgrade UK Nuclear Submarine Availability and Warfighting Readiness",
-   "link": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxPMmNZY05LWXJoWGJVVlp5bW8tQV9jdzAxYzdHRnVCYm93dXBIMGp0NzVWcnFOV3FhZXZxQ1c3WGJ2Zno5SkZCTndGUHdJRU94TkUxN1pyUWRIVV9MX3NVenBYZzFSVGFHajY0SEowOFZNTXlJMkdXTWotSF95VGszbW9ULVN3QzY1VF9kZ2taM1JMZHVjRHVxdm9VRDBVUElfclRtN2lFelVPbWFQTkhMTTQ5N21xR0VLa0JNblktUnpkRldpZlBvazR2aUFYMEto?oc=5",
-   "ts": 1795693282,
-   "materiality": 4,
-   "novelty": "new",
-   "direction": "up",
-   "event_type": "policy_tariff",
-   "why": "UK nuclear submarine investment is real demand for naval reactor parts, but a large multi-year program with diffuse near-term effect."
-  },
-  {
-   "ticker": "BWXT",
    "source": "Local intel: orfonline.org (AUKUS and navies)",
    "title": "AUKUS in the Indian Ocean: What It Means for India",
    "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxOR2FMYkRhQXhhcmVoRFlkLTNpQkNjQW82UlNVeEdPLTNWYUFiR0phOE5vUDlhRWx5VFd4WFlQNDExTlZaOUxDMGMxUXhBOEsyS0VYU2JWcXFucldsS0htdzRlSkpQWGZZczFPN3ZFSkpVTjhuQ3dRTnRJaDBVdHVWb05SSHhBLTdUdnpyTWVucXcxQQ?oc=5",
@@ -13899,6 +13890,58 @@
    "direction": null,
    "event_type": null,
    "why": null
+  },
+  {
+   "ticker": "VST",
+   "source": "FERC, ERCOT, PJM, Texas PUC (via Google News)",
+   "title": "Fort Worth Lands $600M Carrier Plant as Texas Grid Strains Under Data Center Boom - Hoodline",
+   "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQUTFIR202Sk42dlVfelMxX001RlJvZVgxZjRxdExaU0x4bmwyR05QekVJVHNSTHc2czk4cVhBbndONnA3TkNPcEVBRkoxcldiVWI2WWRmYWYyQURrVmtaUTA4STd4UURaRjZFdkVGa1NmcDREMDBrN1NLajZ3ZTFsNkpMcFh6NlR5NFB0azEyRHdCc2R2dk15MlQyRlM4N3A0elloNmxIbk95Nnh6Snpj?oc=5",
+   "ts": 1796075009,
+   "seen": 1796075389,
+   "materiality": 4,
+   "novelty": "stale",
+   "direction": "neutral",
+   "event_type": "policy_tariff",
+   "why": "Generic Texas grid strain story about a manufacturing plant; data center load is background, not new VST-specific news."
+  },
+  {
+   "ticker": "VST",
+   "source": "Google News: ERCOT \"large load\" OR \"data center\" notice",
+   "title": "SpaceX Taps Bloom Energy for $24 Billion Texas Data Center, Shares Soar - Benzinga",
+   "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxPeE1jQjI2alBXUVdlTVM1WVhqVXZNZjZHT1NFZ3NjNTlTaFBLWUFLSzJfcDJQRFl5YXJsRklFNnMzb3JERS1iWjdfUjA4V0FwMUF2MGNEelU2VzBtVlRkRTRma08xaWJPUGxWRExMbkZobEFnbTFRcHoxaklENmFtY21PVkc0cm52NTg1OEFWM3hkQVA3UnNxWFIxU0UtZ2pER29GRDlfckI5a2pJckRHWEpMS2R5OV9vUDl0TzlqTGFJRjMtSlVpWUNB?oc=5",
+   "ts": 1796074837,
+   "seen": 1796075389,
+   "materiality": 5,
+   "novelty": "new",
+   "direction": "neutral",
+   "event_type": "contract_deal",
+   "why": "SpaceX-Bloom deal is a fuel-cell supplier contract; it signals Texas data center demand but Bloom, not VST, is the direct beneficiary."
+  },
+  {
+   "ticker": "TLN",
+   "source": "Google News",
+   "title": "Talen (TLN) Nearly Doubled Revenue and Still Lost Money. What Is Going On? - Yahoo Finance",
+   "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPdzVpVUl4Q2E4Ti1nRXVtNk1MSWZDR2JHTjRyR2NWdHJrM1FLcjBUOHpTUEtoRDZRMnZPRVdRR3NaTkt3MDFsOGpDMElCMDZjYnFBLXhMaGgwNDR3NzJTdGI1eTJXT0tDUUhZaHB3dzlWS0JMNGx2WGJTb1VYcEQ5Q2c5VTh4SXgwZkhOLVhSTEluX2M?oc=5",
+   "ts": 1796072227,
+   "seen": 1796075593,
+   "materiality": 3,
+   "novelty": "stale",
+   "direction": "neutral",
+   "event_type": "earnings",
+   "why": "Recap of past results; the loss and revenue jump are already reported."
+  },
+  {
+   "ticker": "LEU",
+   "source": "Google News: \"uranium enrichment\" United States",
+   "title": "RELEASE: NRC Issues License for First U.S. Uranium Enrichment Facility in Nearly 15 Years - The Breakthrough Institute",
+   "link": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxPbXREc09BQ251TGtGbkVwZ015bUxXWWtucW15dEFHUTR1RVY3WmFIOTFsc3E3QWI2UkFMRG5WOWtEdzFYLVM4YTdMaDEzdG1oMUNsRFNVYlBuMVVCRGl2Y2NqdEZDdDU3aGJGaUhQWWlnWlpyQWt3QUt1S0gySGJWNjZHOG9BS2tEVG5QUF92R1FLSFROTWtMQ3ppVjdhYUhsdXhfQWNveF9Pc2RwQ2NHbV9nLTFQUVBQTm1DM1I3Sk16V2VxbVQ0bDUxWHM0WXE3VGswZVc5N2JMeUdabkczdXlR?oc=5",
+   "ts": 1796074200,
+   "seen": 1796075726,
+   "materiality": 6,
+   "novelty": "new",
+   "direction": "up",
+   "event_type": "policy_tariff",
+   "why": "NRC license for a US enrichment plant is new, sector-specific, and a potential competitor, mixed for LEU."
   }
  ],
  "reviews": [
@@ -16071,16 +16114,16 @@
  },
  "spend": {
   "day": "2026-11-30",
-  "day_usd": 0.92171,
+  "day_usd": 0.92498,
   "month": "2026-11",
-  "month_usd": 4.14732,
-  "total_usd": 4.14732,
+  "month_usd": 4.15059,
+  "total_usd": 4.15059,
   "by_role": {
    "macro": 0.31677,
    "whale": 0.05213,
    "crowd": 0.03485,
    "level": 0.66455,
-   "scout": 0.37152,
+   "scout": 0.37315,
    "review": 0.28365,
    "auditor": 0.04723,
    "strategist": 0.18937,
@@ -16089,15 +16132,15 @@
    "investigator": 0.47477,
    "postmortem": 0.02485,
    "researcher": 0.03373,
-   "engineer": 0.16034,
+   "engineer": 0.16198,
    "questioner": 0.27799,
    "radar": 0.20843
   },
   "month_by_role": {
    "2026-11": {
     "scout": [
-     0.07382,
-     128,
+     0.07545,
+     131,
      0
     ],
     "questioner": [
@@ -16106,8 +16149,8 @@
      0
     ],
     "engineer": [
-     0.03829,
-     21,
+     0.03993,
+     22,
      0
     ],
     "macro": [
@@ -16531,11 +16574,11 @@
   "CEG": 239.64,
   "VST": 126.81,
   "TLN": 372.43,
-  "AMD": 428.44,
+  "AMD": 427.13,
   "SPY": 732.08,
   "SSO": 62.7
  },
- "last_cycle": "2026-11-30 16:45 ET",
+ "last_cycle": "2026-11-30 16:55 ET",
  "ops": {
   "rejects": [
    1795639259.8065941,
@@ -16586,10 +16629,10 @@
   ]
  },
  "brakes": {
-  "equity": 1053.79,
-  "day_pct": 1.24,
-  "week_pct": 1.24,
-  "drawdown_pct": -0.62,
+  "equity": 1053.47,
+  "day_pct": 1.21,
+  "week_pct": 1.21,
+  "drawdown_pct": -0.65,
   "no_new_today": false,
   "no_new_week": false,
   "risk_mult": 1.0,
@@ -67322,8 +67365,8 @@
   "bb5ee2bdaf0fff75",
   "6efe3446f80d8988",
   "982ae178b039d112",
-  "9dbb51b520d076e7",
   "3c95bce323439d09",
+  "9dbb51b520d076e7",
   "cd0ed4f9d9f7140e",
   "e901047b889cef66",
   "75dabb316f140f2a",
@@ -67364,8 +67407,8 @@
   "2ac262d1779b4fad",
   "d29fad2b4995b909",
   "08783bea5ba109b0",
-  "8fbc143ff931bed5",
   "263e60505399dd1e",
+  "8fbc143ff931bed5",
   "b8175e38a640e7c2",
   "fbc31a0600046cb8",
   "bba7be1f52034a41",
@@ -67561,8 +67604,8 @@
   "9fc86e3effd7da3b",
   "23a0be3f29f6548a",
   "a8e03383fbd44e19",
-  "a139bb0be8a41b23",
   "38693fc53c74cd34",
+  "a139bb0be8a41b23",
   "e200acdbc80d7692",
   "e12d3a4edb7295a2",
   "41c9836ad44b2847",
@@ -67658,6 +67701,7 @@
   "7c506dcfbe02c90f",
   "0e0c2496023ea00f",
   "a3dd031817a4feeb",
+  "e48cd740d13a40fb",
   "2532586ce9770ac5",
   "b7c4207fbc45894d",
   "6cf8bf9315d170e6",
@@ -67890,6 +67934,7 @@
   "24c13c008d169d2f",
   "5bc99c203ef396a3",
   "432eef714b674588",
+  "5df3d8364bc11b8a",
   "03fe18a1ac05bdd0",
   "0501d7c1a08061b5",
   "398a91d83a957fa5",
@@ -68111,6 +68156,8 @@
   "4ee30073db1990ac",
   "46b8f5e53f987c51",
   "6305a538f3553f7a",
+  "38d4e029dac4d15f",
+  "271b26d07244d257",
   "432bc29342a671c0",
   "52e6c78d06498482",
   "cba8b57c8151e2de",
@@ -68342,9 +68389,10 @@
   "b78da0f7db285dc2",
   "d968a977d69481b7",
   "47c56c7f6c4b5614",
-  "40afea413dfa193c"
+  "40afea413dfa193c",
+  "f126e131752e7423"
  ],
- "news_slow_at": 1796075044.5309699,
+ "news_slow_at": 1796075718.4479163,
  "officer": {
   "settled_cash": 721.07,
   "cash": 948.2,
@@ -92803,6 +92851,46 @@
    "tickers": [],
    "art": null,
    "thread": null
+  },
+  {
+   "t": "2026-11-30 16:55",
+   "who": "engineer",
+   "kind": "agent",
+   "title": null,
+   "text": "This is a licensing milestone for enrichment, not a physical change in uranium supply. The NRC license lets a new US enrichment plant (likely Orano or a similar project) get built, but first output is years away, so LEU's Russian-dependence story and near-term revenue don't change today. The stocks most tied to this are LEU and, indirectly, CCJ and UUUU, and the market already expects it.\n\nWhy: Checked the license tracker: the Paducah laser enrichment license was already reported and no new capacity arrives before about 2030. The desk's record shows licensing headlines give only short bumps that fade within 5 sessions.",
+   "tickers": [],
+   "art": null,
+   "thread": null
+  },
+  {
+   "t": "2026-11-30 16:55",
+   "who": "engineer",
+   "kind": "alert",
+   "title": null,
+   "text": "Licensing news: RELEASE: NRC Issues License for First U.S. Uranium Enrichment Facility in Nearly 15 Years - The Breakthrough Institute. 2026 licensing approvals: first-day moves were mixed (Long Mott permit: small-reactor stocks +7% to +14%; Kemmerer: +0% to +4%) and most of it was gone within 5 trading days. Only 3 events, so this is context, not a trading rule.\n\nPlant Engineer: This is a licensing milestone for enrichment, not a physical change in uranium supply. The NRC license lets a new US enrichment plant (likely Orano or a similar project) get built, but first output is years away, so LEU's Russian-dependence story and near-term revenue don't change today. The stocks most tied to this are LEU and, indirectly, CCJ and UUUU, and the market already expects it.",
+   "tickers": [
+    "LEU",
+    "NNE",
+    "OKLO",
+    "SMR"
+   ],
+   "art": {
+    "big": "NRC LICENSING NEWS",
+    "sub": "RELEASE: NRC Issues License for First U.S. Uranium Enrichment Facility in Nearly 15 Years "
+   },
+   "thread": null
+  },
+  {
+   "t": "2026-11-30 16:55",
+   "who": "engineer",
+   "kind": "alert",
+   "title": "NRC LICENSING NEWS",
+   "text": "RELEASE: NRC Issues License for First U.S. Uranium Enrichment Facility in Nearly 15 Years - The Breakthrough Institute | This is a licensing milestone for enrichment, not a physical change in uranium supply. The NRC license lets a new US enrichment plant (likely Orano or a similar project) get built, but first output is years away, so LEU's Russian-dependence story and\u2026",
+   "tickers": [
+    "LEU"
+   ],
+   "art": null,
+   "thread": null
   }
  ],
  "feed_people": {
@@ -93826,6 +93914,18 @@
    "r1": null,
    "r5": null,
    "r20": null
+  },
+  {
+   "ticker": "LEU",
+   "type": "policy_tariff",
+   "title": "RELEASE: NRC Issues License for First U.S. Uranium Enrichment Facility in Nearly 15 Years - The Breakthrough Institute",
+   "date": "2026-11-30",
+   "price": 88.41,
+   "materiality": 6,
+   "direction_called": "up",
+   "r1": null,
+   "r5": null,
+   "r20": null
   }
  ],
  "postmortems": [
@@ -94091,7 +94191,7 @@
   ]
  },
  "intel_view": {
-  "updated": "2026-11-30 16:45",
+  "updated": "2026-11-30 16:55",
   "total": 1553,
   "week": 685,
   "places": {
@@ -94769,8 +94869,8 @@
  "intel_handed": [
   "09bd7b0e348df04b",
   "85595f527d301d07",
-  "2406fcdcae12e82f",
   "1b98e0407b6a3b44",
+  "2406fcdcae12e82f",
   "0f092a6ff0645a2d",
   "0e9b00b62cdb9a3a",
   "004c1f6d9bc3d5b2",
@@ -94842,8 +94942,8 @@
   "9f0ce5b89803bdef",
   "ffdf4cb6e7b285b1",
   "4fd2a62de9871c6c",
-  "1b64307592daedc1",
   "23df247dfa485e38",
+  "1b64307592daedc1",
   "df371025b77dc13a",
   "b7a85779670ce939",
   "06c0ff00fa161dd2",
@@ -97650,7 +97750,7 @@
    "built": "2026-11-30 16:44"
   }
  ],
- "heartbeat": "2026-11-30 16:45",
+ "heartbeat": "2026-11-30 16:55",
  "boss_watch": {
   "BWXT": "2026-12-01",
   "TLN": "2026-12-01",
@@ -97658,7 +97758,7 @@
   "LEU": "2026-12-07",
   "VST": "2026-12-07"
  },
- "_pushed_feed": 924,
+ "_pushed_feed": 925,
  "people_view": {
   "CCJ": {
    "ceo": "Mr. Timothy S. Gitzel",
@@ -97897,13 +97997,13 @@
  },
  "notes_audit": {
   "scout": {
-   "asked": 690,
-   "used": 644,
+   "asked": 693,
+   "used": 647,
    "notes": {
-    "TLN Deals and contracts": 28,
+    "TLN Deals and contracts": 29,
     "CCJ Deals and contracts": 116,
     "BWXT Deals and contracts": 68,
-    "SECTOR Government and laws": 198,
+    "SECTOR Government and laws": 200,
     "UUUU Deals and contracts": 62,
     "SECTOR Countries": 199,
     "CEG Deals and contracts": 104,
@@ -97911,13 +98011,13 @@
     "NXE Deals and contracts": 27,
     "DNN Deals and contracts": 22,
     "BWXT Legal": 3,
-    "LEU Deals and contracts": 52,
+    "LEU Deals and contracts": 53,
     "UEC Deals and contracts": 21,
     "UUUU Legal": 36,
     "SECTOR Uranium market": 15,
     "CCJ Legal": 19,
     "CEG Legal": 9,
-    "VST Deals and contracts": 59,
+    "VST Deals and contracts": 60,
     "LEU Legal": 2,
     "VST Legal": 2,
     "TLN Legal": 2,
@@ -98200,18 +98300,18 @@
    "since": "2026-11-23"
   },
   "engineer": {
-   "asked": 100,
-   "used": 99,
+   "asked": 101,
+   "used": 100,
    "notes": {
     "SECTOR Reactors and power": 3,
     "CEG Places and operations": 46,
     "UEC Deals and contracts": 1,
     "UEC Places and operations": 15,
-    "license_tracker": 4,
+    "license_tracker": 5,
     "LEU Business": 10,
     "plants_now": 12,
     "LEU Deals and contracts": 19,
-    "LEU Places and operations": 24,
+    "LEU Places and operations": 25,
     "NRC license tracker": 1,
     "power_deals_and_fuel_policy": 3,
     "VST Places and operations": 12,
@@ -98250,7 +98350,7 @@
     "SECTOR fuel_policy": 1,
     "DNN Deals and contracts": 1,
     "desk_research_archive (reactor outages)": 1,
-    "desk_research_archive": 1
+    "desk_research_archive": 2
    },
    "since": "2026-11-23"
   },
@@ -99984,7 +100084,7 @@
    ],
    [
     "2026-11-30",
-    428.44
+    427.13
    ]
   ]
  },
@@ -103787,6 +103887,17 @@
     "NNE",
     "LEU"
    ]
+  },
+  {
+   "date": "2026-11-30",
+   "kind": "license",
+   "title": "RELEASE: NRC Issues License for First U.S. Uranium Enrichment Facility in Nearly 15 Years - The Breakthrough Institute",
+   "tickers": [
+    "OKLO",
+    "SMR",
+    "NNE",
+    "LEU"
+   ]
   }
  ],
  "vp_skipped": [
@@ -107354,7 +107465,7 @@
  },
  "watchdog": {},
  "watchdog_since": "2026-11-23 16:09",
- "watchdog_last": "2026-11-30 16:45",
+ "watchdog_last": "2026-11-30 16:55",
  "earnings_read": [
   "0001193125-26-439858",
   "0001062993-26-005762",
@@ -108431,8 +108542,8 @@
    "stocktwits": {
     "CryptoOwly": {
      "since": "2026-11-29",
-     "posts": 625,
-     "eng": 3446,
+     "posts": 630,
+     "eng": 3473,
      "tickers": [
       "ASPI"
      ],
@@ -108440,8 +108551,8 @@
     },
     "BullseyeGains": {
      "since": "2026-11-29",
-     "posts": 729,
-     "eng": 2745,
+     "posts": 736,
+     "eng": 2772,
      "tickers": [
       "CEG",
       "GEV",
@@ -108454,8 +108565,8 @@
     },
     "stinvest_": {
      "since": "2026-11-29",
-     "posts": 426,
-     "eng": 3947,
+     "posts": 432,
+     "eng": 3995,
      "tickers": [
       "CCJ",
       "DNN",
@@ -108465,8 +108576,8 @@
     },
     "OldManLogan": {
      "since": "2026-11-29",
-     "posts": 366,
-     "eng": 3630,
+     "posts": 370,
+     "eng": 3669,
      "tickers": [
       "NXE",
       "UEC",
@@ -108476,8 +108587,8 @@
     },
     "doubleyou2": {
      "since": "2026-11-29",
-     "posts": 465,
-     "eng": 3069,
+     "posts": 470,
+     "eng": 3102,
      "tickers": [
       "LTBR",
       "NXE"
@@ -108486,8 +108597,8 @@
     },
     "GreenEnergy7B": {
      "since": "2026-11-29",
-     "posts": 522,
-     "eng": 2331,
+     "posts": 527,
+     "eng": 2353,
      "tickers": [
       "LEU",
       "VST"
@@ -108496,8 +108607,8 @@
     },
     "Napalm1": {
      "since": "2026-11-29",
-     "posts": 279,
-     "eng": 2883,
+     "posts": 282,
+     "eng": 2914,
      "tickers": [
       "NXE"
      ],
@@ -108505,7 +108616,7 @@
     },
     "ElliottwaveForecast": {
      "since": "2026-11-29",
-     "posts": 744,
+     "posts": 751,
      "eng": 0,
      "tickers": [
       "CCJ",
@@ -108524,8 +108635,8 @@
     },
     "framus_morrigan": {
      "since": "2026-11-29",
-     "posts": 393,
-     "eng": 1432,
+     "posts": 397,
+     "eng": 1445,
      "tickers": [
       "ASPI",
       "LTBR",
@@ -108535,8 +108646,8 @@
     },
     "Comicguy": {
      "since": "2026-11-29",
-     "posts": 339,
-     "eng": 1343,
+     "posts": 341,
+     "eng": 1351,
      "tickers": [
       "UEC",
       "UUUU"
@@ -108545,8 +108656,8 @@
     },
     "Independentquest": {
      "since": "2026-11-29",
-     "posts": 185,
-     "eng": 2040,
+     "posts": 187,
+     "eng": 2066,
      "tickers": [
       "DNN",
       "ASPI"
@@ -108555,8 +108666,8 @@
     },
     "AdamBrennan2": {
      "since": "2026-11-29",
-     "posts": 321,
-     "eng": 1242,
+     "posts": 326,
+     "eng": 1260,
      "tickers": [
       "BWXT",
       "CCJ",
@@ -108568,8 +108679,8 @@
     },
     "SuperGreenToday": {
      "since": "2026-11-29",
-     "posts": 441,
-     "eng": 492,
+     "posts": 445,
+     "eng": 496,
      "tickers": [
       "CCJ",
       "NNE",
@@ -108581,8 +108692,8 @@
     },
     "goinbananas": {
      "since": "2026-11-29",
-     "posts": 217,
-     "eng": 1519,
+     "posts": 219,
+     "eng": 1533,
      "tickers": [
       "CCJ",
       "UEC",
@@ -108592,8 +108703,8 @@
     },
     "Renium": {
      "since": "2026-11-29",
-     "posts": 208,
-     "eng": 1204,
+     "posts": 210,
+     "eng": 1216,
      "tickers": [
       "DNN"
      ],
@@ -108601,8 +108712,8 @@
     },
     "silentsparrow": {
      "since": "2026-11-29",
-     "posts": 186,
-     "eng": 1302,
+     "posts": 188,
+     "eng": 1316,
      "tickers": [
       "NNE"
      ],
@@ -108610,8 +108721,8 @@
     },
     "MomoZen": {
      "since": "2026-11-29",
-     "posts": 186,
-     "eng": 1056,
+     "posts": 188,
+     "eng": 1068,
      "tickers": [
       "OKLO",
       "SMR"
@@ -108620,8 +108731,8 @@
     },
     "The_INFO_Dude": {
      "since": "2026-11-29",
-     "posts": 93,
-     "eng": 1302,
+     "posts": 94,
+     "eng": 1316,
      "tickers": [
       "NNE"
      ],
@@ -108629,8 +108740,8 @@
     },
     "Esterostktrader": {
      "since": "2026-11-29",
-     "posts": 186,
-     "eng": 837,
+     "posts": 188,
+     "eng": 846,
      "tickers": [
       "SMR"
      ],
@@ -108638,8 +108749,8 @@
     },
     "65impala": {
      "since": "2026-11-29",
-     "posts": 97,
-     "eng": 1184,
+     "posts": 98,
+     "eng": 1195,
      "tickers": [
       "ASPI"
      ],
@@ -108647,8 +108758,8 @@
     },
     "peloswing": {
      "since": "2026-11-29",
-     "posts": 181,
-     "eng": 724,
+     "posts": 183,
+     "eng": 732,
      "tickers": [
       "OKLO"
      ],
@@ -108656,8 +108767,8 @@
     },
     "Thelonius_Stonk": {
      "since": "2026-11-29",
-     "posts": 186,
-     "eng": 651,
+     "posts": 188,
+     "eng": 658,
      "tickers": [
       "BWXT",
       "NXE"
@@ -108666,8 +108777,8 @@
     },
     "Maha1972": {
      "since": "2026-11-29",
-     "posts": 93,
-     "eng": 1116,
+     "posts": 94,
+     "eng": 1128,
      "tickers": [
       "CEG"
      ],
@@ -108675,8 +108786,8 @@
     },
     "Zeroletdown": {
      "since": "2026-11-29",
-     "posts": 186,
-     "eng": 558,
+     "posts": 188,
+     "eng": 564,
      "tickers": [
       "TLN"
      ],
@@ -108684,8 +108795,8 @@
     },
     "Daphnedog": {
      "since": "2026-11-29",
-     "posts": 164,
-     "eng": 494,
+     "posts": 166,
+     "eng": 502,
      "tickers": [
       "ASPI"
      ],
@@ -108702,8 +108813,8 @@
     },
     "beestMod516": {
      "since": "2026-11-29",
-     "posts": 93,
-     "eng": 744,
+     "posts": 94,
+     "eng": 752,
      "tickers": [
       "VST"
      ],
@@ -108711,8 +108822,8 @@
     },
     "AllinonEnron": {
      "since": "2026-11-29",
-     "posts": 92,
-     "eng": 744,
+     "posts": 93,
+     "eng": 747,
      "tickers": [
       "UUUU"
      ],
@@ -108720,8 +108831,8 @@
     },
     "cmhuff": {
      "since": "2026-11-29",
-     "posts": 93,
-     "eng": 651,
+     "posts": 94,
+     "eng": 658,
      "tickers": [
       "DNN"
      ],
@@ -108729,8 +108840,8 @@
     },
     "ABV55921": {
      "since": "2026-11-29",
-     "posts": 93,
-     "eng": 651,
+     "posts": 94,
+     "eng": 658,
      "tickers": [
       "LTBR"
      ],
@@ -108738,8 +108849,8 @@
     },
     "Ro_Patel": {
      "since": "2026-11-29",
-     "posts": 103,
-     "eng": 598,
+     "posts": 104,
+     "eng": 603,
      "tickers": [
       "GEV"
      ],
@@ -108757,8 +108868,8 @@
     },
     "long_vol": {
      "since": "2026-11-29",
-     "posts": 93,
-     "eng": 558,
+     "posts": 94,
+     "eng": 564,
      "tickers": [
       "CEG"
      ],
@@ -108766,8 +108877,8 @@
     },
     "etradebaby": {
      "since": "2026-11-29",
-     "posts": 93,
-     "eng": 558,
+     "posts": 94,
+     "eng": 564,
      "tickers": [
       "DNN"
      ],
@@ -108775,8 +108886,8 @@
     },
     "forzafang": {
      "since": "2026-11-29",
-     "posts": 93,
-     "eng": 558,
+     "posts": 94,
+     "eng": 564,
      "tickers": [
       "GEV"
      ],
@@ -108784,8 +108895,8 @@
     },
     "Pitbullbearista": {
      "since": "2026-11-29",
-     "posts": 93,
-     "eng": 558,
+     "posts": 94,
+     "eng": 564,
      "tickers": [
       "LEU"
      ],
@@ -108793,8 +108904,8 @@
     },
     "FLYBOY54": {
      "since": "2026-11-29",
-     "posts": 93,
-     "eng": 558,
+     "posts": 94,
+     "eng": 564,
      "tickers": [
       "UUUU"
      ],
@@ -108811,8 +108922,8 @@
     },
     "Jimsonlima": {
      "since": "2026-11-29",
-     "posts": 105,
-     "eng": 420,
+     "posts": 106,
+     "eng": 424,
      "tickers": [
       "SMR",
       "UEC"
@@ -108821,8 +108932,8 @@
     },
     "JRTrader0829": {
      "since": "2026-11-29",
-     "posts": 93,
-     "eng": 465,
+     "posts": 94,
+     "eng": 470,
      "tickers": [
       "BWXT"
      ],
@@ -108830,8 +108941,8 @@
     },
     "OsitoElCulito": {
      "since": "2026-11-29",
-     "posts": 93,
-     "eng": 465,
+     "posts": 94,
+     "eng": 470,
      "tickers": [
       "BWXT"
      ],
@@ -108839,8 +108950,8 @@
     },
     "oliviermatag": {
      "since": "2026-11-29",
-     "posts": 93,
-     "eng": 465,
+     "posts": 94,
+     "eng": 470,
      "tickers": [
       "CCJ"
      ],
@@ -108848,8 +108959,8 @@
     },
     "SwingPlay": {
      "since": "2026-11-29",
-     "posts": 93,
-     "eng": 465,
+     "posts": 94,
+     "eng": 470,
      "tickers": [
       "CEG"
      ],
@@ -108857,8 +108968,8 @@
     },
     "Teq1": {
      "since": "2026-11-29",
-     "posts": 93,
-     "eng": 465,
+     "posts": 94,
+     "eng": 470,
      "tickers": [
       "GEV"
      ],
@@ -108866,8 +108977,8 @@
     },
     "DoinkTheClownExplains": {
      "since": "2026-11-29",
-     "posts": 93,
-     "eng": 465,
+     "posts": 94,
+     "eng": 470,
      "tickers": [
       "LTBR"
      ],
@@ -108875,8 +108986,8 @@
     },
     "Madseason12": {
      "since": "2026-11-29",
-     "posts": 93,
-     "eng": 465,
+     "posts": 94,
+     "eng": 470,
      "tickers": [
       "LTBR"
      ],
@@ -108902,8 +109013,8 @@
     },
     "topstockalerts": {
      "since": "2026-11-29",
-     "posts": 159,
-     "eng": 93,
+     "posts": 160,
+     "eng": 94,
      "tickers": [
       "ASPI",
       "BWXT"
@@ -108993,8 +109104,8 @@
     },
     "shillaxguys": {
      "since": "2026-11-30",
-     "posts": 3,
-     "eng": 36,
+     "posts": 6,
+     "eng": 72,
      "tickers": [
       "UUUU"
      ],
@@ -109096,9 +109207,11 @@
     0.42,
     0.42,
     0.42,
+    0.42,
     0.42
    ],
    "BWXT": [
+    0.07,
     0.07,
     0.07,
     0.07,
@@ -109286,7 +109399,8 @@
     0.15,
     0.15,
     0.15,
-    0.15
+    0.15,
+    0.16
    ],
    "CEG": [
     0.14,
@@ -109381,6 +109495,7 @@
     0.15,
     0.15,
     0.15,
+    0.15,
     0.15
    ],
    "DNN": [
@@ -109405,6 +109520,7 @@
     0.1,
     0.1,
     0.1,
+    0.11,
     0.11,
     0.11,
     0.11,
@@ -109571,6 +109687,7 @@
     0.24,
     0.24,
     0.24,
+    0.24,
     0.24
    ],
    "LEU": [
@@ -109666,9 +109783,11 @@
     0.11,
     0.11,
     0.11,
+    0.11,
     0.11
    ],
    "LTBR": [
+    0.06,
     0.06,
     0.06,
     0.06,
@@ -109856,9 +109975,11 @@
     0.11,
     0.11,
     0.2,
-    0.2
+    0.2,
+    0.23
    ],
    "NXE": [
+    0.03,
     0.03,
     0.03,
     0.03,
@@ -110046,6 +110167,7 @@
     0.4,
     0.4,
     0.4,
+    0.4,
     0.4
    ],
    "SMR": [
@@ -110135,6 +110257,7 @@
     0.25,
     0.25,
     0.25,
+    0.24,
     0.24,
     0.24,
     0.24,
@@ -110236,7 +110359,8 @@
     0.07,
     0.07,
     0.07,
-    0.07
+    0.07,
+    0.05
    ],
    "UEC": [
     0.45,
@@ -110331,7 +110455,8 @@
     0.59,
     0.59,
     0.59,
-    0.59
+    0.59,
+    0.64
    ],
    "UUUU": [
     0.37,
@@ -110412,6 +110537,7 @@
     0.3,
     0.3,
     0.3,
+    0.37,
     0.37,
     0.37,
     0.37,
@@ -110521,10 +110647,11 @@
     0.21,
     0.21,
     0.21,
-    0.21
+    0.21,
+    0.2
    ]
   },
-  "at": "2026-11-30 16:37",
+  "at": "2026-11-30 16:53",
   "sources": {
    "stocktwits": "ok",
    "reddit": "no key (REDDIT_CLIENT_ID / REDDIT_SECRET)",
@@ -110593,7 +110720,7 @@
    },
    "CCJ": {
     "stocktwits": {
-     "per_hour": 0.15,
+     "per_hour": 0.16,
      "bull": 8,
      "bear": 4,
      "watchers": 17695,
@@ -110619,11 +110746,11 @@
      ]
     },
     "reddit_mentions": {
-     "rank": 377,
+     "rank": 378,
      "mentions_24h": 1,
      "prev_24h": 1
     },
-    "vs_normal": 1.0
+    "vs_normal": 1.1
    },
    "CEG": {
     "stocktwits": {
@@ -110682,7 +110809,7 @@
      ]
     },
     "reddit_mentions": {
-     "rank": 332,
+     "rank": 330,
      "mentions_24h": 1,
      "prev_24h": 1
     },
@@ -110716,7 +110843,7 @@
      ]
     },
     "reddit_mentions": {
-     "rank": 117,
+     "rank": 118,
      "mentions_24h": 3,
      "prev_24h": null
     },
@@ -110782,9 +110909,9 @@
    },
    "NNE": {
     "stocktwits": {
-     "per_hour": 0.2,
-     "bull": 7,
-     "bear": 3,
+     "per_hour": 0.23,
+     "bull": 8,
+     "bear": 2,
      "watchers": 12947,
      "top": [
       {
@@ -110800,14 +110927,14 @@
        "followers": 165
       },
       {
-       "who": "LowBallerz",
-       "text": "$NNE Surely the stock price will go up after the earnings call when people realise that the cash in hand is actually higher than the market cap???",
-       "likes": 5,
-       "followers": 4
+       "who": "BullseyeGains",
+       "text": "$OKLO $SMR $CCJ $NNE $LEU AI data centers need way more power, and nuclear is the long-term answer. Which one&#39;s the best buy on this pullback?",
+       "likes": 3,
+       "followers": 12602
       }
      ]
     },
-    "vs_normal": 2.2
+    "vs_normal": 2.6
    },
    "NXE": {
     "stocktwits": {
@@ -110866,7 +110993,7 @@
      ]
     },
     "reddit_mentions": {
-     "rank": 619,
+     "rank": 623,
      "mentions_24h": 1,
      "prev_24h": 1
     },
@@ -110900,7 +111027,7 @@
      ]
     },
     "reddit_mentions": {
-     "rank": 578,
+     "rank": 580,
      "mentions_24h": 1,
      "prev_24h": 1
     },
@@ -110908,8 +111035,8 @@
    },
    "TLN": {
     "stocktwits": {
-     "per_hour": 0.07,
-     "bull": 8,
+     "per_hour": 0.05,
+     "bull": 9,
      "bear": 0,
      "watchers": 2190,
      "top": [
@@ -110933,11 +111060,11 @@
       }
      ]
     },
-    "vs_normal": 1.0
+    "vs_normal": 0.7
    },
    "UEC": {
     "stocktwits": {
-     "per_hour": 0.59,
+     "per_hour": 0.64,
      "bull": 26,
      "bear": 0,
      "watchers": 19246,
@@ -110963,11 +111090,11 @@
      ]
     },
     "reddit_mentions": {
-     "rank": 533,
+     "rank": 535,
      "mentions_24h": 1,
      "prev_24h": 1
     },
-    "vs_normal": 1.2
+    "vs_normal": 1.3
    },
    "UUUU": {
     "stocktwits": {
@@ -110997,7 +111124,7 @@
      ]
     },
     "reddit_mentions": {
-     "rank": 331,
+     "rank": 329,
      "mentions_24h": 1,
      "prev_24h": 1
     },
@@ -111005,7 +111132,7 @@
    },
    "VST": {
     "stocktwits": {
-     "per_hour": 0.21,
+     "per_hour": 0.2,
      "bull": 5,
      "bear": 2,
      "watchers": 18841,
@@ -111020,7 +111147,7 @@
        "who": "beestMod516",
        "text": "Accidentally asked my uncle about bottleneck stocks at thanksgiving dinner\u2026 $AAOI $SIVEF $VST $BE $SPY",
        "likes": 8,
-       "followers": 520
+       "followers": 521
       },
       {
        "who": "Miha241",
@@ -111031,7 +111158,7 @@
      ]
     },
     "reddit_mentions": {
-     "rank": 294,
+     "rank": 292,
      "mentions_24h": 1,
      "prev_24h": null
     },
@@ -111039,7 +111166,7 @@
    }
   },
   "saved_at": 1796074641,
-  "last_run": 1796074652.287397,
+  "last_run": 1796075589.9456835,
   "posted": {},
   "ape_forums_at": 1796073728.6218297
  },
@@ -111643,62 +111770,62 @@
  "news_pending": [],
  "egress": {
   "month": "2026-11",
-  "bytes": 177088544,
-  "last_tx": 729152353,
+  "bytes": 177846685,
+  "last_tx": 729910494,
   "since": "2026-11-29 18:35",
   "parts": {
    "_month": "2026-11",
    "_start_bytes": 9996154,
    "_since": "2026-11-29 19:08",
    "fetch": [
-    38354969,
-    54501
+    38634855,
+    54973
    ],
    "fetch_new_connections": [
     0,
     509
    ],
-   "_other_bytes": 112561378,
+   "_other_bytes": 112932547,
    "git": [
-    1978358,
-    85
+    2013094,
+    86
    ],
    "ai": [
-    14197685,
-    411
+    14270035,
+    415
    ]
   }
  },
- "source_health_at": 1796075054.8351011,
+ "source_health_at": 1796075728.7660584,
  "source_health": {
-  "at": "2026-11-30 16:42",
+  "at": "2026-11-30 16:55",
   "sites": {
    "news.google.com": {
-    "calls_24h": 19805,
+    "calls_24h": 20017,
     "failed_24h": 263,
     "status": "ok",
     "cool_min_left": 0,
     "last_error": "HTTP 429",
     "gone": [],
-    "last_ok": 1796075050
+    "last_ok": 1796075724
    },
    "feeds.finance.yahoo.com": {
-    "calls_24h": 13843,
+    "calls_24h": 13969,
     "failed_24h": 0,
     "status": "ok",
     "cool_min_left": 0,
     "last_error": "",
     "gone": [],
-    "last_ok": 1796075050
+    "last_ok": 1796075724
    },
    "data.sec.gov": {
-    "calls_24h": 10843,
+    "calls_24h": 10943,
     "failed_24h": 0,
     "status": "ok",
     "cool_min_left": 0,
     "last_error": "",
     "gone": [],
-    "last_ok": 1796075050
+    "last_ok": 1796075724
    },
    "efts.sec.gov": {
     "calls_24h": 1743,
@@ -111710,31 +111837,31 @@
     "last_ok": 1796075037
    },
    "api.stocktwits.com": {
-    "calls_24h": 1306,
+    "calls_24h": 1322,
     "failed_24h": 0,
     "status": "ok",
     "cool_min_left": 0,
     "last_error": "",
     "gone": [],
-    "last_ok": 1796074649
+    "last_ok": 1796075586
    },
    "www.cameco.com": {
-    "calls_24h": 1085,
+    "calls_24h": 1095,
     "failed_24h": 0,
     "status": "ok",
     "cool_min_left": 0,
     "last_error": "",
     "gone": [],
-    "last_ok": 1796075045
+    "last_ok": 1796075718
    },
    "api.bsky.app": {
-    "calls_24h": 972,
+    "calls_24h": 984,
     "failed_24h": 0,
     "status": "ok",
     "cool_min_left": 0,
     "last_error": "",
     "gone": [],
-    "last_ok": 1796074652
+    "last_ok": 1796075590
    },
    "data.alpaca.markets": {
     "calls_24h": 704,
@@ -111746,94 +111873,94 @@
     "last_ok": 1796074786
    },
    "www.federalregister.gov": {
-    "calls_24h": 636,
+    "calls_24h": 640,
     "failed_24h": 0,
     "status": "ok",
     "cool_min_left": 0,
     "last_error": "",
     "gone": [],
-    "last_ok": 1796075045
+    "last_ok": 1796075719
    },
    "apewisdom.io": {
-    "calls_24h": 422,
+    "calls_24h": 429,
     "failed_24h": 0,
     "status": "ok",
     "cool_min_left": 0,
     "last_error": "",
     "gone": [],
-    "last_ok": 1796074641
+    "last_ok": 1796075578
    },
    "www.world-nuclear-news.org": {
-    "calls_24h": 318,
+    "calls_24h": 320,
     "failed_24h": 0,
     "status": "ok",
     "cool_min_left": 0,
     "last_error": "",
     "gone": [],
-    "last_ok": 1796075045
+    "last_ok": 1796075720
    },
    "www.nrc.gov": {
-    "calls_24h": 318,
+    "calls_24h": 320,
     "failed_24h": 0,
     "status": "ok",
     "cool_min_left": 0,
     "last_error": "",
     "gone": [],
-    "last_ok": 1796075045
+    "last_ok": 1796075719
    },
    "www.ans.org": {
-    "calls_24h": 235,
+    "calls_24h": 237,
     "failed_24h": 0,
     "status": "ok",
     "cool_min_left": 0,
     "last_error": "",
     "gone": [],
-    "last_ok": 1796075045
+    "last_ok": 1796075719
    },
    "www.prnewswire.com": {
-    "calls_24h": 235,
+    "calls_24h": 237,
     "failed_24h": 0,
     "status": "ok",
     "cool_min_left": 0,
     "last_error": "",
     "gone": [],
-    "last_ok": 1796075045
+    "last_ok": 1796075719
    },
    "www.utilitydive.com": {
-    "calls_24h": 235,
+    "calls_24h": 237,
     "failed_24h": 0,
     "status": "ok",
     "cool_min_left": 0,
     "last_error": "",
     "gone": [],
-    "last_ok": 1796075045
+    "last_ok": 1796075719
    },
    "www.datacenterdynamics.com": {
-    "calls_24h": 235,
+    "calls_24h": 237,
     "failed_24h": 0,
     "status": "ok",
     "cool_min_left": 0,
     "last_error": "",
     "gone": [],
-    "last_ok": 1796075045
+    "last_ok": 1796075719
    },
    "www.powermag.com": {
-    "calls_24h": 235,
+    "calls_24h": 237,
     "failed_24h": 0,
     "status": "ok",
     "cool_min_left": 0,
     "last_error": "",
     "gone": [],
-    "last_ok": 1796075045
+    "last_ok": 1796075719
    },
    "www.iaea.org": {
-    "calls_24h": 235,
+    "calls_24h": 237,
     "failed_24h": 2,
     "status": "ok",
     "cool_min_left": 0,
     "last_error": "URLError",
     "gone": [],
-    "last_ok": 1796075045
+    "last_ok": 1796075719
    },
    "www.cbc.ca": {
     "calls_24h": 83,
@@ -111847,8 +111974,8 @@
    "api.gdeltproject.org": {
     "calls_24h": 41,
     "failed_24h": 35,
-    "status": "cooling",
-    "cool_min_left": 1,
+    "status": "ok",
+    "cool_min_left": 0,
     "last_error": "HTTP 429",
     "gone": [],
     "last_ok": 1796070123
@@ -112096,6 +112223,15 @@
    "seen": 1796074403,
    "lag_min": 15,
    "materiality": 6
+  },
+  {
+   "ticker": "LEU",
+   "title": "RELEASE: NRC Issues License for First U.S. Uranium Enrichment Facility in Nearly 15 Years - The Breakthrough Institute",
+   "source": "Google News: \"uranium enrichment\" United States",
+   "published": 1796074200,
+   "seen": 1796075726,
+   "lag_min": 25,
+   "materiality": 6
   }
  ],
  "candles1_backfill": {
@@ -112107,7 +112243,7 @@
   "last": "2026-11-30 04:00",
   "feed": "sip"
  },
- "hunt_at": 1796074724.222488,
+ "hunt_at": 1796075655.9830315,
  "hunt": {
   "open": 14,
   "closed_now": 0,
@@ -112115,7 +112251,7 @@
    "at": "2026-11-30 16:36",
    "item": "req-conference-calendar",
    "trouble": "No failures. Hunter runs still show PENDING with no finish time, so their minutes come from commit times. The 4:05 PM EIA one-time task is no longer listed (it fired or was removed).",
-   "hours_since": 0.0,
+   "hours_since": 0.3,
    "siblings_failed": [],
    "research_minutes_today": 340
   },
@@ -112155,7 +112291,7 @@
   },
   "_t": 1796062897.7046082
  },
- "radar_live_at": 1796074653.2963135,
+ "radar_live_at": 1796075256.101067,
  "overnight_health": {
   "at": "2026-11-30 03:50",
   "priced": [
