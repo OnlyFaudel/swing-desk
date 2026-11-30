@@ -207,3 +207,40 @@ One entry per run, newest at the bottom: time, item id and kind, what was found 
   - Canadian insiders: no free automated route. The options are (a) a Form 144/Form 4 catch on EDGAR, free and partial (a VM code change), (b) a price quote from CSA DDS (Faudel's email), or (c) InsiderScreener as a paid fallback.
   - This also settles insiders.py's "pending the Hunter's check of its terms" note: scripted reading of sedi.ca is out.
 - Still open, not part of this request: the per-person eligibility under the SEC order wasn't checked insider by insider. Next priority-5 work: none open. Next run: req-legal-sources (priority 4; SEDI is now covered, so the House/Senate disclosures, the LDA API key question, USAspending and transcripts remain), or the priority-4 unanswered moves (VST +10.6% Nov 6, CCJ -7.9% Oct 30), whichever is older.
+
+## 2026-11-30 06:26 ET: req-legal-sources (request, priority 4): which player-data sources allow automated reading. Run 1, part-done
+
+- Picked it because no priority-5 work is open and, at priority 4, a request goes before the two unanswered moves (VST Nov 6, CCJ Oct 30). The 05:30 run named it next. SEDI was already settled by req-yahoo-gaps (scripted reading of sedi.ca is out; CSA DDS is the paid official feed), so this run covered the House, the Senate, lobbying, USAspending and the first transcripts. 6 new sources.json entries.
+- **House members' trades: allowed for our own research, free bulk files.** The Clerk offers one ZIP per year (2008-2026) at public_disc/financial-pdfs/{YEAR}FD.zip, and each PTR is a PDF at public_disc/ptr-pdfs/{YEAR}/{DocID}.pdf. I checked 2 PTRs (2020, 2025): both are text PDFs with columns Owner, Asset ('Apple Inc. (AAPL) [ST]'), Type P/S, Date, Notification Date, Amount range. The ZIP's index file (expected XML/TXT with DocID and filing type) couldn't be opened here, so the VM should check it.
+  - Legal limit (5 U.S.C. 13107(c)): no use for an unlawful, commercial (except news media), credit-rating or fundraising purpose; up to a $10,000 civil penalty. A personal paper bot isn't on that list, but "commercial" isn't defined. So: never republish or sell it, and ask Faudel before it feeds money run for anyone else.
+  - The House Terms of Service PDF couldn't be read (approval timeout).
+- **Senate trades: no automated route.** eFD has no API and no bulk file. Every search needs the reader to accept "I understand the prohibitions on obtaining and use of financial disclosure reports". A bot ticking that would accept it in Faudel's name, so it's marked "needs Faudel's OK" (terms_ok false). For now: manual lookups or news coverage.
+- **Lobbying (LDA): free, no key needed, allowed.** The API has **moved to lda.gov** (lda.senate.gov says it is gone after 06/30/2026 on one page and 07/31/2026 on another). The VM's data request in research/influence/log.md still uses lda.senate.gov/api/v1/filings/, so it should switch to https://lda.gov/api/v1/filings/.
+  - Limits: 15 requests a minute without a key, 120 with one. Registration shows no fee but isn't needed for a daily poll, so I propose no sign-up.
+  - Terms (Aug 2019): no ban on automated use; cite the date retrieved; don't alter content.
+  - Filter names come from the CRAN 'lobby' package source (the redoc page needs JavaScript): client_name, registrant_name, filing_year, filing_period, filing_type, filing_dt_posted_after/before, filing_specific_lobbying_issues, ordering, page_size. Verify with one call on the VM.
+  - The result has dt_posted (the exact public moment), income/expenses, issue codes (ENG = Energy/Nuclear) and bill text.
+- **USAspending: free, no key, no stated limits or terms.** Endpoints: POST /api/v2/search/spending_by_award/, /api/v2/autocomplete/recipient/, GET /api/v2/awards/<id>/, plus bulk /api/v2/download/awards/.
+  - 'recipient_search_text' and 'time_period' weren't on the pages read, so test them on the VM.
+  - There is no explicit licence anywhere (data.gov: Access Level public, no License field). It's federal data published for the public.
+  - It's slow, confirming data (DoD contracts lag 90 days), never first news.
+- **Transcripts, started (2 of 13 done):**
+  - **CCJ:** Cameco posts full transcripts as PDFs on cameco.com (Q4 2025 call Feb 13 2026; archive to 2019).
+  - **BWXT:** BWXT posts FactSet CallStreet corrected transcripts as static files on investors.bwxt.com (Q3 2025, Q4 2025). They carry FactSet's copyright, so internal reading only.
+  - For both, the bot must take the link from the IR page after each call, since BWXT's addresses are random IDs.
+  - Not a transcript: the CEG and TLN IR "node/…/pdf" files that searches surfaced are press releases (CEG Q4 2025 results, TLN Q3 2025 results).
+- Sources: https://disclosures-clerk.house.gov/FinancialDisclosure/ViewReport, https://disclosures-clerk.house.gov/FinancialDisclosure/ViewSearch, https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2025/20032080.pdf, https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2020/20017924.pdf, https://www.law.cornell.edu/uscode/text/5/13107, https://efdsearch.senate.gov/search/, https://lda.gov/api/, https://lda.gov/api/tos/, https://lda.gov/api/register/, https://lda.senate.gov/api, https://lda.gov/api/v1/filings/?format=api, https://rdrr.io/cran/lobby/src/R/list_filings.R, https://api.usaspending.gov/docs/endpoints, https://api.usaspending.gov/docs/intro-tutorial, https://catalog.data.gov/dataset/usaspending-gov-federal-award-subaward-and-account-data, https://www.cameco.com/sites/default/files/documents/CCO-transcript-2025-Q4-call.pdf, https://investors.bwxt.com/static-files/606dbf1b-7837-481f-96df-0e8bb5af25f5, https://investors.constellationenergy.com/node/9816/pdf, https://ir.talenenergy.com/node/8946/pdf
+- Failed or not read:
+  - The House Terms_of_Service.pdf: an approval timeout, skipped.
+  - The lda.gov redoc page: needs JavaScript.
+  - The yearly House ZIP: not openable here.
+- VERDICT so far:
+  - House and LDA: yes, plug in (free, allowed).
+  - USAspending: yes (free, allowed, slow).
+  - Senate eFD: no automated route without Faudel's OK.
+  - SEDI: no (settled earlier).
+- STILL OPEN for the next run (pick this up, it is part-done):
+  - Transcripts for the other 11: NXE, UEC, DNN, UUUU, LEU, CEG, VST, TLN, OKLO, SMR, NNE. Check each IR site's events/results page for a posted transcript.
+  - The terms of free third-party transcript sites (fool.com and others that searches surface), and whether any allow automated reading.
+  - The cameco.com and investors.bwxt.com terms.
+  - Then close the request.
