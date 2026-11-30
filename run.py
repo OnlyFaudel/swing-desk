@@ -3900,6 +3900,18 @@ def handle_news(st, desk, ex, data, prices, today, brk_state):
             continue
         seen_w.append((it.get("ticker"), w)); kept.append(it)
     fresh = kept
+    try:  # the news we already read also carries analyst actions and results dates (official replacements for Yahoo's)
+        import analyst_news, earnings_dates
+        for it in fresh:
+            title = it.get("title") or ""
+            if players.RATING_HEADLINE.search(title):
+                analyst_news.add_from_news(it.get("ticker"), title, it.get("ts"), it.get("source"))
+            if earnings_dates.ANNOUNCE.search(title):
+                ts_ = it.get("ts")
+                earnings_dates.add_news(it.get("ticker"), [{"headline": title, "summary": it.get("summary") or "",
+                                                            "created_at": dt.datetime.fromtimestamp(float(ts_), dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ") if ts_ else None}])
+    except Exception as e:
+        print("news -> analysts/earnings dates", e)
     try:  # the players layer: followed players first; a benched firm's rating call on a stock we don't hold is only logged
         active = {tk for tk in T if account.lot(st["book"], tk, "trade")["qty"] > 1e-6} | set(st.get("candidates") or {})
         held_back = [it for it in fresh if players.hold_back(it, it.get("ticker") in active)]
