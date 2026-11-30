@@ -17,6 +17,11 @@ THE PREPARATION:
 import sys, json, math, os, re, time, traceback, datetime as dt
 import urllib.request
 
+import secrets_guard  # keys and private values never reach a log, the feed, the saves or the page (Nov 30)
+secrets_guard.install()
+os.environ["PYTHONPATH"] = os.pathsep.join(  # the bot's own Python jobs load sitecustomize.py, which does the same for them
+    [os.path.dirname(os.path.abspath(__file__))] + [x for x in os.environ.get("PYTHONPATH", "").split(os.pathsep) if x])
+
 import gate, signals, feed, shadow, options_rec, inbox, research_lab, desk_memory, collector, reactors, archive, discovery, dossier, jobs, peers, world, uprice, congress, price_events, people, notes, plant, optspec, sput, catalysts, redteam, earnings, weekly, weather, shocks, licenses, deals, radarlog, watchdog, recent, judgment, afterhours, market, news, intel, account, learning, ops, memory, patient, broker as brk, dashboard, darwin, teambook, pattern_lab, social, radar, ratekeeper, vault, ledger, bigdata, egress, hunt, failures, conditions, bench, playbook, sector_map, nonnews, datagaps, evolution, holders13f, players, mechanics
 from agents import Desk, Budget, MOCK
 
@@ -48,6 +53,7 @@ NOTIFY_ERR = []
 
 
 def notify(title, body, tags="chart_with_upwards_trend", priority="default", who=None):
+    title, body = secrets_guard.scrub(str(title)), secrets_guard.scrub(str(body))
     topic = ntfy_topic()
     print(f"[notify] {title} | {body}")
     w = who or feed.who_for_title(title)
@@ -3816,6 +3822,9 @@ def keep_records(st, today, now):
         try:
             import keyed
             keyed.grid(st, CFG)
+            a_ = keyed.eia_alert(st)  # Faudel, Nov 30: alert when the EIA key starts failing or hits its limit
+            if a_:
+                notify_once(st, a_[0], a_[1], a_[2])
         except Exception as ex_:
             print("keyed sources", ex_)
     if time.time() - st.get("hunt_at", 0) >= 900:  # the Hunter's queue: open questions out, answers back in (hunt.py)
@@ -5379,6 +5388,67 @@ def cycle(st, desk, br, ex, force=()):
               open(os.path.join(ROOT, "orders", "today.json"), "w"), indent=1)
 
 
+def save_guard(st, now):
+    """Faudel, Nov 30: "Before every save or push, check every outgoing file for the actual value of every key and
+    private setting in the VM's env file. If any value shows up anywhere, block the push, fix it, and alert me."
+    True = safe to push. A check that can't run blocks the push too (alert after three in a row)."""
+    g = st.setdefault("secrets_guard", {"blocked": [], "check_errors": 0})
+    try:
+        hits = secrets_guard.outgoing(ROOT)
+        g["check_errors"] = 0
+    except Exception as e:
+        g["check_errors"] = g.get("check_errors", 0) + 1
+        print("secrets guard: check failed", type(e).__name__, str(e)[:120])
+        if g["check_errors"] >= 3:
+            notify_once(st, "secrets_check", "Saves paused: leak check not running",
+                        f"The check for keys in outgoing files failed {g['check_errors']} times in a row ({type(e).__name__}), so "
+                        "nothing is pushed until it works again. The bot keeps trading; the page waits.")
+        return False
+    g["checked_at"] = now.strftime("%Y-%m-%d %H:%M")
+    if not hits:
+        return True
+    names = sorted({n for h in hits for n in h["names"]})
+    paths = sorted({h["path"] for h in hits})
+    done = secrets_guard.fix(ROOT, hits, f"desk {now:%F %H:%M} (leak check: hid {', '.join(names)} in {len(paths)} file(s))")
+    again = secrets_guard.outgoing(ROOT)
+    ok_ = not again
+    g["blocked"] = (g.get("blocked") or [])[-20:] + [{"at": now.strftime("%Y-%m-%d %H:%M"), "settings": names, "files": paths[:10],
+                                                     "fixed": ok_, "kept_on_vm": done.get("kept_local")}]
+    notify_once(st, f"secrets_block:{now:%H}:{','.join(names)}", "Save blocked: private value in a file",
+                f"{', '.join(names)} showed up in {', '.join(paths[:5])}{' and more' if len(paths) > 5 else ''}. "
+                + ("Hid it and pushed the clean version." if ok_ else
+                   "It is still there after the fix, so saves stay blocked until it's gone (ask Claude).")
+                + (f" Kept off GitHub: {', '.join(done['kept_local'][:5])}." if done.get("kept_local") else ""))
+    return ok_
+
+
+def secrets_sweep(st):
+    """Once after the Nov 30 lock-down: every file in the repo and on the page checked for every private value. Data
+    files are cleaned (the next save pushes them); a private value inside code is reported, never rewritten."""
+    if st["flags"].get("secrets_sweep_v1"):
+        return None
+    st["flags"]["secrets_sweep_v1"] = dt.datetime.now().strftime("%Y-%m-%d %H:%M")
+    r = secrets_guard.sweep(ROOT)
+    extra = [x["path"] for x in r["fixed"] if not x["path"].startswith(secrets_guard.SAVED)]
+    for p in extra:  # cleaned files the regular save doesn't add (research files written by the researchers)
+        os.system(f"cd {ROOT} && git add -- '{p}' >/dev/null 2>&1")
+    st.setdefault("secrets_guard", {"blocked": [], "check_errors": 0})["sweep"] = {
+        "at": st["flags"]["secrets_sweep_v1"], "checked": r["checked"], "fixed": [x["path"] for x in r["fixed"]],
+        "code": [x["path"] for x in r["code"]], "binary": [x["path"] for x in r["binary"]], "settings_checked": len(secrets_guard.values())}
+    found = r["fixed"] + r["code"] + r["binary"]
+    if found:
+        names = sorted({n for x in found for n in x["names"]})
+        notify_once(st, "secrets_sweep", "Private values found in the repo",
+                    f"{', '.join(names)} showed up in {len(found)} file(s). Cleaned: {', '.join(x['path'] for x in r['fixed'][:5]) or 'none'}."
+                    + (f" In code (not touched, ask Claude): {', '.join(x['path'] for x in r['code'][:5])}." if r["code"] else "")
+                    + (f" In binary files (ask Claude): {', '.join(x['path'] for x in r['binary'][:5])}." if r["binary"] else ""))
+    feed.post("engineer", f"Leak check: went through all {r['checked']} files in the repo and the page for the values of "
+              f"{len(secrets_guard.values())} keys and private settings. " + (f"Found and cleaned {len(r['fixed'])} file(s)"
+              + (f"; {len(r['code'])} code file(s) need a look" if r["code"] else "") + "." if found else "None found.")
+              + " From now on every save is checked before it's pushed, and keys are hidden from errors and logs.", [], kind="learn")
+    return r
+
+
 def main():
     args = sys.argv[1:]
     st = load_state()
@@ -5386,6 +5456,11 @@ def main():
     DESK["d"] = desk
     if os.environ.get("GITHUB_ACTIONS") and CFG.get("runner") == "vm" and args and args[0] in ("loop", "once"):
         print("runner is 'vm': GitHub run skipped so two copies never trade at once"); return
+    try:
+        if os.environ.get("AUTO_GIT") == "1":
+            secrets_sweep(st)  # once: anything private already in the repo or on the page
+    except Exception as e:
+        print("secrets sweep", type(e).__name__, str(e)[:120])
     br = brk.make(CFG, st)
     BROKER["b"] = br
     st["broker"] = br.name
@@ -5519,12 +5594,13 @@ def main():
                     except Exception as ex_:
                         print("secrets guard", ex_)
                     before = os.popen(f"git -C {ROOT} rev-parse HEAD").read().strip()
-                    rc = os.system(f"cd {ROOT} && for p in state.json docs orders data memory research/trial_ledger.json research/discoveries.json research/hunt/queue.json; do [ -e \"$p\" ] && git add -A \"$p\"; done; "
-                                   f"git commit -qm 'desk {now:%F %H:%M}' >/dev/null 2>&1; "
-                                   # a pull that stops halfway (as on Nov 25, 04:42) used to block every later save; clear it and fall back to a merge
-                                   f"(test -d .git/rebase-merge -o -d .git/rebase-apply) && git rebase --abort >/dev/null 2>&1; "
-                                   f"git pull -q --rebase --autostash -X theirs >/dev/null 2>&1 || {{ git rebase --abort >/dev/null 2>&1; "
-                                   f"git pull -q --no-rebase --no-edit -X ours >/dev/null 2>&1; }}; git push --progress 2>/tmp/desk_push.log")
+                    os.system(f"cd {ROOT} && for p in state.json docs orders data memory research/trial_ledger.json research/discoveries.json research/hunt/queue.json; do [ -e \"$p\" ] && git add -A \"$p\"; done; "
+                              f"git commit -qm 'desk {now:%F %H:%M}' >/dev/null 2>&1; "
+                              # a pull that stops halfway (as on Nov 25, 04:42) used to block every later save; clear it and fall back to a merge
+                              f"(test -d .git/rebase-merge -o -d .git/rebase-apply) && git rebase --abort >/dev/null 2>&1; "
+                              f"git pull -q --rebase --autostash -X theirs >/dev/null 2>&1 || {{ git rebase --abort >/dev/null 2>&1; "
+                              f"git pull -q --no-rebase --no-edit -X ours >/dev/null 2>&1; }}")
+                    rc = os.system(f"cd {ROOT} && git push --progress 2>/tmp/desk_push.log") if save_guard(st, now) else 0
                     if rc:  # one failed save is usually a collision with a chat session's push; alert only if it keeps failing
                         st["git_fail_since"] = st.get("git_fail_since") or time.time()
                         if time.time() - st["git_fail_since"] > 900:
