@@ -165,3 +165,18 @@ Rotation: 1 insiders/holders -> 2 government/regulators -> 3 people -> 4 idea la
 - Next run: thread 4 (idea lab). First turn any round78/83/84 JSON on main into verdicts. Otherwise candidate: whole-account check of
   a correlation cap that counts AI-chip exposure (AMD/NVDA picks from sharp_drop) together with our nuclear names, since the tie is
   now ~0.6+; also record the Dec 3 PUC and House permitting-vote outcomes if the Decision-makers routine has not.
+
+## 2026-11-30 ~17:00 UTC, thread 4 (idea lab: drop cause)
+- Owner questions: none open (research_queue has Questioner/review items only). round78/83/84 JSON still not on main (VM data requests pending).
+- Idea (from thread 3's AI-tether finding): does the CAUSE of a sharp drop decide the rebound? Shared drops (SMH -5% over the same 5
+  sessions, peer group -7.5%, or most of the fall explained by beta x S&P) vs the stock's own drop vs one-day shocks.
+- round96_drop_cause.py (6,341 live sharp-drop signals 2008-2026, live exit, costs, vs SPY, per-day clustered, peer and next-open
+  checks): nuclear+related chip-led drops +2.4%/trade better in 2008-18 (t 2.2) but +1.0% (t 0.9) in 2019-26 and WORSE in 2023-26;
+  own drops trail shared by -2.0%/-0.8% (t -1.8/-0.7) yet still beat the S&P recently; tier-2 flips sign between eras.
+- round96_drop_cause_sim.py (round64 + DC switches, 16 runs): best = 1.5x size on shared drops, 25.4%/yr vs 24.9% (all four
+  sub-periods slightly up) but uneven neighbours and with the slot swap off it loses 2008-12 and 2008-18. ~0.5 pt/yr is inside the noise.
+  Verdict: REJECTED fact added (~25 variants). Side result: slot swap OFF beats ON again (25.3 vs 24.9%/yr) - third confirmation;
+  config sharp_drop.swap.enabled is still true (Faudel's call; not touched, market open).
+- Next run: thread 5 (data scout): check whether the VM wired Wikipedia views/Kalshi; look for a free source of Canadian insider
+  filings (SEDI alternatives) and NRC ADAMS API access notes. First turn any round78/83/84 JSON on main into verdicts; record the
+  Dec 3 Texas PUC Comanche Peak vote and the House permitting vote if no other routine has.

@@ -1918,6 +1918,38 @@
     "investigator"
    ],
    "expires": "2027-12-31"
+  },
+  {
+   "topic": "Does the CAUSE of a sharp drop decide the rebound? Shared drops (chips/AI, the group, the market) vs the stock's own drop, for the sharp-drop rule (Creator round 96, tested 2026-11-30)",
+   "answer": "Idea from thread 3 (our names now fall with NVIDIA and the chip stocks; old research says market-driven drops reverse while company-news drops drift): size up or prefer sharp-drop buys whose fall was shared, skip ones that were the stock's own. Standalone test (research/round96_drop_cause.py, Yahoo daily 2008-2026, every live sharp-drop signal = 5-session fall <= -15% at the close, live exit +10% or 10 sessions, 0.2% costs, vs SPY, averaged per signal day; 6,341 signals). Four classifiers known at the signal close: SMH 5-session <= -5% ('chip-led'); peer group 5-session <= -7.5%; own part (stock fall minus beta x S&P fall, 250-day beta) at least 2/3 of the fall ('own drop'); one day >= 2/3 of the fall ('one-day shock'). Nuclear + related list: chip-led drops beat other drops by +2.4% a trade in 2008-18 (t 2.2) but only +1.0% in 2019-26 (t 0.9), and in 2023-26 they did WORSE (+1.1% vs +2.3% vs the S&P) despite the record AI tie; own drops trail shared drops by -2.0% (t -1.8) and -0.8% (t -0.7), and own drops still beat the S&P in 2019-26 (+1.05% a trade). Same signs vs the peer group and with a next-open entry. Tier-2 big stocks flip sign between eras on chip/group/own; only 'one-day shock' drops in tier-2 did better in both eras (+1.8%, +1.0%, t 1.7/1.4). Whole-account simulator (research/round96_drop_cause_sim.py = round64 + switches, live settings WIDE=1 RES=0.1 SLOTSWAP=sharp GMIN=0.06 panic 3/4 size, fresh download; baseline 24.9%/yr, 2008-18 16.8%, 2019-26 37.0%, worst -39.1%): skip own drops 25.4%/yr but worst drop -41.9% and worse in 2 of 4 sub-periods (with tier-2 too: 22.4%/yr); shared drops first in the queue 24.5% (worse); 1.5x size on chip-led drops 25.3% but 2008-12 worse and worst -39.9%; 1.5x size on shared drops 25.4% (17.2 / 37.7%, all four sub-periods slightly better, worst -39.2%), but neighbours are uneven (1.25x 25.3, 1.75x 25.4 with worst -41.8%, 2x 24.9; own-share cut 1/2 25.0, 3/4 25.7) and with the slot swap off it gains only 0.2 pts and loses in 2008-12 (12.4 vs 13.1%) and 2008-18 (17.3 vs 17.5%). The gain (~0.5 pt/yr) sits inside the simulator's ~1 pt/yr noise band and fails the no-swap check, so it is not adopted. Side result, third confirmation of the slot-swap fact: on this download swap OFF 25.3%/yr vs ON 24.9% (2008-18 17.5 vs 16.8, worst -38.7 vs -39.1). About 25 variants tried (4 classifiers x 2 lists x 3 yardsticks standalone; 16 simulator runs).",
+   "verdict": "Rejected: whether a sharp drop came with the chips/market or was the stock's own doesn't give a size-up or skip rule that holds in the whole account (best case +0.5 pt/yr, fails without the slot swap); keep buying sharp drops the same way, and don't assume AI-led dips rebound better (in 2023-26 they did worse).",
+   "status": "rejected",
+   "tickers": [
+    "CCJ",
+    "NXE",
+    "UEC",
+    "DNN",
+    "UUUU",
+    "LEU",
+    "BWXT",
+    "CEG",
+    "VST",
+    "TLN",
+    "OKLO",
+    "SMR",
+    "NNE",
+    "SMH",
+    "NVDA"
+   ],
+   "roles": [
+    "pm",
+    "risk",
+    "strategist",
+    "researcher",
+    "questioner",
+    "investigator"
+   ],
+   "source": "research/round96_drop_cause.py ; research/round96_drop_cause.json ; research/round96_drop_cause_sim.py ; research/round96_drop_cause_sim.json"
   }
  ],
  "format": "Each fact: topic, answer (full evidence), verdict (one line), status (live | practice | rejected | context | event | ops), tickers, roles, optional expires (YYYY-MM-DD). factbook.py sends each agent the full answer only for the few facts relevant to what it is looking at, one line for the rest, and the rejected ideas as a do-not-propose list."
