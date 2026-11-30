@@ -27,8 +27,9 @@ _TOK = {}
 
 
 def _health(st, name, ok, err="", items=None):
+    import secrets_guard  # error texts can carry the request URL, and EIA's key travels in the URL (Nov 30 leak)
     h = st.setdefault("keyed_health", {})
-    h[name] = {"key": True, "ok": bool(ok), "at": dt.datetime.now().strftime("%Y-%m-%d %H:%M"), "error": str(err)[:200],
+    h[name] = {"key": True, "ok": bool(ok), "at": dt.datetime.now().strftime("%Y-%m-%d %H:%M"), "error": secrets_guard.scrub(str(err))[:200],
                **({"items": items} if items is not None else {})}
 
 
@@ -388,7 +389,8 @@ def courtlistener(every_minutes=60):
         except ratekeeper.Cooling:
             break
         except Exception as e:
-            print("courtlistener", name, type(e).__name__, str(e)[:80])
+            import secrets_guard
+            print("courtlistener", name, type(e).__name__, secrets_guard.scrub(str(e))[:80])
         time.sleep(1)
     seen, uniq = set(), []
     for x in out:  # one docket can name several of our companies
@@ -415,8 +417,9 @@ def pjm(st, cfg):
                                                    "error": "", "note": "kept on the VM only (PJM terms)"}
         return True
     except Exception as e:
+        import secrets_guard
         st.setdefault("keyed_health", {})["PJM"] = {"key": True, "ok": False, "at": dt.datetime.now().strftime("%Y-%m-%d %H:%M"),
-                                                   "error": f"{type(e).__name__}: {str(e)[:160]}"}
+                                                   "error": secrets_guard.scrub(f"{type(e).__name__}: {str(e)}")[:160]}
         return None
 
 
