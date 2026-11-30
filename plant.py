@@ -78,6 +78,9 @@ def context(st=None):
         g = keyed.grid_context()
         if g:
             out["grid_now"] = g
+        f = keyed.prices_context()  # gas and oil at EIA's latest official prices (gas sets power prices for CEG/VST/TLN)
+        if f:
+            out["fuel_prices"] = f
     except Exception:
         pass
     return out

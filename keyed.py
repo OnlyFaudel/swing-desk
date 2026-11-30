@@ -2,7 +2,8 @@
 Each one stays silent until its key is there, then lights up on its own; st["keyed_health"] says which work.
 
   EIA_API_KEY          EIA's hourly grid data (Form EIA-930): demand, the day-ahead demand forecast, generation and
-                       nuclear output for PJM and ERCOT. U.S. government data: public, free to share.
+                       nuclear output for PJM and ERCOT; and EIA's official daily gas and oil prices (Henry Hub, WTI,
+                       Brent, NYMEX front months), which the macro events use. U.S. government data: public, free to share.
   ERCOT_USERNAME, ERCOT_PASSWORD, ERCOT_SUBSCRIPTION_KEY
                        ERCOT's Public API (Texas grid): actual load by weather zone and outage capacity. An ID token from
                        ERCOT's login service lasts an hour; at most 30 requests a minute.
@@ -65,8 +66,11 @@ def eia(st):
             last = max(d)
             wk = (dt.datetime.strptime(last, "%Y-%m-%dT%H") - dt.timedelta(days=7)).strftime("%Y-%m-%dT%H")
             day = sorted(d)[-24:]
-            out[name] = {"hour_utc": last, "demand_mw": round(d[last]), "forecast_mw": round(f[last]) if last in f else None,
-                         "vs_forecast_pct": round((d[last] / f[last] - 1) * 100, 1) if f.get(last) else None,
+            copies = sum(1 for h in day if h in f and f[h] == d[h])  # some hours EIA's "forecast" is just the actual again
+            fc_ok = last in f and f[last] != d[last] and copies < 12
+            out[name] = {"hour_utc": last, "demand_mw": round(d[last]), "forecast_mw": round(f[last]) if fc_ok else None,
+                         "vs_forecast_pct": round((d[last] / f[last] - 1) * 100, 1) if fc_ok and f.get(last) else None,
+                         "forecast_copies_actual_hours": copies,
                          "vs_week_ago_pct": round((d[last] / d[wk] - 1) * 100, 1) if d.get(wk) else None,
                          "peak_24h_mw": round(max(d[h] for h in day)),
                          "nuclear_mw": round(n[max(n)]) if n else None}
@@ -84,6 +88,224 @@ def eia(st):
     except Exception as e:
         _health(st, "EIA", False, f"{type(e).__name__}: {e}")
         return None
+
+
+# ------------------------------------------------------------------ EIA official energy prices (public)
+# Faudel, Nov 30 2026: "switch gas and oil to EIA's official prices". Daily prices from EIA's API (same key, public data).
+# The macro events (price_events.py) use the NYMEX front months, as before with Yahoo's NG=F/CL=F, but without their
+# expiry jumps: on the first trading day of a new front month the move is measured against that contract's own price the
+# day before (contract 2). EIA posts these daily prices about once a week, so the last few days are filled from the
+# other source until EIA catches up.
+EIA_PRICES = {
+    "RNGWHHD": ("natural-gas/pri/fut", "Henry Hub natural gas spot", "$/MMBtu"),
+    "RNGC1": ("natural-gas/pri/fut", "NYMEX natural gas futures, front month", "$/MMBtu"),
+    "RNGC2": ("natural-gas/pri/fut", "NYMEX natural gas futures, second month", "$/MMBtu"),
+    "RWTC": ("petroleum/pri/spt", "WTI crude oil spot (Cushing)", "$/barrel"),
+    "RBRTE": ("petroleum/pri/spt", "Brent crude oil spot", "$/barrel"),
+    "RCLC1": ("petroleum/pri/fut", "NYMEX WTI crude futures, front month", "$/barrel"),
+    "RCLC2": ("petroleum/pri/fut", "NYMEX WTI crude futures, second month", "$/barrel"),
+}
+EVENT_SERIES = {"gas": ("RNGC1", "RNGC2", "ng"), "oil": ("RCLC1", "RCLC2", "cl")}
+PRICES_SUMMARY = os.path.join(ROOT, "memory", "intel", "energy_prices.json")
+_PR = {}
+
+
+def _prices_path():
+    if "p" not in _PR:
+        import bigdata
+        _PR["p"] = bigdata.path("eia", "prices.json")  # the full daily history (VM disk; public data, just big)
+    return _PR["p"]
+
+
+def _eia_daily(route, series, start, offset=0):
+    q = [("api_key", os.environ.get("EIA_API_KEY")), ("frequency", "daily"), ("data[0]", "value"), ("facets[series][]", series),
+         ("sort[0][column]", "period"), ("sort[0][direction]", "asc"), ("start", start), ("offset", offset), ("length", 5000)]
+    raw = ratekeeper.fetch(f"https://api.eia.gov/v2/{route}/data/?" + urllib.parse.urlencode(q), UA, timeout=40)
+    resp = json.loads(raw).get("response") or {}
+    return resp.get("data") or [], int(resp.get("total") or 0)
+
+
+def prices_history():
+    try:
+        return json.load(open(_prices_path())).get("series") or {}
+    except Exception:
+        return {}
+
+
+def series(sid):
+    """One EIA daily price series as a pandas Series (date index), or None."""
+    h = prices_history().get(sid)
+    if not h:
+        return None
+    import pandas as pd
+    s = pd.Series({pd.Timestamp(d): v for d, v in h.items()}).sort_index()
+    return s[~s.index.duplicated()]
+
+
+def _exchange_holidays(year):
+    """US exchange holidays (for the days after EIA's last published day, whose trading calendar isn't in the data yet)."""
+    def obs(d):
+        return d - dt.timedelta(days=1) if d.weekday() == 5 else d + dt.timedelta(days=1) if d.weekday() == 6 else d
+
+    def nth(month, weekday, n):  # n-th weekday of the month (n=-1: the last one)
+        if n > 0:
+            d = dt.date(year, month, 1)
+            d += dt.timedelta(days=(weekday - d.weekday()) % 7)
+            return d + dt.timedelta(weeks=n - 1)
+        d = dt.date(year, month + 1, 1) - dt.timedelta(days=1)
+        return d - dt.timedelta(days=(d.weekday() - weekday) % 7)
+    a, b, c = year % 19, year // 100, year % 100  # Easter (Gregorian), for Good Friday
+    d_, e = divmod(b, 4)
+    f = (b + 8) // 25
+    g = (b - f + 1) // 3
+    h = (19 * a + b - d_ - g + 15) % 30
+    i, k = divmod(c, 4)
+    l_ = (32 + 2 * e + 2 * i - h - k) % 7
+    m = (a + 11 * h + 22 * l_) // 451
+    month, day = divmod(h + l_ - 7 * m + 114, 31)
+    easter = dt.date(year, month, day + 1)
+    out = {nth(1, 0, 3), nth(2, 0, 3), easter - dt.timedelta(days=2), nth(5, 0, -1), obs(dt.date(year, 7, 4)), nth(9, 0, 1),
+           nth(11, 3, 4), obs(dt.date(year, 12, 25))}
+    ny = dt.date(year, 1, 1)
+    if ny.weekday() != 5:
+        out.add(obs(ny))
+    if year >= 2022:
+        out.add(obs(dt.date(year, 6, 19)))
+    return out
+
+
+def _calendar(idx, days_ahead=70):
+    """The series' own trading days, plus the expected ones after its last day (weekdays that aren't holidays)."""
+    import pandas as pd
+    last = idx[-1].date()
+    hol = _exchange_holidays(last.year) | _exchange_holidays(last.year + 1)
+    future = [pd.Timestamp(last + dt.timedelta(days=i)) for i in range(1, days_ahead)
+              if (last + dt.timedelta(days=i)).weekday() < 5 and (last + dt.timedelta(days=i)) not in hol]
+    return idx.append(pd.DatetimeIndex(future))
+
+
+def front_month_returns(c1, c2, rule):
+    """Daily % change of a NYMEX front month without the expiry jumps. Expiry days come from the series' own trading
+    days (so exchange holidays are handled; after its last day, the expected calendar): natural gas ("ng") expires 3
+    trading days before the delivery month; WTI ("cl") 3 trading days before the 25th of the month before delivery, or 4
+    if the 25th isn't a trading day. On the first trading day after an expiry the new front month is compared with its
+    own price the day before (contract 2). Returns (returns, roll days). No % move from or to a price at or below zero
+    (WTI, Apr 20 2020)."""
+    import pandas as pd
+    idx = c1.index
+    prev = c1.shift(1)
+    ret = c1 / prev - 1
+    ret[(c1 <= 0) | (prev <= 0)] = float("nan")
+    rolls = []
+    if len(idx) < 3:
+        return ret, rolls
+    cal = _calendar(idx)
+    for first in pd.date_range(idx[0].replace(day=1), idx[-1] + pd.offsets.MonthBegin(1), freq="MS"):
+        if rule == "ng":
+            before = cal[cal < first]
+            if len(before) < 3:
+                continue
+            exp = before[-3]
+        else:
+            d25 = (first - pd.offsets.MonthBegin(1)) + pd.Timedelta(days=24)
+            before = cal[cal < d25]
+            n = 3 if d25 in cal else 4
+            if len(before) < n:
+                continue
+            exp = before[-n]
+        after = idx[idx > exp]
+        if exp not in idx or len(after) == 0:  # the expiry is after EIA's last day: nothing to adjust yet
+            continue
+        roll = after[0]
+        rolls.append(roll)
+        old = c2.get(exp)
+        ret[roll] = (c1[roll] / old - 1) if old is not None and old > 0 and c1[roll] > 0 else float("nan")
+    return ret, rolls
+
+
+def eia_prices(st, every_hours=6, force=False):
+    """Every 6 hours: new days for each series (the first run reads the whole history, 5,000 days a request)."""
+    if not os.environ.get("EIA_API_KEY"):
+        return None
+    if not force and time.time() - st.get("eia_prices_at", 0) < every_hours * 3600:
+        return None
+    st["eia_prices_at"] = time.time()
+    try:
+        doc = json.load(open(_prices_path()))
+    except Exception:
+        doc = {"series": {}}
+    got, errors = {}, []
+    for sid, (route, name, unit) in EIA_PRICES.items():
+        have = doc["series"].get(sid) or {}
+        start = str(dt.date.fromisoformat(max(have)) - dt.timedelta(days=21)) if have else "1986-01-01"
+        offset, n = 0, 0
+        try:
+            while True:
+                rows, total = _eia_daily(route, sid, start, offset)
+                for r in rows:
+                    try:
+                        have[str(r["period"])[:10]] = float(r["value"])
+                    except (TypeError, ValueError, KeyError):
+                        pass
+                offset += len(rows)
+                n += len(rows)
+                if not rows or offset >= total or offset > 60000:
+                    break
+        except Exception as e:
+            errors.append(f"{sid}: {type(e).__name__} {str(e)[:100]}")
+        if have:
+            doc["series"][sid] = have
+        got[sid] = n
+    doc["updated"] = dt.datetime.now().strftime("%Y-%m-%d %H:%M")
+    doc["source"] = "EIA API v2 (public U.S. government data): " + ", ".join(f"{k} {v[1]}" for k, v in EIA_PRICES.items())
+    json.dump(doc, open(_prices_path() + ".tmp", "w"), separators=(",", ":"))
+    os.replace(_prices_path() + ".tmp", _prices_path())
+    summ = prices_summary(doc["series"])
+    os.makedirs(os.path.dirname(PRICES_SUMMARY), exist_ok=True)
+    json.dump(summ, open(PRICES_SUMMARY, "w"), indent=1)
+    ok = all(doc["series"].get(c1) and doc["series"].get(c2) for c1, c2, _ in EVENT_SERIES.values())
+    _health(st, "EIA prices", ok, "; ".join(errors) if errors else ("" if ok else "no rows for gas or oil"), sum(got.values()))
+    return {"rows": got, "errors": errors, "ok": ok, "latest": {k: v.get("date") for k, v in summ.get("series", {}).items()}}
+
+
+def prices_summary(hist=None):
+    """The latest official price of each series, with its change over a day, a week and a year (for the team)."""
+    hist = hist if hist is not None else prices_history()
+    out = {}
+    for sid, (route, name, unit) in EIA_PRICES.items():
+        h = hist.get(sid) or {}
+        if not h:
+            continue
+        days = sorted(h)
+        last = days[-1]
+
+        def back(n):
+            target = str(dt.date.fromisoformat(last) - dt.timedelta(days=n))
+            prior = [d for d in days if d <= target]
+            return h[prior[-1]] if prior else None
+        prev = h[days[-2]] if len(days) > 1 else None
+        wk, yr = back(7), back(365)
+        out[sid] = {"name": name, "unit": unit, "date": last, "price": h[last],
+                    "day_pct": round((h[last] / prev - 1) * 100, 1) if prev and prev > 0 and h[last] > 0 else None,
+                    "week_pct": round((h[last] / wk - 1) * 100, 1) if wk and wk > 0 and h[last] > 0 else None,
+                    "year_pct": round((h[last] / yr - 1) * 100, 1) if yr and yr > 0 and h[last] > 0 else None}
+    return {"series": out, "at": dt.datetime.now().strftime("%Y-%m-%d %H:%M"),
+            "note": "EIA's official daily prices (public). EIA posts them about once a week, so the latest day can be several days old."}
+
+
+def prices_context():
+    """For the agents: gas and oil at EIA's latest official prices."""
+    try:
+        s = json.load(open(PRICES_SUMMARY)).get("series") or {}
+    except Exception:
+        return None
+    out = {}
+    for sid in ("RNGWHHD", "RNGC1", "RWTC", "RBRTE"):
+        x = s.get(sid)
+        if x:
+            out[x["name"]] = (f"{x['price']:,.2f} {x['unit']} on {x['date']}" + (f", {x['week_pct']:+.1f}% on the week" if x.get("week_pct") is not None else "")
+                              + (f", {x['year_pct']:+.1f}% on the year" if x.get("year_pct") is not None else ""))
+    return (out | {"source": "EIA official daily prices (posted about weekly)"}) if out else None
 
 
 # ------------------------------------------------------------------ ERCOT public API
@@ -202,6 +424,7 @@ def grid(st, cfg):
     """Hourly: EIA, ERCOT and (if allowed) PJM. The keys that are still missing are listed for the page."""
     st["keyed_missing"] = missing()
     eia(st)
+    eia_prices(st)
     ercot(st)
     pjm(st, cfg)
     try:
