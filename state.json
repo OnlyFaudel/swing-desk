@@ -12735,17 +12735,17 @@
  },
  "spend": {
   "day": "2026-11-30",
-  "day_usd": 0.1479,
+  "day_usd": 0.14927,
   "month": "2026-11",
-  "month_usd": 3.37353,
-  "total_usd": 3.37353,
+  "month_usd": 3.3749,
+  "total_usd": 3.3749,
   "by_role": {
    "macro": 0.29123,
    "whale": 0.04902,
    "crowd": 0.03314,
    "level": 0.4182,
    "scout": 0.33993,
-   "review": 0.23821,
+   "review": 0.23958,
    "auditor": 0.04723,
    "strategist": 0.18937,
    "pm": 0.48651,
@@ -12800,8 +12800,8 @@
      0
     ],
     "review": [
-     0.00154,
-     1,
+     0.00291,
+     2,
      0
     ],
     "investigator": [
@@ -13069,23 +13069,23 @@
  ],
  "broker": "alpaca-paper",
  "last_prices": {
-  "CCJ": 64.79,
+  "CCJ": 64.75,
   "NXE": 7.39,
-  "UEC": 6.08,
+  "UEC": 6.09,
   "DNN": 1.96,
-  "UUUU": 5.8,
-  "LEU": 86.63,
-  "BWXT": 119.21,
-  "CEG": 237.6,
-  "VST": 126.65,
-  "TLN": 371.37,
-  "AMD": 433.01,
-  "SMR": 3.63,
-  "NNE": 10.0,
-  "SPY": 732.2,
+  "UUUU": 5.78,
+  "LEU": 86.15,
+  "BWXT": 119.0,
+  "CEG": 237.85,
+  "VST": 126.56,
+  "TLN": 374.74,
+  "AMD": 433.22,
+  "SMR": 3.62,
+  "NNE": 10.03,
+  "SPY": 732.88,
   "SGOV": 100.71
  },
- "last_cycle": "2026-11-30 09:47 ET",
+ "last_cycle": "2026-11-30 09:48 ET",
  "ops": {
   "rejects": [
    1795639259.8065941,
@@ -13148,10 +13148,10 @@
   ]
  },
  "brakes": {
-  "equity": 1053.2,
-  "day_pct": 1.18,
-  "week_pct": 1.18,
-  "drawdown_pct": -0.11,
+  "equity": 1053.44,
+  "day_pct": 1.2,
+  "week_pct": 1.2,
+  "drawdown_pct": -0.09,
   "no_new_today": false,
   "no_new_week": false,
   "risk_mult": 1.0,
@@ -17841,6 +17841,10 @@
   [
    "2026-11-30 09:47",
    1053.2
+  ],
+  [
+   "2026-11-30 09:48",
+   1053.44
   ]
  ],
  "nowcast": {
@@ -62625,7 +62629,7 @@
     0.8541
    ]
   },
-  "time": "2026-11-30 09:47"
+  "time": "2026-11-30 09:48"
  },
  "gap_flags": {},
  "inbox_seen": [
@@ -62870,14 +62874,13 @@
   "3a571a82c67be4c1",
   "9afe81cd949bbe69",
   "840ab3f827d860d2",
-  "4045069ffe34905f",
   "1e9ac2ee38a1003f",
   "4347786eda1336c0",
   "0b72ff8258c89cb0",
-  "1fe9b8a9e95575d8",
-  "c7de49c3980c6cbf",
   "e816eb5c132a8209",
   "64586fb72f88087f",
+  "1fe9b8a9e95575d8",
+  "c7de49c3980c6cbf",
   "21888157b537cd9b",
   "9011e4e40713d5b3",
   "7857a65b500ce148",
@@ -62920,6 +62923,7 @@
   "82e06a4ced981af5",
   "3e8dd4ce58da4a9b",
   "bbef828d764dbb47",
+  "bb70a1f088013762",
   "d1148d05210e97b6",
   "6e7dff52f6fd70fc",
   "f52de1cf7b8b9c06",
@@ -63599,7 +63603,7 @@
   "d6fca5435e577b9f",
   "48a608e975b439d8",
   "90a40619b0fcc5bb",
-  "bb70a1f088013762",
+  "4045069ffe34905f",
   "e5f9fd595f7d0f1e"
  ],
  "news_slow_at": 1796050045.9981282,
@@ -74979,6 +74983,27 @@
    ],
    "practice": false,
    "end": "09:47"
+  },
+  {
+   "id": "20261130094835773115",
+   "title": "Instant review: TLN ran +5.4% after we sold",
+   "tickers": [
+    "TLN"
+   ],
+   "kind": "postmortem",
+   "start": "2026-11-30 09:48",
+   "msgs": [
+    {
+     "t": "09:48",
+     "who": "review",
+     "to": "risk",
+     "text": "TLN sold for a small gain (+0.33%) after two sessions on the Thanksgiving run-up setup. The outcome was fine, but the entry skipped the basket-below-10-day-average gate that our own lessons say every calendar and buy rule must pass first. The decision was wrong even though the trade made money, so this is a rule-compliance failure, not bad luck.",
+     "outcome": false,
+     "notes": "lesson: A seasonal or buy setup that skips the basket-below-10-day-average gate is a bad trade even when it wins; run the gate before the setup, every time.\nbad luck or bad rule: decision\nfix: Hard-code the basket-below-10-day-average check as a precondition for every entry rule, including calendar rules, and backtest the Thanksgiving/seasonal setup with that gate on to see whether it survives at all.\nwhy: The trade's own record shows the gate was skipped (flagged: true, setup thanksgiving), and the desk's archive finds no seasonal edge worth overriding a gate for. A +0.33% gain over two sessions is noise, not evidence the setup works.\nfiles read: TLN Snapshot, desk_lessons_from_our_mistakes"
+    }
+   ],
+   "practice": false,
+   "end": "09:48"
   }
  ],
  "feed": [
@@ -85231,6 +85256,21 @@
     "sub": "Live price alert. The team is checking the news."
    },
    "thread": null
+  },
+  {
+   "t": "2026-11-30 09:48",
+   "who": "review",
+   "kind": "learn",
+   "title": null,
+   "text": "TLN sold for a small gain (+0.33%) after two sessions on the Thanksgiving run-up setup. The outcome was fine, but the entry skipped the basket-below-10-day-average gate that our own lessons say every calendar and buy rule must pass first. The decision was wrong even though the trade made money, so this is a rule-compliance failure, not bad luck.\n\nLesson: A seasonal or buy setup that skips the basket-below-10-day-average gate is a bad trade even when it wins; run the gate before the setup, every time.\nFix to test Saturday: Hard-code the basket-below-10-day-average check as a precondition for every entry rule, including calendar rules, and backtest the Thanksgiving/seasonal setup with that gate on to see whether it survives at all.",
+   "tickers": [
+    "TLN"
+   ],
+   "art": {
+    "big": "TLN ran +5.4% after we sold",
+    "sub": "Instant review: the team learns from it right away"
+   },
+   "thread": null
   }
  ],
  "feed_people": {
@@ -86453,7 +86493,7 @@
   ]
  },
  "intel_view": {
-  "updated": "2026-11-30 09:47",
+  "updated": "2026-11-30 09:48",
   "total": 1496,
   "week": 692,
   "places": {
@@ -87191,9 +87231,9 @@
   "c10f62c3161fa59d",
   "c411fb64ad470aeb",
   "2ac262d1779b4fad",
+  "85de31670d4daf9d",
   "53627f4c0e7162ee",
   "7baea97af7cc8870",
-  "85de31670d4daf9d",
   "21f82ecada6221ca",
   "971d34934a9a192f",
   "9fc86e3effd7da3b",
@@ -87235,8 +87275,8 @@
   "ecc9cf8f7327ef77",
   "06c0ff00fa161dd2",
   "b7a85779670ce939",
-  "43b41ce2f49469b8",
   "26e6a63b15912db5",
+  "43b41ce2f49469b8",
   "0ad3ea7bae8b611c",
   "e439cb516547e99c",
   "a23df2d3730c8d3b",
@@ -89655,6 +89695,10 @@
   {
    "q": "Instant review fix (wrong_calls): Test on 2008-2026 history whether down calls on single nuclear names that fire while the basket is rising underperform the group's own bounce; if they do, require basket-trend agreement before any single-name down call is logged.",
    "date": "2026-11-30"
+  },
+  {
+   "q": "Instant review fix (sold_too_early): Hard-code the basket-below-10-day-average check as a precondition for every entry rule, including calendar rules, and backtest the Thanksgiving/seasonal setup with that gate on to see whether it survives at all.",
+   "date": "2026-11-30"
   }
  ],
  "research_candidates": [
@@ -90001,7 +90045,7 @@
    "built": "2026-11-30 09:24"
   }
  ],
- "heartbeat": "2026-11-30 09:47",
+ "heartbeat": "2026-11-30 09:48",
  "boss_watch": {
   "BWXT": "2026-12-01",
   "TLN": "2026-12-01",
@@ -90009,7 +90053,7 @@
   "LEU": "2026-12-07",
   "VST": "2026-12-07"
  },
- "_pushed_feed": 798,
+ "_pushed_feed": 805,
  "people_view": {
   "CCJ": {
    "ceo": "Mr. Timothy S. Gitzel",
@@ -90240,11 +90284,11 @@
   ]
  },
  "boss_watch_px": {
-  "BWXT": 119.21,
-  "TLN": 371.37,
-  "CEG": 237.6,
-  "LEU": 86.63,
-  "VST": 126.65
+  "BWXT": 119.0,
+  "TLN": 374.74,
+  "CEG": 237.855,
+  "LEU": 86.15,
+  "VST": 126.56
  },
  "notes_audit": {
   "scout": {
@@ -90743,14 +90787,14 @@
    "since": "2026-11-23"
   },
   "review": {
-   "asked": 11,
-   "used": 9,
+   "asked": 12,
+   "used": 10,
    "notes": {
     "CEG Leadership and insiders": 1,
     "TLN Leadership and insiders": 1,
     "CEG Deals and contracts": 1,
     "CEG Snapshot": 2,
-    "TLN Snapshot": 1,
+    "TLN Snapshot": 2,
     "UUUU Snapshot": 4,
     "UUUU Leadership and insiders": 1,
     "UUUU Deals and contracts": 1,
@@ -90766,7 +90810,8 @@
     "SECTOR Uranium market": 1,
     "LEU Ownership and analysts": 1,
     "UEC Deals and contracts": 1,
-    "UEC Discoveries": 1
+    "UEC Discoveries": 1,
+    "desk_lessons_from_our_mistakes": 1
    },
    "since": "2026-11-23"
   },
@@ -91057,7 +91102,7 @@
    ],
    [
     "2026-11-30",
-    64.79
+    64.75
    ]
   ],
   "NXE": [
@@ -91301,7 +91346,7 @@
    ],
    [
     "2026-11-30",
-    6.08
+    6.09
    ]
   ],
   "DNN": [
@@ -91545,7 +91590,7 @@
    ],
    [
     "2026-11-30",
-    5.8
+    5.78
    ]
   ],
   "LEU": [
@@ -91667,7 +91712,7 @@
    ],
    [
     "2026-11-30",
-    86.63
+    86.15
    ]
   ],
   "BWXT": [
@@ -91789,7 +91834,7 @@
    ],
    [
     "2026-11-30",
-    119.21
+    119.0
    ]
   ],
   "CEG": [
@@ -91911,7 +91956,7 @@
    ],
    [
     "2026-11-30",
-    237.6
+    237.85
    ]
   ],
   "VST": [
@@ -92033,7 +92078,7 @@
    ],
    [
     "2026-11-30",
-    126.65
+    126.56
    ]
   ],
   "TLN": [
@@ -92155,7 +92200,7 @@
    ],
    [
     "2026-11-30",
-    371.37
+    374.74
    ]
   ],
   "AMD": [
@@ -92277,7 +92322,7 @@
    ],
    [
     "2026-11-30",
-    433.01
+    433.22
    ]
   ],
   "SMR": [
@@ -92399,7 +92444,7 @@
    ],
    [
     "2026-11-30",
-    3.63
+    3.62
    ]
   ],
   "NNE": [
@@ -92521,7 +92566,7 @@
    ],
    [
     "2026-11-30",
-    10.0
+    10.03
    ]
   ]
  },
@@ -94667,7 +94712,8 @@
    "date": "2026-11-27",
    "pnl": 0.33,
    "why_out": "Thanksgiving run-up trade: held 2 sessions",
-   "setup": "thanksgiving"
+   "setup": "thanksgiving",
+   "flagged": true
   },
   {
    "ticker": "VST",
@@ -98822,6 +98868,14 @@
    "lesson": "When the whole nuclear basket is moving together, a single-stock down call is really a call against the basket; check the basket trend first and do not treat a group bounce as stock-specific weakness.",
    "cause": "decision",
    "fix": "Test on 2008-2026 history whether down calls on single nuclear names that fire while the basket is rising underperform the group's own bounce; if they do, require basket-trend agreement before any single-name down call is logged."
+  },
+  {
+   "date": "2026-11-30",
+   "kind": "sold_too_early",
+   "title": "TLN ran +5.4% after we sold",
+   "lesson": "A seasonal or buy setup that skips the basket-below-10-day-average gate is a bad trade even when it wins; run the gate before the setup, every time.",
+   "cause": "decision",
+   "fix": "Hard-code the basket-below-10-day-average check as a precondition for every entry rule, including calendar rules, and backtest the Thanksgiving/seasonal setup with that gate on to see whether it survives at all."
   }
  ],
  "shadow": [
@@ -99220,7 +99274,7 @@
  },
  "watchdog": {},
  "watchdog_since": "2026-11-23 16:09",
- "watchdog_last": "2026-11-30 09:47",
+ "watchdog_last": "2026-11-30 09:48",
  "earnings_read": [
   "0001193125-26-439858",
   "0001062993-26-005762",
@@ -102542,29 +102596,29 @@
  "news_pending": [],
  "egress": {
   "month": "2026-11",
-  "bytes": 128520385,
-  "last_tx": 680584194,
+  "bytes": 128690752,
+  "last_tx": 680754561,
   "since": "2026-11-29 18:35",
   "parts": {
    "_month": "2026-11",
    "_start_bytes": 9996154,
    "_since": "2026-11-29 19:08",
    "fetch": [
-    27158040,
-    36851
+    27182056,
+    36886
    ],
    "fetch_new_connections": [
     0,
     375
    ],
-   "_other_bytes": 87120152,
+   "_other_bytes": 87220881,
    "git": [
-    870006,
-    31
+    885624,
+    32
    ],
    "ai": [
-    3376033,
-    124
+    3406037,
+    125
    ]
   }
  },
