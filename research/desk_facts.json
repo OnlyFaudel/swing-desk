@@ -1654,6 +1654,29 @@
    ],
    "expires": "2027-03-31",
    "source": "run.py earnings_pop_check (read 2026-11-30); memory/earnings_dates.json announced dates; https://www.sec.gov/Archives/edgar/data/0001692819/000169281926000023/vistra-20260930xearningsre.htm ; https://finviz.com/news/418966/vistra-beats-on-a-record-ebitda-quarter-and-sets-2027-guidance-but-texas-policy-risk-now-drives-the-stock ; https://www.rttnews.com/3706729/cameco-stock-falls-10-after-lower-9-month-profit.aspx ; yfinance daily closes"
+  },
+  {
+   "topic": "Red team's cap on the sharp-drop cluster (AMD+SMR+NNE at ~25% of the account) and no adding/holding through earnings days: whole-account test (Night Shift round 88, 2026-11-30)",
+   "answer": "Why it came up: on Nov 24 the sharp-drop rule bought AMD, SMR and NNE (~$101 each, ~31% of a ~$1,040 account together, exits Dec 9), and NNE holds its fiscal Q4 business-update webcast today, Nov 30 (company release Nov 11). Test: research/round88_sharp_cluster_cap.py = the round64 whole-account simulator unchanged (live settings WIDE=1 RES=0.1 SLOTSWAP=sharp GMIN=0.06, panic x0.75, parking, 10% cash, 0.2% costs, 2008-2026 daily Yahoo data, fresh download) plus switches. Baseline: 25.3%/yr (2008-18 16.6%, 2019-26 38.4%), worst drop -40.0%, worst 10-day loss -22.3%; sub-periods 12.2/19.6/37.5/39.9. (1) Cap on ALL open sharp-drop money (new buys shrunk to fit): 20% 23.9%/yr (16.8/34.4), worst -41.4%; 25% 24.3%/yr (17.0/35.2), worst -39.6%, worst 10-day -24.7%, binds 284 times; 30% 24.5%/yr, worst -38.9%; 35% 25.6%/yr, worst -40.9%. Skip instead of shrink at 25%: 24.5%/yr, worst -41.3%. So a 25% cap costs ~1 pt/yr (all of it in 2019-26: -3.2 pts/yr, 23-26 35.4 vs 39.9) and moves the worst drop by 0.4 pts; the worst 10-day loss gets WORSE. The account's deep drops come from panic lots and SSO parking in broad crashes, not from three sharp-drop lots. Independent check without the slot swap: cap 0 26.1%/yr worst -38.1% vs cap 25% 24.6%/yr worst -38.5% (same answer; also re-confirms the Nov 29 fact that the swap itself costs ~0.8 pts/yr). (2) Cap only across the speculative/AI cluster (OKLO SMR NNE LTBR ASPI NVDA AMD AVGO TSM MU) at 25% or 20%: binds 12-24 times in 18 years, 25.2%/yr, worst -40.0% = no effect either way (these names only listed recently or rarely drop together into three slots). (3) Earnings (Yahoo dates for 199 names, after-noon releases count from the next session): sharp trades whose planned 10-session hold contains an earnings reaction earn -0.7% a trade 2008-18 (n 42, t -0.4) but +5.5% 2019-26 (n 38, t +2.5) vs +0.9%/+1.3% without; speculative names with earnings in the hold: n 2 and n 7, too few to say anything. Skip sharp buys with earnings in the hold: 24.3%/yr (18.2/33.3), worst -43.3%; sell before the earnings session: 24.8%/yr, worst -41.4%; skip drops made by earnings: 23.7%/yr, worst -46.4%; the same three on speculative names only: 25.0-25.4%/yr, worst -40.0 to -41.3% (11-41 trades affected). No earnings variant lowers the worst drop; the all-names ones split the eras (help 2008-18, cost 2019-26). Adding to open sharp lots is already off (sharp_drop.add.enabled false since Nov 29), so 'never add to NNE on earnings days' is already true. 16 account runs + 12 per-trade splits tried. Caveat: Yahoo earnings dates can be a few days off (round87: Vistra 3 days late). Live sizing note: 3 sharp lots at 10% = 30% is normal for this rule (max 45% with deep-drop 15% lots); the red team's own scenario table puts today's three lots at -6.1% of the account in a DeepSeek-style day.",
+   "verdict": "Rejected: a 25% cap on combined sharp-drop money costs ~1 pt/yr (all in 2019-26) and barely moves the worst drop (-39.6% vs -40.0%); a cluster-only cap never binds and no earnings-day rule lowers drawdown, so keep the three lots at normal size and hold NNE through today's update under the live exits.",
+   "status": "rejected",
+   "tickers": [
+    "AMD",
+    "SMR",
+    "NNE",
+    "OKLO",
+    "LTBR",
+    "ASPI"
+   ],
+   "roles": [
+    "pm",
+    "risk",
+    "strategist",
+    "researcher",
+    "questioner"
+   ],
+   "answers_question": "Red team protection idea: Test on history a rule that caps combined AMD+SMR+NNE at about 25% of the account and never adds to NNE on earnings days. See whether the drawdown falls much while the rebound-rule returns stay about the same. We shouldn't block the bets outright; at this size the loss is acceptable.",
+   "source": "research/round88_sharp_cluster_cap.py; research/round64_darwin_sweep.py; state.json red_team (2026-11-29); memory/earnings_dates.json (NNE announced 2026-11-30); https://finviz.com/news/420988/nano-nuclear-to-hold-fourth-quarter-business-update-webcast-on-november-30-2026"
   }
  ],
  "format": "Each fact: topic, answer (full evidence), verdict (one line), status (live | practice | rejected | context | event | ops), tickers, roles, optional expires (YYYY-MM-DD). factbook.py sends each agent the full answer only for the few facts relevant to what it is looking at, one line for the rest, and the rejected ideas as a do-not-propose list."
