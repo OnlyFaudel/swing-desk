@@ -82,26 +82,27 @@ def _macro_etf(tickers, start):
     return out
 
 
-EIA_EVENTS = {"gas": ("natural gas", 0.05, "NYMEX gas front month"), "oil": ("oil", 0.04, "NYMEX WTI front month")}
+EIA_EVENTS = {"gas": ("natural gas", 0.05, "Henry Hub spot"), "oil": ("oil", 0.04, "WTI spot")}
 
 
 def _eia_events(tickers, start):
     """Gas and oil from EIA's official daily prices (keyed.py; Faudel, Nov 30 2026: "switch gas and oil to EIA's official
-    prices"): the NYMEX front months, as before, without their expiry jumps; same event names and sizes. Returns (events,
-    last EIA day per key), or (None, {}) while the EIA history isn't there."""
+    prices"): Henry Hub and WTI spot (EIA's NYMEX futures series stop in April 2024), same event names and sizes. Returns
+    (events, last EIA day per key), or (None, {}) while the EIA history isn't there."""
     try:
         import keyed
     except Exception:
         return None, {}
     out, last = [], {}
     for key, (name, thr, label) in EIA_EVENTS.items():
-        c1id, c2id, rule = keyed.EVENT_SERIES[key]
-        c1, c2 = keyed.series(c1id), keyed.series(c2id)
-        if c1 is None or c2 is None or len(c1) < 500:
+        s = keyed.series(keyed.EVENT_SERIES[key])
+        if s is None or len(s) < 500:
             return None, {}
-        ch, _ = keyed.front_month_returns(c1, c2, rule)
+        prev = s.shift(1)
+        ch = s / prev - 1
+        ch[(s <= 0) | (prev <= 0)] = float("nan")  # WTI traded below zero on Apr 20, 2020: no % move from or to a negative price
         ch = ch[ch.index >= max(start, "2006-01-01")]
-        last[key] = str(c1.index[-1].date())
+        last[key] = str(s.index[-1].date())
         for way, m in (("up", ch >= thr), ("down", ch <= -thr)):
             for d in m.index[m.fillna(False).values]:
                 if str(d.date()) < "2007-01-01":

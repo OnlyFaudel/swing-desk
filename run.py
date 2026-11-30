@@ -2777,8 +2777,8 @@ def eia_switch(st, now):
                          & {(e["date"], e["type"]) for e in new if e["type"].startswith(f"macro_{k}_")})
     pc = keyed.prices_context() or {}
     lat = "; ".join(f"{k} {v}" for k, v in pc.items() if k != "source" and ("Henry Hub" in k or "WTI crude oil spot" in k))
-    feed.post("macro", "Gas and oil now come from EIA's official daily prices (the NYMEX front months, without the jumps on "
-              f"contract expiry days). Rebuilt the macro event history: {count(new, 'gas', 'EIA (official)')} big gas days and "
+    feed.post("macro", "Gas and oil now come from EIA's official daily prices: Henry Hub and WTI spot (EIA's NYMEX futures "
+              f"series stop in April 2024). Rebuilt the macro event history: {count(new, 'gas', 'EIA (official)')} big gas days and "
               f"{count(new, 'oil', 'EIA (official)')} big oil days since 2007 from EIA (Yahoo's futures had {count(old, 'gas')} and "
               f"{count(old, 'oil')}; {same('gas')} and {same('oil')} are the same days). EIA posts these prices about once a week, "
               "so the days it hasn't posted yet come from UNG and USO on Alpaca until it catches up." + (f" Latest: {lat}." if lat else ""),
