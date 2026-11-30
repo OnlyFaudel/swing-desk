@@ -59,3 +59,24 @@ predictions.
 ```
 
 `inbox_test.md`: the bot-inbox test (see the queue item), ending with a line that starts `VERDICT:`.
+
+## Requests from chat sessions
+
+`requests.json`: research asks written by Faudel's chat sessions (never edited by the VM or the Hunter). The Hunter
+works them like queue items, by priority, and answers with `"for"`: the request id.
+
+`players.json`: one entry per player (fund, ETF, analyst firm or analyst, customer, regulator, sector insider):
+```json
+{"for": "req-players-verify", "name": "Sprott Physical Uranium Trust", "kind": "physical fund | ETF | hedge fund | manager |
+ analyst | customer | regulator | insider | reporter", "role": "public role in plain words", "tickers": ["CCJ"],
+ "makes_money_from": "...", "forced_moves": "what forces its hand, with dates if fixed",
+ "publishes": [{"where": "Substack", "url": "https://...", "rss": "https://.../feed"}],
+ "sources": ["https://..."], "confirmed": true, "note": "...", "found_at": "..."}
+```
+
+`calendar.json`: dated events that force players to act (ETF rebalances, index changes, 13F deadlines, conferences,
+auctions, agency meetings):
+`{"for": "req-etf-mechanics", "date": "2026-12-19", "what": "URNM index rebalance effective", "players": ["URNM"],
+"tickers": ["CCJ", "NXE"], "source": "https://...", "confirmed": true}`
+
+`x_test.md`, `reddit_test.md`: each ends with a line starting `VERDICT:`.

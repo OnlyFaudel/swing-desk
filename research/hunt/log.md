@@ -13,3 +13,14 @@ One entry per run, newest at the bottom: time, item id and kind, what was found 
 - Still open: re-test in about 2 weeks (around Dec 13) using the vault's `seen` times. That run should also read Canary Media's Nov issues if they become reachable.
 - Note for future runs: canarymedia.com and heatmap.news/am refused automated fetches (approval prompts). Skip them and use per-issue pages found by search.
 - Side note: at 19:05 `intel_health` showed about 50 Google-News-based local intel places as null/failed, and news.google.com had a recent HTTP 429. The 19:15 feed-verify check-in owns this.
+
+## 2026-11-29 20:16 ET: unanswered-0f6aeb3947 (unanswered, priority 4): LEU +17.5% on 2026-11-06
+
+- Picked it as the first priority-4 item; the inbox test (priority 5) was worked at 19:36 and is waiting for the VM to close it.
+- Answer: group move, no Centrus-specific news. Nov 4-5 was a post-midterm AI/data-center sell-off (S&P -4.4% on Nov 5). On Nov 6 at 06:30 ET Oklo put out Q3 results with a small beat and a forgings deal for 27 Aurora modules, and the AI sell-off stopped (AP, 09:37 ET). OKLO closed +22.7%, ASPI +20.6%, SMR +16.2% and NNE +15.3%. LEU regressed on that basket (beta 0.81) should have been about +15.3%, so +17.5% is only 0.7 sd above. Oklo is Centrus's lead HALEU customer, so the link is real.
+- LEU's own news came on other days: Q3 on Nov 4 at 16:30 (adjusted loss, plus a warning that the FY27 DOE budget has no HALEU-cascade funding), the insider lock-up ending Nov 9, a board seat on Nov 10, and the definitive Oklo HALEU contracts on Nov 12 (LEU fell 7.4% that day).
+- Wrote answers.json (cause_kind group_move, confidence medium) and map_additions.json (OKLO -> LEU, +).
+- Sources: https://finviz.com/news/418307/oklo-publishes-third-quarter-2026-financial-results-and-business-update, https://www.trefis.com/stock/oklo/articles2/623735/what-is-behind-the-move-in-oklo-stock/2026-11-07, https://spectrumnews1.com/wi/green-bay/business/2026/11/06/the-worldwide-sell-off-for-ai-stocks-halts, https://finviz.com/news/416081/centrus-reports-third-quarter-2026-results, https://www.webull.com/news/15910836134659072
+- For the Radar: when a move matches the move of its group basket within about 1 sd, call it group_move first and name the peer whose release came first (here OKLO at 06:30). The other Nov 4-6 spots (power names -9.2% on Nov 4, VST +10.6% on Nov 6) look like the same post-midterm data-center scare and rebound. Next run: unanswered-e22b152778 (Nov 4 power names), where the economies.com and StockWire pages already name the midterm data-center-moratorium fear.
+- Not checked: Benzinga's LEU call transcript (fetch failed), the Barchart page (empty), and ETF flow data (URA/URNM creations are not public intraday).
+- Still open: the other three spot moves and the radar drift-test question.

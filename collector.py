@@ -358,6 +358,27 @@ def _tags(text):
 
 
 # ------------------------------------------------------------------ one pass
+class _PagesState(dict):
+    """pages.py's memory of links already seen, kept in a VM-local file (gitignored)."""
+    PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), ".pages_seen.json")
+
+    def __init__(self):
+        super().__init__()
+        try:
+            self.update(json.load(open(self.PATH)))
+        except Exception:
+            pass
+
+    def save(self):
+        try:
+            json.dump(dict(self), open(self.PATH, "w"))
+        except Exception as e:
+            print("pages state", e)
+
+
+_PAGES_STATE = _PagesState()
+
+
 def collect(cfg, max_age_days=4):
     """Fetch every source once. Returns (raw items, source health)."""
     raw, health = [], {}
@@ -412,6 +433,14 @@ def collect(cfg, max_age_days=4):
         for a in arts:
             if _route(a["title"], cfg, []):
                 raw.append({"title": a["title"], "outlet": a["outlet"], "summary": "", "link": a["link"], "ts": a["ts"], "place": name, "base": []})
+    try:  # public pages with no feed (pages.py): ERCOT market notices first
+        import pages
+        pg_items, pg_health = pages.run(_PAGES_STATE)
+        health.update(pg_health)
+        raw += pg_items
+        _PAGES_STATE.save()
+    except Exception as e:
+        print("page watch", e)
     try:  # new federal court dockets naming our companies (CourtListener, once its free token is in)
         import keyed
         cl = keyed.courtlistener()
