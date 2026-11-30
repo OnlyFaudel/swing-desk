@@ -39,8 +39,8 @@
     "examples": []
    },
    "intraday_bars": {
-    "n": 1516,
-    "ok": 1209,
+    "n": 1592,
+    "ok": 1285,
     "errors": 0,
     "examples": [
      "BWXT: official has 0 of 142 bars",
@@ -58,8 +58,8 @@
     ]
    },
    "daily_bars": {
-    "n": 748,
-    "ok": 731,
+    "n": 760,
+    "ok": 743,
     "errors": 0,
     "examples": [
      "BTC-USD: latest close gap 1.44%, daily moves within 0.3 points (or 2 cents) 6% of 31",
@@ -142,5 +142,17 @@
    }
   }
  },
- "mode": "compare"
+ "mode": "compare",
+ "verdicts": {
+  "2026-11-30": {
+   "clean": false,
+   "why": [
+    "intraday_bars: only 1285/1592 agreed",
+    "last_price: too few comparisons (0)",
+    "options: only 16/48 agreed"
+   ],
+   "still_yahoo_calls": 94
+  }
+ },
+ "clean_streak": 0
 }
