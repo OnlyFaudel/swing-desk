@@ -502,60 +502,7 @@
    ]
   ],
   "peak": 1054.400551051144,
-  "unsettled": [
-   [
-    166.05989878465,
-    "2026-11-30"
-   ],
-   [
-    15.4842897,
-    "2026-11-30"
-   ],
-   [
-    15.42272965254,
-    "2026-11-30"
-   ],
-   [
-    14.673293070000001,
-    "2026-11-30"
-   ],
-   [
-    15.43365285,
-    "2026-11-30"
-   ],
-   [
-    15.410212895999999,
-    "2026-11-30"
-   ],
-   [
-    16.189374764,
-    "2026-11-30"
-   ],
-   [
-    16.6679688,
-    "2026-11-30"
-   ],
-   [
-    16.5431024,
-    "2026-11-30"
-   ],
-   [
-    15.904801100000002,
-    "2026-11-30"
-   ],
-   [
-    16.102410239999998,
-    "2026-11-30"
-   ],
-   [
-    158.93774491000002,
-    "2026-11-30"
-   ],
-   [
-    155.79933985647,
-    "2026-11-30"
-   ]
-  ],
+  "unsettled": [],
   "weeks": [
    {
     "week": "2026-W47",
@@ -698,7 +645,7 @@
   "realistic_costs": 1.07
  },
  "flags": {
-  "morning_done": "2026-11-27",
+  "morning_done": "2026-11-30",
   "pulsehold:2026-11-20": true,
   "review_done": "2026-11-27",
   "premarket:2026-11-20": true,
@@ -1013,7 +960,9 @@
   "questioner:2026-11-30:4": true,
   "players_luck_v1": true,
   "reactors:2026-11-30": true,
-  "plantrep:2026-11-30": true
+  "plantrep:2026-11-30": true,
+  "gapshadow:2026-11-30": true,
+  "team_ranked": "2026-11-30"
  },
  "benchmark": {
   "shares": {
@@ -6417,6 +6366,181 @@
    },
    "decision": "PAUSED",
    "reason": "level buys are paused while the basket is below its 10-day average (-1.7%)",
+   "evaluated": false
+  },
+  {
+   "date": "2026-11-30",
+   "ticker": "NXE",
+   "setup": "patient_level",
+   "zone": 7.14,
+   "entry": 7.16,
+   "stop": 7.05,
+   "target": 7.54,
+   "reward_risk": 3.3,
+   "dist_to_entry_pct": 1.77,
+   "max_days": 3,
+   "valid_sessions": 5,
+   "volume": {
+    "value_low": 6.56,
+    "value_high": 8.38,
+    "heaviest_price": 7.32,
+    "position": "inside value",
+    "node": "normal",
+    "node_ratio": 0.5,
+    "skip": "False"
+   },
+   "decision": "SKIP",
+   "reason": "Basket gate closed (basket below 10-day average); level inside value area with no heavy-volume node, and stock is down 47.7% from its 1-year high, so the zone is not proven support.",
+   "evaluated": false
+  },
+  {
+   "date": "2026-11-30",
+   "ticker": "UEC",
+   "setup": "patient_level",
+   "zone": 5.85,
+   "entry": 5.87,
+   "stop": 5.78,
+   "target": 6.03,
+   "reward_risk": 1.73,
+   "dist_to_entry_pct": 0.71,
+   "max_days": 3,
+   "valid_sessions": 5,
+   "volume": {
+    "value_low": 5.4,
+    "value_high": 7.73,
+    "heaviest_price": 7.62,
+    "position": "inside value",
+    "node": "thick",
+    "node_ratio": 1.61,
+    "skip": "False"
+   },
+   "decision": "SKIP",
+   "reason": "The basket sits below its 10-day average, so the desk's gate blocks new buys; the zone is decent but the stock is 23% under its 20-day high and near a heavy sell-off, and the 3-day hold risks the Dec ",
+   "evaluated": false
+  },
+  {
+   "date": "2026-11-30",
+   "ticker": "DNN",
+   "setup": "patient_level",
+   "zone": 1.87,
+   "entry": 1.88,
+   "stop": 1.85,
+   "target": 1.95,
+   "reward_risk": 2.42,
+   "dist_to_entry_pct": 1.47,
+   "max_days": 3,
+   "valid_sessions": 5,
+   "volume": {
+    "value_low": 1.69,
+    "value_high": 2.25,
+    "heaviest_price": 2.22,
+    "position": "inside value",
+    "node": "normal",
+    "node_ratio": 1.35,
+    "skip": "False"
+   },
+   "decision": "SKIP",
+   "reason": "Support zone 1.87 sits in a stock 39% below its 200-day average and 16% below its 50-day, after a bad-news drop on cost pressure; the basket is below its 10-day average, which blocks new buys by desk ",
+   "evaluated": false
+  },
+  {
+   "date": "2026-11-30",
+   "ticker": "UUUU",
+   "setup": "patient_level",
+   "zone": 4.91,
+   "entry": 4.92,
+   "stop": 4.85,
+   "target": 5.7,
+   "reward_risk": 9.88,
+   "dist_to_entry_pct": 13.92,
+   "max_days": 3,
+   "valid_sessions": 5,
+   "volume": {
+    "value_low": 4.92,
+    "value_high": 7.29,
+    "heaviest_price": 6.67,
+    "position": "at value low",
+    "node": "thick",
+    "node_ratio": 1.77,
+    "skip": "False"
+   },
+   "decision": "SKIP",
+   "reason": "Price is 13.9% above the entry and far below every long-term average, the basket gate is closed, and the zone at 4.91 is a 52-week low already tested by the 11/24 headline without holding. A thick vol",
+   "evaluated": false
+  },
+  {
+   "date": "2026-11-30",
+   "ticker": "LEU",
+   "setup": "patient_level",
+   "zone": 81.32,
+   "entry": 81.65,
+   "stop": 80.35,
+   "target": 93.4,
+   "reward_risk": 9.03,
+   "dist_to_entry_pct": 4.49,
+   "max_days": 3,
+   "valid_sessions": 5,
+   "volume": {
+    "value_low": 82.27,
+    "value_high": 117.23,
+    "heaviest_price": 88.09,
+    "position": "at value low",
+    "node": "normal",
+    "node_ratio": 0.85,
+    "skip": "False"
+   },
+   "decision": "SKIP",
+   "reason": "The basket is below its 10-day average, and desk rules require that gate to pass before any buy opens; the support zone at 81.32 is also thin, with the heaviest volume at 88.09 above it and only 0.85 ",
+   "evaluated": false
+  },
+  {
+   "date": "2026-11-30",
+   "ticker": "VST",
+   "setup": "patient_level",
+   "zone": 115.51,
+   "entry": 115.97,
+   "stop": 114.12,
+   "target": 125.85,
+   "reward_risk": 5.34,
+   "dist_to_entry_pct": 5.52,
+   "max_days": 3,
+   "valid_sessions": 5,
+   "volume": {
+    "value_low": 112.52,
+    "value_high": 136.95,
+    "heaviest_price": 120.26,
+    "position": "inside value",
+    "node": "normal",
+    "node_ratio": 0.78,
+    "skip": "False"
+   },
+   "decision": "SKIP",
+   "reason": "The basket is below its 10-day average, and the desk's gate says no new buys (including level buys) should open while that holds. VST is also 5.5% above the entry and has not yet pulled back into the ",
+   "evaluated": false
+  },
+  {
+   "date": "2026-11-30",
+   "ticker": "TLN",
+   "setup": "patient_level",
+   "zone": 344.7,
+   "entry": 346.08,
+   "stop": 340.56,
+   "target": 364.4,
+   "reward_risk": 3.32,
+   "dist_to_entry_pct": 2.83,
+   "max_days": 3,
+   "valid_sessions": 5,
+   "volume": {
+    "value_low": 312.55,
+    "value_high": 366.37,
+    "heaviest_price": 360.99,
+    "position": "inside value",
+    "node": "normal",
+    "node_ratio": 0.66,
+    "skip": "False"
+   },
+   "decision": "SKIP",
+   "reason": "The basket is at its 10-day average and the desk's lessons are clear that buy setups must clear the basket-below-10-day-average block first; the level at 344.7 sits 2.8% below a 370 price after a 5-da",
    "evaluated": false
   }
  ],
@@ -12598,25 +12722,25 @@
  },
  "spend": {
   "day": "2026-11-30",
-  "day_usd": 0.08367,
+  "day_usd": 0.1223,
   "month": "2026-11",
-  "month_usd": 3.3093,
-  "total_usd": 3.3093,
+  "month_usd": 3.34793,
+  "total_usd": 3.34793,
   "by_role": {
-   "macro": 0.2833,
+   "macro": 0.28649,
    "whale": 0.04902,
    "crowd": 0.03314,
-   "level": 0.39611,
+   "level": 0.4182,
    "scout": 0.33935,
-   "review": 0.23667,
+   "review": 0.23821,
    "auditor": 0.04723,
    "strategist": 0.18937,
-   "pm": 0.47614,
-   "risk": 0.3316,
-   "investigator": 0.40061,
+   "pm": 0.47959,
+   "risk": 0.33321,
+   "investigator": 0.40404,
    "postmortem": 0.01905,
    "researcher": 0.03207,
-   "engineer": 0.13055,
+   "engineer": 0.13387,
    "questioner": 0.25389,
    "radar": 0.09122
   },
@@ -12633,18 +12757,18 @@
      0
     ],
     "engineer": [
-     0.0085,
-     3,
+     0.01182,
+     5,
      0
     ],
     "macro": [
-     0.01268,
-     4,
+     0.01587,
+     6,
      0
     ],
     "pm": [
-     0.00848,
-     2,
+     0.01193,
+     4,
      0
     ],
     "whale": [
@@ -12655,6 +12779,26 @@
     "crowd": [
      0.00337,
      2,
+     0
+    ],
+    "level": [
+     0.02209,
+     10,
+     0
+    ],
+    "review": [
+     0.00154,
+     1,
+     0
+    ],
+    "investigator": [
+     0.00343,
+     2,
+     0
+    ],
+    "risk": [
+     0.00161,
+     1,
      0
     ]
    }
@@ -12874,61 +13018,61 @@
   }
  ],
  "alpaca_seen_fills": [
-  "4767d4ef-b8d5-470f-b36b-c9f8fadebc27",
-  "788ce5c3-e98b-4ed9-aa2d-237f31a52b3a",
+  "a56e0a95-9020-49c2-a81b-5275e83d725a",
+  "511293ba-a9a6-418d-a9d5-19f9c326bf14",
+  "c20cd4c7-9056-4cda-ae92-7bd75bc3966f",
+  "7cd755ad-f884-4ef0-9ab4-71974c65606b",
+  "5e5b39a9-f516-4853-bdb8-2fced02d5dab",
+  "1e65793a-c6f7-4962-a6c7-f3ad7d7fc232",
+  "22f9ed61-dfff-4eb2-9fa2-87cdddcfb621",
+  "f71259b8-bee2-4957-bbbd-daaf86218385",
+  "fbc94e13-8bc9-4b72-becc-b085fe026432",
+  "4d9f95e1-6b62-4225-8256-f57a6f35d48f",
+  "4cd8a9e4-7d5c-461f-842b-bd10d4a2b351",
+  "afd75068-631d-4a4d-af54-fd4d85142ff2",
   "da941e1a-0b19-4558-91d4-bd6e08a970dd",
   "1819a75a-1b7c-4d06-841b-87d77eb5806b",
-  "b652c156-a906-4ef5-952f-b5c45144fe09",
-  "fe248a2e-df5e-4a19-9ba2-64b984b25a41",
-  "fbc94e13-8bc9-4b72-becc-b085fe026432",
-  "19be7f56-6d3e-4d2c-a41d-8cbe5100f1f5",
-  "511293ba-a9a6-418d-a9d5-19f9c326bf14",
-  "4953f2fd-a7cf-4aa1-819b-3a19040f2a9f",
-  "e44231a4-0da6-4012-834a-619048d8d2de",
-  "f71259b8-bee2-4957-bbbd-daaf86218385",
-  "7f3f3a16-8a14-4856-8ff5-bf0763189311",
-  "a56e0a95-9020-49c2-a81b-5275e83d725a",
-  "979eee08-ff10-482b-88ac-f88efd2c01c5",
-  "3633f6dd-490a-45d0-972c-942d61021cea",
-  "4d9f95e1-6b62-4225-8256-f57a6f35d48f",
-  "c20cd4c7-9056-4cda-ae92-7bd75bc3966f",
-  "a6ab1cfd-63f3-4962-8499-6a09531d2f33",
-  "bbfb399f-088c-4f95-9ee4-b1ae1c68312a",
-  "d14648a4-11ba-4eaa-ac7a-d54991dd73d5",
-  "22f9ed61-dfff-4eb2-9fa2-87cdddcfb621",
-  "3031b491-411e-470a-a59a-3a9a8c2b0d7c",
-  "4cd8a9e4-7d5c-461f-842b-bd10d4a2b351",
-  "a4b6688a-48cc-4b25-abf6-9fc538e33134",
-  "afd75068-631d-4a4d-af54-fd4d85142ff2",
-  "c3f6e7fc-53ce-4608-a034-26e39d4682b5",
-  "ca94928f-ceb2-4508-8a39-b973f5956ef5",
   "7f2e44fa-01de-4b11-9551-46478ac91ef6",
-  "1a4e75c1-1513-475f-9ea6-f32610c0ef6d",
-  "7cd755ad-f884-4ef0-9ab4-71974c65606b",
-  "725eda94-b8eb-40d5-becf-9cefd05e26a3",
-  "5e5b39a9-f516-4853-bdb8-2fced02d5dab",
+  "3633f6dd-490a-45d0-972c-942d61021cea",
   "2a219933-460e-4f78-ae75-8d07bdfcda71",
-  "1e65793a-c6f7-4962-a6c7-f3ad7d7fc232"
+  "fe248a2e-df5e-4a19-9ba2-64b984b25a41",
+  "979eee08-ff10-482b-88ac-f88efd2c01c5",
+  "a4b6688a-48cc-4b25-abf6-9fc538e33134",
+  "4953f2fd-a7cf-4aa1-819b-3a19040f2a9f",
+  "c3f6e7fc-53ce-4608-a034-26e39d4682b5",
+  "1a4e75c1-1513-475f-9ea6-f32610c0ef6d",
+  "ca94928f-ceb2-4508-8a39-b973f5956ef5",
+  "e44231a4-0da6-4012-834a-619048d8d2de",
+  "d14648a4-11ba-4eaa-ac7a-d54991dd73d5",
+  "725eda94-b8eb-40d5-becf-9cefd05e26a3",
+  "bbfb399f-088c-4f95-9ee4-b1ae1c68312a",
+  "b652c156-a906-4ef5-952f-b5c45144fe09",
+  "4767d4ef-b8d5-470f-b36b-c9f8fadebc27",
+  "19be7f56-6d3e-4d2c-a41d-8cbe5100f1f5",
+  "788ce5c3-e98b-4ed9-aa2d-237f31a52b3a",
+  "7f3f3a16-8a14-4856-8ff5-bf0763189311",
+  "a6ab1cfd-63f3-4962-8499-6a09531d2f33",
+  "3031b491-411e-470a-a59a-3a9a8c2b0d7c"
  ],
  "broker": "alpaca-paper",
  "last_prices": {
-  "CCJ": 64.69,
-  "NXE": 7.37,
-  "UEC": 6.04,
-  "DNN": 1.94,
+  "CCJ": 64.84,
+  "NXE": 7.4,
+  "UEC": 6.07,
+  "DNN": 1.95,
   "UUUU": 5.77,
-  "LEU": 86.21,
-  "BWXT": 118.17,
-  "CEG": 238.55,
-  "VST": 125.26,
-  "TLN": 365.94,
-  "AMD": 433.05,
-  "SMR": 3.52,
-  "NNE": 9.75,
-  "SPY": 732.05,
+  "LEU": 86.27,
+  "BWXT": 118.55,
+  "CEG": 239.84,
+  "VST": 125.98,
+  "TLN": 369.99,
+  "AMD": 436.61,
+  "SMR": 3.56,
+  "NNE": 9.87,
+  "SPY": 732.67,
   "SGOV": 100.71
  },
- "last_cycle": "2026-11-30 09:34 ET",
+ "last_cycle": "2026-11-30 09:35 ET",
  "ops": {
   "rejects": [
    1795639259.8065941,
@@ -12991,10 +13135,10 @@
   ]
  },
  "brakes": {
-  "equity": 1046.98,
-  "day_pct": 0.58,
-  "week_pct": 0.58,
-  "drawdown_pct": -0.7,
+  "equity": 1050.4,
+  "day_pct": 0.91,
+  "week_pct": 0.91,
+  "drawdown_pct": -0.38,
   "no_new_today": false,
   "no_new_week": false,
   "risk_mult": 1.0,
@@ -17640,6 +17784,10 @@
   [
    "2026-11-27 12:57",
    1040.45
+  ],
+  [
+   "2026-11-30 09:35",
+   1050.4
   ]
  ],
  "nowcast": {
@@ -60656,67 +60804,67 @@
   }
  },
  "last_scan": {
-  "CCJ": 1796047259.8298612,
-  "NXE": 1796047259.8382525,
-  "UEC": 1796047259.846085,
-  "DNN": 1796047259.8540304,
-  "UUUU": 1796047259.8617074,
-  "LEU": 1796047259.8704855,
-  "BWXT": 1796047259.8789692,
-  "CEG": 1796047259.8935175,
-  "VST": 1796047259.9019456,
-  "TLN": 1796047259.9106135
+  "CCJ": 1796049355.2863555,
+  "NXE": 1796049355.2938588,
+  "UEC": 1796049362.2752917,
+  "DNN": 1796049365.0109384,
+  "UUUU": 1796049371.1652641,
+  "LEU": 1796049377.981965,
+  "BWXT": 1796049380.9441628,
+  "CEG": 1796049380.9607873,
+  "VST": 1796049380.971315,
+  "TLN": 1796049383.8610942
  },
  "setup_status": {
   "CCJ": "a level at $58.44 but it sits below where most shares traded over the last 20 sessions; levels like that averaged nothing in 9,877 practice trades, so it sits out",
-  "NXE": "a support setup at $7.14 is ready, but level buys are paused while the basket is below its 10-day average (-1.7%)",
-  "UEC": "a support setup at $5.85 is ready, but level buys are paused while the basket is below its 10-day average (-1.7%)",
-  "DNN": "a support setup at $1.87 is ready, but level buys are paused while the basket is below its 10-day average (-1.7%)",
-  "UUUU": "a support setup at $4.91 is ready, but level buys are paused while the basket is below its 10-day average (-1.7%)",
-  "LEU": "a support setup at $81.32 is ready, but level buys are paused while the basket is below its 10-day average (-1.7%)",
+  "NXE": "the Level Analyst skipped the setup: Basket gate closed (basket below 10-day average); level inside value area with no heavy-volume node, and stock is down 47.7% from its 1-year high, so the zone is n",
+  "UEC": "the Level Analyst skipped the setup: The basket sits below its 10-day average, so the desk's gate blocks new buys; the zone is decent but the stock is 23% under its 20-day high and near a heavy sell-o",
+  "DNN": "the Level Analyst skipped the setup: Support zone 1.87 sits in a stock 39% below its 200-day average and 16% below its 50-day, after a bad-news drop on cost pressure; the basket is below its 10-day av",
+  "UUUU": "the Level Analyst skipped the setup: Price is 13.9% above the entry and far below every long-term average, the basket gate is closed, and the zone at 4.91 is a 52-week low already tested by the 11/24 ",
+  "LEU": "the Level Analyst skipped the setup: The basket is below its 10-day average, and desk rules require that gate to pass before any buy opens; the support zone at 81.32 is also thin, with the heaviest vo",
   "BWXT": "the next resistance ($117.21) is too close to make the trade worth its risk",
   "CEG": "a level at $230.57 but it sits below where most shares traded over the last 20 sessions; levels like that averaged nothing in 9,877 practice trades, so it sits out",
-  "VST": "a support setup at $115.51 is ready, but level buys are paused while the basket is below its 10-day average (-1.7%)",
-  "TLN": "a support setup at $344.7 is ready, but level buys are paused while the basket is below its 10-day average (-1.7%)"
+  "VST": "the Level Analyst skipped the setup: The basket is below its 10-day average, and the desk's gate says no new buys (including level buys) should open while that holds. VST is also 5.5% above the entry ",
+  "TLN": "the Level Analyst skipped the setup: The basket is at its 10-day average and the desk's lessons are clear that buy setups must clear the basket-below-10-day-average block first; the level at 344.7 sit"
  },
  "sync": {
-  "pulse_up": false,
-  "basket_vs_avg_pct": -1.67,
+  "pulse_up": true,
+  "basket_vs_avg_pct": 0.73,
   "partners_pct": {
-   "CCJ": 3.18,
-   "NXE": 3.16,
-   "UEC": 3.43,
-   "DNN": 2.88,
-   "UUUU": 2.65,
-   "LEU": 3.85,
-   "BWXT": 3.71,
-   "CEG": 4.17,
-   "VST": 3.61,
-   "TLN": 3.63
+   "CCJ": 5.6,
+   "NXE": 5.66,
+   "UEC": 5.81,
+   "DNN": 5.3,
+   "UUUU": 5.05,
+   "LEU": 6.47,
+   "BWXT": 6.12,
+   "CEG": 6.72,
+   "VST": 5.97,
+   "TLN": 5.85
   },
   "mult": {
-   "CCJ": 0.92,
-   "NXE": 0.92,
-   "UEC": 0.92,
-   "DNN": 0.92,
-   "UUUU": 0.92,
-   "LEU": 0.92,
-   "BWXT": 0.92,
-   "CEG": 0.92,
-   "VST": 0.92,
-   "TLN": 0.92
+   "CCJ": 1.38,
+   "NXE": 1.38,
+   "UEC": 1.38,
+   "DNN": 1.38,
+   "UUUU": 1.38,
+   "LEU": 1.38,
+   "BWXT": 1.38,
+   "CEG": 1.38,
+   "VST": 1.38,
+   "TLN": 1.38
   },
   "own_pct": {
-   "CCJ": 5.65,
-   "NXE": 5.84,
-   "UEC": 3.42,
-   "DNN": 8.35,
-   "UUUU": 10.38,
-   "LEU": -0.33,
-   "BWXT": 0.85,
-   "CEG": -3.25,
-   "VST": 1.74,
-   "TLN": 1.63
+   "CCJ": 8.12,
+   "NXE": 7.64,
+   "UEC": 6.22,
+   "DNN": 10.88,
+   "UUUU": 13.12,
+   "LEU": 0.28,
+   "BWXT": 3.46,
+   "CEG": -1.89,
+   "VST": 4.85,
+   "TLN": 5.87
   },
   "series": {
    "CCJ": [
@@ -60859,7 +61007,7 @@
     0.7695,
     0.7647,
     0.7671,
-    0.7638
+    0.7816
    ],
    "NXE": [
     1.0,
@@ -61000,8 +61148,8 @@
     0.8097,
     0.8446,
     0.8522,
-    0.8481,
-    0.8465
+    0.8487,
+    0.8609
    ],
    "UEC": [
     1.0,
@@ -61142,8 +61290,8 @@
     0.7068,
     0.7335,
     0.7385,
-    0.7354,
-    0.7335
+    0.7348,
+    0.7534
    ],
    "DNN": [
     1.0,
@@ -61285,7 +61433,7 @@
     0.7996,
     0.806,
     0.8124,
-    0.8104
+    0.8294
    ],
    "UUUU": [
     1.0,
@@ -61426,8 +61574,8 @@
     0.6301,
     0.6665,
     0.6788,
-    0.6798,
-    0.6822
+    0.6792,
+    0.6992
    ],
    "LEU": [
     1.0,
@@ -61569,7 +61717,7 @@
     0.7592,
     0.768,
     0.7672,
-    0.7649
+    0.7696
    ],
    "BWXT": [
     1.0,
@@ -61711,7 +61859,7 @@
     0.8432,
     0.8469,
     0.847,
-    0.844
+    0.8659
    ],
    "CEG": [
     1.0,
@@ -61853,7 +62001,7 @@
     0.8869,
     0.8999,
     0.9,
-    0.9007
+    0.9133
    ],
    "VST": [
     1.0,
@@ -61994,8 +62142,8 @@
     0.862,
     0.8637,
     0.8709,
-    0.8695,
-    0.8687
+    0.8694,
+    0.8952
    ],
    "TLN": [
     1.0,
@@ -62137,294 +62285,294 @@
     1.0158,
     1.0264,
     1.0208,
-    1.0203
+    1.0629
    ],
    "basket": [
     1.0,
     1.0029,
     1.004,
-    0.9592,
-    0.9609,
-    0.9604,
-    0.9526,
-    0.9451,
-    0.9527,
-    0.9606,
-    0.9758,
-    0.9579,
-    0.9492,
-    0.9428,
-    0.932,
-    0.935,
-    0.9287,
-    0.9571,
-    0.9535,
-    0.9536,
-    0.9516,
-    0.946,
-    0.9472,
-    0.9462,
-    0.8923,
-    0.8774,
-    0.8965,
-    0.8915,
-    0.892,
-    0.8931,
-    0.8944,
-    0.8472,
-    0.853,
-    0.841,
-    0.8451,
-    0.8483,
-    0.8524,
-    0.8539,
-    0.8977,
-    0.8992,
-    0.9106,
-    0.9059,
-    0.9085,
-    0.9158,
-    0.9088,
-    0.9591,
-    0.969,
-    0.9753,
-    0.9777,
-    0.977,
-    0.9892,
-    0.9832,
-    0.9575,
-    0.9474,
-    0.9414,
-    0.9421,
-    0.9436,
-    0.9494,
-    0.9478,
-    0.9711,
-    0.9788,
-    0.9819,
-    0.9786,
-    0.9708,
-    0.9658,
-    0.9635,
-    0.9438,
-    0.9618,
-    0.9548,
-    0.9556,
-    0.9493,
-    0.9496,
+    0.959,
+    0.9607,
+    0.9602,
+    0.9524,
+    0.9449,
+    0.9524,
+    0.9603,
+    0.9756,
+    0.9577,
+    0.949,
+    0.9425,
+    0.9317,
+    0.9347,
+    0.9284,
+    0.9565,
+    0.9528,
+    0.9529,
+    0.9509,
+    0.9453,
+    0.9465,
     0.9455,
-    0.9216,
-    0.9215,
-    0.9249,
-    0.927,
-    0.9273,
-    0.9285,
-    0.9324,
+    0.8922,
+    0.877,
     0.8961,
-    0.8958,
-    0.8906,
-    0.8835,
-    0.8888,
-    0.8864,
+    0.8912,
+    0.8916,
+    0.8928,
+    0.8942,
+    0.8468,
+    0.8527,
+    0.8406,
+    0.8447,
+    0.8479,
+    0.852,
+    0.8536,
+    0.8974,
+    0.8989,
+    0.9103,
+    0.9057,
+    0.9083,
+    0.9155,
+    0.9085,
+    0.9588,
+    0.9688,
+    0.9751,
+    0.9775,
+    0.9768,
+    0.989,
+    0.983,
+    0.9572,
+    0.947,
+    0.9411,
+    0.9418,
+    0.9432,
+    0.949,
+    0.9474,
+    0.9706,
+    0.9784,
+    0.9815,
+    0.9782,
+    0.9703,
+    0.9653,
+    0.963,
+    0.943,
+    0.961,
+    0.954,
+    0.9548,
+    0.9484,
+    0.9487,
+    0.9446,
+    0.9207,
+    0.9206,
+    0.924,
+    0.9262,
+    0.9265,
+    0.9277,
+    0.9315,
+    0.8952,
+    0.8949,
+    0.8897,
+    0.8826,
     0.8879,
-    0.8788,
-    0.8804,
-    0.8809,
-    0.8781,
-    0.874,
-    0.8736,
+    0.8855,
+    0.8869,
+    0.8779,
+    0.8794,
+    0.8799,
+    0.8771,
+    0.8731,
+    0.8727,
+    0.8725,
+    0.8752,
+    0.8655,
     0.8734,
-    0.8762,
-    0.8665,
-    0.8744,
-    0.8703,
-    0.8665,
-    0.8615,
-    0.8595,
-    0.8569,
-    0.8605,
-    0.8564,
-    0.8497,
-    0.8472,
-    0.843,
-    0.8407,
-    0.8128,
-    0.8002,
-    0.7903,
-    0.7965,
-    0.7873,
-    0.7848,
-    0.7816,
-    0.8445,
-    0.8439,
-    0.8412,
-    0.842,
-    0.8415,
+    0.8692,
+    0.8654,
+    0.8604,
+    0.8584,
+    0.8558,
+    0.8594,
+    0.8553,
+    0.8487,
+    0.8461,
+    0.8419,
     0.8396,
-    0.8366,
-    0.8039,
-    0.8064,
-    0.8129,
-    0.8187,
-    0.8193,
-    0.8132,
-    0.8146,
-    0.7746,
-    0.7802,
-    0.7958,
-    0.8147,
-    0.8203,
-    0.8194,
-    0.8191,
-    0.8356,
-    0.8426,
-    0.8418,
-    0.8406
+    0.8118,
+    0.7992,
+    0.7893,
+    0.7955,
+    0.7862,
+    0.7837,
+    0.7805,
+    0.8433,
+    0.8427,
+    0.84,
+    0.8408,
+    0.8402,
+    0.8384,
+    0.8353,
+    0.8026,
+    0.8052,
+    0.8117,
+    0.8175,
+    0.8182,
+    0.812,
+    0.8134,
+    0.7733,
+    0.7789,
+    0.7945,
+    0.8135,
+    0.8192,
+    0.8182,
+    0.8179,
+    0.8345,
+    0.8415,
+    0.8406,
+    0.8604
    ],
    "avg": [
-    0.989,
-    0.9887,
-    0.9882,
-    0.9871,
-    0.9862,
-    0.9854,
-    0.9846,
-    0.9837,
-    0.9829,
-    0.9822,
-    0.9818,
-    0.9811,
-    0.9804,
-    0.9796,
-    0.9787,
-    0.9778,
-    0.9768,
-    0.9761,
-    0.9754,
-    0.9747,
-    0.9741,
-    0.9733,
-    0.9726,
-    0.9719,
-    0.9702,
-    0.9683,
-    0.9666,
-    0.9647,
-    0.9629,
-    0.9611,
-    0.9594,
-    0.9577,
-    0.9564,
-    0.9547,
-    0.9532,
-    0.9519,
-    0.9505,
-    0.9491,
-    0.9487,
-    0.9482,
-    0.9477,
-    0.9473,
-    0.9468,
-    0.9463,
+    0.9888,
+    0.9884,
+    0.988,
+    0.9869,
+    0.986,
+    0.9852,
+    0.9843,
+    0.9835,
+    0.9827,
+    0.982,
+    0.9816,
+    0.9809,
+    0.9802,
+    0.9793,
+    0.9785,
+    0.9775,
+    0.9765,
+    0.9758,
+    0.9752,
+    0.9745,
+    0.9738,
+    0.9731,
+    0.9723,
+    0.9716,
+    0.9699,
+    0.968,
+    0.9663,
+    0.9645,
+    0.9626,
+    0.9608,
+    0.9591,
+    0.9575,
+    0.9561,
+    0.9545,
+    0.953,
+    0.9516,
+    0.9502,
+    0.9489,
+    0.9484,
+    0.9479,
+    0.9475,
+    0.947,
+    0.9465,
+    0.946,
+    0.9455,
     0.9458,
-    0.9461,
+    0.946,
     0.9462,
     0.9465,
     0.9468,
-    0.9471,
-    0.9476,
-    0.948,
-    0.9477,
-    0.947,
-    0.9462,
-    0.9454,
-    0.9447,
-    0.944,
-    0.9432,
-    0.9429,
-    0.9427,
+    0.9473,
+    0.9478,
+    0.9474,
+    0.9467,
+    0.9459,
+    0.9452,
+    0.9445,
+    0.9437,
+    0.943,
+    0.9426,
     0.9424,
     0.9421,
-    0.9417,
-    0.9412,
-    0.9405,
-    0.9395,
-    0.9387,
-    0.9378,
-    0.9369,
-    0.9362,
-    0.9355,
-    0.9346,
-    0.9341,
-    0.9335,
-    0.933,
+    0.9418,
+    0.9414,
+    0.9409,
+    0.9402,
+    0.9392,
+    0.9384,
+    0.9374,
+    0.9366,
+    0.9358,
+    0.9351,
+    0.9342,
+    0.9337,
+    0.9331,
     0.9326,
-    0.9324,
-    0.932,
+    0.9322,
+    0.9319,
     0.9316,
-    0.9305,
-    0.9296,
-    0.9288,
-    0.9279,
-    0.9273,
-    0.9266,
-    0.926,
-    0.9249,
-    0.9239,
-    0.9228,
-    0.9218,
-    0.9208,
-    0.9197,
-    0.9187,
-    0.9184,
-    0.9183,
-    0.918,
+    0.9312,
+    0.93,
+    0.9291,
+    0.9283,
+    0.9274,
+    0.9268,
+    0.9261,
+    0.9255,
+    0.9244,
+    0.9233,
+    0.9223,
+    0.9212,
+    0.9202,
+    0.9192,
+    0.9181,
+    0.9179,
     0.9177,
-    0.9173,
-    0.9168,
-    0.9163,
-    0.9165,
-    0.9166,
-    0.9168,
-    0.9169,
-    0.9169,
+    0.9174,
+    0.9171,
     0.9167,
-    0.9165,
-    0.9153,
-    0.9139,
-    0.9122,
-    0.9106,
-    0.9089,
-    0.907,
-    0.9052,
-    0.9036,
-    0.9018,
-    0.8999,
-    0.8979,
-    0.896,
-    0.8939,
-    0.8918,
-    0.8896,
-    0.8876,
-    0.8857,
-    0.884,
-    0.8822,
-    0.8802,
-    0.8783,
-    0.8755,
-    0.8727,
-    0.87,
-    0.8677,
-    0.8655,
-    0.8635,
-    0.8614,
-    0.8598,
-    0.8581,
-    0.8565,
-    0.8549
+    0.9162,
+    0.9157,
+    0.9158,
+    0.9159,
+    0.9161,
+    0.9162,
+    0.9162,
+    0.916,
+    0.9158,
+    0.9146,
+    0.9132,
+    0.9115,
+    0.9099,
+    0.9081,
+    0.9063,
+    0.9044,
+    0.9028,
+    0.901,
+    0.8991,
+    0.8971,
+    0.8951,
+    0.893,
+    0.8909,
+    0.8887,
+    0.8866,
+    0.8848,
+    0.883,
+    0.8812,
+    0.8793,
+    0.8774,
+    0.8746,
+    0.8717,
+    0.869,
+    0.8667,
+    0.8645,
+    0.8624,
+    0.8603,
+    0.8588,
+    0.8571,
+    0.8555,
+    0.8541
    ]
   },
-  "time": "2026-11-27 12:57"
+  "time": "2026-11-30 09:36"
  },
  "gap_flags": {},
  "inbox_seen": [
@@ -62669,13 +62817,14 @@
   "3a571a82c67be4c1",
   "9afe81cd949bbe69",
   "840ab3f827d860d2",
+  "4045069ffe34905f",
   "1e9ac2ee38a1003f",
   "4347786eda1336c0",
   "0b72ff8258c89cb0",
-  "e816eb5c132a8209",
-  "64586fb72f88087f",
   "1fe9b8a9e95575d8",
   "c7de49c3980c6cbf",
+  "e816eb5c132a8209",
+  "64586fb72f88087f",
   "21888157b537cd9b",
   "9011e4e40713d5b3",
   "7857a65b500ce148",
@@ -62718,7 +62867,6 @@
   "82e06a4ced981af5",
   "3e8dd4ce58da4a9b",
   "bbef828d764dbb47",
-  "bb70a1f088013762",
   "d1148d05210e97b6",
   "6e7dff52f6fd70fc",
   "f52de1cf7b8b9c06",
@@ -63397,10 +63545,10 @@
   "d6fca5435e577b9f",
   "48a608e975b439d8",
   "90a40619b0fcc5bb",
-  "4045069ffe34905f",
+  "bb70a1f088013762",
   "e5f9fd595f7d0f1e"
  ],
- "news_slow_at": 1796049283.441189,
+ "news_slow_at": 1796049410.0268953,
  "officer": {
   "settled_cash": 82.44,
   "cash": 721.07,
@@ -74546,6 +74694,100 @@
    ],
    "practice": false,
    "end": "09:00"
+  },
+  {
+   "id": "20261130093627555485",
+   "title": "Instant review: 15 wrong predictions by the team",
+   "tickers": [
+    "CCJ",
+    "LEU",
+    "NXE",
+    "TLN",
+    "UEC",
+    "UUUU"
+   ],
+   "kind": "postmortem",
+   "start": "2026-11-30 09:36",
+   "msgs": [
+    {
+     "t": "09:36",
+     "who": "review",
+     "to": "team",
+     "text": "The wrong calls were mostly a basket-wide bounce that the bearish seats misread as continued weakness. Every stock in the group rose together, so single-name down calls were really a bet against the whole basket, and the basket-below-average gate that should have blocked new buys was the right thing to rely on. The fix that matters is not any one stock's signal but checking the group's trend before calling a single name down.",
+     "outcome": false,
+     "notes": "lesson: When the whole nuclear basket is moving together, a single-stock down call is really a call against the basket; check the basket trend first and do not treat a group bounce as stock-specific weakness.\nbad luck or bad rule: decision\nfix: Test on 2008-2026 history whether down calls on single nuclear names that fire while the basket is rising underperform the group's own bounce; if they do, require basket-trend agreement before any single-name down call is logged.\nwhy: The calls were mostly down while the basket was up, and the desk's own gate research shows the basket-below-average check matters on exactly these days. I did not confirm whether any single name had its own news beyond the bounce.\nfiles read: UEC Snapshot, LEU Snapshot, UEC Deals and contracts, UEC Discoveries"
+    }
+   ],
+   "practice": false,
+   "end": "09:36"
+  },
+  {
+   "id": "20261130093632374440",
+   "title": "Huddle: fast move: TLN moved +1.6% in 5 min",
+   "tickers": [
+    "BWXT",
+    "TLN"
+   ],
+   "kind": "huddle",
+   "start": "2026-11-30 09:36",
+   "msgs": [
+    {
+     "t": "09:36",
+     "who": "chief",
+     "to": "team",
+     "text": "Quick huddle. Why: fast move: TLN moved +1.6% in 5 min; BWXT (you asked us to watch it) moved +1.7% since we last looked; TLN (you asked us to watch it) moved +3.1% since we last looked.",
+     "outcome": false
+    },
+    {
+     "t": "09:36",
+     "who": "investigator",
+     "to": "team",
+     "text": "Nothing new in the filings or headlines that changes the picture for BWXT or TLN. TLN's move looks like the basket bouncing (pulse up, +0.73% vs its average) and not company news; the Dec 1 PJM capacity-auction delay decision is the real catalyst to watch before any TLN buy. I'd stay out of new positions until that is resolved.",
+     "outcome": false,
+     "notes": "date: 2026-12-01\nticker: TLN\nwhat: PJM 2029/30 capacity-auction delay decision; main earnings driver for Talen. Confirm before any TLN buy.\ndate: 2026-12-03\nticker: VST\nwhat: Texas PUC vote on Comanche Peak-Amazon deal (Docket 59399); a delay or denial would be news, staff backs approval.\nwhy: I checked the desk's TLN and BWXT notes and the dated calendar: no new filing or contract explains the moves, and the PJM decision is still pending. The desk's lesson says basket-level moves should not be read as stock-specific, and the TLN setup was blocked by the basket rule, so I'm not recommending a trade.\nfiles read: TLN Snapshot, TLN Legal, coming_up, dated_events_to_watch, sector_pulse"
+    },
+    {
+     "t": "09:36",
+     "who": "engineer",
+     "to": "investigator",
+     "text": "Nothing in my seat changes the picture. Plants are in refueling season (Salem 1 is the only CEG unit down, 52 days, and no TLN unit is out), so the TLN and BWXT moves are not plant-driven. I agree with News Investigator: the basket is bouncing and the real TLN catalyst is the PJM decision on Dec 1, so I'd wait on TLN.",
+     "outcome": false,
+     "notes": "why: Checked the open outages and recent outage list: Susquehanna 1 returned Oct 17 and TLN fleet is 100% running, so there is no plant-side reason for the TLN move. Salem 1 restart timing is the one open item for CEG.\nfiles read: TLN Places and operations, CEG Places and operations, coming_up"
+    },
+    {
+     "t": "09:36",
+     "who": "macro",
+     "to": "team",
+     "text": "Nothing in the macro picture forces a view here. The sector pulse is up only modestly (basket +0.73% vs its 10-day average), the S&P is still 5.7% below its month-ago level and under its high, and VIX is 23 and falling, which is not a panic-size regime. TLN and BWXT are moving with the basket, so I see no market-wide signal to act on beyond what News Investigator and Plant Engineer already flagged.",
+     "outcome": false,
+     "notes": "why: I checked the S&P trend, VIX level, sector pulse and nowcast Asia-gap signal against the rule regimes; none of them crosses a trigger, and the basket-gate lesson means a bounce is not enough to buy.\ndate: 2026-12-01\nticker: TLN\nwhat: PJM 2029/30 capacity-auction delay decision; main earnings driver for Talen. Confirm before any TLN buy.\nfiles read: SECTOR Uranium market, SECTOR Government and laws"
+    },
+    {
+     "t": "09:36",
+     "who": "risk",
+     "to": "team",
+     "text": "Nothing here argues for action. TLN and BWXT are moving with a modest basket bounce, not on company news, and the Dec 1 PJM capacity-auction decision is the real TLN catalyst, so I'd stay out until that resolves. The desk's own lesson also says buy setups must clear the basket-below-10-day-average check first, and the basket is at its average, not clearly above it.",
+     "outcome": false,
+     "notes": "why: Checked the basket trend (only +0.73% vs its 10-day average, not a clear reclaim), the TLN and BWXT catalysts (only the Dec 1 PJM decision is dated, and BWXT has no setup because resistance is too close), and the desk's lessons on gating buy setups. Nothing I found justifies a new position today.\nfiles read: TLN Snapshot, TLN Legal, CEG Discoveries"
+    },
+    {
+     "t": "09:36",
+     "who": "pm",
+     "to": "team",
+     "text": "The team agrees there's no setup worth acting on. BWXT's nearest resistance is too close to justify a trade, TLN's buy setup is blocked by the desk's own 10-day-average rule, and the real TLN catalyst is the Dec 1 PJM capacity-auction decision, which we should wait on. I don't have a new call; nothing here is a clear enough edge to bet on.",
+     "outcome": false,
+     "notes": "action: none\nreason: Nothing held up under checking: the TLN and BWXT moves look like a basket bounce rather than company news, no buy setup cleared the basket-below-10-day-average gate, and existing rules already cover the open questions. Holding off until the Dec 1 PJM decision resolves.\nwhy: I checked the setup gates, the basket trend, and the dated catalysts; none supports a new position or an exit. Doing nothing is the disciplined call.\ndate: 2026-12-01\nticker: TLN\nwhat: PJM 2029/30 capacity-auction delay decision; main earnings driver for Talen. Confirm before any TLN buy.\ndate: 2026-12-03\nticker: VST\nwhat: Texas PUC vote on Comanche Peak-Amazon deal; affects VST vs TLN relative positioning."
+    },
+    {
+     "t": "09:36",
+     "who": "exec",
+     "to": "team",
+     "text": "No action. Everything stays as it is.",
+     "outcome": true
+    }
+   ],
+   "practice": false,
+   "end": "09:36"
   }
  ],
  "feed": [
@@ -84639,6 +84881,132 @@
     "sub": "Live price alert. The team is checking the news."
    },
    "thread": null
+  },
+  {
+   "t": "2026-11-30 09:36",
+   "who": "level",
+   "kind": "agent",
+   "title": null,
+   "text": "NXE's setup is a 1.8%-away entry just above a $7.14 zone, but the Patient Levels practice trades only average +0.23R and the stock sits 16% under its 20-day high and 29.5% under its 200-day average, with the close near 7.40 and the basket still below its 10-day average, which the desk's gate says to avoid. Nothing in the news or crowding data suggests the zone breaks, so this is a fair-but-thin setup. The volume profile shows the zone sits inside the value area, not a heavy node, so I'd call it a skip for this session given the gate and the weak level edge.\n\nWhy: I checked the basket gate, the level's volume profile, the chart (below 50-day and 200-day averages, RSI2 near 93 after a 15.6% five-day bounce), and the notebook; the gate and the weak level evidence together decide it. Stop placement at 7.05 is only about 1.3% under the zone, which is tight for a stock with a 5.7% daily range.",
+   "tickers": [],
+   "art": null,
+   "thread": null
+  },
+  {
+   "t": "2026-11-30 09:36",
+   "who": "level",
+   "kind": "agent",
+   "title": null,
+   "text": "I checked the UEC level at 5.85: price is 5.93 and sitting inside a thick, heavily traded volume zone (value area 5.40-7.73), so a tight stop at 5.78 sits only a little under a level with real support history. But the basket is below its 10-day average and the S&P is under its 200-day, which per the desk's own gate says no new buys should open, and UEC has earnings on Dec 8 inside the 3-day hold. I agree with the Macro Analyst that the basket gate should block new entries right now, so I'm skipping this setup rather than arming it.\n\nWhy: The level has real volume support, but the basket gate and the Dec 8 earnings date both argue against arming a new buy today. Skipping is the safer call while the group is below its 10-day average.",
+   "tickers": [],
+   "art": null,
+   "thread": null
+  },
+  {
+   "t": "2026-11-30 09:36",
+   "who": "level",
+   "kind": "agent",
+   "title": null,
+   "text": "DNN is a Patient Level setup: entry 1.88 just above the 1.87 zone, stop 1.85, target 1.95, with heaviest volume inside the value area and a normal volume node. But the stock is 39% below its 200-day average and 16% below its 50-day, and the basket context is below its 10-day average, which the desk's own tests say blocks new buys. Its 2026-11-25 drop on cost pressure is bad news, and the research says drift after bad news is more reliable, so the zone is more likely to break than hold. I agree with the Macro Analyst that the basket gate should stop new buys right now, and I'm skipping rather than arming this level.\n\nWhy: The level is only a single zone with no proven touch count, the trend is well below both moving averages, and the one fresh headline is negative news. I checked the basket gate and the bad-news drift finding, and both point to skipping rather than arming.",
+   "tickers": [],
+   "art": null,
+   "thread": null
+  },
+  {
+   "t": "2026-11-30 09:36",
+   "who": "level",
+   "kind": "agent",
+   "title": null,
+   "text": "I'm skipping the UUUU level buy at 4.92. The stock sits 2 cents above the zone, the 200-day average is far above at 14.70, and the stock is down about 80% from its one-year high, so this is a falling knife. The 5.66 price shows a rebound after a 16% five-day gain, but the basket is below its 10-day average, which blocks new level buys under the desk's rules. I agree with the Macro Analyst that calendar and rebound buys should stay closed until the group reclaims that average.\n\nWhy: The zone is a 52-week low that has not proven it holds, the stock sits 80% below its one-year high, and the basket is below its 10-day average, which blocks new level buys under the desk's rules. Price is about 14% above the entry, so the order would not fill near the level anyway.",
+   "tickers": [],
+   "art": null,
+   "thread": null
+  },
+  {
+   "t": "2026-11-30 09:36",
+   "who": "level",
+   "kind": "agent",
+   "title": null,
+   "text": "I agree with the Macro Analyst that buys shouldn't open while the basket sits below its 10-day average, and that gate applies to level setups too. The LEU zone at 81.32 has only average volume and the heaviest trading sits above it at 88, so I don't see strong support there. Skip this one and wait for the basket to reclaim its average.\n\nWhy: I checked the basket gate, the volume profile at the zone, and the chart, which is down about 27% from its 20-day high with the 50-day and 200-day averages far above. The gate and the weak zone both point to SKIP.",
+   "tickers": [],
+   "art": null,
+   "thread": null
+  },
+  {
+   "t": "2026-11-30 09:36",
+   "who": "level",
+   "kind": "agent",
+   "title": null,
+   "text": "I'd skip this VST level setup. The basket sits below its 10-day average, which the desk's gate says should block new buys, and VST would have to fall about 5.5% to fill, so the setup is premature. I agree with the Macro Analyst that the basket gate should come first, and I'd revisit if the group reclaims its 10-day average.\n\nWhy: The basket-below-10-day-average gate blocks new buys per the desk's research, and the Macro note confirms the basket is near that average. VST is 5.5% away from the entry with no pullback yet, so there is no fill to evaluate either way.",
+   "tickers": [],
+   "art": null,
+   "thread": null
+  },
+  {
+   "t": "2026-11-30 09:36",
+   "who": "level",
+   "kind": "agent",
+   "title": null,
+   "text": "I'm skipping the TLN level buy. The stock already ran +11% in 5 days and sits about 3% above a limit fill, so this is chasing a bounce rather than testing support. The PJM capacity auction on Dec 15 is a binary event risk inside a 3-day hold, and the desk's lessons say buy setups must clear the basket gate before entry, which I can't confirm cleanly here. I agree with the Macro Analyst that calendar and rebound buys have not held up when the basket is near or below its average.\n\nWhy: The level sits 2.8% below the entry after an 11% five-day run, which means the stop is not really a support test. Event risk on Dec 15 falls inside the 3-day hold window, and the desk's gate research argues against buys made while the basket is near its average.",
+   "tickers": [],
+   "art": null,
+   "thread": null
+  },
+  {
+   "t": "2026-11-30 09:36",
+   "who": "chief",
+   "kind": "alert",
+   "title": "Morning brief",
+   "text": "Lineup CCJ, NXE, UEC, DNN, UUUU, LEU, BWXT, CEG, VST, TLN | risk elevated | armed: none | waiting: none | Asia says open: CCJ +1.0%, NXE +1.0%, UEC +1.3%, DNN +0.9%, UUUU +1.2%, LEU +1.6%, BWXT +0.9%, CEG +1.0%, VST +1.2%, TLN +1.3%",
+   "tickers": [
+    "BWXT",
+    "CCJ",
+    "CEG",
+    "DNN",
+    "LEU",
+    "NXE",
+    "TLN",
+    "UEC",
+    "UUUU",
+    "VST"
+   ],
+   "art": null,
+   "thread": null
+  },
+  {
+   "t": "2026-11-30 09:36",
+   "who": "review",
+   "kind": "learn",
+   "title": null,
+   "text": "The wrong calls were mostly a basket-wide bounce that the bearish seats misread as continued weakness. Every stock in the group rose together, so single-name down calls were really a bet against the whole basket, and the basket-below-average gate that should have blocked new buys was the right thing to rely on. The fix that matters is not any one stock's signal but checking the group's trend before calling a single name down.\n\nLesson: When the whole nuclear basket is moving together, a single-stock down call is really a call against the basket; check the basket trend first and do not treat a group bounce as stock-specific weakness.\nFix to test Saturday: Test on 2008-2026 history whether down calls on single nuclear names that fire while the basket is rising underperform the group's own bounce; if they do, require basket-trend agreement before any single-name down call is logged.",
+   "tickers": [
+    "CCJ",
+    "LEU",
+    "NXE",
+    "TLN",
+    "UEC",
+    "UUUU"
+   ],
+   "art": {
+    "big": "15 wrong predictions by the team",
+    "sub": "Instant review: the team learns from it right away"
+   },
+   "thread": null
+  },
+  {
+   "t": "2026-11-30 09:36",
+   "who": "chief",
+   "kind": "alert",
+   "title": null,
+   "text": "Hawk alert: TLN moved +1.6% in 5 min. Checking the news for a reason.",
+   "tickers": [
+    "TLN"
+   ],
+   "art": {
+    "big": "TLN moved +1.6% in 5 min",
+    "sub": "Live price alert. The team is checking the news."
+   },
+   "thread": null
   }
  ],
  "feed_people": {
@@ -84862,25 +85230,11 @@
  ],
  "huddle_trade_count": 14,
  "huddle_seen": {
-  "fast move: LEU moved -1.5% in 3 min": 1795790180.7418876,
-  "BWXT (you asked us to watch it) moved +1.8% since we last looked": 1795790180.741888,
-  "fast move: NXE moved -1.7% in 9 min": 1795790407.1959515,
-  "fast move: UEC moved -1.5% in 9 min": 1795790577.3833144,
-  "fast move: sector move: 4 of our nuclear stocks moving down together (LEU, NXE, UEC, UUUU)": 1795790577.3833146,
-  "fast move: DNN moved -1.6% in 9 min": 1795790619.5515804,
-  "fast move: UEC moved -1.5% in 4 min": 1795790868.81404,
-  "a trade opened or closed since the last huddle": 1795800706.8235662,
-  "fast move: UEC moved +1.5% in 7 min": 1795791318.194457,
-  "fast move: DNN moved +1.6% in 9 min": 1795791445.0639284,
-  "fast move: UEC moved -1.7% in 6 min": 1795791702.5976295,
-  "fast move: UUUU moved -1.6% in 4 min": 1795791741.2132342,
-  "fast move: UUUU moved +1.7% in 8 min": 1795792229.2436535,
-  "fast move: LEU moved +1.5% in 8 min": 1795792520.3776698,
-  "fast move: UUUU moved +1.5% in 9 min": 1795802175.6118522,
-  "fast move: LEU moved +1.5% in 9 min": 1795794202.6802647,
-  "midday check-in": 1795800706.8235667
+  "fast move: TLN moved +1.6% in 5 min": 1796049392.373051,
+  "BWXT (you asked us to watch it) moved +1.7% since we last looked": 1796049392.3730512,
+  "TLN (you asked us to watch it) moved +3.1% since we last looked": 1796049392.3730514
  },
- "huddle_last": 1795802175.6118617,
+ "huddle_last": 1796049392.373062,
  "huddle_log": [
   "2026-11-25",
   "2026-11-25",
@@ -84915,7 +85269,6 @@
   "2026-11-25",
   "2026-11-25",
   "2026-11-25",
-  "2026-11-25",
   "2026-11-27",
   "2026-11-27",
   "2026-11-27",
@@ -84931,7 +85284,8 @@
   "2026-11-27",
   "2026-11-27",
   "2026-11-27",
-  "2026-11-27"
+  "2026-11-27",
+  "2026-11-30"
  ],
  "event_memory": [
   {
@@ -85823,7 +86177,7 @@
   ]
  },
  "intel_view": {
-  "updated": "2026-11-30 09:34",
+  "updated": "2026-11-30 09:36",
   "total": 1496,
   "week": 693,
   "places": {
@@ -86513,8 +86867,8 @@
   "c411fb64ad470aeb",
   "2ac262d1779b4fad",
   "85de31670d4daf9d",
-  "53627f4c0e7162ee",
   "7baea97af7cc8870",
+  "53627f4c0e7162ee",
   "21f82ecada6221ca",
   "971d34934a9a192f",
   "9fc86e3effd7da3b",
@@ -86556,8 +86910,8 @@
   "ecc9cf8f7327ef77",
   "06c0ff00fa161dd2",
   "b7a85779670ce939",
-  "26e6a63b15912db5",
   "43b41ce2f49469b8",
+  "26e6a63b15912db5",
   "0ad3ea7bae8b611c",
   "e439cb516547e99c",
   "a23df2d3730c8d3b",
@@ -88972,6 +89326,10 @@
   {
    "q": "Questioner: Pull the NRC event notifications and the Salem 1 licensee notices directly for Oct 4 through today, record any stated return-to-service date, and compare it with the planned end date. If no date is posted or the date has moved past Nov 30, flag it for CEG as a weak negative signal; if the restart is dated within the refueling window, log it as routine and close the question.",
    "date": "2026-11-30"
+  },
+  {
+   "q": "Instant review fix (wrong_calls): Test on 2008-2026 history whether down calls on single nuclear names that fire while the basket is rising underperform the group's own bounce; if they do, require basket-trend agreement before any single-name down call is logged.",
+   "date": "2026-11-30"
   }
  ],
  "research_candidates": [
@@ -89318,7 +89676,7 @@
    "built": "2026-11-30 09:24"
   }
  ],
- "heartbeat": "2026-11-30 09:34",
+ "heartbeat": "2026-11-30 09:35",
  "boss_watch": {
   "BWXT": "2026-12-01",
   "TLN": "2026-12-01",
@@ -89326,7 +89684,7 @@
   "LEU": "2026-12-07",
   "VST": "2026-12-07"
  },
- "_pushed_feed": 781,
+ "_pushed_feed": 782,
  "people_view": {
   "CCJ": {
    "ceo": "Mr. Timothy S. Gitzel",
@@ -89557,8 +89915,11 @@
   ]
  },
  "boss_watch_px": {
-  "BWXT": 116.545,
-  "TLN": 358.78
+  "BWXT": 118.55,
+  "TLN": 369.99,
+  "CEG": 239.845,
+  "LEU": 86.27,
+  "VST": 125.985
  },
  "notes_audit": {
   "scout": {
@@ -89594,16 +89955,16 @@
    "since": "2026-11-23"
   },
   "level": {
-   "asked": 213,
-   "used": 201,
+   "asked": 220,
+   "used": 208,
    "notes": {
-    "TLN Snapshot": 40,
+    "TLN Snapshot": 41,
     "TLN Price behavior": 38,
     "TLN Discoveries": 7,
-    "TLN Our trades": 25,
-    "VST Snapshot": 42,
+    "TLN Our trades": 26,
+    "VST Snapshot": 43,
     "VST Price behavior": 33,
-    "TLN What history says": 26,
+    "TLN What history says": 27,
     "desk_notes intel: PJM capacity auction delay": 1,
     "TLN intel_disruption (PJM auction delay)": 1,
     "SECTOR macro: market regime": 1,
@@ -89618,17 +89979,17 @@
     "CEG Price behavior": 20,
     "CEG Our trades": 5,
     "VST What history says": 17,
-    "VST Our trades": 16,
+    "VST Our trades": 17,
     "SECTOR Market regime": 3,
     "CEG What history says": 17,
     "CEG Discoveries": 3,
     "SECTOR Government and laws": 10,
-    "desk_lessons_from_our_mistakes": 8,
+    "desk_lessons_from_our_mistakes": 9,
     "CCJ Snapshot": 9,
     "CCJ Options and big money": 1,
-    "UUUU Snapshot": 24,
+    "UUUU Snapshot": 25,
     "UUUU Price behavior": 24,
-    "UUUU What history says": 3,
+    "UUUU What history says": 4,
     "CCJ Price behavior": 7,
     "CCJ Our trades": 3,
     "UUUU Crowd": 1,
@@ -89636,13 +89997,13 @@
     "CCJ What history says": 4,
     "UUUU Legal": 3,
     "UUUU Discoveries": 3,
-    "UEC Snapshot": 10,
+    "UEC Snapshot": 11,
     "UEC Earnings": 1,
     "UEC Cyber breach": 1,
-    "DNN Snapshot": 18,
-    "DNN Price behavior": 15,
-    "DNN Discoveries": 5,
-    "UUUU Our trades": 5,
+    "DNN Snapshot": 19,
+    "DNN Price behavior": 16,
+    "DNN Discoveries": 6,
+    "UUUU Our trades": 6,
     "Patient Levels fills: the stock's own long trend matters": 1,
     "Reactor restart news: sell-the-news": 2,
     "PJM 2029/30 capacity auction delay": 4,
@@ -89651,27 +90012,27 @@
     "Patient Levels fills: the stock's own long trend matters (20": 8,
     "What PJM capacity-auction results do to the power stocks (VS": 2,
     "PJM auction history": 1,
-    "NXE Snapshot": 11,
+    "NXE Snapshot": 12,
     "NXE What history says": 6,
-    "NXE Price behavior": 10,
+    "NXE Price behavior": 11,
     "What PJM capacity-auction results do to the power stocks": 1,
-    "NXE Our trades": 8,
+    "NXE Our trades": 9,
     "NXE Options and big money": 1,
-    "desk_memory_playbook": 4,
+    "desk_memory_playbook": 5,
     "desk_notes patient levels 200-day": 1,
     "TLN Lessons": 1,
     "UEC Ownership and analysts": 3,
     "UEC Price behavior": 6,
-    "UEC Our trades": 6,
+    "UEC Our trades": 7,
     "Macro Analyst": 1,
     "UEC Discoveries": 1,
     "desk_notes Patient Levels fills: the stock's own long trend ": 1,
     "desk_notes Chasing breakouts out of quiet, tight ranges": 1,
-    "LIVE_ORDERS_RIGHT_NOW": 2,
+    "LIVE_ORDERS_RIGHT_NOW": 3,
     "open_positions": 1,
     "desk_notes already_checked_facts": 4,
-    "UEC What history says": 2,
-    "LEU Snapshot": 9,
+    "UEC What history says": 3,
+    "LEU Snapshot": 10,
     "LEU Price behavior": 9,
     "desk_notes already_checked_facts (Patient Levels fills and 2": 6,
     "desk_notes already_checked_facts (Patient Levels fills and t": 2,
@@ -89701,13 +90062,19 @@
     "desk_research_archive": 1,
     "desk_notes already_checked_facts (basket below 10-day averag": 1,
     "team_book": 1,
-    "teammates_said": 1
+    "teammates_said": 1,
+    "desk_research_archive: basket gate": 1,
+    "DNN What history says": 1,
+    "SECTOR Macro context": 1,
+    "LEU Our trades": 1,
+    "Basket gate for EVERY rule": 2,
+    "desk_research_archive: Basket gate": 1
    },
    "since": "2026-11-23"
   },
   "investigator": {
-   "asked": 103,
-   "used": 99,
+   "asked": 104,
+   "used": 100,
    "notes": {
     "BWXT Deals and contracts": 3,
     "BWXT Snapshot": 5,
@@ -89716,14 +90083,14 @@
     "UEC Snapshot": 11,
     "UEC Deals and contracts": 5,
     "SECTOR Uranium market": 51,
-    "TLN Snapshot": 19,
+    "TLN Snapshot": 20,
     "TLN What history says": 4,
     "CCJ Snapshot": 3,
     "CCJ Deals and contracts": 1,
     "CCJ Leadership and insiders": 1,
     "CCJ What history says": 2,
     "SECTOR Government and laws": 2,
-    "coming_up": 5,
+    "coming_up": 6,
     "NXE Snapshot": 6,
     "NXE Filings and company events": 3,
     "LEU Snapshot": 14,
@@ -89750,7 +90117,7 @@
     "UUUU Legal": 14,
     "SECTOR Fuel policy": 2,
     "SECTOR pulse": 2,
-    "TLN Legal": 2,
+    "TLN Legal": 3,
     "VST Filings and company events": 1,
     "SECTOR Fast-lane checks": 1,
     "CCJ Legal": 1,
@@ -89770,12 +90137,14 @@
     "SECTOR Pulse": 1,
     "SPY parking halt (not in desk notes; open question)": 1,
     "recently_canceled_orders": 1,
-    "desk_lessons_from_our_mistakes": 1
+    "desk_lessons_from_our_mistakes": 1,
+    "dated_events_to_watch": 1,
+    "sector_pulse": 1
    },
    "since": "2026-11-23"
   },
   "pm": {
-   "asked": 87,
+   "asked": 88,
    "used": 86,
    "notes": {
     "BWXT Deals and contracts": 4,
@@ -89831,11 +90200,11 @@
    "since": "2026-11-23"
   },
   "engineer": {
-   "asked": 88,
-   "used": 87,
+   "asked": 89,
+   "used": 88,
    "notes": {
     "SECTOR Reactors and power": 2,
-    "CEG Places and operations": 41,
+    "CEG Places and operations": 42,
     "UEC Deals and contracts": 1,
     "UEC Places and operations": 14,
     "license_tracker": 4,
@@ -89852,7 +90221,7 @@
     "desk_notes: CEG Places and operations": 2,
     "desk_notes: UUUU Places and operations": 2,
     "SECTOR Uranium market": 53,
-    "TLN Places and operations": 3,
+    "TLN Places and operations": 4,
     "UUUU Places and operations": 14,
     "UEC Business": 2,
     "UUUU Deals and contracts": 1,
@@ -89875,19 +90244,20 @@
     "SECTOR Desk lessons": 1,
     "SECTOR Research archive (round 86 basket gate)": 1,
     "SECTOR Research archive (round 90 regime switch)": 1,
-    "SECTOR Plants and outages": 1
+    "SECTOR Plants and outages": 1,
+    "coming_up": 1
    },
    "since": "2026-11-23"
   },
   "macro": {
-   "asked": 128,
-   "used": 125,
+   "asked": 129,
+   "used": 126,
    "notes": {
-    "SECTOR Uranium market": 92,
+    "SECTOR Uranium market": 93,
     "BWXT Snapshot": 9,
     "CCJ Snapshot": 5,
     "UUUU Snapshot": 9,
-    "SECTOR Government and laws": 84,
+    "SECTOR Government and laws": 85,
     "TLN Snapshot": 46,
     "2026-11-30: Resting buy at $355.66 expires if not filled; ch": 1,
     "2026-12-01: Watch PJM December capacity auction delay reques": 1,
@@ -89977,15 +90347,15 @@
    "since": "2026-11-23"
   },
   "risk": {
-   "asked": 129,
-   "used": 124,
+   "asked": 130,
+   "used": 125,
    "notes": {
     "BWXT Price behavior": 3,
     "CCJ Snapshot": 4,
     "BWXT Snapshot": 6,
     "SECTOR Uranium market": 62,
-    "TLN Snapshot": 40,
-    "TLN Legal": 4,
+    "TLN Snapshot": 41,
+    "TLN Legal": 5,
     "BWXT Legal": 3,
     "BWXT Leadership and insiders": 2,
     "BWXT Discoveries": 3,
@@ -90018,7 +90388,7 @@
     "NXE Discoveries": 1,
     "sector_pulse": 1,
     "Desk lessons": 1,
-    "CEG Discoveries": 4,
+    "CEG Discoveries": 5,
     "already_checked_facts: recurring pattern buying weakness": 1,
     "How to read the team's own predictions": 1,
     "SECTOR basket gate": 1,
@@ -90047,8 +90417,8 @@
    "since": "2026-11-23"
   },
   "review": {
-   "asked": 10,
-   "used": 8,
+   "asked": 11,
+   "used": 9,
    "notes": {
     "CEG Leadership and insiders": 1,
     "TLN Leadership and insiders": 1,
@@ -90058,17 +90428,19 @@
     "UUUU Snapshot": 4,
     "UUUU Leadership and insiders": 1,
     "UUUU Deals and contracts": 1,
-    "LEU Snapshot": 5,
+    "LEU Snapshot": 6,
     "LEU Leadership and insiders": 1,
     "LEU Deals and contracts": 2,
     "UUUU Legal": 2,
     "CCJ Snapshot": 1,
     "CCJ Legal": 1,
     "CCJ Deals and contracts": 1,
-    "UEC Snapshot": 1,
+    "UEC Snapshot": 2,
     "UEC Leadership and insiders": 1,
     "SECTOR Uranium market": 1,
-    "LEU Ownership and analysts": 1
+    "LEU Ownership and analysts": 1,
+    "UEC Deals and contracts": 1,
+    "UEC Discoveries": 1
    },
    "since": "2026-11-23"
   },
@@ -90359,7 +90731,7 @@
    ],
    [
     "2026-11-30",
-    64.69
+    64.84
    ]
   ],
   "NXE": [
@@ -90481,7 +90853,7 @@
    ],
    [
     "2026-11-30",
-    7.37
+    7.4
    ]
   ],
   "UEC": [
@@ -90603,7 +90975,7 @@
    ],
    [
     "2026-11-30",
-    6.04
+    6.07
    ]
   ],
   "DNN": [
@@ -90725,7 +91097,7 @@
    ],
    [
     "2026-11-30",
-    1.94
+    1.95
    ]
   ],
   "UUUU": [
@@ -90969,7 +91341,7 @@
    ],
    [
     "2026-11-30",
-    86.21
+    86.27
    ]
   ],
   "BWXT": [
@@ -91091,7 +91463,7 @@
    ],
    [
     "2026-11-30",
-    118.17
+    118.55
    ]
   ],
   "CEG": [
@@ -91213,7 +91585,7 @@
    ],
    [
     "2026-11-30",
-    238.55
+    239.84
    ]
   ],
   "VST": [
@@ -91335,7 +91707,7 @@
    ],
    [
     "2026-11-30",
-    125.26
+    125.98
    ]
   ],
   "TLN": [
@@ -91457,7 +91829,7 @@
    ],
    [
     "2026-11-30",
-    365.94
+    369.99
    ]
   ],
   "AMD": [
@@ -91579,7 +91951,7 @@
    ],
    [
     "2026-11-30",
-    433.05
+    436.61
    ]
   ],
   "SMR": [
@@ -91701,7 +92073,7 @@
    ],
    [
     "2026-11-30",
-    3.52
+    3.56
    ]
   ],
   "NNE": [
@@ -91823,39 +92195,79 @@
    ],
    [
     "2026-11-30",
-    9.75
+    9.87
    ]
   ]
  },
  "track": {
   "scout": {
-   "calls": 2,
-   "right": 0,
+   "calls": 4,
+   "right": 1,
    "last": [
     "UEC down 3d: +2.1% (wrong)",
-    "CCJ down 3d: +4.6% (wrong)"
+    "CCJ down 3d: +4.6% (wrong)",
+    "UEC down 3d: +3.8% (wrong)",
+    "LEU up 3d: +1.0% (right)"
    ]
   },
   "risk": {
-   "calls": 2,
+   "calls": 6,
    "right": 2,
    "last": [
     "TLN down 3d: -2.2% (right)",
-    "BWXT down 3d: -1.0% (right)"
+    "BWXT down 3d: -1.0% (right)",
+    "TLN down 3d: +4.8% (wrong)",
+    "UUUU down 3d: +18.2% (wrong)",
+    "LEU down 3d: +4.6% (wrong)",
+    "UEC down 3d: +10.6% (wrong)"
    ]
   },
   "questioner": {
-   "calls": 1,
+   "calls": 2,
    "right": 1,
    "last": [
-    "TLN down 3d: -2.2% (right)"
+    "TLN down 3d: -2.2% (right)",
+    "TLN down 3d: +5.5% (wrong)"
    ]
   },
   "investigator": {
-   "calls": 1,
+   "calls": 4,
    "right": 1,
    "last": [
-    "TLN down 3d: -2.5% (right)"
+    "TLN down 3d: -2.5% (right)",
+    "NXE down 3d: +10.4% (wrong)",
+    "UEC down 3d: +8.6% (wrong)",
+    "LEU down 3d: +4.0% (wrong)"
+   ]
+  },
+  "level": {
+   "calls": 2,
+   "right": 0,
+   "last": [
+    "TLN down 3d: +1.4% (wrong)",
+    "CCJ down 3d: +8.6% (wrong)"
+   ]
+  },
+  "macro": {
+   "calls": 2,
+   "right": 0,
+   "last": [
+    "UEC down 3d: +8.8% (wrong)",
+    "LEU down 3d: +1.2% (wrong)"
+   ]
+  },
+  "pm": {
+   "calls": 1,
+   "right": 0,
+   "last": [
+    "UEC down 3d: +10.6% (wrong)"
+   ]
+  },
+  "whale": {
+   "calls": 1,
+   "right": 0,
+   "last": [
+    "CCJ down 3d: +8.5% (wrong)"
    ]
   }
  },
@@ -92192,8 +92604,14 @@
    "days": 3,
    "date": "2026-11-24",
    "price": 5.85,
-   "result": null,
-   "why": "Checked the NXE desk notes: recent deal with Marubeni was a solar supply deal, not a uranium contract, and prior NXE news reactions were negative. The UEC breach is a Peninsula event, so its direct ef"
+   "result": "wrong",
+   "why": "Checked the NXE desk notes: recent deal with Marubeni was a solar supply deal, not a uranium contract, and prior NXE news reactions were negative. The UEC breach is a Peninsula event, so its direct ef",
+   "move_pct": 3.76,
+   "spy": 718.81,
+   "spy_move_pct": 1.93,
+   "excess_pct": 1.83,
+   "group_move_pct": null,
+   "claim_true": false
   },
   {
    "role": "investigator",
@@ -92252,8 +92670,14 @@
    "days": 3,
    "date": "2026-11-24",
    "price": 365.03,
-   "result": null,
-   "why": "I checked the zone against the heavy-volume node and the day's move; the zone is supported but the bounce depends on a headline that the crowd and macro reads both treat as unconfirmed."
+   "result": "wrong",
+   "why": "I checked the zone against the heavy-volume node and the day's move; the zone is supported but the bounce depends on a headline that the crowd and macro reads both treat as unconfirmed.",
+   "move_pct": 1.36,
+   "spy": 718.81,
+   "spy_move_pct": 1.93,
+   "excess_pct": -0.57,
+   "group_move_pct": null,
+   "claim_true": false
   },
   {
    "role": "risk",
@@ -92262,8 +92686,14 @@
    "days": 3,
    "date": "2026-11-24",
    "price": 353.11,
-   "result": null,
-   "why": "The basket-below-10-day-average rule blocks new buys, and TLN's 9.6% one-day rally on a peer move makes the support level unreliable. BWXT has no valid level, so there is nothing to act on there eithe"
+   "result": "wrong",
+   "why": "The basket-below-10-day-average rule blocks new buys, and TLN's 9.6% one-day rally on a peer move makes the support level unreliable. BWXT has no valid level, so there is nothing to act on there eithe",
+   "move_pct": 4.78,
+   "spy": 718.81,
+   "spy_move_pct": 1.93,
+   "excess_pct": 2.85,
+   "group_move_pct": null,
+   "claim_true": false
   },
   {
    "role": "pm",
@@ -92292,8 +92722,14 @@
    "days": 3,
    "date": "2026-11-24",
    "price": 6.7,
-   "result": null,
-   "why": "The NXE move is a bounce after a -40% quarter, and the headline is a routine drilling update, not new information. The basket is below its average, which blocks any new buys anyway."
+   "result": "wrong",
+   "why": "The NXE move is a bounce after a -40% quarter, and the headline is a routine drilling update, not new information. The basket is below its average, which blocks any new buys anyway.",
+   "move_pct": 10.45,
+   "spy": 718.81,
+   "spy_move_pct": 1.93,
+   "excess_pct": 8.52,
+   "group_move_pct": null,
+   "claim_true": false
   },
   {
    "role": "pm",
@@ -92312,8 +92748,14 @@
    "days": 3,
    "date": "2026-11-24",
    "price": 5.59,
-   "result": null,
-   "why": "Checked the recent headlines (a Wyoming mine breach affecting a peer, a UEC refining-project press release) and the desk notes; the breach is an unconfirmed operational story and the 9-minute drop is "
+   "result": "wrong",
+   "why": "Checked the recent headlines (a Wyoming mine breach affecting a peer, a UEC refining-project press release) and the desk notes; the breach is an unconfirmed operational story and the 9-minute drop is ",
+   "move_pct": 8.59,
+   "spy": 718.81,
+   "spy_move_pct": 1.93,
+   "excess_pct": 6.66,
+   "group_move_pct": null,
+   "claim_true": false
   },
   {
    "role": "macro",
@@ -92342,8 +92784,14 @@
    "days": 3,
    "date": "2026-11-24",
    "price": 5.58,
-   "result": null,
-   "why": "Checked the nowcast (Asia gap for UEC is only -0.26%), the sector pulse (basket below its 10-day average), the uranium spot and long-term prices (spot up 14% over 12 months, long-term up 15%), and the"
+   "result": "wrong",
+   "why": "Checked the nowcast (Asia gap for UEC is only -0.26%), the sector pulse (basket below its 10-day average), the uranium spot and long-term prices (spot up 14% over 12 months, long-term up 15%), and the",
+   "move_pct": 8.78,
+   "spy": 718.81,
+   "spy_move_pct": 1.93,
+   "excess_pct": 6.85,
+   "group_move_pct": null,
+   "claim_true": false
   },
   {
    "role": "risk",
@@ -92352,8 +92800,14 @@
    "days": 3,
    "date": "2026-11-24",
    "price": 4.88,
-   "result": null,
-   "why": "Checked the basket filter (below 10-day average, so no buys), the UUUU legal headline (filed Nov 23, already priced in), and the level quality note (no edge). All three say stay flat."
+   "result": "wrong",
+   "why": "Checked the basket filter (below 10-day average, so no buys), the UUUU legal headline (filed Nov 23, already priced in), and the level quality note (no edge). All three say stay flat.",
+   "move_pct": 18.24,
+   "spy": 718.81,
+   "spy_move_pct": 1.93,
+   "excess_pct": 16.31,
+   "group_move_pct": null,
+   "claim_true": false
   },
   {
    "role": "pm",
@@ -92382,8 +92836,14 @@
    "days": 3,
    "date": "2026-11-24",
    "price": 82.5,
-   "result": null,
-   "why": "The sector pulse is negative (basket -8.8% vs 10-day average), which blocks new buys by desk rule, and LEU's setup was already rejected on its history. Nothing new in the headlines or plant data overt"
+   "result": "wrong",
+   "why": "The sector pulse is negative (basket -8.8% vs 10-day average), which blocks new buys by desk rule, and LEU's setup was already rejected on its history. Nothing new in the headlines or plant data overt",
+   "move_pct": 4.57,
+   "spy": 718.81,
+   "spy_move_pct": 1.93,
+   "excess_pct": 2.64,
+   "group_move_pct": null,
+   "claim_true": false
   },
   {
    "role": "investigator",
@@ -92392,8 +92852,14 @@
    "days": 3,
    "date": "2026-11-24",
    "price": 82.92,
-   "result": null,
-   "why": "I checked the recent headlines and the LEU snapshot: the only new item is the investor day date, and the stock is down sharply with the basket below its 10-day average. A 6-minute +1.5% move on no fre"
+   "result": "wrong",
+   "why": "I checked the recent headlines and the LEU snapshot: the only new item is the investor day date, and the stock is down sharply with the basket below its 10-day average. A 6-minute +1.5% move on no fre",
+   "move_pct": 4.04,
+   "spy": 718.81,
+   "spy_move_pct": 1.93,
+   "excess_pct": 2.11,
+   "group_move_pct": null,
+   "claim_true": false
   },
   {
    "role": "risk",
@@ -92402,8 +92868,14 @@
    "days": 3,
    "date": "2026-11-24",
    "price": 5.49,
-   "result": null,
-   "why": "The basket-vs-average check (-8.7%) blocks any new buys regardless of the UEC-specific level, and the headlines are either unrelated or already priced in. Nothing new warrants a position."
+   "result": "wrong",
+   "why": "The basket-vs-average check (-8.7%) blocks any new buys regardless of the UEC-specific level, and the headlines are either unrelated or already priced in. Nothing new warrants a position.",
+   "move_pct": 10.56,
+   "spy": 718.81,
+   "spy_move_pct": 1.93,
+   "excess_pct": 8.63,
+   "group_move_pct": null,
+   "claim_true": false
   },
   {
    "role": "pm",
@@ -92412,8 +92884,14 @@
    "days": 3,
    "date": "2026-11-24",
    "price": 5.49,
-   "result": null,
-   "why": "I checked the desk's setup status (no waiting buy, no holding), the sector pulse (-8.7% vs 10-day average), and the headlines, which are either about a different company or already priced in. Nothing "
+   "result": "wrong",
+   "why": "I checked the desk's setup status (no waiting buy, no holding), the sector pulse (-8.7% vs 10-day average), and the headlines, which are either about a different company or already priced in. Nothing ",
+   "move_pct": 10.56,
+   "spy": 718.81,
+   "spy_move_pct": 1.93,
+   "excess_pct": 8.63,
+   "group_move_pct": null,
+   "claim_true": false
   },
   {
    "role": "investigator",
@@ -92452,8 +92930,14 @@
    "days": 3,
    "date": "2026-11-24",
    "price": 59.71,
-   "result": null,
-   "why": "I checked the basket trend, the market fear level, the stop distance against typical daily moves, and the volume profile. The falling basket and tight stop decided it, not the whale or crowd reads, wh"
+   "result": "wrong",
+   "why": "I checked the basket trend, the market fear level, the stop distance against typical daily moves, and the volume profile. The falling basket and tight stop decided it, not the whale or crowd reads, wh",
+   "move_pct": 8.59,
+   "spy": 718.81,
+   "spy_move_pct": 1.93,
+   "excess_pct": 6.66,
+   "group_move_pct": null,
+   "claim_true": false
   },
   {
    "role": "level",
@@ -92472,8 +92956,14 @@
    "days": 3,
    "date": "2026-11-24",
    "price": 85.22,
-   "result": null,
-   "why": "The basket is below its 10-day average and the VIX is up sharply, so market-wide fear is driving this more than anything in LEU. A short spike with no new headline is the kind of move the desk's resea"
+   "result": "wrong",
+   "why": "The basket is below its 10-day average and the VIX is up sharply, so market-wide fear is driving this more than anything in LEU. A short spike with no new headline is the kind of move the desk's resea",
+   "move_pct": 1.23,
+   "spy": 718.81,
+   "spy_move_pct": 1.93,
+   "excess_pct": -0.7,
+   "group_move_pct": null,
+   "claim_true": false
   },
   {
    "role": "scout",
@@ -92482,8 +92972,14 @@
    "days": 3,
    "date": "2026-11-24",
    "price": 85.43,
-   "result": null,
-   "why": "The story concerns one small research reactor and a fuel type still in early development, so it barely changes LEU's demand outlook. The desk notes show no LEU-specific policy or deal change, and the "
+   "result": "right",
+   "why": "The story concerns one small research reactor and a fuel type still in early development, so it barely changes LEU's demand outlook. The desk notes show no LEU-specific policy or deal change, and the ",
+   "move_pct": 0.98,
+   "spy": 718.81,
+   "spy_move_pct": 1.93,
+   "excess_pct": -0.95,
+   "group_move_pct": null,
+   "claim_true": true
   },
   {
    "role": "questioner",
@@ -92492,8 +92988,14 @@
    "days": 3,
    "date": "2026-11-24",
    "price": 350.64,
-   "result": null,
-   "why": "TLN fell 4% today with the PJM auction-delay decision still unconfirmed, and the only live order is a buy resting in a basket that our rule says should be closed to new buys. I checked the insider rec"
+   "result": "wrong",
+   "why": "TLN fell 4% today with the PJM auction-delay decision still unconfirmed, and the only live order is a buy resting in a basket that our rule says should be closed to new buys. I checked the insider rec",
+   "move_pct": 5.52,
+   "spy": 718.81,
+   "spy_move_pct": 1.93,
+   "excess_pct": 3.59,
+   "group_move_pct": null,
+   "claim_true": false
   },
   {
    "role": "risk",
@@ -92552,8 +93054,14 @@
    "days": 3,
    "date": "2026-11-24",
    "price": 59.78,
-   "result": null,
-   "why": "I checked the setups: every candidate was skipped by the basket gate, and the desk lessons say judge the rule on the full sample, not one outcome. Nothing in the data supports a new buy today."
+   "result": "wrong",
+   "why": "I checked the setups: every candidate was skipped by the basket gate, and the desk lessons say judge the rule on the full sample, not one outcome. Nothing in the data supports a new buy today.",
+   "move_pct": 8.46,
+   "spy": 718.81,
+   "spy_move_pct": 1.93,
+   "excess_pct": 6.53,
+   "group_move_pct": null,
+   "claim_true": false
   },
   {
    "role": "pm",
@@ -97778,6 +98286,40 @@
     "node_ratio": 0.28,
     "skip": true
    }
+  },
+  {
+   "date": "2026-11-30",
+   "ticker": "CCJ",
+   "zone": 58.44,
+   "entry": 58.67,
+   "stop": 57.74,
+   "target": 71.85,
+   "vp": {
+    "value_low": 59.52,
+    "value_high": 76.13,
+    "heaviest_price": 74.4,
+    "position": "below value",
+    "node": "normal",
+    "node_ratio": 0.95,
+    "skip": true
+   }
+  },
+  {
+   "date": "2026-11-30",
+   "ticker": "CEG",
+   "zone": 230.57,
+   "entry": 231.5,
+   "stop": 227.81,
+   "target": 257.5,
+   "vp": {
+    "value_low": 234.65,
+    "value_high": 278.17,
+    "heaviest_price": 251.65,
+    "position": "below value",
+    "node": "thin",
+    "node_ratio": 0.28,
+    "skip": true
+   }
   }
  ],
  "hawk_cool": {},
@@ -97785,6 +98327,11 @@
   [
    1796049283.3488712,
    "LEU",
+   1
+  ],
+  [
+   1796049392.372802,
+   "TLN",
    1
   ]
  ],
@@ -97931,6 +98478,14 @@
    "title": "LEU trade +5.83",
    "lesson": "A panic_rebound buy must pass the basket-below-10-day-average block before entry, even when the stock looks oversold and the trade later wins.",
    "cause": "bad_setup"
+  },
+  {
+   "date": "2026-11-30",
+   "kind": "wrong_calls",
+   "title": "15 wrong predictions by the team",
+   "lesson": "When the whole nuclear basket is moving together, a single-stock down call is really a call against the basket; check the basket trend first and do not treat a group bounce as stock-specific weakness.",
+   "cause": "decision",
+   "fix": "Test on 2008-2026 history whether down calls on single nuclear names that fire while the basket is rising underperform the group's own bounce; if they do, require basket-trend agreement before any single-name down call is logged."
   }
  ],
  "shadow": [
@@ -98329,7 +98884,7 @@
  },
  "watchdog": {},
  "watchdog_since": "2026-11-23 16:09",
- "watchdog_last": "2026-11-30 09:34",
+ "watchdog_last": "2026-11-30 09:35",
  "earnings_read": [
   "0001193125-26-439858",
   "0001062993-26-005762",
@@ -101651,29 +102206,29 @@
  "news_pending": [],
  "egress": {
   "month": "2026-11",
-  "bytes": 125557192,
-  "last_tx": 677621001,
+  "bytes": 126715072,
+  "last_tx": 678778881,
   "since": "2026-11-29 18:35",
   "parts": {
    "_month": "2026-11",
    "_start_bytes": 9996154,
    "_since": "2026-11-29 19:08",
    "fetch": [
-    26835034,
-    36327
+    26893997,
+    36427
    ],
    "fetch_new_connections": [
     0,
     375
    ],
-   "_other_bytes": 85987157,
+   "_other_bytes": 86207019,
    "git": [
-    810167,
-    28
+    823799,
+    29
    ],
    "ai": [
-    1928680,
-    88
+    2794103,
+    108
    ]
   }
  },
@@ -102047,7 +102602,7 @@
   },
   "_t": 1796041260.339757
  },
- "radar_live_at": 1796048909.4312837,
+ "radar_live_at": 1796049414.822555,
  "overnight_health": {
   "at": "2026-11-30 03:50",
   "priced": [
@@ -102230,5 +102785,26 @@
   "composite_z": 1.27
  },
  "git_fail_since": 0,
- "calendar_week": []
+ "calendar_week": [],
+ "team_seat": {
+  "tier": 0,
+  "since": "2026-11-30",
+  "history": [],
+  "name": "Practice",
+  "size_pct": 0,
+  "max_open": 0,
+  "record": {
+   "n": 0,
+   "days": 0
+  },
+  "recent": {
+   "n": 0,
+   "days": 0
+  },
+  "real": {
+   "n": 0
+  },
+  "next": "To reach Rookie: 10 more scored picks; picks on 8 more days; an average lead over the S&P of +0.5% (now +0.00%); steadier results (t 0.0 of 1.0); 55% of picks beating the S&P (now 0%)",
+  "updated": "2026-11-30"
+ }
 }
