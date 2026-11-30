@@ -135,3 +135,17 @@ Rotation: 1 insiders/holders -> 2 government/regulators -> 3 people -> 4 idea la
 - Next run: thread 2 (government/regulators): Dec 3 Texas PUC Comanche Peak vote outcome, House permitting bill in the lame
   duck, NRC December actions (Palisades/Crane, Oklo, TerraPower), any Section 232 uranium move. First turn any round78/83/84
   JSON on main into verdicts (round64_darwin_sweep.py before calling anything a win).
+
+## 2026-11-30 ~09:00 UTC, thread 2 (government and regulators)
+- Owner questions: none open (no "from": "owner" items in research_queue). round78/83/84 JSON still not on main (VM data requests pending).
+- Permitting bill: House Rules Committee set for Nov 30, floor vote planned week of Dec 1 (simple-majority rule; Huffman/Casten/Levin/CPC against,
+  Freedom Caucus silent). The NRC "skip uncontested hearings" change already passed the House alone (H.R. 5549, voice vote Nov 11). Fallback vehicle if
+  it fails: government funding bill or NDAA. Federal calendar fact updated.
+- NRC Nov 20-30: no news release on our companies since the Nov 9 Long Mott permit; Federal Register: Orano draft EIS (Nov 25), Holtec Pioneer SMR-300
+  CP application received, General Matter EIS notice, Nine Mile Point 1 EA (CEG, routine). DOE: nothing new found after the Oct loans.
+- New: the CR expires Dec 11 (lapse Dec 12), shutdown called "more likely" in late-Nov reporting. Tested round89_shutdown_deadlines.py (4 shutdowns,
+  25 averted deadlines, 2011-2025, two baskets vs SPY): no effect that holds in both eras; the Oct 2025 shutdown coincided with a +30% nuclear rally.
+  A lapse pauses NRC routine licensing after carryover (~10 working days), so it can slip dated NRC items. Event fact added (expires 2027-01-31).
+- Not done: Texas PUC Comanche Peak vote is Dec 3 (outcome not yet known); Salem 1 questioner item left to the Questioner/agents (not an owner question).
+- Next run: thread 3 (people): outcome of the Dec 3 PUC vote and the House permitting vote, NNE/SMR conference remarks (UBS, B. Riley early Dec),
+  NXE Dec 16 first concrete; first turn any round78/83/84 JSON on main into verdicts (round64_darwin_sweep.py before calling anything a win).

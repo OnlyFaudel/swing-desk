@@ -82,5 +82,72 @@
   "plug_in": "Add these 7 companies' results days to the calendar (already among the rules' big-tech results days) and, for the evening after each call, add Google News terms '<company> earnings call power', '<company> nuclear', 'Musk power constraint'. Read the 8-K exhibit 99.1 for the words power, energy, electricity, nuclear, gigawatt. Transcripts behind logins stay out.",
   "status": "proposed",
   "found_at": "2026-11-29 23:40"
+ },
+ {
+  "for": "req-etf-mechanics",
+  "need": "URA daily holdings, shares outstanding and NAV (Global X Uranium ETF)",
+  "source": "Global X fund page",
+  "url": "https://www.globalxetfs.com/funds/ticker/ura",
+  "cost": "free",
+  "how": "page with a 'Download Full CSV' link (holdings 'As of' date shown); fund details show Shares Outstanding (139,711,666 as of Nov 27 2026), NAV ($29.08, 'calculated once a day (normally at 4:00 p.m. eastern time)'), net assets $4.06B, 59 holdings",
+  "terms_ok": null,
+  "plug_in": "Once a day after 6 PM ET the VM opens the fund page and follows the 'Download Full CSV' link (its address wasn't visible in the page text here, so the VM should read it off the page, not guess it). Visible columns: Net Assets (%), Ticker, Name, SEDOL, Market Price ($), Shares Held, Market Value ($). Store shares outstanding per day: day-over-day change x NAV = creations/redemptions in dollars, and x each stock's weight = the shares URA had to buy or sell. Index: Solactive Global Uranium & Nuclear Components TR (SOLURAN2/SOLURANT); rules in calendar.json. Caps (Global X summary 3/26/24): pure-play max 22.5%, pure-plays >=5% together <=47.5%, others 4.75%, physical-uranium trusts together <=10%, non-pure-play 2%.",
+  "status": "proposed (Global X site terms not read yet)"
+ },
+ {
+  "for": "req-etf-mechanics",
+  "need": "URNM and URNJ daily holdings, shares outstanding and NAV (Sprott uranium ETFs)",
+  "source": "Sprott ETFs fund pages",
+  "url": "https://sprottetfs.com/urnm-sprott-uranium-miners-etf",
+  "cost": "free",
+  "how": "page; 'Download All Holdings' link under 'Holdings - As of <date>'; 'ETF Fund Details <date>' block with Shares Outstanding (URNM 41,145,000; URNJ 17,810,000 on Nov 27 2026), NAV (URNM $37.05, URNJ $14.57), total net assets (URNM $1.52B, URNJ $259.6M), premium/discount",
+  "terms_ok": null,
+  "plug_in": "Daily after 6 PM ET read both pages (URNJ: https://www.sprottetfs.com/urnj-sprott-junior-uranium-miners-etf) and follow 'Download All Holdings' as shown on the page. Columns: Security, Market Value, Symbol, SEDOL, Quantity, Weight. Save shares outstanding per day for the flow math. Quantity changes in the holdings file show what the fund actually bought or sold (including Sprott Physical Uranium Trust units, 19.0% of URNM on Nov 27). The rebalance sheets (URNM https://api.sprott.com/media/13qng3ig/surnm-index-rebalance.pdf, URNJ https://api.sprott.com/media/do2dyj31/urnj-index-rebalance.pdf) are replaced after each rebalance; save a copy each quarter.",
+  "status": "proposed (sprottetfs.com terms not read yet)"
+ },
+ {
+  "for": "req-etf-mechanics",
+  "need": "NLR daily holdings and NAV (VanEck Uranium and Nuclear ETF)",
+  "source": "VanEck fund page",
+  "url": "https://www.vaneck.com/us/en/investments/uranium-nuclear-energy-etf-nlr/overview/",
+  "cost": "free",
+  "how": "page; 'Download XLS' link on 'Daily Holdings (%) as of <date>' (columns Ticker, Holding Name, % of Net Assets, Market Value (US$)); 'NAV & Premium/Discount History' (daily) under Fund Documents. Shares outstanding is not on the overview text; total net assets $2.94B on Nov 6 2026",
+  "terms_ok": null,
+  "plug_in": "Daily: follow the 'Download XLS' link from the page. NLR is utilities-heavy (PEG 10.18%, CEG 9.42%, Fortum 8.50%, CCJ 7.86%, CGN Power 7.13% on Nov 5 2026), so it matters for CEG more than for the miners. Shares outstanding: derive from net assets / NAV until a field is found. Index: MVIS Global Uranium & Nuclear Energy (MVNLRTR), quarterly reviews; MarketVector's review data files need a registered (free) login, so the VM should only use the public announcement and the fund's own holdings.",
+  "status": "proposed (VanEck terms not read yet)"
+ },
+ {
+  "for": "req-etf-mechanics",
+  "need": "Official holdings for all five ETFs (fallback that is certainly allowed)",
+  "source": "SEC EDGAR N-PORT filings (monthly portfolio reports; made public quarterly with a 60-day lag)",
+  "url": "https://www.sec.gov/Archives/edgar/data/1728683/000138713123008328/urnm-497k_070323.htm",
+  "cost": "free",
+  "how": "EDGAR filings by trust: Sprott Funds Trust (CIK 1728683: URNM, URNJ), Exchange Traded Concepts Trust (CIK 1452937: NUKZ); Global X Funds and VanEck ETF Trust CIKs to look up on EDGAR",
+  "terms_ok": true,
+  "plug_in": "Quarterly: pull NPORT-P for each trust from EDGAR (the bot already reads EDGAR with its User-Agent), match the series to URA/URNM/URNJ/NLR/NUKZ, store share counts per holding. Too late for trading, but it checks the daily files and back-fills history.",
+  "status": "proposed",
+  "url_note": "this link is a URNM 497K in the Sprott Funds Trust's EDGAR folder, given as the trust's filing location; the N-PORT filings sit in the same trust's filing list"
+ },
+ {
+  "for": "req-etf-mechanics",
+  "need": "Index rules and rebalance calendars for URA, URNM, URNJ, NLR, NUKZ",
+  "source": "index providers' methodology documents",
+  "url": "https://index-docs.vettafi.com/Documents/d65fd2ac-4a2f-475c-8ff3-e6bf78d69941/VettaFi%20Global%20Uranium%20Mining%20Index%20Methodology.pdf",
+  "cost": "free",
+  "how": "PDFs: URNM = VettaFi Global Uranium Mining Index (URNMX, methodology Jun 2026; factsheet https://index-docs.vettafi.com/Factsheets/URNMX%20Factsheet.pdf); URNJ = Nasdaq Sprott Junior Uranium Miners (https://indexes.NASDAQomx.com/docs/methodology_NSURNJ.pdf); URA = Solactive (https://www.solactive.com/downloads/Guideline-Solactive-SOLURAN2.pdf, Global X summary https://wp.globalxetfs.com/content/files/URA-IM.pdf); NLR = MarketVector reviews page https://www.marketvector.com/data/reviews/hard-asset; NUKZ = VettaFi factsheet https://index-docs.vettafi.com/Factsheets/NUKZX%20Factsheet.pdf",
+  "terms_ok": true,
+  "plug_in": "Not a feed: the dates are in calendar.json. Recheck each PDF's date once a quarter; if it changes, queue a request to update the calendar. Watch out: the other VettaFi document 'VettaFi Sprott Uranium Miners Index' (URNMXA, last trading day of March/September) is NOT the index URNM tracks; URNMX is.",
+  "status": "proposed"
+ },
+ {
+  "for": "req-etf-mechanics",
+  "need": "Sprott Physical Uranium Trust daily pounds held, units outstanding, NAV and premium/discount (to see its buying and its ATM issuance)",
+  "source": "Sprott Physical Uranium Trust page",
+  "url": "https://sprott.com/uranium",
+  "cost": "free",
+  "how": "page; 'Previous Close' block ('Data last updated <day> 6:00 PM EST'): Total lbs U3O8 (81,697,348 on Nov 27 2026), units outstanding (344,156,215), NAV/unit US$21.45, TSX close US$18.00, premium/discount -16.08%; quarterly count of days at premium vs discount; charts of daily and cumulative pounds acquired",
+  "terms_ok": null,
+  "plug_in": "Daily after 6 PM ET: store lbs and units. A rise in units = ATM units sold; a rise in lbs = uranium bought (the purchase usually follows the raise). Write a calendar.json 'Sprott bought' entry for each day lbs rise. The ATM sells only near or above NAV (prospectus supplement Jan 3 2024, as summarised: not 'less than 100% of the most recently calculated NAV per trust unit'; verbatim check still owed), so while the discount is -16% (0 premium days in Q3 2026) the trust can't raise money and the sprott_purchase card should be treated as dormant. Spot buying limited to 9.0M lb per calendar year while the prospectus is effective.",
+  "status": "proposed (sprott.com terms not read yet)"
  }
 ]
