@@ -123,6 +123,19 @@ def parse_body(text, ticker, when):
     return out
 
 
+def _lock(path, max_age=7200):
+    """One run at a time (a relaunch while the last run is still going just exits)."""
+    try:
+        if os.path.exists(path) and time.time() - os.path.getmtime(path) < max_age:
+            pid = int((open(path).read().strip() or "0"))
+            if pid and os.path.exists(f"/proc/{pid}"):
+                return False
+        open(path, "w").write(str(os.getpid()))
+    except Exception:
+        pass
+    return True
+
+
 def _get(params):
     import yfshim
     return yfshim._alpaca(URL + "?" + urllib.parse.urlencode(params))
@@ -194,6 +207,8 @@ def _roundup_bodies(ticker, roundups, pace):
 
 def backfill(tickers=TICKERS, pace=0.6, max_calls=900):
     """Walk each ticker's news back to 2015 (newest first), one ticker at a time, resumable."""
+    if not _lock(OUT + ".lock"):
+        return {"skipped": "another backfill is running"}
     doc = _load()
     calls = 0
     for t in tickers:
@@ -225,6 +240,10 @@ def backfill(tickers=TICKERS, pace=0.6, max_calls=900):
         if calls >= max_calls:
             break
     _save(doc)
+    try:
+        os.remove(OUT + ".lock")
+    except Exception:
+        pass
     return {"calls": calls, "actions": len(doc["actions"]), "done": [t for t, v in doc["backfill"].items() if v == "done"]}
 
 
