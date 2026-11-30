@@ -409,6 +409,24 @@ def collect(cfg, max_age_days=4):
                 continue
             raw.append({"title": title, "outlet": name, "summary": summ, "link": e.get("link"), "ts": _ts(e), "place": name, "base": []})
         vault.save("intel", name, keep_all)
+    try:  # where the players publish (players.py: RSS the Hunter confirmed), 3 feeds per run in turn; never X
+        import players as _pl
+        pf = _pl.feeds()
+        if pf:
+            k = int(time.time() // 600) % max(1, (len(pf) + 2) // 3)
+            for name, url, tks in pf[k * 3:k * 3 + 3]:
+                ents = _feed(url)
+                health[f"Player: {name}"] = None if ents is None else len(ents)
+                keep_all = []
+                for e in ents or []:
+                    title, summ = _clean(e.get("title"), 220), _clean(e.get("summary"))
+                    keep_all.append({"title": title, "summary": summ, "link": e.get("link"), "ts": _ts(e), "place": f"Player: {name}"})
+                    if _route(title + " " + summ, cfg, []) or relevant(title + " " + summ, [("@nuke",)]):
+                        raw.append({"title": f"{name}: {title}"[:220], "outlet": name, "summary": summ, "link": e.get("link"), "ts": _ts(e),
+                                    "place": f"Player: {name}", "base": [t for t in tks if t in cfg["tickers"]]})
+                vault.save("intel", f"Player: {name}", keep_all)
+    except Exception as e:
+        print("player feeds", e)
     own = [c for c in (cfg.get("sec_cik") or {}).values() if c]
     for phrase, tk in EFTS:  # other companies' SEC filings that name ours (customers, partners, holders, lenders)
         if not any(t in cfg["tickers"] for t in tk):
