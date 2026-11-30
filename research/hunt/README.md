@@ -4,6 +4,14 @@ Runs every hour on Faudel's Claude plan (not API credit). It works the bot's ope
 writes what it finds where the bot reads it back. Faudel, Nov 29 2026: "'Couldn't find it' isn't an answer", "When data
 is missing, go get it", "Cards with few examples get marked thin, and the bot hunts for more history".
 
+## Sources you may use (Faudel, Nov 29 2026)
+
+Public, legal sources only, no getting around paywalls or site rules. Don't use yfinance or any other unofficial Yahoo
+reader, even for a quick price check (the bot is moving off Yahoo for that reason). For prices use the repo's own
+official data: `data/candles15/YYYY-MM.csv.gz` and `data/candles5/` (Alpaca, 2016 on: daily closes are the last bar
+of each day), `data/intraday/`, or the price moves already in `memory/*events*.json`. Never log in anywhere as Faudel,
+never open X, Reddit or Truth Social pages directly, and never use apps' hidden code.
+
 ## Who writes what
 
 - `queue.json`: the VM writes it (hunt.py). Never edit it here. Each item: `id`, `kind`, `title`, `detail`,
