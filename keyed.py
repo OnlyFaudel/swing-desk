@@ -94,8 +94,8 @@ def eia(st):
 # Faudel, Nov 30 2026: "switch gas and oil to EIA's official prices". Daily prices from EIA's API (same key, public data).
 # The macro events (price_events.py) use the NYMEX front months, as before with Yahoo's NG=F/CL=F, but without their
 # expiry jumps: on the first trading day of a new front month the move is measured against that contract's own price the
-# day before (contract 2). EIA posts these daily prices about once a week, so the last few days are filled from the
-# other source until EIA catches up.
+# day before (contract 2). EIA posts these daily prices about once a week, so the last few days come from the UNG and USO
+# stand-ins on Alpaca until EIA catches up (Faudel, Nov 30: "use the USO and UNG stand-ins from Alpaca, not Yahoo").
 EIA_PRICES = {
     "RNGWHHD": ("natural-gas/pri/fut", "Henry Hub natural gas spot", "$/MMBtu"),
     "RNGC1": ("natural-gas/pri/fut", "NYMEX natural gas futures, front month", "$/MMBtu"),

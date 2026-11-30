@@ -113,13 +113,48 @@ def _eia_events(tickers, start):
     return out, last
 
 
+ALPACA_FILL = {"gas": "UNG", "oil": "USO"}
+
+
+def _alpaca_fill(tickers, last):
+    """The days after EIA's last published day: the UNG and USO stand-ins from Alpaca, whatever the data mode (Faudel, Nov 30
+    2026: "For the recent days EIA hasn't published yet, use the USO and UNG stand-ins from Alpaca, not Yahoo. EIA fills
+    in the history once it catches up."). Same event names and sizes; replaced by EIA's own days at the next rebuild after
+    EIA posts them."""
+    import datetime as dt
+    import yfshim
+    try:
+        since = dt.date.fromisoformat(min(last.values())) - dt.timedelta(days=10)
+        px = yfshim._official_download(list(ALPACA_FILL.values()), start=str(since), auto_adjust=True)["Close"]
+    except Exception as e:
+        print("alpaca fill", type(e).__name__, str(e)[:120])
+        return []
+    out = []
+    for key, sym in ALPACA_FILL.items():
+        if sym not in px:
+            continue
+        name, thr, _ = EIA_EVENTS[key]
+        s_ = px[sym].dropna()
+        ch = s_.pct_change()
+        for way, m in (("up", ch >= thr), ("down", ch <= -thr)):
+            for d in m.index[m.fillna(False).values]:
+                if str(d.date()) <= last[key]:
+                    continue
+                title = f"Big day for {name}: {way} ({sym} {ch[d] * 100:+.1f}%, Alpaca, until EIA posts the day)"
+                for t in list(tickers) + ["_basket"]:
+                    out.append({"ticker": t, "date": str(d.date()), "title": title, "type": f"macro_{key}_{way}",
+                                "source": f"markets ({sym}, Alpaca)", "r0": None, "r1": None, "r5": None, "r20": None, "r60": None,
+                                "x5": None, "x20": None})
+    return out
+
+
 def _with_eia(out, tickers, start, mode):
-    """Gas and oil: EIA's official prices replace the other source up to EIA's last published day; later days (EIA posts
-    weekly) keep the other source's events until EIA catches up."""
+    """Gas and oil: EIA's official prices up to EIA's last published day; the days after it (EIA posts about weekly) from
+    the UNG and USO stand-ins on Alpaca until EIA catches up. The other source's gas and oil events are dropped."""
     eia, last = _eia_events(tickers, start)
     if eia is None:
         return out, False
-    keep = [e for e in out if not any(e.get("type", "").startswith(f"macro_{k}_") and e["date"] <= last[k] for k in EIA_EVENTS)]
+    keep = [e for e in out if not e.get("type", "").startswith(tuple(f"macro_{k}_" for k in EIA_EVENTS))]
     if mode == "compare":  # side by side: does EIA flag the same big days as the futures (Yahoo)?
         try:
             import yfshim as yf
@@ -133,13 +168,14 @@ def _with_eia(out, tickers, start, mode):
             yf._flush()
         except Exception as e:
             print("eia compare", e)
-    return keep + eia, True
+    return keep + eia + _alpaca_fill(tickers, last), True
 
 
 def _macro(tickers, start):
     """The economy's big daily moves, attached to every stock (so the engine can see which group they help or hurt) and
     to the basket: gas sets power prices (CEG/VST/TLN), rates hit builders and miners raising money, the dollar and oil move commodities.
-    Gas and oil come from EIA's official daily prices once its history is in (keyed.py), whatever the data source mode.
+    Gas and oil come from EIA's official daily prices once its history is in (keyed.py), whatever the data source mode,
+    and from UNG and USO on Alpaca for the days EIA hasn't posted yet.
     After the switch off Yahoo: the ETF stand-ins from 2016 for the dollar and the 10-year, the futures-based events
     before 2016 kept as they were; until then the futures (Yahoo), with the ETF version compared day by day."""
     import yfshim as yf
