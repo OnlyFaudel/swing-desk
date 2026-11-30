@@ -1,4 +1,26 @@
 {
  "how_to_queue": "Add patterns here for the bot's Pattern Lab (pattern_lab.py): each needs a unique id, name, conditions (1-4 of {f, op, v} using the features listed in pattern_lab.FEATURES; op is <, <=, >, >= or between with v [low, high]), horizon (1, 2, 3, 5, 10 or 20 sessions), universe (nuclear, related or all), claim (beats or lags the S&P), why (the economic reason) and by. The bot tests each id once on 2008-2026 and records the result in data/pattern_lab/ledger.json; never edit or remove entries here.",
- "patterns": []
+ "patterns": [
+  {
+   "id": "exp-20261130-1",
+   "name": "sector-only surge: nuclear basket up 5%+ while the S&P is flat or down",
+   "conditions": [
+    {
+     "f": "basket_ret_1d",
+     "op": ">=",
+     "v": 5
+    },
+    {
+     "f": "spy_ret_1d",
+     "op": "<=",
+     "v": 0.5
+    }
+   ],
+   "horizon": 10,
+   "universe": "nuclear",
+   "claim": "beats",
+   "why": "A big group-wide jump on a day the market did nothing is usually sector news (supply cuts, policy, contracts) that the market re-prices over days, not a risk-on beta move. Explorer's basket-level check (2008-26, non-overlapping, 9 threshold/horizon variants looked at, so treat as snooped): +2.8% vs SPY over 10 sessions, t 2.0, positive in both eras; the narrower supply-headline subset showed no drift, so the lab's per-stock test decides.",
+   "by": "explorer"
+  }
+ ]
 }
