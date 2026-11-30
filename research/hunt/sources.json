@@ -469,5 +469,79 @@
    "https://altindex.com/toplist/reddit-mentions"
   ],
   "found_at": "2026-11-30 08:15"
+ },
+ {
+  "for": "req-truth-social-official",
+  "need": "The President's Truth Social posts in real time (question 1: does Truth Social itself offer an official feed or API?)",
+  "source": "Trump Media & Technology Group 'Truth API' (licensed real-time data feed, launched Aug 1 2026)",
+  "url": "https://www.cbsnews.com/news/truth-api-trump-media/",
+  "cost": "about $60,000-$100,000 a month (interim CEO Kevin McGurn to the FT, as relayed by a vendor blog; Washington Examiner reports '$100,000'). No free, cheap or delayed tier reported.",
+  "how": "licensed real-time feed sold to trading firms; sign-up by email (licensing@tmediatech.com per the press release as quoted by getanyapi.com); no public docs or portal",
+  "terms_ok": true,
+  "plug_in": "None for us. It is the only official machine feed of Truth Social posts, and it is legal, but at $60-100k a month it costs 60-100x the whole paper account. Coverage of @realDonaldTrump is implied ('highest-ranking accounts', 'most market-moving Truths') but not stated in what I read. Head start: '50 milliseconds' (CEO on CNBC, relayed by a vendor blog, unverified). Archive back to 2022.",
+  "status": "paid (needs Faudel's OK)",
+  "note": "Not recommended: price is absurd for a $1k paper account. Truth Social has no free public API or developer portal (vendor blogs agree: 'no official developer API'). Truth Social's own Terms of Service were NOT read: the help-center page that mentions them came back without links, and I don't build addresses. Third-party 'Truth Social scrapers' (Apify actors, ScrapeCreators, spider.cloud, rss.app) work by scraping and one says it uses 'rotating proxies, bypassing detection': off-limits under Faudel's no-scraping rule. Sen. Warner's letter called the paid feed 'a clear and unacceptable pathway for corruption' (Washington Examiner).",
+  "sources": [
+   "https://www.cbsnews.com/news/truth-api-trump-media/",
+   "https://www.washingtonexaminer.com/news/business/4682459/truth-social-early-access-trump-post-high-price-trump-media-second-quarter-assets/",
+   "https://getanyapi.com/blog/truth-social-api",
+   "https://investinglive.com/stocks/trump-to-sell-faster-access-to-his-truth-social-posts",
+   "https://scrapecreators.com/blog/truth-social-api-trump",
+   "https://help.truthsocial.com/legal/law-enforcement"
+  ],
+  "found_at": "2026-11-30 09:21"
+ },
+ {
+  "for": "req-truth-social-official",
+  "need": "An official government republication of the President's Truth Social posts (question 2)",
+  "source": "whitehouse.gov 'Releases' section: occasional 'ICYMI: Statement from President Donald J. Trump' pages",
+  "url": "https://www.whitehouse.gov/releases/",
+  "cost": "free",
+  "how": "page (WordPress site; each ICYMI page carries an image of the post and a link to it, not the text)",
+  "terms_ok": true,
+  "plug_in": "Low value. Only selected posts are republished, as an image plus a link, and slowly: the one case measured (post 117055247374455490, 2026-08-07 16:48:48 UTC) went up on whitehouse.gov at 18:04:10 UTC, 75 minutes later. No feed link was visible on the page. If the VM wants it anyway: read the /releases/ listing every 15 min, keep titles starting 'ICYMI: Statement from President', and take the truthsocial.com post id from the link (ms = id >> 16) as the true post time. Check on the VM whether the listing page advertises an RSS link (WordPress sites usually do) before polling HTML. U.S. government work, public domain.",
+  "status": "proposed",
+  "note": "Not a real-time route; useful only as an official confirmation and for the exact post id/time. The Daily Compilation of Presidential Documents (govinfo) does not carry Truth Social posts as far as the 2026 checklist search shows.",
+  "sources": [
+   "https://www.whitehouse.gov/releases/2026/08/icymi-statement-from-president-donald-j-trump/",
+   "https://www.whitehouse.gov/releases/"
+  ],
+  "found_at": "2026-11-30 09:21"
+ },
+ {
+  "for": "req-truth-social-official",
+  "need": "News that relays the President's Truth Social posts fast, with a public feed (question 3): Newsquawk public headline pages",
+  "source": "Newsquawk public headline pages (newsquawk.com/headlines/...)",
+  "url": "https://www.newsquawk.com/headlines/us-president-trump-posts-that-he-is-watching-data-centres-closely",
+  "cost": "free pages (the live squawk is a paid subscription; price not checked)",
+  "how": "page; each headline links the original truthsocial.com post",
+  "terms_ok": null,
+  "plug_in": "Measured lag of the free pages vs the post time (post id >> 16): data-centres post 2026-10-21 05:37:08 UTC -> page 05:58 (21 min); 'PEACE THROUGH STRENGTH' 2026-03-23 03:48:28 -> 04:10 (21.5 min); 'NO MORE MR. NICE GUY' 2026-08-28 12:26:38 -> 12:47 (20.4 min). A steady ~20-21 minute lag, which looks like a deliberate delay for non-subscribers. No feed link on the pages. Not proposed for automated reading until the terms are read.",
+  "status": "proposed",
+  "note": "Corrects x_test.md case 7, which said 'Newsquawk feed 05:38 UTC': the public page is stamped 05:58 UTC. The terms page (newsquawk.com/terms) came back with only its description ('your licence to use the service'), no clauses, so terms are unknown: treat as no until the VM reads them. Its value for us is the post id it links, which gives the exact post time for back-tests.",
+  "sources": [
+   "https://www.newsquawk.com/headlines/us-president-trump-posts-that-he-is-watching-data-centres-closely",
+   "https://www.newsquawk.com/headlines/us-president-trump-posts-peace-through-strength-to-put-it-mildly",
+   "https://www.newsquawk.com/headlines/us-president-trump-posts-an-image-saying-no-more-mr-nice-guy-",
+   "https://www.newsquawk.com/terms"
+  ],
+  "found_at": "2026-11-30 09:21"
+ },
+ {
+  "for": "req-truth-social-official",
+  "need": "A public feed of all the President's Truth Social posts with exact post times (question 3, archive route)",
+  "source": "Trump's Truth (trumpstruth.org), an archive run by Defending Democracy Together (not affiliated with Truth Social)",
+  "url": "https://trumpstruth.org/about",
+  "cost": "free",
+  "how": "RSS: https://www.trumpstruth.org/feed (the About page says it takes start_date, end_date and limit 1-500, default 100)",
+  "terms_ok": null,
+  "plug_in": "Candidate, pending terms. Each item page shows the post's exact time (meta published_time, e.g. 2026-10-21T05:37:08Z for post 117477279556215047) and the truthsocial.com link. How fast new posts appear is unknown: the item page shows a 'Capture Date' (Nov 29 2026 for the Oct 21 post, i.e. a later re-capture), so latency must be measured live. VM test before any use: (1) read trumpstruth.org/robots.txt and the FAQ (trumpstruth.org/faq) for terms and crawler rules; (2) if allowed, poll /feed every 5 min for a week, log (post id, post time = id >> 16, first time seen in the feed) and report the median lag; (3) keep posts mentioning data center, electricity, power, grid, nuclear, uranium, reactor, tariff on uranium, or our companies. Use it only if robots.txt allows our agent and lag is under ~10 min.",
+  "status": "proposed",
+  "note": "The About page states no terms, license or crawler policy; the FAQ and feed fetches here timed out on approval, so they are unread. It is an advocacy group's archive, so it is 'news that relays the posts' in spirit, but check robots.txt the same way the APP was checked (APP was dropped for blocking AI crawlers).",
+  "sources": [
+   "https://trumpstruth.org/about",
+   "https://www.trumpstruth.org/statuses/42533"
+  ],
+  "found_at": "2026-11-30 09:21"
  }
 ]
