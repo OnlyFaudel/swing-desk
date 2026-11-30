@@ -1,0 +1,100 @@
+{
+"trials": 2,
+"tests": [
+{
+"date": "2026-11-30",
+"key": "nuclear|10|beats|basket_ret_1d>=5.0&spy_ret_1d<=0.5",
+"pattern": {
+"name": "sector-only surge: nuclear basket up 5%+ while the S&P is flat or down",
+"conditions": [
+{
+"f": "basket_ret_1d",
+"op": ">=",
+"v": 5.0
+},
+{
+"f": "spy_ret_1d",
+"op": "<=",
+"v": 0.5
+}
+],
+"horizon": 10,
+"universe": "nuclear",
+"claim": "beats",
+"why": "A big group-wide jump on a day the market did nothing is usually sector news (supply cuts, policy, contracts) that the market re-prices over days, not a risk-on beta move. Explorer's basket-level check (2008-26, non-overlapping, 9 threshold/horizon variants looked at, so treat as snooped): +2.8% vs ",
+"by": "explorer"
+},
+"result": {
+"trades": 303,
+"all": {
+"days": 73,
+"avg": 0.2,
+"t": 0.19,
+"won": 51
+},
+"eras": {
+"2008-18": {
+"days": 38,
+"avg": -1.15,
+"t": -0.91
+},
+"2019-26": {
+"days": 34,
+"avg": 2.05,
+"t": 1.18
+}
+},
+"hurdle_t": 2.0,
+"verdict": "flipped"
+},
+"queue_id": "exp-20261130-1"
+},
+{
+"date": "2026-11-30",
+"key": "nuclear|5|beats|day_of_month<=3.0&ret_5d<=-5.0",
+"pattern": {
+"name": "turn-of-month dip: first 3 days of the month, stock down 5%+ in 5 days",
+"conditions": [
+{
+"f": "day_of_month",
+"op": "<=",
+"v": 3.0
+},
+{
+"f": "ret_5d",
+"op": "<=",
+"v": -5.0
+}
+],
+"horizon": 5,
+"universe": "nuclear",
+"claim": "beats",
+"why": "New-month pension and fund inflows get invested in the first days of the month, so a stock that sold off into month-end may be bought by those inflows. This is a forced buyer on a dip.",
+"by": "hunter:calendar"
+},
+"result": {
+"trades": 202,
+"all": {
+"days": 113,
+"avg": -0.19,
+"t": -0.28,
+"won": 49
+},
+"eras": {
+"2008-18": {
+"days": 49,
+"avg": -0.6,
+"t": -0.55
+},
+"2019-26": {
+"days": 59,
+"avg": 0.21,
+"t": 0.24
+}
+},
+"hurdle_t": 2.0,
+"verdict": "flipped"
+}
+}
+]
+}
