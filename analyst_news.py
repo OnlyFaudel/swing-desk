@@ -30,20 +30,21 @@ NAMES = {"CCJ": r"Cameco", "NXE": r"NexGen", "UEC": r"Uranium Energy", "DNN": r"
          "LEU": r"Centrus|USEC", "BWXT": r"BWX", "CEG": r"Constellation", "VST": r"Vistra", "TLN": r"Talen",
          "OKLO": r"Oklo", "SMR": r"NuScale", "NNE": r"Nano Nuclear|NANO Nuclear"}
 TICKERS = list(NAMES)
-BACKFILL_VERSION = 2  # Nov 29 first run stopped after one page per stock (and none for CCJ, DNN): re-run with a log
+BACKFILL_VERSION = 3  # v2 (Nov 29): the feed holds ~7 months and nothing for CCJ/DNN; v3: re-read with 'Adjusts ... From $Y' 
 
 VERBS = {"upgrades": "up", "upgraded": "up", "downgrades": "down", "downgraded": "down", "maintains": "main", "keeps": "main",
          "reiterates": "reit", "reaffirms": "reit", "initiates coverage on": "init", "initiates coverage of": "init",
          "initiates": "init", "starts": "init", "assumes": "init", "reinstates": "init", "resumes": "init",
          "raises": "main", "boosts": "main", "lifts": "main", "lowers": "main", "cuts": "main", "trims": "main", "slashes": "main",
-         "begins coverage on": "init", "begins coverage of": "init", "starts coverage on": "init", "initiated at": "init"}
+         "begins coverage on": "init", "begins coverage of": "init", "starts coverage on": "init", "initiated at": "init",
+         "adjusts": "main", "adjusted": "main"}
 _V = "|".join(sorted((re.escape(v.title()) for v in VERBS), key=len, reverse=True)).replace(r"\ ", " ")
 HEAD = re.compile(r"^(?P<firm>[A-Z][\w.&'/ -]{1,48}?) (?P<verb>" + _V + r")\b(?P<rest>.*)$", re.I)
 # rating sites that score stocks by formula, not analysts with a view: never graded as analysts
 NOT_ANALYSTS = re.compile(r"Wall Street Zen|Zacks|StockNews|Weiss Ratings|MarketBeat|TipRanks|Seeking Alpha Quant|ValuEngine|"
                           r"Validea|GuruFocus|Morningstar Quant", re.I)
 # MarketBeat style: 'Cameco (NYSE:CCJ) Price Target Raised to $90.00 at Scotiabank'
-MB_PT = re.compile(r"Price Target (?P<dir>Raised|Lowered|Cut|Increased|Boosted|Trimmed|Reduced|Lifted)(?: by [^$]{1,30})? to \$(?P<pt>[\d,]+(?:\.\d+)?)"
+MB_PT = re.compile(r"Price Target (?P<dir>Raised|Lowered|Cut|Increased|Boosted|Trimmed|Reduced|Lifted)(?: by [^$]{1,30})? to (?P<ccy>[A-Z]{1,2})?\$(?P<pt>[\d,]+(?:\.\d+)?)"
                    r".{0,40}? (?:at|by) (?:analysts? (?:at|from) )?(?P<firm>[A-Z][\w.&' -]{1,45}?)\s*$", re.I)
 RATING = r"(?P<to>(?:Strong |Speculative |Sector |Market |Peer |Long-Term )?(?:Buy|Sell|Hold|Neutral|Outperform(?:er)?|Underperform(?:er)?|Overweight|Underweight|Equal[- ]Weight|Market Perform|Sector Perform|Peer Perform|Sector Weight|In-Line|Perform|Accumulate|Reduce|Positive|Negative|Mixed|Top Pick|Add))"
 PT = re.compile(r"(?:(?:Price Target|PT) (?:on .{1,40}? )?(?:to|of|at) \$(?P<a>[\d,]+(?:\.\d+)?))|(?:\$(?P<b>[\d,]+(?:\.\d+)?) (?:Price )?(?:Target|PT))", re.I)
@@ -128,21 +129,34 @@ def parse(headline, ticker=None, when=None):
     else:
         mm = re.match(r"^ " + RATING + r"\b", rest)
         to = mm.group("to") if mm else None
+    rest = re.sub(r"\b(?:A|C|AU|CA|US)\$", "$", rest) if not re.search(r"\b(?:A|C|AU|CA)\$", rest) else rest
+    if re.search(r"\b(?:A|C|AU|CA)\$", rest):  # a target in another currency: keep the direction, not the number
+        fx_only = True
+        rest = re.sub(r"\b(?:A|C|AU|CA)\$", "$", rest)
+    else:
+        fx_only = False
     pm = PT.search(rest)
     target = _f(pm.group("a") or pm.group("b")) if pm else None
+    fm_ = re.search(r"\bFrom \$(?P<p>[\d,]+(?:\.\d+)?)", rest, re.I)
+    prior = _f(fm_.group("p")) if fm_ else None
     if not to and target is None and act not in ("up", "down"):  # an upgrade or downgrade is a call even without the new rating
         return None
     pt_dir = None
     dm = PT_DIR.search(rest)
     w = (dm.group(1).lower() if dm else verb)
-    if w in ("raises", "boosts", "lifts", "increases", "ups"):
+    if target is not None and prior:  # 'Adjusts Price Target on Vistra to $183 From $200'
+        pt_dir = 1 if target > prior * 1.005 else (-1 if target < prior * 0.995 else 0)
+    elif w in ("raises", "boosts", "lifts", "increases", "ups"):
         pt_dir = 1
     elif w in ("lowers", "cuts", "trims", "slashes", "reduces"):
         pt_dir = -1
     elif w in ("maintains", "keeps") and target is not None:
         pt_dir = 0
+    if act == "main" and not to and pt_dir is None:  # 'Adjusts ... Price Target' with no numbers: not a readable call
+        return None
     return {"ticker": ticker, "date": _et_day(when), "time": str(when or "")[:19], "firm": firm, "action": act,
-            "from": "", "to": to or "", "target": target, "target_dir": pt_dir, "headline": h[:200], "source": "benzinga"}
+            "from": "", "to": to or "", "target": None if fx_only else target, "prior_target": None if fx_only else prior,
+            "target_dir": pt_dir, "headline": h[:200], "source": "benzinga"}
 
 
 def parse_any(headline, ticker=None, when=None):
@@ -160,7 +174,8 @@ def parse_any(headline, ticker=None, when=None):
             return None
         up = m.group("dir").lower() in ("raised", "increased", "boosted", "lifted")
         return {"ticker": ticker, "date": _et_day(when), "time": str(when or "")[:19], "firm": _firm_only(m.group("firm")), "action": "main",
-                "from": "", "to": "", "target": _f(m.group("pt")), "target_dir": 1 if up else -1, "headline": h[:200], "source": "news headline"}
+                "from": "", "to": "", "target": None if m.group("ccy") else _f(m.group("pt")), "target_dir": 1 if up else -1,
+                "headline": h[:200], "source": "news headline"}
     return None
 
 

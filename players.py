@@ -729,6 +729,7 @@ def build(px=None):
             "analyst_calls_graded": sum(1 for g in (gdoc.get("grades") or {}).values() if g.get("dir") and g.get("right_3m") is not None),
             "fund_moves_graded": sum(1 for g in (fdoc.get("grades") or {}).values() if g.get("right_3m") is not None),
             "quarters_13f": {"n": len(qs), "oldest": qs[0] if qs else None, "newest": qs[-1] if qs else None},
+            "banks_graded": sum(1 for r in recs.values() if r.get("n")), "luck_bar_banks": hurdle(sum(1 for r in recs.values() if r.get("n"))),
             "follow": fl, "bench": bn}
 
 

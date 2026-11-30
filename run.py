@@ -2874,19 +2874,20 @@ def intel_tick(st, today, force=False):
                              stdout=open("/tmp/holders13f.log", "a"), stderr=subprocess.STDOUT)
         # analyst actions from Alpaca's Benzinga news (official, analyst_news.py): back to 2015 at night until done, then
         # each evening's new items. The state file is read only when a launch is due.
-        if (not st["flags"].get("analyst_news_backfilled_v2") and (now.weekday() >= 5 or now.time() >= dt.time(20, 30) or now.time() < dt.time(6, 0))
+        import analyst_news as _an
+        an_flag = f"analyst_news_backfilled_v{_an.BACKFILL_VERSION}"
+        if (not st["flags"].get(an_flag) and (now.weekday() >= 5 or now.time() >= dt.time(20, 30) or now.time() < dt.time(6, 0))
                 and time.time() - st["flags"].get("analyst_news_bf_t", 0) > 3600):
             an_doc = (json.load(open(os.path.join(ROOT, "memory", "analyst_actions.json")))
                       if os.path.exists(os.path.join(ROOT, "memory", "analyst_actions.json")) else {})
             an_bf = an_doc.get("backfill") or {}
-            import analyst_news as _an
             if an_doc.get("backfill_version") == _an.BACKFILL_VERSION and an_bf and all(an_bf.get(x) == "done" for x in _an.TICKERS):
-                st["flags"]["analyst_news_backfilled_v2"] = True
+                st["flags"][an_flag] = True
             else:
                 st["flags"]["analyst_news_bf_t"] = time.time()
                 subprocess.Popen(["nice", "-n", "15", sys.executable, "analyst_news.py", "backfill"], cwd=ROOT, start_new_session=True,
                                  stdout=open("/tmp/analyst_news.log", "a"), stderr=subprocess.STDOUT)
-        if (st["flags"].get("analyst_news_backfilled_v2") and now.weekday() < 5 and not market.is_holiday(today) and now.time() >= dt.time(17, 0)
+        if (st["flags"].get(an_flag) and now.weekday() < 5 and not market.is_holiday(today) and now.time() >= dt.time(17, 0)
                 and not st["flags"].get(f"analyst_news_up:{today}")):
             st["flags"][f"analyst_news_up:{today}"] = True
             subprocess.Popen(["nice", "-n", "15", sys.executable, "analyst_news.py", "update"], cwd=ROOT, start_new_session=True,
@@ -3642,6 +3643,18 @@ def keep_records(st, today, now):
             bench.run_searches(st)
         except Exception as ex_:
             print("bench searches", ex_)
+    if os.path.exists(players.OUT) and not st["flags"].get("players_luck_v1"):  # Faudel, Nov 29: the luck check, applied now
+        st["flags"]["players_luck_v1"] = True  # re-reads the grades on file (no re-grading, no price download): seconds
+        try:
+            before_f = list((st.get("players") or {}).get("follow") or [])
+            st["players"] = players.build(None)
+            gone = sorted(set(before_f) - set(st["players"].get("follow") or []))
+            feed.post("gate", "Player grades now carry the luck check: with " + str(st["players"].get("banks_graded") or "many")
+                      + " banks graded, a few look great by chance, so a bank is followed only once its record clears the luck bar "
+                      "and holds in both halves." + (f" No longer followed: {', '.join(gone)} (could be luck)." if gone else ""),
+                      [], kind="learn")
+        except Exception as ex_:
+            print("players luck relabel", ex_)
     if not os.path.exists(players.OUT) and not st["flags"].get("players_boot") and (
             now.weekday() >= 5 or now.time() >= dt.time(17, 0) or now.time() < dt.time(7, 0)):
         st["flags"]["players_boot"] = True  # the players layer (Nov 29): registry, analyst grades and calendar cards before Monday
