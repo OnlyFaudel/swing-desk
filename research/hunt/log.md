@@ -277,3 +277,22 @@ One entry per run, newest at the bottom: time, item id and kind, what was found 
   - Transcripts: read the 4 company-posted ones (CCJ, BWXT, UUUU, SMR) for internal use only. The other 9 have no free, allowed route, so use press releases, 8-K/6-K slides and news write-ups of the calls.
 - Still open, not blocking: read the Energy Fuels legal page on the VM; have the VM check the House ZIP index file. Request req-legal-sources is closed.
 - Next run: the two priority-4 unanswered moves (CCJ -7.9% Oct 30 is older, then VST +10.6% Nov 6), or the priority-4 requests req-reddit-test and req-truth-social-official. Requests come first at equal priority, so next is req-truth-social-official or req-reddit-test (both untouched; truth-social was added later, so reddit-test first).
+
+## 2026-11-30 08:20 ET: req-reddit-test (request, priority 4): is Reddit (and 4chan) ever first? FINISHED
+
+- Picked it because no priority-5 work is open. At priority 4 a request goes before the two unanswered moves, and the 07:27 run named reddit-test next (truth-social was added later). Nobody had worked it.
+- **Moves checked:** all 27 single-stock moves of 8% or more in our names, Oct 2 - Nov 27 (memory/price_events.json), plus the CCJ -7.9% Oct 30 radar spot. For each, I compared crowd chatter with our first record (memory/events.json, answers.json).
+- **Reddit threads: none visible.** Four targeted searches, including `site:reddit.com`, returned zero reddit.com addresses. Reddit post times can't be seen within the rules (search results only).
+- **ApeWisdom: no history.** The API gives the current 24h plus a 24h-ago figure. It has filters for all-stocks, wallstreetbets, 4chan and others, updated about hourly. The bot's own log (data/social, from intel.py) starts Nov 29. There, CCJ, DNN and UUUU show 1 mention per 24h, UEC 1 (18 of 19 snapshots), SMR 1 once, and the rest aren't in the top 500. NVDA has 815 (AltIndex, Nov 30). Noise level.
+- **Relayed Reddit readings all came after or alongside the move:**
+  - Stocktwits on the Oct 6 CEG/VST/TLN Google-deal jump (14:31 ET, after);
+  - 24/7 Wall St on CCJ -6% Nov 6 2025 (a reaction);
+  - Tiger on UUUU Oct 15 2025 ("coincides");
+  - 24/7 Wall St on the OKLO WSB post Feb 19-20 2026 (no move tied to it);
+  - Fortune on the Sept 2021 uranium meme run, which followed Sprott's buying.
+- **Where a cause is known, it was a filing, a company release or the election** (UUUU 424B5 Oct 13; the Nov 4 midterm calls; the UUUU loan and White Mesa news Nov 20-24).
+- Wrote research/hunt/reddit_test.md (table and VERDICT) and 1 sources.json entry: widen the free ApeWisdom pull to all pages and the all-stocks, wallstreetbets and 4chan filters. Log hourly with explicit zeros, and check whether the constant "1" is stale.
+- Sources: https://stocktwits.com/news-articles/markets/equity/ceg-vst-tln-jump-google-s-power-deal-sparks-a-nuclear-rally/cZDtQh2RBlL, https://finance.yahoo.com/news/cameco-stock-ccj-falls-6-180914515.html, https://www-web.itiger.com/news/1104185943, https://www.aol.com/articles/oklo-down-24-reddit-betting-183255625.html, https://fortune.com/2021/09/14/uranium-miners-reddit-wallstreetbets-meme-stock-treatment/, https://www.insidermonkey.com/blog/energy-fuels-jumps-14-7-as-winter-energy-demand-heats-up-1669639/?amp=1, https://oanor.com/api/apewisdom-api/llms.txt, https://nexusfi.com/d/data-providers/ape-wisdom/, https://altindex.com/toplist/reddit-mentions
+- Not read: ApeWisdom's own site and terms (no search result surfaced them; addresses are never typed by hand).
+- VERDICT: no. Reddit and 4chan were never shown first on our stocks in the window. Don't pay for anything, and no Reddit API key is needed. I can't fully rule it out without history, so re-test around 2027-01-25 on the bot's own hourly ApeWisdom log.
+- Still open, not blocking: the VM change in sources.json (for: req-reddit-test). Next run: req-truth-social-official (priority 4 request, untouched), then the priority-4 unanswered moves (CCJ -7.9% Oct 30 is older, then VST +10.6% Nov 6).
