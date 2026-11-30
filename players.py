@@ -662,6 +662,20 @@ def load():
     return _load(OUT, {}).get("players") or {}
 
 
+def feeds():
+    """Where confirmed players publish, as RSS (fund letters, Substack, podcasts, their own sites): [(name, url, tickers)].
+    X is never read; a player who posts only there is followed through these other places."""
+    out = {}
+    for p in load().values():
+        if p.get("status") != "confirmed":
+            continue
+        for pub in (p.get("publishes") or []):
+            u = (pub.get("rss") if isinstance(pub, dict) else None) or ""
+            if u.startswith("http") and not re.search(r"(^|//)(www\.)?(x|twitter)\.com/", u):
+                out[u] = (p["name"], u, list(p.get("tickers") or []))
+    return sorted(out.values())
+
+
 _INDEX = {}
 
 
