@@ -111,12 +111,15 @@ def parse(path):
                 continue
             h = holders.setdefault(t, {}).setdefault(cik, [cover.get(row[ia], ("?",))[0], 0.0, 0.0])
             h[1] += sh; h[2] += val
-    aum = {}
+    aum, filed = {}, {}
     for a in use:
         cik = sub[a][0]
         aum[cik] = aum.get(cik, 0.0) + summ.get(a, 0.0)
+        d = _date(sub[a][2])
+        if d and (cik not in filed or str(d) < filed[cik]):
+            filed[cik] = str(d)  # the day its holdings went public (the original filing; amendments come later)
     return {"period": str(_date(period) or period), "holders": holders, "options": opts, "aum": aum,
-            "filings": len(use)}
+            "filings": len(use), "filed": filed}
 
 
 def overlap(holders, exclude_index=False):
@@ -207,9 +210,10 @@ def update(max_new=2):
             got += 1
         q = parse(local)
         parsed.append(q)
-        if q["period"] not in done:
-            slim = {"period": q["period"], "holders": q["holders"], "options": q["options"]}
-            json.dump(slim, open(os.path.join(HIST, f"{q['period']}.json"), "w"), separators=(",", ":"))
+        p_ = os.path.join(HIST, f"{q['period']}.json")
+        if q["period"] not in done or "filed" not in (_load_json(p_) or {}):
+            slim = {"period": q["period"], "holders": q["holders"], "options": q["options"], "filed": q.get("filed", {})}
+            json.dump(slim, open(p_, "w"), separators=(",", ":"))
     if not parsed:
         return None
     parsed.sort(key=lambda q: q["period"])
@@ -217,6 +221,69 @@ def update(max_new=2):
     json.dump(doc, open(OUT + ".tmp", "w"), indent=0)
     os.replace(OUT + ".tmp", OUT)
     return doc["period"]
+
+
+def _load_json(p):
+    try:
+        return json.load(open(p))
+    except Exception:
+        return None
+
+
+SLIM = "slim"  # bigdata/sec13f/slim/<period>.json: older quarters, our names only (VM disk; never saved to GitHub)
+
+
+def backfill(max_new=3, oldest_year=2016):
+    """A few older quarters per night, newest first, back to 2016: download, keep only our names' rows and each
+    manager's filing day, delete the zip (100 MB each). For grading the funds' adds and cuts (players.py)."""
+    d = bigdata.path("sec13f", SLIM)
+    os.makedirs(d, exist_ok=True)
+    idx_p = os.path.join(d, "_zips.json")
+    idx = _load_json(idx_p) or {}
+    zips = _list_zips()
+    newest = set(zips[:2])  # update() keeps these two zips for the shared-owner file
+    got = []
+    for u in zips:
+        name = u.rsplit("/", 1)[-1]
+        y = re.findall(r"(20\d\d)", name)
+        if name in idx or (y and int(y[-1]) < oldest_year):
+            continue
+        if len(got) >= max_new or not bigdata.room(0.5):
+            break
+        local = bigdata.path("sec13f", name)
+        fresh_dl = not os.path.exists(local)
+        if fresh_dl:
+            import shutil, urllib.request
+            req = urllib.request.Request(u, headers={"User-Agent": contact.ua()})
+            with urllib.request.urlopen(req, timeout=600) as r, open(local + ".tmp", "wb") as out:
+                shutil.copyfileobj(r, out, 1 << 20)
+            os.replace(local + ".tmp", local)
+        q = parse(local)
+        json.dump({"period": q["period"], "holders": q["holders"], "options": q["options"], "filed": q.get("filed", {}),
+                   "zip": name}, open(os.path.join(d, f"{q['period']}.json"), "w"), separators=(",", ":"))
+        idx[name] = q["period"]
+        json.dump(idx, open(idx_p, "w"), indent=0)
+        if u not in newest:
+            os.remove(local)
+        got.append(q["period"])
+    return got
+
+
+def quarters():
+    """Every quarter we have (memory/holders13f and the VM-disk backfill), oldest first: [(period, doc)]."""
+    out = {}
+    for f in sorted(os.listdir(HIST)) if os.path.isdir(HIST) else []:
+        if f.endswith(".json"):
+            q = _load_json(os.path.join(HIST, f))
+            if q and q.get("period"):
+                out[q["period"]] = q
+    d = bigdata.path("sec13f", SLIM)
+    for f in sorted(os.listdir(d)) if os.path.isdir(d) else []:
+        if f.endswith(".json") and not f.startswith("_"):
+            q = _load_json(os.path.join(d, f))
+            if q and q.get("period") and (q["period"] not in out or "filed" not in out[q["period"]]):
+                out[q["period"]] = q
+    return sorted(out.items())
 
 
 def load():
@@ -244,3 +311,6 @@ if __name__ == "__main__":
     import sys
     if len(sys.argv) > 1 and sys.argv[1] == "update":
         print("13F shared owners:", update(), flush=True)
+        print("13F history backfill:", backfill(), flush=True)
+    elif len(sys.argv) > 1 and sys.argv[1] == "backfill":
+        print("13F history backfill:", backfill(int(sys.argv[2]) if len(sys.argv) > 2 else 3), flush=True)
