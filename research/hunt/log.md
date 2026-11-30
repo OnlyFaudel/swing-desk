@@ -296,3 +296,45 @@ One entry per run, newest at the bottom: time, item id and kind, what was found 
 - Not read: ApeWisdom's own site and terms (no search result surfaced them; addresses are never typed by hand).
 - VERDICT: no. Reddit and 4chan were never shown first on our stocks in the window. Don't pay for anything, and no Reddit API key is needed. I can't fully rule it out without history, so re-test around 2027-01-25 on the bot's own hourly ApeWisdom log.
 - Still open, not blocking: the VM change in sources.json (for: req-reddit-test). Next run: req-truth-social-official (priority 4 request, untouched), then the priority-4 unanswered moves (CCJ -7.9% Oct 30 is older, then VST +10.6% Nov 6).
+
+## 2026-11-30 09:22 ET: req-truth-social-official (request, priority 4): an official, allowed route to the President's Truth Social posts. FINISHED (VM checks left)
+
+- Picked it because no priority-5 work is open, a request goes before the two priority-4 unanswered moves, and the 08:20 run named it next. Nobody had worked it.
+- **(1) Truth Social's own feed or API.**
+  - There is no free public API or developer portal.
+  - The only official machine feed is Trump Media's **"Truth API"**. It was announced on Jul 16 2026 and launched on Aug 1 2026. It is a licensed real-time feed for trading firms, sold by email (licensing@tmediatech.com).
+  - Price: "$100,000" (Washington Examiner), or $60-100k a month (the interim CEO to the FT, as relayed by a vendor blog). More than 10 firms signed up. There is no free, cheap or delayed tier.
+  - The claimed head start is "50 milliseconds" (relayed, unverified). The President's own account is implied ("highest-ranking accounts") but not stated in what I read.
+  - It is legal but absurd for a $1k paper account, so it is listed as paid only.
+  - Truth Social's Terms of Service text is still unread. The help-center page that mentions it came back without links, and the Wikipedia route timed out on approval.
+  - Third-party "Truth Social scrapers" (Apify actors, ScrapeCreators, rss.app and others) scrape, and one says it bypasses detection, so they are off-limits.
+- **(2) White House republication.**
+  - whitehouse.gov/releases/ sometimes posts "ICYMI: Statement from President Donald J. Trump". Each one is an image plus a link, not text, and only for selected posts.
+  - Measured once: post 117055247374455490 (Aug 7, 16:48:48 UTC) appeared on whitehouse.gov at 18:04:10 UTC, **75 minutes later**.
+  - No feed link was visible on the page. It is official and public domain, but slow and sparse. Its use is to confirm the exact post id and time, not to be early.
+- **(3) Fastest relays** (post time = id >> 16):
+  - **Newsquawk free headline pages:** a steady **20-21 minutes** after the post in 3 of 3 cases. Oct 21 data-centres post 05:37:08 -> 05:58 UTC; Mar 23 04:10 (+21.5); Aug 28 12:47 (+20.4). That looks like a deliberate delay for non-subscribers. Each page links the post id.
+    - **Correction to x_test.md case 7:** the public page is stamped 05:58 UTC, not "05:38".
+    - Newsquawk's terms page came back with no clauses, so automated reading is not proposed.
+  - **The Oct 21 post (01:37 ET) by outlet:** Newsquawk 05:58 UTC; Stocktwits 06:46 ET (10:46 UTC, +5h09, before the open); InvestmentNews 11:25 UTC; Daily Beast 11:46 UTC; Just the News "9:35am"; Al Jazeera ~15:09; Bisnow 19:59 UTC; Reuters (via GV Wire syndication) 17:36 UTC.
+    - So for an overnight post, any pre-open news route (the bot's Google News searches surface Stocktwits) is enough.
+    - An intraday post would need the ~20-minute Newsquawk-type speed or better, and no free, allowed route that fast was found.
+  - **trumpstruth.org** (Defending Democracy Together's archive): has an RSS feed with date filters and exact post times.
+    - Its terms, robots.txt and capture lag are unknown. The FAQ and feed fetches timed out on approval, and the item page shows a later re-capture date.
+    - It is a candidate only if the VM confirms robots.txt allows our agent and the lag is under ~10 minutes.
+  - **Other relay feeds:**
+    - investingLive has an RSS feed (investinglive.com/rss/), but its terms are unread.
+    - The fxstreet.com/rss feed came back stale (last build Nov 19) and its terms page failed.
+    - Neither is proposed yet.
+- I wrote 4 new sources.json entries (for: req-truth-social-official): Truth API (paid, needs Faudel's OK, not recommended), whitehouse.gov ICYMI releases (proposed, low value), Newsquawk pages (terms unknown), and trumpstruth.org RSS (proposed, pending a robots/terms/latency test on the VM).
+  - The older UCSB/APP entry stays in the file for history only: the request says the bot won't read it (its robots.txt blocks AI crawlers).
+- My own slip: one fetch asked for a feed address with "?limit=5" added by me. It timed out on approval and nothing was read. Future runs should fetch only addresses exactly as shown.
+- Sources: https://www.cbsnews.com/news/truth-api-trump-media/, https://www.washingtonexaminer.com/news/business/4682459/truth-social-early-access-trump-post-high-price-trump-media-second-quarter-assets/, https://getanyapi.com/blog/truth-social-api, https://investinglive.com/stocks/trump-to-sell-faster-access-to-his-truth-social-posts, https://scrapecreators.com/blog/truth-social-api-trump, https://www.whitehouse.gov/releases/2026/08/icymi-statement-from-president-donald-j-trump/, https://www.newsquawk.com/headlines/us-president-trump-posts-that-he-is-watching-data-centres-closely, https://www.newsquawk.com/headlines/us-president-trump-posts-peace-through-strength-to-put-it-mildly, https://www.newsquawk.com/headlines/us-president-trump-posts-an-image-saying-no-more-mr-nice-guy-, https://trumpstruth.org/about, https://www.trumpstruth.org/statuses/42533, https://stocktwits.com/news-articles/markets/equity/trump-urges-data-center-companies-to-pay-communities-a-dividend-says-make-deals-and-get-them-built/cZxtzEHRBvc, https://gvwire.com/2026/10/21/trump-says-companies-should-pay-dividend-to-communities-to-make-data-centers-popular/, https://www.investmentnews.com/equities/trump-urges-data-centers-to-pay-communities-a-dividend-for-support/268679, https://www.thedailybeast.com/trump-80-unravels-in-bizarre-typo-riddled-137-am-rant, https://www.bisnow.com/news/national/data-center-community-relations/trump-data-centers-mandated-to-supply-own-electricity-should-pay-dividend-to-communities, https://justthenews.com/nation/technology/trump-urges-data-centers-pay-dividends-locals-foster-good-will, https://www.aljazeera.com/news/2026/10/21/trump-says-ai-data-centres-should-pay-dividends-in-pre-midterm-shift, https://www.fxstreet.com/rss
+- Not read: Truth Social Terms of Service; trumpstruth.org FAQ, feed and robots.txt; newsquawk.com/terms clauses; fxstreet terms; investingLive terms; the Quartz Truth API story (fetch failed).
+- VERDICT:
+  - There is no free official real-time route. The official one costs $60-100k a month: no.
+  - The White House republishes only some posts, 75+ minutes late.
+  - Keep the bot's news-relay route (Google News). It is enough for overnight posts like Oct 21, which Stocktwits relayed at 06:46 ET, before the open.
+  - The best free candidate for exact post times is the trumpstruth.org RSS, pending a VM check of its robots.txt, terms and lag.
+- Still open, not blocking (VM, which has direct access): read trumpstruth.org robots.txt and FAQ, then measure its feed lag for a week; read the Truth Social and Newsquawk terms. Request req-truth-social-official is closed for the Hunter.
+- Next run: the priority-4 unanswered moves (CCJ -7.9% Oct 30 is older, then VST +10.6% Nov 6). req-x-retest waits until Dec 14.
