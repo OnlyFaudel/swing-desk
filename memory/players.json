@@ -1,0 +1,7485 @@
+{
+"built": "2026-11-29 22:19",
+"about": "The players: who the big money in our sector is, what forces their hand, and whether they turn out right (Faudel,\nNov 29 2026: \"I want the bot to understand how the big money in our sector thinks and decides... Grade the people too...\nWe follow more of the ones who are right and early, and the rest go to the bench.\" Plan, approved 9:27 PM:\nhttps://claude.ai/artifact/14NDJAzhfmwyaj2LAQZuxw).",
+"how_graded": "Grading, the same idea as our own agents: an analyst's rating or price-target change is a call on the stock against\nits group. It is right when the stock then beats its group (or lags it, for a bearish call) over 3 months, and over 6\nmonths. Measured from the close of the action day: the first-day jump is not credited, since nobody could trade it.\n\"After a run\" = the stock had already moved 10+ points the same way vs its group in the 20 days before (chasing).\nNeutral starts (Hold, Equal-Weight) and unchanged targets are logged but not graded. A grade is final once its 6 months\nare up, and is never recomputed (so grades from Yahoo's long history survive the move to Alpaca's, which starts in 2016).",
+"follow_bench_rule": "Follow / bench (players with 10+ graded calls): right 60%+ of the time with an average edge -> follow (their items go\nto the front of the news queue and the team sees the record); right half the time or less, or no average edge -> bench\n(their rating headlines stop reaching the agents unless we hold the stock or have a buy waiting; they stay in the log\nand keep being graded, and come back only by being right on new calls). In between -> watch. Under 10 -> new.",
+"players": {
+"global-x": {
+"id": "global-x",
+"name": "Global X (Mirae Asset)",
+"kind": "ETF manager",
+"role": "runs URA, the biggest uranium ETF",
+"holder_match": [
+"MIRAE ASSET",
+"GLOBAL X"
+],
+"news": [
+"Global X",
+"Mirae Asset"
+],
+"symbols": [
+"URA"
+],
+"makes_money_from": "a fee on the ETF's assets",
+"forced_moves": "money in or out of URA forces buying or selling every holding in proportion; its index rebalances on set dates",
+"cards": [
+"etf_rebalance",
+"etf_flow"
+],
+"graded": false,
+"why_not_graded": "follows its index, not a view",
+"status": "confirmed",
+"holds": {
+"LEU": 0.0639,
+"NXE": 0.0627,
+"UUUU": 0.0639,
+"UEC": 0.0664,
+"DNN": 0.0676,
+"CCJ": 0.0353
+},
+"source": "seed"
+},
+"vaneck": {
+"id": "vaneck",
+"name": "VanEck",
+"kind": "ETF manager",
+"role": "runs NLR, the uranium and nuclear ETF",
+"holder_match": [
+"VAN ECK",
+"VANECK"
+],
+"news": [
+"VanEck",
+"Van Eck"
+],
+"symbols": [
+"NLR"
+],
+"makes_money_from": "a fee on the ETF's assets",
+"forced_moves": "flows into NLR buy every holding in proportion; index rebalances on set dates",
+"cards": [
+"etf_rebalance",
+"etf_flow"
+],
+"graded": false,
+"why_not_graded": "follows its index, not a view",
+"status": "confirmed",
+"holds": {
+"LEU": 0.066,
+"NXE": 0.0579,
+"UUUU": 0.0708,
+"UEC": 0.0501,
+"DNN": 0.0869,
+"CCJ": 0.0173
+},
+"source": "seed"
+},
+"sprott-trust": {
+"id": "sprott-trust",
+"name": "Sprott Physical Uranium Trust",
+"kind": "physical uranium fund",
+"role": "holds physical uranium (about 82 million pounds in Nov 2026); listed in Toronto (U.UN) and over the counter (SRUUF)",
+"holder_match": [],
+"news": [
+"Sprott Physical Uranium",
+"SPUT",
+"physical uranium trust"
+],
+"symbols": [
+"SRUUF"
+],
+"makes_money_from": "a fee on its assets",
+"forced_moves": "can sell new units, and buy uranium with the cash, only while its units trade at or above the value of the uranium it holds; at a discount it can only buy back units",
+"cards": [
+"sprott_buying"
+],
+"graded": false,
+"why_not_graded": "follows its premium rule, not a view; its buying feeds the card",
+"status": "confirmed",
+"holds": {},
+"source": "seed"
+},
+"sprott-etfs": {
+"id": "sprott-etfs",
+"name": "Sprott Asset Management (URNM, URNJ)",
+"kind": "ETF manager",
+"role": "runs the uranium miners ETFs URNM and URNJ",
+"holder_match": [
+"SPROTT",
+"ALPS ADVISORS"
+],
+"news": [
+"Sprott Uranium Miners",
+"Sprott Junior Uranium"
+],
+"symbols": [
+"URNM",
+"URNJ"
+],
+"makes_money_from": "a fee on the ETFs' assets",
+"forced_moves": "flows force buying or selling of every holding; index rebalances on set dates",
+"cards": [
+"etf_rebalance",
+"etf_flow"
+],
+"graded": false,
+"why_not_graded": "follows its index, not a view",
+"status": "to confirm",
+"to_confirm": "whether ALPS Advisors is the U.S. adviser behind the ETFs' 13F stakes (DNN 5.5%, NXE 4.2%, UUUU 4.2%)",
+"holds": {
+"NXE": 0.0416,
+"UUUU": 0.0418,
+"UEC": 0.0227,
+"DNN": 0.0548
+},
+"source": "seed"
+},
+"nukz": {
+"id": "nukz",
+"name": "Range Nuclear Renaissance ETF (NUKZ)",
+"kind": "ETF manager",
+"role": "nuclear ETF (NUKZ)",
+"holder_match": [
+"RANGE FUND"
+],
+"news": [
+"Range Nuclear"
+],
+"symbols": [
+"NUKZ"
+],
+"makes_money_from": "a fee on the ETF's assets",
+"forced_moves": "flows and index rebalances",
+"cards": [
+"etf_rebalance",
+"etf_flow"
+],
+"graded": false,
+"why_not_graded": "follows its index, not a view",
+"status": "to confirm",
+"to_confirm": "manager name and index",
+"holds": {},
+"source": "seed"
+},
+"yellow-cake": {
+"id": "yellow-cake",
+"name": "Yellow Cake plc",
+"kind": "physical uranium fund",
+"role": "holds physical uranium; listed in London (YCA)",
+"holder_match": [],
+"news": [
+"Yellow Cake"
+],
+"symbols": [],
+"makes_money_from": "the uranium price on its holdings",
+"forced_moves": "raises money when its shares trade above asset value, then buys uranium; a yearly option to buy from Kazatomprom",
+"cards": [
+"yellow_cake"
+],
+"graded": false,
+"why_not_graded": "follows its premium, not a view",
+"status": "to confirm",
+"to_confirm": "the Kazatomprom purchase option's terms and dates",
+"holds": {},
+"source": "seed"
+},
+"blackrock": {
+"id": "blackrock",
+"name": "BlackRock",
+"kind": "index fund manager",
+"role": "index giant (iShares)",
+"holder_match": [
+"BLACKROCK"
+],
+"news": [
+"BlackRock"
+],
+"symbols": [],
+"makes_money_from": "fees",
+"forced_moves": "trades on index additions, removals and rebalance dates",
+"cards": [
+"index_change",
+"index_rebalance"
+],
+"graded": false,
+"why_not_graded": "follows index money",
+"status": "confirmed",
+"holds": {
+"LEU": 0.1307,
+"TLN": 0.073,
+"CEG": 0.0736,
+"BWXT": 0.122,
+"UUUU": 0.0598,
+"UEC": 0.0786,
+"VST": 0.0847
+},
+"source": "seed"
+},
+"vanguard": {
+"id": "vanguard",
+"name": "Vanguard",
+"kind": "index fund manager",
+"role": "index giant",
+"holder_match": [
+"VANGUARD"
+],
+"news": [
+"Vanguard"
+],
+"symbols": [],
+"makes_money_from": "fees",
+"forced_moves": "trades on index additions, removals and rebalance dates",
+"cards": [
+"index_change",
+"index_rebalance"
+],
+"graded": false,
+"why_not_graded": "follows index money",
+"status": "confirmed",
+"holds": {
+"LEU": 0.0427,
+"TLN": 0.0378,
+"CEG": 0.062,
+"BWXT": 0.0511,
+"NXE": 0.0268,
+"UUUU": 0.0591,
+"UEC": 0.0472,
+"DNN": 0.0289,
+"VST": 0.0629,
+"CCJ": 0.0278
+},
+"source": "seed"
+},
+"state-street": {
+"id": "state-street",
+"name": "State Street",
+"kind": "index fund manager",
+"role": "index giant (SPDR)",
+"holder_match": [
+"STATE STREET"
+],
+"news": [
+"State Street"
+],
+"symbols": [],
+"makes_money_from": "fees",
+"forced_moves": "trades on index additions, removals and rebalance dates",
+"cards": [
+"index_change",
+"index_rebalance"
+],
+"graded": false,
+"why_not_graded": "follows index money",
+"status": "confirmed",
+"holds": {
+"LEU": 0.0738,
+"TLN": 0.0233,
+"CEG": 0.058,
+"BWXT": 0.0434,
+"UEC": 0.0634,
+"VST": 0.051
+},
+"source": "seed"
+},
+"geode": {
+"id": "geode",
+"name": "Geode Capital Management",
+"kind": "index fund manager",
+"role": "runs Fidelity's index funds",
+"holder_match": [
+"GEODE"
+],
+"news": [
+"Geode Capital"
+],
+"symbols": [],
+"makes_money_from": "fees",
+"forced_moves": "trades on index additions, removals and rebalance dates",
+"cards": [
+"index_change",
+"index_rebalance"
+],
+"graded": false,
+"why_not_graded": "follows index money",
+"status": "confirmed",
+"holds": {
+"LEU": 0.0239,
+"CEG": 0.0222,
+"BWXT": 0.0201,
+"UEC": 0.0249,
+"VST": 0.0267,
+"CCJ": 0.0126
+},
+"source": "seed"
+},
+"t-rowe": {
+"id": "t-rowe",
+"name": "T. Rowe Price",
+"kind": "active manager",
+"role": "active fund manager; UEC's largest holder in the holder lists",
+"holder_match": [
+"PRICE T ROWE",
+"T. ROWE",
+"T ROWE"
+],
+"news": [
+"T. Rowe Price",
+"T Rowe Price"
+],
+"symbols": [],
+"makes_money_from": "fees on assets",
+"forced_moves": "13F within 45 days of each quarter end; quarter-end window dressing; redemptions",
+"cards": [
+"f13_deadline",
+"quarter_end"
+],
+"graded": true,
+"status": "confirmed",
+"holds": {},
+"source": "seed",
+"record": {
+"n": 0,
+"status": "new",
+"note": "graded once its calls are logged (claims log; 13F adds and cuts)"
+},
+"follow": "new"
+},
+"capital-group": {
+"id": "capital-group",
+"name": "Capital Group (Capital World Investors)",
+"kind": "active manager",
+"role": "active fund manager (American Funds)",
+"holder_match": [
+"CAPITAL WORLD",
+"CAPITAL RESEARCH",
+"CAPITAL INTERNATIONAL"
+],
+"news": [
+"Capital Group",
+"Capital World Investors"
+],
+"symbols": [],
+"makes_money_from": "fees on assets",
+"forced_moves": "13F within 45 days of each quarter end; redemptions",
+"cards": [
+"f13_deadline",
+"quarter_end"
+],
+"graded": true,
+"status": "confirmed",
+"holds": {
+"CEG": 0.041,
+"CCJ": 0.0296
+},
+"source": "seed",
+"record": {
+"n": 0,
+"status": "new",
+"note": "graded once its calls are logged (claims log; 13F adds and cuts)"
+},
+"follow": "new"
+},
+"rubric": {
+"id": "rubric",
+"name": "Rubric Capital Management",
+"kind": "hedge fund",
+"role": "hedge fund among TLN's top holders",
+"holder_match": [
+"RUBRIC"
+],
+"news": [
+"Rubric Capital"
+],
+"symbols": [],
+"makes_money_from": "performance fees and assets",
+"forced_moves": "13F within 45 days of each quarter end; 5% stakes disclosed; redemptions; December tax-loss selling",
+"cards": [
+"f13_deadline",
+"quarter_end",
+"stake_disclosed"
+],
+"graded": true,
+"status": "confirmed",
+"holds": {
+"TLN": 0.061
+},
+"source": "seed",
+"record": {
+"n": 0,
+"status": "new",
+"note": "graded once its calls are logged (claims log; 13F adds and cuts)"
+},
+"follow": "new"
+},
+"mfn": {
+"id": "mfn",
+"name": "MFN Partners",
+"kind": "hedge fund",
+"role": "hedge fund; about 5.5% of TLN in the holder lists",
+"holder_match": [
+"MFN PARTNERS"
+],
+"news": [
+"MFN Partners"
+],
+"symbols": [],
+"makes_money_from": "performance fees and assets",
+"forced_moves": "13F within 45 days of each quarter end; 5% stakes disclosed",
+"cards": [
+"f13_deadline",
+"stake_disclosed"
+],
+"graded": true,
+"status": "confirmed",
+"holds": {
+"TLN": 0.055
+},
+"source": "seed",
+"record": {
+"n": 0,
+"status": "new",
+"note": "graded once its calls are logged (claims log; 13F adds and cuts)"
+},
+"follow": "new"
+},
+"ecp": {
+"id": "ecp",
+"name": "Energy Capital Partners",
+"kind": "private equity",
+"role": "private equity; about 4% of CEG and of TLN in the holder lists",
+"holder_match": [
+"ENERGY CAPITAL PARTNERS"
+],
+"news": [
+"Energy Capital Partners"
+],
+"symbols": [],
+"makes_money_from": "selling stakes it got in deals",
+"forced_moves": "lock-up expiries and block sales after deals",
+"cards": [
+"stake_disclosed",
+"share_offering"
+],
+"graded": true,
+"status": "confirmed",
+"holds": {},
+"source": "seed",
+"record": {
+"n": 0,
+"status": "new",
+"note": "graded once its calls are logged (claims log; 13F adds and cuts)"
+},
+"follow": "new"
+},
+"hancock": {
+"id": "hancock",
+"name": "Hancock Prospecting",
+"kind": "strategic holder",
+"role": "Gina Rinehart's company; about 2.9% of NXE",
+"holder_match": [
+"HANCOCK PROSPECTING"
+],
+"news": [
+"Hancock Prospecting",
+"Gina Rinehart"
+],
+"symbols": [],
+"makes_money_from": "long-term stakes",
+"forced_moves": "rarely trades; a sale would be a block",
+"cards": [
+"stake_disclosed"
+],
+"graded": true,
+"status": "confirmed",
+"holds": {
+"NXE": 0.0288
+},
+"source": "seed",
+"record": {
+"n": 0,
+"status": "new",
+"note": "graded once its calls are logged (claims log; 13F adds and cuts)"
+},
+"follow": "new"
+},
+"norges": {
+"id": "norges",
+"name": "Norges Bank Investment Management",
+"kind": "sovereign fund",
+"role": "Norway's oil fund",
+"holder_match": [
+"NORGES"
+],
+"news": [
+"Norges Bank",
+"Norway's sovereign",
+"Norwegian sovereign"
+],
+"symbols": [],
+"makes_money_from": "long-term returns",
+"forced_moves": "follows a benchmark index; ethics exclusions",
+"cards": [
+"index_rebalance"
+],
+"graded": false,
+"why_not_graded": "mostly follows its benchmark",
+"status": "confirmed",
+"holds": {
+"NXE": 0.012,
+"UEC": 0.0353,
+"DNN": 0.013,
+"VST": 0.0171
+},
+"source": "seed"
+},
+"two-sigma": {
+"id": "two-sigma",
+"name": "Two Sigma",
+"kind": "quant fund",
+"role": "quant fund",
+"holder_match": [
+"TWO SIGMA"
+],
+"news": [
+"Two Sigma"
+],
+"symbols": [],
+"makes_money_from": "performance fees",
+"forced_moves": "13F within 45 days of each quarter end",
+"cards": [
+"f13_deadline"
+],
+"graded": true,
+"status": "confirmed",
+"holds": {
+"DNN": 0.0112
+},
+"source": "seed",
+"record": {
+"n": 0,
+"status": "new",
+"note": "graded once its calls are logged (claims log; 13F adds and cuts)"
+},
+"follow": "new"
+},
+"select-equity": {
+"id": "select-equity",
+"name": "Select Equity Group",
+"kind": "active manager",
+"role": "active manager",
+"holder_match": [
+"SELECT EQUITY"
+],
+"news": [
+"Select Equity"
+],
+"symbols": [],
+"makes_money_from": "fees",
+"forced_moves": "13F within 45 days of each quarter end",
+"cards": [
+"f13_deadline"
+],
+"graded": true,
+"status": "confirmed",
+"holds": {
+"BWXT": 0.0192
+},
+"source": "seed",
+"record": {
+"n": 0,
+"status": "new",
+"note": "graded once its calls are logged (claims log; 13F adds and cuts)"
+},
+"follow": "new"
+},
+"gmo": {
+"id": "gmo",
+"name": "GMO",
+"kind": "active manager",
+"role": "active manager (Grantham, Mayo, Van Otterloo)",
+"holder_match": [
+"GRANTHAM",
+"GMO LLC"
+],
+"news": [
+"Grantham, Mayo"
+],
+"symbols": [],
+"makes_money_from": "fees",
+"forced_moves": "13F within 45 days of each quarter end",
+"cards": [
+"f13_deadline"
+],
+"graded": true,
+"status": "confirmed",
+"holds": {
+"NXE": 0.0119
+},
+"source": "seed",
+"record": {
+"n": 0,
+"status": "new",
+"note": "graded once its calls are logged (claims log; 13F adds and cuts)"
+},
+"follow": "new"
+},
+"fred-alger": {
+"id": "fred-alger",
+"name": "Fred Alger Management",
+"kind": "active manager",
+"role": "growth manager",
+"holder_match": [
+"ALGER"
+],
+"news": [
+"Fred Alger",
+"Alger"
+],
+"symbols": [],
+"makes_money_from": "fees",
+"forced_moves": "13F within 45 days of each quarter end",
+"cards": [
+"f13_deadline"
+],
+"graded": true,
+"status": "confirmed",
+"holds": {
+"TLN": 0.0301
+},
+"source": "seed",
+"record": {
+"n": 0,
+"status": "new",
+"note": "graded once its calls are logged (claims log; 13F adds and cuts)"
+},
+"follow": "new"
+},
+"reaves": {
+"id": "reaves",
+"name": "Reaves Asset Management",
+"kind": "active manager",
+"role": "utilities and infrastructure manager",
+"holder_match": [
+"REAVES"
+],
+"news": [
+"Reaves Asset"
+],
+"symbols": [],
+"makes_money_from": "fees",
+"forced_moves": "13F within 45 days of each quarter end",
+"cards": [
+"f13_deadline"
+],
+"graded": true,
+"status": "confirmed",
+"holds": {
+"TLN": 0.0244
+},
+"source": "seed",
+"record": {
+"n": 0,
+"status": "new",
+"note": "graded once its calls are logged (claims log; 13F adds and cuts)"
+},
+"follow": "new"
+},
+"segra": {
+"id": "segra",
+"name": "Segra Capital Management",
+"kind": "specialist fund",
+"role": "uranium specialist fund (Arthur Hyde)",
+"holder_match": [
+"SEGRA"
+],
+"news": [
+"Segra Capital",
+"Arthur Hyde"
+],
+"symbols": [],
+"makes_money_from": "performance fees",
+"forced_moves": "redemptions; 13F if large enough",
+"cards": [],
+"graded": true,
+"status": "to confirm",
+"to_confirm": "still active and who runs it; where it publishes",
+"holds": {},
+"source": "seed",
+"record": {
+"n": 0,
+"status": "new",
+"note": "graded once its calls are logged (claims log; 13F adds and cuts)"
+},
+"follow": "new"
+},
+"tribeca": {
+"id": "tribeca",
+"name": "Tribeca Investment Partners",
+"kind": "specialist fund",
+"role": "runs a nuclear energy fund",
+"holder_match": [
+"TRIBECA INVESTMENT"
+],
+"news": [
+"Tribeca Investment"
+],
+"symbols": [],
+"makes_money_from": "performance fees",
+"forced_moves": "redemptions",
+"cards": [],
+"graded": true,
+"status": "to confirm",
+"to_confirm": "the fund's name, size and public letters",
+"holds": {},
+"source": "seed",
+"record": {
+"n": 0,
+"status": "new",
+"note": "graded once its calls are logged (claims log; 13F adds and cuts)"
+},
+"follow": "new"
+},
+"microsoft": {
+"id": "microsoft",
+"name": "Microsoft",
+"kind": "customer",
+"role": "buys the restarted Crane plant's power from CEG",
+"holder_match": [],
+"news": [
+"Microsoft"
+],
+"symbols": [
+"MSFT"
+],
+"tickers": [
+"CEG"
+],
+"makes_money_from": "AI and cloud",
+"forced_moves": "sets data-center spending each quarter with earnings; announces power deals at earnings or events",
+"cards": [
+"bigtech_capex_day",
+"datacenter_power"
+],
+"graded": false,
+"why_not_graded": "a customer, not a forecaster",
+"status": "confirmed",
+"holds": {},
+"source": "seed"
+},
+"meta": {
+"id": "meta",
+"name": "Meta",
+"kind": "customer",
+"role": "nuclear power deal with CEG",
+"holder_match": [],
+"news": [
+"Meta Platforms",
+"Meta"
+],
+"symbols": [
+"META"
+],
+"tickers": [
+"CEG",
+"VST",
+"OKLO"
+],
+"makes_money_from": "ads and AI",
+"forced_moves": "sets data-center spending each quarter with earnings",
+"cards": [
+"bigtech_capex_day",
+"datacenter_power"
+],
+"graded": false,
+"why_not_graded": "a customer, not a forecaster",
+"status": "confirmed",
+"holds": {},
+"source": "seed"
+},
+"amazon": {
+"id": "amazon",
+"name": "Amazon (AWS)",
+"kind": "customer",
+"role": "data-center campus at TLN's Susquehanna plant",
+"holder_match": [],
+"news": [
+"Amazon",
+"AWS"
+],
+"symbols": [
+"AMZN"
+],
+"tickers": [
+"TLN",
+"SMR"
+],
+"makes_money_from": "cloud and retail",
+"forced_moves": "sets data-center spending each quarter with earnings",
+"cards": [
+"bigtech_capex_day",
+"datacenter_power"
+],
+"graded": false,
+"why_not_graded": "a customer, not a forecaster",
+"status": "confirmed",
+"holds": {},
+"source": "seed"
+},
+"google": {
+"id": "google",
+"name": "Google (Alphabet)",
+"kind": "customer",
+"role": "nuclear power purchases",
+"holder_match": [],
+"news": [
+"Google",
+"Alphabet"
+],
+"symbols": [
+"GOOGL",
+"GOOG"
+],
+"tickers": [
+"CEG",
+"NNE"
+],
+"makes_money_from": "ads, cloud and AI",
+"forced_moves": "sets data-center spending each quarter with earnings",
+"cards": [
+"bigtech_capex_day",
+"datacenter_power"
+],
+"graded": false,
+"why_not_graded": "a customer, not a forecaster",
+"status": "confirmed",
+"holds": {},
+"source": "seed"
+},
+"utilities": {
+"id": "utilities",
+"name": "Utilities buying fuel",
+"kind": "customer",
+"role": "the customers for CCJ's and other miners' uranium",
+"holder_match": [],
+"news": [
+"term contract",
+"long-term contract"
+],
+"symbols": [],
+"tickers": [
+"CCJ",
+"NXE",
+"UEC",
+"DNN",
+"UUUU",
+"LEU"
+],
+"makes_money_from": "regulated returns on their plants",
+"forced_moves": "buy on long-term contracts in waves; U.S. waivers for Russian enriched uranium end in 2027",
+"cards": [
+"uranium_price"
+],
+"graded": false,
+"why_not_graded": "a customer group",
+"status": "confirmed",
+"holds": {},
+"source": "seed"
+},
+"doe": {
+"id": "doe",
+"name": "U.S. Department of Energy",
+"kind": "customer and agency",
+"role": "HALEU contracts for LEU; fuel and cleanup work for BWXT",
+"holder_match": [],
+"news": [
+"Department of Energy",
+"DOE"
+],
+"symbols": [],
+"tickers": [
+"LEU",
+"BWXT"
+],
+"makes_money_from": "none: mandates",
+"forced_moves": "awards cluster before its Sept 30 fiscal year end",
+"cards": [
+"doe_year_end",
+"gov_contract"
+],
+"graded": false,
+"why_not_graded": "an agency (in the sector map)",
+"status": "confirmed",
+"in_map": true,
+"holds": {},
+"source": "seed"
+},
+"navy-nnsa": {
+"id": "navy-nnsa",
+"name": "U.S. Navy and NNSA",
+"kind": "customer",
+"role": "naval reactors from BWXT",
+"holder_match": [],
+"news": [
+"Naval Reactors",
+"NNSA",
+"U.S. Navy"
+],
+"symbols": [],
+"tickers": [
+"BWXT"
+],
+"makes_money_from": "none: mandates",
+"forced_moves": "contract awards on federal budget cycles",
+"cards": [
+"gov_contract"
+],
+"graded": false,
+"why_not_graded": "an agency (in the sector map)",
+"status": "confirmed",
+"in_map": true,
+"holds": {},
+"source": "seed"
+},
+"tva": {
+"id": "tva",
+"name": "Tennessee Valley Authority",
+"kind": "customer",
+"role": "potential small-reactor customer (NuScale, GE-Hitachi)",
+"holder_match": [],
+"news": [
+"Tennessee Valley Authority",
+"TVA"
+],
+"symbols": [],
+"tickers": [
+"SMR"
+],
+"makes_money_from": "selling power",
+"forced_moves": "board meetings and integrated resource plans",
+"cards": [],
+"graded": false,
+"why_not_graded": "a customer",
+"status": "confirmed",
+"in_map": true,
+"holds": {},
+"source": "seed"
+},
+"westinghouse": {
+"id": "westinghouse",
+"name": "Westinghouse",
+"kind": "partner",
+"role": "49% owned by CCJ",
+"holder_match": [],
+"news": [
+"Westinghouse"
+],
+"symbols": [],
+"tickers": [
+"CCJ"
+],
+"makes_money_from": "reactors, fuel and services",
+"forced_moves": "new-build orders and government deals",
+"cards": [],
+"graded": false,
+"why_not_graded": "a partner",
+"status": "confirmed",
+"in_map": true,
+"holds": {},
+"source": "seed"
+},
+"kazatomprom": {
+"id": "kazatomprom",
+"name": "Kazatomprom",
+"kind": "producer",
+"role": "the biggest uranium producer; CCJ's partner at Inkai",
+"holder_match": [],
+"news": [
+"Kazatomprom",
+"KAP"
+],
+"symbols": [],
+"tickers": [
+"CCJ",
+"NXE",
+"UEC",
+"DNN",
+"UUUU"
+],
+"makes_money_from": "selling pounds",
+"forced_moves": "production guidance on its reporting calendar; Kazakh tax and law changes",
+"cards": [
+"supply_cut",
+"geopolitics"
+],
+"graded": false,
+"why_not_graded": "a producer (in the sector map)",
+"status": "confirmed",
+"in_map": true,
+"holds": {},
+"source": "seed"
+},
+"john-ciampaglia": {
+"id": "john-ciampaglia",
+"name": "John Ciampaglia",
+"kind": "sector insider",
+"role": "CEO of Sprott Asset Management; speaks often about the uranium trust",
+"holder_match": [],
+"news": [
+"Ciampaglia"
+],
+"symbols": [],
+"makes_money_from": "Sprott's fees",
+"forced_moves": "talks up uranium (his trust holds it)",
+"cards": [],
+"graded": true,
+"status": "to confirm",
+"to_confirm": "still in the role; where he publishes and speaks",
+"holds": {},
+"source": "seed",
+"record": {
+"n": 0,
+"status": "new",
+"note": "graded once its calls are logged (claims log; 13F adds and cuts)"
+},
+"follow": "new"
+},
+"arthur-hyde": {
+"id": "arthur-hyde",
+"name": "Arthur Hyde",
+"kind": "sector insider",
+"role": "uranium specialist fund manager (Segra Capital)",
+"holder_match": [],
+"news": [
+"Arthur Hyde"
+],
+"symbols": [],
+"makes_money_from": "his fund's returns",
+"forced_moves": "talks his book",
+"cards": [],
+"graded": true,
+"status": "to confirm",
+"to_confirm": "role and where he publishes",
+"holds": {},
+"source": "seed",
+"record": {
+"n": 0,
+"status": "new",
+"note": "graded once its calls are logged (claims log; 13F adds and cuts)"
+},
+"follow": "new"
+},
+"per-jander": {
+"id": "per-jander",
+"name": "Per Jander",
+"kind": "sector insider",
+"role": "uranium trader and commentator (WMC Energy)",
+"holder_match": [],
+"news": [
+"Per Jander"
+],
+"symbols": [],
+"makes_money_from": "trading uranium",
+"forced_moves": "",
+"cards": [],
+"graded": true,
+"status": "to confirm",
+"to_confirm": "role and where he publishes",
+"holds": {},
+"source": "seed",
+"record": {
+"n": 0,
+"status": "new",
+"note": "graded once its calls are logged (claims log; 13F adds and cuts)"
+},
+"follow": "new"
+},
+"uxc": {
+"id": "uxc",
+"name": "UxC",
+"kind": "price reporter",
+"role": "publishes the industry's uranium spot and term price averages",
+"holder_match": [],
+"news": [
+"UxC",
+"Ux Consulting"
+],
+"symbols": [],
+"makes_money_from": "subscriptions",
+"forced_moves": "weekly and month-end price publications",
+"cards": [
+"uranium_price"
+],
+"graded": true,
+"status": "to confirm",
+"to_confirm": "who speaks for it in public",
+"holds": {},
+"source": "seed",
+"record": {
+"n": 0,
+"status": "new",
+"note": "graded once its calls are logged (claims log; 13F adds and cuts)"
+},
+"follow": "new"
+},
+"tradetech": {
+"id": "tradetech",
+"name": "TradeTech",
+"kind": "price reporter",
+"role": "publishes uranium spot and term price averages",
+"holder_match": [],
+"news": [
+"TradeTech"
+],
+"symbols": [],
+"makes_money_from": "subscriptions",
+"forced_moves": "weekly and month-end price publications",
+"cards": [
+"uranium_price"
+],
+"graded": true,
+"status": "to confirm",
+"to_confirm": "who speaks for it in public",
+"holds": {},
+"source": "seed",
+"record": {
+"n": 0,
+"status": "new",
+"note": "graded once its calls are logged (claims log; 13F adds and cuts)"
+},
+"follow": "new"
+},
+"allison-macfarlane": {
+"id": "allison-macfarlane",
+"name": "Allison Macfarlane",
+"kind": "ex-regulator",
+"role": "former NRC chair; comments on licensing",
+"holder_match": [],
+"news": [
+"Allison Macfarlane",
+"Macfarlane"
+],
+"symbols": [],
+"makes_money_from": "academic and advisory work",
+"forced_moves": "",
+"cards": [
+"reactor_approval"
+],
+"graded": true,
+"status": "to confirm",
+"to_confirm": "current role; where she publishes",
+"holds": {},
+"source": "seed",
+"record": {
+"n": 0,
+"status": "new",
+"note": "graded once its calls are logged (claims log; 13F adds and cuts)"
+},
+"follow": "new"
+},
+"gregory-jaczko": {
+"id": "gregory-jaczko",
+"name": "Gregory Jaczko",
+"kind": "ex-regulator",
+"role": "former NRC chair; critic of new reactors",
+"holder_match": [],
+"news": [
+"Jaczko"
+],
+"symbols": [],
+"makes_money_from": "advisory work",
+"forced_moves": "",
+"cards": [
+"reactor_approval",
+"opposition"
+],
+"graded": true,
+"status": "to confirm",
+"to_confirm": "current role; where he publishes",
+"holds": {},
+"source": "seed",
+"record": {
+"n": 0,
+"status": "new",
+"note": "graded once its calls are logged (claims log; 13F adds and cuts)"
+},
+"follow": "new"
+},
+"jeff-baran": {
+"id": "jeff-baran",
+"name": "Jeff Baran",
+"kind": "ex-regulator",
+"role": "former NRC commissioner",
+"holder_match": [],
+"news": [
+"Jeff Baran",
+"Commissioner Baran"
+],
+"symbols": [],
+"makes_money_from": "advisory work",
+"forced_moves": "",
+"cards": [
+"reactor_approval"
+],
+"graded": true,
+"status": "to confirm",
+"to_confirm": "current role; where he publishes",
+"holds": {},
+"source": "seed",
+"record": {
+"n": 0,
+"status": "new",
+"note": "graded once its calls are logged (claims log; 13F adds and cuts)"
+},
+"follow": "new"
+},
+"firm:jpmorgan": {
+"id": "firm:jpmorgan",
+"name": "JPMorgan",
+"kind": "bank analyst",
+"role": "covers BWXT, CCJ, CEG, LEU, NXE, TLN, VST",
+"news": [
+"JP Morgan",
+"J.P. Morgan",
+"JPMorgan"
+],
+"symbols": [],
+"tickers": [
+"BWXT",
+"CCJ",
+"CEG",
+"LEU",
+"NXE",
+"TLN",
+"VST"
+],
+"graded": true,
+"makes_money_from": "its bank's trading and underwriting",
+"forced_moves": "ratings cluster around earnings and deals; a bank that just underwrote an offering usually starts or keeps a Buy",
+"record": {
+"n": 7,
+"right_3m": 3,
+"avg_edge_3m_pts": 0.4,
+"median_edge_3m_pts": -6.4,
+"after_a_run": 2,
+"first": "2012-11-08",
+"last": "2026-07-29",
+"n_6m": 5,
+"right_6m": 2,
+"avg_edge_6m_pts": -6.1,
+"status": "new",
+"calls_logged": 17,
+"by_kind": {
+"new coverage": {
+"n": 4,
+"right_3m": 2,
+"avg_edge_3m_pts": -2.7,
+"median_edge_3m_pts": 0.1,
+"after_a_run": 2,
+"first": "2024-10-17",
+"last": "2026-07-27",
+"n_6m": 3,
+"right_6m": 1,
+"avg_edge_6m_pts": -0.1,
+"status": "new"
+},
+"rating change": {
+"n": 1,
+"right_3m": 0,
+"avg_edge_3m_pts": -6.4,
+"median_edge_3m_pts": -6.4,
+"after_a_run": 0,
+"first": "2012-11-08",
+"last": "2012-11-08",
+"n_6m": 1,
+"right_6m": 0,
+"avg_edge_6m_pts": -30.1,
+"status": "new"
+},
+"target change": {
+"n": 2,
+"right_3m": 1,
+"avg_edge_3m_pts": 9.8,
+"median_edge_3m_pts": 9.8,
+"after_a_run": 0,
+"first": "2026-04-30",
+"last": "2026-07-29",
+"n_6m": 1,
+"right_6m": 1,
+"avg_edge_6m_pts": 0.1,
+"status": "new"
+}
+},
+"by_stock": {
+"BWXT": {
+"n": 1,
+"right_3m": 0,
+"avg_edge_3m_pts": -8.4,
+"median_edge_3m_pts": -8.4,
+"after_a_run": 0,
+"first": "2026-07-27",
+"last": "2026-07-27",
+"status": "new"
+},
+"CCJ": {
+"n": 1,
+"right_3m": 0,
+"avg_edge_3m_pts": -6.4,
+"median_edge_3m_pts": -6.4,
+"after_a_run": 0,
+"first": "2012-11-08",
+"last": "2012-11-08",
+"n_6m": 1,
+"right_6m": 0,
+"avg_edge_6m_pts": -30.1,
+"status": "new"
+},
+"CEG": {
+"n": 1,
+"right_3m": 0,
+"avg_edge_3m_pts": -25.0,
+"median_edge_3m_pts": -25.0,
+"after_a_run": 1,
+"first": "2024-10-17",
+"last": "2024-10-17",
+"n_6m": 1,
+"right_6m": 0,
+"avg_edge_6m_pts": -27.8,
+"status": "new"
+},
+"LEU": {
+"n": 1,
+"right_3m": 1,
+"avg_edge_3m_pts": 26.5,
+"median_edge_3m_pts": 26.5,
+"after_a_run": 0,
+"first": "2026-07-29",
+"last": "2026-07-29",
+"status": "new"
+},
+"NXE": {
+"n": 0,
+"status": "new"
+},
+"TLN": {
+"n": 1,
+"right_3m": 1,
+"avg_edge_3m_pts": 8.5,
+"median_edge_3m_pts": 8.5,
+"after_a_run": 0,
+"first": "2024-10-17",
+"last": "2024-10-17",
+"n_6m": 1,
+"right_6m": 1,
+"avg_edge_6m_pts": 32.6,
+"status": "new"
+},
+"VST": {
+"n": 2,
+"right_3m": 1,
+"avg_edge_3m_pts": 3.7,
+"median_edge_3m_pts": 3.7,
+"after_a_run": 1,
+"first": "2024-10-17",
+"last": "2026-04-30",
+"n_6m": 2,
+"right_6m": 1,
+"avg_edge_6m_pts": -2.5,
+"status": "new"
+}
+},
+"covers": [
+"BWXT",
+"CCJ",
+"CEG",
+"LEU",
+"NXE",
+"TLN",
+"VST"
+],
+"analysts": []
+},
+"status": "confirmed",
+"source": "analyst actions on file",
+"analysts": [],
+"follow": "new"
+},
+"firm:dundee": {
+"id": "firm:dundee",
+"name": "Dundee",
+"kind": "bank analyst",
+"role": "covers CCJ, DNN",
+"news": [
+"Dundee Capital",
+"Dundee"
+],
+"symbols": [],
+"tickers": [
+"CCJ",
+"DNN"
+],
+"graded": true,
+"makes_money_from": "its bank's trading and underwriting",
+"forced_moves": "ratings cluster around earnings and deals; a bank that just underwrote an offering usually starts or keeps a Buy",
+"record": {
+"n": 3,
+"right_3m": 0,
+"avg_edge_3m_pts": -3.2,
+"median_edge_3m_pts": -1.3,
+"after_a_run": 0,
+"first": "2012-11-14",
+"last": "2014-10-09",
+"n_6m": 3,
+"right_6m": 1,
+"avg_edge_6m_pts": 0.8,
+"status": "new",
+"calls_logged": 3,
+"by_kind": {
+"new coverage": {
+"n": 1,
+"right_3m": 0,
+"avg_edge_3m_pts": -1.3,
+"median_edge_3m_pts": -1.3,
+"after_a_run": 0,
+"first": "2012-11-14",
+"last": "2012-11-14",
+"n_6m": 1,
+"right_6m": 0,
+"avg_edge_6m_pts": -1.5,
+"status": "new"
+},
+"rating change": {
+"n": 2,
+"right_3m": 0,
+"avg_edge_3m_pts": -4.2,
+"median_edge_3m_pts": -4.2,
+"after_a_run": 0,
+"first": "2014-07-28",
+"last": "2014-10-09",
+"n_6m": 2,
+"right_6m": 1,
+"avg_edge_6m_pts": 2.0,
+"status": "new"
+}
+},
+"by_stock": {
+"CCJ": {
+"n": 2,
+"right_3m": 0,
+"avg_edge_3m_pts": -4.2,
+"median_edge_3m_pts": -4.2,
+"after_a_run": 0,
+"first": "2014-07-28",
+"last": "2014-10-09",
+"n_6m": 2,
+"right_6m": 1,
+"avg_edge_6m_pts": 2.0,
+"status": "new"
+},
+"DNN": {
+"n": 1,
+"right_3m": 0,
+"avg_edge_3m_pts": -1.3,
+"median_edge_3m_pts": -1.3,
+"after_a_run": 0,
+"first": "2012-11-14",
+"last": "2012-11-14",
+"n_6m": 1,
+"right_6m": 0,
+"avg_edge_6m_pts": -1.5,
+"status": "new"
+}
+},
+"covers": [
+"CCJ",
+"DNN"
+],
+"analysts": []
+},
+"status": "confirmed",
+"source": "analyst actions on file",
+"analysts": [],
+"follow": "new"
+},
+"firm:raymond-james": {
+"id": "firm:raymond-james",
+"name": "Raymond James",
+"kind": "bank analyst",
+"role": "covers CCJ, CEG, DNN, TLN",
+"news": [
+"Raymond James"
+],
+"symbols": [],
+"tickers": [
+"CCJ",
+"CEG",
+"DNN",
+"TLN"
+],
+"graded": true,
+"makes_money_from": "its bank's trading and underwriting",
+"forced_moves": "ratings cluster around earnings and deals; a bank that just underwrote an offering usually starts or keeps a Buy",
+"record": {
+"n": 5,
+"right_3m": 3,
+"avg_edge_3m_pts": 0.8,
+"median_edge_3m_pts": 2.4,
+"after_a_run": 0,
+"first": "2013-01-10",
+"last": "2025-06-13",
+"n_6m": 5,
+"right_6m": 3,
+"avg_edge_6m_pts": 3.3,
+"status": "new",
+"calls_logged": 5,
+"by_kind": {
+"new coverage": {
+"n": 2,
+"right_3m": 1,
+"avg_edge_3m_pts": 2.7,
+"median_edge_3m_pts": 2.7,
+"after_a_run": 0,
+"first": "2025-06-13",
+"last": "2025-06-13",
+"n_6m": 2,
+"right_6m": 2,
+"avg_edge_6m_pts": 12.8,
+"status": "new"
+},
+"rating change": {
+"n": 2,
+"right_3m": 2,
+"avg_edge_3m_pts": 2.5,
+"median_edge_3m_pts": 2.5,
+"after_a_run": 0,
+"first": "2013-01-10",
+"last": "2015-04-30",
+"n_6m": 2,
+"right_6m": 1,
+"avg_edge_6m_pts": 0.8,
+"status": "new"
+},
+"target change": {
+"n": 1,
+"right_3m": 0,
+"avg_edge_3m_pts": -6.2,
+"median_edge_3m_pts": -6.2,
+"after_a_run": 0,
+"first": "2023-06-27",
+"last": "2023-06-27",
+"n_6m": 1,
+"right_6m": 0,
+"avg_edge_6m_pts": -10.6,
+"status": "new"
+}
+},
+"by_stock": {
+"CCJ": {
+"n": 1,
+"right_3m": 1,
+"avg_edge_3m_pts": 2.5,
+"median_edge_3m_pts": 2.5,
+"after_a_run": 0,
+"first": "2015-04-30",
+"last": "2015-04-30",
+"n_6m": 1,
+"right_6m": 1,
+"avg_edge_6m_pts": 13.7,
+"status": "new"
+},
+"CEG": {
+"n": 1,
+"right_3m": 0,
+"avg_edge_3m_pts": -23.6,
+"median_edge_3m_pts": -23.6,
+"after_a_run": 0,
+"first": "2025-06-13",
+"last": "2025-06-13",
+"n_6m": 1,
+"right_6m": 1,
+"avg_edge_6m_pts": 5.4,
+"status": "new"
+},
+"DNN": {
+"n": 2,
+"right_3m": 1,
+"avg_edge_3m_pts": -1.9,
+"median_edge_3m_pts": -1.9,
+"after_a_run": 0,
+"first": "2013-01-10",
+"last": "2023-06-27",
+"n_6m": 2,
+"right_6m": 0,
+"avg_edge_6m_pts": -11.3,
+"status": "new"
+},
+"TLN": {
+"n": 1,
+"right_3m": 1,
+"avg_edge_3m_pts": 29.0,
+"median_edge_3m_pts": 29.0,
+"after_a_run": 0,
+"first": "2025-06-13",
+"last": "2025-06-13",
+"n_6m": 1,
+"right_6m": 1,
+"avg_edge_6m_pts": 20.1,
+"status": "new"
+}
+},
+"covers": [
+"CCJ",
+"CEG",
+"DNN",
+"TLN"
+],
+"analysts": []
+},
+"status": "confirmed",
+"source": "analyst actions on file",
+"analysts": [],
+"follow": "new"
+},
+"firm:cantor-fitzgerald": {
+"id": "firm:cantor-fitzgerald",
+"name": "Cantor Fitzgerald",
+"kind": "bank analyst",
+"role": "covers CCJ, DNN, LEU, UEC",
+"news": [
+"Cantor Fitzgerald"
+],
+"symbols": [],
+"tickers": [
+"CCJ",
+"DNN",
+"LEU",
+"UEC"
+],
+"graded": true,
+"makes_money_from": "its bank's trading and underwriting",
+"forced_moves": "ratings cluster around earnings and deals; a bank that just underwrote an offering usually starts or keeps a Buy",
+"record": {
+"n": 6,
+"right_3m": 4,
+"avg_edge_3m_pts": -1.5,
+"median_edge_3m_pts": 7.8,
+"after_a_run": 2,
+"first": "2013-02-20",
+"last": "2014-09-02",
+"n_6m": 6,
+"right_6m": 3,
+"avg_edge_6m_pts": 1.1,
+"status": "new",
+"calls_logged": 7,
+"by_kind": {
+"new coverage": {
+"n": 3,
+"right_3m": 1,
+"avg_edge_3m_pts": -23.0,
+"median_edge_3m_pts": -21.2,
+"after_a_run": 1,
+"first": "2013-02-20",
+"last": "2013-12-19",
+"n_6m": 3,
+"right_6m": 1,
+"avg_edge_6m_pts": -9.8,
+"status": "new"
+},
+"rating change": {
+"n": 3,
+"right_3m": 3,
+"avg_edge_3m_pts": 19.9,
+"median_edge_3m_pts": 16.7,
+"after_a_run": 1,
+"first": "2014-07-25",
+"last": "2014-09-02",
+"n_6m": 3,
+"right_6m": 2,
+"avg_edge_6m_pts": 12.0,
+"status": "new"
+}
+},
+"by_stock": {
+"CCJ": {
+"n": 2,
+"right_3m": 2,
+"avg_edge_3m_pts": 7.8,
+"median_edge_3m_pts": 7.8,
+"after_a_run": 1,
+"first": "2013-02-20",
+"last": "2014-07-25",
+"n_6m": 2,
+"right_6m": 1,
+"avg_edge_6m_pts": -5.6,
+"status": "new"
+},
+"DNN": {
+"n": 1,
+"right_3m": 0,
+"avg_edge_3m_pts": -21.2,
+"median_edge_3m_pts": -21.2,
+"after_a_run": 0,
+"first": "2013-06-03",
+"last": "2013-06-03",
+"n_6m": 1,
+"right_6m": 1,
+"avg_edge_6m_pts": 5.1,
+"status": "new"
+},
+"LEU": {
+"n": 0,
+"status": "new"
+},
+"UEC": {
+"n": 3,
+"right_3m": 2,
+"avg_edge_3m_pts": -1.2,
+"median_edge_3m_pts": 16.7,
+"after_a_run": 1,
+"first": "2013-12-19",
+"last": "2014-09-02",
+"n_6m": 3,
+"right_6m": 1,
+"avg_edge_6m_pts": 4.2,
+"status": "new"
+}
+},
+"covers": [
+"CCJ",
+"DNN",
+"LEU",
+"UEC"
+],
+"analysts": []
+},
+"status": "confirmed",
+"source": "analyst actions on file",
+"analysts": [],
+"follow": "new"
+},
+"firm:canaccord-genuity": {
+"id": "firm:canaccord-genuity",
+"name": "Canaccord Genuity",
+"kind": "bank analyst",
+"role": "covers CCJ, LEU, UUUU",
+"news": [
+"Canaccord Genuity",
+"Canaccord"
+],
+"symbols": [],
+"tickers": [
+"CCJ",
+"LEU",
+"UUUU"
+],
+"graded": true,
+"makes_money_from": "its bank's trading and underwriting",
+"forced_moves": "ratings cluster around earnings and deals; a bank that just underwrote an offering usually starts or keeps a Buy",
+"record": {
+"n": 3,
+"right_3m": 1,
+"avg_edge_3m_pts": 27.9,
+"median_edge_3m_pts": -6.5,
+"after_a_run": 0,
+"first": "2013-04-08",
+"last": "2025-07-02",
+"n_6m": 3,
+"right_6m": 2,
+"avg_edge_6m_pts": 31.9,
+"status": "new",
+"calls_logged": 4,
+"by_kind": {
+"rating change": {
+"n": 3,
+"right_3m": 1,
+"avg_edge_3m_pts": 27.9,
+"median_edge_3m_pts": -6.5,
+"after_a_run": 0,
+"first": "2013-04-08",
+"last": "2025-07-02",
+"n_6m": 3,
+"right_6m": 2,
+"avg_edge_6m_pts": 31.9,
+"status": "new"
+}
+},
+"by_stock": {
+"CCJ": {
+"n": 2,
+"right_3m": 0,
+"avg_edge_3m_pts": -9.4,
+"median_edge_3m_pts": -9.4,
+"after_a_run": 0,
+"first": "2013-04-08",
+"last": "2015-04-09",
+"n_6m": 2,
+"right_6m": 1,
+"avg_edge_6m_pts": 5.8,
+"status": "new"
+},
+"LEU": {
+"n": 0,
+"status": "new"
+},
+"UUUU": {
+"n": 1,
+"right_3m": 1,
+"avg_edge_3m_pts": 102.6,
+"median_edge_3m_pts": 102.6,
+"after_a_run": 0,
+"first": "2025-07-02",
+"last": "2025-07-02",
+"n_6m": 1,
+"right_6m": 1,
+"avg_edge_6m_pts": 84.0,
+"status": "new"
+}
+},
+"covers": [
+"CCJ",
+"LEU",
+"UUUU"
+],
+"analysts": []
+},
+"status": "confirmed",
+"source": "analyst actions on file",
+"analysts": [],
+"follow": "new"
+},
+"firm:bofa": {
+"id": "firm:bofa",
+"name": "BofA",
+"kind": "bank analyst",
+"role": "covers BWXT, CCJ, CEG, LEU, TLN, VST",
+"news": [
+"B of A Securities",
+"BofA Securities",
+"BofA",
+"Bank of America",
+"Merrill Lynch"
+],
+"symbols": [],
+"tickers": [
+"BWXT",
+"CCJ",
+"CEG",
+"LEU",
+"TLN",
+"VST"
+],
+"graded": true,
+"makes_money_from": "its bank's trading and underwriting",
+"forced_moves": "ratings cluster around earnings and deals; a bank that just underwrote an offering usually starts or keeps a Buy",
+"record": {
+"n": 22,
+"right_3m": 10,
+"avg_edge_3m_pts": -3.5,
+"median_edge_3m_pts": -1.6,
+"after_a_run": 4,
+"first": "2013-09-27",
+"last": "2026-08-03",
+"n_6m": 21,
+"right_6m": 10,
+"avg_edge_6m_pts": 0.5,
+"status": "bench",
+"calls_logged": 29,
+"by_kind": {
+"new coverage": {
+"n": 3,
+"right_3m": 2,
+"avg_edge_3m_pts": 2.3,
+"median_edge_3m_pts": 2.3,
+"after_a_run": 1,
+"first": "2025-02-03",
+"last": "2026-08-03",
+"n_6m": 2,
+"right_6m": 2,
+"avg_edge_6m_pts": 38.7,
+"status": "new"
+},
+"rating change": {
+"n": 18,
+"right_3m": 8,
+"avg_edge_3m_pts": -4.7,
+"median_edge_3m_pts": -2.8,
+"after_a_run": 2,
+"first": "2013-09-27",
+"last": "2025-08-07",
+"n_6m": 18,
+"right_6m": 8,
+"avg_edge_6m_pts": -2.7,
+"status": "bench"
+},
+"target change": {
+"n": 1,
+"right_3m": 0,
+"avg_edge_3m_pts": -0.9,
+"median_edge_3m_pts": -0.9,
+"after_a_run": 1,
+"first": "2026-03-25",
+"last": "2026-03-25",
+"n_6m": 1,
+"right_6m": 0,
+"avg_edge_6m_pts": -18.3,
+"status": "new"
+}
+},
+"by_stock": {
+"BWXT": {
+"n": 6,
+"right_3m": 3,
+"avg_edge_3m_pts": -4.3,
+"median_edge_3m_pts": 5.2,
+"after_a_run": 3,
+"first": "2016-11-18",
+"last": "2026-03-25",
+"n_6m": 6,
+"right_6m": 3,
+"avg_edge_6m_pts": -9.7,
+"status": "new"
+},
+"CCJ": {
+"n": 7,
+"right_3m": 3,
+"avg_edge_3m_pts": -4.1,
+"median_edge_3m_pts": -2.2,
+"after_a_run": 0,
+"first": "2013-09-27",
+"last": "2021-11-03",
+"n_6m": 7,
+"right_6m": 3,
+"avg_edge_6m_pts": 0.4,
+"status": "new"
+},
+"CEG": {
+"n": 2,
+"right_3m": 1,
+"avg_edge_3m_pts": 0.7,
+"median_edge_3m_pts": 0.7,
+"after_a_run": 0,
+"first": "2023-02-21",
+"last": "2024-12-12",
+"n_6m": 2,
+"right_6m": 0,
+"avg_edge_6m_pts": -2.7,
+"status": "new"
+},
+"LEU": {
+"n": 2,
+"right_3m": 1,
+"avg_edge_3m_pts": -6.8,
+"median_edge_3m_pts": -6.8,
+"after_a_run": 1,
+"first": "2025-06-04",
+"last": "2025-08-07",
+"n_6m": 2,
+"right_6m": 2,
+"avg_edge_6m_pts": 25.2,
+"status": "new"
+},
+"TLN": {
+"n": 1,
+"right_3m": 1,
+"avg_edge_3m_pts": 13.9,
+"median_edge_3m_pts": 13.9,
+"after_a_run": 0,
+"first": "2025-02-03",
+"last": "2025-02-03",
+"n_6m": 1,
+"right_6m": 1,
+"avg_edge_6m_pts": 47.3,
+"status": "new"
+},
+"VST": {
+"n": 4,
+"right_3m": 1,
+"avg_edge_3m_pts": -6.2,
+"median_edge_3m_pts": -7.7,
+"after_a_run": 0,
+"first": "2019-11-07",
+"last": "2026-08-03",
+"n_6m": 3,
+"right_6m": 1,
+"avg_edge_6m_pts": -8.6,
+"status": "new"
+}
+},
+"covers": [
+"BWXT",
+"CCJ",
+"CEG",
+"LEU",
+"TLN",
+"VST"
+],
+"analysts": []
+},
+"status": "confirmed",
+"source": "analyst actions on file",
+"analysts": [],
+"follow": "bench"
+},
+"firm:cormark": {
+"id": "firm:cormark",
+"name": "Cormark",
+"kind": "bank analyst",
+"role": "covers CCJ",
+"news": [
+"Cormark Securities",
+"Cormark"
+],
+"symbols": [],
+"tickers": [
+"CCJ"
+],
+"graded": true,
+"makes_money_from": "its bank's trading and underwriting",
+"forced_moves": "ratings cluster around earnings and deals; a bank that just underwrote an offering usually starts or keeps a Buy",
+"record": {
+"n": 1,
+"right_3m": 0,
+"avg_edge_3m_pts": -3.1,
+"median_edge_3m_pts": -3.1,
+"after_a_run": 0,
+"first": "2014-02-11",
+"last": "2014-02-11",
+"n_6m": 1,
+"right_6m": 1,
+"avg_edge_6m_pts": 22.3,
+"status": "new",
+"calls_logged": 1,
+"by_kind": {
+"rating change": {
+"n": 1,
+"right_3m": 0,
+"avg_edge_3m_pts": -3.1,
+"median_edge_3m_pts": -3.1,
+"after_a_run": 0,
+"first": "2014-02-11",
+"last": "2014-02-11",
+"n_6m": 1,
+"right_6m": 1,
+"avg_edge_6m_pts": 22.3,
+"status": "new"
+}
+},
+"by_stock": {
+"CCJ": {
+"n": 1,
+"right_3m": 0,
+"avg_edge_3m_pts": -3.1,
+"median_edge_3m_pts": -3.1,
+"after_a_run": 0,
+"first": "2014-02-11",
+"last": "2014-02-11",
+"n_6m": 1,
+"right_6m": 1,
+"avg_edge_6m_pts": 22.3,
+"status": "new"
+}
+},
+"covers": [
+"CCJ"
+],
+"analysts": []
+},
+"status": "confirmed",
+"source": "analyst actions on file",
+"analysts": [],
+"follow": "new"
+},
+"firm:scotiabank": {
+"id": "firm:scotiabank",
+"name": "Scotiabank",
+"kind": "bank analyst",
+"role": "covers CCJ, CEG, DNN, TLN, VST",
+"news": [
+"Scotiabank",
+"Scotia Capital"
+],
+"symbols": [],
+"tickers": [
+"CCJ",
+"CEG",
+"DNN",
+"TLN",
+"VST"
+],
+"graded": true,
+"makes_money_from": "its bank's trading and underwriting",
+"forced_moves": "ratings cluster around earnings and deals; a bank that just underwrote an offering usually starts or keeps a Buy",
+"record": {
+"n": 3,
+"right_3m": 2,
+"avg_edge_3m_pts": 10.7,
+"median_edge_3m_pts": 21.7,
+"after_a_run": 0,
+"first": "2016-04-07",
+"last": "2025-09-22",
+"n_6m": 3,
+"right_6m": 2,
+"avg_edge_6m_pts": 10.3,
+"status": "new",
+"calls_logged": 10,
+"by_kind": {
+"new coverage": {
+"n": 2,
+"right_3m": 1,
+"avg_edge_3m_pts": 0.9,
+"median_edge_3m_pts": 0.9,
+"after_a_run": 0,
+"first": "2025-09-22",
+"last": "2025-09-22",
+"n_6m": 2,
+"right_6m": 1,
+"avg_edge_6m_pts": 1.6,
+"status": "new"
+},
+"rating change": {
+"n": 1,
+"right_3m": 1,
+"avg_edge_3m_pts": 30.1,
+"median_edge_3m_pts": 30.1,
+"after_a_run": 0,
+"first": "2016-04-07",
+"last": "2016-04-07",
+"n_6m": 1,
+"right_6m": 1,
+"avg_edge_6m_pts": 27.6,
+"status": "new"
+},
+"target change": {
+"n": 0,
+"status": "new"
+}
+},
+"by_stock": {
+"CCJ": {
+"n": 1,
+"right_3m": 1,
+"avg_edge_3m_pts": 30.1,
+"median_edge_3m_pts": 30.1,
+"after_a_run": 0,
+"first": "2016-04-07",
+"last": "2016-04-07",
+"n_6m": 1,
+"right_6m": 1,
+"avg_edge_6m_pts": 27.6,
+"status": "new"
+},
+"CEG": {
+"n": 1,
+"right_3m": 1,
+"avg_edge_3m_pts": 21.7,
+"median_edge_3m_pts": 21.7,
+"after_a_run": 0,
+"first": "2025-09-22",
+"last": "2025-09-22",
+"n_6m": 1,
+"right_6m": 1,
+"avg_edge_6m_pts": 12.8,
+"status": "new"
+},
+"DNN": {
+"n": 0,
+"status": "new"
+},
+"TLN": {
+"n": 0,
+"status": "new"
+},
+"VST": {
+"n": 1,
+"right_3m": 0,
+"avg_edge_3m_pts": -19.9,
+"median_edge_3m_pts": -19.9,
+"after_a_run": 0,
+"first": "2025-09-22",
+"last": "2025-09-22",
+"n_6m": 1,
+"right_6m": 0,
+"avg_edge_6m_pts": -9.6,
+"status": "new"
+}
+},
+"covers": [
+"CCJ",
+"CEG",
+"DNN",
+"TLN",
+"VST"
+],
+"analysts": []
+},
+"status": "confirmed",
+"source": "analyst actions on file",
+"analysts": [],
+"follow": "new"
+},
+"firm:bmo-capital": {
+"id": "firm:bmo-capital",
+"name": "BMO Capital",
+"kind": "bank analyst",
+"role": "covers CCJ, UEC, UUUU, VST",
+"news": [
+"BMO Capital",
+"BMO"
+],
+"symbols": [],
+"tickers": [
+"CCJ",
+"UEC",
+"UUUU",
+"VST"
+],
+"graded": true,
+"makes_money_from": "its bank's trading and underwriting",
+"forced_moves": "ratings cluster around earnings and deals; a bank that just underwrote an offering usually starts or keeps a Buy",
+"record": {
+"n": 8,
+"right_3m": 6,
+"avg_edge_3m_pts": 5.9,
+"median_edge_3m_pts": 9.2,
+"after_a_run": 0,
+"first": "2014-03-25",
+"last": "2026-08-14",
+"n_6m": 7,
+"right_6m": 6,
+"avg_edge_6m_pts": 10.9,
+"status": "new",
+"calls_logged": 10,
+"by_kind": {
+"new coverage": {
+"n": 3,
+"right_3m": 1,
+"avg_edge_3m_pts": -1.3,
+"median_edge_3m_pts": -12.0,
+"after_a_run": 0,
+"first": "2020-02-20",
+"last": "2026-08-14",
+"n_6m": 2,
+"right_6m": 1,
+"avg_edge_6m_pts": -0.5,
+"status": "new"
+},
+"rating change": {
+"n": 5,
+"right_3m": 5,
+"avg_edge_3m_pts": 10.2,
+"median_edge_3m_pts": 9.5,
+"after_a_run": 0,
+"first": "2014-03-25",
+"last": "2025-09-25",
+"n_6m": 5,
+"right_6m": 5,
+"avg_edge_6m_pts": 15.5,
+"status": "new"
+},
+"target change": {
+"n": 0,
+"status": "new"
+}
+},
+"by_stock": {
+"CCJ": {
+"n": 4,
+"right_3m": 4,
+"avg_edge_3m_pts": 10.5,
+"median_edge_3m_pts": 9.6,
+"after_a_run": 0,
+"first": "2014-03-25",
+"last": "2022-03-31",
+"n_6m": 4,
+"right_6m": 4,
+"avg_edge_6m_pts": 13.5,
+"status": "new"
+},
+"UEC": {
+"n": 2,
+"right_3m": 2,
+"avg_edge_3m_pts": 20.8,
+"median_edge_3m_pts": 20.8,
+"after_a_run": 0,
+"first": "2025-06-03",
+"last": "2025-09-25",
+"n_6m": 2,
+"right_6m": 2,
+"avg_edge_6m_pts": 17.5,
+"status": "new"
+},
+"UUUU": {
+"n": 1,
+"right_3m": 0,
+"avg_edge_3m_pts": -24.5,
+"median_edge_3m_pts": -24.5,
+"after_a_run": 0,
+"first": "2026-08-14",
+"last": "2026-08-14",
+"status": "new"
+},
+"VST": {
+"n": 1,
+"right_3m": 0,
+"avg_edge_3m_pts": -12.0,
+"median_edge_3m_pts": -12.0,
+"after_a_run": 0,
+"first": "2020-02-20",
+"last": "2020-02-20",
+"n_6m": 1,
+"right_6m": 0,
+"avg_edge_6m_pts": -12.5,
+"status": "new"
+}
+},
+"covers": [
+"CCJ",
+"UEC",
+"UUUU",
+"VST"
+],
+"analysts": []
+},
+"status": "confirmed",
+"source": "analyst actions on file",
+"analysts": [],
+"follow": "new"
+},
+"firm:credit-suisse": {
+"id": "firm:credit-suisse",
+"name": "Credit Suisse",
+"kind": "bank analyst",
+"role": "covers BWXT, CCJ, CEG, DNN, VST",
+"news": [
+"Credit Suisse"
+],
+"symbols": [],
+"tickers": [
+"BWXT",
+"CCJ",
+"CEG",
+"DNN",
+"VST"
+],
+"graded": true,
+"makes_money_from": "its bank's trading and underwriting",
+"forced_moves": "ratings cluster around earnings and deals; a bank that just underwrote an offering usually starts or keeps a Buy",
+"record": {
+"n": 9,
+"right_3m": 3,
+"avg_edge_3m_pts": -3.7,
+"median_edge_3m_pts": -1.2,
+"after_a_run": 3,
+"first": "2014-04-01",
+"last": "2023-02-22",
+"n_6m": 9,
+"right_6m": 5,
+"avg_edge_6m_pts": 4.9,
+"status": "new",
+"calls_logged": 10,
+"by_kind": {
+"new coverage": {
+"n": 3,
+"right_3m": 1,
+"avg_edge_3m_pts": -3.5,
+"median_edge_3m_pts": -1.2,
+"after_a_run": 2,
+"first": "2017-09-20",
+"last": "2022-10-12",
+"n_6m": 3,
+"right_6m": 2,
+"avg_edge_6m_pts": 5.0,
+"status": "new"
+},
+"rating change": {
+"n": 6,
+"right_3m": 2,
+"avg_edge_3m_pts": -3.8,
+"median_edge_3m_pts": -6.3,
+"after_a_run": 1,
+"first": "2014-04-01",
+"last": "2023-02-22",
+"n_6m": 6,
+"right_6m": 3,
+"avg_edge_6m_pts": 4.8,
+"status": "new"
+}
+},
+"by_stock": {
+"BWXT": {
+"n": 2,
+"right_3m": 2,
+"avg_edge_3m_pts": 9.5,
+"median_edge_3m_pts": 9.5,
+"after_a_run": 1,
+"first": "2021-06-23",
+"last": "2022-10-12",
+"n_6m": 2,
+"right_6m": 2,
+"avg_edge_6m_pts": 37.6,
+"status": "new"
+},
+"CCJ": {
+"n": 1,
+"right_3m": 0,
+"avg_edge_3m_pts": -13.4,
+"median_edge_3m_pts": -13.4,
+"after_a_run": 1,
+"first": "2017-07-18",
+"last": "2017-07-18",
+"n_6m": 1,
+"right_6m": 1,
+"avg_edge_6m_pts": 0.8,
+"status": "new"
+},
+"CEG": {
+"n": 2,
+"right_3m": 1,
+"avg_edge_3m_pts": -4.1,
+"median_edge_3m_pts": -4.1,
+"after_a_run": 1,
+"first": "2022-10-03",
+"last": "2023-02-22",
+"n_6m": 2,
+"right_6m": 0,
+"avg_edge_6m_pts": -14.9,
+"status": "new"
+},
+"DNN": {
+"n": 2,
+"right_3m": 0,
+"avg_edge_3m_pts": -6.3,
+"median_edge_3m_pts": -6.3,
+"after_a_run": 0,
+"first": "2014-04-01",
+"last": "2017-07-18",
+"n_6m": 2,
+"right_6m": 0,
+"avg_edge_6m_pts": -9.1,
+"status": "new"
+},
+"VST": {
+"n": 2,
+"right_3m": 0,
+"avg_edge_3m_pts": -9.1,
+"median_edge_3m_pts": -9.1,
+"after_a_run": 0,
+"first": "2017-09-20",
+"last": "2019-05-06",
+"n_6m": 2,
+"right_6m": 2,
+"avg_edge_6m_pts": 8.0,
+"status": "new"
+}
+},
+"covers": [
+"BWXT",
+"CCJ",
+"CEG",
+"DNN",
+"VST"
+],
+"analysts": []
+},
+"status": "confirmed",
+"source": "analyst actions on file",
+"analysts": [],
+"follow": "new"
+},
+"firm:salman-partners": {
+"id": "firm:salman-partners",
+"name": "Salman Partners",
+"kind": "bank analyst",
+"role": "covers CCJ",
+"news": [
+"Salman Partners"
+],
+"symbols": [],
+"tickers": [
+"CCJ"
+],
+"graded": true,
+"makes_money_from": "its bank's trading and underwriting",
+"forced_moves": "ratings cluster around earnings and deals; a bank that just underwrote an offering usually starts or keeps a Buy",
+"record": {
+"n": 2,
+"right_3m": 1,
+"avg_edge_3m_pts": 7.0,
+"median_edge_3m_pts": 7.0,
+"after_a_run": 0,
+"first": "2014-05-01",
+"last": "2014-10-30",
+"n_6m": 2,
+"right_6m": 1,
+"avg_edge_6m_pts": -8.4,
+"status": "new",
+"calls_logged": 2,
+"by_kind": {
+"rating change": {
+"n": 2,
+"right_3m": 1,
+"avg_edge_3m_pts": 7.0,
+"median_edge_3m_pts": 7.0,
+"after_a_run": 0,
+"first": "2014-05-01",
+"last": "2014-10-30",
+"n_6m": 2,
+"right_6m": 1,
+"avg_edge_6m_pts": -8.4,
+"status": "new"
+}
+},
+"by_stock": {
+"CCJ": {
+"n": 2,
+"right_3m": 1,
+"avg_edge_3m_pts": 7.0,
+"median_edge_3m_pts": 7.0,
+"after_a_run": 0,
+"first": "2014-05-01",
+"last": "2014-10-30",
+"n_6m": 2,
+"right_6m": 1,
+"avg_edge_6m_pts": -8.4,
+"status": "new"
+}
+},
+"covers": [
+"CCJ"
+],
+"analysts": []
+},
+"status": "confirmed",
+"source": "analyst actions on file",
+"analysts": [],
+"follow": "new"
+},
+"firm:td-cowen": {
+"id": "firm:td-cowen",
+"name": "TD Cowen",
+"kind": "bank analyst",
+"role": "covers CCJ, CEG, LEU, TLN, UEC, VST",
+"news": [
+"TD Cowen",
+"Cowen & Co.",
+"Cowen and Company",
+"Cowen"
+],
+"symbols": [],
+"tickers": [
+"CCJ",
+"CEG",
+"LEU",
+"TLN",
+"UEC",
+"VST"
+],
+"graded": true,
+"makes_money_from": "its bank's trading and underwriting",
+"forced_moves": "ratings cluster around earnings and deals; a bank that just underwrote an offering usually starts or keeps a Buy",
+"record": {
+"n": 5,
+"right_3m": 3,
+"avg_edge_3m_pts": 4.8,
+"median_edge_3m_pts": 5.1,
+"after_a_run": 2,
+"first": "2014-08-21",
+"last": "2026-07-27",
+"n_6m": 3,
+"right_6m": 2,
+"avg_edge_6m_pts": -1.5,
+"status": "new",
+"calls_logged": 11,
+"by_kind": {
+"new coverage": {
+"n": 2,
+"right_3m": 1,
+"avg_edge_3m_pts": 6.8,
+"median_edge_3m_pts": 6.8,
+"after_a_run": 1,
+"first": "2023-09-13",
+"last": "2026-01-09",
+"n_6m": 2,
+"right_6m": 1,
+"avg_edge_6m_pts": -3.3,
+"status": "new"
+},
+"rating change": {
+"n": 1,
+"right_3m": 1,
+"avg_edge_3m_pts": 7.0,
+"median_edge_3m_pts": 7.0,
+"after_a_run": 1,
+"first": "2014-08-21",
+"last": "2014-08-21",
+"n_6m": 1,
+"right_6m": 1,
+"avg_edge_6m_pts": 2.2,
+"status": "new"
+},
+"target change": {
+"n": 2,
+"right_3m": 1,
+"avg_edge_3m_pts": 1.7,
+"median_edge_3m_pts": 1.7,
+"after_a_run": 0,
+"first": "2026-07-27",
+"last": "2026-07-27",
+"status": "new"
+}
+},
+"by_stock": {
+"CCJ": {
+"n": 1,
+"right_3m": 1,
+"avg_edge_3m_pts": 7.0,
+"median_edge_3m_pts": 7.0,
+"after_a_run": 1,
+"first": "2014-08-21",
+"last": "2014-08-21",
+"n_6m": 1,
+"right_6m": 1,
+"avg_edge_6m_pts": 2.2,
+"status": "new"
+},
+"CEG": {
+"n": 2,
+"right_3m": 0,
+"avg_edge_3m_pts": -4.2,
+"median_edge_3m_pts": -4.2,
+"after_a_run": 0,
+"first": "2026-01-09",
+"last": "2026-07-27",
+"n_6m": 1,
+"right_6m": 0,
+"avg_edge_6m_pts": -26.7,
+"status": "new"
+},
+"LEU": {
+"n": 0,
+"status": "new"
+},
+"TLN": {
+"n": 0,
+"status": "new"
+},
+"UEC": {
+"n": 1,
+"right_3m": 1,
+"avg_edge_3m_pts": 20.2,
+"median_edge_3m_pts": 20.2,
+"after_a_run": 1,
+"first": "2023-09-13",
+"last": "2023-09-13",
+"n_6m": 1,
+"right_6m": 1,
+"avg_edge_6m_pts": 20.1,
+"status": "new"
+},
+"VST": {
+"n": 1,
+"right_3m": 1,
+"avg_edge_3m_pts": 5.1,
+"median_edge_3m_pts": 5.1,
+"after_a_run": 0,
+"first": "2026-07-27",
+"last": "2026-07-27",
+"status": "new"
+}
+},
+"covers": [
+"CCJ",
+"CEG",
+"LEU",
+"TLN",
+"UEC",
+"VST"
+],
+"analysts": []
+},
+"status": "confirmed",
+"source": "analyst actions on file",
+"analysts": [],
+"follow": "new"
+},
+"firm:cibc": {
+"id": "firm:cibc",
+"name": "CIBC",
+"kind": "bank analyst",
+"role": "covers CCJ, CEG, DNN, TLN, VST",
+"news": [
+"CIBC"
+],
+"symbols": [],
+"tickers": [
+"CCJ",
+"CEG",
+"DNN",
+"TLN",
+"VST"
+],
+"graded": true,
+"makes_money_from": "its bank's trading and underwriting",
+"forced_moves": "ratings cluster around earnings and deals; a bank that just underwrote an offering usually starts or keeps a Buy",
+"record": {
+"n": 2,
+"right_3m": 0,
+"avg_edge_3m_pts": -5.4,
+"median_edge_3m_pts": -5.4,
+"after_a_run": 0,
+"first": "2015-04-07",
+"last": "2024-09-26",
+"n_6m": 2,
+"right_6m": 1,
+"avg_edge_6m_pts": -0.2,
+"status": "new",
+"calls_logged": 8,
+"by_kind": {
+"new coverage": {
+"n": 1,
+"right_3m": 0,
+"avg_edge_3m_pts": -3.9,
+"median_edge_3m_pts": -3.9,
+"after_a_run": 0,
+"first": "2024-09-26",
+"last": "2024-09-26",
+"n_6m": 1,
+"right_6m": 0,
+"avg_edge_6m_pts": -4.6,
+"status": "new"
+},
+"rating change": {
+"n": 1,
+"right_3m": 0,
+"avg_edge_3m_pts": -6.8,
+"median_edge_3m_pts": -6.8,
+"after_a_run": 0,
+"first": "2015-04-07",
+"last": "2015-04-07",
+"n_6m": 1,
+"right_6m": 1,
+"avg_edge_6m_pts": 4.2,
+"status": "new"
+},
+"target change": {
+"n": 0,
+"status": "new"
+}
+},
+"by_stock": {
+"CCJ": {
+"n": 1,
+"right_3m": 0,
+"avg_edge_3m_pts": -6.8,
+"median_edge_3m_pts": -6.8,
+"after_a_run": 0,
+"first": "2015-04-07",
+"last": "2015-04-07",
+"n_6m": 1,
+"right_6m": 1,
+"avg_edge_6m_pts": 4.2,
+"status": "new"
+},
+"CEG": {
+"n": 0,
+"status": "new"
+},
+"DNN": {
+"n": 1,
+"right_3m": 0,
+"avg_edge_3m_pts": -3.9,
+"median_edge_3m_pts": -3.9,
+"after_a_run": 0,
+"first": "2024-09-26",
+"last": "2024-09-26",
+"n_6m": 1,
+"right_6m": 0,
+"avg_edge_6m_pts": -4.6,
+"status": "new"
+},
+"TLN": {
+"n": 0,
+"status": "new"
+},
+"VST": {
+"n": 0,
+"status": "new"
+}
+},
+"covers": [
+"CCJ",
+"CEG",
+"DNN",
+"TLN",
+"VST"
+],
+"analysts": []
+},
+"status": "confirmed",
+"source": "analyst actions on file",
+"analysts": [],
+"follow": "new"
+},
+"firm:goldman-sachs": {
+"id": "firm:goldman-sachs",
+"name": "Goldman Sachs",
+"kind": "bank analyst",
+"role": "covers CCJ, CEG, TLN, UEC, UUUU, VST",
+"news": [
+"Goldman Sachs",
+"Goldman"
+],
+"symbols": [],
+"tickers": [
+"CCJ",
+"CEG",
+"TLN",
+"UEC",
+"UUUU",
+"VST"
+],
+"graded": true,
+"makes_money_from": "its bank's trading and underwriting",
+"forced_moves": "ratings cluster around earnings and deals; a bank that just underwrote an offering usually starts or keeps a Buy",
+"record": {
+"n": 8,
+"right_3m": 4,
+"avg_edge_3m_pts": 0.0,
+"median_edge_3m_pts": -0.3,
+"after_a_run": 3,
+"first": "2015-06-26",
+"last": "2026-06-18",
+"n_6m": 6,
+"right_6m": 3,
+"avg_edge_6m_pts": 4.4,
+"status": "new",
+"calls_logged": 12,
+"by_kind": {
+"new coverage": {
+"n": 6,
+"right_3m": 3,
+"avg_edge_3m_pts": -1.4,
+"median_edge_3m_pts": -1.8,
+"after_a_run": 2,
+"first": "2015-06-26",
+"last": "2026-06-18",
+"n_6m": 5,
+"right_6m": 3,
+"avg_edge_6m_pts": 5.4,
+"status": "new"
+},
+"target change": {
+"n": 3,
+"right_3m": 1,
+"avg_edge_3m_pts": -13.7,
+"median_edge_3m_pts": -4.0,
+"after_a_run": 2,
+"first": "2025-06-11",
+"last": "2026-06-12",
+"n_6m": 2,
+"right_6m": 0,
+"avg_edge_6m_pts": -27.7,
+"status": "new"
+}
+},
+"by_stock": {
+"CCJ": {
+"n": 4,
+"right_3m": 2,
+"avg_edge_3m_pts": 3.5,
+"median_edge_3m_pts": 7.1,
+"after_a_run": 2,
+"first": "2015-06-26",
+"last": "2025-10-29",
+"n_6m": 4,
+"right_6m": 2,
+"avg_edge_6m_pts": -3.6,
+"status": "new"
+},
+"CEG": {
+"n": 1,
+"right_3m": 1,
+"avg_edge_3m_pts": 3.5,
+"median_edge_3m_pts": 3.5,
+"after_a_run": 0,
+"first": "2022-03-14",
+"last": "2022-03-14",
+"n_6m": 1,
+"right_6m": 1,
+"avg_edge_6m_pts": 57.1,
+"status": "new"
+},
+"TLN": {
+"n": 1,
+"right_3m": 0,
+"avg_edge_3m_pts": -22.7,
+"median_edge_3m_pts": -22.7,
+"after_a_run": 1,
+"first": "2026-06-18",
+"last": "2026-06-18",
+"status": "new"
+},
+"UEC": {
+"n": 0,
+"status": "new"
+},
+"UUUU": {
+"n": 2,
+"right_3m": 1,
+"avg_edge_3m_pts": 2.6,
+"median_edge_3m_pts": 2.6,
+"after_a_run": 0,
+"first": "2026-02-11",
+"last": "2026-06-12",
+"n_6m": 1,
+"right_6m": 0,
+"avg_edge_6m_pts": -16.3,
+"status": "new"
+},
+"VST": {
+"n": 0,
+"status": "new"
+}
+},
+"covers": [
+"CCJ",
+"CEG",
+"TLN",
+"UEC",
+"UUUU",
+"VST"
+],
+"analysts": []
+},
+"status": "confirmed",
+"source": "analyst actions on file",
+"analysts": [],
+"follow": "new"
+},
+"firm:roth": {
+"id": "firm:roth",
+"name": "Roth",
+"kind": "bank analyst",
+"role": "covers DNN, LEU, UEC, UUUU",
+"news": [
+"Roth MKM",
+"Roth Capital"
+],
+"symbols": [],
+"tickers": [
+"DNN",
+"LEU",
+"UEC",
+"UUUU"
+],
+"graded": true,
+"makes_money_from": "its bank's trading and underwriting",
+"forced_moves": "ratings cluster around earnings and deals; a bank that just underwrote an offering usually starts or keeps a Buy",
+"record": {
+"n": 13,
+"right_3m": 5,
+"avg_edge_3m_pts": -5.6,
+"median_edge_3m_pts": -4.5,
+"after_a_run": 3,
+"first": "2016-02-10",
+"last": "2026-01-28",
+"n_6m": 13,
+"right_6m": 4,
+"avg_edge_6m_pts": -9.6,
+"status": "bench",
+"calls_logged": 20,
+"by_kind": {
+"new coverage": {
+"n": 3,
+"right_3m": 1,
+"avg_edge_3m_pts": 1.5,
+"median_edge_3m_pts": -4.5,
+"after_a_run": 0,
+"first": "2016-02-10",
+"last": "2024-06-27",
+"n_6m": 3,
+"right_6m": 1,
+"avg_edge_6m_pts": -7.6,
+"status": "new"
+},
+"rating change": {
+"n": 7,
+"right_3m": 3,
+"avg_edge_3m_pts": -9.1,
+"median_edge_3m_pts": -3.2,
+"after_a_run": 2,
+"first": "2021-11-15",
+"last": "2026-01-28",
+"n_6m": 7,
+"right_6m": 2,
+"avg_edge_6m_pts": -7.2,
+"status": "new"
+},
+"target change": {
+"n": 3,
+"right_3m": 1,
+"avg_edge_3m_pts": -4.4,
+"median_edge_3m_pts": -6.0,
+"after_a_run": 1,
+"first": "2024-09-25",
+"last": "2025-09-03",
+"n_6m": 3,
+"right_6m": 1,
+"avg_edge_6m_pts": -17.3,
+"status": "new"
+}
+},
+"by_stock": {
+"DNN": {
+"n": 3,
+"right_3m": 0,
+"avg_edge_3m_pts": -6.1,
+"median_edge_3m_pts": -6.0,
+"after_a_run": 0,
+"first": "2016-02-10",
+"last": "2024-10-23",
+"n_6m": 3,
+"right_6m": 0,
+"avg_edge_6m_pts": -13.0,
+"status": "new"
+},
+"LEU": {
+"n": 4,
+"right_3m": 2,
+"avg_edge_3m_pts": -12.9,
+"median_edge_3m_pts": -6.5,
+"after_a_run": 1,
+"first": "2021-11-15",
+"last": "2024-10-10",
+"n_6m": 4,
+"right_6m": 1,
+"avg_edge_6m_pts": -7.9,
+"status": "new"
+},
+"UEC": {
+"n": 3,
+"right_3m": 2,
+"avg_edge_3m_pts": 3.3,
+"median_edge_3m_pts": 8.1,
+"after_a_run": 1,
+"first": "2017-10-25",
+"last": "2025-09-03",
+"n_6m": 3,
+"right_6m": 2,
+"avg_edge_6m_pts": -11.9,
+"status": "new"
+},
+"UUUU": {
+"n": 3,
+"right_3m": 1,
+"avg_edge_3m_pts": -4.1,
+"median_edge_3m_pts": -3.2,
+"after_a_run": 1,
+"first": "2024-06-05",
+"last": "2026-01-28",
+"n_6m": 3,
+"right_6m": 1,
+"avg_edge_6m_pts": -6.2,
+"status": "new"
+}
+},
+"covers": [
+"DNN",
+"LEU",
+"UEC",
+"UUUU"
+],
+"analysts": []
+},
+"status": "confirmed",
+"source": "analyst actions on file",
+"analysts": [],
+"follow": "bench"
+},
+"firm:sidoti": {
+"id": "firm:sidoti",
+"name": "Sidoti",
+"kind": "bank analyst",
+"role": "covers BWXT",
+"news": [
+"Sidoti & Co.",
+"Sidoti"
+],
+"symbols": [],
+"tickers": [
+"BWXT"
+],
+"graded": true,
+"makes_money_from": "its bank's trading and underwriting",
+"forced_moves": "ratings cluster around earnings and deals; a bank that just underwrote an offering usually starts or keeps a Buy",
+"record": {
+"n": 1,
+"right_3m": 0,
+"avg_edge_3m_pts": -24.3,
+"median_edge_3m_pts": -24.3,
+"after_a_run": 0,
+"first": "2016-03-18",
+"last": "2016-03-18",
+"n_6m": 1,
+"right_6m": 1,
+"avg_edge_6m_pts": 6.8,
+"status": "new",
+"calls_logged": 1,
+"by_kind": {
+"new coverage": {
+"n": 1,
+"right_3m": 0,
+"avg_edge_3m_pts": -24.3,
+"median_edge_3m_pts": -24.3,
+"after_a_run": 0,
+"first": "2016-03-18",
+"last": "2016-03-18",
+"n_6m": 1,
+"right_6m": 1,
+"avg_edge_6m_pts": 6.8,
+"status": "new"
+}
+},
+"by_stock": {
+"BWXT": {
+"n": 1,
+"right_3m": 0,
+"avg_edge_3m_pts": -24.3,
+"median_edge_3m_pts": -24.3,
+"after_a_run": 0,
+"first": "2016-03-18",
+"last": "2016-03-18",
+"n_6m": 1,
+"right_6m": 1,
+"avg_edge_6m_pts": 6.8,
+"status": "new"
+}
+},
+"covers": [
+"BWXT"
+],
+"analysts": []
+},
+"status": "confirmed",
+"source": "analyst actions on file",
+"analysts": [],
+"follow": "new"
+},
+"firm:drexel-hamilton": {
+"id": "firm:drexel-hamilton",
+"name": "Drexel Hamilton",
+"kind": "bank analyst",
+"role": "covers BWXT",
+"news": [
+"Drexel Hamilton"
+],
+"symbols": [],
+"tickers": [
+"BWXT"
+],
+"graded": true,
+"makes_money_from": "its bank's trading and underwriting",
+"forced_moves": "ratings cluster around earnings and deals; a bank that just underwrote an offering usually starts or keeps a Buy",
+"record": {
+"n": 1,
+"right_3m": 0,
+"avg_edge_3m_pts": -77.7,
+"median_edge_3m_pts": -77.7,
+"after_a_run": 0,
+"first": "2016-11-09",
+"last": "2016-11-09",
+"n_6m": 1,
+"right_6m": 0,
+"avg_edge_6m_pts": -20.2,
+"status": "new",
+"calls_logged": 2,
+"by_kind": {
+"new coverage": {
+"n": 0,
+"status": "new"
+},
+"rating change": {
+"n": 1,
+"right_3m": 0,
+"avg_edge_3m_pts": -77.7,
+"median_edge_3m_pts": -77.7,
+"after_a_run": 0,
+"first": "2016-11-09",
+"last": "2016-11-09",
+"n_6m": 1,
+"right_6m": 0,
+"avg_edge_6m_pts": -20.2,
+"status": "new"
+}
+},
+"by_stock": {
+"BWXT": {
+"n": 1,
+"right_3m": 0,
+"avg_edge_3m_pts": -77.7,
+"median_edge_3m_pts": -77.7,
+"after_a_run": 0,
+"first": "2016-11-09",
+"last": "2016-11-09",
+"n_6m": 1,
+"right_6m": 0,
+"avg_edge_6m_pts": -20.2,
+"status": "new"
+}
+},
+"covers": [
+"BWXT"
+],
+"analysts": []
+},
+"status": "confirmed",
+"source": "analyst actions on file",
+"analysts": [],
+"follow": "new"
+},
+"firm:truist": {
+"id": "firm:truist",
+"name": "Truist",
+"kind": "bank analyst",
+"role": "covers BWXT, CCJ, LEU, VST",
+"news": [
+"Truist Securities",
+"Truist",
+"SunTrust Robinson Humphrey",
+"SunTrust"
+],
+"symbols": [],
+"tickers": [
+"BWXT",
+"CCJ",
+"LEU",
+"VST"
+],
+"graded": true,
+"makes_money_from": "its bank's trading and underwriting",
+"forced_moves": "ratings cluster around earnings and deals; a bank that just underwrote an offering usually starts or keeps a Buy",
+"record": {
+"n": 10,
+"right_3m": 5,
+"avg_edge_3m_pts": 0.6,
+"median_edge_3m_pts": -1.6,
+"after_a_run": 2,
+"first": "2017-01-19",
+"last": "2026-08-14",
+"n_6m": 7,
+"right_6m": 3,
+"avg_edge_6m_pts": -1.7,
+"status": "bench",
+"calls_logged": 16,
+"by_kind": {
+"new coverage": {
+"n": 3,
+"right_3m": 2,
+"avg_edge_3m_pts": 11.4,
+"median_edge_3m_pts": 12.8,
+"after_a_run": 0,
+"first": "2017-01-19",
+"last": "2026-07-14",
+"n_6m": 1,
+"right_6m": 1,
+"avg_edge_6m_pts": 35.6,
+"status": "new"
+},
+"rating change": {
+"n": 4,
+"right_3m": 2,
+"avg_edge_3m_pts": -4.7,
+"median_edge_3m_pts": 1.8,
+"after_a_run": 1,
+"first": "2018-10-25",
+"last": "2024-03-25",
+"n_6m": 4,
+"right_6m": 2,
+"avg_edge_6m_pts": -9.0,
+"status": "new"
+},
+"target change": {
+"n": 3,
+"right_3m": 1,
+"avg_edge_3m_pts": -3.0,
+"median_edge_3m_pts": -4.5,
+"after_a_run": 1,
+"first": "2025-11-04",
+"last": "2026-08-14",
+"n_6m": 2,
+"right_6m": 0,
+"avg_edge_6m_pts": -5.7,
+"status": "new"
+}
+},
+"by_stock": {
+"BWXT": {
+"n": 7,
+"right_3m": 3,
+"avg_edge_3m_pts": -1.7,
+"median_edge_3m_pts": -4.5,
+"after_a_run": 2,
+"first": "2017-01-19",
+"last": "2026-08-14",
+"n_6m": 6,
+"right_6m": 2,
+"avg_edge_6m_pts": -5.8,
+"status": "new"
+},
+"CCJ": {
+"n": 1,
+"right_3m": 1,
+"avg_edge_3m_pts": 12.8,
+"median_edge_3m_pts": 12.8,
+"after_a_run": 0,
+"first": "2026-07-14",
+"last": "2026-07-14",
+"status": "new"
+},
+"LEU": {
+"n": 1,
+"right_3m": 0,
+"avg_edge_3m_pts": -5.0,
+"median_edge_3m_pts": -5.0,
+"after_a_run": 0,
+"first": "2026-07-14",
+"last": "2026-07-14",
+"status": "new"
+},
+"VST": {
+"n": 1,
+"right_3m": 1,
+"avg_edge_3m_pts": 10.7,
+"median_edge_3m_pts": 10.7,
+"after_a_run": 0,
+"first": "2018-10-25",
+"last": "2018-10-25",
+"n_6m": 1,
+"right_6m": 1,
+"avg_edge_6m_pts": 23.0,
+"status": "new"
+}
+},
+"covers": [
+"BWXT",
+"CCJ",
+"LEU",
+"VST"
+],
+"analysts": []
+},
+"status": "confirmed",
+"source": "analyst actions on file",
+"analysts": [],
+"follow": "bench"
+},
+"firm:barclays": {
+"id": "firm:barclays",
+"name": "Barclays",
+"kind": "bank analyst",
+"role": "covers BWXT, CCJ, CEG, LEU, TLN, VST",
+"news": [
+"Barclays"
+],
+"symbols": [],
+"tickers": [
+"BWXT",
+"CCJ",
+"CEG",
+"LEU",
+"TLN",
+"VST"
+],
+"graded": true,
+"makes_money_from": "its bank's trading and underwriting",
+"forced_moves": "ratings cluster around earnings and deals; a bank that just underwrote an offering usually starts or keeps a Buy",
+"record": {
+"n": 6,
+"right_3m": 3,
+"avg_edge_3m_pts": -1.6,
+"median_edge_3m_pts": -1.0,
+"after_a_run": 0,
+"first": "2018-03-29",
+"last": "2026-07-28",
+"n_6m": 4,
+"right_6m": 2,
+"avg_edge_6m_pts": 4.2,
+"status": "new",
+"calls_logged": 23,
+"by_kind": {
+"new coverage": {
+"n": 2,
+"right_3m": 1,
+"avg_edge_3m_pts": -8.9,
+"median_edge_3m_pts": -8.9,
+"after_a_run": 0,
+"first": "2018-03-29",
+"last": "2024-08-08",
+"n_6m": 2,
+"right_6m": 1,
+"avg_edge_6m_pts": -2.0,
+"status": "new"
+},
+"rating change": {
+"n": 1,
+"right_3m": 1,
+"avg_edge_3m_pts": 23.1,
+"median_edge_3m_pts": 23.1,
+"after_a_run": 0,
+"first": "2024-07-25",
+"last": "2024-07-25",
+"n_6m": 1,
+"right_6m": 1,
+"avg_edge_6m_pts": 25.2,
+"status": "new"
+},
+"target change": {
+"n": 3,
+"right_3m": 1,
+"avg_edge_3m_pts": -4.9,
+"median_edge_3m_pts": -4.5,
+"after_a_run": 0,
+"first": "2026-02-11",
+"last": "2026-07-28",
+"n_6m": 1,
+"right_6m": 0,
+"avg_edge_6m_pts": -4.2,
+"status": "new"
+}
+},
+"by_stock": {
+"BWXT": {
+"n": 2,
+"right_3m": 2,
+"avg_edge_3m_pts": 20.5,
+"median_edge_3m_pts": 20.5,
+"after_a_run": 0,
+"first": "2018-03-29",
+"last": "2024-07-25",
+"n_6m": 2,
+"right_6m": 2,
+"avg_edge_6m_pts": 28.8,
+"status": "new"
+},
+"CCJ": {
+"n": 1,
+"right_3m": 0,
+"avg_edge_3m_pts": -12.8,
+"median_edge_3m_pts": -12.8,
+"after_a_run": 0,
+"first": "2026-07-16",
+"last": "2026-07-16",
+"status": "new"
+},
+"CEG": {
+"n": 2,
+"right_3m": 1,
+"avg_edge_3m_pts": -16.5,
+"median_edge_3m_pts": -16.5,
+"after_a_run": 0,
+"first": "2024-08-08",
+"last": "2026-07-28",
+"n_6m": 1,
+"right_6m": 0,
+"avg_edge_6m_pts": -36.5,
+"status": "new"
+},
+"LEU": {
+"n": 0,
+"status": "new"
+},
+"TLN": {
+"n": 1,
+"right_3m": 0,
+"avg_edge_3m_pts": -4.5,
+"median_edge_3m_pts": -4.5,
+"after_a_run": 0,
+"first": "2026-02-11",
+"last": "2026-02-11",
+"n_6m": 1,
+"right_6m": 0,
+"avg_edge_6m_pts": -4.2,
+"status": "new"
+},
+"VST": {
+"n": 0,
+"status": "new"
+}
+},
+"covers": [
+"BWXT",
+"CCJ",
+"CEG",
+"LEU",
+"TLN",
+"VST"
+],
+"analysts": []
+},
+"status": "confirmed",
+"source": "analyst actions on file",
+"analysts": [],
+"follow": "new"
+},
+"firm:citigroup": {
+"id": "firm:citigroup",
+"name": "Citigroup",
+"kind": "bank analyst",
+"role": "covers CEG, LEU, VST",
+"news": [
+"Citigroup",
+"Citi"
+],
+"symbols": [],
+"tickers": [
+"CEG",
+"LEU",
+"VST"
+],
+"graded": true,
+"makes_money_from": "its bank's trading and underwriting",
+"forced_moves": "ratings cluster around earnings and deals; a bank that just underwrote an offering usually starts or keeps a Buy",
+"record": {
+"n": 4,
+"right_3m": 1,
+"avg_edge_3m_pts": 3.2,
+"median_edge_3m_pts": -2.8,
+"after_a_run": 0,
+"first": "2017-09-28",
+"last": "2026-05-15",
+"n_6m": 4,
+"right_6m": 2,
+"avg_edge_6m_pts": 0.1,
+"status": "new",
+"calls_logged": 7,
+"by_kind": {
+"new coverage": {
+"n": 1,
+"right_3m": 0,
+"avg_edge_3m_pts": -4.0,
+"median_edge_3m_pts": -4.0,
+"after_a_run": 0,
+"first": "2017-09-28",
+"last": "2017-09-28",
+"n_6m": 1,
+"right_6m": 1,
+"avg_edge_6m_pts": 9.1,
+"status": "new"
+},
+"rating change": {
+"n": 2,
+"right_3m": 1,
+"avg_edge_3m_pts": 11.4,
+"median_edge_3m_pts": 11.4,
+"after_a_run": 0,
+"first": "2025-04-09",
+"last": "2025-06-04",
+"n_6m": 2,
+"right_6m": 0,
+"avg_edge_6m_pts": -11.2,
+"status": "new"
+},
+"target change": {
+"n": 1,
+"right_3m": 0,
+"avg_edge_3m_pts": -5.9,
+"median_edge_3m_pts": -5.9,
+"after_a_run": 0,
+"first": "2026-05-15",
+"last": "2026-05-15",
+"n_6m": 1,
+"right_6m": 1,
+"avg_edge_6m_pts": 13.9,
+"status": "new"
+}
+},
+"by_stock": {
+"CEG": {
+"n": 2,
+"right_3m": 1,
+"avg_edge_3m_pts": 11.4,
+"median_edge_3m_pts": 11.4,
+"after_a_run": 0,
+"first": "2025-04-09",
+"last": "2025-06-04",
+"n_6m": 2,
+"right_6m": 0,
+"avg_edge_6m_pts": -11.2,
+"status": "new"
+},
+"LEU": {
+"n": 1,
+"right_3m": 0,
+"avg_edge_3m_pts": -5.9,
+"median_edge_3m_pts": -5.9,
+"after_a_run": 0,
+"first": "2026-05-15",
+"last": "2026-05-15",
+"n_6m": 1,
+"right_6m": 1,
+"avg_edge_6m_pts": 13.9,
+"status": "new"
+},
+"VST": {
+"n": 1,
+"right_3m": 0,
+"avg_edge_3m_pts": -4.0,
+"median_edge_3m_pts": -4.0,
+"after_a_run": 0,
+"first": "2017-09-28",
+"last": "2017-09-28",
+"n_6m": 1,
+"right_6m": 1,
+"avg_edge_6m_pts": 9.1,
+"status": "new"
+}
+},
+"covers": [
+"CEG",
+"LEU",
+"VST"
+],
+"analysts": []
+},
+"status": "confirmed",
+"source": "analyst actions on file",
+"analysts": [],
+"follow": "new"
+},
+"firm:evercore-isi": {
+"id": "firm:evercore-isi",
+"name": "Evercore ISI",
+"kind": "bank analyst",
+"role": "covers CEG, LEU, TLN, VST",
+"news": [
+"Evercore ISI Group",
+"Evercore ISI",
+"Evercore"
+],
+"symbols": [],
+"tickers": [
+"CEG",
+"LEU",
+"TLN",
+"VST"
+],
+"graded": true,
+"makes_money_from": "its bank's trading and underwriting",
+"forced_moves": "ratings cluster around earnings and deals; a bank that just underwrote an offering usually starts or keeps a Buy",
+"record": {
+"n": 2,
+"right_3m": 2,
+"avg_edge_3m_pts": 22.5,
+"median_edge_3m_pts": 22.5,
+"after_a_run": 1,
+"first": "2017-10-20",
+"last": "2025-05-14",
+"n_6m": 2,
+"right_6m": 2,
+"avg_edge_6m_pts": 60.3,
+"status": "new",
+"calls_logged": 5,
+"by_kind": {
+"new coverage": {
+"n": 2,
+"right_3m": 2,
+"avg_edge_3m_pts": 22.5,
+"median_edge_3m_pts": 22.5,
+"after_a_run": 1,
+"first": "2017-10-20",
+"last": "2025-05-14",
+"n_6m": 2,
+"right_6m": 2,
+"avg_edge_6m_pts": 60.3,
+"status": "new"
+},
+"target change": {
+"n": 0,
+"status": "new"
+}
+},
+"by_stock": {
+"CEG": {
+"n": 0,
+"status": "new"
+},
+"LEU": {
+"n": 1,
+"right_3m": 1,
+"avg_edge_3m_pts": 44.0,
+"median_edge_3m_pts": 44.0,
+"after_a_run": 1,
+"first": "2025-05-14",
+"last": "2025-05-14",
+"n_6m": 1,
+"right_6m": 1,
+"avg_edge_6m_pts": 103.6,
+"status": "new"
+},
+"TLN": {
+"n": 0,
+"status": "new"
+},
+"VST": {
+"n": 1,
+"right_3m": 1,
+"avg_edge_3m_pts": 1.1,
+"median_edge_3m_pts": 1.1,
+"after_a_run": 0,
+"first": "2017-10-20",
+"last": "2017-10-20",
+"n_6m": 1,
+"right_6m": 1,
+"avg_edge_6m_pts": 17.1,
+"status": "new"
+}
+},
+"covers": [
+"CEG",
+"LEU",
+"TLN",
+"VST"
+],
+"analysts": []
+},
+"status": "confirmed",
+"source": "analyst actions on file",
+"analysts": [],
+"follow": "new"
+},
+"firm:baird": {
+"id": "firm:baird",
+"name": "Baird",
+"kind": "bank analyst",
+"role": "covers BWXT",
+"news": [
+"Baird"
+],
+"symbols": [],
+"tickers": [
+"BWXT"
+],
+"graded": true,
+"makes_money_from": "its bank's trading and underwriting",
+"forced_moves": "ratings cluster around earnings and deals; a bank that just underwrote an offering usually starts or keeps a Buy",
+"record": {
+"n": 3,
+"right_3m": 1,
+"avg_edge_3m_pts": -6.3,
+"median_edge_3m_pts": -13.1,
+"after_a_run": 2,
+"first": "2017-10-24",
+"last": "2023-08-04",
+"n_6m": 3,
+"right_6m": 1,
+"avg_edge_6m_pts": -4.0,
+"status": "new",
+"calls_logged": 3,
+"by_kind": {
+"new coverage": {
+"n": 1,
+"right_3m": 0,
+"avg_edge_3m_pts": -13.1,
+"median_edge_3m_pts": -13.1,
+"after_a_run": 1,
+"first": "2017-10-24",
+"last": "2017-10-24",
+"n_6m": 1,
+"right_6m": 0,
+"avg_edge_6m_pts": -6.7,
+"status": "new"
+},
+"rating change": {
+"n": 2,
+"right_3m": 1,
+"avg_edge_3m_pts": -2.9,
+"median_edge_3m_pts": -2.9,
+"after_a_run": 1,
+"first": "2021-01-07",
+"last": "2023-08-04",
+"n_6m": 2,
+"right_6m": 1,
+"avg_edge_6m_pts": -2.6,
+"status": "new"
+}
+},
+"by_stock": {
+"BWXT": {
+"n": 3,
+"right_3m": 1,
+"avg_edge_3m_pts": -6.3,
+"median_edge_3m_pts": -13.1,
+"after_a_run": 2,
+"first": "2017-10-24",
+"last": "2023-08-04",
+"n_6m": 3,
+"right_6m": 1,
+"avg_edge_6m_pts": -4.0,
+"status": "new"
+}
+},
+"covers": [
+"BWXT"
+],
+"analysts": []
+},
+"status": "confirmed",
+"source": "analyst actions on file",
+"analysts": [],
+"follow": "new"
+},
+"firm:wells-fargo": {
+"id": "firm:wells-fargo",
+"name": "Wells Fargo",
+"kind": "bank analyst",
+"role": "covers BWXT, CEG, TLN, VST",
+"news": [
+"Wells Fargo"
+],
+"symbols": [],
+"tickers": [
+"BWXT",
+"CEG",
+"TLN",
+"VST"
+],
+"graded": true,
+"makes_money_from": "its bank's trading and underwriting",
+"forced_moves": "ratings cluster around earnings and deals; a bank that just underwrote an offering usually starts or keeps a Buy",
+"record": {
+"n": 7,
+"right_3m": 5,
+"avg_edge_3m_pts": 3.2,
+"median_edge_3m_pts": 2.9,
+"after_a_run": 1,
+"first": "2025-10-28",
+"last": "2026-08-27",
+"n_6m": 5,
+"right_6m": 2,
+"avg_edge_6m_pts": 2.3,
+"status": "new",
+"calls_logged": 17,
+"by_kind": {
+"new coverage": {
+"n": 4,
+"right_3m": 2,
+"avg_edge_3m_pts": -0.1,
+"median_edge_3m_pts": 1.0,
+"after_a_run": 1,
+"first": "2025-10-28",
+"last": "2026-04-01",
+"n_6m": 4,
+"right_6m": 2,
+"avg_edge_6m_pts": 3.7,
+"status": "new"
+},
+"rating change": {
+"n": 1,
+"right_3m": 1,
+"avg_edge_3m_pts": 13.1,
+"median_edge_3m_pts": 13.1,
+"after_a_run": 0,
+"first": "2026-08-27",
+"last": "2026-08-27",
+"status": "new"
+},
+"target change": {
+"n": 2,
+"right_3m": 2,
+"avg_edge_3m_pts": 4.8,
+"median_edge_3m_pts": 4.8,
+"after_a_run": 0,
+"first": "2026-05-06",
+"last": "2026-08-06",
+"n_6m": 1,
+"right_6m": 0,
+"avg_edge_6m_pts": -3.0,
+"status": "new"
+}
+},
+"by_stock": {
+"BWXT": {
+"n": 2,
+"right_3m": 1,
+"avg_edge_3m_pts": 6.5,
+"median_edge_3m_pts": 6.5,
+"after_a_run": 0,
+"first": "2026-04-01",
+"last": "2026-08-27",
+"n_6m": 1,
+"right_6m": 1,
+"avg_edge_6m_pts": 16.1,
+"status": "new"
+},
+"CEG": {
+"n": 1,
+"right_3m": 0,
+"avg_edge_3m_pts": -14.2,
+"median_edge_3m_pts": -14.2,
+"after_a_run": 1,
+"first": "2025-10-28",
+"last": "2025-10-28",
+"n_6m": 1,
+"right_6m": 0,
+"avg_edge_6m_pts": -7.7,
+"status": "new"
+},
+"TLN": {
+"n": 3,
+"right_3m": 3,
+"avg_edge_3m_pts": 7.1,
+"median_edge_3m_pts": 6.7,
+"after_a_run": 0,
+"first": "2025-10-28",
+"last": "2026-08-06",
+"n_6m": 2,
+"right_6m": 1,
+"avg_edge_6m_pts": 4.4,
+"status": "new"
+},
+"VST": {
+"n": 1,
+"right_3m": 1,
+"avg_edge_3m_pts": 2.2,
+"median_edge_3m_pts": 2.2,
+"after_a_run": 0,
+"first": "2025-10-28",
+"last": "2025-10-28",
+"n_6m": 1,
+"right_6m": 0,
+"avg_edge_6m_pts": -5.5,
+"status": "new"
+}
+},
+"covers": [
+"BWXT",
+"CEG",
+"TLN",
+"VST"
+],
+"analysts": []
+},
+"status": "confirmed",
+"source": "analyst actions on file",
+"analysts": [],
+"follow": "new"
+},
+"firm:rbc-capital": {
+"id": "firm:rbc-capital",
+"name": "RBC Capital",
+"kind": "bank analyst",
+"role": "covers CCJ, CEG, TLN, UEC, VST",
+"news": [
+"RBC Capital",
+"RBC"
+],
+"symbols": [],
+"tickers": [
+"CCJ",
+"CEG",
+"TLN",
+"UEC",
+"VST"
+],
+"graded": true,
+"makes_money_from": "its bank's trading and underwriting",
+"forced_moves": "ratings cluster around earnings and deals; a bank that just underwrote an offering usually starts or keeps a Buy",
+"record": {
+"n": 11,
+"right_3m": 8,
+"avg_edge_3m_pts": 5.8,
+"median_edge_3m_pts": 9.1,
+"after_a_run": 2,
+"first": "2017-12-20",
+"last": "2026-06-29",
+"n_6m": 10,
+"right_6m": 9,
+"avg_edge_6m_pts": 13.1,
+"status": "follow",
+"calls_logged": 14,
+"by_kind": {
+"new coverage": {
+"n": 3,
+"right_3m": 3,
+"avg_edge_3m_pts": 9.6,
+"median_edge_3m_pts": 9.1,
+"after_a_run": 0,
+"first": "2017-12-20",
+"last": "2024-09-26",
+"n_6m": 3,
+"right_6m": 3,
+"avg_edge_6m_pts": 38.8,
+"status": "new"
+},
+"rating change": {
+"n": 3,
+"right_3m": 3,
+"avg_edge_3m_pts": 26.6,
+"median_edge_3m_pts": 21.2,
+"after_a_run": 1,
+"first": "2018-05-22",
+"last": "2023-01-17",
+"n_6m": 3,
+"right_6m": 3,
+"avg_edge_6m_pts": 18.2,
+"status": "new"
+},
+"target change": {
+"n": 5,
+"right_3m": 2,
+"avg_edge_3m_pts": -8.9,
+"median_edge_3m_pts": -0.2,
+"after_a_run": 1,
+"first": "2025-06-20",
+"last": "2026-06-29",
+"n_6m": 4,
+"right_6m": 3,
+"avg_edge_6m_pts": -10.1,
+"status": "new"
+}
+},
+"by_stock": {
+"CCJ": {
+"n": 7,
+"right_3m": 4,
+"avg_edge_3m_pts": 2.1,
+"median_edge_3m_pts": 4.7,
+"after_a_run": 2,
+"first": "2018-05-22",
+"last": "2026-06-29",
+"n_6m": 6,
+"right_6m": 5,
+"avg_edge_6m_pts": 0.5,
+"status": "new"
+},
+"CEG": {
+"n": 2,
+"right_3m": 2,
+"avg_edge_3m_pts": 14.7,
+"median_edge_3m_pts": 14.7,
+"after_a_run": 0,
+"first": "2022-04-29",
+"last": "2023-01-17",
+"n_6m": 2,
+"right_6m": 2,
+"avg_edge_6m_pts": 38.5,
+"status": "new"
+},
+"TLN": {
+"n": 1,
+"right_3m": 1,
+"avg_edge_3m_pts": 9.1,
+"median_edge_3m_pts": 9.1,
+"after_a_run": 0,
+"first": "2024-09-26",
+"last": "2024-09-26",
+"n_6m": 1,
+"right_6m": 1,
+"avg_edge_6m_pts": 20.4,
+"status": "new"
+},
+"UEC": {
+"n": 0,
+"status": "new"
+},
+"VST": {
+"n": 1,
+"right_3m": 1,
+"avg_edge_3m_pts": 11.2,
+"median_edge_3m_pts": 11.2,
+"after_a_run": 0,
+"first": "2017-12-20",
+"last": "2017-12-20",
+"n_6m": 1,
+"right_6m": 1,
+"avg_edge_6m_pts": 30.2,
+"status": "new"
+}
+},
+"covers": [
+"CCJ",
+"CEG",
+"TLN",
+"UEC",
+"VST"
+],
+"analysts": []
+},
+"status": "confirmed",
+"source": "analyst actions on file",
+"analysts": [],
+"follow": "follow"
+},
+"firm:seaport": {
+"id": "firm:seaport",
+"name": "Seaport",
+"kind": "bank analyst",
+"role": "covers BWXT, CEG, VST",
+"news": [
+"Seaport Global",
+"Seaport Research"
+],
+"symbols": [],
+"tickers": [
+"BWXT",
+"CEG",
+"VST"
+],
+"graded": true,
+"makes_money_from": "its bank's trading and underwriting",
+"forced_moves": "ratings cluster around earnings and deals; a bank that just underwrote an offering usually starts or keeps a Buy",
+"record": {
+"n": 7,
+"right_3m": 3,
+"avg_edge_3m_pts": -4.8,
+"median_edge_3m_pts": -10.3,
+"after_a_run": 2,
+"first": "2018-01-10",
+"last": "2026-06-18",
+"n_6m": 6,
+"right_6m": 3,
+"avg_edge_6m_pts": -2.5,
+"status": "new",
+"calls_logged": 9,
+"by_kind": {
+"new coverage": {
+"n": 2,
+"right_3m": 1,
+"avg_edge_3m_pts": -5.2,
+"median_edge_3m_pts": -5.2,
+"after_a_run": 0,
+"first": "2018-01-10",
+"last": "2025-04-01",
+"n_6m": 2,
+"right_6m": 1,
+"avg_edge_6m_pts": -33.8,
+"status": "new"
+},
+"rating change": {
+"n": 5,
+"right_3m": 2,
+"avg_edge_3m_pts": -4.6,
+"median_edge_3m_pts": -10.3,
+"after_a_run": 2,
+"first": "2020-06-09",
+"last": "2026-06-18",
+"n_6m": 4,
+"right_6m": 2,
+"avg_edge_6m_pts": 13.1,
+"status": "new"
+}
+},
+"by_stock": {
+"BWXT": {
+"n": 4,
+"right_3m": 1,
+"avg_edge_3m_pts": -8.5,
+"median_edge_3m_pts": -11.8,
+"after_a_run": 0,
+"first": "2018-01-10",
+"last": "2026-06-18",
+"n_6m": 3,
+"right_6m": 1,
+"avg_edge_6m_pts": -24.6,
+"status": "new"
+},
+"CEG": {
+"n": 2,
+"right_3m": 2,
+"avg_edge_3m_pts": 7.7,
+"median_edge_3m_pts": 7.7,
+"after_a_run": 1,
+"first": "2023-11-29",
+"last": "2025-10-08",
+"n_6m": 2,
+"right_6m": 2,
+"avg_edge_6m_pts": 33.9,
+"status": "new"
+},
+"VST": {
+"n": 1,
+"right_3m": 0,
+"avg_edge_3m_pts": -15.1,
+"median_edge_3m_pts": -15.1,
+"after_a_run": 1,
+"first": "2020-06-09",
+"last": "2020-06-09",
+"n_6m": 1,
+"right_6m": 0,
+"avg_edge_6m_pts": -9.1,
+"status": "new"
+}
+},
+"covers": [
+"BWXT",
+"CEG",
+"VST"
+],
+"analysts": []
+},
+"status": "confirmed",
+"source": "analyst actions on file",
+"analysts": [],
+"follow": "new"
+},
+"firm:ubs": {
+"id": "firm:ubs",
+"name": "UBS",
+"kind": "bank analyst",
+"role": "covers CCJ, CEG, LEU, VST",
+"news": [
+"UBS"
+],
+"symbols": [],
+"tickers": [
+"CCJ",
+"CEG",
+"LEU",
+"VST"
+],
+"graded": true,
+"makes_money_from": "its bank's trading and underwriting",
+"forced_moves": "ratings cluster around earnings and deals; a bank that just underwrote an offering usually starts or keeps a Buy",
+"record": {
+"n": 3,
+"right_3m": 2,
+"avg_edge_3m_pts": 10.6,
+"median_edge_3m_pts": 19.1,
+"after_a_run": 0,
+"first": "2018-03-06",
+"last": "2026-08-19",
+"n_6m": 2,
+"right_6m": 2,
+"avg_edge_6m_pts": 15.5,
+"status": "new",
+"calls_logged": 11,
+"by_kind": {
+"new coverage": {
+"n": 0,
+"status": "new"
+},
+"rating change": {
+"n": 2,
+"right_3m": 2,
+"avg_edge_3m_pts": 25.6,
+"median_edge_3m_pts": 25.6,
+"after_a_run": 0,
+"first": "2018-03-06",
+"last": "2022-08-05",
+"n_6m": 2,
+"right_6m": 2,
+"avg_edge_6m_pts": 15.5,
+"status": "new"
+},
+"target change": {
+"n": 1,
+"right_3m": 0,
+"avg_edge_3m_pts": -19.5,
+"median_edge_3m_pts": -19.5,
+"after_a_run": 0,
+"first": "2026-08-19",
+"last": "2026-08-19",
+"status": "new"
+}
+},
+"by_stock": {
+"CCJ": {
+"n": 0,
+"status": "new"
+},
+"CEG": {
+"n": 1,
+"right_3m": 1,
+"avg_edge_3m_pts": 32.2,
+"median_edge_3m_pts": 32.2,
+"after_a_run": 0,
+"first": "2022-08-05",
+"last": "2022-08-05",
+"n_6m": 1,
+"right_6m": 1,
+"avg_edge_6m_pts": 17.6,
+"status": "new"
+},
+"LEU": {
+"n": 1,
+"right_3m": 0,
+"avg_edge_3m_pts": -19.5,
+"median_edge_3m_pts": -19.5,
+"after_a_run": 0,
+"first": "2026-08-19",
+"last": "2026-08-19",
+"status": "new"
+},
+"VST": {
+"n": 1,
+"right_3m": 1,
+"avg_edge_3m_pts": 19.1,
+"median_edge_3m_pts": 19.1,
+"after_a_run": 0,
+"first": "2018-03-06",
+"last": "2018-03-06",
+"n_6m": 1,
+"right_6m": 1,
+"avg_edge_6m_pts": 13.4,
+"status": "new"
+}
+},
+"covers": [
+"CCJ",
+"CEG",
+"LEU",
+"VST"
+],
+"analysts": []
+},
+"status": "confirmed",
+"source": "analyst actions on file",
+"analysts": [],
+"follow": "new"
+},
+"firm:td-securities": {
+"id": "firm:td-securities",
+"name": "TD Securities",
+"kind": "bank analyst",
+"role": "covers BWXT, CCJ, DNN, UEC",
+"news": [
+"TD Securities"
+],
+"symbols": [],
+"tickers": [
+"BWXT",
+"CCJ",
+"DNN",
+"UEC"
+],
+"graded": true,
+"makes_money_from": "its bank's trading and underwriting",
+"forced_moves": "ratings cluster around earnings and deals; a bank that just underwrote an offering usually starts or keeps a Buy",
+"record": {
+"n": 5,
+"right_3m": 3,
+"avg_edge_3m_pts": 7.9,
+"median_edge_3m_pts": 0.4,
+"after_a_run": 0,
+"first": "2018-06-26",
+"last": "2026-03-12",
+"n_6m": 5,
+"right_6m": 2,
+"avg_edge_6m_pts": 0.1,
+"status": "new",
+"calls_logged": 7,
+"by_kind": {
+"new coverage": {
+"n": 1,
+"right_3m": 1,
+"avg_edge_3m_pts": 14.4,
+"median_edge_3m_pts": 14.4,
+"after_a_run": 0,
+"first": "2026-03-12",
+"last": "2026-03-12",
+"n_6m": 1,
+"right_6m": 0,
+"avg_edge_6m_pts": -7.8,
+"status": "new"
+},
+"rating change": {
+"n": 3,
+"right_3m": 2,
+"avg_edge_3m_pts": 9.9,
+"median_edge_3m_pts": 0.4,
+"after_a_run": 0,
+"first": "2018-06-26",
+"last": "2019-05-02",
+"n_6m": 3,
+"right_6m": 2,
+"avg_edge_6m_pts": 3.3,
+"status": "new"
+},
+"target change": {
+"n": 1,
+"right_3m": 0,
+"avg_edge_3m_pts": -4.8,
+"median_edge_3m_pts": -4.8,
+"after_a_run": 0,
+"first": "2026-03-12",
+"last": "2026-03-12",
+"n_6m": 1,
+"right_6m": 0,
+"avg_edge_6m_pts": -1.3,
+"status": "new"
+}
+},
+"by_stock": {
+"BWXT": {
+"n": 1,
+"right_3m": 1,
+"avg_edge_3m_pts": 14.4,
+"median_edge_3m_pts": 14.4,
+"after_a_run": 0,
+"first": "2026-03-12",
+"last": "2026-03-12",
+"n_6m": 1,
+"right_6m": 0,
+"avg_edge_6m_pts": -7.8,
+"status": "new"
+},
+"CCJ": {
+"n": 3,
+"right_3m": 2,
+"avg_edge_3m_pts": 9.9,
+"median_edge_3m_pts": 0.4,
+"after_a_run": 0,
+"first": "2018-06-26",
+"last": "2019-05-02",
+"n_6m": 3,
+"right_6m": 2,
+"avg_edge_6m_pts": 3.3,
+"status": "new"
+},
+"DNN": {
+"n": 1,
+"right_3m": 0,
+"avg_edge_3m_pts": -4.8,
+"median_edge_3m_pts": -4.8,
+"after_a_run": 0,
+"first": "2026-03-12",
+"last": "2026-03-12",
+"n_6m": 1,
+"right_6m": 0,
+"avg_edge_6m_pts": -1.3,
+"status": "new"
+},
+"UEC": {
+"n": 0,
+"status": "new"
+}
+},
+"covers": [
+"BWXT",
+"CCJ",
+"DNN",
+"UEC"
+],
+"analysts": []
+},
+"status": "confirmed",
+"source": "analyst actions on file",
+"analysts": [],
+"follow": "new"
+},
+"firm:maxim-group": {
+"id": "firm:maxim-group",
+"name": "Maxim Group",
+"kind": "bank analyst",
+"role": "covers BWXT",
+"news": [
+"Maxim Group"
+],
+"symbols": [],
+"tickers": [
+"BWXT"
+],
+"graded": true,
+"makes_money_from": "its bank's trading and underwriting",
+"forced_moves": "ratings cluster around earnings and deals; a bank that just underwrote an offering usually starts or keeps a Buy",
+"record": {
+"n": 2,
+"right_3m": 2,
+"avg_edge_3m_pts": 12.6,
+"median_edge_3m_pts": 12.6,
+"after_a_run": 0,
+"first": "2018-11-14",
+"last": "2025-08-06",
+"n_6m": 2,
+"right_6m": 2,
+"avg_edge_6m_pts": 15.0,
+"status": "new",
+"calls_logged": 3,
+"by_kind": {
+"new coverage": {
+"n": 1,
+"right_3m": 1,
+"avg_edge_3m_pts": 10.0,
+"median_edge_3m_pts": 10.0,
+"after_a_run": 0,
+"first": "2018-11-14",
+"last": "2018-11-14",
+"n_6m": 1,
+"right_6m": 1,
+"avg_edge_6m_pts": 8.0,
+"status": "new"
+},
+"rating change": {
+"n": 1,
+"right_3m": 1,
+"avg_edge_3m_pts": 15.3,
+"median_edge_3m_pts": 15.3,
+"after_a_run": 0,
+"first": "2025-08-06",
+"last": "2025-08-06",
+"n_6m": 1,
+"right_6m": 1,
+"avg_edge_6m_pts": 21.9,
+"status": "new"
+},
+"target change": {
+"n": 0,
+"status": "new"
+}
+},
+"by_stock": {
+"BWXT": {
+"n": 2,
+"right_3m": 2,
+"avg_edge_3m_pts": 12.6,
+"median_edge_3m_pts": 12.6,
+"after_a_run": 0,
+"first": "2018-11-14",
+"last": "2025-08-06",
+"n_6m": 2,
+"right_6m": 2,
+"avg_edge_6m_pts": 15.0,
+"status": "new"
+}
+},
+"covers": [
+"BWXT"
+],
+"analysts": []
+},
+"status": "confirmed",
+"source": "analyst actions on file",
+"analysts": [],
+"follow": "new"
+},
+"firm:morgan-stanley": {
+"id": "firm:morgan-stanley",
+"name": "Morgan Stanley",
+"kind": "bank analyst",
+"role": "covers CEG, TLN, VST",
+"news": [
+"Morgan Stanley"
+],
+"symbols": [],
+"tickers": [
+"CEG",
+"TLN",
+"VST"
+],
+"graded": true,
+"makes_money_from": "its bank's trading and underwriting",
+"forced_moves": "ratings cluster around earnings and deals; a bank that just underwrote an offering usually starts or keeps a Buy",
+"record": {
+"n": 5,
+"right_3m": 3,
+"avg_edge_3m_pts": 2.2,
+"median_edge_3m_pts": 1.2,
+"after_a_run": 0,
+"first": "2019-03-25",
+"last": "2026-08-21",
+"n_6m": 3,
+"right_6m": 3,
+"avg_edge_6m_pts": 33.9,
+"status": "new",
+"calls_logged": 18,
+"by_kind": {
+"new coverage": {
+"n": 3,
+"right_3m": 2,
+"avg_edge_3m_pts": 0.4,
+"median_edge_3m_pts": 1.2,
+"after_a_run": 0,
+"first": "2019-03-25",
+"last": "2025-03-12",
+"n_6m": 3,
+"right_6m": 3,
+"avg_edge_6m_pts": 33.9,
+"status": "new"
+},
+"target change": {
+"n": 2,
+"right_3m": 1,
+"avg_edge_3m_pts": 4.8,
+"median_edge_3m_pts": 4.8,
+"after_a_run": 0,
+"first": "2026-08-21",
+"last": "2026-08-21",
+"status": "new"
+}
+},
+"by_stock": {
+"CEG": {
+"n": 1,
+"right_3m": 1,
+"avg_edge_3m_pts": 7.9,
+"median_edge_3m_pts": 7.9,
+"after_a_run": 0,
+"first": "2022-03-16",
+"last": "2022-03-16",
+"n_6m": 1,
+"right_6m": 1,
+"avg_edge_6m_pts": 54.3,
+"status": "new"
+},
+"TLN": {
+"n": 2,
+"right_3m": 2,
+"avg_edge_3m_pts": 11.1,
+"median_edge_3m_pts": 11.1,
+"after_a_run": 0,
+"first": "2025-03-12",
+"last": "2026-08-21",
+"n_6m": 1,
+"right_6m": 1,
+"avg_edge_6m_pts": 43.0,
+"status": "new"
+},
+"VST": {
+"n": 2,
+"right_3m": 0,
+"avg_edge_3m_pts": -9.6,
+"median_edge_3m_pts": -9.6,
+"after_a_run": 0,
+"first": "2019-03-25",
+"last": "2026-08-21",
+"n_6m": 1,
+"right_6m": 1,
+"avg_edge_6m_pts": 4.4,
+"status": "new"
+}
+},
+"covers": [
+"CEG",
+"TLN",
+"VST"
+],
+"analysts": []
+},
+"status": "confirmed",
+"source": "analyst actions on file",
+"analysts": [],
+"follow": "new"
+},
+"firm:noble-capital": {
+"id": "firm:noble-capital",
+"name": "Noble Capital",
+"kind": "bank analyst",
+"role": "covers UUUU",
+"news": [
+"Noble Capital Markets"
+],
+"symbols": [],
+"tickers": [
+"UUUU"
+],
+"graded": true,
+"makes_money_from": "its bank's trading and underwriting",
+"forced_moves": "ratings cluster around earnings and deals; a bank that just underwrote an offering usually starts or keeps a Buy",
+"record": {
+"n": 2,
+"right_3m": 1,
+"avg_edge_3m_pts": 4.5,
+"median_edge_3m_pts": 4.5,
+"after_a_run": 0,
+"first": "2019-05-13",
+"last": "2021-05-26",
+"n_6m": 2,
+"right_6m": 2,
+"avg_edge_6m_pts": 16.0,
+"status": "new",
+"calls_logged": 2,
+"by_kind": {
+"rating change": {
+"n": 2,
+"right_3m": 1,
+"avg_edge_3m_pts": 4.5,
+"median_edge_3m_pts": 4.5,
+"after_a_run": 0,
+"first": "2019-05-13",
+"last": "2021-05-26",
+"n_6m": 2,
+"right_6m": 2,
+"avg_edge_6m_pts": 16.0,
+"status": "new"
+}
+},
+"by_stock": {
+"UUUU": {
+"n": 2,
+"right_3m": 1,
+"avg_edge_3m_pts": 4.5,
+"median_edge_3m_pts": 4.5,
+"after_a_run": 0,
+"first": "2019-05-13",
+"last": "2021-05-26",
+"n_6m": 2,
+"right_6m": 2,
+"avg_edge_6m_pts": 16.0,
+"status": "new"
+}
+},
+"covers": [
+"UUUU"
+],
+"analysts": []
+},
+"status": "confirmed",
+"source": "analyst actions on file",
+"analysts": [],
+"follow": "new"
+},
+"firm:benchmark": {
+"id": "firm:benchmark",
+"name": "Benchmark",
+"kind": "bank analyst",
+"role": "covers LEU",
+"news": [
+"The Benchmark Company",
+"Benchmark Co"
+],
+"symbols": [],
+"tickers": [
+"LEU"
+],
+"graded": true,
+"makes_money_from": "its bank's trading and underwriting",
+"forced_moves": "ratings cluster around earnings and deals; a bank that just underwrote an offering usually starts or keeps a Buy",
+"record": {
+"n": 1,
+"right_3m": 0,
+"avg_edge_3m_pts": -15.5,
+"median_edge_3m_pts": -15.5,
+"after_a_run": 0,
+"first": "2020-01-31",
+"last": "2020-01-31",
+"n_6m": 1,
+"right_6m": 1,
+"avg_edge_6m_pts": 107.4,
+"status": "new",
+"calls_logged": 1,
+"by_kind": {
+"new coverage": {
+"n": 1,
+"right_3m": 0,
+"avg_edge_3m_pts": -15.5,
+"median_edge_3m_pts": -15.5,
+"after_a_run": 0,
+"first": "2020-01-31",
+"last": "2020-01-31",
+"n_6m": 1,
+"right_6m": 1,
+"avg_edge_6m_pts": 107.4,
+"status": "new"
+}
+},
+"by_stock": {
+"LEU": {
+"n": 1,
+"right_3m": 0,
+"avg_edge_3m_pts": -15.5,
+"median_edge_3m_pts": -15.5,
+"after_a_run": 0,
+"first": "2020-01-31",
+"last": "2020-01-31",
+"n_6m": 1,
+"right_6m": 1,
+"avg_edge_6m_pts": 107.4,
+"status": "new"
+}
+},
+"covers": [
+"LEU"
+],
+"analysts": []
+},
+"status": "confirmed",
+"source": "analyst actions on file",
+"analysts": [],
+"follow": "new"
+},
+"firm:vertical-research": {
+"id": "firm:vertical-research",
+"name": "Vertical Research",
+"kind": "bank analyst",
+"role": "covers VST",
+"news": [
+"Vertical Research"
+],
+"symbols": [],
+"tickers": [
+"VST"
+],
+"graded": true,
+"makes_money_from": "its bank's trading and underwriting",
+"forced_moves": "ratings cluster around earnings and deals; a bank that just underwrote an offering usually starts or keeps a Buy",
+"record": {
+"n": 1,
+"right_3m": 0,
+"avg_edge_3m_pts": -10.2,
+"median_edge_3m_pts": -10.2,
+"after_a_run": 0,
+"first": "2020-02-25",
+"last": "2020-02-25",
+"n_6m": 1,
+"right_6m": 0,
+"avg_edge_6m_pts": -11.5,
+"status": "new",
+"calls_logged": 1,
+"by_kind": {
+"new coverage": {
+"n": 1,
+"right_3m": 0,
+"avg_edge_3m_pts": -10.2,
+"median_edge_3m_pts": -10.2,
+"after_a_run": 0,
+"first": "2020-02-25",
+"last": "2020-02-25",
+"n_6m": 1,
+"right_6m": 0,
+"avg_edge_6m_pts": -11.5,
+"status": "new"
+}
+},
+"by_stock": {
+"VST": {
+"n": 1,
+"right_3m": 0,
+"avg_edge_3m_pts": -10.2,
+"median_edge_3m_pts": -10.2,
+"after_a_run": 0,
+"first": "2020-02-25",
+"last": "2020-02-25",
+"n_6m": 1,
+"right_6m": 0,
+"avg_edge_6m_pts": -11.5,
+"status": "new"
+}
+},
+"covers": [
+"VST"
+],
+"analysts": []
+},
+"status": "confirmed",
+"source": "analyst actions on file",
+"analysts": [],
+"follow": "new"
+},
+"firm:lake-street": {
+"id": "firm:lake-street",
+"name": "Lake Street",
+"kind": "bank analyst",
+"role": "covers LEU",
+"news": [
+"Lake Street"
+],
+"symbols": [],
+"tickers": [
+"LEU"
+],
+"graded": true,
+"makes_money_from": "its bank's trading and underwriting",
+"forced_moves": "ratings cluster around earnings and deals; a bank that just underwrote an offering usually starts or keeps a Buy",
+"record": {
+"n": 2,
+"right_3m": 2,
+"avg_edge_3m_pts": 24.4,
+"median_edge_3m_pts": 24.4,
+"after_a_run": 1,
+"first": "2020-09-15",
+"last": "2022-03-14",
+"n_6m": 2,
+"right_6m": 1,
+"avg_edge_6m_pts": -17.9,
+"status": "new",
+"calls_logged": 3,
+"by_kind": {
+"new coverage": {
+"n": 1,
+"right_3m": 1,
+"avg_edge_3m_pts": 45.9,
+"median_edge_3m_pts": 45.9,
+"after_a_run": 0,
+"first": "2020-09-15",
+"last": "2020-09-15",
+"n_6m": 1,
+"right_6m": 1,
+"avg_edge_6m_pts": 1.9,
+"status": "new"
+},
+"rating change": {
+"n": 1,
+"right_3m": 1,
+"avg_edge_3m_pts": 3.0,
+"median_edge_3m_pts": 3.0,
+"after_a_run": 1,
+"first": "2022-03-14",
+"last": "2022-03-14",
+"n_6m": 1,
+"right_6m": 0,
+"avg_edge_6m_pts": -37.6,
+"status": "new"
+},
+"target change": {
+"n": 0,
+"status": "new"
+}
+},
+"by_stock": {
+"LEU": {
+"n": 2,
+"right_3m": 2,
+"avg_edge_3m_pts": 24.4,
+"median_edge_3m_pts": 24.4,
+"after_a_run": 1,
+"first": "2020-09-15",
+"last": "2022-03-14",
+"n_6m": 2,
+"right_6m": 1,
+"avg_edge_6m_pts": -17.9,
+"status": "new"
+}
+},
+"covers": [
+"LEU"
+],
+"analysts": []
+},
+"status": "confirmed",
+"source": "analyst actions on file",
+"analysts": [],
+"follow": "new"
+},
+"firm:guggenheim": {
+"id": "firm:guggenheim",
+"name": "Guggenheim",
+"kind": "bank analyst",
+"role": "covers BWXT, CEG, LEU, TLN, VST",
+"news": [
+"Guggenheim"
+],
+"symbols": [],
+"tickers": [
+"BWXT",
+"CEG",
+"LEU",
+"TLN",
+"VST"
+],
+"graded": true,
+"makes_money_from": "its bank's trading and underwriting",
+"forced_moves": "ratings cluster around earnings and deals; a bank that just underwrote an offering usually starts or keeps a Buy",
+"record": {
+"n": 3,
+"right_3m": 1,
+"avg_edge_3m_pts": 5.6,
+"median_edge_3m_pts": -5.8,
+"after_a_run": 2,
+"first": "2021-03-17",
+"last": "2024-09-04",
+"n_6m": 3,
+"right_6m": 1,
+"avg_edge_6m_pts": 16.2,
+"status": "new",
+"calls_logged": 6,
+"by_kind": {
+"new coverage": {
+"n": 1,
+"right_3m": 0,
+"avg_edge_3m_pts": -19.8,
+"median_edge_3m_pts": -19.8,
+"after_a_run": 1,
+"first": "2024-09-04",
+"last": "2024-09-04",
+"n_6m": 1,
+"right_6m": 0,
+"avg_edge_6m_pts": -12.9,
+"status": "new"
+},
+"rating change": {
+"n": 2,
+"right_3m": 1,
+"avg_edge_3m_pts": 18.3,
+"median_edge_3m_pts": 18.3,
+"after_a_run": 1,
+"first": "2021-03-17",
+"last": "2022-05-13",
+"n_6m": 2,
+"right_6m": 1,
+"avg_edge_6m_pts": 30.7,
+"status": "new"
+},
+"target change": {
+"n": 0,
+"status": "new"
+}
+},
+"by_stock": {
+"BWXT": {
+"n": 0,
+"status": "new"
+},
+"CEG": {
+"n": 1,
+"right_3m": 1,
+"avg_edge_3m_pts": 42.5,
+"median_edge_3m_pts": 42.5,
+"after_a_run": 0,
+"first": "2022-05-13",
+"last": "2022-05-13",
+"n_6m": 1,
+"right_6m": 1,
+"avg_edge_6m_pts": 69.8,
+"status": "new"
+},
+"LEU": {
+"n": 0,
+"status": "new"
+},
+"TLN": {
+"n": 1,
+"right_3m": 0,
+"avg_edge_3m_pts": -19.8,
+"median_edge_3m_pts": -19.8,
+"after_a_run": 1,
+"first": "2024-09-04",
+"last": "2024-09-04",
+"n_6m": 1,
+"right_6m": 0,
+"avg_edge_6m_pts": -12.9,
+"status": "new"
+},
+"VST": {
+"n": 1,
+"right_3m": 0,
+"avg_edge_3m_pts": -5.8,
+"median_edge_3m_pts": -5.8,
+"after_a_run": 1,
+"first": "2021-03-17",
+"last": "2021-03-17",
+"n_6m": 1,
+"right_6m": 0,
+"avg_edge_6m_pts": -8.4,
+"status": "new"
+}
+},
+"covers": [
+"BWXT",
+"CEG",
+"LEU",
+"TLN",
+"VST"
+],
+"analysts": []
+},
+"status": "confirmed",
+"source": "analyst actions on file",
+"analysts": [],
+"follow": "new"
+},
+"firm:wolfe-research": {
+"id": "firm:wolfe-research",
+"name": "Wolfe Research",
+"kind": "bank analyst",
+"role": "covers TLN, VST",
+"news": [
+"Wolfe Research"
+],
+"symbols": [],
+"tickers": [
+"TLN",
+"VST"
+],
+"graded": true,
+"makes_money_from": "its bank's trading and underwriting",
+"forced_moves": "ratings cluster around earnings and deals; a bank that just underwrote an offering usually starts or keeps a Buy",
+"record": {
+"n": 2,
+"right_3m": 0,
+"avg_edge_3m_pts": -18.7,
+"median_edge_3m_pts": -18.7,
+"after_a_run": 0,
+"first": "2021-07-07",
+"last": "2024-02-16",
+"n_6m": 2,
+"right_6m": 2,
+"avg_edge_6m_pts": 27.2,
+"status": "new",
+"calls_logged": 2,
+"by_kind": {
+"new coverage": {
+"n": 1,
+"right_3m": 0,
+"avg_edge_3m_pts": -27.7,
+"median_edge_3m_pts": -27.7,
+"after_a_run": 0,
+"first": "2024-02-16",
+"last": "2024-02-16",
+"n_6m": 1,
+"right_6m": 1,
+"avg_edge_6m_pts": 36.5,
+"status": "new"
+},
+"rating change": {
+"n": 1,
+"right_3m": 0,
+"avg_edge_3m_pts": -9.7,
+"median_edge_3m_pts": -9.7,
+"after_a_run": 0,
+"first": "2021-07-07",
+"last": "2021-07-07",
+"n_6m": 1,
+"right_6m": 1,
+"avg_edge_6m_pts": 18.0,
+"status": "new"
+}
+},
+"by_stock": {
+"TLN": {
+"n": 1,
+"right_3m": 0,
+"avg_edge_3m_pts": -27.7,
+"median_edge_3m_pts": -27.7,
+"after_a_run": 0,
+"first": "2024-02-16",
+"last": "2024-02-16",
+"n_6m": 1,
+"right_6m": 1,
+"avg_edge_6m_pts": 36.5,
+"status": "new"
+},
+"VST": {
+"n": 1,
+"right_3m": 0,
+"avg_edge_3m_pts": -9.7,
+"median_edge_3m_pts": -9.7,
+"after_a_run": 0,
+"first": "2021-07-07",
+"last": "2021-07-07",
+"n_6m": 1,
+"right_6m": 1,
+"avg_edge_6m_pts": 18.0,
+"status": "new"
+}
+},
+"covers": [
+"TLN",
+"VST"
+],
+"analysts": []
+},
+"status": "confirmed",
+"source": "analyst actions on file",
+"analysts": [],
+"follow": "new"
+},
+"firm:mizuho": {
+"id": "firm:mizuho",
+"name": "Mizuho",
+"kind": "bank analyst",
+"role": "covers CEG, TLN, VST",
+"news": [
+"Mizuho"
+],
+"symbols": [],
+"tickers": [
+"CEG",
+"TLN",
+"VST"
+],
+"graded": true,
+"makes_money_from": "its bank's trading and underwriting",
+"forced_moves": "ratings cluster around earnings and deals; a bank that just underwrote an offering usually starts or keeps a Buy",
+"record": {
+"n": 2,
+"right_3m": 1,
+"avg_edge_3m_pts": 5.1,
+"median_edge_3m_pts": 5.1,
+"after_a_run": 0,
+"first": "2026-08-24",
+"last": "2026-08-24",
+"status": "new",
+"calls_logged": 4,
+"by_kind": {
+"new coverage": {
+"n": 2,
+"right_3m": 1,
+"avg_edge_3m_pts": 5.1,
+"median_edge_3m_pts": 5.1,
+"after_a_run": 0,
+"first": "2026-08-24",
+"last": "2026-08-24",
+"status": "new"
+},
+"target change": {
+"n": 0,
+"status": "new"
+}
+},
+"by_stock": {
+"CEG": {
+"n": 0,
+"status": "new"
+},
+"TLN": {
+"n": 1,
+"right_3m": 1,
+"avg_edge_3m_pts": 22.6,
+"median_edge_3m_pts": 22.6,
+"after_a_run": 0,
+"first": "2026-08-24",
+"last": "2026-08-24",
+"status": "new"
+},
+"VST": {
+"n": 1,
+"right_3m": 0,
+"avg_edge_3m_pts": -12.5,
+"median_edge_3m_pts": -12.5,
+"after_a_run": 0,
+"first": "2026-08-24",
+"last": "2026-08-24",
+"status": "new"
+}
+},
+"covers": [
+"CEG",
+"TLN",
+"VST"
+],
+"analysts": []
+},
+"status": "confirmed",
+"source": "analyst actions on file",
+"analysts": [],
+"follow": "new"
+},
+"firm:keybanc": {
+"id": "firm:keybanc",
+"name": "KeyBanc",
+"kind": "bank analyst",
+"role": "covers CEG, VST",
+"news": [
+"Keybanc",
+"KeyBanc"
+],
+"symbols": [],
+"tickers": [
+"CEG",
+"VST"
+],
+"graded": true,
+"makes_money_from": "its bank's trading and underwriting",
+"forced_moves": "ratings cluster around earnings and deals; a bank that just underwrote an offering usually starts or keeps a Buy",
+"record": {
+"n": 3,
+"right_3m": 2,
+"avg_edge_3m_pts": -12.6,
+"median_edge_3m_pts": 1.7,
+"after_a_run": 1,
+"first": "2023-06-21",
+"last": "2025-11-25",
+"n_6m": 3,
+"right_6m": 2,
+"avg_edge_6m_pts": -18.1,
+"status": "new",
+"calls_logged": 6,
+"by_kind": {
+"new coverage": {
+"n": 1,
+"right_3m": 1,
+"avg_edge_3m_pts": 5.6,
+"median_edge_3m_pts": 5.6,
+"after_a_run": 0,
+"first": "2025-11-25",
+"last": "2025-11-25",
+"n_6m": 1,
+"right_6m": 1,
+"avg_edge_6m_pts": 1.7,
+"status": "new"
+},
+"rating change": {
+"n": 2,
+"right_3m": 1,
+"avg_edge_3m_pts": -21.7,
+"median_edge_3m_pts": -21.7,
+"after_a_run": 1,
+"first": "2023-06-21",
+"last": "2024-02-28",
+"n_6m": 2,
+"right_6m": 1,
+"avg_edge_6m_pts": -28.0,
+"status": "new"
+},
+"target change": {
+"n": 0,
+"status": "new"
+}
+},
+"by_stock": {
+"CEG": {
+"n": 2,
+"right_3m": 1,
+"avg_edge_3m_pts": -21.7,
+"median_edge_3m_pts": -21.7,
+"after_a_run": 1,
+"first": "2023-06-21",
+"last": "2024-02-28",
+"n_6m": 2,
+"right_6m": 1,
+"avg_edge_6m_pts": -28.0,
+"status": "new"
+},
+"VST": {
+"n": 1,
+"right_3m": 1,
+"avg_edge_3m_pts": 5.6,
+"median_edge_3m_pts": 5.6,
+"after_a_run": 0,
+"first": "2025-11-25",
+"last": "2025-11-25",
+"n_6m": 1,
+"right_6m": 1,
+"avg_edge_6m_pts": 1.7,
+"status": "new"
+}
+},
+"covers": [
+"CEG",
+"VST"
+],
+"analysts": []
+},
+"status": "confirmed",
+"source": "analyst actions on file",
+"analysts": [],
+"follow": "new"
+},
+"firm:deutsche-bank": {
+"id": "firm:deutsche-bank",
+"name": "Deutsche Bank",
+"kind": "bank analyst",
+"role": "covers BWXT",
+"news": [
+"Deutsche Bank"
+],
+"symbols": [],
+"tickers": [
+"BWXT"
+],
+"graded": true,
+"makes_money_from": "its bank's trading and underwriting",
+"forced_moves": "ratings cluster around earnings and deals; a bank that just underwrote an offering usually starts or keeps a Buy",
+"record": {
+"n": 3,
+"right_3m": 1,
+"avg_edge_3m_pts": 2.3,
+"median_edge_3m_pts": -2.8,
+"after_a_run": 0,
+"first": "2023-09-28",
+"last": "2026-05-15",
+"n_6m": 3,
+"right_6m": 2,
+"avg_edge_6m_pts": 8.9,
+"status": "new",
+"calls_logged": 3,
+"by_kind": {
+"new coverage": {
+"n": 1,
+"right_3m": 0,
+"avg_edge_3m_pts": -2.8,
+"median_edge_3m_pts": -2.8,
+"after_a_run": 0,
+"first": "2023-09-28",
+"last": "2023-09-28",
+"n_6m": 1,
+"right_6m": 1,
+"avg_edge_6m_pts": 7.1,
+"status": "new"
+},
+"rating change": {
+"n": 2,
+"right_3m": 1,
+"avg_edge_3m_pts": 4.9,
+"median_edge_3m_pts": 4.9,
+"after_a_run": 0,
+"first": "2025-07-08",
+"last": "2026-05-15",
+"n_6m": 2,
+"right_6m": 1,
+"avg_edge_6m_pts": 9.9,
+"status": "new"
+}
+},
+"by_stock": {
+"BWXT": {
+"n": 3,
+"right_3m": 1,
+"avg_edge_3m_pts": 2.3,
+"median_edge_3m_pts": -2.8,
+"after_a_run": 0,
+"first": "2023-09-28",
+"last": "2026-05-15",
+"n_6m": 3,
+"right_6m": 2,
+"avg_edge_6m_pts": 8.9,
+"status": "new"
+}
+},
+"covers": [
+"BWXT"
+],
+"analysts": []
+},
+"status": "confirmed",
+"source": "analyst actions on file",
+"analysts": [],
+"follow": "new"
+},
+"firm:alembic": {
+"id": "firm:alembic",
+"name": "Alembic",
+"kind": "bank analyst",
+"role": "covers BWXT",
+"news": [
+"Alembic Global"
+],
+"symbols": [],
+"tickers": [
+"BWXT"
+],
+"graded": true,
+"makes_money_from": "its bank's trading and underwriting",
+"forced_moves": "ratings cluster around earnings and deals; a bank that just underwrote an offering usually starts or keeps a Buy",
+"record": {
+"n": 2,
+"right_3m": 1,
+"avg_edge_3m_pts": -3.9,
+"median_edge_3m_pts": -3.9,
+"after_a_run": 0,
+"first": "2023-11-03",
+"last": "2024-11-12",
+"n_6m": 2,
+"right_6m": 1,
+"avg_edge_6m_pts": 8.4,
+"status": "new",
+"calls_logged": 2,
+"by_kind": {
+"rating change": {
+"n": 2,
+"right_3m": 1,
+"avg_edge_3m_pts": -3.9,
+"median_edge_3m_pts": -3.9,
+"after_a_run": 0,
+"first": "2023-11-03",
+"last": "2024-11-12",
+"n_6m": 2,
+"right_6m": 1,
+"avg_edge_6m_pts": 8.4,
+"status": "new"
+}
+},
+"by_stock": {
+"BWXT": {
+"n": 2,
+"right_3m": 1,
+"avg_edge_3m_pts": -3.9,
+"median_edge_3m_pts": -3.9,
+"after_a_run": 0,
+"first": "2023-11-03",
+"last": "2024-11-12",
+"n_6m": 2,
+"right_6m": 1,
+"avg_edge_6m_pts": 8.4,
+"status": "new"
+}
+},
+"covers": [
+"BWXT"
+],
+"analysts": []
+},
+"status": "confirmed",
+"source": "analyst actions on file",
+"analysts": [],
+"follow": "new"
+},
+"firm:h-c-wainwright": {
+"id": "firm:h-c-wainwright",
+"name": "H.C. Wainwright",
+"kind": "bank analyst",
+"role": "covers LEU, UEC, UUUU",
+"news": [
+"HC Wainwright & Co.",
+"H.C. Wainwright",
+"HC Wainwright"
+],
+"symbols": [],
+"tickers": [
+"LEU",
+"UEC",
+"UUUU"
+],
+"graded": true,
+"makes_money_from": "its bank's trading and underwriting",
+"forced_moves": "ratings cluster around earnings and deals; a bank that just underwrote an offering usually starts or keeps a Buy",
+"record": {
+"n": 10,
+"right_3m": 3,
+"avg_edge_3m_pts": -0.2,
+"median_edge_3m_pts": -3.6,
+"after_a_run": 4,
+"first": "2024-03-12",
+"last": "2026-05-08",
+"n_6m": 10,
+"right_6m": 3,
+"avg_edge_6m_pts": -1.6,
+"status": "bench",
+"calls_logged": 31,
+"by_kind": {
+"new coverage": {
+"n": 1,
+"right_3m": 1,
+"avg_edge_3m_pts": 23.0,
+"median_edge_3m_pts": 23.0,
+"after_a_run": 1,
+"first": "2025-02-25",
+"last": "2025-02-25",
+"n_6m": 1,
+"right_6m": 1,
+"avg_edge_6m_pts": 64.9,
+"status": "new"
+},
+"target change": {
+"n": 9,
+"right_3m": 2,
+"avg_edge_3m_pts": -2.7,
+"median_edge_3m_pts": -4.2,
+"after_a_run": 3,
+"first": "2024-03-12",
+"last": "2026-05-08",
+"n_6m": 9,
+"right_6m": 2,
+"avg_edge_6m_pts": -9.0,
+"status": "new"
+}
+},
+"by_stock": {
+"LEU": {
+"n": 1,
+"right_3m": 1,
+"avg_edge_3m_pts": 23.0,
+"median_edge_3m_pts": 23.0,
+"after_a_run": 1,
+"first": "2025-02-25",
+"last": "2025-02-25",
+"n_6m": 1,
+"right_6m": 1,
+"avg_edge_6m_pts": 64.9,
+"status": "new"
+},
+"UEC": {
+"n": 5,
+"right_3m": 0,
+"avg_edge_3m_pts": -10.0,
+"median_edge_3m_pts": -7.4,
+"after_a_run": 1,
+"first": "2024-03-12",
+"last": "2026-03-11",
+"n_6m": 5,
+"right_6m": 1,
+"avg_edge_6m_pts": -1.3,
+"status": "new"
+},
+"UUUU": {
+"n": 4,
+"right_3m": 2,
+"avg_edge_3m_pts": 6.3,
+"median_edge_3m_pts": 1.7,
+"after_a_run": 2,
+"first": "2025-02-28",
+"last": "2026-05-08",
+"n_6m": 4,
+"right_6m": 1,
+"avg_edge_6m_pts": -18.7,
+"status": "new"
+}
+},
+"covers": [
+"LEU",
+"UEC",
+"UUUU"
+],
+"analysts": []
+},
+"status": "confirmed",
+"source": "analyst actions on file",
+"analysts": [],
+"follow": "bench"
+},
+"firm:b-riley": {
+"id": "firm:b-riley",
+"name": "B. Riley",
+"kind": "bank analyst",
+"role": "covers LEU, UUUU",
+"news": [
+"B. Riley Securities",
+"B. Riley",
+"B Riley"
+],
+"symbols": [],
+"tickers": [
+"LEU",
+"UUUU"
+],
+"graded": true,
+"makes_money_from": "its bank's trading and underwriting",
+"forced_moves": "ratings cluster around earnings and deals; a bank that just underwrote an offering usually starts or keeps a Buy",
+"record": {
+"n": 3,
+"right_3m": 2,
+"avg_edge_3m_pts": 6.3,
+"median_edge_3m_pts": 4.3,
+"after_a_run": 1,
+"first": "2024-04-18",
+"last": "2026-08-10",
+"n_6m": 2,
+"right_6m": 0,
+"avg_edge_6m_pts": -11.5,
+"status": "new",
+"calls_logged": 7,
+"by_kind": {
+"new coverage": {
+"n": 1,
+"right_3m": 1,
+"avg_edge_3m_pts": 4.3,
+"median_edge_3m_pts": 4.3,
+"after_a_run": 0,
+"first": "2024-04-18",
+"last": "2024-04-18",
+"n_6m": 1,
+"right_6m": 0,
+"avg_edge_6m_pts": -2.0,
+"status": "new"
+},
+"target change": {
+"n": 2,
+"right_3m": 1,
+"avg_edge_3m_pts": 7.3,
+"median_edge_3m_pts": 7.3,
+"after_a_run": 1,
+"first": "2026-01-20",
+"last": "2026-08-10",
+"n_6m": 1,
+"right_6m": 0,
+"avg_edge_6m_pts": -21.0,
+"status": "new"
+}
+},
+"by_stock": {
+"LEU": {
+"n": 0,
+"status": "new"
+},
+"UUUU": {
+"n": 3,
+"right_3m": 2,
+"avg_edge_3m_pts": 6.3,
+"median_edge_3m_pts": 4.3,
+"after_a_run": 1,
+"first": "2024-04-18",
+"last": "2026-08-10",
+"n_6m": 2,
+"right_6m": 0,
+"avg_edge_6m_pts": -11.5,
+"status": "new"
+}
+},
+"covers": [
+"LEU",
+"UUUU"
+],
+"analysts": []
+},
+"status": "confirmed",
+"source": "analyst actions on file",
+"analysts": [],
+"follow": "new"
+},
+"firm:janney": {
+"id": "firm:janney",
+"name": "Janney",
+"kind": "bank analyst",
+"role": "covers BWXT, VST",
+"news": [
+"Janney Montgomery Scott",
+"Janney"
+],
+"symbols": [],
+"tickers": [
+"BWXT",
+"VST"
+],
+"graded": true,
+"makes_money_from": "its bank's trading and underwriting",
+"forced_moves": "ratings cluster around earnings and deals; a bank that just underwrote an offering usually starts or keeps a Buy",
+"record": {
+"n": 2,
+"right_3m": 1,
+"avg_edge_3m_pts": -0.5,
+"median_edge_3m_pts": -0.5,
+"after_a_run": 1,
+"first": "2024-04-18",
+"last": "2024-06-27",
+"n_6m": 2,
+"right_6m": 1,
+"avg_edge_6m_pts": 9.8,
+"status": "new",
+"calls_logged": 2,
+"by_kind": {
+"new coverage": {
+"n": 2,
+"right_3m": 1,
+"avg_edge_3m_pts": -0.5,
+"median_edge_3m_pts": -0.5,
+"after_a_run": 1,
+"first": "2024-04-18",
+"last": "2024-06-27",
+"n_6m": 2,
+"right_6m": 1,
+"avg_edge_6m_pts": 9.8,
+"status": "new"
+}
+},
+"by_stock": {
+"BWXT": {
+"n": 1,
+"right_3m": 1,
+"avg_edge_3m_pts": 0.3,
+"median_edge_3m_pts": 0.3,
+"after_a_run": 1,
+"first": "2024-06-27",
+"last": "2024-06-27",
+"n_6m": 1,
+"right_6m": 0,
+"avg_edge_6m_pts": -7.1,
+"status": "new"
+},
+"VST": {
+"n": 1,
+"right_3m": 0,
+"avg_edge_3m_pts": -1.3,
+"median_edge_3m_pts": -1.3,
+"after_a_run": 0,
+"first": "2024-04-18",
+"last": "2024-04-18",
+"n_6m": 1,
+"right_6m": 1,
+"avg_edge_6m_pts": 26.7,
+"status": "new"
+}
+},
+"covers": [
+"BWXT",
+"VST"
+],
+"analysts": []
+},
+"status": "confirmed",
+"source": "analyst actions on file",
+"analysts": [],
+"follow": "new"
+},
+"firm:clsa": {
+"id": "firm:clsa",
+"name": "CLSA",
+"kind": "bank analyst",
+"role": "covers BWXT, CCJ",
+"news": [
+"CLSA"
+],
+"symbols": [],
+"tickers": [
+"BWXT",
+"CCJ"
+],
+"graded": true,
+"makes_money_from": "its bank's trading and underwriting",
+"forced_moves": "ratings cluster around earnings and deals; a bank that just underwrote an offering usually starts or keeps a Buy",
+"record": {
+"n": 2,
+"right_3m": 1,
+"avg_edge_3m_pts": 15.7,
+"median_edge_3m_pts": 15.7,
+"after_a_run": 0,
+"first": "2024-06-03",
+"last": "2025-09-09",
+"n_6m": 2,
+"right_6m": 1,
+"avg_edge_6m_pts": 3.4,
+"status": "new",
+"calls_logged": 2,
+"by_kind": {
+"new coverage": {
+"n": 2,
+"right_3m": 1,
+"avg_edge_3m_pts": 15.7,
+"median_edge_3m_pts": 15.7,
+"after_a_run": 0,
+"first": "2024-06-03",
+"last": "2025-09-09",
+"n_6m": 2,
+"right_6m": 1,
+"avg_edge_6m_pts": 3.4,
+"status": "new"
+}
+},
+"by_stock": {
+"BWXT": {
+"n": 1,
+"right_3m": 1,
+"avg_edge_3m_pts": 31.9,
+"median_edge_3m_pts": 31.9,
+"after_a_run": 0,
+"first": "2024-06-03",
+"last": "2024-06-03",
+"n_6m": 1,
+"right_6m": 1,
+"avg_edge_6m_pts": 10.1,
+"status": "new"
+},
+"CCJ": {
+"n": 1,
+"right_3m": 0,
+"avg_edge_3m_pts": -0.5,
+"median_edge_3m_pts": -0.5,
+"after_a_run": 0,
+"first": "2025-09-09",
+"last": "2025-09-09",
+"n_6m": 1,
+"right_6m": 0,
+"avg_edge_6m_pts": -3.4,
+"status": "new"
+}
+},
+"covers": [
+"BWXT",
+"CCJ"
+],
+"analysts": []
+},
+"status": "confirmed",
+"source": "analyst actions on file",
+"analysts": [],
+"follow": "new"
+},
+"firm:btig": {
+"id": "firm:btig",
+"name": "BTIG",
+"kind": "bank analyst",
+"role": "covers BWXT",
+"news": [
+"BTIG"
+],
+"symbols": [],
+"tickers": [
+"BWXT"
+],
+"graded": true,
+"makes_money_from": "its bank's trading and underwriting",
+"forced_moves": "ratings cluster around earnings and deals; a bank that just underwrote an offering usually starts or keeps a Buy",
+"record": {
+"n": 2,
+"right_3m": 1,
+"avg_edge_3m_pts": 0.9,
+"median_edge_3m_pts": 0.9,
+"after_a_run": 1,
+"first": "2024-06-26",
+"last": "2026-02-26",
+"n_6m": 2,
+"right_6m": 0,
+"avg_edge_6m_pts": -10.1,
+"status": "new",
+"calls_logged": 7,
+"by_kind": {
+"new coverage": {
+"n": 1,
+"right_3m": 0,
+"avg_edge_3m_pts": -4.8,
+"median_edge_3m_pts": -4.8,
+"after_a_run": 1,
+"first": "2024-06-26",
+"last": "2024-06-26",
+"n_6m": 1,
+"right_6m": 0,
+"avg_edge_6m_pts": -8.7,
+"status": "new"
+},
+"target change": {
+"n": 1,
+"right_3m": 1,
+"avg_edge_3m_pts": 6.5,
+"median_edge_3m_pts": 6.5,
+"after_a_run": 0,
+"first": "2026-02-26",
+"last": "2026-02-26",
+"n_6m": 1,
+"right_6m": 0,
+"avg_edge_6m_pts": -11.5,
+"status": "new"
+}
+},
+"by_stock": {
+"BWXT": {
+"n": 2,
+"right_3m": 1,
+"avg_edge_3m_pts": 0.9,
+"median_edge_3m_pts": 0.9,
+"after_a_run": 1,
+"first": "2024-06-26",
+"last": "2026-02-26",
+"n_6m": 2,
+"right_6m": 0,
+"avg_edge_6m_pts": -10.1,
+"status": "new"
+}
+},
+"covers": [
+"BWXT"
+],
+"analysts": []
+},
+"status": "confirmed",
+"source": "analyst actions on file",
+"analysts": [],
+"follow": "new"
+},
+"firm:jefferies": {
+"id": "firm:jefferies",
+"name": "Jefferies",
+"kind": "bank analyst",
+"role": "covers BWXT, CEG, LEU, NXE, TLN, UEC, VST",
+"news": [
+"Jefferies"
+],
+"symbols": [],
+"tickers": [
+"BWXT",
+"CEG",
+"LEU",
+"NXE",
+"TLN",
+"UEC",
+"VST"
+],
+"graded": true,
+"makes_money_from": "its bank's trading and underwriting",
+"forced_moves": "ratings cluster around earnings and deals; a bank that just underwrote an offering usually starts or keeps a Buy",
+"record": {
+"n": 4,
+"right_3m": 2,
+"avg_edge_3m_pts": 7.4,
+"median_edge_3m_pts": 2.0,
+"after_a_run": 1,
+"first": "2024-09-13",
+"last": "2026-02-10",
+"n_6m": 4,
+"right_6m": 2,
+"avg_edge_6m_pts": 5.5,
+"status": "new",
+"calls_logged": 10,
+"by_kind": {
+"new coverage": {
+"n": 2,
+"right_3m": 1,
+"avg_edge_3m_pts": 12.8,
+"median_edge_3m_pts": 12.8,
+"after_a_run": 1,
+"first": "2024-09-13",
+"last": "2024-09-13",
+"n_6m": 2,
+"right_6m": 1,
+"avg_edge_6m_pts": 11.6,
+"status": "new"
+},
+"rating change": {
+"n": 2,
+"right_3m": 1,
+"avg_edge_3m_pts": 2.0,
+"median_edge_3m_pts": 2.0,
+"after_a_run": 0,
+"first": "2025-09-23",
+"last": "2026-02-10",
+"n_6m": 2,
+"right_6m": 1,
+"avg_edge_6m_pts": -0.6,
+"status": "new"
+},
+"target change": {
+"n": 0,
+"status": "new"
+}
+},
+"by_stock": {
+"BWXT": {
+"n": 0,
+"status": "new"
+},
+"CEG": {
+"n": 0,
+"status": "new"
+},
+"LEU": {
+"n": 0,
+"status": "new"
+},
+"NXE": {
+"n": 0,
+"status": "new"
+},
+"TLN": {
+"n": 1,
+"right_3m": 0,
+"avg_edge_3m_pts": -19.3,
+"median_edge_3m_pts": -19.3,
+"after_a_run": 1,
+"first": "2024-09-13",
+"last": "2024-09-13",
+"n_6m": 1,
+"right_6m": 0,
+"avg_edge_6m_pts": -6.0,
+"status": "new"
+},
+"UEC": {
+"n": 0,
+"status": "new"
+},
+"VST": {
+"n": 3,
+"right_3m": 2,
+"avg_edge_3m_pts": 16.3,
+"median_edge_3m_pts": 18.8,
+"after_a_run": 0,
+"first": "2024-09-13",
+"last": "2026-02-10",
+"n_6m": 3,
+"right_6m": 2,
+"avg_edge_6m_pts": 9.4,
+"status": "new"
+}
+},
+"covers": [
+"BWXT",
+"CEG",
+"LEU",
+"NXE",
+"TLN",
+"UEC",
+"VST"
+],
+"analysts": []
+},
+"status": "confirmed",
+"source": "analyst actions on file",
+"analysts": [],
+"follow": "new"
+},
+"firm:daiwa": {
+"id": "firm:daiwa",
+"name": "Daiwa",
+"kind": "bank analyst",
+"role": "covers TLN",
+"news": [
+"Daiwa Capital",
+"Daiwa"
+],
+"symbols": [],
+"tickers": [
+"TLN"
+],
+"graded": true,
+"makes_money_from": "its bank's trading and underwriting",
+"forced_moves": "ratings cluster around earnings and deals; a bank that just underwrote an offering usually starts or keeps a Buy",
+"record": {
+"n": 1,
+"right_3m": 1,
+"avg_edge_3m_pts": 0.7,
+"median_edge_3m_pts": 0.7,
+"after_a_run": 0,
+"first": "2024-12-04",
+"last": "2024-12-04",
+"n_6m": 1,
+"right_6m": 1,
+"avg_edge_6m_pts": 2.8,
+"status": "new",
+"calls_logged": 1,
+"by_kind": {
+"new coverage": {
+"n": 1,
+"right_3m": 1,
+"avg_edge_3m_pts": 0.7,
+"median_edge_3m_pts": 0.7,
+"after_a_run": 0,
+"first": "2024-12-04",
+"last": "2024-12-04",
+"n_6m": 1,
+"right_6m": 1,
+"avg_edge_6m_pts": 2.8,
+"status": "new"
+}
+},
+"by_stock": {
+"TLN": {
+"n": 1,
+"right_3m": 1,
+"avg_edge_3m_pts": 0.7,
+"median_edge_3m_pts": 0.7,
+"after_a_run": 0,
+"first": "2024-12-04",
+"last": "2024-12-04",
+"n_6m": 1,
+"right_6m": 1,
+"avg_edge_6m_pts": 2.8,
+"status": "new"
+}
+},
+"covers": [
+"TLN"
+],
+"analysts": []
+},
+"status": "confirmed",
+"source": "analyst actions on file",
+"analysts": [],
+"follow": "new"
+},
+"firm:glj-research": {
+"id": "firm:glj-research",
+"name": "GLJ Research",
+"kind": "bank analyst",
+"role": "covers CCJ",
+"news": [
+"GLJ Research"
+],
+"symbols": [],
+"tickers": [
+"CCJ"
+],
+"graded": true,
+"makes_money_from": "its bank's trading and underwriting",
+"forced_moves": "ratings cluster around earnings and deals; a bank that just underwrote an offering usually starts or keeps a Buy",
+"record": {
+"n": 1,
+"right_3m": 1,
+"avg_edge_3m_pts": 8.8,
+"median_edge_3m_pts": 8.8,
+"after_a_run": 0,
+"first": "2026-02-18",
+"last": "2026-02-18",
+"n_6m": 1,
+"right_6m": 1,
+"avg_edge_6m_pts": 5.1,
+"status": "new",
+"calls_logged": 3,
+"by_kind": {
+"target change": {
+"n": 1,
+"right_3m": 1,
+"avg_edge_3m_pts": 8.8,
+"median_edge_3m_pts": 8.8,
+"after_a_run": 0,
+"first": "2026-02-18",
+"last": "2026-02-18",
+"n_6m": 1,
+"right_6m": 1,
+"avg_edge_6m_pts": 5.1,
+"status": "new"
+}
+},
+"by_stock": {
+"CCJ": {
+"n": 1,
+"right_3m": 1,
+"avg_edge_3m_pts": 8.8,
+"median_edge_3m_pts": 8.8,
+"after_a_run": 0,
+"first": "2026-02-18",
+"last": "2026-02-18",
+"n_6m": 1,
+"right_6m": 1,
+"avg_edge_6m_pts": 5.1,
+"status": "new"
+}
+},
+"covers": [
+"CCJ"
+],
+"analysts": []
+},
+"status": "confirmed",
+"source": "analyst actions on file",
+"analysts": [],
+"follow": "new"
+},
+"firm:craig-hallum": {
+"id": "firm:craig-hallum",
+"name": "Craig-Hallum",
+"kind": "bank analyst",
+"role": "covers LEU",
+"news": [
+"Craig-Hallum"
+],
+"symbols": [],
+"tickers": [
+"LEU"
+],
+"graded": true,
+"makes_money_from": "its bank's trading and underwriting",
+"forced_moves": "ratings cluster around earnings and deals; a bank that just underwrote an offering usually starts or keeps a Buy",
+"record": {
+"n": 1,
+"right_3m": 1,
+"avg_edge_3m_pts": 120.2,
+"median_edge_3m_pts": 120.2,
+"after_a_run": 0,
+"first": "2025-04-01",
+"last": "2025-04-01",
+"n_6m": 1,
+"right_6m": 1,
+"avg_edge_6m_pts": 283.7,
+"status": "new",
+"calls_logged": 1,
+"by_kind": {
+"new coverage": {
+"n": 1,
+"right_3m": 1,
+"avg_edge_3m_pts": 120.2,
+"median_edge_3m_pts": 120.2,
+"after_a_run": 0,
+"first": "2025-04-01",
+"last": "2025-04-01",
+"n_6m": 1,
+"right_6m": 1,
+"avg_edge_6m_pts": 283.7,
+"status": "new"
+}
+},
+"by_stock": {
+"LEU": {
+"n": 1,
+"right_3m": 1,
+"avg_edge_3m_pts": 120.2,
+"median_edge_3m_pts": 120.2,
+"after_a_run": 0,
+"first": "2025-04-01",
+"last": "2025-04-01",
+"n_6m": 1,
+"right_6m": 1,
+"avg_edge_6m_pts": 283.7,
+"status": "new"
+}
+},
+"covers": [
+"LEU"
+],
+"analysts": []
+},
+"status": "confirmed",
+"source": "analyst actions on file",
+"analysts": [],
+"follow": "new"
+},
+"firm:william-blair": {
+"id": "firm:william-blair",
+"name": "William Blair",
+"kind": "bank analyst",
+"role": "covers BWXT, CCJ, LEU",
+"news": [
+"William Blair"
+],
+"symbols": [],
+"tickers": [
+"BWXT",
+"CCJ",
+"LEU"
+],
+"graded": true,
+"makes_money_from": "its bank's trading and underwriting",
+"forced_moves": "ratings cluster around earnings and deals; a bank that just underwrote an offering usually starts or keeps a Buy",
+"record": {
+"n": 3,
+"right_3m": 2,
+"avg_edge_3m_pts": 3.3,
+"median_edge_3m_pts": 4.5,
+"after_a_run": 1,
+"first": "2025-05-28",
+"last": "2026-04-20",
+"n_6m": 3,
+"right_6m": 2,
+"avg_edge_6m_pts": 8.5,
+"status": "new",
+"calls_logged": 3,
+"by_kind": {
+"new coverage": {
+"n": 3,
+"right_3m": 2,
+"avg_edge_3m_pts": 3.3,
+"median_edge_3m_pts": 4.5,
+"after_a_run": 1,
+"first": "2025-05-28",
+"last": "2026-04-20",
+"n_6m": 3,
+"right_6m": 2,
+"avg_edge_6m_pts": 8.5,
+"status": "new"
+}
+},
+"by_stock": {
+"BWXT": {
+"n": 1,
+"right_3m": 0,
+"avg_edge_3m_pts": -11.0,
+"median_edge_3m_pts": -11.0,
+"after_a_run": 0,
+"first": "2025-05-28",
+"last": "2025-05-28",
+"n_6m": 1,
+"right_6m": 0,
+"avg_edge_6m_pts": -24.9,
+"status": "new"
+},
+"CCJ": {
+"n": 1,
+"right_3m": 1,
+"avg_edge_3m_pts": 4.5,
+"median_edge_3m_pts": 4.5,
+"after_a_run": 0,
+"first": "2026-04-20",
+"last": "2026-04-20",
+"n_6m": 1,
+"right_6m": 1,
+"avg_edge_6m_pts": 12.0,
+"status": "new"
+},
+"LEU": {
+"n": 1,
+"right_3m": 1,
+"avg_edge_3m_pts": 16.3,
+"median_edge_3m_pts": 16.3,
+"after_a_run": 1,
+"first": "2025-05-28",
+"last": "2025-05-28",
+"n_6m": 1,
+"right_6m": 1,
+"avg_edge_6m_pts": 38.5,
+"status": "new"
+}
+},
+"covers": [
+"BWXT",
+"CCJ",
+"LEU"
+],
+"analysts": []
+},
+"status": "confirmed",
+"source": "analyst actions on file",
+"analysts": [],
+"follow": "new"
+},
+"firm:northland": {
+"id": "firm:northland",
+"name": "Northland",
+"kind": "bank analyst",
+"role": "covers BWXT, LEU",
+"news": [
+"Northland Capital Markets",
+"Northland Securities"
+],
+"symbols": [],
+"tickers": [
+"BWXT",
+"LEU"
+],
+"graded": true,
+"makes_money_from": "its bank's trading and underwriting",
+"forced_moves": "ratings cluster around earnings and deals; a bank that just underwrote an offering usually starts or keeps a Buy",
+"record": {
+"n": 2,
+"right_3m": 1,
+"avg_edge_3m_pts": 17.3,
+"median_edge_3m_pts": 17.3,
+"after_a_run": 1,
+"first": "2025-07-07",
+"last": "2025-09-10",
+"n_6m": 2,
+"right_6m": 1,
+"avg_edge_6m_pts": 1.2,
+"status": "new",
+"calls_logged": 4,
+"by_kind": {
+"new coverage": {
+"n": 2,
+"right_3m": 1,
+"avg_edge_3m_pts": 17.3,
+"median_edge_3m_pts": 17.3,
+"after_a_run": 1,
+"first": "2025-07-07",
+"last": "2025-09-10",
+"n_6m": 2,
+"right_6m": 1,
+"avg_edge_6m_pts": 1.2,
+"status": "new"
+},
+"target change": {
+"n": 0,
+"status": "new"
+}
+},
+"by_stock": {
+"BWXT": {
+"n": 1,
+"right_3m": 0,
+"avg_edge_3m_pts": -4.0,
+"median_edge_3m_pts": -4.0,
+"after_a_run": 0,
+"first": "2025-09-10",
+"last": "2025-09-10",
+"n_6m": 1,
+"right_6m": 0,
+"avg_edge_6m_pts": -2.7,
+"status": "new"
+},
+"LEU": {
+"n": 1,
+"right_3m": 1,
+"avg_edge_3m_pts": 38.6,
+"median_edge_3m_pts": 38.6,
+"after_a_run": 1,
+"first": "2025-07-07",
+"last": "2025-07-07",
+"n_6m": 1,
+"right_6m": 1,
+"avg_edge_6m_pts": 5.2,
+"status": "new"
+}
+},
+"covers": [
+"BWXT",
+"LEU"
+],
+"analysts": []
+},
+"status": "confirmed",
+"source": "analyst actions on file",
+"analysts": [],
+"follow": "new"
+},
+"firm:stifel": {
+"id": "firm:stifel",
+"name": "Stifel",
+"kind": "bank analyst",
+"role": "covers LEU",
+"news": [
+"Stifel"
+],
+"symbols": [],
+"tickers": [
+"LEU"
+],
+"graded": true,
+"makes_money_from": "its bank's trading and underwriting",
+"forced_moves": "ratings cluster around earnings and deals; a bank that just underwrote an offering usually starts or keeps a Buy",
+"record": {
+"n": 1,
+"right_3m": 1,
+"avg_edge_3m_pts": 23.6,
+"median_edge_3m_pts": 23.6,
+"after_a_run": 1,
+"first": "2025-07-11",
+"last": "2025-07-11",
+"n_6m": 1,
+"right_6m": 0,
+"avg_edge_6m_pts": -13.2,
+"status": "new",
+"calls_logged": 2,
+"by_kind": {
+"new coverage": {
+"n": 1,
+"right_3m": 1,
+"avg_edge_3m_pts": 23.6,
+"median_edge_3m_pts": 23.6,
+"after_a_run": 1,
+"first": "2025-07-11",
+"last": "2025-07-11",
+"n_6m": 1,
+"right_6m": 0,
+"avg_edge_6m_pts": -13.2,
+"status": "new"
+},
+"target change": {
+"n": 0,
+"status": "new"
+}
+},
+"by_stock": {
+"LEU": {
+"n": 1,
+"right_3m": 1,
+"avg_edge_3m_pts": 23.6,
+"median_edge_3m_pts": 23.6,
+"after_a_run": 1,
+"first": "2025-07-11",
+"last": "2025-07-11",
+"n_6m": 1,
+"right_6m": 0,
+"avg_edge_6m_pts": -13.2,
+"status": "new"
+}
+},
+"covers": [
+"LEU"
+],
+"analysts": []
+},
+"status": "confirmed",
+"source": "analyst actions on file",
+"analysts": [],
+"follow": "new"
+},
+"firm:melius": {
+"id": "firm:melius",
+"name": "Melius",
+"kind": "bank analyst",
+"role": "covers CEG, TLN",
+"news": [
+"Melius Research",
+"Melius"
+],
+"symbols": [],
+"tickers": [
+"CEG",
+"TLN"
+],
+"graded": true,
+"makes_money_from": "its bank's trading and underwriting",
+"forced_moves": "ratings cluster around earnings and deals; a bank that just underwrote an offering usually starts or keeps a Buy",
+"record": {
+"n": 2,
+"right_3m": 2,
+"avg_edge_3m_pts": 7.8,
+"median_edge_3m_pts": 7.8,
+"after_a_run": 1,
+"first": "2025-08-20",
+"last": "2025-08-20",
+"n_6m": 2,
+"right_6m": 1,
+"avg_edge_6m_pts": 5.1,
+"status": "new",
+"calls_logged": 2,
+"by_kind": {
+"new coverage": {
+"n": 2,
+"right_3m": 2,
+"avg_edge_3m_pts": 7.8,
+"median_edge_3m_pts": 7.8,
+"after_a_run": 1,
+"first": "2025-08-20",
+"last": "2025-08-20",
+"n_6m": 2,
+"right_6m": 1,
+"avg_edge_6m_pts": 5.1,
+"status": "new"
+}
+},
+"by_stock": {
+"CEG": {
+"n": 1,
+"right_3m": 1,
+"avg_edge_3m_pts": 10.7,
+"median_edge_3m_pts": 10.7,
+"after_a_run": 0,
+"first": "2025-08-20",
+"last": "2025-08-20",
+"n_6m": 1,
+"right_6m": 0,
+"avg_edge_6m_pts": -4.0,
+"status": "new"
+},
+"TLN": {
+"n": 1,
+"right_3m": 1,
+"avg_edge_3m_pts": 4.9,
+"median_edge_3m_pts": 4.9,
+"after_a_run": 1,
+"first": "2025-08-20",
+"last": "2025-08-20",
+"n_6m": 1,
+"right_6m": 1,
+"avg_edge_6m_pts": 14.2,
+"status": "new"
+}
+},
+"covers": [
+"CEG",
+"TLN"
+],
+"analysts": []
+},
+"status": "confirmed",
+"source": "analyst actions on file",
+"analysts": [],
+"follow": "new"
+},
+"firm:needham": {
+"id": "firm:needham",
+"name": "Needham",
+"kind": "bank analyst",
+"role": "covers LEU",
+"news": [
+"Needham"
+],
+"symbols": [],
+"tickers": [
+"LEU"
+],
+"graded": true,
+"makes_money_from": "its bank's trading and underwriting",
+"forced_moves": "ratings cluster around earnings and deals; a bank that just underwrote an offering usually starts or keeps a Buy",
+"record": {
+"n": 2,
+"right_3m": 1,
+"avg_edge_3m_pts": -16.4,
+"median_edge_3m_pts": -16.4,
+"after_a_run": 0,
+"first": "2025-12-05",
+"last": "2026-07-09",
+"n_6m": 1,
+"right_6m": 0,
+"avg_edge_6m_pts": -39.9,
+"status": "new",
+"calls_logged": 5,
+"by_kind": {
+"new coverage": {
+"n": 1,
+"right_3m": 0,
+"avg_edge_3m_pts": -41.4,
+"median_edge_3m_pts": -41.4,
+"after_a_run": 0,
+"first": "2025-12-05",
+"last": "2025-12-05",
+"n_6m": 1,
+"right_6m": 0,
+"avg_edge_6m_pts": -39.9,
+"status": "new"
+},
+"target change": {
+"n": 1,
+"right_3m": 1,
+"avg_edge_3m_pts": 8.6,
+"median_edge_3m_pts": 8.6,
+"after_a_run": 0,
+"first": "2026-07-09",
+"last": "2026-07-09",
+"status": "new"
+}
+},
+"by_stock": {
+"LEU": {
+"n": 2,
+"right_3m": 1,
+"avg_edge_3m_pts": -16.4,
+"median_edge_3m_pts": -16.4,
+"after_a_run": 0,
+"first": "2025-12-05",
+"last": "2026-07-09",
+"n_6m": 1,
+"right_6m": 0,
+"avg_edge_6m_pts": -39.9,
+"status": "new"
+}
+},
+"covers": [
+"LEU"
+],
+"analysts": []
+},
+"status": "confirmed",
+"source": "analyst actions on file",
+"analysts": [],
+"follow": "new"
+},
+"firm:president-capital": {
+"id": "firm:president-capital",
+"name": "President Capital",
+"kind": "bank analyst",
+"role": "covers CEG",
+"news": [
+"President Capital"
+],
+"symbols": [],
+"tickers": [
+"CEG"
+],
+"graded": true,
+"makes_money_from": "its bank's trading and underwriting",
+"forced_moves": "ratings cluster around earnings and deals; a bank that just underwrote an offering usually starts or keeps a Buy",
+"record": {
+"n": 1,
+"right_3m": 0,
+"avg_edge_3m_pts": -8.1,
+"median_edge_3m_pts": -8.1,
+"after_a_run": 0,
+"first": "2026-04-30",
+"last": "2026-04-30",
+"n_6m": 1,
+"right_6m": 0,
+"avg_edge_6m_pts": -7.5,
+"status": "new",
+"calls_logged": 1,
+"by_kind": {
+"new coverage": {
+"n": 1,
+"right_3m": 0,
+"avg_edge_3m_pts": -8.1,
+"median_edge_3m_pts": -8.1,
+"after_a_run": 0,
+"first": "2026-04-30",
+"last": "2026-04-30",
+"n_6m": 1,
+"right_6m": 0,
+"avg_edge_6m_pts": -7.5,
+"status": "new"
+}
+},
+"by_stock": {
+"CEG": {
+"n": 1,
+"right_3m": 0,
+"avg_edge_3m_pts": -8.1,
+"median_edge_3m_pts": -8.1,
+"after_a_run": 0,
+"first": "2026-04-30",
+"last": "2026-04-30",
+"n_6m": 1,
+"right_6m": 0,
+"avg_edge_6m_pts": -7.5,
+"status": "new"
+}
+},
+"covers": [
+"CEG"
+],
+"analysts": []
+},
+"status": "confirmed",
+"source": "analyst actions on file",
+"analysts": [],
+"follow": "new"
+},
+"firm:oppenheimer": {
+"id": "firm:oppenheimer",
+"name": "Oppenheimer",
+"kind": "bank analyst",
+"role": "covers TLN",
+"news": [
+"Oppenheimer"
+],
+"symbols": [],
+"tickers": [
+"TLN"
+],
+"graded": true,
+"makes_money_from": "its bank's trading and underwriting",
+"forced_moves": "ratings cluster around earnings and deals; a bank that just underwrote an offering usually starts or keeps a Buy",
+"record": {
+"n": 0,
+"status": "new",
+"calls_logged": 1,
+"by_kind": {
+"target change": {
+"n": 0,
+"status": "new"
+}
+},
+"by_stock": {
+"TLN": {
+"n": 0,
+"status": "new"
+}
+},
+"covers": [
+"TLN"
+],
+"analysts": []
+},
+"status": "confirmed",
+"source": "analyst actions on file",
+"analysts": [],
+"follow": "new"
+},
+"firm:national-bank": {
+"id": "firm:national-bank",
+"name": "National Bank",
+"kind": "bank analyst",
+"role": "covers UEC",
+"news": [
+"National Bank Financial",
+"National Bankshares",
+"NBF"
+],
+"symbols": [],
+"tickers": [
+"UEC"
+],
+"graded": true,
+"makes_money_from": "its bank's trading and underwriting",
+"forced_moves": "ratings cluster around earnings and deals; a bank that just underwrote an offering usually starts or keeps a Buy",
+"record": {
+"n": 1,
+"right_3m": 0,
+"avg_edge_3m_pts": -1.6,
+"median_edge_3m_pts": -1.6,
+"after_a_run": 1,
+"first": "2026-06-11",
+"last": "2026-06-11",
+"status": "new",
+"calls_logged": 1,
+"by_kind": {
+"target change": {
+"n": 1,
+"right_3m": 0,
+"avg_edge_3m_pts": -1.6,
+"median_edge_3m_pts": -1.6,
+"after_a_run": 1,
+"first": "2026-06-11",
+"last": "2026-06-11",
+"status": "new"
+}
+},
+"by_stock": {
+"UEC": {
+"n": 1,
+"right_3m": 0,
+"avg_edge_3m_pts": -1.6,
+"median_edge_3m_pts": -1.6,
+"after_a_run": 1,
+"first": "2026-06-11",
+"last": "2026-06-11",
+"status": "new"
+}
+},
+"covers": [
+"UEC"
+],
+"analysts": []
+},
+"status": "confirmed",
+"source": "analyst actions on file",
+"analysts": [],
+"follow": "new"
+},
+"firm:bernstein": {
+"id": "firm:bernstein",
+"name": "Bernstein",
+"kind": "bank analyst",
+"role": "covers CEG, VST",
+"news": [
+"Bernstein"
+],
+"symbols": [],
+"tickers": [
+"CEG",
+"VST"
+],
+"graded": true,
+"makes_money_from": "its bank's trading and underwriting",
+"forced_moves": "ratings cluster around earnings and deals; a bank that just underwrote an offering usually starts or keeps a Buy",
+"record": {
+"n": 2,
+"right_3m": 2,
+"avg_edge_3m_pts": 11.6,
+"median_edge_3m_pts": 11.6,
+"after_a_run": 0,
+"first": "2026-06-16",
+"last": "2026-06-17",
+"status": "new",
+"calls_logged": 6,
+"by_kind": {
+"new coverage": {
+"n": 2,
+"right_3m": 2,
+"avg_edge_3m_pts": 11.6,
+"median_edge_3m_pts": 11.6,
+"after_a_run": 0,
+"first": "2026-06-16",
+"last": "2026-06-17",
+"status": "new"
+},
+"target change": {
+"n": 0,
+"status": "new"
+}
+},
+"by_stock": {
+"CEG": {
+"n": 1,
+"right_3m": 1,
+"avg_edge_3m_pts": 17.7,
+"median_edge_3m_pts": 17.7,
+"after_a_run": 0,
+"first": "2026-06-17",
+"last": "2026-06-17",
+"status": "new"
+},
+"VST": {
+"n": 1,
+"right_3m": 1,
+"avg_edge_3m_pts": 5.5,
+"median_edge_3m_pts": 5.5,
+"after_a_run": 0,
+"first": "2026-06-16",
+"last": "2026-06-16",
+"status": "new"
+}
+},
+"covers": [
+"CEG",
+"VST"
+],
+"analysts": []
+},
+"status": "confirmed",
+"source": "analyst actions on file",
+"analysts": [],
+"follow": "new"
+},
+"firm:william-o-neil": {
+"id": "firm:william-o-neil",
+"name": "William O'Neil",
+"kind": "bank analyst",
+"role": "covers TLN",
+"news": [
+"William O'Neil"
+],
+"symbols": [],
+"tickers": [
+"TLN"
+],
+"graded": true,
+"makes_money_from": "its bank's trading and underwriting",
+"forced_moves": "ratings cluster around earnings and deals; a bank that just underwrote an offering usually starts or keeps a Buy",
+"record": {
+"n": 1,
+"right_3m": 0,
+"avg_edge_3m_pts": -21.4,
+"median_edge_3m_pts": -21.4,
+"after_a_run": 1,
+"first": "2026-06-22",
+"last": "2026-06-22",
+"status": "new",
+"calls_logged": 1,
+"by_kind": {
+"new coverage": {
+"n": 1,
+"right_3m": 0,
+"avg_edge_3m_pts": -21.4,
+"median_edge_3m_pts": -21.4,
+"after_a_run": 1,
+"first": "2026-06-22",
+"last": "2026-06-22",
+"status": "new"
+}
+},
+"by_stock": {
+"TLN": {
+"n": 1,
+"right_3m": 0,
+"avg_edge_3m_pts": -21.4,
+"median_edge_3m_pts": -21.4,
+"after_a_run": 1,
+"first": "2026-06-22",
+"last": "2026-06-22",
+"status": "new"
+}
+},
+"covers": [
+"TLN"
+],
+"analysts": []
+},
+"status": "confirmed",
+"source": "analyst actions on file",
+"analysts": [],
+"follow": "new"
+},
+"firm:argus": {
+"id": "firm:argus",
+"name": "Argus",
+"kind": "bank analyst",
+"role": "covers CEG",
+"news": [
+"Argus Research"
+],
+"symbols": [],
+"tickers": [
+"CEG"
+],
+"graded": true,
+"makes_money_from": "its bank's trading and underwriting",
+"forced_moves": "ratings cluster around earnings and deals; a bank that just underwrote an offering usually starts or keeps a Buy",
+"record": {
+"n": 0,
+"status": "new",
+"calls_logged": 1,
+"by_kind": {
+"target change": {
+"n": 0,
+"status": "new"
+}
+},
+"by_stock": {
+"CEG": {
+"n": 0,
+"status": "new"
+}
+},
+"covers": [
+"CEG"
+],
+"analysts": []
+},
+"status": "confirmed",
+"source": "analyst actions on file",
+"analysts": [],
+"follow": "new"
+},
+"firm:dbs": {
+"id": "firm:dbs",
+"name": "DBS",
+"kind": "bank analyst",
+"role": "covers CEG",
+"news": [
+"DBS"
+],
+"symbols": [],
+"tickers": [
+"CEG"
+],
+"graded": true,
+"makes_money_from": "its bank's trading and underwriting",
+"forced_moves": "ratings cluster around earnings and deals; a bank that just underwrote an offering usually starts or keeps a Buy",
+"record": {
+"n": 1,
+"right_3m": 1,
+"avg_edge_3m_pts": 1.5,
+"median_edge_3m_pts": 1.5,
+"after_a_run": 1,
+"first": "2026-08-18",
+"last": "2026-08-18",
+"status": "new",
+"calls_logged": 1,
+"by_kind": {
+"new coverage": {
+"n": 1,
+"right_3m": 1,
+"avg_edge_3m_pts": 1.5,
+"median_edge_3m_pts": 1.5,
+"after_a_run": 1,
+"first": "2026-08-18",
+"last": "2026-08-18",
+"status": "new"
+}
+},
+"by_stock": {
+"CEG": {
+"n": 1,
+"right_3m": 1,
+"avg_edge_3m_pts": 1.5,
+"median_edge_3m_pts": 1.5,
+"after_a_run": 1,
+"first": "2026-08-18",
+"last": "2026-08-18",
+"status": "new"
+}
+},
+"covers": [
+"CEG"
+],
+"analysts": []
+},
+"status": "confirmed",
+"source": "analyst actions on file",
+"analysts": [],
+"follow": "new"
+},
+"firm:dbs-bank": {
+"id": "firm:dbs-bank",
+"name": "DBS Bank",
+"kind": "bank analyst",
+"role": "covers VST",
+"news": [
+"DBS Bank"
+],
+"symbols": [],
+"tickers": [
+"VST"
+],
+"graded": true,
+"makes_money_from": "its bank's trading and underwriting",
+"forced_moves": "ratings cluster around earnings and deals; a bank that just underwrote an offering usually starts or keeps a Buy",
+"record": {
+"n": 1,
+"right_3m": 0,
+"avg_edge_3m_pts": -14.4,
+"median_edge_3m_pts": -14.4,
+"after_a_run": 0,
+"first": "2026-08-20",
+"last": "2026-08-20",
+"status": "new",
+"calls_logged": 1,
+"by_kind": {
+"new coverage": {
+"n": 1,
+"right_3m": 0,
+"avg_edge_3m_pts": -14.4,
+"median_edge_3m_pts": -14.4,
+"after_a_run": 0,
+"first": "2026-08-20",
+"last": "2026-08-20",
+"status": "new"
+}
+},
+"by_stock": {
+"VST": {
+"n": 1,
+"right_3m": 0,
+"avg_edge_3m_pts": -14.4,
+"median_edge_3m_pts": -14.4,
+"after_a_run": 0,
+"first": "2026-08-20",
+"last": "2026-08-20",
+"status": "new"
+}
+},
+"covers": [
+"VST"
+],
+"analysts": []
+},
+"status": "confirmed",
+"source": "analyst actions on file",
+"analysts": [],
+"follow": "new"
+},
+"firm:president-capital-management": {
+"id": "firm:president-capital-management",
+"name": "President Capital Management",
+"kind": "bank analyst",
+"role": "covers LEU",
+"news": [
+"President Capital Management"
+],
+"symbols": [],
+"tickers": [
+"LEU"
+],
+"graded": true,
+"makes_money_from": "its bank's trading and underwriting",
+"forced_moves": "ratings cluster around earnings and deals; a bank that just underwrote an offering usually starts or keeps a Buy",
+"record": {
+"n": 0,
+"status": "new",
+"calls_logged": 1,
+"by_kind": {
+"rating change": {
+"n": 0,
+"status": "new"
+}
+},
+"by_stock": {
+"LEU": {
+"n": 0,
+"status": "new"
+}
+},
+"covers": [
+"LEU"
+],
+"analysts": []
+},
+"status": "confirmed",
+"source": "analyst actions on file",
+"analysts": [],
+"follow": "new"
+},
+"firm:bnp-paribas": {
+"id": "firm:bnp-paribas",
+"name": "BNP Paribas",
+"kind": "bank analyst",
+"role": "covers BWXT",
+"news": [
+"BNP Paribas",
+"Exane"
+],
+"symbols": [],
+"tickers": [
+"BWXT"
+],
+"graded": true,
+"makes_money_from": "its bank's trading and underwriting",
+"forced_moves": "ratings cluster around earnings and deals; a bank that just underwrote an offering usually starts or keeps a Buy",
+"record": {
+"n": 0,
+"status": "new",
+"calls_logged": 1,
+"by_kind": {
+"target change": {
+"n": 0,
+"status": "new"
+}
+},
+"by_stock": {
+"BWXT": {
+"n": 0,
+"status": "new"
+}
+},
+"covers": [
+"BWXT"
+],
+"analysts": []
+},
+"status": "confirmed",
+"source": "analyst actions on file",
+"analysts": [],
+"follow": "new"
+},
+"firm:siebert-williams-shank": {
+"id": "firm:siebert-williams-shank",
+"name": "Siebert Williams Shank",
+"kind": "bank analyst",
+"role": "covers VST",
+"news": [
+"Siebert Williams Shank"
+],
+"symbols": [],
+"tickers": [
+"VST"
+],
+"graded": true,
+"makes_money_from": "its bank's trading and underwriting",
+"forced_moves": "ratings cluster around earnings and deals; a bank that just underwrote an offering usually starts or keeps a Buy",
+"record": {
+"n": 0,
+"status": "new",
+"calls_logged": 1,
+"by_kind": {
+"new coverage": {
+"n": 0,
+"status": "new"
+}
+},
+"by_stock": {
+"VST": {
+"n": 0,
+"status": "new"
+}
+},
+"covers": [
+"VST"
+],
+"analysts": []
+},
+"status": "confirmed",
+"source": "analyst actions on file",
+"analysts": [],
+"follow": "new"
+},
+"firm:hsbc": {
+"id": "firm:hsbc",
+"name": "HSBC",
+"kind": "bank analyst",
+"role": "covers CEG, TLN, VST",
+"news": [
+"HSBC"
+],
+"symbols": [],
+"tickers": [
+"CEG",
+"TLN",
+"VST"
+],
+"graded": true,
+"makes_money_from": "its bank's trading and underwriting",
+"forced_moves": "ratings cluster around earnings and deals; a bank that just underwrote an offering usually starts or keeps a Buy",
+"record": {
+"n": 0,
+"status": "new",
+"calls_logged": 3,
+"by_kind": {
+"new coverage": {
+"n": 0,
+"status": "new"
+}
+},
+"by_stock": {
+"CEG": {
+"n": 0,
+"status": "new"
+},
+"TLN": {
+"n": 0,
+"status": "new"
+},
+"VST": {
+"n": 0,
+"status": "new"
+}
+},
+"covers": [
+"CEG",
+"TLN",
+"VST"
+],
+"analysts": []
+},
+"status": "confirmed",
+"source": "analyst actions on file",
+"analysts": [],
+"follow": "new"
+},
+"firm:tdcowen": {
+"id": "firm:tdcowen",
+"name": "TDCowen",
+"kind": "bank analyst",
+"role": "covers LEU",
+"news": [
+"TDCowen"
+],
+"symbols": [],
+"tickers": [
+"LEU"
+],
+"graded": true,
+"makes_money_from": "its bank's trading and underwriting",
+"forced_moves": "ratings cluster around earnings and deals; a bank that just underwrote an offering usually starts or keeps a Buy",
+"record": {
+"n": 0,
+"status": "new",
+"calls_logged": 1,
+"by_kind": {
+"new coverage": {
+"n": 0,
+"status": "new"
+}
+},
+"by_stock": {
+"LEU": {
+"n": 0,
+"status": "new"
+}
+},
+"covers": [
+"LEU"
+],
+"analysts": []
+},
+"status": "confirmed",
+"source": "analyst actions on file",
+"analysts": [],
+"follow": "new"
+},
+"firm:texas-capital-securities": {
+"id": "firm:texas-capital-securities",
+"name": "Texas Capital Securities",
+"kind": "bank analyst",
+"role": "covers LEU, UUUU",
+"news": [
+"Texas Capital Securities"
+],
+"symbols": [],
+"tickers": [
+"LEU",
+"UUUU"
+],
+"graded": true,
+"makes_money_from": "its bank's trading and underwriting",
+"forced_moves": "ratings cluster around earnings and deals; a bank that just underwrote an offering usually starts or keeps a Buy",
+"record": {
+"n": 0,
+"status": "new",
+"calls_logged": 2,
+"by_kind": {
+"new coverage": {
+"n": 0,
+"status": "new"
+},
+"target change": {
+"n": 0,
+"status": "new"
+}
+},
+"by_stock": {
+"LEU": {
+"n": 0,
+"status": "new"
+},
+"UUUU": {
+"n": 0,
+"status": "new"
+}
+},
+"covers": [
+"LEU",
+"UUUU"
+],
+"analysts": []
+},
+"status": "confirmed",
+"source": "analyst actions on file",
+"analysts": [],
+"follow": "new"
+},
+"firm:morgans": {
+"id": "firm:morgans",
+"name": "Morgans",
+"kind": "bank analyst",
+"role": "covers NXE",
+"news": [
+"Morgans"
+],
+"symbols": [],
+"tickers": [
+"NXE"
+],
+"graded": true,
+"makes_money_from": "its bank's trading and underwriting",
+"forced_moves": "ratings cluster around earnings and deals; a bank that just underwrote an offering usually starts or keeps a Buy",
+"record": {
+"n": 0,
+"status": "new",
+"calls_logged": 1,
+"by_kind": {
+"rating change": {
+"n": 0,
+"status": "new"
+}
+},
+"by_stock": {
+"NXE": {
+"n": 0,
+"status": "new"
+}
+},
+"covers": [
+"NXE"
+],
+"analysts": []
+},
+"status": "confirmed",
+"source": "analyst actions on file",
+"analysts": [],
+"follow": "new"
+}
+}
+}
