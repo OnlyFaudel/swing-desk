@@ -17,7 +17,7 @@ THE PREPARATION:
 import sys, json, math, os, re, time, traceback, datetime as dt
 import urllib.request
 
-import gate, signals, feed, shadow, options_rec, inbox, research_lab, desk_memory, collector, reactors, archive, discovery, dossier, jobs, peers, world, uprice, congress, price_events, people, notes, plant, optspec, sput, catalysts, redteam, earnings, weekly, weather, shocks, licenses, deals, radarlog, watchdog, recent, judgment, afterhours, market, news, intel, account, learning, ops, memory, patient, broker as brk, dashboard, darwin, teambook, pattern_lab, social, radar, ratekeeper, vault, ledger, bigdata, egress, hunt, failures, conditions, bench, playbook, sector_map, nonnews, datagaps, evolution
+import gate, signals, feed, shadow, options_rec, inbox, research_lab, desk_memory, collector, reactors, archive, discovery, dossier, jobs, peers, world, uprice, congress, price_events, people, notes, plant, optspec, sput, catalysts, redteam, earnings, weekly, weather, shocks, licenses, deals, radarlog, watchdog, recent, judgment, afterhours, market, news, intel, account, learning, ops, memory, patient, broker as brk, dashboard, darwin, teambook, pattern_lab, social, radar, ratekeeper, vault, ledger, bigdata, egress, hunt, failures, conditions, bench, playbook, sector_map, nonnews, datagaps, evolution, holders13f
 from agents import Desk, Budget, MOCK
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
@@ -2826,6 +2826,10 @@ def intel_tick(st, today, force=False):
             st["flags"][f"candles1:{today}"] = True
             subprocess.Popen(["nice", "-n", "10", sys.executable, "candles.py", "daily"], cwd=ROOT, start_new_session=True,
                              env={**os.environ, "CANDLE_MIN": "1"}, stdout=open("/tmp/candles1_daily.log", "a"), stderr=subprocess.STDOUT)
+        if (now.weekday() >= 5 or now.time() >= dt.time(20, 0)) and time.time() - st["flags"].get("holders13f_t", 0) > 6 * 86400:
+            st["flags"]["holders13f_t"] = time.time()  # weekly: a new SEC 13F quarter? (shared owners, holders13f.py)
+            subprocess.Popen(["nice", "-n", "15", sys.executable, "holders13f.py", "update"], cwd=ROOT, start_new_session=True,
+                             stdout=open("/tmp/holders13f.log", "a"), stderr=subprocess.STDOUT)
         if now.time() >= dt.time(21, 30) and not st["flags"].get(f"daytrade:{today}"):  # the paper day-trading lab (daytrade.py)
             st["flags"][f"daytrade:{today}"] = True
             subprocess.Popen(["nice", "-n", "15", sys.executable, "daytrade.py", "nightly"], cwd=ROOT, start_new_session=True,
@@ -4458,6 +4462,7 @@ def _convene_news(st, desk, ex, data, prices, today, t, mat):
                "desk_memory_playbook": memory.playbook(st, t), "active_theses": active_theses(st, t),
                "similar_past_events": desk_memory.similar(mat[0]["title"], t),
                "playbook_card": card or None, "sector_ripple": ripple,
+               "shared_owners": holders13f.dragged_text(t), "shared_owners_note": "13F holdings (45+ days old): names that could get dragged along when these holders buy or sell. Inside a sub-group they explain part of how our names move together (research/shared_owners_test.md); not a timing signal.",
                "what_this_kind_of_event_did_before": desk_memory.playbook(mat[0].get("event_type") or "other", list(T)),
                "rules": "You may SELL an open trade on clearly bad durable news, SKIP to cancel a waiting buy, or BUY a CONVICTION "
                         "trade: your own call from the news plus everything in desk_notes (bosses, insiders, lawsuits, deals, history, "
