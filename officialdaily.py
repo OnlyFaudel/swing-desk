@@ -10,6 +10,10 @@ data/daily/YYYY-MM.csv.gz: one row per ticker per trading day, from Alpaca's ful
 A past day's ret and ron never change (a new dividend only changes the day it goes ex), so finished months are written
 once and the saves stay small. Day return = (1 + ret) / (1 + ron) - 1.
 
+Also in the same files, official non-stock series as rows with only `close` (and `ret` for prices): ^VIX (Cboe's own
+history file), DGS3MO and DGS10 (3-month and 10-year Treasury yields, %, Federal Reserve H.15 via FRED), HENRYHUB, WTI,
+BRENT (EIA spot prices, the bot's keyed copy).
+
 Which tickers: research/official_universe.json (researchers may append; new tickers get their history at the next run).
 Futures, indices, foreign listings and over-the-counter names have no Alpaca data and are listed there as such.
 
@@ -167,7 +171,62 @@ def _save_prog(p):
     os.replace(PROG + ".tmp", PROG)
 
 
-def fetch(tickers, first, last, cl=None):
+MACRO = {"^VIX": "cboe", "DGS3MO": "fred", "DGS10": "fred", "HENRYHUB": "RNGWHHD", "WTI": "RWTC", "BRENT": "RBRTE"}
+_MAC = {}
+
+
+def _macro_series():
+    """{name: pandas Series by date} from the official sources, fetched once per run."""
+    if "s" in _MAC:
+        return _MAC["s"]
+    import pandas as pd
+    import ratekeeper
+    out = {}
+    ua = {"User-Agent": "SwingDesk personal research"}
+    try:
+        raw = ratekeeper.fetch("https://cdn.cboe.com/api/global/us_indices/daily_prices/VIX_History.csv", ua, timeout=40)
+        d = pd.read_csv(io.BytesIO(raw))
+        d.columns = [c.strip().upper() for c in d.columns]
+        out["^VIX"] = pd.Series(d["CLOSE"].values, index=pd.to_datetime(d["DATE"]).dt.date)
+    except Exception as e:
+        print("officialdaily macro VIX", repr(e)[:120], flush=True)
+    for sid in ("DGS3MO", "DGS10"):
+        try:
+            raw = ratekeeper.fetch(f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={sid}", ua, timeout=40)
+            d = pd.read_csv(io.BytesIO(raw), na_values=["."])
+            d = d.dropna()
+            out[sid] = pd.Series(d.iloc[:, 1].astype(float).values, index=pd.to_datetime(d.iloc[:, 0]).dt.date)
+        except Exception as e:
+            print("officialdaily macro", sid, repr(e)[:120], flush=True)
+    try:
+        import keyed
+        for name in ("HENRYHUB", "WTI", "BRENT"):
+            ser = keyed.series(MACRO[name])
+            if ser is not None and len(ser):
+                out[name] = pd.Series(ser.values, index=[x.date() for x in ser.index])
+    except Exception as e:
+        print("officialdaily macro EIA", repr(e)[:120], flush=True)
+    for k in list(out):
+        out[k] = out[k][~pd.Index(out[k].index).duplicated(keep="last")].sort_index()
+    _MAC["s"] = out
+    return out
+
+
+def _macro_rows(a, b):
+    import pandas as pd
+    frames = []
+    for name, ser in _macro_series().items():
+        ret = (ser / ser.shift(1) - 1) if not name.startswith("DGS") else ser * float("nan")
+        keep = [(d >= a) and (d <= b) for d in ser.index]
+        if not any(keep):
+            continue
+        f = pd.DataFrame({"t": name, "date": [d for d, k in zip(ser.index, keep) if k], "open": float("nan"), "high": float("nan"),
+                          "low": float("nan"), "close": ser.values[keep], "volume": 0, "ret": ret.values[keep], "ron": float("nan")})
+        frames.append(f)
+    return pd.concat(frames, ignore_index=True)[COLS] if frames else pd.DataFrame(columns=COLS)
+
+
+def fetch(tickers, first, last, cl=None, macro=False):
     """Fetch tickers for whole months first..last (dates) and merge them in. Returns rows written."""
     cl = cl or _client()
     n = 0
@@ -180,7 +239,14 @@ def fetch(tickers, first, last, cl=None):
         raw = _bars(cl, tickers, lo, hi, False)
         adj = _bars(cl, tickers, lo, hi, True)
         rows = _rows(raw, adj, a, b)
-        n += _merge(y, m, rows, tickers) if len(rows) else 0
+        names = list(tickers)
+        if macro:
+            import pandas as pd
+            mr = _macro_rows(a, b)
+            if len(mr):
+                rows = pd.concat([rows, mr], ignore_index=True) if len(rows) else mr
+                names += sorted(set(mr["t"]))
+        n += _merge(y, m, rows, names) if len(rows) else 0
         print("officialdaily", f"{y}-{m:02d}", len(rows), "rows", flush=True)
     return n
 
@@ -213,7 +279,7 @@ def backfill():
             k = f"{y}-{m:02d}"
             if k in done:
                 continue
-            fetch(first, dt.date(y, m, 1), dt.date(y, m, 1), cl)
+            fetch(first, dt.date(y, m, 1), dt.date(y, m, 1), cl, macro=True)
             done.add(k)
             p.update(months_done=sorted(done), last=k)
             _save_prog(p)
@@ -242,7 +308,7 @@ def daily():
     first = dt.date(today.year, today.month, 1)
     if today.day <= 7:
         first = (first - dt.timedelta(days=1)).replace(day=1)
-    fetch(sorted(set(p.get("tickers") or universe())), first, today)
+    fetch(sorted(set(p.get("tickers") or universe())), first, today, macro=True)
     p["last_daily"] = str(today)
     _save_prog(p)
     if set(universe()) - set(p.get("tickers") or []):
