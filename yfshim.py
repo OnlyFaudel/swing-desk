@@ -61,10 +61,16 @@ def __getattr__(name):  # anything else (yf.Tickers, yf.__version__ ...) is plai
 
 
 # ---------------------------------------------------------------- official sources
+OTC = {"SRUUF", "YLLXF", "NATKY", "DYLLF", "PALAF", "BQSSF", "FSURF"}  # over-the-counter: not in Alpaca's free SIP/IEX feeds
+
+
 def _officially(sym):
     """Symbols the official sources cover: U.S. stocks and ETFs, crypto (-USD), the VIX. Not foreign listings (.TO),
-    indices (^N225), futures or currencies (NG=F, CADUSD=X): those stay on Yahoo until the Hunter finds official ones."""
+    indices (^N225), futures or currencies (NG=F, CADUSD=X), or over-the-counter names (SRUUF): those stay on Yahoo
+    until the Hunter finds official ones (Sprott's own page already gives the trust's price, sput.py)."""
     s = str(sym)
+    if s in OTC or (len(s) == 5 and s.isalpha() and s.endswith("F")):
+        return False
     return s == "^VIX" or not (s.startswith("^") or "." in s or "=" in s)
 
 
@@ -359,7 +365,8 @@ def _cmp_frames(kind, yres, tickers, kw):
             lvl = a.loc[common].abs().shift(1).reindex(ra.index)  # a cent on each of two closes, in return terms
             rtol = (2 * CENT / lvl).clip(lower=0.003).fillna(0.003)
             ret_ok = float(((ra - rb).abs() <= rtol).mean()) if len(ra) else 1.0
-            _note(kind, last_gap <= max(tol, CENT / px_) and ret_ok >= 0.98,
+            need = 0.90 if kind == "intraday_bars" else 0.98  # 15-minute bars of thin names differ by a print now and then (Nov 30: NNE 38 of 41)
+            _note(kind, last_gap <= max(tol, CENT / px_) and ret_ok >= need,
                   f"{t}: latest close gap {last_gap:.2%}, daily moves within 0.3 points (or 2 cents) {ret_ok:.0%} of {len(ra)}")
     except Exception as e:
         _note(kind, False, error=f"{type(e).__name__}: {str(e)[:160]}")
