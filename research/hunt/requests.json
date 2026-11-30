@@ -98,6 +98,14 @@
    "added": "2026-11-29 23:45",
    "title": "Where the big power buyers publish call transcripts, and their next results days",
    "detail": "bigtech.py reads the results releases (8-K 2.02) of Microsoft, Alphabet, Amazon, Meta, Tesla, Nvidia, Oracle and SpaceX for power remarks, and relays of the calls through news searches. For each company: does it post the call transcript (or prepared remarks) on its own IR site, at what URL pattern, how soon after the call, and do its terms allow automated reading? Then add research/hunt/calendar.json entries for the next results days (confirmed, with source) and, once each call is out, an entry with \"transcript_url\": the company's own page (never a paywalled or login site)."
+  },
+  {
+   "id": "req-canada-insiders",
+   "priority": 3,
+   "status": "open",
+   "added": "2026-11-30 09:40",
+   "title": "Keep looking: an official, allowed route to Canadian insider trades (CCJ, NXE, DNN)",
+   "detail": "Faudel, Nov 29: 'Keep looking for official sources for short interest and Canadian insiders.' Short interest is now plugged in from FINRA (shortint.py, Nov 30). Canadian insiders are the last gap: Cameco, NexGen and Denison insiders report on SEDI, not on SEC Form 4, and req-yahoo-gaps found scripted reading of sedi.ca is out and CSA's Data Distribution Service (DDS) is the paid official feed. Look further, official or primary sources only, terms that allow automated reading, no logins, no paywalls: (1) CSA DDS: the published price or fee schedule, any free or research tier, and what it delivers (insider transactions with filing times?); (2) whether the companies themselves publish insider transactions (press releases, IR pages, annual information forms, management information circulars with share ownership tables) and how often; (3) SEDAR+ filings that carry insider or 10%-holder changes (early warning reports, alternative monthly reports) and whether SEDAR+'s terms allow automated reading; (4) TMX or exchange data products that include insider trades, with price and terms; (5) any Canadian regulator open-data download (CIRO, OSC, BCSC) that includes insider reports. Write sources.json entries with terms_ok, cost and plug_in. Paid ones get the price and 'paid (needs Faudel's OK)'; never sign up for anything."
   }
  ]
 }

@@ -423,6 +423,13 @@ class Ticker:
                 import fundamentals
                 fundamentals.keep_profile(self._t, y)
                 o = fundamentals.info(self._t)
+                try:
+                    import shortint
+                    c_ = shortint.compare_yahoo(self._t, y)
+                    if c_:
+                        _note("short_interest", *c_)
+                except Exception as e_:
+                    _note("short_interest", False, error=f"{type(e_).__name__}: {str(e_)[:120]}")
                 for k_, tol_ in (("marketCap", 0.15), ("totalRevenue", 0.15)):
                     a_, b_ = y.get(k_), o.get(k_)
                     if a_ and b_ and (k_ != "totalRevenue" or (o.get("financialCurrency") or "USD") == (y.get("financialCurrency") or "USD")):
