@@ -22,6 +22,7 @@ secrets_guard.install()
 os.environ["PYTHONPATH"] = os.pathsep.join(  # the bot's own Python jobs load sitecustomize.py, which does the same for them
     [os.path.dirname(os.path.abspath(__file__))] + [x for x in os.environ.get("PYTHONPATH", "").split(os.pathsep) if x])
 
+import jobguard  # no restart while data jobs run (Nov 30)
 import gate, signals, feed, shadow, options_rec, inbox, research_lab, desk_memory, collector, reactors, archive, discovery, dossier, jobs, peers, world, uprice, congress, price_events, people, notes, plant, optspec, sput, catalysts, redteam, earnings, weekly, weather, shocks, licenses, deals, radarlog, watchdog, recent, judgment, afterhours, market, news, intel, account, learning, ops, memory, patient, broker as brk, dashboard, darwin, teambook, pattern_lab, social, radar, ratekeeper, vault, ledger, bigdata, egress, hunt, failures, conditions, bench, playbook, sector_map, nonnews, datagaps, evolution, holders13f, players, mechanics
 from agents import Desk, Budget, MOCK
 
@@ -5508,6 +5509,7 @@ def main():
         if time.time() - st.get("online_at", 0) > 6 * 3600:  # restarts after code updates happen often: announce only real starts
             notify("Swing Desk online", f"Always-on mode started ({br.name}). Hawk mode: live prices, news every minute.", tags="green_heart")
         st["online_at"] = time.time()
+        st.pop("restart_pending", None)  # this start already runs the newest code (systemd pulls before starting)
         last_cycle = 0
         alive = {"t": time.time()}
 
@@ -5527,6 +5529,21 @@ def main():
             alive["t"] = time.time()
             now = market.now_et()
             weekday = now.weekday() < 5
+            try:  # new code that waited for the data jobs loads at the first loop after the last one ends (jobguard.py)
+                jobs_ = jobguard.note(st, now)
+                go_, _why = jobguard.ready(st, now, weekday and not market.is_holiday(now.date()), jobs_)
+                if go_:
+                    print("new code: loading it now that the data jobs are done:", ", ".join(st["restart_pending"].get("files", [])[:8]), flush=True)
+                    st.pop("restart_pending", None)
+                    save_state(st)
+                    sys.exit(0)
+                msg_ = jobguard.overdue(st, now)
+                if msg_:
+                    notify_once(st, "restart_wait", "New code waiting for data jobs", msg_)
+            except SystemExit:
+                raise
+            except Exception as e:
+                print("job guard", type(e).__name__, str(e)[:120])
             active = weekday and dt.time(8, 0) <= now.time() <= dt.time(19, 0)  # every minute while it matters
             # off-hours: a full cycle every 10 min weeknights, 30 min weekends; in between, news every minute (news_tick) and your posts at once
             due = active or time.time() - last_cycle >= (600 if weekday else 1800)
@@ -5619,8 +5636,13 @@ def main():
                     changed = os.popen(f"git -C {ROOT} diff --name-only {before} HEAD -- '*.py' config.json requirements.txt deploy ':(exclude)research/'").read().strip()
                     if before and changed:  # new code arrived: restart so it runs (systemd brings the bot straight back)
                         print("new code:", changed.replace("\n", ", "))
+                        # ... unless a data job is running: a restart would end it (Faudel, Nov 30: "no pushes while data
+                        # jobs are running"). Then it waits for the last job (checked every loop, above).
+                        if jobguard.new_code(st, now, changed):
+                            save_state(st)
+                            sys.exit(0)
+                        print("new code waits for:", ", ".join(st["restart_pending"]["waiting_for"]), flush=True)
                         save_state(st)
-                        sys.exit(0)
             wake.wait(CFG.get("daemon_poll_seconds", 60) if active else 60)
             wake.clear()
     elif args[0] == "research":
