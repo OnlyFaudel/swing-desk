@@ -97,3 +97,24 @@ One entry per run: time, what was picked up (and from which log), what was found
 - Still open: the Engineer's earnings_pop date fix (code, not touched); LEU's Nov 6 size of move; Questioner's Salem 1 outage/NRC
   event-notification question (CEG); red team's AMD+SMR+NNE 25% cap test (the three open sharp-drop lots exit Dec 9); the
   practice-book replay still needs the trade list from the VM (DATA REQUEST from run 4 still pending).
+
+## 2026-11-30 ~08:45 UTC (run 6, live-desk follow-up)
+- Owner questions: none open. Pattern Lab ledger still absent (data/pattern_lab/ledger.json not in the repo), pattern queue empty.
+- Picked: research_queue red-team item (Nov 29): cap combined AMD+SMR+NNE at ~25% of the account, never add to NNE on earnings days.
+  Chosen because those three sharp-drop lots are open now (~31% of the account, exits Dec 9) and NNE's fiscal Q4 update is TODAY (Nov 30,
+  confirmed by the company's Nov 11 release; memory/earnings_dates.json has it too).
+- Did: research/round88_sharp_cluster_cap.py (round64 simulator unchanged + SCAPALL / SPECCAP / EARN switches; ticker added to the trade
+  list); fresh round64_data.py download; Yahoo earnings dates for 199 names (/tmp only). 16 account runs + 12 per-trade splits; tags use
+  the planned 10-session window (the actual hold is biased: +10% winners exit before earnings arrive, which first made earnings-in-hold
+  look like -3.8%/-0.9%).
+- Found: baseline 25.3%/yr, worst -40.0%. Cap on all sharp money 25%: 24.3%/yr (08-18 17.0, 19-26 35.2), worst -39.6%, worst 10-day loss
+  worse (-24.7 vs -22.3); 20/30/35% no better. Speculative/AI-only cap binds 12-24 times in 18 years: no effect. Earnings rules (skip if
+  earnings in hold / sell before / skip earnings-made drops): none lowers the worst drop; all-name versions help 2008-18, cost 2019-26.
+  Planned-window split: earnings-in-hold sharp trades -0.7% (n 42) / +5.5% (n 38) vs +0.9/+1.3 without; speculative names n 9 total.
+  Re-confirmed (no-swap check): slot swap costs ~0.8 pts/yr (26.1 vs 25.3), as the Nov 29 fact says.
+- Verdict: REJECTED (desk fact answers the red-team question). Keep the AMD/SMR/NNE lots as they are; hold NNE through today's update.
+  Adding is already off (sharp_drop.add.enabled false).
+- Still open: Faudel's call on switching off the slot swap (fact from Nov 29, still enabled in config); Questioner's Salem 1 NRC
+  event-notification question (CEG); Questioner's rolling 6-month regime/half-size rule (testable in the round64 simulator: halve size after
+  two negative months of buy-the-weakness trades); practice-book replay still needs the trade list from the VM (DATA REQUEST, run 4);
+  Engineer's earnings_pop date fix (run 5). After Dec 9: compare the three lots' actual exits with the simulator's expectation.
