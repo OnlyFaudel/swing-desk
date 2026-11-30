@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-29",
+ "updated": "2026-11-30",
  "facts": [
   {
    "topic": "TLN COO Brad Berryman's Nov 17 sale (~$19.8M)",
@@ -1425,6 +1425,59 @@
     "investigator"
    ],
    "source": "research/next_sector/round82_china_adrs.py; research/next_sector/round82_china_account.py; research/next_sector/candidates.md"
+  },
+  {
+   "topic": "Free official data feeds the bot does not use yet, and how to reach them (Creator data scout, 2026-11-30)",
+   "answer": "Checked against what the code already reads (EDGAR/EFTS, Federal Register, NRC reactor status incl. yearly archives, FINRA short data, EIA-930 grid and ERCOT/CourtListener/PJM behind keys, GDELT, Google News, Sprott, congress.gov, Open-Meteo, Alpaca). New, ranked by use to us: (1) Wikipedia page views (Wikimedia Analytics API, CC0, no key; per-article daily since 2015-07; pattern https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia.org/all-access/user/{Article}/daily/{YYYYMMDD}/{YYYYMMDD}; needs a User-Agent with contact, one request at a time, no fixed limit). A public attention gauge per company and for the sector pages (Uranium, Nuclear power, Small modular reactor). Test written: research/round83_wiki_attention.py (download = VM, test = attention spikes alone, the live sharp-drop entry split hot vs quiet, sector attention vs the basket). Not yet run on real data. (2) Kalshi prediction markets (CFTC-regulated exchange; market data needs no login: GET https://external-api.kalshi.com/trade-api/v2/markets?series_ticker=... and /series/{series}/markets/{ticker}/candlesticks with period 1/60/1440 minutes; settled markets under /historical/...). Live crowd odds on events in our federal calendar: KXREACTOR (new US reactor license before 2027), KXDATACENTER (nuclear data center on a military base before 2030), KXPERMIT (permitting reform law), state data-center counts (KXTXDATACENTERS, KXPADATACENTERS, KXVADATACENTERS ...). Volume is thin except KXREACTOR (~$0.9M). Use as context for event odds, not as a signal (history too short to test). (3) SEC fails-to-deliver (no key; twice-monthly pipe files cnsfails{YYYYMM}{a|b}.zip from https://www.sec.gov/data/foiadocsfailsdatahtm, first half posted at month end, second half ~15th of the next month; columns settlement date, CUSIP, symbol, quantity, description, prior close; all nonzero balances since Sep 16 2008). Low priority: short interest and short-sale volume were already rejected as signals, and FTD is the same crowd measured worse. (4) USAspending.gov API (no key, no stated limit; POST /api/v2/search/spending_by_award/ with filters + fields Award ID, Recipient Name, Award Amount, Start Date, Awarding Agency): dollar size of DOE/DOD contracts and task orders to LEU, BWXT, OKLO, X-energy partners. Fact-checking only (companies announce the big ones first). (5) Census international trade API (monthly U.S. imports by HS code and country since 2010, released on the trade press-release day, ~5 weeks after the month; endpoint https://api.census.gov/data/timeseries/intltrade/imports/hs; now needs a free Census key). HS 2844.10 natural uranium / 2844.20 enriched uranium by country = how much Russian enriched uranium still arrives before the waivers end Dec 31 2027 (LEU, CCJ via Westinghouse/GLE). Context, monthly. (6) EIA nuclear outages (API v2 routes /v2/nuclear-outages/us-nuclear-outages, /facility-nuclear-outages, /generator-nuclear-outages; same EIA key as the grid feed). Built from the NRC status report reactors.py already reads, so only a convenience. Gap that stays open: Canadian insider trades (CCJ, NXE, DNN) are on SEDI, still a separate CSA system (public within minutes of filing) with no bulk download or API found; manual lookups only, nothing scripted. Access from the cloud Creator: direct calls to these hosts are refused here, so all pulls are VM jobs.",
+   "verdict": "Wikipedia page views (attention) and Kalshi event odds are the two new free feeds worth wiring; fails-to-deliver, USAspending, Census uranium imports and EIA outages are context or redundant, and Canadian insiders still have no usable feed.",
+   "status": "ops",
+   "tickers": [
+    "CCJ",
+    "NXE",
+    "UEC",
+    "DNN",
+    "UUUU",
+    "LEU",
+    "BWXT",
+    "CEG",
+    "VST",
+    "TLN",
+    "OKLO",
+    "SMR",
+    "NNE"
+   ],
+   "roles": [
+    "engineer",
+    "researcher",
+    "investigator",
+    "scout",
+    "strategist"
+   ],
+   "expires": "2027-06-30"
+  },
+  {
+   "topic": "What the prediction market prices for nuclear policy events (Kalshi, read 2026-11-30)",
+   "answer": "Kalshi energy page, Nov 30 2026: 'US grants license for new nuclear reactor before 2027?' (KXREACTOR-26DEC31) Yes 2-3%, 30-day change about -18 points, 120-day range 1-12%, ~$886k traded, open interest ~326k contracts: the crowd does not expect a qualifying new-reactor license in December (exact resolution wording not read; it is the license question, not construction permits or restarts already granted). 'Nuclear-powered data center started on a military base before 2030?' (KXDATACENTER-30) ~60-64% Yes, only ~$12k traded (Army Janus / Air Force Eielson programs: OKLO, NNE, BWXT, X-energy interest). Permitting reform ('become law this year', KXPERMIT-27, closes Jan 1 2027): Kalshi's page reads finalized while an aggregator shows 42% Yes; unreliable, so use our federal calendar fact (Senate passed Nov 19, House vote needed before Jan 3 2027). State data-center counts for 2026 (Texas >=625: 59%, Pennsylvania >235: 41%, Virginia >=750: 38%) are thin markets. How to use: these are the crowd's odds, already in prices; a December reactor license or a House permitting vote would be a surprise against them, which is when our policy-news study found real one-day moves.",
+   "verdict": "Prediction markets give the new-reactor-license-by-2027 question only 2-3%, so any December NRC license would be a surprise; the other nuclear markets are too thin to lean on.",
+   "status": "event",
+   "tickers": [
+    "OKLO",
+    "SMR",
+    "NNE",
+    "BWXT",
+    "CEG",
+    "VST",
+    "TLN",
+    "LEU"
+   ],
+   "roles": [
+    "strategist",
+    "macro",
+    "researcher",
+    "investigator",
+    "pm"
+   ],
+   "expires": "2027-01-02"
   }
  ],
  "format": "Each fact: topic, answer (full evidence), verdict (one line), status (live | practice | rejected | context | event | ops), tickers, roles, optional expires (YYYY-MM-DD). factbook.py sends each agent the full answer only for the few facts relevant to what it is looking at, one line for the rest, and the rejected ideas as a do-not-propose list."
