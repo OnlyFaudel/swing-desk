@@ -2990,6 +2990,20 @@ def intel_tick(st, today, force=False):
                                  stdout=open("/tmp/officialdaily.log", "a"), stderr=subprocess.STDOUT)
         except Exception as e_:
             print("officialdaily launch", e_)
+        # real spreads at the open and close for the pairs and day/night tests (spreadlab.py, Nov 30): the quote sample at
+        # night until complete, then a nightly top-up of the 1-minute measures; it always stops by 6:15 AM on weekdays
+        try:
+            import spreadlab as _sl
+            nights_ = now.weekday() >= 5 or now.time() >= dt.time(20, 0) or now.time() < dt.time(6, 0)
+            if nights_ and time.time() - st["flags"].get("spreadlab_t", 0) > (3600 if not _sl.complete() else 20 * 3600):
+                st["flags"]["spreadlab_t"] = time.time()
+                hrs_ = 3.0
+                if now.weekday() < 5 and now.time() < dt.time(6, 0):
+                    hrs_ = max(0.1, (dt.datetime.combine(today, dt.time(6, 15)) - now.replace(tzinfo=None)).total_seconds() / 3600)
+                subprocess.Popen(["nice", "-n", "15", sys.executable, "spreadlab.py", f"{hrs_:.2f}"], cwd=ROOT, start_new_session=True,
+                                 stdout=open("/tmp/spreadlab.log", "a"), stderr=subprocess.STDOUT)
+        except Exception as e_:
+            print("spreadlab launch", e_)
         so_age = (time.time() - os.path.getmtime(holders13f.OUT)) if os.path.exists(holders13f.OUT) else 1e9
         if ((now.weekday() >= 5 or now.time() >= dt.time(20, 0)) and so_age > 6 * 86400
                 and time.time() - st["flags"].get("holders13f_t", 0) > 2 * 3600):
