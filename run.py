@@ -2773,7 +2773,8 @@ def eia_switch(st, now):
               f"contract expiry days). Rebuilt the macro event history: {count(new, 'gas', 'EIA (official)')} big gas days and "
               f"{count(new, 'oil', 'EIA (official)')} big oil days since 2007 from EIA (Yahoo's futures had {count(old, 'gas')} and "
               f"{count(old, 'oil')}; {same('gas')} and {same('oil')} are the same days). EIA posts these prices about once a week, "
-              "so the last few days stay on the old source until it catches up." + (f" Latest: {lat}." if lat else ""), [], kind="learn")
+              "so the days it hasn't posted yet come from UNG and USO on Alpaca until it catches up." + (f" Latest: {lat}." if lat else ""),
+              [], kind="learn")
     return "done"
 
 
