@@ -912,6 +912,13 @@ def nightly_builders(st, px=None):
                           "3 and 6 months (memory/players.json).", [], kind="learn")
     except Exception as e:
         print("players failed", e)
+    try:  # company numbers from the SEC's XBRL facts and Alpaca prices, weekly (fundamentals.py; Yahoo's 'info' after the switch)
+        if time.time() - st["flags"].get("fundamentals_t", 0) > 6 * 86400:
+            import fundamentals
+            st["fundamentals"] = fundamentals.refresh(list(T) + ["OKLO", "SMR", "NNE"], px)
+            st["flags"]["fundamentals_t"] = time.time()
+    except Exception as e:
+        print("fundamentals", e)
     try:  # past results days for the official earnings calendar (earnings_dates.py)
         import earnings_dates
         earnings_dates.refresh_past(list(T) + ["OKLO", "SMR", "NNE"])

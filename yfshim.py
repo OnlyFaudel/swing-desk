@@ -384,11 +384,38 @@ class Ticker:
         self._t = t
         self._y = _yf.Ticker(t, *a, **kw)
 
-    def __getattr__(self, k):  # info, calendar, holders, analyst actions, financials: still Yahoo (counted)
-        if k in ("info", "calendar", "institutional_holders", "major_holders", "mutualfund_holders", "upgrades_downgrades",
+    def __getattr__(self, k):  # calendar, holders, analyst actions, financials: still Yahoo (counted); info: see below
+        if k == "info":
+            return self._info()
+        if k in ("calendar", "institutional_holders", "major_holders", "mutualfund_holders", "upgrades_downgrades",
                  "financials", "balance_sheet", "cashflow", "insider_transactions", "earnings_dates", "recommendations"):
             _note("still_yahoo", True, f"{k}")
         return getattr(self._y, k)
+
+    def _info(self):
+        """After the switch: fundamentals.py (SEC XBRL, Alpaca prices, Benzinga analysts, 13F, the kept profile). During
+        the side-by-side: Yahoo's answer; its static part is kept for later, and its numbers are compared with ours."""
+        m = mode()
+        if m == "official" and not self._t.startswith("^") and "." not in self._t:
+            try:
+                import fundamentals
+                return fundamentals.info(self._t)
+            except Exception as e:
+                _note("company_info", False, error=f"official failed, used Yahoo: {type(e).__name__}: {str(e)[:120]}")
+        _note("still_yahoo", True, "info")
+        y = self._y.info
+        if m == "compare" and isinstance(y, dict) and y:
+            try:
+                import fundamentals
+                fundamentals.keep_profile(self._t, y)
+                o = fundamentals.info(self._t)
+                for k_, tol_ in (("marketCap", 0.15), ("totalRevenue", 0.15)):
+                    a_, b_ = y.get(k_), o.get(k_)
+                    if a_ and b_ and (k_ != "totalRevenue" or (o.get("financialCurrency") or "USD") == (y.get("financialCurrency") or "USD")):
+                        _note("company_info", abs(b_ / a_ - 1) <= tol_, f"{self._t} {k_}: Yahoo {a_:,.0f}, ours {b_:,.0f}")
+            except Exception as e:
+                _note("company_info", False, error=f"{type(e).__name__}: {str(e)[:120]}")
+        return y
 
     def history(self, *a, **kw):
         m = mode()
