@@ -3039,6 +3039,11 @@ def intel_tick(st, today, force=False):
             st["flags"][f"insiders_up:{today}"] = True
             subprocess.Popen(["nice", "-n", "15", sys.executable, "insiders.py", "update"], cwd=ROOT, start_new_session=True,
                              stdout=open("/tmp/insiders.log", "a"), stderr=subprocess.STDOUT)
+        try:  # puts when the playbook and the team expect a drop: a forward paper book (putbook.py, Nov 30)
+            import putbook
+            putbook.tick(st, today, now, lambda txt, tk: feed.post("optspec", txt, tk, kind="learn"))
+        except Exception as e_:
+            print("putbook", type(e_).__name__, str(e_)[:160])
         if now.time() >= dt.time(18, 20) and not st["flags"].get(f"trialbox:{today}"):  # researchers' tests join the trial ledger
             st["flags"][f"trialbox:{today}"] = True
             try:
