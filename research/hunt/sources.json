@@ -147,7 +147,18 @@
   "cost": "free",
   "how": "page; 'Previous Close' block ('Data last updated <day> 6:00 PM EST'): Total lbs U3O8 (81,697,348 on Nov 27 2026), units outstanding (344,156,215), NAV/unit US$21.45, TSX close US$18.00, premium/discount -16.08%; quarterly count of days at premium vs discount; charts of daily and cumulative pounds acquired",
   "terms_ok": null,
-  "plug_in": "Daily after 6 PM ET: store lbs and units. A rise in units = ATM units sold; a rise in lbs = uranium bought (the purchase usually follows the raise). Write a calendar.json 'Sprott bought' entry for each day lbs rise. The ATM sells only near or above NAV (prospectus supplement Jan 3 2024, as summarised: not 'less than 100% of the most recently calculated NAV per trust unit'; verbatim check still owed), so while the discount is -16% (0 premium days in Q3 2026) the trust can't raise money and the sprott_purchase card should be treated as dormant. Spot buying limited to 9.0M lb per calendar year while the prospectus is effective.",
+  "plug_in": "Daily after 6 PM ET: store lbs and units. A rise in units = ATM units sold; a rise in lbs = uranium bought (the purchase usually follows the raise). Write a calendar.json 'Sprott bought' entry for each day lbs rise. The trust may only issue units if net proceeds are 'not less than 100% of the most recently calculated NAV per trust unit' (verbatim: base shelf prospectus Jan 22 2026, Description of the Trust Units and Plan of Distribution; same in annual reports 2023-24, Note 7), so while the discount is -16% (0 premium days in Q3 2026) the trust can't raise money and the sprott_purchase card should be treated as dormant. Spot buying limited to 9.0M lb per calendar year while the prospectus is effective.",
   "status": "proposed (sprott.com terms not read yet)"
+ },
+ {
+  "for": "req-etf-mechanics",
+  "need": "Sprott Physical Uranium Trust buying history before the bot's daily log (2021 to Nov 2026)",
+  "source": "SPUT annual reports (year-end pounds held, ATM units and proceeds) and the base shelf prospectus 'Prior Sales' table (every unit issue by date and price, May 12 2025 - Jan 19 2026)",
+  "url": "https://sprott.com/media/hkfprbak/sput-q4-2024.pdf",
+  "cost": "free",
+  "how": "PDF (annual reports: https://api.sprott.com/media/6306/sput-q4-2022.pdf, https://api.sprott.com/media/zstfbyll/sput-q4-2023.pdf, https://sprott.com/media/hkfprbak/sput-q4-2024.pdf; prospectus: https://sprott.com/media/eg0onhs4/sput-prospectus-supplement.pdf)",
+  "terms_ok": null,
+  "plug_in": "One-time read, not a feed. Year totals: purchases 2021 (Jul 19-Dec 31) 22.4M lb (UxC) / US$990.5M; 2022 ~17.99M lb (41,280,707 -> 59,269,000 held) / US$911.9M; 2023 ~3.89M lb (-> 63,161,826) / US$232.5M; 2024 3,058,500 lb (-> 66,220,326) / US$276.5M; 2025 8,569,078 lb. ATM units: 88.3M (2021, US$997.6M), 73.9M (2022, US$930.9M), 18.4M (2023, US$268.3M), 14.1M (2024, US$310.6M). The prospectus Prior Sales table gives dated unit issues from May 2025, which the VM can turn into likely buying days (purchases follow raises). Dated buying days before that come only from news (calendar.json).",
+  "status": "proposed"
  }
 ]
