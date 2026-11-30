@@ -130,8 +130,8 @@ def value(state, cfg, days=30, today=None):
         r["n"] += 1
         r["usd"] = round(r["usd"] + pct / 100 * stake, 2)
     for c in state.get("calls", []):  # agents' up/down calls, scored when their days are up
-        if c.get("result") is None or c.get("date", "") < cut or c.get("move_pct") is None:
-            continue
+        if c.get("result") is None or c.get("date", "") < cut or c.get("move_pct") is None or c.get("bench"):
+            continue  # bench (shadow) calls are paper: they never count as a part's value
         mv = c.get("excess_pct") if c.get("excess_pct") is not None else c["move_pct"]  # vs the S&P when we have it
         add(part(c["role"], cfg), c["role"], mv if c["direction"] == "up" else -mv)
     for c in ((state.get("news_radar") or {}).get("calls") or []):  # material news calls, checked 3 sessions later vs the S&P

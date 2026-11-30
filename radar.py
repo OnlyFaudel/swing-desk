@@ -58,7 +58,7 @@ def _all_topics(r):
 # ---------------------------------------------------------------- 1. the live net: learned searches join the news config
 def merge(cfg, st):
     """The news config plus the searches the radar learned (trial and kept). Copies, never edits the global config."""
-    learned = [x for x in _all_topics(_r(st)) if x.get("status") != "retired"]
+    learned = [x for x in _all_topics(_r(st)) if x.get("status") not in ("retired", "bench")]
     if not learned:
         return cfg
     ns = dict(cfg.get("news_sources") or {})
@@ -166,12 +166,12 @@ def darwin(st, today, trial_days=21, stale_days=60):
     for x in _all_topics(_r(st)):
         age = (today - dt.date.fromisoformat(x["added"])).days
         if x.get("status") == "trial" and age >= trial_days:
-            x["status"] = "kept" if x.get("material", 0) >= 2 else "retired"
+            x["status"] = "kept" if x.get("material", 0) >= 2 else "bench"  # Nov 29: nothing gets deleted; the bench keeps it on paper
             x["decided"] = str(today); out.append(x)
         elif x.get("status") == "kept":
             last = dt.date.fromisoformat(x.get("last_material") or x["added"])
             if (today - last).days >= stale_days:
-                x["status"], x["decided"] = "retired", str(today); out.append(x)
+                x["status"], x["decided"] = "bench", str(today); out.append(x)
     return out
 
 
@@ -317,7 +317,7 @@ def learn(st, spot, out, today, tickers, max_live_per_stock=10):
         q = re.sub(r"\s+", " ", str(q)).strip()[:80]
         if len(q) < 6 or q.lower() in have or q.lower() in {n.lower() for n in NAMES.values()}:
             continue
-        live = [x for x in r["topics"].setdefault(tk[0], []) if x.get("status") != "retired"]
+        live = [x for x in r["topics"].setdefault(tk[0], []) if x.get("status") not in ("retired", "bench")]
         if len(live) >= max_live_per_stock:
             break
         r["topics"][tk[0]].append({"q": q, "keywords": kws, "tickers": tk, "status": "trial", "added": str(today), "hits": 0,
@@ -444,7 +444,7 @@ def handle(st, desk, s, today, tickers, watching, sessions_after=None, research_
 
 def _watching(st, tickers, cfg):
     r = _r(st)
-    return {t: ((cfg.get("_topics") or {}).get(t, []) + [x["q"] for x in r["topics"].get(t, []) if x.get("status") != "retired"])
+    return {t: ((cfg.get("_topics") or {}).get(t, []) + [x["q"] for x in r["topics"].get(t, []) if x.get("status") not in ("retired", "bench")])
             for t in tickers}
 
 
@@ -493,7 +493,7 @@ def daily(st, desk, data, today, tickers, cfg, sessions_after=None, research_que
         r["spots"][-1].setdefault("retried", str(today))  # the second look's own record is never looked at a third time
     del r["spots"][:-300]
     for x in decided:
-        lines.append(f"Search \"{x['q']}\" {'kept' if x['status'] == 'kept' else 'retired'} after {x.get('hits', 0)} headlines, "
+        lines.append(f"Search \"{x['q']}\" {'kept' if x['status'] == 'kept' else 'benched (it keeps running on paper)'} after {x.get('hits', 0)} headlines, "
                      f"{x.get('material', 0)} of them material.")
     return lines, backfill
 
@@ -574,7 +574,7 @@ def summary(st):
     """For the dashboard and the weekly post."""
     r = _r(st)
     tops = _all_topics(r)
-    return {"searches_learned": {k: sum(1 for x in tops if x.get("status") == k) for k in ("trial", "kept", "retired")},
+    return {"searches_learned": {k: sum(1 for x in tops if x.get("status") == k) for k in ("trial", "kept", "bench", "retired")},
             "searches": [{k: x.get(k) for k in ("q", "tickers", "status", "hits", "material", "added", "from")} for x in tops][-30:],
             "blind_spots": [{k: s.get(k) for k in ("date", "ticker", "tickers", "vs_spy_pct", "status", "cause", "explained_by", "added",
                                                    "session", "live_at", "lag_h")} for s in r["spots"]][-15:],
