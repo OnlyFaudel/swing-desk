@@ -244,6 +244,27 @@ def sync(st, today=None, cfg=None):
                     d["items"][i]["status"] = "shadow"
     except Exception as e:
         print("bench: agent candidates", e)
+    # 5b) rules that failed the long test and trade on paper only (the practice book, recent.py) and retired signals
+    try:
+        book = json.load(open(os.path.join(ROOT, "memory", "recent_book.json")))
+        for r in book.get("closed") or []:
+            i = add("strategy", f"practice rule {r['rule']}", "made money 2019-2026 but failed 2008-2018: paper only (recent.py)",
+                    {"rule": r["rule"], "where": "memory/recent_book.json"}, r.get("date"), d)
+            it = d["items"][i]
+            k = f"{r['t']}|{r['date']}"
+            if k not in it.setdefault("_seen", []):
+                it["_seen"] = (it["_seen"] + [k])[-500:]
+                record(i, r.get("vs_spy", r.get("ret")), r.get("exit_date") or r.get("date"), f"{r['t']} {r.get('ret', 0):+.1f}%", d)
+    except Exception as e:
+        print("bench: practice book", e)
+    try:
+        import signals
+        for name, sg in (signals.registry().get("signals") or {}).items():
+            if sg.get("status") == "retired":
+                add("signal", name, f"retired by its drift rule: {str(sg.get('retired_why') or sg.get('evidence') or '')[:150]}",
+                    {"signal": name, "where": "research/signals_registry.json"}, sg.get("retired_on") or today, d)
+    except Exception as e:
+        print("bench: signals", e)
     # 6) when the weather changes, re-check the bench ideas that did well in the new weather
     ch = conditions.regime_change(today)
     if ch and d.get("_last_regime") != json.dumps(ch[1], sort_keys=True):

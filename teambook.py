@@ -83,7 +83,7 @@ def pool_add(st, rec):
     side = "up" if rec["direction"] == "up" else "down"
     if any(x["role"] == rec["role"] for x in slot[side]):
         return
-    slot[side] = (slot[side] + [{k: rec.get(k) for k in ("role", "why", "days", "target_pct", "stop_pct", "time", "price") if rec.get(k) is not None}])[-8:]
+    slot[side] = (slot[side] + [{k: rec.get(k) for k in ("role", "why", "days", "target_pct", "stop_pct", "time", "price", "p", "vs") if rec.get(k) is not None}])[-8:]
 
 
 def pool_add_data(st, ticker, what, today=None):
@@ -95,15 +95,25 @@ def pool_add_data(st, ticker, what, today=None):
 
 
 def pool_view(st, today=None):
+    """Today's ideas, ranked. Each teammate's idea or doubt counts by its earned say (agents.weight: x0.25-x2 from its
+    graded probability calls; x1 until it has 10), so the agents with better records get more say (Nov 29, #3)."""
+    import agents
+    tr = st.get("track") or {}
+    w = lambda role: agents.weight(tr.get(role))
     p = pool(st, today)
     out = []
     for t, s in p["ideas"].items():
         if not (s["up"] or s["data"]):
             continue
-        out.append({"ticker": t, "brought_by": [f"{x['role']}: {str(x.get('why', ''))[:160]}" for x in s["up"]],
-                    "doubts": [f"{x['role']}: {str(x.get('why', ''))[:120]}" for x in s["down"]],
-                    "tested_patterns_firing": s["data"], "days_suggested": sorted({x.get("days") for x in s["up"] if x.get("days")})})
-    return sorted(out, key=lambda x: -(len(x["brought_by"]) + len(x["tested_patterns_firing"]) - 0.5 * len(x["doubts"])))
+        out.append({"ticker": t, "brought_by": [f"{x['role']} (say x{w(x['role']):.2f}"
+                                                + (f", {x['p']:.0%} sure" if x.get("p") else "") + f"): {str(x.get('why', ''))[:160]}" for x in s["up"]],
+                    "doubts": [f"{x['role']} (say x{w(x['role']):.2f}): {str(x.get('why', ''))[:120]}" for x in s["down"]],
+                    "tested_patterns_firing": s["data"], "days_suggested": sorted({x.get("days") for x in s["up"] if x.get("days")}),
+                    "_score": sum(w(x["role"]) for x in s["up"]) + len(s["data"]) - 0.5 * sum(w(x["role"]) for x in s["down"])})
+    out.sort(key=lambda x: -x["_score"])
+    for x in out:
+        x["weighted_support"] = round(x.pop("_score"), 2)
+    return out
 
 
 # ------------------------------------------------------------------ picks and the record
