@@ -17,6 +17,7 @@ memory/shared_owners.json    the latest quarter: top holders per name, overlap w
 memory/holders13f/<period>.json  each quarter's holdings per name (for adds and cuts between quarters)"""
 import csv
 import datetime as dt
+import time
 import io
 import json
 import os
@@ -230,6 +231,19 @@ def _load_json(p):
         return None
 
 
+def _lock(path, max_age=7200):
+    """One run at a time (a relaunch while the last run is still going just exits)."""
+    try:
+        if os.path.exists(path) and time.time() - os.path.getmtime(path) < max_age:
+            pid = int((open(path).read().strip() or "0"))
+            if pid and os.path.exists(f"/proc/{pid}"):
+                return False
+        open(path, "w").write(str(os.getpid()))
+    except Exception:
+        pass
+    return True
+
+
 SLIM = "slim"  # bigdata/sec13f/slim/<period>.json: older quarters, our names only (VM disk; never saved to GitHub)
 
 
@@ -238,6 +252,8 @@ def backfill(max_new=3, oldest_year=2016):
     manager's filing day, delete the zip (100 MB each). For grading the funds' adds and cuts (players.py)."""
     d = bigdata.path("sec13f", SLIM)
     os.makedirs(d, exist_ok=True)
+    if not _lock(os.path.join(d, ".lock")):
+        return ["another backfill is running"]
     idx_p = os.path.join(d, "_zips.json")
     idx = _load_json(idx_p) or {}
     zips = _list_zips()
@@ -246,8 +262,8 @@ def backfill(max_new=3, oldest_year=2016):
     for u in zips:
         name = u.rsplit("/", 1)[-1]
         y = re.findall(r"(20\d\d)", name)
-        if name in idx or (y and int(y[-1]) < oldest_year):
-            continue
+        if u in newest or name in idx or (y and int(y[-1]) < oldest_year):
+            continue  # the newest two are update()'s (memory/holders13f), and quarters() reads them from there
         if len(got) >= max_new or not bigdata.room(0.5):
             break
         local = bigdata.path("sec13f", name)
@@ -263,9 +279,12 @@ def backfill(max_new=3, oldest_year=2016):
                    "zip": name}, open(os.path.join(d, f"{q['period']}.json"), "w"), separators=(",", ":"))
         idx[name] = q["period"]
         json.dump(idx, open(idx_p, "w"), indent=0)
-        if u not in newest:
-            os.remove(local)
+        os.remove(local)
         got.append(q["period"])
+    try:
+        os.remove(os.path.join(d, ".lock"))
+    except Exception:
+        pass
     return got
 
 
