@@ -40,7 +40,7 @@ CANADA = {"CCJ": "CCO.TO", "NXE": "NXE.TO", "DNN": "DML.TO"}
 
 
 def one(t):
-    import yfinance as yf
+    import yfshim as yf
     tk = yf.Ticker(t)
     info = tk.info or {}
     officers = [{k: o.get(k) for k in ("name", "title", "age", "totalPay", "yearBorn")} for o in info.get("companyOfficers", [])]
@@ -132,7 +132,7 @@ def run(tickers):
 def _scorecards(tickers):
     """Are the bosses doing their job? Stock vs the rest of the group over 1 and 3 years, pay, and their own buying/selling."""
     try:
-        import yfinance as yf
+        import yfshim as yf
         px = yf.download(tickers, period="3y", auto_adjust=True, progress=False)["Close"]
     except Exception as e:
         print("scorecard prices", e); return

@@ -14,7 +14,7 @@ history, the owner gets an alert with the costs of a straddle and of a cheaper c
 import datetime as dt, json, os
 import numpy as np
 import pandas as pd
-import yfinance as yf
+import yfshim as yf
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 HIST_PATH = os.path.join(ROOT, "research", "event_history.json")

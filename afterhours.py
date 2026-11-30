@@ -12,7 +12,7 @@ MIN_MOVE, BIG_MOVE = 3.0, 5.0
 
 
 def _fetch(tickers):
-    import yfinance as yf
+    import yfshim as yf
     raw = yf.download(sorted(set(tickers)), period="1d", interval="5m", prepost=True, progress=False, auto_adjust=False)
     out = {}
     if raw is None or raw.empty:

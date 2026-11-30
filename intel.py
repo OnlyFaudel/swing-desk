@@ -17,7 +17,7 @@ Every function fails soft (returns {"error": ...}) so one broken source never st
 import datetime as dt, json, math, re, time, urllib.request
 import numpy as np
 import pandas as pd
-import yfinance as yf
+import yfshim as yf
 
 import contact
 UA = {"User-Agent": contact.ua()}

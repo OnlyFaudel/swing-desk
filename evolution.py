@@ -58,6 +58,10 @@ def report(st, today=None):
     if fs.get("last_28d"):
         lines.append("Failures (4 weeks): " + ", ".join(f"{v} {failures.KINDS.get(k, k)}" for k, v in fs["last_28d"].items())
                      + (". Biggest cluster: " + fs["top_clusters"][0]["what"] if fs.get("top_clusters") else "") + ".")
+    sb = st.get("sidebyside") or {}
+    if sb:
+        lines.append(f"Off Yahoo: data comes from {sb.get('mode', 'compare')}; clean side-by-side days in a row: {sb.get('streak', 0)} of 5"
+                     + (f" (last: {'; '.join(sb.get('why', [])[:2])})" if sb.get("why") else "") + ".")
     use = _load("research/hunt/usage.json", {})
     mins = 0
     for day, v in use.items():

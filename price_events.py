@@ -10,7 +10,7 @@ PATH = os.path.join(ROOT, "memory", "price_events.json")
 
 
 def build(tickers, start="2006-01-01"):
-    import yfinance as yf
+    import yfshim as yf
     px = yf.download(list(tickers) + ["SPY"], start=start, auto_adjust=True, progress=False)
     C, O, V = px["Close"], px["Open"], px["Volume"]
     R = C.pct_change()
@@ -54,7 +54,7 @@ MACRO = {"NG=F": ("natural gas", 0.05), "CL=F": ("oil", 0.04), "DX-Y.NYB": ("the
 def _macro(tickers, start):
     """The economy's big daily moves, attached to every stock (so the engine can see which group they help or hurt) and
     to the basket: gas sets power prices (CEG/VST/TLN), rates hit builders and miners raising money, the dollar and oil move commodities."""
-    import yfinance as yf
+    import yfshim as yf
     px = yf.download(list(MACRO), start=start, auto_adjust=True, progress=False)["Close"]
     out = []
     for sym, (name, thr) in MACRO.items():
