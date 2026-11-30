@@ -1,1 +1,62 @@
-[]
+[
+ {
+  "for": "inbox_test-d897816185",
+  "need": "ERCOT market notices (large loads, data-center RFI, 16 TAC 25.58, emergencies) - missed 3 relevant notices Nov 17-20",
+  "source": "ERCOT market notices archive (public)",
+  "url": "https://www.ercot.com/services/comm/mkt_notices/archives",
+  "cost": "free",
+  "how": "page",
+  "terms_ok": true,
+  "plug_in": "VM fetches the archive page hourly; each row has a date, a notice ID (e.g. M-A111726-01) and a subject; each notice is at https://www.ercot.com/services/comm/mkt_notices/<ID>. Keep rows whose subject matches large load|data center|RFI|25.58|SB ?6|emergency|EEA|load shed|conservation|batch, route them to VST (context TLN/CEG), and save every row to the vault. Note: ERCOT retired its Emergency Alerts email list on Nov 12 (M-B111226-01); alerts now go via TXANS/Regroup.",
+  "status": "proposed",
+  "found_at": "2026-11-29 19:35"
+ },
+ {
+  "for": "inbox_test-d897816185",
+  "need": "DOE Federal Power Act 202(c) emergency orders keeping PJM/Mid-Atlantic and Midwest plants running (missed Nov 19 and Nov 21)",
+  "source": "energy.gov articles and 202(c) order documents",
+  "url": "https://www.energy.gov/articles/energy-secretary-acts-protect-mid-atlantic-grid",
+  "cost": "free",
+  "how": "page / Google News search",
+  "terms_ok": true,
+  "plug_in": "Add a Google News search feed like the existing ones for site:energy.gov (\"202(c)\" OR \"Energy Secretary\" OR \"emergency order\") (grid OR generation OR PJM OR MISO OR ERCOT), when:2d, routed to CEG/TLN/VST. Example order pages: https://www.energy.gov/node/4859919 (Order No. 202-26-40, PJM). The VM can also read energy.gov's own listing if it finds one.",
+  "status": "proposed",
+  "found_at": "2026-11-29 19:35"
+ },
+ {
+  "for": "inbox_test-d897816185",
+  "need": "State nuclear policy and Texas large-load projects our searches don't match: NY advanced nuclear master plan (we were ~5 days late), PUCT Project 59999 standard large-load interconnection agreement (missed), Fermi America / Project Matador (missed even though the Texas Tribune feed is on)",
+  "source": "Google News search (same mechanism as config news_sources); originals at nyserda.ny.gov, governor.ny.gov, texastribune.org, puc.texas.gov",
+  "url": "https://www.nyserda.ny.gov/advanced-nuclear-mp",
+  "cost": "free",
+  "how": "RSS (Google News search)",
+  "terms_ok": true,
+  "plug_in": "Add search terms (when:2d): (Hochul OR NYSERDA OR \"New York Power Authority\") nuclear -> CEG; (\"Fermi America\" OR \"Project Matador\") -> CCJ, VST context; (\"Project 59999\" OR \"large load interconnection agreement\" OR \"PUCT\" \"large load\") -> VST; (Senate OR House) permitting nuclear -> all. Also add 'fermi america' and 'matador' to the VST/CCJ keyword routing so the Texas Tribune feed's items are kept.",
+  "status": "proposed",
+  "found_at": "2026-11-29 19:35"
+ },
+ {
+  "for": "inbox_test-d897816185",
+  "need": "Push alerts on FERC docket filings (RM26-4 large-load interconnection, EL25-49 PJM co-location, the PJM annual interconnection proposal once filed)",
+  "source": "FERC eSubscription",
+  "url": "https://ferc.gov/esubscription",
+  "cost": "free (no fee mentioned; needs a FERC Online eRegister account)",
+  "how": "email list",
+  "terms_ok": true,
+  "plug_in": "Email only, so this needs a bot inbox; it is on the conditional sign-up list in inbox_test.md. Nothing relevant happened in these dockets Nov 9-29, so it is not urgent.",
+  "status": "proposed",
+  "found_at": "2026-11-29 19:35"
+ },
+ {
+  "for": "inbox_test-d897816185",
+  "need": "Curated daily energy brief that caught 2 of our 8 misses/lates (Fermi/Matador, Senate permitting vote)",
+  "source": "Heatmap AM newsletter",
+  "url": "https://heatmap.news/am",
+  "cost": "free",
+  "how": "email list (issues also posted as pages)",
+  "terms_ok": true,
+  "plug_in": "Email only for reliable delivery; the archive listing refused our automated fetch. Conditional sign-up if the 2-week re-test still shows it ahead of our feeds.",
+  "status": "proposed",
+  "found_at": "2026-11-29 19:35"
+ }
+]

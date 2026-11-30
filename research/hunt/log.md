@@ -1,3 +1,15 @@
 # Playbook & Data Hunter log
 
 One entry per run, newest at the bottom: time, item id and kind, what was found (with sources), verdict, what is still open.
+
+## 2026-11-29 19:36 ET: inbox_test-d897816185 (inbox_test, priority 5)
+
+- First Hunter run. Picked the inbox test because it was the highest-priority open item. The four "unanswered" spot moves and the radar question are still open.
+- Record available: `data/vault` doesn't exist yet. `memory/intel/items.json` starts Nov 17 and `news_feed` covers Nov 25-30, and both keep publication times, not the time we saw each item. So the test window is Nov 17-29, and the Oct 30 - Nov 6 radar spots couldn't be tested against it.
+- Read the online archives of Heatmap AM, Megawatt News, Canary Media (Nov 2026 issues blocked), Axios Generate (no Nov issues found), NEI (undated), DOE-NE, FERC (Nov 19 meeting summary), ERCOT market notices, PUCT (pages wouldn't load) and the IR press-release lists of 12 companies.
+- Result: company news has no gap; all 7 releases reached us the same morning through the wires, SEC and Yahoo. Regulators, grid operators and state policy have a real gap: 6 missed (ERCOT Large Load portal on Nov 17, ERCOT data-center RFI release and 16 TAC 25.58 on Nov 20, DOE 202(c) Mid-Atlantic orders on Nov 19/21, PUCT Project 59999 standard large-load agreement, Fermi America/Matador) and 2 late (NY advanced nuclear master plan, ~5 days; Senate permitting vote, ~4 days). On the PJM large-load proposal we were 3 days ahead of Heatmap.
+- VERDICT: not worth it yet. The gaps sit on public pages the VM can poll; 5 data requests are in sources.json (ERCOT notices archive, energy.gov 202(c), new Google News terms for NY/Fermi/PUCT/permitting, FERC eSubscription and Heatmap AM as email-only options). Full table: research/hunt/inbox_test.md.
+- Sources: https://www.ercot.com/services/comm/mkt_notices/archives, https://ferc.gov/news-events/news/summaries-november-2026-commission-meeting, https://www.energy.gov/articles/energy-secretary-acts-protect-mid-atlantic-grid, https://www.wamc.org/2026-11-18/at-a-summit-in-rochester-hochul-announces-the-release-of-a-nuclear-power-plan-for-new-york, https://www.texastribune.org/2026/11/20/texas-tech-cody-campbell-board-fermi-data-center-matador/, https://heatmap.news/am/canada-smr, https://buttondown.com/megawatt-news/archive/, https://www.troutmanenergyreport.com/2026/11/puct-staff-proposes-a-standard-large-load-interconnection-agreement-what-data-center-developers-utilities-and-investors-need-to-know/
+- Still open: re-test in about 2 weeks (around Dec 13) using the vault's `seen` times. That run should also read Canary Media's Nov issues if they become reachable.
+- Note for future runs: canarymedia.com and heatmap.news/am refused automated fetches (approval prompts). Skip them and use per-issue pages found by search.
+- Side note: at 19:05 `intel_health` showed about 50 Google-News-based local intel places as null/failed, and news.google.com had a recent HTTP 429. The 19:15 feed-verify check-in owns this.

@@ -72,4 +72,12 @@ def _season():
 
 
 def context(st=None):
-    return {"how_it_works": PRIMER, "plants_now": snapshot(st)}
+    out = {"how_it_works": PRIMER, "plants_now": snapshot(st)}
+    try:  # the grid right now (EIA's public hourly data, once the free key is in)
+        import keyed
+        g = keyed.grid_context()
+        if g:
+            out["grid_now"] = g
+    except Exception:
+        pass
+    return out

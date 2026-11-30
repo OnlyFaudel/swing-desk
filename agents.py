@@ -117,6 +117,27 @@ HOUSE = ("You work on a small, long-only paper trading desk ($1,000-scale accoun
          "so the desk remembers it for months. Reply with JSON only, no prose outside JSON.")
 
 
+def weight(t, min_n=10):
+    """An agent's say in team decisions from its probability score: x1 until 10 graded calls, then x0.25-x2."""
+    n = (t or {}).get("brier_n", 0)
+    if n < min_n:
+        return 1.0
+    skill = 1 - (t["brier_sum"] / n) / 0.25  # 0 = coin flip, +1 = perfect, negative = worse than saying 50%
+    return round(max(0.25, min(2.0, 1 + 2 * skill)), 2)
+
+
+def record_line(t):
+    """'right 7 of 12 (2 lucky); probability score +0.08 over 10 graded, say x1.16' for prompts and posts."""
+    t = t or {}
+    s = f"right {t.get('right', 0)} of {t.get('calls', 0)} calls"
+    if t.get("lucky"):
+        s += f" ({t['lucky']} right only because the group moved)"
+    if t.get("brier_n"):
+        sk = 1 - (t["brier_sum"] / t["brier_n"]) / 0.25
+        s += f"; probability score {sk:+.2f} over {t['brier_n']} graded, say x{weight(t):.2f}"
+    return s
+
+
 class Budget(Exception):
     pass
 
@@ -186,6 +207,13 @@ class Desk:
 
     def ask(self, role, tier, system, payload, web_search=0, max_tokens=900, to=None, post=True):
         system = f"{system} {ROLE_CRAFT.get(role, '')} {TEAM_LINE}".strip()
+        try:  # a rewritten version of this agent that beat the old one on the bench (bench.py) adds its instructions here
+            import bench
+            ov = bench.live_override(role)
+            if ov:
+                system += f" UPDATED INSTRUCTIONS ({ov[1]}, earned on the bench): {ov[0]}"
+        except Exception as e:
+            print("agent override", e)
         notes = [n for n in self.state.get("boss_notes", []) if n.get("date", "") >= str(dt.date.today() - dt.timedelta(days=7))]
         if notes and isinstance(payload, dict):
             payload = {**payload, "owner_standing_instructions": [n["note"] for n in notes][-5:]}
@@ -194,7 +222,12 @@ class Desk:
         system += (' Always also add "why": 1-2 plain sentences on the reasoning behind your message (what you checked and '
                    'what decided it). It is shown to the owner as your notes.')
         system += (' If you have a real view on where one of our stocks goes next, add "call": {"ticker":"CCJ","direction":"up|down",'
-                   '"days":1-10} (an up call may add "target_pct" 3-25 and "stop_pct" 3-15). An up call is an idea for the team '
+                   '"days":1-10,"p":0.5-0.95,"vs":"group|spy|abs"} (an up call may add "target_pct" 3-25 and "stop_pct" 3-15). '
+                   '"p" is your honest chance that it happens, as a number: "p":0.7,"vs":"group" means a 70% chance CCJ does better '
+                   'than its group (miners, fuel and tech, or power) over those sessions; "spy" = better (up call) or worse (down call) '
+                   'than the S&P 500; "abs" = simply up or down. Every call is graded when its time is up (probability score: '
+                   'a 90% call that misses costs far more than a 60% one), and agents with better scores get more say in the team\'s '
+                   'decisions, so say 0.55 when it is close to a coin flip. An up call is an idea for the team '
                    'book and a down call is a doubt: once a day the whole team weighs today\'s ideas together and picks the best, '
                    'and the team\'s picks are scored against the S&P 500 (see team_book). Skip the call if unsure. '
                    'Calibrate: across 2008-2026 about half of all 5-day windows in our stocks rose and half fell, and after a 10%+ '
@@ -202,14 +235,15 @@ class Desk:
                    'only worth making when you have SPECIFIC evidence that beats a coin flip; in late Nov 2026 the team\'s calls were '
                    '90% "down" and mostly wrong, so do not default to bearish.')
         if role in ("pm", "risk", "review", "strategist", "auditor") and isinstance(payload, dict):
-            tr = {k: v for k, v in (self.state.get("track") or {}).items() if v.get("calls", 0) >= 3}
+            tr = {k: v for k, v in (self.state.get("track") or {}).items() if v.get("calls", 0) >= 3 and "@" not in k}
             if tr:
-                payload = {**payload, "teammates_track_record": {k: f"right {v['right']} of {v['calls']} calls" for k, v in tr.items()},
-                           "how_to_use_track_record": "Lean on teammates whose calls have been right; question the ones who've been wrong."}
+                payload = {**payload, "teammates_track_record": {k: record_line(v) for k, v in tr.items()},
+                           "how_to_use_track_record": "Each teammate's say (x0.25-x2) comes from its probability score on graded calls "
+                           "(10+ needed; x1 until then). Weigh their views by it; question the ones whose calls keep missing. A call "
+                           "that was right only because the whole group moved counts as luck, not skill."}
         own = (self.state.get("track") or {}).get(role) or {}
         if own.get("calls", 0) >= 3 and isinstance(payload, dict):  # every agent sees its OWN scorecard, so it can recalibrate
-            payload = {**payload, "your_prediction_record": f"right {own['right']} of {own['calls']} scored calls; latest: "
-                       + "; ".join(own.get("last", [])[-4:])}
+            payload = {**payload, "your_prediction_record": record_line(own) + "; latest: " + "; ".join(own.get("last", [])[-4:])}
         pb = (self.state.get("pattern_book") or {}).get("view")
         if pb and isinstance(payload, dict) and role in ("pm", "risk", "strategist", "researcher", "level", "technical", "macro", "review"):
             payload = {**payload, "tested_patterns_we_trust": pb[:8],
@@ -369,6 +403,14 @@ class Desk:
                     rec = {"role": role, "ticker": t, "direction": c["direction"].lower(), "days": max(1, min(10, int(c.get("days") or 5))),
                            "date": day, "price": px, "result": None, "why": str(out.get("why") or out.get("say") or "")[:200],
                            "spy": lp.get("SPY"), "bk": teambook.basket_prices(lp), "time": dt.datetime.now().strftime("%H:%M")}
+                    try:
+                        pv = float(c.get("p")) if c.get("p") is not None else None
+                        if pv is not None:
+                            pv = pv / 100 if pv > 1 else pv
+                            rec["p"] = round(max(0.5, min(0.99, pv)), 2)
+                    except (TypeError, ValueError):
+                        pass
+                    rec["vs"] = str(c.get("vs") or "abs").lower() if str(c.get("vs") or "abs").lower() in ("group", "spy", "abs") else "abs"
                     for k, lo, hi in (("target_pct", 3, 25), ("stop_pct", 3, 15)):
                         try:
                             if c.get(k) is not None:
@@ -380,6 +422,10 @@ class Desk:
                     teambook.pool_add(self.state, rec)  # every call joins today's team pool: up = an idea, down = a doubt
         except Exception as e:
             print("call record", e)
+        try:
+            self._shadow(role, kw, out)
+        except Exception as e:
+            print("bench shadow", e)
         if post:
             feed.post_agent(role, out, to)
         if out.get("watch"):
@@ -389,6 +435,49 @@ class Desk:
             except Exception:
                 pass
         return out
+
+    def _shadow(self, role, kw, live_out):
+        """A rewritten agent on the bench answers the same question beside the live one, a few times a day, on paper: its
+        calls are graded like everyone's (role "scout@scout-v2") but never reach the team. It takes over only by beating
+        the live version's probability score on the same new calls (bench.agent_versions)."""
+        if "@" in role or MOCK:
+            return
+        import bench
+        cands = bench.shadow_candidates(role)
+        if not cands:
+            return
+        quota = (self.cfg.get("bench") or {}).get("shadow_calls_per_day", 4)
+        day = str(dt.date.today())
+        used = self.state.setdefault("bench_shadow_used", {})
+        if used.get("day") != day:
+            used.clear(); used["day"] = day
+        for it in cands[:2]:
+            ver = it["spec"]["version"]
+            if used.get(ver, 0) >= quota:
+                continue
+            used[ver] = used.get(ver, 0) + 1
+            self._check_budget(role)
+            k2 = {**kw, "system": kw["system"] + f" UPDATED INSTRUCTIONS ({ver}, on trial): {it['spec']['text']}"}
+            k2.pop("tools", None)
+            resp = self._create(**k2)
+            self._charge(role, kw["model"], resp.usage, 0)
+            o = parse_json("".join(b.text for b in resp.content if getattr(b, "type", "") == "text"))
+            c = o.get("call")
+            if isinstance(c, dict) and str(c.get("direction", "")).lower() in ("up", "down"):
+                t = str(c.get("ticker", "")).upper()
+                lp = self.state.get("last_prices") or {}
+                if lp.get(t):
+                    import teambook
+                    rec = {"role": f"{role}@{ver}", "ticker": t, "direction": c["direction"].lower(),
+                           "days": max(1, min(10, int(c.get("days") or 5))), "date": day, "price": lp[t], "result": None,
+                           "why": str(o.get("why") or "")[:200], "spy": lp.get("SPY"), "bk": teambook.basket_prices(lp),
+                           "time": dt.datetime.now().strftime("%H:%M"), "bench": True,
+                           "vs": str(c.get("vs") or "abs").lower() if str(c.get("vs") or "abs").lower() in ("group", "spy", "abs") else "abs"}
+                    try:
+                        pv = float(c.get("p")); pv = pv / 100 if pv > 1 else pv; rec["p"] = round(max(0.5, min(0.99, pv)), 2)
+                    except (TypeError, ValueError):
+                        pass
+                    self.state.setdefault("calls", []).append(rec)
 
     def record(self, entry):
         entry["time"] = dt.datetime.now().strftime("%Y-%m-%d %H:%M")
@@ -414,14 +503,15 @@ class Desk:
                         lines, max_tokens=1800).get("items", [])
 
     # ---------------- 2 investigator
-    def investigator(self, t, material, recent, chart):
+    def investigator(self, t, material, recent, chart, card=None, ripple=None):
         return self.ask("investigator", "smart",
                         f"Investigator for {t}. Decide if this news gives an edge now: is it new or already priced in "
                         "(compare the price move since publication), will it matter for days/weeks, good or bad? Use web "
                         "search only to confirm facts or find the primary source. "
                         '{"summary":"2 sentences","novelty":"new|partly|priced_in","direction":"up|down|neutral",'
                         '"durability":"one_day|days|weeks","confidence":0,"key_risk":"","trade_idea":"buy|avoid|exit|none"}',
-                        {"material_news": material, "other_recent_headlines": recent[:12], "chart": chart},
+                        {"material_news": material, "other_recent_headlines": recent[:12], "chart": chart,
+                         **({"playbook_card": card} if card else {}), **({"sector_ripple": ripple} if ripple else {})},
                         web_search=self.cfg["news_analyst_web_searches"])
 
     # ---------------- 3 filings
