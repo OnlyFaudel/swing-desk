@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-20",
+ "updated": "2026-11-30",
  "note": "Every rule variant ever backtested counts as a trial. Add to it whenever research tests something new.",
  "strategies": {
   "patient_levels": {
@@ -42,9 +42,9 @@
    "source": "research/lineup_sim (inline, bars_wide.pkl)"
   },
   "safety_nets": {
-   "trials": 29,
-   "verdict": "2026-11-20: on the nuclear basket's worst 10% of days (avg -4.7%), only VIX futures (+5.1%, but -46%/yr when held), inverse Nasdaq (+1.7%, -14.6%/yr) and inverse S&P (+1.3%, -11.8%/yr) rose; dollar/Treasuries ~0; gold, utilities, energy, defense, gas, coal, bitcoin all FELL. Basket-level switches (cash or 50% inverse when sector falling) did not reduce the worst drop (-50% to -55%) and cut returns. Trade-level stops + no buys in a falling sector remain the working safety net (-46% -> -14% in the trade backtest).",
-   "source": "research/hedge_tail_study.csv + inline test"
+   "trials": 139,
+   "verdict": "2026-11-30 17:20 chat: round 86: 104 funds screened for rising when uranium falls (correlation, worst days, worst weeks, crashes, blends), plus 2 trend-following and 4 trend-gate variants -> no fund rises on uranium's worst days and pays to hold; VIX futures, inverse S&P/Nasdaq rise but lose 12-46%/yr held; trend funds near-zero correlation but only since 2019-20; cash did as well as any hedge (Yahoo data 2008-2026)",
+   "source": "chat Nov 30"
   },
   "reactor_outages": {
    "trials": 32,
@@ -195,8 +195,9 @@
    "verdict": "2026-11-23 (62 Fed decisions 2019-2026, our 10 stocks equal weight): decision day +0.64% vs +0.14% normal (halves +0.73/+0.56, up 58%), 3 days before -0.07% vs +0.41% (halves disagree), 3 days after +0.48% vs +0.41%. The Fed-day edge is within noise (t about 1.3). Added Fed days to the catalyst calendar as context; no rule. CPI days not tested (release dates not reachable from the research machine)."
   },
   "insider_buys": {
-   "trials": 2,
-   "verdict": "2026-11-23 (yfinance insider records Nov 2024-Nov 2026, 63 nuclear + related stocks): only 106 open-market insider buys, 63 separate events; they beat the S&P by +2.0% after 1 month (median +0.6%) and +6.0% after 3 months but only 54% of the time. Clusters of 2+ insiders: 4 events. Our 14 nuclear names had 11 open-market buys in 2 years: executives here mostly sell. Too few to test; the insider watch keeps flagging buys."
+   "trials": 56,
+   "verdict": "2026-11-30 19:50 creator: round 99: Cohen-Malloy-Pomorski routine vs opportunistic insiders (9 signal sets: opportunistic/routine/unclassified buys and sells, clusters, $250k+ sells; 10/20/60 sessions; vs SPY and vs core peers; eras 2016-20 / 2021-26; official 15-min-bar closes, 13 core names) -> rejected: opportunistic buys +5.4% 20d in 2016-20 (VST only) but -1.9% in 2021-26; opportunistic sells followed by gains; routine-sell effect is one BWXT exec; 92% of core-name trades unclassifiable",
+   "source": "creator thread 1"
   },
   "gap_bank_panic": {
    "trials": 12,
@@ -694,6 +695,15 @@
   "ops_2026_11_25_stuck_save": {
    "trials": 0,
    "verdict": "2026-11-25 10:00. Root cause of the 04:42-09:38 silence: the VM's hourly save ran 'git pull --rebase' which stopped halfway (rebase-merge left behind), so every later pull and push failed ('[rejected]'), the page froze and no new code arrived; the bot itself kept running. Owner reset the VM 09:17 and cleared it by hand 09:38 (rebase --abort, reset to origin, kept the VM's state.json). Fix: the save now clears any half-finished rebase first and, if the rebase pull fails, aborts and merges with the VM's own files winning (-X ours); tested on a throwaway repo with a stuck rebase: cleared and pushed with the VM's state.json. Plus the 90-minute hang guard (07:08)."
+  },
+  "puts_on_expected_drops": {
+   "trials": 4,
+   "verdict": "forward paper book from 2026-11-30: puts on our stocks or URA when the playbook and the team expect a drop; 4 variants (ATM or 5% below, 5 or 10 days); Alpaca's free quotes, worse of quote and real trades counts",
+   "source": "putbook.py"
   }
- }
+ },
+ "inbox_applied": [
+  "chat-2026-11-30-round86",
+  "creator-2026-12-01-round99"
+ ]
 }
