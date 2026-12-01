@@ -42,7 +42,7 @@ def _get(url, headers, data=None, timeout=25):
         return 0, f"{type(e).__name__}: {e}"
 
 
-def _clean(text, n=160):
+def _clean(text, n=400):
     import secrets_guard
     return secrets_guard.scrub(str(text or ""))[:n]
 
@@ -149,14 +149,27 @@ def ercot():
         {"operatingDayFrom": str(day), "operatingDayTo": str(day), "size": 50})
     s2, t2 = _get(url, {"User-Agent": UA_PLAIN, "Ocp-Apim-Subscription-Key": os.environ["ERCOT_SUBSCRIPTION_KEY"],
                         "Authorization": f"Bearer {tok}", "Accept": "application/json"})
-    n = None
+    n, diag = None, {}
     try:
-        n = len(json.loads(t2).get("data") or [])
+        d2 = json.loads(t2)
+        n = len(d2.get("data") or [])
+        diag = {"keys": sorted(d2)[:8], "meta": {k: v for k, v in (d2.get("_meta") or {}).items() if isinstance(v, (int, str))}}
     except Exception:
         pass
+    if s2 == 200 and not n:  # no rows for the date filter: the newest rows without it (Dec 1: the filter came back empty)
+        s3, t3 = _get("https://api.ercot.com/api/public-reports/np6-345-cd/act_sys_load_by_wzn?" + urllib.parse.urlencode(
+            {"size": 5, "sort": "operatingDay", "dir": "desc"}), {"User-Agent": UA_PLAIN, "Accept": "application/json",
+                                                                  "Ocp-Apim-Subscription-Key": os.environ["ERCOT_SUBSCRIPTION_KEY"], "Authorization": f"Bearer {tok}"})
+        try:
+            d3 = json.loads(t3)
+            diag["unfiltered"] = {"status": s3, "rows": len(d3.get("data") or []), "first": (d3.get("data") or [None])[0],
+                                  "fields": [f.get("name") for f in (d3.get("fields") or [])][:6]}
+        except Exception:
+            diag["unfiltered"] = {"status": s3}
     why = ("" if s2 == 200 and n else "ERCOT refused the subscription key" if s2 in (401, 403) else
-           "ERCOT answered but sent no rows" if s2 == 200 else "ERCOT says slow down" if s2 == 429 else f"ERCOT answered {s2}: {t2[:100]}")
-    data = _res(s2 == 200 and bool(n), "yesterday's actual load by weather zone (ERCOT public API)", s2, n, why)
+           f"ERCOT answered but sent no rows for {day} ({json.dumps(diag)[:300]})" if s2 == 200 else
+           "ERCOT says slow down" if s2 == 429 else f"ERCOT answered {s2}: {t2[:100]}")
+    data = _res(s2 == 200 and bool(n), "yesterday's actual load by weather zone (ERCOT public API)", s2, n, why, diag=diag)
     return {"ERCOT_USERNAME": login, "ERCOT_PASSWORD": login, "ERCOT_SUBSCRIPTION_KEY": data}
 
 
