@@ -84,7 +84,7 @@ def eia_alert(st):
 
 def missing():
     names = {"EIA": ["EIA_API_KEY"], "ERCOT": ["ERCOT_USERNAME", "ERCOT_PASSWORD", "ERCOT_SUBSCRIPTION_KEY"],
-             "CourtListener": ["COURTLISTENER_TOKEN"], "PJM": ["PJM_API_KEY"]}
+             "CourtListener": ["COURTLISTENER_TOKEN"], "PJM": ["PJM_API_KEY"], "Tiingo (prices before 2016)": ["TIINGO_API_KEY"]}
     return {k: [v for v in vs if not os.environ.get(v)] for k, vs in names.items() if any(not os.environ.get(v) for v in vs)}
 
 
