@@ -1281,23 +1281,59 @@
   },
   {
    "topic": "Index-fund flow days in December 2026: Russell reconstitution Dec 11, S&P/FTSE quarterly rebalance and quad witching Dec 18",
-   "answer": "Russell US indexes (now reconstituted twice a year; this is the first December one): rank day Oct 30, preliminary lists Nov 13 with updates Nov 20, Nov 27 and Dec 4, lock-down from Mon Nov 30, changes implemented at the close of Fri Dec 11 (NYSE closing auction / Nasdaq closing cross), new indexes from the open Mon Dec 14. Russell 1000/2000 breakpoint ~$5.8B; banding keeps members inside $2.5B-$9.8B where they are, so a Russell 1000 member moves down only below ~$2.5B and a Russell 2000 member moves up only above ~$9.8B. Russell 2000: 121-125 adds, 75-100 deletes; the June 2026 recon traded a record $553.9B at the close. None of our names is named in FTSE Russell's press material (the full lists are on its website; not read here). Our own rank-day estimates (Yahoo share counts x Oct 30 close, approximate): UUUU $2.0B, LEU $2.1B, SMR $2.3B (all under the $2.5B band: if any sat in the Russell 1000 it would drop to the Russell 2000, which usually means net index buying at the Dec 11 close), UEC $3.8B, OKLO $4.9B (inside the band: stay put), BWXT $12.0B, TLN $14.9B, NRG $20.2B (Russell 1000); LTBR $0.20B, ASPI $0.31B, URG $0.34B (Russell 2000 range, above the $144M floor). Then Fri Dec 18 close: quarterly options/futures expiration plus S&P 500/400/600 rebalance and FTSE Global Equity quarterly changes, all effective before the open Mon Dec 21 (S&P membership changes are usually announced the first Friday evening, i.e. ~Dec 4; not yet confirmed). Expect heavy closing volume and odd closing prints on Dec 11 and Dec 18 in our small names: closing-price signals (sharp drop, panic) on those two days can be flow-distorted. Earlier desk test: quad-witching days themselves showed no edge (rejected fact), so treat these as volume/execution days, not trade signals.",
-   "source": "LSEG/FTSE Russell press releases Sep 1 and Nov 13 2026 and insight Nov 25 2026 (lseg.com); FTSE Russell notice 'December 2026 Quarterly Changes' (Nov 13 2026); S&P DJI sector-index methodology note Nov 17 2026 (effective Dec 21); yfinance prices and share counts",
-   "verdict": "Dec 11 (Russell) and Dec 18 (S&P/FTSE rebalance + quad witching) are index-flow closes: expect distorted closing prices in our small names and check any signal fired on those closes twice; whether UUUU, LEU or SMR change Russell index is still unconfirmed.",
+   "answer": "Russell US indexes (now reconstituted twice a year; this is the first December one): rank day Oct 30, preliminary lists Nov 13 with updates Nov 20, Nov 27 and Dec 4, lock-down from Mon Nov 30, changes implemented at the close of Fri Dec 11 (NYSE closing auction / Nasdaq closing cross), new indexes from the open Mon Dec 14. Russell 1000/2000 breakpoint ~$5.8B; banding keeps members inside $2.5B-$9.8B where they are, so a Russell 1000 member moves down only below ~$2.5B and a Russell 2000 member moves up only above ~$9.8B. Russell 2000: 121-125 adds, 75-100 deletes; the June 2026 recon traded a record $553.9B at the close. Preliminary lists read Dec 1 (FTSE Russell ru3000-additions/deletions-20261113.pdf and the Nov 13 'Summary of preliminary changes'): of our list only URG (Ur-Energy) is touched - DELETED from the Russell 3000 (to the Microcap), after being added in June 2026; Uranium Royalty (UROY) is ADDED; also added Deep Fission (FISN) and Terrestrial Energy (IMSR), deleted enCore Energy (EU). CCJ NXE UEC DNN UUUU LEU BWXT CEG VST TLN OKLO SMR NNE LTBR ASPI NRG XE NUCL NWCL FRMI are on neither list. The summary says 10 companies move from the Russell 1000 to the Russell 2000 but names only 5 (Almonty, Fervo Energy, Euronet, MSG Rangers, Olin); the other 5 are unnamed, so whether UUUU/LEU/SMR move is still unconfirmed (the Nov 20/27 and Dec 4 updates were not read). URG closed $0.524 on Nov 30: -38.5% since the Oct 30 rank day (-35.5% vs SPY), -14.6% since the Nov 13 list, so the forced index selling into Dec 11 has company. Our own rank-day estimates (Yahoo share counts x Oct 30 close, approximate): UUUU $2.0B, LEU $2.1B, SMR $2.3B (all under the $2.5B band: if any sat in the Russell 1000 it would drop to the Russell 2000, which usually means net index buying at the Dec 11 close), UEC $3.8B, OKLO $4.9B (inside the band: stay put), BWXT $12.0B, TLN $14.9B, NRG $20.2B (Russell 1000); LTBR $0.20B, ASPI $0.31B, URG $0.34B (Russell 2000 range, above the $144M floor). Then Fri Dec 18 close: quarterly options/futures expiration plus S&P 500/400/600 rebalance and FTSE Global Equity quarterly changes, all effective before the open Mon Dec 21 (S&P membership changes are usually announced the first Friday evening, i.e. ~Dec 4; not yet confirmed). Expect heavy closing volume and odd closing prints on Dec 11 and Dec 18 in our small names: closing-price signals (sharp drop, panic) on those two days can be flow-distorted. Earlier desk test: quad-witching days themselves showed no edge (rejected fact), so treat these as volume/execution days, not trade signals. TESTED Dec 1 (round 108, official data, 11 June recons 2016-26 and 43 quad-witching days vs 494 ordinary Fridays): see the rejected fact 'Should a close-based signal fired on an index-flow close ... be discounted or delayed?'. In short: the last 15 minutes swing more (0.77% / 0.69% vs 0.46% vs SPY), about half of a recon-day last-15-minute move comes back at the next open (worth ~0.2-0.4% on the entry price, either direction), and the whole close-to-close move and the down-5% buy signal behave like any Friday's.",
+   "source": "LSEG/FTSE Russell press releases Sep 1 and Nov 13 2026 and insight Nov 25 2026 (lseg.com); FTSE Russell notice 'December 2026 Quarterly Changes' (Nov 13 2026); S&P DJI sector-index methodology note Nov 17 2026 (effective Dec 21); yfinance prices and share counts; FTSE Russell ru3000-additions-20261113.pdf, ru3000-deletions-20261113.pdf, 2026-russell-us-indexes-reconstitution-summary.pdf (read 2026-12-01); research/round108_index_flow_closes.py",
+   "verdict": "Dec 11 (Russell) and Dec 18 (S&P/FTSE rebalance + quad witching) are heavy-volume closes, but tested signals on such closes work as usual, so act on them normally; of our names only URG leaves the Russell 3000 (UROY joins), and UUUU/LEU/SMR moving to the Russell 2000 is still unconfirmed.",
    "status": "event",
    "tickers": [
+    "ASPI",
+    "EU",
+    "LEU",
+    "LTBR",
+    "NNE",
+    "OKLO",
+    "SMR",
+    "TLN",
+    "UEC",
+    "URG",
+    "UROY",
+    "UUUU"
+   ],
+   "expires": "2026-12-22"
+  },
+  {
+   "topic": "Should a close-based signal fired on an index-flow close (Russell reconstitution Dec 11, quad witching + S&P rebalance Dec 18) be discounted or delayed? (Night Shift round 108)",
+   "answer": "Official data 2016-26 (data/daily, data/candles15; 2016-20 and 2021-26), one number per day. Event days: 11 June Russell recons (no December recon before 2026) and 43 quad-witching Fridays; control: 494 other Fridays. (A) Last 15 minutes incl. the closing auction (close / 15:30 price, vs SPY, 7-13 nuclear names with 15-min bars): mean absolute move 0.77% on recon days and 0.69% on quad days vs 0.46% on ordinary Fridays (t 2.4 / 4.9); volume 1.2x / 1.4x its 20-day average vs 0.9x. On RECON days that last-15-minute move partly reverses at the next open: slope -0.56 (t -3.4; 9 of 11 years negative, both eras ~-0.55) vs -0.02 on Fridays; on quad days no reversal (+0.01). Size: ~half of a ~0.8% closing swing = ~0.2-0.4% on the entry price, in either direction, so zero on average for a buyer who doesn't pick the direction. (B) The whole close-to-close move (vs SPY) does NOT give back more the next morning or next day on recon or quad days than on any Friday: nuclear names diff t 0.0 / 0.2 (overnight), -0.7 / -2.0 (next day; the quad next-day reversal is all 2016-20, -0.41, while 2021-26 is +0.04, so it flips); all ~660 official stocks the same (diff t 0.5 / -1.9). (C) The close-based buy signal (nuclear stock down 5%+ vs SPY at the close, buy that close, 0.2% round-trip): recon days 11 cases next day +1.6% / 5 sessions +2.8%, quad days 42 cases +1.0% / +1.1%, vs ordinary Fridays -0.2% / +1.7% and all days +0.3% / +1.3%: no worse on index days (all t <= 1.1). 18 variants (trials_inbox family index_flow_closes). Caveat: Dec 11 2026 is the first December recon, so June recons are the stand-in.",
+   "verdict": "No: index-flow closes swing more in the last 15 minutes but signals fired on them pay like any other day's, so don't discount, double-check or delay a sharp_drop, panic or year-end entry on Dec 11 or Dec 18; at most expect the closing price to be ~0.3% off either way.",
+   "status": "rejected",
+   "tickers": [
+    "CCJ",
+    "NXE",
+    "UEC",
+    "DNN",
     "UUUU",
     "LEU",
-    "SMR",
-    "UEC",
+    "BWXT",
+    "CEG",
+    "VST",
+    "TLN",
     "OKLO",
+    "SMR",
     "NNE",
     "LTBR",
     "ASPI",
-    "URG",
-    "TLN"
+    "URG"
    ],
-   "expires": "2026-12-22"
+   "roles": [
+    "pm",
+    "risk",
+    "exec",
+    "strategist",
+    "researcher",
+    "level",
+    "questioner"
+   ],
+   "source": "research/round108_index_flow_closes.py and .json (official Alpaca SIP daily + 15-minute bars)"
   },
   {
    "topic": "FERC and PJM data-center (large-load and co-location) rule calendar, Dec 2026 - May 2027 (TLN, CEG, VST, NRG)",
