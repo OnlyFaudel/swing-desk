@@ -2520,6 +2520,46 @@
     "URA",
     "URNM"
    ]
+  },
+  {
+   "topic": "How fast the bot sees our companies' own news, and why SEC filings alone miss half of their deal headlines (Creator data scout, round 111, 2026-12-01)",
+   "answer": "research/round111_news_latency.py (+ .json; rerun weekly on the VM as data/vault/ fills; vault starts 2026-11-29). (1) SEC route: the SEC EDGAR API page says data.sec.gov/submissions is 'updated in real-time as filings are disseminated', typical processing delay under one second, no key; news.py already polls it for every ticker in the fast lane and stamps items with acceptanceDateTime. In the vault, real submissions items (NXE 6-K Nov 30 12:04 UTC, two TLN Form 144s) were saved 1-2 min after acceptance. Entries stamped exactly on the hour are date-only (EFTS full-text 'mentions' at 12:00 UTC, NRC release PDFs at 10:00 UTC) and must not be read as real times. (2) But an 8-K/6-K is NOT a reliable deal feed: of the 17 curated core-name deal headlines in round 109 (2024-26), the SEC backfill has a filing the same day for 9, within d-3..d+6 for 2 more, and none for 6. By name: CCJ 2/2 same day (6-K), VST 2/2, TLN 1/1, LEU 3/5, UUUU 0/2, CEG 1/5 (Constellation filed an 8-K for the Microsoft-Crane deal only; Meta-Clinton, CyrusOne, Amazon-Calvert Cliffs and Google PPAs had no 8-K). OKLO/SMR/NNE are not in the bot's SEC polling or backfill (not in config tickers). (3) Press releases reach the bot within minutes through the feeds it already reads: NexGen's PCE assay release (Nov 30 11:30 UTC = 6:30 ET) was saved from Google News 2 min after publication and from Yahoo's per-ticker RSS 8 min after; Energy Fuels' beneficiation-plant release came through the PR Newswire energy RSS in 6 min; the NRC license of GLE Paducah came through the NRC news-release RSS (already in config news_sources) and local-news Google items at ~15:30-15:45 ET Nov 30. Typical lag for first appearance of a story is minutes; the long median lags for Google News (~150 min over Nov 29-30) are mostly re-indexed old articles, not slow polling. (4) Which wire each company uses (company pages): Oklo = Business Wire, own newsroom with no RSS link; Centrus = PR Newswire, IR site (gcs-web) has an 'RSS Feeds' page at centrusenergy.gcs-web.com/shareholder-services/rss-feeds; Constellation = own newsroom, email 'Press Release Alerts' only, no RSS, no wire named; Vistra = email alerts only (news releases, SEC filings), no RSS; Cameco = its own RSS (already a fast-lane feed); Energy Fuels = PR Newswire. PR Newswire offers free topic RSS (energy-latest-news, already read) but no per-company feed; Business Wire and GlobeNewswire per-company feeds were not found from here. (5) So the gap is not speed but LABELING: nothing marks an item as 'the company's own release' or 'a customer/partner/award deal', which is what round 109's fade watch needs. Cheapest fix (Engineer, after the close): in news.py, tag an item 'own_release' when its title starts with the company's name (or the link/outlet is a wire: businesswire, prnewswire, globenewswire, newsfilecorp, accesswire, or the company's own domain) and 'deal' when it also matches the collector contract words (agreement, PPA, offtake, award, contract, partnership); store the earliest seen time per story. For CEG, whose deals rarely get an 8-K, add its newsroom to pages.py if a stable listing page exists.",
+   "verdict": "The bot already sees our companies' own news within minutes (SEC filings 1-2 min, wire releases 2-8 min), but SEC 8-Ks cover only about half of their deal headlines (CEG 1 of 5), so live deal tagging must come from the news feeds with an 'own release / deal' label, not from filings.",
+   "status": "ops",
+   "tickers": [
+    "CCJ",
+    "NXE",
+    "UEC",
+    "DNN",
+    "UUUU",
+    "LEU",
+    "BWXT",
+    "CEG",
+    "VST",
+    "TLN",
+    "OKLO",
+    "SMR",
+    "NNE"
+   ],
+   "roles": [
+    "engineer",
+    "researcher",
+    "investigator",
+    "scout",
+    "strategist"
+   ],
+   "expires": "2027-06-30"
+  },
+  {
+   "topic": "NRC licensed Global Laser Enrichment's Paducah plant on Nov 30 2026 (Cameco 49% owner and exclusive seller; LEU's U.S. enrichment rival)",
+   "answer": "NRC news release 26-085 'NRC Licenses World's First Commercial Laser Uranium Enrichment Plant' (dated Nov 30 2026; the bot's NRC news RSS saved it at 20:32 UTC = 15:32 ET, local outlets WPSD/WKMS 15:30-15:45 ET, AFR 'Silex gets green light to build $2.7b uranium enrichment plant', Rep. Andy Barr statement, Kalkine: licence came about two months ahead of schedule). Background: the Paducah Laser Enrichment Facility (PLEF, Kentucky) re-enriches high-assay depleted tails from the old Paducah diffusion plant; application docketed Aug 4 2025 (ML25202A201), NRC schedule was final EIS by Sep 2026 (issued ~Oct 26), safety evaluation by Jan 2027, plus a mandatory hearing (Commission order CLI-26-3, Mar 4 2026); Silex had guided 'early 2027'. The license covers LEU up to 5% U-235 and LEU+ up to 8% (Silex). Owners: Silex 51%, Cameco 49%; since Sep 2026 Cameco is the exclusive selling agent for all GLE output and has a long-term offtake. Still ahead: financing (Silex/GLE must fund construction; 'now it needs the money'), a final investment decision, construction and first production (no dates given). Market: the release came ~30 min before the close; CCJ 15-min bars show no reaction (15:15 65.68, 15:45 bar close 65.74) and CCJ finished Nov 30 +2.9% with the sector (DNN +3.1%, UEC +3.3%, LEU +3.4%, URA +2.3%, SPY +0.6%), so the day's move was the uranium rebound, not the license. Silex (ASX:SLX) spiked on Dec 1 in Sydney. Why it matters: it is a second new U.S. enrichment license (after Urenco's expansions) aimed at the post-2028 Russian-ban gap; for CCJ it is a long-dated option on enrichment sales (small vs Cameco's uranium and Westinghouse), for LEU it is competition for U.S. LEU/LEU+ contracts later in the decade, not HALEU (GLE declined HALEU). No trading signal: round 100 found NRC milestones for our names average -2.6% on the day vs SPY (n 8), and this one is a partner's.",
+   "verdict": "A real but long-dated positive for Cameco and long-dated competition for Centrus; the stocks did not react on Nov 30 and it is no reason to buy or sell either.",
+   "status": "event",
+   "tickers": [
+    "CCJ",
+    "LEU"
+   ],
+   "expires": "2027-03-31"
   }
  ],
  "format": "Each fact: topic, answer (full evidence), verdict (one line), status (live | practice | rejected | context | event | ops), tickers, roles, optional expires (YYYY-MM-DD). factbook.py sends each agent the full answer only for the few facts relevant to what it is looking at, one line for the rest, and the rejected ideas as a do-not-propose list."
