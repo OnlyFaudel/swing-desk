@@ -183,3 +183,8 @@ if __name__ == "__main__":
         n = update(int(sys.argv[2]) if len(sys.argv) > 2 else 400)
         doc = evaluate()
         print("daytrade lab:", n, "new days;", {k: (v.get("status"), v.get("days"), v.get("avg_pct_per_day")) for k, v in doc["setups"].items()}, flush=True)
+        try:  # the day-trader concepts as exact rules, 200 days a night until the history is in (daytrade_concepts.py, Dec 1)
+            import daytrade_concepts
+            daytrade_concepts.nightly(200)
+        except Exception as e:
+            print("daytrade concepts", type(e).__name__, str(e)[:160], flush=True)
