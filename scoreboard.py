@@ -181,6 +181,29 @@ def lines_exits():
     return out + best
 
 
+def lines_funds(pl):
+    """Big money (13F funds): would copying them have paid? From st["players"]["fund_copy"] (players.copy_summary)."""
+    fc = (pl or {}).get("fund_copy") or {}
+    q = (pl or {}).get("quarters_13f") or {}
+    po = fc.get("pooled") or {}
+    if not po.get("bets"):
+        return ["No 13F copy record yet" + (f" ({q.get('n')} quarters loaded so far, back to {q.get('oldest')})" if q.get("n") else "") + "."]
+    out = [f"Copying every fund's adds in our stocks from the day after each 13F went public (45+ days after the quarter), 3 months "
+           f"each: {po['avg_vs_spy_3m_pct']:+.2f}% a bet vs the S&P (median {po['median_vs_spy_3m_pct']:+.2f}%), beat the S&P "
+           f"{po['beat_spy_pct']}% of the time, t {po.get('t')}, {po['bets']} bets from {po['from']} to {po['to']}"
+           + (f"; {q.get('n')} quarters of 13F data so far, back to {q.get('oldest')}" if q.get("n") else "") + "."]
+    if fc.get("pass"):
+        out.append("Funds whose copy record passes the luck check: " + "; ".join(
+            f"{x['fund']} ({x['avg_vs_spy_3m_pct']:+.1f}% a bet, t {x['t']}, spread {x['risk_sd_pct']}%, worst {x['worst_bet_pct']:+.1f}%)" for x in fc["pass"]) + ".")
+    else:
+        out.append(f"No fund's copy record passes the luck check yet (bar {fc.get('bar')}, {fc.get('funds_with_copy_record', 0)} funds with "
+                   "8+ bets): the best-looking ones below could be luck.")
+    for x in (fc.get("top") or [])[:3]:
+        out.append(f"{x['fund']}: {x['avg_vs_spy_3m_pct']:+.1f}% a bet vs the S&P over {x['bets']} bets, t {x['t']}, spread {x['risk_sd_pct']}%, "
+                   f"worst bet {x['worst_bet_pct']:+.1f}%: {x['verdict']}.")
+    return out
+
+
 def saturday(st, cfg, now, post=None, notify=None, docs=None):
     """Saturdays from 9 AM, once. Returns the page path."""
     if now.weekday() != 5 or now.time() < dt.time(9, 0) or (st.get("flags") or {}).get(f"saturday_report:{now.date()}"):
@@ -194,6 +217,7 @@ def saturday(st, cfg, now, post=None, notify=None, docs=None):
         {"title": "What we missed this week", "paragraphs": week_misses(now.date())},
         {"title": "Were the skips right?", "paragraphs": lines_skips(st.get("skip_grades"))},
         {"title": "Exit test (rebound setups)", "paragraphs": lines_exits()},
+        {"title": "Big money (13F funds): would copying them have paid?", "paragraphs": lines_funds(st.get("players"))},
         {"title": "How each agent developed", "paragraphs": ["Agent notebooks, weekly grades and version history start the week of "
                                                              "Dec 7; the first development report is Saturday, Dec 12."]},
     ]
