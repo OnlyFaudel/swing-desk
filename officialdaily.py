@@ -11,7 +11,7 @@ A past day's ret and ron never change (a new dividend only changes the day it go
 once and the saves stay small. Day return = (1 + ret) / (1 + ron) - 1.
 
 Also in the same files, official non-stock series as rows with only `close` (and `ret` for prices): ^VIX (Cboe's own
-history file), DGS3MO and DGS10 (3-month and 10-year Treasury yields, %, Federal Reserve H.15 via FRED), HENRYHUB, WTI,
+history file), DGS3MO and DGS10 (3-month and 10-year Treasury yields, %, from the Treasury's daily yield curve), HENRYHUB, WTI,
 BRENT (EIA spot prices, the bot's keyed copy).
 
 Which tickers: research/official_universe.json (researchers may append; new tickers get their history at the next run).
@@ -190,14 +190,23 @@ def _macro_series():
         out["^VIX"] = pd.Series(d["CLOSE"].values, index=pd.to_datetime(d["DATE"]).dt.date)
     except Exception as e:
         print("officialdaily macro VIX", repr(e)[:120], flush=True)
-    for sid in ("DGS3MO", "DGS10"):
+    # Treasury yields from the Treasury itself (daily par yield curve, one file a year): FRED's DGS3MO and DGS10 are these
+    # same numbers, but FRED's download didn't answer the VM on Nov 30
+    ys = {"DGS3MO": {}, "DGS10": {}}
+    for y in range(START.year, dt.date.today().year + 1):
         try:
-            raw = ratekeeper.fetch(f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={sid}", ua, timeout=40)
-            d = pd.read_csv(io.BytesIO(raw), na_values=["."])
-            d = d.dropna()
-            out[sid] = pd.Series(d.iloc[:, 1].astype(float).values, index=pd.to_datetime(d.iloc[:, 0]).dt.date)
+            raw = ratekeeper.fetch("https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/"
+                                   f"{y}/all?type=daily_treasury_yield_curve&field_tdr_date_value={y}&page&_format=csv", ua, timeout=40)
+            d = pd.read_csv(io.BytesIO(raw))
+            days = pd.to_datetime(d["Date"], format="%m/%d/%Y").dt.date
+            for col, name in (("3 Mo", "DGS3MO"), ("10 Yr", "DGS10")):
+                if col in d:
+                    ys[name].update({k: float(v) for k, v in zip(days, d[col]) if v == v})
         except Exception as e:
-            print("officialdaily macro", sid, repr(e)[:120], flush=True)
+            print("officialdaily macro Treasury", y, repr(e)[:120], flush=True)
+    for name, v in ys.items():
+        if v:
+            out[name] = pd.Series(v)
     try:
         import keyed
         for name in ("HENRYHUB", "WTI", "BRENT"):
@@ -251,15 +260,24 @@ def fetch(tickers, first, last, cl=None, macro=False):
     return n
 
 
+def _lockpath():
+    """The lock lives on the VM's own disk, not in data/ (which is saved to GitHub)."""
+    try:
+        import bigdata
+        return os.path.join(bigdata.BIG, "officialdaily.lock")
+    except Exception:
+        return os.path.join(OUT, "_lock")
+
+
 def _locked():
-    lk = os.path.join(OUT, "_lock")
+    lk = _lockpath()
     if os.path.exists(lk):
         try:
             os.kill(int(open(lk).read().strip()), 0)
             return True
         except Exception:
             pass
-    os.makedirs(OUT, exist_ok=True)
+    os.makedirs(os.path.dirname(lk), exist_ok=True)
     open(lk, "w").write(str(os.getpid()))
     return False
 
@@ -309,11 +327,32 @@ def daily():
     if today.day <= 7:
         first = (first - dt.timedelta(days=1)).replace(day=1)
     fetch(sorted(set(p.get("tickers") or universe())), first, today, macro=True)
+    p = _load_prog()
     p["last_daily"] = str(today)
     _save_prog(p)
+    refill_macro()
     if set(universe()) - set(p.get("tickers") or []):
         backfill()
     return p
+
+
+def refill_macro():
+    """Once: write the macro rows into every finished month (the first fill ran without the Treasury yields)."""
+    p = _load_prog()
+    if p.get("macro_v2") or not p.get("_complete"):
+        return 0
+    n = 0
+    today = dt.date.today()
+    for y, m in _months(START, today):
+        a = dt.date(y, m, 1)
+        b = dt.date(y + (m == 12), m % 12 + 1, 1) - dt.timedelta(days=1)
+        rows = _macro_rows(a, b)
+        if len(rows) and os.path.exists(_path(y, m)):
+            _merge(y, m, rows, sorted(set(rows["t"])))
+            n += len(rows)
+    p["macro_v2"] = str(today)
+    _save_prog(p)
+    return n
 
 
 def complete():
@@ -352,7 +391,8 @@ if __name__ == "__main__":
         out = backfill() if mode == "backfill" else daily()
         print("officialdaily done:", {k: out.get(k) for k in ("_complete", "last", "last_daily")}, flush=True)
     finally:
-        try:
-            os.remove(os.path.join(OUT, "_lock"))
-        except Exception:
-            pass
+        for lk in (_lockpath(), os.path.join(OUT, "_lock")):
+            try:
+                os.remove(lk)
+            except Exception:
+                pass
