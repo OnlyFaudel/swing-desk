@@ -232,3 +232,18 @@ Rotation: 1 insiders/holders -> 2 government/regulators -> 3 people -> 4 idea la
 - Next run: thread 3 (people): record the House permitting floor result and the Dec 3 Texas PUC Comanche Peak vote if no
   other routine has; NNE/SMR/OKLO remarks at early-December conferences; check the CEG Crane official target dates in NRC
   letter ML25345A027 if a search surfaces it. Still waiting: round78/83/84 JSON.
+
+## 2026-12-01 ~15:30 UTC, thread 3 (people: NNE results, SMR's ENTRA1 bill, hyperscaler energy people)
+- Owner questions: none open (12 research_queue items, none "from": "owner"). round78/83/84/99 JSON still not on main.
+- NNE fiscal-2026 results (Nov 30): $563M cash vs FY27 spend guide $150-190M (~3 yrs runway), Q4 revenue $0.99M vs $1.51M est,
+  KRONOS permit target 2H 2027 (matches NRC schedule), fuel deal "coming months", New Mexico fuel-site close Q1 2027, Tillman
+  up-to-$100M milestone equity framework. Closed $10.17 (+6.6%), AH -2.2%. Context fact added (no signal).
+- SMR (from the Q3 10-Q, Note 9/MD&A): a BINDING ENTRA1-TVA PPA triggers Milestone Contribution 2 (35%; step 1 at 15% cost
+  $507M cash), so a likely ~$1B+ cash bill vs ~$1.86B cash+investments, with a fresh $750M ATM open since Aug 11 (CEO/CCO 10b5-1
+  plans adopted same day). The Sep 2 2025 TVA framework headline: SMR +16.7% in two days, all given back by day 4. Context fact
+  added ("don't chase a TVA-PPA pop"); one case, so no rule, 0 variants.
+- Hyperscaler energy people: nothing new Nov 20-Dec 1 (Meta's Urvi Parekh left earlier; Anthropic's Nov 10 buildout was gas).
+  House: rule + Senate amendment to H.R. 2347 both on the Dec 1 floor schedule, no result yet (permitting fact updated).
+- Next run: thread 4 (idea lab). Candidate: "pre-revenue reactor names after a big customer headline" (SMR TVA Sep 2025, OKLO
+  Meta Jan 2026, NNE/OKLO deal days) - collect official headline times and test fade-the-pop with the whole-account simulator
+  (round64_data_official.py now exists). Also record the House permitting result and the Dec 3 Texas PUC vote if no one has.
