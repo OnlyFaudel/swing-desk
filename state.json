@@ -1181,7 +1181,10 @@
   "radarres:2026-12-01": true,
   "ahdip173:2026-12-01": true,
   "officialdaily:2026-12-01": true,
-  "burst:Middle East:2026-12-01": true
+  "burst:Middle East:2026-12-01": true,
+  "questioner:2026-12-01:9": true,
+  "nightwatch180:2026-12-01": true,
+  "ahdip180:2026-12-01": true
  },
  "benchmark": {
   "shares": {
@@ -19011,10 +19014,10 @@
  },
  "spend": {
   "day": "2026-12-01",
-  "day_usd": 1.09802,
+  "day_usd": 1.10527,
   "month": "2026-12",
-  "month_usd": 1.09802,
-  "total_usd": 5.38819,
+  "month_usd": 1.10527,
+  "total_usd": 5.39544,
   "by_role": {
    "macro": 0.35838,
    "whale": 0.06122,
@@ -19026,11 +19029,11 @@
    "strategist": 0.18937,
    "pm": 0.98224,
    "risk": 0.39251,
-   "investigator": 0.7557,
+   "investigator": 0.75939,
    "postmortem": 0.02811,
    "researcher": 0.03546,
    "engineer": 0.1997,
-   "questioner": 0.31322,
+   "questioner": 0.31678,
    "radar": 0.20843,
    "hunter": 0.04156,
    "misses": 0.0006
@@ -19120,8 +19123,8 @@
      0
     ],
     "investigator": [
-     0.24018,
-     11,
+     0.24387,
+     12,
      0
     ],
     "engineer": [
@@ -19135,8 +19138,8 @@
      0
     ],
     "questioner": [
-     0.02837,
-     8,
+     0.03193,
+     9,
      0
     ],
     "crowd": [
@@ -20127,7 +20130,7 @@
   "TLN": 381.39,
   "SPY": 739.14
  },
- "last_cycle": "2026-12-01 17:53 ET",
+ "last_cycle": "2026-12-01 18:01 ET",
  "ops": {
   "rejects": [
    1795639259.8065941,
@@ -73474,7 +73477,7 @@
   "0f89a9c452842b4b",
   "ddbc089b36bcfcea"
  ],
- "news_slow_at": 1796165764.7687821,
+ "news_slow_at": 1796166135.1810195,
  "officer": {
   "settled_cash": 294.44,
   "cash": 409.46,
@@ -87755,6 +87758,33 @@
    ],
    "practice": false,
    "end": "17:05"
+  },
+  {
+   "id": "20261201180154843777",
+   "title": "The Questioner, Dec 01 18:01",
+   "tickers": [],
+   "kind": "research",
+   "start": "2026-12-01 18:01",
+   "msgs": [
+    {
+     "t": "18:02",
+     "who": "questioner",
+     "to": "risk",
+     "text": "Nothing here is a clean unexplained move I can point to, so I'm asking the one thing that looks most like a stale process gap. The CEG resting buy at 237.77 is live while the basket sits under its 10-day average, which the desk's own gate says should block new buys, and the team already passed on that exact idea today. That's a mismatch between what the rules say and what's actually resting, and someone should confirm before the open.",
+     "outcome": false,
+     "notes": "question: Why is the CEG resting buy at 237.77 still live while the basket is below its 10-day average, and is there a code-level check that blocks new buys in that state for level orders?\nwhy it might matter: If the gate isn't enforced for level buys, a fill could happen against the desk's own tested rule, and the team passed on this same idea today, so an unintended fill would be a real exposure.\nask: Risk Manager\nkind: odd\nquestion: Has the BWXT stop check against the 0.75% minimum been completed, since the BWXT buy is still listed as live and the team's own debate called that check unfinished?\nwhy it might matter: A buy with a stop too close to entry gets whipsawed out by normal daily swings, and the desk's notes say that check is the gate that protects these fills.\nask: Level Analyst\nkind: unexplained\nwhy: I checked the live orders, the basket gate in the desk notes, and today's tea"
+    },
+    {
+     "t": "18:02",
+     "who": "investigator",
+     "to": "questioner",
+     "text": "The BWXT stop check isn't shown as completed anywhere in the desk files I can see, and the BWXT buy at 116.58 is still listed as live. The desk notes say the 0.75% minimum stop room is enforced by the arming check, but that enforcement isn't confirmed for this order. Given the team already flagged it as unfinished, it matters: if the stop is too tight, normal daily swings could knock the position out right away. I agree with the Questioner that this needs confirming before the open.",
+     "outcome": false,
+     "notes": "verdict: relevant\naction: tell_owner\nwhy: The live order list shows a BWXT buy limit at 116.58 with no record of the stop check being completed. The desk's own archive says the arming check skips a level buy only when price is within 0.75% of its stop, but the explicit entry-to-stop minimum was never tested or confirmed, so the open question stands.\nfiles read: BWXT Snapshot, desk_lessons_from_our_mistakes"
+    }
+   ],
+   "practice": false,
+   "end": "18:02"
   }
  ],
  "feed": [
@@ -102670,6 +102700,32 @@
     "sub": "Normal day: 0.93. Local news collector"
    },
    "thread": null
+  },
+  {
+   "t": "2026-12-01 18:02",
+   "who": "questioner",
+   "kind": "alert",
+   "title": null,
+   "text": "Worth your attention: Has the BWXT stop check against the 0.75% minimum been completed, since the BWXT buy is still listed as live and the team's own debate called that check unfinished?\n\nNews Investigator: The BWXT stop check isn't shown as completed anywhere in the desk files I can see, and the BWXT buy at 116.58 is still listed as live. The desk notes say the 0.75% minimum stop room is enforced by the arming check, but that enforcement isn't confirmed for this order. Given the team already flagged it as unfinished, it matters: if the stop is too tight, normal daily swings could knock the position out right away. I agree with the Questioner that this needs confirming before the open.",
+   "tickers": [],
+   "art": {
+    "big": "Something we almost missed",
+    "sub": "The Questioner"
+   },
+   "thread": "20261201180154843777"
+  },
+  {
+   "t": "2026-12-01 18:02",
+   "who": "questioner",
+   "kind": "learn",
+   "title": null,
+   "text": "Asked the team: Has the BWXT stop check against the 0.75% minimum been completed, since the BWXT buy is still listed as live and the team's own debate called that check unfinished? -> relevant",
+   "tickers": [],
+   "art": {
+    "big": "The Questioner",
+    "sub": "What nobody had noticed yet, checked"
+   },
+   "thread": null
   }
  ],
  "feed_people": {
@@ -104210,7 +104266,7 @@
   "failed": []
  },
  "intel_view": {
-  "updated": "2026-12-01 17:56",
+  "updated": "2026-12-01 18:02",
   "total": 1790,
   "week": 721,
   "places": {
@@ -105105,6 +105161,7 @@
   "7d6bb8664843b75e",
   "5298ad87eeddc34f",
   "773c5b2e83db3a6c",
+  "1a37eeacf68b7b77",
   "65a2ba0b81ec2423",
   "3026db48c07ef047",
   "2a04cfe019ecd570",
@@ -105276,6 +105333,7 @@
   "1f0c92334f3206aa",
   "ac86fb04e7eb798b",
   "b12a42fc746af1e7",
+  "79ba6da98106c958",
   "a6599a087809f578",
   "958910b51098bafe",
   "b2362be41ae616f1",
@@ -105322,9 +105380,7 @@
   "c73b8f1be49ed29e",
   "1fc0943f699eb7b3",
   "6179af2df0235f8c",
-  "7ba235a2dfd4b4b4",
-  "79ba6da98106c958",
-  "1a37eeacf68b7b77"
+  "7ba235a2dfd4b4b4"
  ],
  "panic_log": [
   {
@@ -107926,7 +107982,7 @@
    "built": "2026-12-01 17:40"
   }
  ],
- "heartbeat": "2026-12-01 17:53",
+ "heartbeat": "2026-12-01 18:01",
  "boss_watch": {
   "BWXT": "2026-12-01",
   "TLN": "2026-12-01",
@@ -107934,7 +107990,7 @@
   "LEU": "2026-12-07",
   "VST": "2026-12-07"
  },
- "_pushed_feed": 1181,
+ "_pushed_feed": 1182,
  "people_view": {
   "CCJ": {
    "ceo": "Mr. Timothy S. Gitzel",
@@ -108346,11 +108402,11 @@
    "since": "2026-11-23"
   },
   "investigator": {
-   "asked": 126,
-   "used": 122,
+   "asked": 127,
+   "used": 123,
    "notes": {
     "BWXT Deals and contracts": 4,
-    "BWXT Snapshot": 6,
+    "BWXT Snapshot": 7,
     "BWXT What history says": 3,
     "BWXT Leadership and insiders": 2,
     "UEC Snapshot": 12,
@@ -108410,7 +108466,7 @@
     "SECTOR Pulse": 1,
     "SPY parking halt (not in desk notes; open question)": 1,
     "recently_canceled_orders": 1,
-    "desk_lessons_from_our_mistakes": 3,
+    "desk_lessons_from_our_mistakes": 4,
     "dated_events_to_watch": 1,
     "sector_pulse": 1,
     "SECTOR Desk research archive": 1,
@@ -108791,8 +108847,8 @@
    "since": "2026-11-23"
   },
   "questioner": {
-   "asked": 96,
-   "used": 92,
+   "asked": 97,
+   "used": 93,
    "notes": {
     "TLN Snapshot": 55,
     "TLN News": 52,
@@ -108805,17 +108861,17 @@
     "CCJ Legal": 3,
     "TLN Legal": 11,
     "SECTOR Market regime": 1,
-    "desk_lessons_from_our_mistakes": 21,
+    "desk_lessons_from_our_mistakes": 22,
     "TLN Ownership and analysts": 4,
     "SECTOR Uranium market": 28,
-    "CEG Snapshot": 26,
+    "CEG Snapshot": 27,
     "uranium_price": 1,
     "PJM capacity auction": 1,
     "PJM auction": 1,
     "Reminder: Pre-Thanksgiving session (2026-11-25)": 1,
     "Reminder: Thanksgiving run-up rule": 1,
     "Basket gate note: nuclear basket -11.2% vs 10-day average": 1,
-    "LIVE_ORDERS_RIGHT_NOW": 18,
+    "LIVE_ORDERS_RIGHT_NOW": 19,
     "SECTOR Calendar": 1,
     "already_asked": 3,
     "Desk lessons": 1,
@@ -108848,7 +108904,7 @@
     "SECTOR Power plants": 1,
     "SECTOR Operations": 2,
     "SECTOR Government and laws": 1,
-    "desk_research_archive": 6,
+    "desk_research_archive": 7,
     "dated_events_to_watch": 1,
     "Q: Who has authority to lift the SPY parking halt (already a": 1,
     "Research round 86 basket gate": 1,
@@ -114684,6 +114740,15 @@
    "answer": "The CEG resting buy at 237.77 is a live limit order, not a note, and it is still standing while the basket sits under its 10-day average, which the desk's own gate says should block new buys. Nothing in my files shows the gate runs on that entry path, and the desk's own archive says the gate was built and tested for level buys, but I can't confirm enforcement in code. So it should not fill at the open on memory alone; someone with repo access needs to check the gate before tomorrow. I agree with the Questioner that this is worth catching now.",
    "verdict": "relevant",
    "action": "tell_owner"
+  },
+  {
+   "t": "2026-12-01 18:01",
+   "question": "Has the BWXT stop check against the 0.75% minimum been completed, since the BWXT buy is still listed as live and the team's own debate called that check unfinished?",
+   "kind": "unexplained",
+   "asked": "investigator",
+   "answer": "The BWXT stop check isn't shown as completed anywhere in the desk files I can see, and the BWXT buy at 116.58 is still listed as live. The desk notes say the 0.75% minimum stop room is enforced by the arming check, but that enforcement isn't confirmed for this order. Given the team already flagged it as unfinished, it matters: if the stop is too tight, normal daily swings could knock the position out right away. I agree with the Questioner that this needs confirming before the open.",
+   "verdict": "relevant",
+   "action": "tell_owner"
   }
  ],
  "reactor_view": {
@@ -118578,8 +118643,8 @@
   }
  ],
  "movers": {
-  "at": 1796158809.3033972,
-  "time": "2026-12-01 16:00",
+  "at": 1796166114.8436131,
+  "time": "2026-12-01 18:01",
   "list": [
    {
     "ticker": "LEU",
@@ -118588,17 +118653,17 @@
     "why": [
      "-51% under its 2-month high"
     ],
-    "price": 91.64,
+    "price": 91.72,
     "note": "big moves 5-7x more likely here, in either direction"
    },
    {
     "ticker": "UEC",
     "core": true,
-    "volatility_pct": 94,
+    "volatility_pct": 93,
     "why": [
      "-46% under its 2-month high"
     ],
-    "price": 6.41,
+    "price": 6.39,
     "note": "big moves 5-7x more likely here, in either direction"
    },
    {
@@ -118606,10 +118671,10 @@
     "core": true,
     "volatility_pct": 92,
     "why": [
-     "-57% under its 2-month high",
+     "-56% under its 2-month high",
      "+22% in 5 days"
     ],
-    "price": 6.35,
+    "price": 6.36,
     "note": "big moves 5-7x more likely here, in either direction"
    },
    {
@@ -118619,7 +118684,7 @@
     "why": [
      "-33% under its 2-month high"
     ],
-    "price": 732.12,
+    "price": 731.58,
     "note": "big moves 5-7x more likely here, in either direction"
    },
    {
@@ -118649,7 +118714,7 @@
     "why": [
      "-66% under its 2-month high"
     ],
-    "price": 3.84,
+    "price": 3.85,
     "note": "big moves 5-7x more likely here, in either direction"
    },
    {
@@ -118659,7 +118724,7 @@
     "why": [
      "-30% under its 2-month high"
     ],
-    "price": 202.7,
+    "price": 202.65,
     "note": "big moves 5-7x more likely here, in either direction"
    },
    {
@@ -118679,7 +118744,7 @@
     "why": [
      "-32% under its 2-month high"
     ],
-    "price": 118.62,
+    "price": 118.61,
     "note": "big moves 5-7x more likely here, in either direction"
    },
    {
@@ -118689,7 +118754,7 @@
     "why": [
      "-33% under its 2-month high"
     ],
-    "price": 109.18,
+    "price": 109.23,
     "note": "big moves 5-7x more likely here, in either direction"
    },
    {
@@ -118817,7 +118882,7 @@
  },
  "watchdog": {},
  "watchdog_since": "2026-11-23 16:09",
- "watchdog_last": "2026-12-01 17:53",
+ "watchdog_last": "2026-12-01 18:01",
  "earnings_read": [
   "0001193125-26-439858",
   "0001062993-26-005762",
@@ -125562,73 +125627,73 @@
  "news_pending": [],
  "egress": {
   "month": "2026-12",
-  "bytes": 88467174,
-  "last_tx": 900132280,
+  "bytes": 103607423,
+  "last_tx": 915272529,
   "since": "2026-11-29 18:35",
   "parts": {
    "_month": "2026-12",
    "_start_bytes": 0,
    "_since": "2026-12-01 00:01",
    "fetch": [
-    28727618,
-    45592
+    28817705,
+    45735
    ],
    "fetch_new_connections": [
     0,
     329
    ],
    "ai": [
-    12271390,
-    365
+    12434072,
+    367
    ],
-   "_other_bytes": 44879155,
+   "_other_bytes": 45403630,
    "git": [
-    2589011,
-    90
+    16952016,
+    91
    ]
   },
-  "mb": 88.5,
-  "projected_month_mb": 1391,
+  "mb": 103.6,
+  "projected_month_mb": 1625,
   "split_pct": {
-   "fetch": 32,
-   "ai": 14,
-   "git": 3,
-   "other": 51
+   "fetch": 28,
+   "ai": 12,
+   "git": 16,
+   "other": 44
   }
  },
- "source_health_at": 1796165793.5271947,
+ "source_health_at": 1796166157.8455315,
  "source_health": {
-  "at": "2026-12-01 17:53",
+  "at": "2026-12-01 18:01",
   "sites": {
    "news.google.com": {
-    "calls_24h": 22898,
-    "failed_24h": 253,
+    "calls_24h": 21764,
+    "failed_24h": 250,
     "status": "ok",
     "cool_min_left": 0,
     "last_error": "HTTP 429",
     "gone": [],
-    "last_ok": 1796165784
+    "last_ok": 1796166157
    },
    "feeds.finance.yahoo.com": {
-    "calls_24h": 13837,
+    "calls_24h": 13240,
     "failed_24h": 11,
     "status": "ok",
     "cool_min_left": 0,
     "last_error": "HTTP 500",
     "gone": [],
-    "last_ok": 1796165784
+    "last_ok": 1796166156
    },
    "data.sec.gov": {
-    "calls_24h": 10848,
+    "calls_24h": 10368,
     "failed_24h": 0,
     "status": "ok",
     "cool_min_left": 0,
     "last_error": "",
     "gone": [],
-    "last_ok": 1796165784
+    "last_ok": 1796166156
    },
    "efts.sec.gov": {
-    "calls_24h": 1914,
+    "calls_24h": 1830,
     "failed_24h": 1,
     "status": "ok",
     "cool_min_left": 0,
@@ -125637,7 +125702,7 @@
     "last_ok": 1796165725
    },
    "api.stocktwits.com": {
-    "calls_24h": 1450,
+    "calls_24h": 1402,
     "failed_24h": 0,
     "status": "ok",
     "cool_min_left": 0,
@@ -125645,17 +125710,8 @@
     "gone": [],
     "last_ok": 1796165631
    },
-   "www.cameco.com": {
-    "calls_24h": 1085,
-    "failed_24h": 0,
-    "status": "ok",
-    "cool_min_left": 0,
-    "last_error": "",
-    "gone": [],
-    "last_ok": 1796165765
-   },
    "api.bsky.app": {
-    "calls_24h": 1080,
+    "calls_24h": 1044,
     "failed_24h": 0,
     "status": "ok",
     "cool_min_left": 0,
@@ -125663,17 +125719,26 @@
     "gone": [],
     "last_ok": 1796165636
    },
-   "data.alpaca.markets": {
-    "calls_24h": 897,
+   "www.cameco.com": {
+    "calls_24h": 1037,
     "failed_24h": 0,
     "status": "ok",
     "cool_min_left": 0,
     "last_error": "",
     "gone": [],
-    "last_ok": 1796165261
+    "last_ok": 1796166136
+   },
+   "data.alpaca.markets": {
+    "calls_24h": 874,
+    "failed_24h": 0,
+    "status": "ok",
+    "cool_min_left": 0,
+    "last_error": "",
+    "gone": [],
+    "last_ok": 1796166116
    },
    "apewisdom.io": {
-    "calls_24h": 860,
+    "calls_24h": 830,
     "failed_24h": 0,
     "status": "ok",
     "cool_min_left": 0,
@@ -125682,97 +125747,97 @@
     "last_ok": 1796165619
    },
    "www.federalregister.gov": {
-    "calls_24h": 667,
+    "calls_24h": 641,
     "failed_24h": 2,
     "status": "ok",
     "cool_min_left": 0,
     "last_error": "URLError",
     "gone": [],
-    "last_ok": 1796165765
+    "last_ok": 1796166139
    },
    "www.nrc.gov": {
-    "calls_24h": 342,
+    "calls_24h": 329,
     "failed_24h": 0,
     "status": "ok",
     "cool_min_left": 0,
     "last_error": "",
     "gone": [],
-    "last_ok": 1796165765
+    "last_ok": 1796166136
    },
    "www.world-nuclear-news.org": {
-    "calls_24h": 335,
+    "calls_24h": 322,
     "failed_24h": 0,
     "status": "ok",
     "cool_min_left": 0,
     "last_error": "",
     "gone": [],
-    "last_ok": 1796165766
+    "last_ok": 1796166140
    },
    "www.ans.org": {
-    "calls_24h": 243,
+    "calls_24h": 234,
     "failed_24h": 0,
     "status": "ok",
     "cool_min_left": 0,
     "last_error": "",
     "gone": [],
-    "last_ok": 1796165765
+    "last_ok": 1796166135
    },
    "www.prnewswire.com": {
-    "calls_24h": 243,
+    "calls_24h": 234,
     "failed_24h": 0,
     "status": "ok",
     "cool_min_left": 0,
     "last_error": "",
     "gone": [],
-    "last_ok": 1796165765
+    "last_ok": 1796166136
    },
    "www.utilitydive.com": {
-    "calls_24h": 243,
+    "calls_24h": 234,
     "failed_24h": 0,
     "status": "ok",
     "cool_min_left": 0,
     "last_error": "",
     "gone": [],
-    "last_ok": 1796165765
+    "last_ok": 1796166136
    },
    "www.datacenterdynamics.com": {
-    "calls_24h": 243,
+    "calls_24h": 234,
     "failed_24h": 0,
     "status": "ok",
     "cool_min_left": 0,
     "last_error": "",
     "gone": [],
-    "last_ok": 1796165766
+    "last_ok": 1796166138
    },
    "www.powermag.com": {
-    "calls_24h": 243,
+    "calls_24h": 234,
     "failed_24h": 0,
     "status": "ok",
     "cool_min_left": 0,
     "last_error": "",
     "gone": [],
-    "last_ok": 1796165766
+    "last_ok": 1796166138
    },
    "www.iaea.org": {
-    "calls_24h": 243,
+    "calls_24h": 234,
     "failed_24h": 0,
     "status": "ok",
     "cool_min_left": 0,
     "last_error": "",
     "gone": [],
-    "last_ok": 1796165766
+    "last_ok": 1796166138
    },
    "www.courtlistener.com": {
     "calls_24h": 98,
     "failed_24h": 19,
-    "status": "cooling",
-    "cool_min_left": 1,
+    "status": "ok",
+    "cool_min_left": 0,
     "last_error": "HTTP 429",
     "gone": [],
     "last_ok": 1796165757
    },
    "www.cbc.ca": {
-    "calls_24h": 92,
+    "calls_24h": 88,
     "failed_24h": 0,
     "status": "ok",
     "cool_min_left": 0,
@@ -125781,7 +125846,7 @@
     "last_ok": 1796165699
    },
    "world-nuclear-news.org": {
-    "calls_24h": 48,
+    "calls_24h": 46,
     "failed_24h": 0,
     "status": "ok",
     "cool_min_left": 0,
@@ -125789,8 +125854,17 @@
     "gone": [],
     "last_ok": 1796165706
    },
+   "api.eia.gov": {
+    "calls_24h": 43,
+    "failed_24h": 12,
+    "status": "ok",
+    "cool_min_left": 0,
+    "last_error": "URLError",
+    "gone": [],
+    "last_ok": 1796162900
+   },
    "www.canarymedia.com": {
-    "calls_24h": 44,
+    "calls_24h": 42,
     "failed_24h": 0,
     "status": "ok",
     "cool_min_left": 0,
@@ -125799,7 +125873,7 @@
     "last_ok": 1796163794
    },
    "www.uranium.info": {
-    "calls_24h": 44,
+    "calls_24h": 42,
     "failed_24h": 0,
     "status": "ok",
     "cool_min_left": 0,
@@ -125808,7 +125882,7 @@
     "last_ok": 1796163796
    },
    "www.bloomberg.com": {
-    "calls_24h": 44,
+    "calls_24h": 42,
     "failed_24h": 0,
     "status": "ok",
     "cool_min_left": 0,
@@ -125816,20 +125890,11 @@
     "gone": [],
     "last_ok": 1796163799
    },
-   "api.eia.gov": {
-    "calls_24h": 44,
-    "failed_24h": 13,
-    "status": "ok",
-    "cool_min_left": 0,
-    "last_error": "URLError",
-    "gone": [],
-    "last_ok": 1796162900
-   },
    "api.gdeltproject.org": {
-    "calls_24h": 33,
-    "failed_24h": 30,
+    "calls_24h": 32,
+    "failed_24h": 29,
     "status": "cooling",
-    "cool_min_left": 59,
+    "cool_min_left": 53,
     "last_error": "URLError",
     "gone": [],
     "last_ok": 1796147014
@@ -125844,7 +125909,7 @@
     "last_ok": 1796162902
    },
    "www.ercot.com": {
-    "calls_24h": 23,
+    "calls_24h": 22,
     "failed_24h": 0,
     "status": "ok",
     "cool_min_left": 0,
@@ -127094,7 +127159,7 @@
     "YOUTUBE_API_KEY"
    ]
   },
-  "checked_at": "2026-12-01 17:44",
+  "checked_at": "2026-12-01 17:53",
   "coverage": {
    "covered": [
     "ALPACA_KEY",
@@ -127115,12 +127180,12 @@
   }
  },
  "jobs_running": {
-  "at": "2026-12-01 17:53",
+  "at": "2026-12-01 18:01",
   "jobs": [
    {
     "job": "officialdaily.py daily",
     "since": "17:50",
-    "minutes": 3
+    "minutes": 10
    }
   ]
  },
