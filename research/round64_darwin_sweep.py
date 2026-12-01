@@ -1,5 +1,9 @@
 """Round 64 (2026-11-29): the Darwin audit of the live rules, on the whole-account simulator.
-Data: run research/round64_data.py first in a fresh environment (it rebuilds the /tmp files below with yfinance).
+Data: run research/round64_data_official.py first in a fresh environment (it rebuilds the /tmp files below from the
+official data/daily prices, 2016 on; the old Yahoo builder round64_data.py is retired). On official data the run starts
+when the S&P 200-day average first exists (about 2016-10-20) and the halves are 2016-20 and 2021-26 (START=YYYY-MM-DD
+overrides the start). The results quoted below are the Yahoo-era ones (2008-2026); the official rerun is in
+research/hunt/log.md (req-sim-official, 2026-12-01) and research/round64_official_results.json.
 
 One simulator runs every live rule together (panic rebound, sharp drop incl. the tier-2 list and the slot swap, comeback,
 fear fading, AI power day, year-end, Thanksgiving) with parking (SSO above the S&P 200-day, T-bills below), 10% cash kept,
@@ -197,20 +201,27 @@ def run(start, end=None, parking=True, rules=("panic","sharp","comeback"), cost=
 allr=tuple(r for r in ("panic","sharp","comeback","fear","ai","yearend","tg") if r!=os.environ.get("DROPRULE",""))
 STATE={}
 TR=[]
-e,cg,dd,n,yr=run("2008-01-01",rules=allr,brake=0.25)
-e1=e.loc[:"2018-12-31"]; e2=e.loc["2019-01-01":]
+_s0=max(pd.Timestamp("2008-01-01"),sma.first_valid_index())
+START=os.environ.get("START",str(_s0.date()))
+OFFICIAL=pd.Timestamp(START)>=pd.Timestamp("2015-01-01")  # official data (2016 on): halves 2016-20 / 2021-26
+H1,H2=(("2020-12-31","2021-01-01") if OFFICIAL else ("2018-12-31","2019-01-01"))
+e,cg,dd,n,yr=run(START,rules=allr,brake=0.25)
+e1=e.loc[:H1]; e2=e.loc[H2:]
 f=lambda x:((x.iloc[-1]/x.iloc[0])**(365.25/(x.index[-1]-x.index[0]).days)-1)*100
 _q=[('08-12','2008-01-01','2012-12-31'),('13-18','2013-01-01','2018-12-31'),('19-22','2019-01-01','2022-12-31'),('23-26','2023-01-01','2026-12-31')]
-print('QUAD '+' '.join(f"{n} {f(e.loc[a:b]):5.1f}" for n,a,b in _q), flush=True)
-print(f"WITHOUT {os.environ.get('DROPRULE','(nothing)'):9s}: {cg*100:5.1f}%/yr (08-18 {f(e1):5.1f}%, 19-26 {f(e2):5.1f}%) worst {dd*100:6.1f}% (08-18 {((e1/e1.cummax()-1).min())*100:.1f}, 19-26 {((e2/e2.cummax()-1).min())*100:.1f}) ${e.iloc[-1]:,.0f} trades {n}",flush=True)
+if OFFICIAL: _q=[('16-18',START,'2018-12-31'),('19-22','2019-01-01','2022-12-31'),('23-26','2023-01-01','2026-12-31'),('19-26','2019-01-01','2026-12-31')]
+print('QUAD '+' '.join(f"{n} {f(e.loc[max(a,START):b]):5.1f}" for n,a,b in _q if pd.Timestamp(b)>pd.Timestamp(START)+pd.Timedelta(days=60)), flush=True)
+_h=('16-20','21-26') if OFFICIAL else ('08-18','19-26')
+print(f"WITHOUT {os.environ.get('DROPRULE','(nothing)'):9s}: {cg*100:5.1f}%/yr ({_h[0]} {f(e1):5.1f}%, {_h[1]} {f(e2):5.1f}%) worst {dd*100:6.1f}% ({_h[0]} {((e1/e1.cummax()-1).min())*100:.1f}, {_h[1]} {((e2/e2.cummax()-1).min())*100:.1f}) ${e.iloc[-1]:,.0f} trades {n} from {START}",flush=True)
 
 import collections
 tr=pd.DataFrame(TR,columns=['rule','yr','ret','held','entry'])
-tr['era']=np.where(tr.yr<=2018,'2008-18','2019-26')
+tr['era']=np.where(tr.yr<=2020,'2016-20','2021-26') if OFFICIAL else np.where(tr.yr<=2018,'2008-18','2019-26')
 g=tr.groupby(['rule','era']).agg(n=('ret','size'),avg=('ret','mean'),med=('ret','median'),win=('ret',lambda x:(x>0).mean()),held=('held','mean'))
 g['avg']=(g.avg*100).round(2); g['med']=(g.med*100).round(2); g['win']=(g.win*100).round(0); g['held']=g.held.round(1)
 print(g.to_string())
 tr.to_pickle(os.environ.get('TROUT','/tmp/wide/stack_trades2.pkl'))
+if os.environ.get('YROUT'): yr.round(2).to_json(os.environ['YROUT'])
 
 
 if os.environ.get("EXPECT") == "1":  # per-buy-day expectations (the Darwin scoreboard's yardstick)
