@@ -26,6 +26,7 @@ import jobguard  # no restart while data jobs run (Nov 30)
 import keycheck  # every key tested on a real request after each start (Dec 1)
 import sizing  # earned sizing: tiers from the graded record and the luck bar, hard caps (Dec 1)
 import jackpot  # thesis bets with a fixed maximum loss, paper only, fed by the licensing calendar (Dec 1)
+import tiingo  # prices before 2016 for the 2011-2020 core test; VM-only storage, never the repo or the page (Dec 1)
 import gate, signals, feed, shadow, options_rec, inbox, research_lab, desk_memory, collector, reactors, archive, discovery, dossier, jobs, peers, world, uprice, congress, price_events, people, notes, plant, optspec, sput, catalysts, redteam, earnings, weekly, weather, shocks, licenses, deals, radarlog, watchdog, recent, judgment, afterhours, market, news, intel, account, learning, ops, memory, patient, broker as brk, dashboard, darwin, teambook, pattern_lab, social, radar, ratekeeper, vault, ledger, bigdata, egress, hunt, failures, conditions, bench, playbook, sector_map, nonnews, datagaps, evolution, holders13f, players, mechanics
 from agents import Desk, Budget, MOCK
 
@@ -5746,6 +5747,12 @@ def main():
             alive["t"] = time.time()
             now = market.now_et()
             weekday = now.weekday() < 5
+            try:  # a key added with deploy/add-key.sh asks for a restart; it waits for a safe moment like new code (jobguard.py)
+                names_ = jobguard.key_request(st, now)
+                if names_:
+                    print("new key waits for a safe restart:", ", ".join(names_), flush=True)
+            except Exception as e:
+                print("restart request:", type(e).__name__, flush=True)
             try:  # new code that waited for the data jobs loads at the first loop after the last one ends (jobguard.py)
                 jobs_ = jobguard.note(st, now)
                 go_, _why = jobguard.ready(st, now, weekday and not market.is_holiday(now.date()), jobs_)
@@ -5774,6 +5781,10 @@ def main():
                 licensing_tick(st, now)
             except Exception as e:
                 print("licensing tick", type(e).__name__, secrets_guard.scrub(str(e))[:120])
+            try:  # prices before 2016 from Tiingo, kept on the VM only (personal-use terms); evenings until complete (tiingo.py, Dec 1)
+                tiingo.tick(st, now, lambda key, title, body: notify_once(st, key, title, body), CFG)
+            except Exception as e:
+                print("tiingo tick", type(e).__name__, secrets_guard.scrub(str(e))[:120])
             active = weekday and dt.time(8, 0) <= now.time() <= dt.time(19, 0)  # every minute while it matters
             # off-hours: a full cycle every 10 min weeknights, 30 min weekends; in between, news every minute (news_tick) and your posts at once
             due = active or time.time() - last_cycle >= (600 if weekday else 1800)
