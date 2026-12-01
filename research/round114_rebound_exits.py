@@ -1,4 +1,4 @@
-"""Round 112: exits for the rebound setups (Faudel, Dec 1 2026, #4): "For the rebound setups, over the full history, compare:
+"""Round 114: exits for the rebound setups (Faudel, Dec 1 2026, #4): "For the rebound setups, over the full history, compare:
 the current +10% target, a trailing stop that lets winners run, and a split (sell half at the target, trail the rest).
 Count the trials, use the luck bar, and change nothing unless a new rule clears it."
 
@@ -17,8 +17,8 @@ Two measurements, both on official prices (Alpaca SIP daily bars, round64_data_o
      overnight) with only this setup's exit changed (its tier record also rebuilt with the new exit). A new exit must not
      deepen the account's worst drop.
 A new exit passes only if it beats today's on the average bet in both halves, its t on the difference is at or above the
-bar, and the account's worst drop is no deeper. Output: research/round112_rebound_exits.json; the 30 trials go to
-research/trials_inbox.json. Run on the sandbox or the VM:  python3 research/round112_rebound_exits.py
+bar, and the account's worst drop is no deeper. Output: research/round114_rebound_exits.json; the 30 trials go to
+research/trials_inbox.json. Run on the sandbox or the VM:  python3 research/round114_rebound_exits.py
 """
 import datetime as dt
 import json
@@ -223,14 +223,14 @@ if __name__ == "__main__":
                   f"t {pr['t']} | halves {fh.get('diff_pct')} / {sh.get('diff_pct')} | acct {acct['cagr_19_26']}%/yr worst "
                   f"{acct['worst_drop_19_26']}% (16-26 {acct['cagr_16_26']}%, {acct['worst_drop_16_26']}%) | {'PASS' if ok else 'fail'} "
                   f"({time.time() - t1:.0f}s)", flush=True)
-    json.dump(out, open(os.path.join(HERE, "round112_rebound_exits.json"), "w"), indent=1, default=str)
+    json.dump(out, open(os.path.join(HERE, "round114_rebound_exits.json"), "w"), indent=1, default=str)
     ib = os.path.join(HERE, "trials_inbox.json")
     d = json.load(open(ib))
     items = d.get("items") if isinstance(d.get("items"), list) else d.setdefault("entries", [])
-    rid = "chat-2026-12-01-round112"
+    rid = "chat-2026-12-01-round114"
     if not any(x.get("id") == rid for x in items):
         items.append({"id": rid, "at": dt.datetime.now().strftime("%Y-%m-%d %H:%M"), "by": "chat", "family": "rebound_exits",
-                      "n": N_TRIALS, "what": "round 112: 5 rebound setups x 6 exits (trailing stop at 1/1.5/2 usual daily moves "
+                      "n": N_TRIALS, "what": "round 114: 5 rebound setups x 6 exits (trailing stop at 1/1.5/2 usual daily moves "
                       "under the best close; split: half at +10%, trail the rest) vs today's exits, official prices 2016-10-17 "
                       "to 2026-11-30, 0.2% costs, paired per bet + whole account (approved live settings)",
                       "verdict": ("passed: " + ", ".join(f"{p['setup']} {p['exit']}" for p in out["passed"])) if out["passed"]

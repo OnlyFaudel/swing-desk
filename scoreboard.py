@@ -166,7 +166,7 @@ def lines_skips(sg):
 
 def lines_exits():
     try:
-        d = json.load(open(os.path.join(ROOT, "research", "round112_rebound_exits.json")))
+        d = json.load(open(os.path.join(ROOT, "research", "round114_rebound_exits.json")))
     except Exception:
         return ["The exit test hasn't run yet."]
     passed = d.get("passed") or []
