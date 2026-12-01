@@ -247,3 +247,17 @@ Rotation: 1 insiders/holders -> 2 government/regulators -> 3 people -> 4 idea la
 - Next run: thread 4 (idea lab). Candidate: "pre-revenue reactor names after a big customer headline" (SMR TVA Sep 2025, OKLO
   Meta Jan 2026, NNE/OKLO deal days) - collect official headline times and test fade-the-pop with the whole-account simulator
   (round64_data_official.py now exists). Also record the House permitting result and the Dec 3 Texas PUC vote if no one has.
+
+## 2026-12-01 ~12:50 UTC, thread 4 (idea lab: do own deal-headline pops fade?)
+- Owner questions: none open (no "from": "owner" items in research_queue). round78/83/84 JSON still not on main.
+- Test round109_deal_pops.py (official daily, 0.2% cost, entry close of d+1, per-day clustered): 26 curated own deal headlines
+  (customer PPAs, fuel/industrial partners, government awards/loans; OKLO, SMR, NNE, LEU, CEG, VST, TLN, CCJ, UUUU, 2023-10..2026-10).
+  Reaction +7.5% (t 4.0). Afterwards -2.0% / -5.0% vs SPY over 5/20 sessions (median -4.1%, 32% up; vs NLR -3.5%); big pops
+  (>= +10%, n 10) -5.9% over 5 (t -2.7, 2 of 10 up). Independent check: all other 2-day +10% pops in core 10 + reactor names do NOT
+  fade (2016-20 +3.5% mean / -3.1% median over 20; 2021-26 +3.5% / -3.3%). Placebo p ~0.05. No 2016-20 deal sample exists.
+  Verdict: REJECTED as a buy (don't extend earnings_pop to deals); fade is recent-only, short-side, so context for trimming only.
+  Simulator not run (not a win). ~30 variants to trials_inbox (family news_pop_fade).
+- Not done: House permitting floor result (H.R. 2347 Senate amendment, on the Dec 1 schedule) not out yet at 07:50 ET.
+- Next run: thread 5 (data scout) - a free, dated company press-release feed (BusinessWire/GlobeNewswire RSS per company, SEC 8-K
+  item 1.01/7.01/8.01 filing times via the VM) so deal headlines can be tagged automatically and this fade watched live; also record
+  the House permitting result and the Dec 3 Texas PUC Comanche Peak vote if no other routine has.
