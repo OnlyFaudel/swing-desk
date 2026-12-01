@@ -673,3 +673,67 @@ One entry per run, newest at the bottom: time, item id and kind, what was found 
   2. Then the thin cards.
   3. req-bigtech-transcripts run 2 once Oracle's date notice is out (about Dec 2).
   - The priority-5 requests still wait for data/daily.
+
+## 2026-11-30 23:20 ET: req-sim-official (request, priority 5): rebuild the whole-account simulator's data on official prices. FINISHED (one rerun left once DGS3MO lands)
+- Picked it because data/daily now has `_complete: true` (updated 2026-11-30 22:09, 669 tickers, 2016-01 to 2026-11), so the highest-priority request is doable. Requests go before queue items at equal priority.
+- **Built** research/round64_data_official.py. It writes the same four /tmp files from officialdaily.load(), with no Yahoo and no network:
+  - daily_max.pkl: total-return prices from the official `ret`, anchored to the last traded close like Yahoo's auto_adjust. Open/High/Low are scaled the same way. Volume = traded dollar volume / adjusted close, so the $5M liquidity test uses real traded dollars.
+  - cross.pkl: kept under the Yahoo names so old scripts run. ^VIX = Cboe. ^TNX = DGS10, NG=F = HENRYHUB and CL=F = WTI. The last two are EIA SPOT prices, not futures.
+  - wide.pkl: split-adjusted only, like Yahoo's "unadjusted" Close. It found 21 clean splits (AAPL, NVDA x2, TSLA x2, GOOGL, AMZN, AVGO, WMT, NFLX ...). Spin-offs stay as raw moves, as on Yahoo.
+  - sso.pkl: SPY, SSO adjusted. ^IRX = DGS3MO.
+  - Left out, with no official daily source here: HG=F, KAP.L, SRUUF. No live rule reads them. The only cross.pkl reader that uses one is research/round3_calendar_tests.py (KAP.L, an old calendar study).
+  - SQ ends 2025-01-17 (renamed XYZ). I appended XYZ to research/official_universe.json, and the builder splices it onto SQ once fetched. X ends 2025-06-17 and MDC ends 2024-04-18, as on Yahoo.
+- **Changed** research/round64_darwin_sweep.py, keeping the old behaviour for 2008 data:
+  - On official data it starts 2016-10-17, the first day with an S&P 200-day average. START= overrides this.
+  - **The sweep's halves are now 2016-20 and 2021-26.** Sub-periods are 16-18 / 19-22 / 23-26.
+  - YROUT= saves yearly returns.
+  - The first line of round64_data.py now says it is retired and points to the official builder.
+- **Result, live settings** (WIDE=1 RES=0.1 SLOTSWAP=sharp GMIN=0.06 MUT=psize=0.75), from 2016-10-17 to 2026-11-30:
+  - **36.2%/yr: 2016-20 29.4%, 2021-26 41.7%. Worst drop -32.9% (2016-20).**
+  - Sub-periods: 16-18 26.5, 19-22 38.3, 23-26 40.3.
+  - Years: 2017 +59.5, 2018 -8.7, 2019 +23.7, 2020 +42.4, 2021 +84.6, 2022 +12.3, 2023 +27.7, 2024 +59.4, 2025 +60.3, 2026 YTD +13.8.
+  - Full JSON: research/round64_official_results.json.
+- **Leave one rule out** (cagr / 2016-20 / 2021-26):
+
+  | Rule left out | cagr | 2016-20 | 2021-26 |
+  |---|---|---|---|
+  | sharp | 29.1 | 23.7 | 33.7 |
+  | panic | 31.9 | 29.3 | 34.1 |
+  | ai | 33.1 | 26.5 | 38.4 |
+  | comeback | 33.4 | 27.0 | 38.6 |
+  | fear | 34.9 | 28.7 | 39.9 |
+  | year-end | 35.8 | 29.6 | 41.0 |
+  | Thanksgiving | 36.3 | 29.5 | 41.7 |
+
+  - The conclusions are the same as on Yahoo: every rule but year-end and Thanksgiving earns its place, and those two add about nothing.
+  - Panic now looks better than on Yahoo. That is because the 2008-18 half, where it hurt, is gone; in 2016-20 it is neutral.
+  - The 3/4 panic size still beats full size in both halves: 29.4 / 41.7 vs 28.4 / 41.3.
+- **Compared with the Yahoo-era results over the same years.** Same settings on Yahoo: 19-22 36.5 and 23-26 38.3 (round64, Nov 29); 34.2 and 39.9 (round86 baseline, Nov 30). Official: 38.3 and 40.3, about 1-2 points higher. What explains it, and what doesn't:
+  1. **Yahoo's own reruns already moved 19-22 by about 2 points between downloads one day apart** (36.5 vs 34.2). A gap of this size is within Yahoo's own noise.
+  2. **Start year (2016 vs 2008)** changes the account's path and the 25% drawdown brake's peak. Starting on 2019-01-02 instead gives 19-22 37.6 (vs 38.3), so about 0.7 point.
+  3. **T-bills earn 0 here** (DGS3MO not saved yet). This pushes the official numbers DOWN, so it can't explain them being higher. Hard upper bound on the effect: under 0.9%/yr (SPY below its 200-day on 16% of days, 81% of 2022).
+  4. **Tier-2 dividends:** total-return instead of split-only gives 36.1% vs 36.2%. Nothing.
+  5. **Per rule, per buy day, 2019-26** (official vs registry/Yahoo):
+
+     | Rule | Official | Yahoo |
+     |---|---|---|
+     | panic | +3.63% (59 days) | +3.55% (56) |
+     | fear | +12.34% (9) | +12.74% (9) |
+     | year-end | +4.09% (6) | +4.08% (6) |
+     | Thanksgiving | +0.78% (8) | +0.06% (7) |
+     | ai | +2.81% (47, 75 trades) | +2.63% (48, 85 trades) |
+     | sharp | +1.36% (378) | +1.15% (359) |
+     | comeback | +12.15% (22) | +8.48% (25) |
+
+     - Thanksgiving: without the 2026-11-24 day, which the Yahoo yardstick predates, official is +0.04%.
+     - Sharp: 19 more buy days and +0.21. Not traced to one cause in this run. Candidates are the dollar-volume definition at the $5M edge and small-name adjustment differences.
+     - Comeback: sd 36, so this is noise.
+     - Panic, fear, year-end and Thanksgiving match closely.
+  - **Verdict:** the official rebuild reproduces the Yahoo-era conclusions. The whole-account numbers over the same years are 1-2 points higher, which is inside the spread Yahoo's own reruns showed.
+- **For the other researchers:** research/round64_data_official.py now exists, so "simulator pending" no longer applies. Run it first in a fresh environment. Expect a 2016-26 record, not 2008-26.
+- **Luck check:** none. This is a rebuild, not a new test (the request says so). The 10 runs here were a reproduction and its checks, with no rule variants. Nothing was added to the trial inbox.
+- **Still open (small):**
+  - Once data/daily has DGS3MO (the Treasury refill waits for the 6:40 AM push and the 5:50 PM top-up writes the rows), rerun `python3 research/round64_data_official.py --force` and the live sweep. Then update round64_official_results.json and this log with the T-bill numbers.
+  - Next runs: skip this until DGS3MO is in data/daily.
+  - Optional for the bot's team: the registry yardsticks in signals_registry.json live_rules are still Yahoo-era. The official ones are in the results JSON, and the bot's team decides whether to swap them.
+- **Next run:** req-second-sector-official (priority 4) is now doable: data/daily is complete, and check 3 can use the official simulator.

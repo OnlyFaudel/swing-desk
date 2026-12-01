@@ -1,0 +1,217 @@
+{
+ "for": "req-sim-official",
+ "written": "2026-12-01 (Hunter)",
+ "how": "research/round64_data_official.py (official data/daily, no Yahoo) then WIDE=1 RES=0.1 SLOTSWAP=sharp GMIN=0.06 MUT=psize=0.75 python3 research/round64_darwin_sweep.py; start 2016-10-17 (first day with an S&P 200-day average), halves 2016-20 / 2021-26",
+ "caveat": "DGS3MO is not in data/daily yet (the Treasury refill waits for the 6:40 AM push), so T-bill parking below the S&P 200-day earned 0 here. SPY was below its 200-day on 16% of days (81% of 2022), so the true numbers are a little higher; hard upper bound under 0.9%/yr. Rebuild with --force and rerun once DGS3MO lands.",
+ "live": {
+  "cagr": 36.2,
+  "h2016_20": 29.4,
+  "h2021_26": 41.7,
+  "worst_drop": -32.9,
+  "q16_18": 26.5,
+  "q19_22": 38.3,
+  "q23_26": 40.3,
+  "q19_26": 39.0,
+  "end_value_from_1000": 22781,
+  "yearly": {
+   "2016 (from Oct 17)": 15.3,
+   "2017": 59.5,
+   "2018": -8.7,
+   "2019": 23.7,
+   "2020": 42.4,
+   "2021": 84.6,
+   "2022": 12.3,
+   "2023": 27.7,
+   "2024": 59.4,
+   "2025": 60.3,
+   "2026 (to Nov 30)": 13.8
+  }
+ },
+ "panic_full_size_psize1": {
+  "cagr": 35.5,
+  "h2016_20": 28.4,
+  "h2021_26": 41.3,
+  "worst_drop": -32.7,
+  "note": "the 3/4 panic size still wins in both halves (+1.0 / +0.4)"
+ },
+ "leave_one_out": {
+  "panic": [
+   31.9,
+   29.3,
+   34.1
+  ],
+  "sharp": [
+   29.1,
+   23.7,
+   33.7
+  ],
+  "comeback": [
+   33.4,
+   27.0,
+   38.6
+  ],
+  "fear": [
+   34.9,
+   28.7,
+   39.9
+  ],
+  "ai": [
+   33.1,
+   26.5,
+   38.4
+  ],
+  "yearend": [
+   35.8,
+   29.6,
+   41.0
+  ],
+  "tg": [
+   36.3,
+   29.5,
+   41.7
+  ],
+  "columns": "cagr, 2016-20, 2021-26 (live 36.2, 29.4, 41.7)"
+ },
+ "checks": {
+  "tier2_total_return_instead_of_split_only (WIDEADJ=1)": [
+   36.1,
+   29.3,
+   41.6
+  ],
+  "start_2019_01_02": {
+   "q19_22": 37.6,
+   "q23_26": 40.3
+  }
+ },
+ "yardsticks_2019_26_per_buy_day": {
+  "panic_rebound": {
+   "official": [
+    59,
+    3.63,
+    10.04,
+    66,
+    106
+   ],
+   "yahoo": [
+    56,
+    3.55,
+    10.41,
+    66,
+    104
+   ]
+  },
+  "sharp_drop": {
+   "official": [
+    378,
+    1.36,
+    12.69,
+    60,
+    461
+   ],
+   "yahoo": [
+    359,
+    1.15,
+    12.27,
+    60,
+    433
+   ]
+  },
+  "comeback": {
+   "official": [
+    22,
+    12.15,
+    36.02,
+    45,
+    33
+   ],
+   "yahoo": [
+    25,
+    8.48,
+    32.39,
+    44,
+    34
+   ]
+  },
+  "fear_fade": {
+   "official": [
+    9,
+    12.34,
+    16.5,
+    89,
+    32
+   ],
+   "yahoo": [
+    9,
+    12.74,
+    16.64,
+    89,
+    33
+   ]
+  },
+  "ai_power": {
+   "official": [
+    47,
+    2.81,
+    5.86,
+    66,
+    75
+   ],
+   "yahoo": [
+    48,
+    2.63,
+    6.07,
+    67,
+    85
+   ]
+  },
+  "year_end": {
+   "official": [
+    6,
+    4.09,
+    5.3,
+    83,
+    17
+   ],
+   "yahoo": [
+    6,
+    4.08,
+    5.3,
+    83,
+    17
+   ]
+  },
+  "thanksgiving": {
+   "official": [
+    8,
+    0.78,
+    3.15,
+    62,
+    46
+   ],
+   "yahoo": [
+    7,
+    0.06,
+    2.53,
+    57,
+    43
+   ],
+   "official_without_2026": [
+    7,
+    0.04
+   ]
+  },
+  "columns": "buy days, avg % per buy day, sd, % won, trades (yahoo = signals_registry.json live_rules)"
+ },
+ "yahoo_same_settings_for_reference": {
+  "round64 (Nov 29)": {
+   "q19_22": 36.5,
+   "q23_26": 38.3,
+   "worst": -36.9
+  },
+  "round86 no-gate baseline (Nov 30)": {
+   "q19_22": 34.2,
+   "q23_26": 39.9
+  }
+ },
+ "trials": "none (a rebuild, not a new test)"
+}
