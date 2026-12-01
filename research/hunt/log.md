@@ -600,3 +600,40 @@ One entry per run, newest at the bottom: time, item id and kind, what was found 
   1. **About Dec 10:** the Dec 2026 FERC meeting day (Sunshine notice) and PJM's 2029/30 results day (PJM release or Inside Lines when the window closes Dec 15). After those, close this request.
   2. Optional: URA's pre-2024 rebalance rule (an older Global X statutory prospectus), and URNM's 2020-21 quarterly day.
   3. Next run: the priority-5 requests still wait for data/daily. Take unanswered-9cba67478c (earnings-miss and guidance-cut alerts for the miners) next.
+
+## 2026-11-30 21:14 ET: unanswered-9cba67478c (unanswered, priority 3): do earnings-miss and guidance-cut alerts for the uranium miners predict multi-day drift? FINISHED
+
+- Picked it because no priority-5 or -4 work is doable now (req-sim-official and req-second-sector-official wait for data/daily, which reached 2019-12 at 20:37; req-x-retest waits until Dec 14), every priority-3 request is waiting on dates, and the 20:20 run named this one next.
+- **Baseline re-built on official prices.** The Radar's "company_update (miners)" figure comes from the SEC history file. On data/candles15 closes (CCJ, UEC, UUUU, DNN vs SPY, 0.2% cost, entry the close after the event): 180 days, -1.1% at 20 sessions, 39% up (t -1.07). All of them fall in 2016-18, because the history file stops there for these names. This matches the Radar's -0.9% / 44%. For comparison, every 5th session for the same names gives +1.3% at 20 (n 545).
+- **The repo's headline archives have almost no miss headlines for the miners.** A keyword scan of archive_events, history_events and events.json found 2 hits. So the event list was built from news and company sources instead: **15 dated events.**
+  - **CCJ (8):**
+    - Guidance cuts: Oct 27 2017, Sep 5 2023 (the update came out Sunday Sep 3, before Labor Day), Aug 29 2025.
+    - Misses: Feb 8 2024, Apr 30 2024 (EBITDA), Jul 31 2026.
+    - Both a miss and a cut: Oct 29 2021, Oct 30 2026.
+  - **UUUU (3):** misses Nov 4 2025 and Nov 4 2026; "lower end of guidance" Nov 4 2024 (soft, counted only in the all-events group).
+  - **UEC (4):** misses Mar 17 2025 (dated by the Zacks article), Dec 10 2025, Jun 9 2026, Sep 29 2026.
+- **Result: the bad news is priced on the day, and nothing reliable follows.**
+  - Reaction window (close d-1 to close d+1): -3.8% average, 20% up (t -1.96).
+  - Entering after the reaction (close of d+1):
+    - All 15 events: +2.3% at 5 sessions (t 1.10), -0.6% at 10, +2.1% at 20 (n 13, t 0.80).
+    - Misses only (11): +0.9% at 5, **-5.3% at 10 (t -1.65, 36% up)**, -0.3% at 20 (n 9).
+    - Guidance cuts (5, all Cameco): **+5.1% at 5 sessions (t 3.25, 5 of 5 up)**, +4.9% at 10, +2.9% at 20.
+  - Entering at the close of the alert day gives the same picture: misses -4.4% at 10 (t -1.48), -2.4% at 20.
+  - A Cameco production cut is also a supply cut for the uranium market, which fits the supply_cut card (+3.4% pooled at 20 days). It is not a short signal.
+- **Verdict: rejected as a trading trigger.** Miss days don't do reliably worse than the baseline once the day itself is over. Keep the Radar's keywords for explaining a move (cause tagging, as on Oct 30 2026), not for trading.
+  - Limits:
+    - Only 1 of the 15 events is in 2016-20, so there is no first half and this can't pass the house rules by design.
+    - Two UEC misses couldn't be dated (Q3 FY24, Q1 FY25) and were left out rather than guessed.
+    - NXE and DNN are developers, so earnings consensus doesn't matter for them.
+    - The two newest events don't have a full 20-session window yet.
+    - The consensus figures come from news articles, and sources differ (UUUU Q3 2025: -0.05 vs -0.06).
+- **Luck check:** family earnings_drift (8 trials in the ledger). This run adds **18 variants**: 3 groups × 3 horizons × 2 entries. N is about 26, so the hurdle is t >= 2.55.
+  - Only the guidance-cut 5-session cell clears it (t 3.25). It rests on 5 events, all CCJ, four of them after 2021, and its sign is the opposite of what the question asked, so it is not a result.
+  - Logged in research/trials_inbox.json (id hunter-2026-12-01-miner-miss-drift).
+- Written: research/hunt/answers.json ("for": "unanswered-9cba67478c"), script research/hunt_miner_miss_drift.py. The 20 source URLs are in the answers entry.
+- Possible follow-up, not queued: "a Cameco production-guidance cut is a buy for 5 days" has 5 examples. It could join the supply_cut_news family with Kazatomprom and Paladin/Boss cuts to get more examples, through the pattern queue, if the Night Shift wants it.
+- Still open: nothing for this item. Next runs:
+  1. unanswered-bf1566fd05 (earnings and guidance headlines catching stock-specific moves);
+  2. unanswered-fd4918a971 (analyst upgrades on the fuel names; check the desk fact "News and filings that do NOT predict our stocks" first);
+  3. then the thin cards.
+  The priority-5 requests still wait for data/daily to finish.
