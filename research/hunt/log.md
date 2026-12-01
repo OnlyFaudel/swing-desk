@@ -547,3 +547,34 @@ One entry per run, newest at the bottom: time, item id and kind, what was found 
   2. Sprott's November/December uranium report and any new Ciampaglia or Jander talks.
   3. **About Jan 2-10:** grade the four claims due Dec 31 (spot and long-term at year-end, SPUT pounds bought and money raised from Sep 10 to Dec 31, and UxC's Q4 term volume), plus the Aug 18 September-contracting claim.
   This request stays open as a standing job. The next run can take a priority-3 queue item (unanswered-3a4a5a14ff or a thin card) instead.
+
+## 2026-11-30 19:15 ET: unanswered-3a4a5a14ff (unanswered, priority 3): do beat-plus-guidance-raise days in CEG, VST, TLN drift afterwards? FINISHED
+
+- Picked it because no priority-5 or -4 work is open (req-x-retest waits until Dec 14), every priority-3 request is waiting on dates (req-conference-calendar ~Dec 14, req-bigtech-transcripts ~Dec 2, req-calendar-history ~Dec 10, req-claims-log grades ~Jan 2-10), and the 18:35 run named this item next.
+- Night Shift round 87 (desk fact, rejected) had already answered it, but with Yahoo prices and a proxy (a beat plus a big reaction standing in for "beat + raise"). This run re-checked it the way the question asks: **real guidance raises, official prices only.**
+  - **Guidance labels from 29 company releases** (SEC 8-K exhibits, IR pages, Business Wire, and finviz/Seeking Alpha copies of the releases). Midpoint rule: a raise means the current-year guidance midpoint went up.
+    - **12 raises:** VST Aug 9 2023, Nov 7 2023, Nov 7 2024, Nov 6 2026; CEG Aug 3 2023, Nov 6 2023, Aug 6 2024, Nov 4 2024, Aug 6 2026, Nov 9 2026; TLN Nov 14 2024, Aug 5 2026.
+    - **1 FCF-only raise:** VST Nov 6 2025.
+    - **15 no-raise** (reaffirmed, narrowed around the same midpoint, lowered, or no guidance given). TLN Nov 5 2025 "narrowed" but its midpoint fell. CEG Feb 24 2026 gave no guidance (it came on a later call).
+  - **Prices:** daily closes built from data/candles15 (Alpaca 15-minute bars; last bar of each day). Report dates from memory/earnings_dates.json.
+  - **Method:** entry at the close after the 2-session reaction window, then 5/10/20 sessions vs SPY, minus 0.2% cost, same-day trades averaged first.
+- **Result: a raise is priced on the day; nothing drifts afterwards.**
+  - Raise days: 5 sessions -0.19% (n 12, t -0.22, 42% up); 10 sessions -1.27% (t -0.94); 20 sessions -0.71% (n 10, t -0.26, 50% up).
+  - Counting the FCF-only raise: 20 sessions -1.82% (n 11).
+  - No-raise reports: 20 sessions -0.51% (n 14).
+  - All 49 reports from 2021-26: 20 sessions +0.62% (n 46, t 0.43).
+  - The two latest raises were down vs SPY 10 sessions later: VST Nov 6 2026 -4.0%, CEG Nov 9 2026 -8.8%.
+- **Verdict: rejected, which agrees with round 87.** Don't add a guidance-raise search as a trading rule for the power names, and keep earnings_pop's 8% bar.
+  - A guidance-raise headline is still worth tagging as the CAUSE of a results-day move (it explains Radar blind spots). It is not a reason to buy afterwards.
+  - Limits:
+    - There is no 2016-20 half (CEG listed in 2022, TLN relisted in 2023, VST report dates only from 2021), so this could never pass the house rules.
+    - At about 10 raises, even a +5% mean couldn't clear the hurdle (t >= 3.4).
+    - 12 of the 49 reports are unlabelled: VST 2021-22 and some Q4/Q1 releases. CEG's Q1 2026 page failed to load.
+    - Raw closes: no splits in these names; dividends ignored.
+- **Luck check:** family power_earnings_drift (Night Shift round 87 tested 300 variants; not in the ledger yet). This run adds **6 variants**: raise and raise-including-FCF, each at 5/10/20 sessions. The no-raise and all-report rows are baselines. N is about 306 and the hurdle is t >= 3.38. Nothing came close (best |t| 1.24, and negative).
+- Written: research/hunt/answers.json ("for": "unanswered-3a4a5a14ff"), script research/hunt_power_guidance_raise.py. Sources are the 29 release URLs listed in the answers.json entry.
+- Still open: nothing for this item. Next runs: the other three Radar earnings questions:
+  - unanswered-9cba67478c (earnings-miss and guidance-cut keyword alerts for the miners);
+  - unanswered-bf1566fd05 (earnings and guidance headlines catching stock-specific moves);
+  - unanswered-fd4918a971 (analyst upgrades on the fuel names): partly covered already by the desk fact "News and filings that do NOT predict our stocks". Check that fact first and re-test on official data.
+  Then the thin cards.
