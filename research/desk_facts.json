@@ -2298,6 +2298,43 @@
    ],
    "expires": "2027-03-31",
    "source": "https://ir.nanonuclearenergy.com/news-releases/news-release-details/nano-nuclear-reports-fy-2026-financial-results-and-provides ; https://stocktwits.com/news-articles/markets/equity/nne-stock-slumps-nearly-4-overnight-on-q4-revenue-miss-management-shifts-focus-to-execution-as-kronos-fuel-tests-approach/cNPCH4kR98j ; https://ca.investing.com/news/stock-market-news/earnings-call-transcript-nano-nuclear-rises-on-cash-strength-in-q4-2026-93CH-4986612 ; data/daily"
+  },
+  {
+   "topic": "Year-end bounce rule re-tested on OFFICIAL prices before it fires Fri Dec 18 2026: the core tier (3 worst of our 10, 10% each) and the wider tier (5 worst related/big stocks, 3% each) (Night Shift round 106, 2026-12-01)",
+   "answer": "research/round106_year_end.py (+ .json), data/daily only (Alpaca SIP adjusted returns), the 10 year-ends Dec 2016 - Dec 2025 (halves 2016-20 and 2021-25, 5 years each; no official source before 2016), live timing: first session on/after Dec 18, buy at that close, YTD from each name's first close of the year (no look-ahead), sell at the first close on/after Jan 13 (core) / Jan 15 (wide), 0.2% round trip, one equal-weight number per year, t across years. CORE TIER (3 worst YTD of CCJ NXE UEC DNN UUUU LEU BWXT CEG VST TLN): +11.0% a year on average (median +11.3%, up 7 of 10; t 2.2); vs SPY +8.8% (t 1.8, 6 of 10): 2016-20 +10.3% (t 1.1), 2021-25 +7.4% (t 1.8). Year by year: 2016 +43.8 (UUUU/UEC/CCJ), 2017 -9.4 (LEU/CCJ/DNN), 2018 +14.2 (LEU/UEC/NXE), 2019 -1.9, 2020 +15.9, 2021 +8.3, 2022 +19.7 (LEU/UUUU/DNN), 2023 +0.4, 2024 -3.0, 2025 +21.6. Is 'worst' worth anything? vs the other 7 of our names over the same weeks: +4.4% (t 1.3); 2016-20 +8.8% (t 1.8), 2021-25 +0.0%: in the recent half any 3 of our names did as well (the rest beat SPY by +7.4%, t 2.6), so the money is mostly the group's late-December/early-January strength (the 'January-February is our best stretch' seasonal fact), not a loser bounce. Entry at the NEXT close: +10.0% (vs SPY +8.0%); adding OKLO/SMR/NNE/LTBR/ASPI to the list: +11.8% (2021-25 only +2.6% vs SPY); holding to Jan 31 instead: +10.4% (vs SPY +7.4%, no better). Is December special? Same rule on the 18th of every month (trailing-year losers, 16-session hold) vs SPY: Dec +5.2% (t 1.4), Aug +8.3% (t 3.1), Sep +4.3%, the other 9 months -2.6% to +2.6%: December is one of the better months, not unique. Whole-account simulator (round64 on official data, round64_data_official.py, WIDE=1 RES=0.1 SLOTSWAP=sharp GMIN=0.06 psize 0.75, from 2016-10-17; DGS3MO still missing so T-bill parking earns 0 in both runs): with year-end 36.2%/yr (2016-20 29.4%, 2021-26 41.7%), worst -32.9%; without 35.8%/yr (29.6%, 41.0%), worst -32.9%: adds +0.4 pt/yr, all of it 2021-26, because the cash otherwise sits in SPY/SSO parking those weeks. Its 25 simulated trades averaged +3.1% (2016-20) and +4.4% (2021-26). The code's '+13.9%, up 15 of 19 years (2007-2025)' is Yahoo with 2008 (+98%) in it; the official 2016-25 record is +11.0%, up 7 of 10. WIDER TIER (config year_end_wide: 5 worst YTD among the related + tier-2 lists, $3+, sell ~Jan 15): +2.8% a year, vs SPY +0.7% (t 0.2; 2016-20 +0.8%, 2021-25 +0.6%), vs the rest of the same list -0.6%; the 5 BEST YTD names of the same list beat SPY by +4.7% (t 2.1). With a $5M/day floor: +0.8% vs SPY. Picks include PCG Dec 2018 (-70% into its bankruptcy) and 2021's ZM/SQ/ROKU/COIN/PLTR (-7% to -27%). Independent check, every liquid official stock ($5+, $5M/day, 407-572 names a year): worst YTD decile vs SPY +4.5% (2016-20, t 2.2) / +2.4% (2021-25, t 0.7), but the average stock also beat SPY (+1.9% / +1.8%) and the worst decile LOST to the best decile (-3.1% / -0.7%): no loser reversal across the market in either half. THIS YEAR (YTD to Nov 30): core picks would be LEU -67.6%, UUUU -64.6%, UEC -52.9% (next DNN -34.3%, CEG -34.2%) = 30% of the account in three uranium-fuel names; the wider tier would buy SMR -77.2%, LTBR -75.6%, OKLO -72.2%, NNE -63.2%, COIN -56.1% (4 of 5 nuclear), so the two tiers together put ~45% into the year's worst nuclear names on one day. Dec 18 2026 is a Friday and quad witching + the S&P/FTSE rebalance close (index-flow fact), so the 15:30-15:58 buy window is a heavy-volume close. Code note (not changed here): the wider tier still downloads prices through yfshim/yfinance (run.py seasonal_check). Variants: 33 (core 4 timing/list/hold variants with 5 comparisons each, 2 wide, 24 other-month cells, broad decile, 2 account runs).",
+   "verdict": "Keep the core year-end trade (3 worst of our 10, Dec 18 -> Jan 13): +11.0% a year, +8.8% vs SPY, positive in both halves but only +0.4 pt/yr to the account and, in 2021-25, no better than any 3 of our names; switch the wider 5-stock tier off: +0.7% vs SPY (t 0.2) on official data, and it runs on yfinance.",
+   "status": "live",
+   "tickers": [
+    "LEU",
+    "UUUU",
+    "UEC",
+    "DNN",
+    "CEG",
+    "CCJ",
+    "NXE",
+    "BWXT",
+    "VST",
+    "TLN",
+    "SMR",
+    "OKLO",
+    "NNE",
+    "LTBR"
+   ],
+   "source": "research/round106_year_end.py, research/round106_year_end.json, research/round64_darwin_sweep.py on research/round64_data_official.py (Night Shift 2026-12-01)",
+   "expires": "2027-01-31"
+  },
+  {
+   "topic": "Year-end bounce, WIDER tier (config year_end_wide: 5 worst year-to-date related + big stocks at 3% each, Dec 18 -> Jan 15) on official prices (Night Shift round 106, 2026-12-01)",
+   "answer": "research/round106_year_end.py, data/daily 2016-25 (10 year-ends), $3+ and >150 sessions, buy at the first close on/after Dec 18, sell at the first close on/after Jan 15, 0.2% costs, one number per year. 5 worst: +2.8% a year raw, vs SPY +0.7% (t 0.2; 2016-20 +0.8%, 2021-25 +0.6%), vs the rest of the list -0.6%; 5 BEST YTD of the same list +4.7% vs SPY (t 2.1). $5M/day floor: +0.8% vs SPY. Across all liquid official stocks the worst decile lost to the best decile in both halves (-3.1% / -0.7%). The Yahoo test that adopted it (Nov 24: related +0.73% / +5.34%, big stocks +3.38% / +3.53% vs S&P, 2008-18 / 2019-25) does not hold on official prices. This year it would buy SMR, LTBR, OKLO, NNE and COIN (YTD -56% to -77%), doubling the core tier's nuclear bet. The live code fetches its prices through yfshim (yfinance). 3 variants (trials_inbox family year_end_wide).",
+   "verdict": "Switch the wider year-end tier off (year_end_wide.enabled = false, a config change for Faudel/the Engineer): +0.7% vs SPY on official 2016-25 prices (t 0.2), the best names beat the worst, and it still runs on yfinance.",
+   "status": "rejected",
+   "tickers": [
+    "SMR",
+    "LTBR",
+    "OKLO",
+    "NNE"
+   ],
+   "source": "research/round106_year_end.py, research/round106_year_end.json (Night Shift 2026-12-01)"
   }
  ],
  "format": "Each fact: topic, answer (full evidence), verdict (one line), status (live | practice | rejected | context | event | ops), tickers, roles, optional expires (YYYY-MM-DD). factbook.py sends each agent the full answer only for the few facts relevant to what it is looking at, one line for the rest, and the rejected ideas as a do-not-propose list."

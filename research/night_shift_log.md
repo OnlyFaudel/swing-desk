@@ -243,3 +243,26 @@ One entry per run: time, what was picked up (and from which log), what was found
 - Still open: Engineer could default single-name calls to vs="group" (code, not done here; the grader already supports it) and the agent
   prompts' down bias; re-score the Nov 25-30 calls once Dec 1-7 closes are in; Salem 1 restart (DATA REQUEST: commit reactors.csv daily);
   practice-book trade list (run 4); score the PJM trim rule ~Dec 23; exp-20261201-1 waits for the Pattern Lab.
+
+## 2026-12-01 ~09:40 UTC (run 4 of the night, live-rule follow-up)
+- Owner questions: none open (11 research_queue items, none "from": "owner"). Radar blind spots (Nov 4/6) already explained by the
+  Hunter (research/hunt/answers.json); code-audit items are Engineer work; practice-book replay still has no trade list.
+- Picked: the live year-end bounce rule (run.py seasonal_check + config year_end_wide). Source: the Darwin audit fact ("year-end and
+  Thanksgiving add ~0") and run 2's Thanksgiving retest, which left year-end as the last live seasonal rule still resting on Yahoo
+  numbers ("+13.9%, up 15 of 19"). It fires Fri Dec 18 with 3 x 10% of the account plus 5 x 3% (wider tier, fetched via yfinance).
+- Did: research/round106_year_end.py (+ .json): official data/daily, 10 year-ends 2016-25, live timing, 0.2% costs, one number per
+  year; vs SPY, vs the rest of our list, vs the best names, next-close entry, wider list, hold to Jan 31, the same rule on every
+  other month's 18th, every liquid official stock by decile. Whole-account simulator on round64_data_official.py with/without
+  year-end. 33 variants (trials_inbox: year_end_bounce 30, year_end_wide 3).
+- Found: core tier +11.0%/yr (up 7 of 10), +8.8% vs SPY (2016-20 +10.3% t 1.1, 2021-25 +7.4% t 1.8); vs our other 7 names +8.8%
+  (2016-20) but +0.0% (2021-25): recently it's the group's Dec-Jan strength, not a loser bounce. December is one of the better
+  months for the same rule, not unique (Aug +8.3%). Account: 36.2%/yr with vs 35.8% without (+0.4 pt, all 2021-26), worst drop the
+  same. Wider tier: +0.7% vs SPY (t 0.2, both halves ~+0.7), the 5 BEST names did better (+4.7%); market-wide, worst decile lost to
+  best decile in both halves. This year's picks: core LEU -68% / UUUU -65% / UEC -53%; wide SMR/LTBR/OKLO/NNE/COIN (~45% of the
+  account into the year's worst nuclear names on one day). Dec 18 is quad witching + index rebalance close.
+- Verdict: live fact (core tier stays, record corrected to the official one) + rejected fact (wider tier: switch off). Turning
+  year_end_wide off is a config change for Faudel / the Engineer; not done here. The yfshim call in seasonal_check is Engineer work.
+- Still open: Faudel's call on year_end_wide before Dec 18 (and whether he wants 45% in deep-loser nuclear names in one day); score
+  the year-end trade live ~Jan 13-15; DGS3MO still missing from data/daily (parking earns 0 in official simulator runs); Salem 1
+  restart (reactors.csv still ends Nov 25); score the PJM trim rule ~Dec 23; practice-book trade list (run 4); re-score Nov 25-30
+  team calls once Dec 1-7 closes are in.
