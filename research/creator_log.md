@@ -281,3 +281,19 @@ Rotation: 1 insiders/holders -> 2 government/regulators -> 3 people -> 4 idea la
   (d) VM weekly: `python3 research/round111_news_latency.py`, commit the JSON; (e) still pending: round78/83/84/99 runs.
 - Next run: thread 1 (insiders/holders): December Form 4s for the U.S. names, any 13D/13G; check CCJ/LEU Dec 1 close after the GLE
   license; record the House permitting result and the Dec 3 Texas PUC Comanche Peak vote if no other routine has.
+
+## 2026-12-01 ~20:45 UTC, thread 1 (insiders: does SECTOR-WIDE insider buying time the basket?)
+- Owner questions: none open (19 research_queue items, none "from": "owner").
+- Current flow: no new open-market insider buys or activist 13Ds found for Nov 30 - Dec 1 (web search; VM Form 4 file last
+  updated Nov 30, all sales/tax/awards). Last sizable buys in the universe: UUUU CEO Bhappu 74k sh @ $13.08 (Jul 7), chair Hansen 4k (Jul 8).
+- Test round112_insider_breadth.py: stock-by-stock insider signals were already rejected (rounds 'Buying after insider purchases',
+  99), so this tried the aggregate version (Lakonishok-Lee): buyers30 / breadth30 / npr60 across the 80-stock Form 4 universe as
+  percentiles vs prior 504 sessions -> core-13 basket vs SPY, 20/60 sessions, all days and inside sell-offs, plus month-end
+  correlations vs the core basket and (independent check) the 80-stock universe. Nothing clears t 3; signs flip across eras
+  (buyers30 top-10% 20d +2.8 pts 2016-20, -1.1 2021-26); month-end correlations all negative (universe80 buyers30 2021-26 t -2.1);
+  inside sell-offs insider breadth adds nothing. REJECTED fact added; 60 variants to trials_inbox (family insider_buys).
+  Simulator not run (nothing passed). Insider data set ends Sep 30 2026.
+- Thread 1 is now exhausted for buy/sell rules (per-stock, clusters, CEO, opportunistic, sector-wide all rejected); future thread-1
+  runs should only record new events (big 13D, Form 144 waves, holder exits) unless new data (Canadian SEDI) appears.
+- Next run: thread 2 (government): House permitting result (H.R. 2347 Senate amendment), Dec 3 Texas PUC Comanche Peak vote,
+  Dec 11 funding deadline, NRC December actions. Still waiting on VM: round78/83/84/99 JSON.
