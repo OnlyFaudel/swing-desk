@@ -2747,7 +2747,9 @@ def eia_switch(st, now):
     """Once, after hours, when the EIA key works (Faudel, Nov 30 2026: "switch gas and oil to EIA's official prices"): read
     EIA's whole daily price history, rebuild the macro events with it (price_events.py) and tell the team what changed.
     Retried hourly until EIA answers."""
-    if not os.environ.get("EIA_API_KEY") or st["flags"].get("eia_switch_done"):
+    # once more with the spot prices: the first switch ran at 5:35 PM on Nov 30 on the futures version (EIA's futures series
+    # end in April 2024, so it filled 2024-26 from UNG/USO); this rebuilds the history from Henry Hub and WTI spot
+    if not os.environ.get("EIA_API_KEY") or st["flags"].get("eia_switch_spot"):
         return None
     if not (now.weekday() >= 5 or now.time() >= dt.time(16, 30) or now.time() < dt.time(7, 0)):
         return None
@@ -2772,7 +2774,7 @@ def eia_switch(st, now):
     except Exception as e:
         print("eia switch fill", e)
     new = [e for e in json.load(open(price_events.PATH)) if e.get("ticker") == "_basket" and e.get("type", "").startswith(("macro_gas_", "macro_oil_"))]
-    st["flags"]["eia_switch_done"] = str(now.date())
+    st["flags"]["eia_switch_done"] = st["flags"]["eia_switch_spot"] = str(now.date())
     count = lambda ev, k, src=None: sum(1 for e in ev if e["type"].startswith(f"macro_{k}_") and (src is None or e.get("source") == src))
     same = lambda k: len({(e["date"], e["type"]) for e in old if e["type"].startswith(f"macro_{k}_")}
                          & {(e["date"], e["type"]) for e in new if e["type"].startswith(f"macro_{k}_")})
