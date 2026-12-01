@@ -83,6 +83,7 @@ def run(start, S, cost=0.002, brake=0.25, brake_mult=0.5, rules=ALLR):
     cash = 1000.0; pos = []; curve = []; state = {}
     TR = []; bets = {}; rec = {k: [] for k in rules}; recw = {k: [] for k in rules}; tcache = {}; tlog = {k: [] for k in rules}
     expo, parkf, gaps, buys = [], [], [], []
+    attr = {"park": 0.0, "tbill": 0.0, "costs": 0.0}  # where the money came from (round113_scoreboard.py)
     earned = S.get("tiers", False)
     wk = lambda i: tuple(idx[i].isocalendar()[:2])
 
@@ -137,8 +138,10 @@ def run(start, S, cost=0.002, brake=0.25, brake_mult=0.5, rules=ALLR):
                 if np.isnan(fund):
                     fund = 0
                 inf_ = state.get('parked', cash)        # money that sat in the fund overnight (decided at yesterday's close)
+                attr["park"] += inf_ * fund; attr["tbill"] += (cash - inf_) * tb.iloc[i]
                 cash += inf_ * fund + (cash - inf_) * tb.iloc[i]
             else:
+                attr["tbill"] += cash * tb.iloc[i]
                 cash *= 1 + tb.iloc[i]
         keep = []
         for p in pos:
@@ -146,6 +149,21 @@ def run(start, S, cost=0.002, brake=0.25, brake_mult=0.5, rules=ALLR):
             if np.isnan(px):
                 keep.append(p); continue
             done = False
+            xf = (S.get("exits") or {}).get(p['k'])
+            if xf is not None:  # an exit variant under test (research/round112_rebound_exits.py): "hold" | ("sell", px) | ("part", frac)
+                act = xf(p, i)
+                if isinstance(act, tuple) and act[0] == "part":
+                    q_ = p['q'] * act[1]
+                    cash += q_ * px * (1 - cost / 2); attr["costs"] += q_ * px * cost / 2
+                    part_lot(p, q_, px, i, TR, bets, cost)
+                    keep.append(p); continue
+                if isinstance(act, tuple) and act[0] == "sell":
+                    px = act[1]
+                    cash += p['q'] * px * (1 - cost / 2); attr["costs"] += p['q'] * px * cost / 2
+                    close_lot(p, px, i, TR, bets, cost)
+                else:
+                    keep.append(p)
+                continue
             if p['k'] == "panic": done = px >= p['e'] * (1 + P['ptp']) or i - p['i'] >= P['phold']
             if p['k'] == "sharp": done = px >= p['e'] * (1 + P['stp']) or i - p['i'] >= P['shold']
             if p['k'] in ("fear", "ai", "yearend", "tg"): done = i >= p['x']
@@ -157,7 +175,7 @@ def run(start, S, cost=0.002, brake=0.25, brake_mult=0.5, rules=ALLR):
                     done = True
                 done = done or i - p['i'] >= P['chold']
             if done:
-                cash += p['q'] * px * (1 - cost / 2)
+                cash += p['q'] * px * (1 - cost / 2); attr["costs"] += p['q'] * px * cost / 2
                 close_lot(p, px, i, TR, bets, cost)
             else:
                 keep.append(p)
@@ -201,7 +219,7 @@ def run(start, S, cost=0.002, brake=0.25, brake_mult=0.5, rules=ALLR):
                 return 0.0
             px = C.iat[i, j] * (1 + cost / 2); key = (k, wk(i))
             pos.append(dict(j=j, q=amt / px, e=C.iat[i, j], e0=C.iat[i, j], i=i, k=k, x=x, key=key, cost=amt))
-            cash -= amt; held.add(j)
+            cash -= amt; held.add(j); attr["costs"] += amt * (cost / 2) / (1 + cost / 2)
             b = bets.setdefault(key, dict(cost=0.0, pnl=0.0, open=0, last_i=i, final=False))
             b['cost'] += amt; b['open'] += 1
             S["_used"][key] = S["_used"].get(key, 0.0) + amt
@@ -267,7 +285,8 @@ def run(start, S, cost=0.002, brake=0.25, brake_mult=0.5, rules=ALLR):
                 if (earned or S.get("idea_cap") or S.get("cluster") or S.get("ovn")) and min(room("sharp", lotval(p)), val * ssz(j) * bk * (S["mult"][tier("sharp", i)] if (earned and S.get("tiermode") == "mult") else 1)) < 5:
                     break
                 pxs = C.iat[i, p['j']]
-                cash += p['q'] * pxs * (1 - cost / 2); close_lot(p, pxs, i, TR, bets, cost); pos.remove(p)
+                cash += p['q'] * pxs * (1 - cost / 2); attr["costs"] += p['q'] * pxs * cost / 2
+                close_lot(p, pxs, i, TR, bets, cost); pos.remove(p)
                 state['swaps'] = state.get('swaps', 0) + 1
                 buy(j, ssz(j), "sharp")
         if "comeback" in rules and not above.iloc[i] and i > 0:
@@ -281,12 +300,23 @@ def run(start, S, cost=0.002, brake=0.25, brake_mult=0.5, rules=ALLR):
     e = pd.Series(curve, index=days)
     return dict(e=e, expo=pd.Series(expo, index=days), park=pd.Series(parkf, index=days),
                 gaps=pd.DataFrame(gaps, columns=['d', 'stocks', 'park']).set_index('d'),
-                trades=pd.DataFrame(TR, columns=['rule', 'yr', 'ret', 'held', 'entry', 'exit', 'cost']),
-                buys=pd.DataFrame(buys, columns=['d', 'rule', 'tk', 'frac', 'tier']), tlog=tlog, rec=rec, recw=recw, swaps=state.get('swaps', 0))
+                trades=pd.DataFrame(TR, columns=['rule', 'yr', 'ret', 'held', 'entry', 'exit', 'cost', 'tk']),
+                buys=pd.DataFrame(buys, columns=['d', 'rule', 'tk', 'frac', 'tier']), tlog=tlog, rec=rec, recw=recw, swaps=state.get('swaps', 0),
+                attr=attr, open_lots=[dict(k=p['k'], tk=COLS[p['j']], cost=p['cost'], value=p['q'] * (C.iat[I[days[-1]], p['j']]
+                                      if not np.isnan(C.iat[I[days[-1]], p['j']]) else p['e'])) for p in pos])
+
+
+def part_lot(p, q, px, i, TR, bets, cost):
+    """Sell q of a lot's shares (the rest stays open): the sold part is its own trade; the bet stays open."""
+    c_ = p['cost'] * q / p['q']
+    TR.append((p['k'], idx[i].year, px * (1 - cost / 2) / (p['e'] * (1 + cost / 2)) - 1, i - p['i'], idx[p['i']], idx[i], c_, COLS[p['j']]))
+    b = bets[p['key']]
+    b['pnl'] += q * px * (1 - cost / 2) - c_; b['last_i'] = max(b['last_i'], i)
+    p['q'] -= q; p['cost'] -= c_
 
 
 def close_lot(p, px, i, TR, bets, cost):
-    TR.append((p['k'], idx[i].year, px * (1 - cost / 2) / (p['e'] * (1 + cost / 2)) - 1, i - p['i'], idx[p['i']], idx[i], p['cost']))
+    TR.append((p['k'], idx[i].year, px * (1 - cost / 2) / (p['e'] * (1 + cost / 2)) - 1, i - p['i'], idx[p['i']], idx[i], p['cost'], COLS[p['j']]))
     b = bets[p['key']]
     b['pnl'] += p['q'] * px * (1 - cost / 2) - p['cost']; b['open'] -= 1; b['last_i'] = max(b['last_i'], i)
 
