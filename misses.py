@@ -664,7 +664,10 @@ def tick(st, cfg, now, trading_day, desk=None, post=None, alert=None, fetch=None
     today = now.date()
     if not trading_day or now.time() < REVIEW_AT or mv.get("day") == str(today) or not (cfg.get("misses") or {}).get("enabled", True):
         return None
-    mv["day"] = str(today)
+    tries = mv.get("tries") if mv.get("tries_day") == str(today) else 0
+    if mv.get("tries_day") == str(today) and now.timestamp() - (mv.get("tried_t") or 0) < 1800:
+        return None  # a failed or too-early try waits 30 minutes
+    mv.update(tries_day=str(today), tries=(tries or 0) + 1, tried_t=now.timestamp())
     lineup, field = universe(cfg, st)
     try:
         closes, bars = (fetch or fetch_closes)(field + ["SPY"])
@@ -672,7 +675,13 @@ def tick(st, cfg, now, trading_day, desk=None, post=None, alert=None, fetch=None
     except Exception as e:
         import secrets_guard
         mv["error"] = secrets_guard.scrub(f"{type(e).__name__}: {e}")[:200]
+        if mv["tries"] >= 4 and alert:
+            alert("misses:prices", "Misses review couldn't get prices", mv["error"])
         return None
+    have_today = closes is not None and len(closes) and str(closes.index[-1].date()) == str(today)
+    if not have_today and mv["tries"] < 4:
+        return None  # today's bars aren't out yet: try again in 30 minutes
+    mv["day"] = str(today)
     skip_t = sorted({e.get("ticker") for e in st.get("setup_log") or [] if str(e.get("date")) == str(today)
                      and e.get("decision") not in (None, "ARM") and e.get("ticker")})
     try:
