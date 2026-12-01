@@ -215,3 +215,20 @@ Rotation: 1 insiders/holders -> 2 government/regulators -> 3 people -> 4 idea la
   all ~80 insider-file tickers) and commit the JSON; same queue as round78/83/84.
 - Next run: thread 2 (government/regulators): Dec 3 Texas PUC Comanche Peak vote outcome, the House permitting vote (Dec 1-3),
   Dec 11 funding deadline status, NRC December actions; first turn any round78/83/84/99 JSON on main into verdicts.
+
+## 2026-12-01 ~06:40 UTC, thread 2 (government: NRC decision calendar for our own names)
+- Owner questions: none open (16 research_queue items, none "from": "owner"). New on main: data/daily and
+  research/round64_data_official.py now exist (Hunter, Dec 1), so the whole-account simulator is no longer "pending".
+  round78/83/84 JSON still not on main.
+- House permitting bill: Rules Committee advanced the rule 8-5 on Nov 30; floor this week (rule vote first); no result yet.
+  Permitting fact updated. NRC news releases since Nov 15: only a Nov 25 workshop advisory (no company news).
+- New event fact: pending NRC decisions by stock with NRC target dates. NNE KRONOS: draft SE + draft EA Feb 2027, final EA
+  May 2027, final SE Sep 2027. CEG Crane: final EA/FONSI done Sep 18; restart license amendment got NRC questions Sep 25;
+  decision ~Mar 4 2027 (NNN tracker) or May 2027 (Neutron Bytes); restart 2027. LEU: 2 Piketon expansion amendments
+  under review, no dates; DOE lease-extension target Dec 31 2026. OKLO and SMR: no docketed NRC application.
+  UUUU/UEC are licensed by Agreement States. A Dec 12 shutdown would slip these after ~10 working days.
+- Test round100_nrc_milestones.py (8 company NRC milestones 2023-26): day 0 -2.6% vs SPY (6/8 down), +20 sessions -2.3%
+  (t -0.3). 2021-26 only (no earlier listings), so context, not a rule. 3 variants to trials_inbox (license_events_2026).
+- Next run: thread 3 (people): record the House permitting floor result and the Dec 3 Texas PUC Comanche Peak vote if no
+  other routine has; NNE/SMR/OKLO remarks at early-December conferences; check the CEG Crane official target dates in NRC
+  letter ML25345A027 if a search surfaces it. Still waiting: round78/83/84 JSON.
