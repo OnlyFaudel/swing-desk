@@ -1023,5 +1023,14 @@
     "note": "Free sources that need a free key (keyed.py). PJM's Data Miner terms forbid sharing its data or anything derived from it without a PJM license, and our repo and page are public, so PJM data stays on the VM disk only and runs only when pjm_enabled is true (Faudel's call). EIA's hourly grid data (public) covers PJM and ERCOT demand, forecasts and nuclear output."
   },
   "data_source": "compare",
-  "_data_source_note": "Nov 29 2026, Faudel: 'Yahoo: move off it now. Start the side-by-side this week and switch only after a clean week.' yfshim.py: yahoo = plain yfinance; compare = yfinance answers while a sample of the same calls is repeated on Alpaca's official API, Cboe's VIX file and Alpaca crypto, differences logged in memory/sidebyside.json; five clean trading days in a row switch the core calls (prices, extended hours, option chains, last price) to official (memory/data_source.json)."
+  "_data_source_note": "Nov 29 2026, Faudel: 'Yahoo: move off it now. Start the side-by-side this week and switch only after a clean week.' yfshim.py: yahoo = plain yfinance; compare = yfinance answers while a sample of the same calls is repeated on Alpaca's official API, Cboe's VIX file and Alpaca crypto, differences logged in memory/sidebyside.json; five clean trading days in a row switch the core calls (prices, extended hours, option chains, last price) to official (memory/data_source.json).",
+  "licensing_calendar": {
+    "enabled": true,
+    "_note": "Faudel Dec 1 2026: every dated milestone tied to our stocks (research/licensing/calendar.json, sourced); official schedule pages read every weekday after 17:30; a moved date or a done milestone is posted, logged (memory/licensing_log.json) and buzzes the phone when it hits our stocks, a holding or an open Jackpot thesis."
+  },
+  "jackpot": {
+    "enabled": true,
+    "paper_only": true,
+    "_note": "Faudel Dec 1 2026: thesis bets with a fixed maximum loss, PAPER ONLY. Ladder 2% of the account at most to lose per thesis (3 open), 3% / 4% / 5% as the graded record earns it, 12% total; same driver = one budget; 4 Wrong/Early in a row = one step down. Alpaca option quotes; buy at the ask, value and sell at the bid. Weekly: at most one new thesis (Strategist), case against by the Questioner. Grades Right/Wrong/Early/Lucky kept apart from money. jackpot.py"
+  }
 }
