@@ -288,3 +288,21 @@ One entry per run: time, what was picked up (and from which log), what was found
   post-deletion rebound (deletions usually bounce after the effective date; one case, context only). Older items unchanged: Salem 1 restart
   (reactors.csv still ends Nov 25), score the PJM rule ~Dec 23, year_end_wide decision before Dec 18, practice-book trade list, re-score
   Nov 25-30 team calls after Dec 7, DGS3MO missing from data/daily.
+
+## 2026-12-01 ~11:30 UTC (run 6 of the night, queue clean-up + Salem 1 status)
+- Owner questions: none open (11 research_queue items, none "from": "owner"). Pattern Lab: nothing new (exp-20261201-1 still waiting).
+- Picked: the 4 queue items that already had answers but no desk fact, so they never left the queue: the 3 Radar questions
+  (fuel-name upgrades, miner miss/cut drift, per-name earnings searches; all answered in research/hunt/answers.json by the Hunter,
+  Nov 30-Dec 1) and the Questioner's Salem 1 item (dated check "if no date or past Nov 30, flag for CEG"), which the existing
+  Salem fact did not match (it answered an older wording).
+- Salem 1: NRC Power Reactor Status Report for Dec 01 2026: Salem 1 at 0 (day 59), Salem 2 and Hope Creek 100. No restart date from
+  PSEG/CEG since the Nov 2 10-Q; no NRC event notification found for Salem/Hope Creek. New precedent: Westinghouse (Sep 2021 blog)
+  says Salem 1's thermal-shield flexures already failed once (found 2019, 5 of 8 severed, replaced underwater, 9-month project),
+  which matches the 79-day Oct 3-Dec 21 2020 outage. Official prices Oct 2-Nov 30: PEG +9.7% vs XLU +9.4%; CEG -6.9% (AI-power).
+- Verdict: Salem fact updated in place and re-pointed to the open question: past Nov 30 with no date = weak negative for CEG in
+  judgment only; round 93 already showed long outages don't move owner stocks (1.5x normal n 9, +1.1%, t 0.4). Radar items: 2
+  rejected facts (upgrades; miss/cut drift) and 1 ops fact (results-day labelling covers ~14-21% of missed moves: Engineer fix).
+  0 new variants (Hunter's 12 + 18 already in trials_inbox).
+- Still open: Salem 1 restart vs the ~Dec 22 2020-length mark (past it = multi-month repair, watch PSEG/CEG Feb results); the 7
+  basket-gate code-audit / practice-book items are Engineer work (no trade list); Dec 4 Russell final lists (UUUU/LEU/SMR);
+  year_end_wide decision before Dec 18; score PJM rule ~Dec 23; re-score Nov 25-30 calls after Dec 7; DGS3MO missing from data/daily.
