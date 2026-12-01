@@ -17117,17 +17117,17 @@
  },
  "spend": {
   "day": "2026-12-01",
-  "day_usd": 0.48541,
+  "day_usd": 0.48687,
   "month": "2026-12",
-  "month_usd": 0.48541,
-  "total_usd": 4.77557,
+  "month_usd": 0.48687,
+  "total_usd": 4.77703,
   "by_role": {
    "macro": 0.34505,
    "whale": 0.05766,
    "crowd": 0.04076,
    "level": 0.72599,
    "scout": 0.44385,
-   "review": 0.29332,
+   "review": 0.29478,
    "auditor": 0.04723,
    "strategist": 0.18937,
    "pm": 0.82021,
@@ -17265,8 +17265,8 @@
      0
     ],
     "review": [
-     0.00967,
-     6,
+     0.01113,
+     7,
      0
     ],
     "risk": [
@@ -18019,20 +18019,20 @@
  ],
  "broker": "alpaca-paper",
  "last_prices": {
-  "CCJ": 66.1,
-  "NXE": 7.56,
-  "UEC": 6.27,
+  "CCJ": 66.12,
+  "NXE": 7.57,
+  "UEC": 6.28,
   "DNN": 2.03,
-  "UUUU": 6.12,
-  "LEU": 90.85,
-  "BWXT": 121.53,
-  "CEG": 245.22,
-  "VST": 128.95,
-  "TLN": 376.05,
-  "AMD": 446.13,
-  "SPY": 734.96
+  "UUUU": 6.14,
+  "LEU": 91.13,
+  "BWXT": 121.75,
+  "CEG": 246.19,
+  "VST": 129.22,
+  "TLN": 376.83,
+  "AMD": 449.98,
+  "SPY": 736.26
  },
- "last_cycle": "2026-12-01 10:29 ET",
+ "last_cycle": "2026-12-01 10:32 ET",
  "ops": {
   "rejects": [
    1795639259.8065941,
@@ -18085,10 +18085,10 @@
   ]
  },
  "brakes": {
-  "equity": 1058.15,
-  "day_pct": 0.44,
-  "week_pct": 1.66,
-  "drawdown_pct": -0.21,
+  "equity": 1059.1,
+  "day_pct": 0.53,
+  "week_pct": 1.75,
+  "drawdown_pct": -0.12,
   "no_new_today": false,
   "no_new_week": false,
   "risk_mult": 1.0,
@@ -24182,6 +24182,14 @@
   [
    "2026-12-01 10:29",
    1058.15
+  ],
+  [
+   "2026-12-01 10:31",
+   1058.43
+  ],
+  [
+   "2026-12-01 10:32",
+   1059.1
   ]
  ],
  "nowcast": {
@@ -69048,7 +69056,7 @@
     0.8974
    ]
   },
-  "time": "2026-12-01 10:29"
+  "time": "2026-12-01 10:32"
  },
  "gap_flags": {},
  "inbox_seen": [
@@ -69278,6 +69286,7 @@
   "f7de8b312727f78d",
   "83e9144940c4a742",
   "ac86fb04e7eb798b",
+  "44db5add3804eded",
   "853b4782066f23a6",
   "8e86917f784be639",
   "a183aac56b577b52",
@@ -69742,6 +69751,7 @@
   "b63abfe9287e96aa",
   "563c0572b10f43bc",
   "1be96b3daf4578d3",
+  "64b9338c7cc0ef5b",
   "68b8d7111ead5bfd",
   "52dee3d37e759da2",
   "38629ab9e2136e24",
@@ -70239,9 +70249,7 @@
   "d9077d33939c5859",
   "7857a65b500ce148",
   "d87a1acbb5ff13ef",
-  "cfe4e5611d808dd8",
-  "44db5add3804eded",
-  "64b9338c7cc0ef5b"
+  "cfe4e5611d808dd8"
  ],
  "news_slow_at": 1796138977.0356898,
  "officer": {
@@ -83922,6 +83930,27 @@
    ],
    "practice": false,
    "end": "10:29"
+  },
+  {
+   "id": "20261201103210229679",
+   "title": "Instant review: BWXT ran +5.1% after we sold",
+   "tickers": [
+    "BWXT"
+   ],
+   "kind": "postmortem",
+   "start": "2026-12-01 10:32",
+   "msgs": [
+    {
+     "t": "10:32",
+     "who": "review",
+     "to": "risk",
+     "text": "This BWXT trade made a small gain, but it was a process failure, not a success. The Thanksgiving rule was meant to hold through Black Friday's close, yet it was sold after 2 sessions, and the basket-below-10-day-average gate was not logged before entry. One clean trade doesn't justify changing the rule, but the process has to be followed and logged.",
+     "outcome": false,
+     "notes": "lesson: Log the basket gate and hold to the rule's exit before calling a trade a good one; a win that broke the process still counts as a process failure.\nbad luck or bad rule: decision\nfix: none\nwhy: The rule scoreboard shows Thanksgiving run-up at 10 trades, and the archive says gating it on official prices adds nothing, so the rule itself is not the issue here. The issue is that the gate was skipped and the exit was early, which the lessons already flag as the pattern to avoid.\nfiles read: BWXT Snapshot, desk_lessons_from_our_mistakes, rule_scoreboard"
+    }
+   ],
+   "practice": false,
+   "end": "10:32"
   }
  ],
  "feed": [
@@ -97503,6 +97532,21 @@
    ],
    "art": null,
    "thread": "20261201102945748824"
+  },
+  {
+   "t": "2026-12-01 10:32",
+   "who": "review",
+   "kind": "learn",
+   "title": null,
+   "text": "This BWXT trade made a small gain, but it was a process failure, not a success. The Thanksgiving rule was meant to hold through Black Friday's close, yet it was sold after 2 sessions, and the basket-below-10-day-average gate was not logged before entry. One clean trade doesn't justify changing the rule, but the process has to be followed and logged.\n\nLesson: Log the basket gate and hold to the rule's exit before calling a trade a good one; a win that broke the process still counts as a process failure.",
+   "tickers": [
+    "BWXT"
+   ],
+   "art": {
+    "big": "BWXT ran +5.1% after we sold",
+    "sub": "Instant review: the team learns from it right away"
+   },
+   "thread": null
   }
  ],
  "feed_people": {
@@ -98992,9 +99036,9 @@
   ]
  },
  "intel_view": {
-  "updated": "2026-12-01 10:29",
+  "updated": "2026-12-01 10:32",
   "total": 1676,
-  "week": 688,
+  "week": 687,
   "places": {
    "Uranium price": 72,
    "South Korea": 59,
@@ -100115,7 +100159,7 @@
   }
  ],
  "memory_view": {
-  "events": 1996,
+  "events": 1997,
   "with_outcomes": 1338,
   "playbooks": {
    "acquisition": {
@@ -100218,14 +100262,6 @@
    }
   },
   "watch": [
-   {
-    "date": "2026-12-31",
-    "ticker": "CCJ",
-    "what": "Track whether Indonesia's nuclear energy bill advances through parliament; passage would confirm the newcomer pipeline",
-    "by": "scout",
-    "written": "2026-11-30",
-    "surfaced": false
-   },
    {
     "date": "2026-12-31",
     "ticker": "LEU",
@@ -100391,6 +100427,14 @@
     "ticker": "CCJ",
     "what": "GLE Paducah NRC safety and environmental review milestone; watch for construction/financing timelines that confirm competition for LEU",
     "by": "engineer",
+    "written": "2026-12-01",
+    "surfaced": false
+   },
+   {
+    "date": "2027-01-31",
+    "ticker": "LEU",
+    "what": "NRC staff finishes its safety and environmental review of GLE Paducah (18-month schedule), per the desk tracker",
+    "by": "investigator",
     "written": "2026-12-01",
     "surfaced": false
    },
@@ -100700,15 +100744,6 @@
    }
   ],
   "recent": [
-   {
-    "date": "2026-11-30",
-    "ticker": "LEU",
-    "title": "NRC Licenses Laser Uranium Enrichment Plant in Kentucky - The Well News",
-    "type": "policy_tariff",
-    "r0": null,
-    "r5": null,
-    "r20": null
-   },
    {
     "date": "2026-11-30",
     "ticker": "CEG",
@@ -101056,6 +101091,15 @@
     "ticker": "BWXT",
     "title": "Natura Resources Signs Contract with BWXT to Process HALEU Fuel for MSR-1 Reactor",
     "type": "contract_deal",
+    "r0": null,
+    "r5": null,
+    "r20": null
+   },
+   {
+    "date": "2026-12-01",
+    "ticker": "LEU",
+    "title": "US licenses first uranium enrichment plant in 15 years - Mining.com",
+    "type": "policy_tariff",
     "r0": null,
     "r5": null,
     "r20": null
@@ -102669,7 +102713,7 @@
    "built": "2026-12-01 10:27"
   }
  ],
- "heartbeat": "2026-12-01 10:29",
+ "heartbeat": "2026-12-01 10:32",
  "boss_watch": {
   "BWXT": "2026-12-01",
   "TLN": "2026-12-01",
@@ -102677,7 +102721,7 @@
   "LEU": "2026-12-07",
   "VST": "2026-12-07"
  },
- "_pushed_feed": 1058,
+ "_pushed_feed": 1065,
  "people_view": {
   "CCJ": {
    "ceo": "Mr. Timothy S. Gitzel",
@@ -102908,11 +102952,11 @@
   ]
  },
  "boss_watch_px": {
-  "BWXT": 121.52999877929688,
-  "TLN": 376.05499267578125,
-  "CEG": 245.22000122070312,
-  "LEU": 90.84500122070312,
-  "VST": 128.9499969482422
+  "BWXT": 121.75499725341797,
+  "TLN": 376.8349914550781,
+  "CEG": 246.19320678710938,
+  "LEU": 91.12999725341797,
+  "VST": 129.218994140625
  },
  "notes_audit": {
   "scout": {
@@ -103470,8 +103514,8 @@
    "since": "2026-11-23"
   },
   "review": {
-   "asked": 23,
-   "used": 19,
+   "asked": 24,
+   "used": 20,
    "notes": {
     "CEG Leadership and insiders": 1,
     "TLN Leadership and insiders": 1,
@@ -103494,13 +103538,13 @@
     "LEU Ownership and analysts": 1,
     "UEC Deals and contracts": 2,
     "UEC Discoveries": 1,
-    "desk_lessons_from_our_mistakes": 4,
+    "desk_lessons_from_our_mistakes": 5,
     "DNN Snapshot": 1,
     "DNN Discoveries": 1,
     "SECTOR Basket gate for every rule": 1,
     "BWXT Deals and contracts": 1,
-    "BWXT Snapshot": 1,
-    "rule_scoreboard": 3,
+    "BWXT Snapshot": 2,
+    "rule_scoreboard": 4,
     "CCJ Discoveries": 1,
     "desk_research_archive": 2,
     "VST Snapshot": 1,
@@ -103815,7 +103859,7 @@
    ],
    [
     "2026-12-01",
-    66.1
+    66.12
    ]
   ],
   "NXE": [
@@ -103937,7 +103981,7 @@
    ],
    [
     "2026-12-01",
-    7.56
+    7.57
    ]
   ],
   "UEC": [
@@ -104059,7 +104103,7 @@
    ],
    [
     "2026-12-01",
-    6.27
+    6.28
    ]
   ],
   "DNN": [
@@ -104303,7 +104347,7 @@
    ],
    [
     "2026-12-01",
-    6.12
+    6.14
    ]
   ],
   "LEU": [
@@ -104425,7 +104469,7 @@
    ],
    [
     "2026-12-01",
-    90.85
+    91.13
    ]
   ],
   "BWXT": [
@@ -104547,7 +104591,7 @@
    ],
    [
     "2026-12-01",
-    121.53
+    121.75
    ]
   ],
   "CEG": [
@@ -104669,7 +104713,7 @@
    ],
    [
     "2026-12-01",
-    245.22
+    246.19
    ]
   ],
   "VST": [
@@ -104791,7 +104835,7 @@
    ],
    [
     "2026-12-01",
-    128.95
+    129.22
    ]
   ],
   "TLN": [
@@ -104913,7 +104957,7 @@
    ],
    [
     "2026-12-01",
-    376.05
+    376.83
    ]
   ],
   "AMD": [
@@ -105035,7 +105079,7 @@
    ],
    [
     "2026-12-01",
-    446.13
+    449.98
    ]
   ]
  },
@@ -108243,7 +108287,8 @@
    "date": "2026-11-27",
    "pnl": 0.28,
    "why_out": "Thanksgiving run-up trade: held 2 sessions",
-   "setup": "thanksgiving"
+   "setup": "thanksgiving",
+   "flagged": true
   },
   {
    "ticker": "LEU",
@@ -113002,6 +113047,14 @@
    "lesson": "A winning Thanksgiving trade that skipped the basket gate and exited outside its rule is a process failure: grade it on process, not P&L.",
    "cause": "decision",
    "fix": "Confirm from the trade log whether the basket gate was checked before the entry; if it wasn't, add a required gate-check field to the holiday_trades() entry log. Given round 104 showed the Thanksgiving rule adds nothing even with the gate, consider retiring it rather than tuning it."
+  },
+  {
+   "date": "2026-12-01",
+   "kind": "sold_too_early",
+   "title": "BWXT ran +5.1% after we sold",
+   "lesson": "Log the basket gate and hold to the rule's exit before calling a trade a good one; a win that broke the process still counts as a process failure.",
+   "cause": "decision",
+   "fix": "none"
   }
  ],
  "shadow": [
@@ -113401,7 +113454,7 @@
  },
  "watchdog": {},
  "watchdog_since": "2026-11-23 16:09",
- "watchdog_last": "2026-12-01 10:29",
+ "watchdog_last": "2026-12-01 10:32",
  "earnings_read": [
   "0001193125-26-439858",
   "0001062993-26-005762",
@@ -118993,33 +119046,33 @@
  "news_pending": [],
  "egress": {
   "month": "2026-12",
-  "bytes": 43492005,
-  "last_tx": 855157111,
+  "bytes": 43721577,
+  "last_tx": 855386683,
   "since": "2026-11-29 18:35",
   "parts": {
    "_month": "2026-12",
    "_start_bytes": 0,
    "_since": "2026-12-01 00:01",
    "fetch": [
-    16464791,
-    26388
+    16498518,
+    26447
    ],
    "fetch_new_connections": [
     0,
     198
    ],
    "ai": [
-    5264084,
-    164
+    5297338,
+    165
    ],
-   "_other_bytes": 20430934,
+   "_other_bytes": 20574313,
    "git": [
-    1332196,
-    35
+    1351408,
+    36
    ]
   },
-  "mb": 43.5,
-  "projected_month_mb": 811,
+  "mb": 43.7,
+  "projected_month_mb": 814,
   "split_pct": {
    "fetch": 38,
    "ai": 12,
@@ -119618,21 +119671,21 @@
   "last": "2026-11-30 04:00",
   "feed": "sip"
  },
- "hunt_at": 1796138175.6775534,
+ "hunt_at": 1796139134.1235907,
  "hunt": {
-  "open": 3,
-  "closed_now": 0,
+  "open": 2,
+  "closed_now": 1,
   "heartbeat": {
-   "at": "2026-12-01 09:30",
-   "item": "thin_card-a6ef5c253e",
+   "at": "2026-12-01 10:16",
+   "item": "thin_card-68564f12c8",
    "trouble": "",
-   "hours_since": 0.8,
+   "hours_since": 0.3,
    "siblings_failed": [],
-   "research_minutes_today": 194
+   "research_minutes_today": 205
   },
   "by_kind": {
    "unanswered": 0,
-   "thin_card": 3,
+   "thin_card": 2,
    "data_gap": 0,
    "agent_rewrite": 0,
    "failure_pattern": 0,
@@ -120257,7 +120310,7 @@
     "YOUTUBE_API_KEY"
    ]
   },
-  "checked_at": "2026-12-01 10:28",
+  "checked_at": "2026-12-01 10:29",
   "coverage": {
    "covered": [
     "ALPACA_KEY",
@@ -120278,7 +120331,7 @@
   }
  },
  "jobs_running": {
-  "at": "2026-12-01 10:29",
+  "at": "2026-12-01 10:32",
   "jobs": []
  },
  "putbook_view": {
