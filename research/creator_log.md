@@ -199,3 +199,19 @@ Rotation: 1 insiders/holders -> 2 government/regulators -> 3 people -> 4 idea la
   (c) VM: search publicreporting.cftc.gov contract names for URANIUM to confirm none; (d) still pending: round78, round83, round84 runs.
 - Next run: thread 1 (insiders/holders): new Form 4s Dec 1-7 for the U.S. names, any 13D/13G; record the Dec 3 Texas PUC Comanche Peak
   vote and the House permitting vote if no other routine has; first turn any round78/83/84 JSON on main into verdicts.
+
+## 2026-12-01 ~00:50 UTC, thread 1 (insiders: routine vs opportunistic)
+- Owner questions: none open (research_queue holds Questioner/review/radar items only). round78/83/84 JSON still not on main;
+  data/daily (officialdaily backfill) is not on main either, and research/round64_data_official.py does not exist (simulator pending).
+- Current flow: memory/insider_trades.json (VM, Nov 30) shows no open-market buys in our U.S. names since VST's Burke (Sep 1);
+  Nov was all sales (TLN COO 10b5-1 ~$20M, TLN CNO Casulli non-plan ~$2.5M, OKLO founders 10b5-1, NNE/UUUU/BWXT small).
+  Web search turned up no new 13D/13G or insider buys for Dec 1. This cloud run cannot reach sec.gov from the shell (refused).
+- Test: round99_opportunistic_insiders.py, Cohen-Malloy-Pomorski split (routine = same calendar month in each of the 3 prior
+  years, else opportunistic), filing-date entry, official 15-min-bar closes, 13 core names, 2016-20 / 2021-26, vs SPY and peers.
+  92% of core-name trades are unclassifiable (young listings). Opportunistic buys (VST only) +5.4% 20d in 2016-20, -1.9% in
+  2021-26; opportunistic sells followed by GAINS (+9.7% mean, -2.8% median); "routine sells bearish" = one BWXT exec 2020-21.
+  REJECTED fact added (54 cells, trials_inbox family insider_buys).
+- DATA REQUEST FOR THE VM: once data/daily is on main, rerun `python3 research/round99_opportunistic_insiders.py` (widens itself to
+  all ~80 insider-file tickers) and commit the JSON; same queue as round78/83/84.
+- Next run: thread 2 (government/regulators): Dec 3 Texas PUC Comanche Peak vote outcome, the House permitting vote (Dec 1-3),
+  Dec 11 funding deadline status, NRC December actions; first turn any round78/83/84/99 JSON on main into verdicts.

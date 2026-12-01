@@ -64,12 +64,21 @@ def _h(url):
     return S.setdefault(host(url), {"fails": 0, "until": 0, "hours": {}, "err": "", "last_ok": 0, "gone": {}})
 
 
+def _key(url):
+    """A page's address as stored (dead-page list, the public view): any key or private value in it hidden."""
+    try:
+        import secrets_guard
+        return secrets_guard.scrub(url)
+    except Exception:
+        return url.split("?")[0]
+
+
 def ok(url):
     """May we call this page right now?"""
     now = time.time()
     with _L:
         h = _h(url)
-        return now >= h.get("until", 0) and now >= h.get("gone", {}).get(url, 0)
+        return now >= h.get("until", 0) and now >= h.get("gone", {}).get(_key(url), 0)
 
 
 def _count(h, now, bad):
@@ -90,16 +99,16 @@ def report(url, status=None, error=None):
         good = error is None and (status is None or 200 <= int(status) < 400)
         _count(h, now, not good)
         if good:
-            changed = h.get("fails") or h.get("until") or url in h.get("gone", {})
+            changed = h.get("fails") or h.get("until") or _key(url) in h.get("gone", {})
             h.update(fails=0, until=0, last_ok=round(now))
-            h.get("gone", {}).pop(url, None)
+            h.get("gone", {}).pop(_key(url), None)
             if changed:
                 _save()
             return
         h["err"] = (f"HTTP {status}" if status else str(error or "no answer"))[:80]
         if status in GONE:
             g = h.setdefault("gone", {})
-            g[url] = now + 6 * 3600
+            g[_key(url)] = now + 6 * 3600
             if len(g) > 50:
                 for k in sorted(g, key=g.get)[:-50]:
                     del g[k]
@@ -220,7 +229,7 @@ def view():
         for k, h in S.items():
             hrs = [v for hr, v in (h.get("hours") or {}).items() if hr > cut]
             n, bad = sum(v[0] for v in hrs), sum(v[1] for v in hrs)
-            gone = [u for u, t in (h.get("gone") or {}).items() if t > now]
+            gone = [_key(u) for u, t in (h.get("gone") or {}).items() if t > now]
             cooling = h.get("until", 0) > now
             out[k] = {"calls_24h": n, "failed_24h": bad,
                       "status": "cooling" if cooling else ("some pages gone" if gone else ("ok" if n else "idle")),
