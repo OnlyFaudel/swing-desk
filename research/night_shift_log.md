@@ -173,3 +173,29 @@ One entry per run: time, what was picked up (and from which log), what was found
 - Still open: Salem 1 restart date (watch reactors.csv for >= 80%; an NRC event report or a 2027-quarter repair would matter); DATA REQUEST: commit
   reactors.csv daily so cloud runs see the latest status (file ends Nov 25); optional reactors.backfill(2008) on the VM for a 2008-18 era. Older
   items unchanged: practice-book trade list (run 4), slot swap decision, Engineer's earnings_pop date fix, AMD/SMR/NNE exits after Dec 9.
+
+## 2026-12-01 ~06:40 UTC (run 1 of the night, live-desk follow-up)
+- Owner questions: none open (16 research_queue items, none "from": "owner"). New on main: data/daily + research/round64_data_official.py
+  (simulator no longer pending; not needed for this item: a sell-timing rule on 10 events doesn't need the whole-account run).
+- Picked: research_queue Questioner item (Nov 30): "Before Dec 15, write an explicit rule for CEG, VST and TLN: trim into the PJM
+  capacity-auction pop or not, at what level; test vs holding through; check the basket gate." Dated (2029/30 auction this month) and
+  the only open item that sets how the desk handles power names around a known event. Radar's analyst-upgrade question needs rating
+  data we don't have (no official source).
+- Did: research/round102_pjm_trim.py (official daily + 15-min bars, 2016-26): 10 BRA results days, merchant basket VST/NRG/CEG/TLN vs
+  XLU and SPY, trims at day-1 open / 10:30 / close / day-2 close, conditioned on price up / high-price era / pop size; PEG/EXC and
+  nuclear checks; base rate = every other same-size 2-day power pop. 42 variants (trials_inbox family pjm_auction). Searched PJM/Utility
+  Dive/APPA/S&P for the 2029/30 schedule and the Jul 2026 price ($325 cap, -2.5% vs $333.44).
+- Found: results are posted after the close; day-1 pop on price-up auctions +2.9..+9.3% vs XLU, then 3 of 4 faded (-7.7, +4.7, -4.0,
+  -8.1% vs XLU over 20). Trim at day-1 close: +1.7% mean saved (3 of 4, t 0.5); at the open +2.0% (vs XLU t 1.8, best of 42); 10:30
+  ~1 pt better than the close in 3 of 4 cap-era auctions (day-1 high always 09:30-11:30). A pop-size trigger (+2% day 1) LOSES -2.4%
+  (2017/2021 down-price pops kept running). Other 4%+ power pops are followed by +4.8% (2016-20, t 2.5) / +2.0% (2021-26) vs XLU: pops
+  generally continue, so the auction fade is thin. PEG/EXC don't move. Gate: buy-only, irrelevant to a trim. Book holds no power names.
+- Also: 2029/30 results day is ~Dec 22 after the close (ESAI; window Dec 9-15), not Dec 15 -> PJM facts corrected. FERC's Sep 29 order
+  suspended only the separate data-center backstop procurement (to Feb 28 2027) -> added to the PJM delay and FERC calendar facts.
+- Verdict: REJECTED as a coded rule (desk fact answers the Questioner's question): judgment call only (sell a held name in the first hour
+  of day 1), never buy the pop.
+- Data issue: data/daily has zero-volume filler rows with ret 0.0 (TLN Dec 2016 - Jul 9 2024 at 14.0, DOW 2017-19, NLR some days):
+  ops fact added; DATA REQUEST: officialdaily should write NaN (or skip) instead of filler rows.
+- Still open: score this rule live on ~Dec 23 (day-1 pop and the 20 sessions after); confirm PJM's own results date; Radar's analyst-
+  upgrade / earnings-miss questions (need rating-change and earnings-date history: DATA REQUEST for the VM if wanted); the "basket gate in
+  code" audit items are Engineer work (code), not research; practice-book trade list (run 4) still missing.
