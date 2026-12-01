@@ -261,3 +261,23 @@ Rotation: 1 insiders/holders -> 2 government/regulators -> 3 people -> 4 idea la
 - Next run: thread 5 (data scout) - a free, dated company press-release feed (BusinessWire/GlobeNewswire RSS per company, SEC 8-K
   item 1.01/7.01/8.01 filing times via the VM) so deal headlines can be tagged automatically and this fade watched live; also record
   the House permitting result and the Dec 3 Texas PUC Comanche Peak vote if no other routine has.
+
+## 2026-12-01 ~16:40 UTC, thread 5 (data scout: how fast our companies' own news reaches the bot)
+- Owner questions: none open (18 research_queue items, none "from": "owner"). round78/83/84/99 JSON still not on main.
+- Asked last run: a dated company press-release feed so deal headlines can be tagged. Finding: speed is already fine, labeling is missing.
+  SEC submissions API is real time (<1 s per the SEC API page; news.py polls it, vault shows 1-2 min). Wire releases arrive in
+  2-8 min via Google News / Yahoo per-ticker RSS / PR Newswire energy (NexGen PCE assays, Energy Fuels plant). But 8-Ks cover only
+  9 of 17 core-name deal headlines same day (CEG 1/5, UUUU 0/2), and OKLO/SMR/NNE are not polled at all. Company pages: OKLO =
+  Business Wire, no RSS; LEU = PR Newswire, gcs-web RSS page; CEG and VST = email alerts only. No per-company Business Wire /
+  GlobeNewswire feed found. Script research/round111_news_latency.py (SEC coverage of round109 deals + vault latency by source).
+  Ops fact added. 0 trading variants (nothing tested for profit).
+- Caught on the way: NRC licensed GLE's Paducah laser plant Nov 30 (~15:30 ET, release 26-085; ~2 months early). Cameco 49% + sole
+  seller; LEU's rival. CCJ no reaction in the last 30 min; day +2.9% with the sector. Event fact added (no signal).
+- Note: the NRC news-release RSS is already in config news_sources (news.py), so the Nov 30 request to add it to collector.py is moot.
+- DATA REQUESTS / ENGINEER (after the close, rehearse + pushcheck): (a) news.py: tag items 'own_release' (title starts with the
+  company name, or a wire/own-domain link) and 'deal' (plus contract words), keep the earliest seen time per story, so round109's
+  fade can be watched live; (b) add OKLO/SMR/NNE CIKs to the SEC fast-lane poll (or the radar's) so their 8-Ks are seen;
+  (c) pages.py: watch Constellation's newsroom listing if a stable page exists (its deals rarely get an 8-K);
+  (d) VM weekly: `python3 research/round111_news_latency.py`, commit the JSON; (e) still pending: round78/83/84/99 runs.
+- Next run: thread 1 (insiders/holders): December Form 4s for the U.S. names, any 13D/13G; check CCJ/LEU Dec 1 close after the GLE
+  license; record the House permitting result and the Dec 3 Texas PUC Comanche Peak vote if no other routine has.
