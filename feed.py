@@ -52,6 +52,7 @@ PEOPLE = {
     "hunter":    ("Pattern Hunter", "proposes patterns; code tests them on 2008-2026", 6),
     "social":    ("Social Listener", "Reddit, YouTube, Bluesky and StockTwits: who's talking and why", 7),
     "radar":     ("Radar Scout", "finds what our news missed and teaches the radar new searches", 6),
+    "misses":    ("Misses Review", "what we missed today, and whether each miss goes to a test, a fix or nothing", 6),
     "sweep":     ("Radar sweep", "searches the web for news the feeds missed (off until it pays)", 6),
     "system":    ("System", "plumbing and errors", 8),
 }
