@@ -25,6 +25,7 @@ os.environ["PYTHONPATH"] = os.pathsep.join(  # the bot's own Python jobs load si
 import jobguard  # no restart while data jobs run (Nov 30)
 import keycheck  # every key tested on a real request after each start (Dec 1)
 import sizing  # earned sizing: tiers from the graded record and the luck bar, hard caps (Dec 1)
+import jackpot  # thesis bets with a fixed maximum loss, paper only, fed by the licensing calendar (Dec 1)
 import gate, signals, feed, shadow, options_rec, inbox, research_lab, desk_memory, collector, reactors, archive, discovery, dossier, jobs, peers, world, uprice, congress, price_events, people, notes, plant, optspec, sput, catalysts, redteam, earnings, weekly, weather, shocks, licenses, deals, radarlog, watchdog, recent, judgment, afterhours, market, news, intel, account, learning, ops, memory, patient, broker as brk, dashboard, darwin, teambook, pattern_lab, social, radar, ratekeeper, vault, ledger, bigdata, egress, hunt, failures, conditions, bench, playbook, sector_map, nonnews, datagaps, evolution, holders13f, players, mechanics
 from agents import Desk, Budget, MOCK
 
@@ -636,6 +637,40 @@ def sizing_tick(st, now):
         name = (sizing.SETUPS.get(ch["setup"]) or {}).get("name", ch["setup"])
         feed.post("risk", f"{name} moved from {ch['from']} to {ch['to']}: {ch['bets']} graded bets, t {ch['t']} vs its luck bar "
                   f"{ch['bar']}. New size: {next((r['size'] for r in rows if r['setup'] == ch['setup']), '?')}.", [], kind="decision")
+
+
+def licensing_tick(st, now):
+    """Every weekday evening: read the official schedule pages in the licensing calendar (licenses.py). A date that moves
+    or a milestone that gets done is news: posted to the team, logged, and a phone alert when it hits one of our stocks, a
+    holding or an open Jackpot thesis. Other changes on those pages go to the page quietly."""
+    today = now.date()
+    if not (CFG.get("licensing_calendar") or {}).get("enabled", True):
+        return
+    if today.weekday() >= 5 or now.time() < dt.time(17, 30) or st["flags"].get(f"lic_track:{today}"):
+        return
+    st["flags"][f"lic_track:{today}"] = True
+    ch = licenses.track(today)
+    held = {t for t, l in st["book"]["lots"].items() if any((x or {}).get("qty", 0) > 1e-6 for x in l.values())}
+    jt = {t["position"]["ticker"] for t in jackpot.load()["theses"] if t.get("status") == "open"}
+    quiet = 0
+    for c in ch:
+        txt = licenses.change_text(c)
+        tk = [t for t in (c.get("tickers") or []) if t][:5]
+        if c["type"] == "unreadable":
+            feed.post("engineer", txt, [], kind="learn")
+        elif licenses.is_big(c):
+            big = "DATE MOVED" if c["type"] == "moved" else ("MILESTONE DONE" if c["type"] == "done" else "SCHEDULE PAGE")
+            feed.post("engineer", txt, tk, kind="alert", art={"big": big, "sub": str(c.get("project"))[:90]})
+            ew = st.setdefault("event_watch", [])  # the page's licensing alerts card
+            ew.append({"date": str(today), "kind": "license", "title": txt[:160], "tickers": tk})
+            del ew[:-60]
+            if set(tk) & (set(licenses.CORE) | held | jt) or c["type"] in ("moved", "done"):
+                notify(f"Licensing: {big.lower()}", _trim(txt, 300), tags="calendar", priority="high" if set(tk) & (held | jt) else "default",
+                       who="engineer")
+        elif quiet < 5:
+            quiet += 1
+            feed.post("engineer", txt, tk, kind="news")
+    st["license_view"] = licenses.summary()
 
 
 def dd_mult(st):
@@ -3154,6 +3189,14 @@ def intel_tick(st, today, force=False):
             putbook.tick(st, today, now, lambda txt, tk: feed.post("optspec", txt, tk, kind="learn"))
         except Exception as e_:
             print("putbook", type(e_).__name__, str(e_)[:160])
+        try:  # the Jackpot desk, paper only: quote check 15:45-15:58, grades after 16:30 (jackpot.py, Dec 1)
+            _px = st.get("last_prices") or {}
+            if (CFG.get("jackpot") or {}).get("enabled", True):
+                jackpot.tick(st, today, now, account.equity(st["book"], _px) if _px else st["book"]["cash"], _px,
+                             lambda txt, tk: feed.post("jackpot", txt, [t for t in tk if t], kind="decision"),
+                             lambda title, body: notify(title, body, tags="dart", who="jackpot"))
+        except Exception as e_:
+            print("jackpot", type(e_).__name__, secrets_guard.scrub(str(e_))[:160])
         try:  # the hedges on the bench, re-tested each quarter on new data (hedgebench.py, Nov 30)
             import hedgebench
             hedgebench.tick(st, today, now, lambda txt: feed.post("researcher", txt, [], kind="learn"), hunt.add)
@@ -4121,7 +4164,13 @@ def event_watch(st, items, today):
             kind, tick, title = dl, who, ("POWER DEAL NEWS" if dl == "deal" else "RUSSIAN URANIUM NEWS")
         else:
             who = licenses.tickers_for(text)
-            body = f"Licensing news: {it.get('title')}. {licenses.HISTORY}"
+            body = f"Licensing news: {it.get('title')}. {licenses.calendar_line(text)} {licenses.history_line()}"
+            for mv in licenses.news_moves(text):  # slip or early words about a tracked project: logged; the official page confirms
+                licenses.log({"seen": str(today), "type": "news", "milestone": mv["milestone"], "project": mv["project"],
+                              "row": f"news says {mv['direction']} ({mv['words']}): {it.get('title')}"[:200], "before": mv["official_date"],
+                              "after": None, "url": it.get("link") or it.get("url"), "tickers": mv["tickers"][:5]})
+                body += (f" The headline says {mv['project']} may move {mv['direction']} ('{mv['words']}'); the official date on file is "
+                         f"{mv['official_date'] or 'none'}. The evening check of the official page will confirm or not.")
             kind, tick, title = "license", who, "NRC LICENSING NEWS"
         rd = ""
         if DESK.get("d") and DESK["d"].available:
@@ -4130,7 +4179,7 @@ def event_watch(st, items, today):
                                   "plain sentences: what physically changes (pounds of uranium, a reactor's timeline) and which of our "
                                   "stocks it really affects. Say plainly if it is minor or already known. "
                                   '{"say":"","to":"team"}', {"headline": it.get("title"), "summary": it.get("summary", "")[:300],
-                                                            "history": shocks.HISTORY if sh else (deals.HISTORY if dl else licenses.HISTORY),
+                                                            "history": shocks.HISTORY if sh else (deals.HISTORY if dl else licenses.history_line()),
                                                             "power_deals_and_fuel_policy": deals.summary() if dl else None,
                                                             "license_tracker": licenses.summary() if lic else None,
                                                             "plants_now": plant.snapshot(st)}, max_tokens=350)
@@ -5364,6 +5413,13 @@ def review(st, desk, data, prices, today, brk_state):
                         st["strategy_note"] = sg.get("summary")
                     except Exception as e:
                         print("strategist failed", e)
+                    try:  # Jackpot desk (paper): weekly review of open theses (cheap model), then at most one new thesis
+                        _jp = lambda txt, tk: feed.post("jackpot", txt, [t for t in tk if t], kind="decision")
+                        if (CFG.get("jackpot") or {}).get("enabled", True):
+                            jackpot.review(st, desk, today, _jp)
+                            jackpot.propose(st, desk, today, eq, _jp)
+                    except Exception as e:
+                        print("jackpot weekly", type(e).__name__, secrets_guard.scrub(str(e))[:160])
                     st["audits"].append({"date": str(today), "scorecard": sc, "auditor": au})
                     del st["audits"][:-20]
             except Exception as e:
@@ -5714,6 +5770,10 @@ def main():
                 sizing_tick(st, now)
             except Exception as e:
                 print("sizing tick", type(e).__name__, str(e)[:120])
+            try:  # the licensing calendar: official schedule pages read every weekday evening; a moved date is news (licenses.py, Dec 1)
+                licensing_tick(st, now)
+            except Exception as e:
+                print("licensing tick", type(e).__name__, secrets_guard.scrub(str(e))[:120])
             active = weekday and dt.time(8, 0) <= now.time() <= dt.time(19, 0)  # every minute while it matters
             # off-hours: a full cycle every 10 min weeknights, 30 min weekends; in between, news every minute (news_tick) and your posts at once
             due = active or time.time() - last_cycle >= (600 if weekday else 1800)

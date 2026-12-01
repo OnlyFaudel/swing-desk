@@ -717,7 +717,7 @@ function stockState(t){
       <div class="bcard"><h3>Mover radar</h3><p class="sub">Where +20% swings (up or down) were 5-7x more likely. The team checks why.</p>${movers}</div>
       <div class="bcard"><h3>Uranium</h3>${uran}</div>
       <div class="bcard"><h3>Plants</h3>${plants}</div>
-      ${lic?`<div class="bcard"><h3>New reactor licenses</h3><p class="sub">Where each project stands with the NRC. ${esc((S.license_view||{}).rule||"")}</p>${lic}</div>`:""}
+      ${lic?`<div class="bcard"><h3>Licensing calendar</h3><p class="sub">Every dated licence, permit, restart and plant milestone for our stocks, from the official pages. A date that moves is news. ${esc((S.license_view||{}).rule||"")}</p>${lic}</div>`:""}
       ${dls?`<div class="bcard"><h3>Power deals</h3><p class="sub">Big tech buying nuclear power. The % is the seller's move that day.</p>${dls}</div>`:""}
       ${pol?`<div class="bcard"><h3>Russian uranium ban</h3>${pol}</div>`:""}
       ${evs?`<div class="bcard"><h3>Supply, licensing and deal alerts</h3>${evs}</div>`:""}
