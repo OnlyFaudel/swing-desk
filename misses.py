@@ -184,13 +184,15 @@ def skipped(setup_log, bars, today, paths=None):
         rec = {"ticker": t, "times": g["n"], "who": who, "why": g["reasons"][-1], "entry": entry, "stop": stop, "target": target,
                "low": lo, "high": hi, "close": close, "first_skip": min(g["times"]) if g["times"] else None}
         path = (paths or {}).get(t)
-        if entry is not None and rec["first_skip"] and path:
-            sim = simulate(path, rec["first_skip"], entry, stop, target)
+        caveat = "" if rec["first_skip"] else " (the first skip's time wasn't recorded: assumed the order rested from the open)"
+        if entry is not None and path:
+            sim = simulate(path, rec["first_skip"] or "09:30", entry, stop, target)
             rec["sim"] = sim
             if not sim["filled"]:
-                rec["verdict"] = f"wouldn't have filled: after the first skip at {rec['first_skip']} it never traded down to ${entry:g}"
+                rec["verdict"] = (f"wouldn't have filled: after the first skip at {rec['first_skip']} it never traded down to ${entry:g}"
+                                  if rec["first_skip"] else f"wouldn't have filled: it never traded down to ${entry:g} today")
             elif sim["how"] == "stop":
-                rec["verdict"] = f"would have filled at ${entry:g} and hit the ${stop:g} stop: the skip saved money"
+                rec["verdict"] = f"would have filled at ${entry:g} and hit the ${stop:g} stop: the skip saved money" + caveat
                 rec["saved"] = True
             else:
                 rec["gain_pct"] = sim["gain_pct"]
@@ -199,9 +201,9 @@ def skipped(setup_log, bars, today, paths=None):
                     rec["miss"] = True
                     rec["verdict"] = (f"would have filled at ${entry:g} ({sim['at']}) and "
                                       + (f"hit its ${target:g} target ({sim['gain_pct']:+.1f}%)" if rec["hit_target"]
-                                         else f"closed {sim['gain_pct']:+.1f}%"))
+                                         else f"closed {sim['gain_pct']:+.1f}%") + caveat)
                 else:
-                    rec["verdict"] = f"would have filled at ${entry:g} and closed {sim['gain_pct']:+.1f}%: the skip was right today"
+                    rec["verdict"] = f"would have filled at ${entry:g} and closed {sim['gain_pct']:+.1f}%: the skip was right today" + caveat
         elif None in (lo, close, entry):
             rec["verdict"] = "no price to judge"
         elif lo > entry:
@@ -267,8 +269,9 @@ def page_problems(st, docs, now, lineup, market_hours):
     return probs
 
 
-def page_tick(st, now, docs=None, cfg=None):
-    """Every 30 minutes from 9:30 AM to 4:30 PM on trading days: record today's page problems (deduped)."""
+def page_tick(st, now, docs=None, cfg=None, alert=None):
+    """Every 30 minutes from 9:30 AM to 4:30 PM on trading days: record today's page problems (deduped). A problem still
+    there at two checks in a row (30+ minutes) alerts Faudel once that day; one that clears by itself only goes in the note."""
     pc = st.setdefault("page_check", {})
     today = str(now.date())
     if pc.get("day") != today:
@@ -285,6 +288,15 @@ def page_tick(st, now, docs=None, cfg=None):
     for p in probs:
         if p["key"] not in have:
             pc["problems"].append({**p, "first_seen": now.strftime("%H:%M")})
+    streak = pc.setdefault("streak", {})
+    for k in list(streak):
+        if k not in {p["key"] for p in probs}:
+            del streak[k]
+    for p in probs:
+        streak[p["key"]] = streak.get(p["key"], 0) + 1
+        if streak[p["key"]] == 2 and alert:
+            alert(f"page:{p['key']}", "Page problem", f"{p['what']} (since {next((x['first_seen'] for x in pc['problems'] if x['key'] == p['key']), '?')}; "
+                  f"{p.get('detail', '')[:100]})")
     pc["now"] = [p["key"] for p in probs]
     return probs
 
@@ -338,10 +350,26 @@ def caught(st, s, own, trades, today):
     return best
 
 
+def exit_test():
+    """The rebound-exit test's verdict, if it has run (research/round114_rebound_exits.json)."""
+    try:
+        d = json.load(open(os.path.join(ROOT, "research", "round114_rebound_exits.json")))
+        return {"date": str(d.get("written", ""))[:10], "trials": d.get("trials"),
+                "passed": ", ".join(f"{p['setup']} {p['exit']}" for p in d.get("passed") or [])}
+    except Exception:
+        return None
+
+
 def route(kind, rec, history_n=0):
     """Where a miss goes, decided in code: (destination, plain words)."""
     if kind == "sold_early":
-        return "test", "the exit test running this week (trailing stop and split vs the +10% target)"
+        done = exit_test()
+        if done:
+            if done["passed"]:
+                return "test", f"the exit test found a better exit ({done['passed']}); it goes through the usual gates"
+            return "nothing", (f"already tested {done['date']}: none of {done['trials']} trailing or split exits beat today's; "
+                               "a re-test comes if early sales keep piling up")
+        return "test", "the exit test (trailing stop and split vs the +10% target)"
     if kind == "missed_winner":
         return "test", f"grading the {rec.get('who', 'skipper')}'s skips on its whole history"
     if kind == "page_broken":
@@ -409,8 +437,10 @@ def biggest(rev, n=3):
                           f"{m['ticker']}: {m['who']} skipped its ${m['entry']:g} setup {m['times']}x; it {m['verdict']}", m["route"]))
     for m in rev["movers"]:
         size = m["day_pct"] if m["why_big"] == "day" else (m.get("week_pct") or 0) / 2
-        items.append((size, "missed_mover", m["ticker"],
-                      f"{m['ticker']}: {m['day_pct']:+.1f}% today ({m['x']}x its usual move" + (f", {m['week_pct']:+.1f}% this week" if m.get("week_pct") else "") + "), not owned", m["route"]))
+        line = (f"{m['ticker']}: {m['day_pct']:+.1f}% today ({m['x']}x its usual move" + (f", {m['week_pct']:+.1f}% this week" if m.get("week_pct") else "") + "), not owned"
+                if m["why_big"] == "day" else
+                f"{m['ticker']}: {m['week_pct']:+.1f}% over 5 sessions ({m['day_pct']:+.1f}% today), not owned")
+        items.append((size, "missed_mover", m["ticker"], line, m["route"]))
     for m in rev["surprises"]:
         items.append((abs(m["day_pct"]), "surprise", m["ticker"], f"{m['ticker']} {m['day_pct']:+.1f}% surprise: {m['why']}", m["route"]))
     items.sort(key=lambda i: -i[0])
@@ -705,9 +735,6 @@ def tick(st, cfg, now, trading_day, desk=None, post=None, alert=None, fetch=None
     if post:
         top = biggest(rev, 1)
         post(text, tickers, {"big": "WHAT WE MISSED", "sub": top[0]["line"][:80] if top else "nothing worth flagging today"})
-    if alert:
-        for p in rev["page"]:
-            alert(f"page:{p['key']}", "Page problem", f"{p['what']} ({p.get('detail', '')[:120]})")
     st["misses_view"] = {"date": rev["date"], "note": text, "top": biggest(rev), "caught": rev.get("caught"),
                          "skipped": [{k: m.get(k) for k in ("ticker", "times", "who", "verdict")} for m in rev["skipped"]][:10],
                          "sold_early": [{k: m.get(k) for k in ("ticker", "exit", "exit_day", "now", "after_pct", "setup")} for m in rev["sold_early"]][:10],

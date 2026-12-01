@@ -569,9 +569,120 @@ def fund_records(doc=None):
     for cik, rows in by.items():
         rec = _rec(rows)
         rec.update({"name": sorted(rows, key=lambda r: r["date"])[-1]["firm"], "covers": sorted({r["ticker"] for r in rows}),
-                    "by_stock": {t: _rec([r for r in rows if r["ticker"] == t]) for t in sorted({r["ticker"] for r in rows})}})
+                    "by_stock": {t: _rec([r for r in rows if r["ticker"] == t]) for t in sorted({r["ticker"] for r in rows})},
+                    "copy": copy_record(rows)})
         out[cik] = rec
+    _copy_luck(out)
     return _family(out, "funds")
+
+
+# ------------------------------------------------------------------ would copying them have paid? (Faudel, Dec 1 2026, #7)
+# "Check whether copying them with a delay would still have paid ... judge them by their record and risk after the luck
+# check, not by their best month." A 13F is public 45+ days after the quarter: copying means buying the day after it went
+# public, long after the fund bought. Each add or new position is copied from that day for 3 months and measured against
+# the S&P (official prices, adjusted, 0.2% round-trip costs). One fund's adds in one quarter are one bet. Risk = how widely
+# the bets spread (their standard deviation) and the worst bet. A fund's copy record pays only if its t clears the luck
+# bar of every fund with a copy record (family fund_copy) AND both halves of its record are positive.
+COPY_COST, COPY_MIN = 0.2, 8
+COPY_SPLIT = "2021-07-01"
+
+
+def copy_fields(doc, load=None):
+    """Fill each graded 13F move with the stock's own return and the S&P's over the 3 and 6 months after its copy day
+    (official adjusted prices, officialdaily). Rows already filled are skipped. Returns how many rows changed."""
+    import pandas as pd
+    rows = [r for r in (doc.get("grades") or {}).values() if r.get("base_day")
+            and ("ret_3m" not in r or (r.get("final") and "ret_6m" not in r))]
+    if not rows:
+        return 0
+    if load is None:
+        import officialdaily
+        load = officialdaily.load
+    tks = sorted({r["ticker"] for r in rows} | {"SPY"})
+    R = load(tks, min(r["base_day"] for r in rows), None, "ret")
+    if R is None or not len(R) or "SPY" not in R:
+        return 0
+    I = (1 + R.fillna(0)).cumprod()
+    n = 0
+    for r in rows:
+        t = r["ticker"]
+        if t not in I:
+            continue
+        i = int(I.index.searchsorted(pd.Timestamp(r["base_day"])))
+        if i >= len(I.index):
+            continue
+        for name, h in (("3m", H3), ("6m", H6)):
+            if i + h < len(I.index) and f"ret_{name}" not in r:
+                r[f"ret_{name}"] = round(float(I[t].iloc[i + h] / I[t].iloc[i] - 1) * 100, 2)
+                r[f"spy_{name}"] = round(float(I["SPY"].iloc[i + h] / I["SPY"].iloc[i] - 1) * 100, 2)
+                n += 1
+    return n
+
+
+def _t(vals):
+    if len(vals) < 3:
+        return None
+    sd = float(np.std(vals, ddof=1))
+    return round(float(np.mean(vals)) / (sd / np.sqrt(len(vals))), 2) if sd > 0 else None
+
+
+def copy_record(rows, cost=COPY_COST):
+    """Copying the fund's adds and new positions from the day after its 13F went public, for 3 months, vs the S&P."""
+    adds = [r for r in rows if r.get("dir") == 1 and r.get("ret_3m") is not None and r.get("spy_3m") is not None]
+    if not adds:
+        return {"bets": 0}
+    bets, first = {}, {}
+    for r in adds:
+        k = (r.get("cik"), r.get("period"))
+        bets.setdefault(k, []).append(r["ret_3m"] - r["spy_3m"] - cost)
+        first[k] = min(first.get(k, r["date"]), r["date"])
+    ex = [v for _, v in sorted((first[k], float(np.mean(v))) for k, v in bets.items())]
+    h = len(ex) // 2
+    out = {"bets": len(ex), "moves": len(adds), "avg_vs_spy_3m_pct": round(float(np.mean(ex)), 2),
+           "median_vs_spy_3m_pct": round(float(np.median(ex)), 2), "beat_spy_pct": round(100 * sum(v > 0 for v in ex) / len(ex)),
+           "t": _t(ex), "risk_sd_pct": round(float(np.std(ex, ddof=1)), 2) if len(ex) > 1 else None,
+           "worst_bet_pct": round(min(ex), 2), "best_bet_pct": round(max(ex), 2),
+           "halves_pct": [round(float(np.mean(ex[:h])), 2), round(float(np.mean(ex[h:])), 2)] if h else None,
+           "from": min(first.values()), "to": max(first.values())}
+    cuts = [r for r in rows if r.get("dir") == -1 and r.get("ret_3m") is not None and r.get("spy_3m") is not None]
+    if cuts:
+        out["after_cuts_vs_spy_3m_pct"] = round(float(np.mean([r["ret_3m"] - r["spy_3m"] for r in cuts])), 2)
+        out["cuts"] = len(cuts)
+    return out
+
+
+def _copy_luck(recs):
+    """The luck bar across every fund with a copy record (COPY_MIN+ bets), and each record's verdict."""
+    N = sum(1 for r in recs.values() if (r.get("copy") or {}).get("bets", 0) >= COPY_MIN)
+    bar = round(max(2.0, float(np.sqrt(2 * np.log(max(N, 2))))), 2)
+    for r in recs.values():
+        c = r.get("copy") or {}
+        if c.get("bets", 0) < COPY_MIN:
+            c["verdict"] = f"too few bets ({c.get('bets', 0)} of {COPY_MIN})"
+            continue
+        c.update({"bar": bar, "family": "fund_copy", "funds_in_family": N})
+        hv = c.get("halves_pct") or [0, 0]
+        c["pays"] = bool(c.get("t") is not None and c["t"] >= bar and hv[0] > 0 and hv[1] > 0)
+        c["verdict"] = ("copying paid, past the luck check" if c["pays"] else
+                        "copying lost to the S&P" if c["avg_vs_spy_3m_pct"] <= 0 else "no better than luck")
+    return recs
+
+
+def copy_summary(doc=None, recs=None):
+    """Copying all funds' adds pooled, the funds that pass, and the best and worst records, for the Saturday report."""
+    doc = doc or _load(_fund_path(), {"grades": {}})
+    recs = recs or fund_records(doc)
+    pooled = copy_record(list((doc.get("grades") or {}).values()))
+    ranked = sorted(((r.get("copy") or {}).get("t") or -99, cik) for cik, r in recs.items() if (r.get("copy") or {}).get("bets", 0) >= COPY_MIN)
+    def line(cik):
+        r = recs[cik]
+        c = r["copy"]
+        return {"fund": r["name"].title(), "bets": c["bets"], "avg_vs_spy_3m_pct": c["avg_vs_spy_3m_pct"], "t": c.get("t"),
+                "risk_sd_pct": c.get("risk_sd_pct"), "worst_bet_pct": c.get("worst_bet_pct"), "halves_pct": c.get("halves_pct"),
+                "verdict": c.get("verdict"), "record_status": r.get("status")}
+    return {"pooled": pooled, "funds_with_copy_record": len(ranked), "pass": [line(c) for _, c in ranked if recs[c]["copy"].get("pays")],
+            "top": [line(c) for _, c in ranked[::-1][:5]], "bottom": [line(c) for _, c in ranked[:3]],
+            "bar": next((recs[c]["copy"].get("bar") for _, c in ranked), None)}
 
 
 _FUND_CACHE = {}
@@ -637,6 +748,11 @@ def build(px=None):
     recs = records(gdoc)
     try:
         fdoc = grade_funds(px) if px is not None else _load(_fund_path(), {"grades": {}})
+        try:  # each move's own return and the S&P's, for the copy-with-a-delay test (official prices)
+            if copy_fields(fdoc):
+                _save(_fund_path(), fdoc)
+        except Exception as e:
+            print("fund copy fields", type(e).__name__, str(e)[:120])
         frec = fund_records(fdoc)
     except Exception as e:
         print("fund grading", e)
@@ -730,7 +846,14 @@ def build(px=None):
             "fund_moves_graded": sum(1 for g in (fdoc.get("grades") or {}).values() if g.get("right_3m") is not None),
             "quarters_13f": {"n": len(qs), "oldest": qs[0] if qs else None, "newest": qs[-1] if qs else None},
             "banks_graded": sum(1 for r in recs.values() if r.get("n")), "luck_bar_banks": hurdle(sum(1 for r in recs.values() if r.get("n"))),
-            "follow": fl, "bench": bn}
+            "follow": fl, "bench": bn, "fund_copy": _safe_copy_summary(fdoc, frec)}
+
+
+def _safe_copy_summary(fdoc, frec):
+    try:
+        return copy_summary(fdoc, frec)
+    except Exception as e:
+        return {"error": f"{type(e).__name__}: {str(e)[:120]}"}
 
 
 def load():
