@@ -155,23 +155,25 @@
   },
   "2026-12-01": {
    "still_yahoo": {
-    "n": 16,
-    "ok": 16,
+    "n": 41,
+    "ok": 41,
     "errors": 0,
     "examples": []
    },
    "earnings_dates": {
-    "n": 8,
-    "ok": 6,
+    "n": 16,
+    "ok": 12,
     "errors": 0,
     "examples": [
+     "UEC: Yahoo 2026-12-08, ours 2027-03-09 (estimate)",
+     "UUUU: Yahoo 2027-02-25, ours 2026-12-04 (estimate)",
      "UEC: Yahoo 2026-12-08, ours 2027-03-09 (estimate)",
      "UUUU: Yahoo 2027-02-25, ours 2026-12-04 (estimate)"
     ]
    },
    "intraday_bars": {
-    "n": 644,
-    "ok": 619,
+    "n": 645,
+    "ok": 620,
     "errors": 0,
     "examples": [
      "CCJ: official has 17 of 20 bars",
@@ -189,11 +191,14 @@
     ]
    },
    "daily_bars": {
-    "n": 166,
-    "ok": 165,
+    "n": 177,
+    "ok": 173,
     "errors": 0,
     "examples": [
-     "LMT: latest close gap 0.59%, daily moves within 0.3 points (or 2 cents) 100% of 83"
+     "LMT: latest close gap 0.59%, daily moves within 0.3 points (or 2 cents) 100% of 83",
+     "BTC-USD: latest close gap 1.76%, daily moves within 0.3 points (or 2 cents) 12% of 8",
+     "BTC-USD: latest close gap 1.76%, daily moves within 0.3 points (or 2 cents) 6% of 31",
+     "ETH-USD: latest close gap 2.34%, daily moves within 0.3 points (or 2 cents) 6% of 31"
     ]
    },
    "nowcast_asia": {
@@ -201,6 +206,40 @@
     "ok": 1,
     "errors": 0,
     "examples": []
+   },
+   "options": {
+    "n": 24,
+    "ok": 2,
+    "errors": 0,
+    "examples": [
+     "CCJ 2026-12-04 calls: strikes matched 100%, open interest within 5% 25%, mid price within 10% 100%",
+     "CCJ 2026-12-04 puts: strikes matched 100%, open interest within 5% 44%, mid price within 10% 100%",
+     "CCJ 2026-12-11 calls: strikes matched 100%, open interest within 5% 10%, mid price within 10% 100%",
+     "CCJ 2026-12-11 puts: strikes matched 100%, open interest within 5% 45%, mid price within 10% 100%",
+     "CCJ 2026-12-18 calls: strikes matched 100%, open interest within 5% 80%, mid price within 10% 100%",
+     "CCJ 2026-12-18 puts: strikes matched 100%, open interest within 5% 61%, mid price within 10% 11%",
+     "CCJ 2026-12-24 calls: strikes matched 100%, open interest within 5% 50%, mid price within 10% 100%",
+     "CCJ 2026-12-24 puts: strikes matched 100%, open interest within 5% 75%, mid price within 10% 100%",
+     "CCJ 2026-12-31 calls: strikes matched 100%, open interest within 5% 33%, mid price within 10% 100%",
+     "CCJ 2026-12-31 puts: strikes matched 100%, open interest within 5% 0%, mid price within 10% 100%",
+     "CCJ 2027-01-08 calls: strikes matched 100%, open interest within 5% 0%, mid price within 10% 100%",
+     "CCJ 2027-01-08 puts: strikes matched 100%, open interest within 5% 0%, mid price within 10% 100%"
+    ]
+   },
+   "short_interest": {
+    "n": 10,
+    "ok": 10,
+    "errors": 0,
+    "examples": []
+   },
+   "company_info": {
+    "n": 19,
+    "ok": 17,
+    "errors": 0,
+    "examples": [
+     "DNN totalRevenue: Yahoo 4,094,000, ours 4,918,000",
+     "LEU marketCap: Yahoo 1,821,227,776, ours 1,208,638,938"
+    ]
    }
   }
  },
