@@ -2237,6 +2237,45 @@
    ],
    "source": "research/round104_thanksgiving_gate.py (Night Shift 2026-12-01)",
    "answers_question": "Instant review fix (sold_too_early): Hard-code the basket-below-10-day-average check as a precondition for every entry rule, including calendar rules, and backtest the Thanksgiving/seasonal setup with that gate on to see whether it survives at all."
+  },
+  {
+   "topic": "Single-name DOWN calls vs basket trend, official prices 2016-2026: requiring basket-trend agreement is backwards (Night Shift round 105, 2026-12-01)",
+   "answer": "Test: research/round105_down_calls.py (JSON next to it), official daily prices (data/daily), 2016-20 and 2021-26 (nothing before 2016 has an official source, so the 2008-15 part of the ask could not be run). Proxy for a single-name down call: the 10 core names on every day and after three typical down-call triggers (stock -3% on the day; stock lags its group mates by 3+ pts; stock -10% over 5 sessions), forward 3/5/10 sessions, absolute and vs its discovery.GROUPS mates, split by the 10-name basket above or below its 10-day average at the signal close; one event per ticker per window, averaged per day, t across days; 'short vs group' net of 0.2%. 80 variants. Basket RISING (the case in the question): down calls are a coin flip, not worse: right 50.5% / 50.0% of the time over 3 sessions on any day (2016-20 / 2021-26), 48.3% / 50.2% over 5; after the stock's own -3% day 46.1% / 47.7% (5 sessions); after lagging its group by 3+ pts 45.2% / 49.1%. Basket FALLING is where down calls fail most: after an own -3% day 46.0% / 41.0% right (5 sessions; the stock then rose +1.2%, t 2.2 / +2.0%, t 4.2); after -10% in 5 sessions 35.8% / 44.1%; any day 10 sessions 52.6% / 42.1%. Against the group: a stock that lagged its mates by 3+ pts then BEAT them +0.95% over 3 sessions (t 3.7) in 2016-20 and +0.45% (t 2.0) in 2021-26, so stock-specific weakness reverses rather than continues. Shorting the stock vs its group lost money after costs in 69 of 72 cells (the 3 positive cells are +0.13 to +0.17%). Only one cell was right more than 52% in both eras (-10% in 5 days with the basket rising, 10 sessions: 54%/56%, n 26/17 days, mean return +11.4% then -0.7%), i.e. nothing. Independent check, related names (OKLO SMR NNE LTBR ASPI, own -3% day; 2016-20 is mostly LTBR): down calls right 50-59%, but 2021-26 returns were positive (+1.3% / +2.2% over 3/5 sessions with the basket rising). Live record (state.json calls, re-scored on official closes): 205 calls Nov 23-30 2026, 85% of them DOWN. 22 are scorable so far (3-session calls of Nov 23-24): 21 down calls right 3 times (14%) in absolute terms but 13 of 21 (62%) vs the group (stock minus group +0.13%, i.e. zero); all 21 were made with the basket below its 10-day average after the names had fallen -5.8% in 5 days, then the whole basket bounced (Nov 24 calls: stocks +9.1% in 3 sessions). Two dates = one episode, not a sample. Conclusion: the proposed fix would keep exactly the down calls that history says fail most (falling basket, stock already down). The team's problem is the 85% down share plus absolute grading, which turns a group bounce into 'wrong'. Calls are judgment, not a coded rule, so this goes to the team as practice (see the companion practice fact).",
+   "verdict": "Don't require basket-trend agreement for down calls: with the basket rising they are a coin flip (48-51% right), and with it falling they are worse (36-44% right in 2021-26), so the rule would keep the worst calls.",
+   "status": "rejected",
+   "tickers": [
+    "CCJ",
+    "NXE",
+    "UEC",
+    "DNN",
+    "UUUU",
+    "LEU",
+    "BWXT",
+    "CEG",
+    "VST",
+    "TLN"
+   ],
+   "source": "research/round105_down_calls.py (Night Shift 2026-12-01)",
+   "answers_question": "Instant review fix (wrong_calls): Test on 2008-2026 history whether down calls on single nuclear names that fire while the basket is rising underperform the group's own bounce; if they do, require basket-trend agreement before any single-name down call is logged."
+  },
+  {
+   "topic": "How to make a single-name down call (team practice from round 105, 2026-12-01)",
+   "answer": "On official prices 2016-26 no simple trigger makes an absolute 3-10 session down call on one of our 10 names right more than ~52% of the time in both eras, and the common ones are below 50%: after the stock fell 3%+ that day 41-48% right, after -10% in 5 sessions 36-44%, after lagging its group by 3+ pts 42-49%, and worst while the basket is below its 10-day average (the stock rose +1.2% / +2.0% over the next 5 sessions, 2016-20 / 2021-26). A stock that lagged its group by 3+ pts then beat the group by +0.95% / +0.45% over 3 sessions (t 3.7 / 2.0). The team logged 205 calls Nov 23-30 2026, 85% down; the first 21 scored down calls were right 3 times absolute but 13 times vs the group: the group bounce, not the stock call, made them wrong. Practice: (1) 'it fell, the basket is weak, so it keeps falling' is a known losing call; don't log it without a stock-specific reason that is new (a filing, a guidance cut, a lost contract). (2) State down calls vs the group (\"lags its group\"), which the grader supports (vs='group'); absolute down calls mostly measure the basket. (3) If you have no view, say no call rather than defaulting to down.",
+   "verdict": "Single-name down calls after a drop are right less than half the time (36-48%, worst in a falling basket); make them only with a new stock-specific reason and state them vs the group.",
+   "status": "practice",
+   "tickers": [
+    "CCJ",
+    "NXE",
+    "UEC",
+    "DNN",
+    "UUUU",
+    "LEU",
+    "BWXT",
+    "CEG",
+    "VST",
+    "TLN"
+   ],
+   "source": "research/round105_down_calls.py (Night Shift 2026-12-01)"
   }
  ],
  "format": "Each fact: topic, answer (full evidence), verdict (one line), status (live | practice | rejected | context | event | ops), tickers, roles, optional expires (YYYY-MM-DD). factbook.py sends each agent the full answer only for the few facts relevant to what it is looking at, one line for the rest, and the rejected ideas as a do-not-propose list."
