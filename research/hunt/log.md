@@ -637,3 +637,39 @@ One entry per run, newest at the bottom: time, item id and kind, what was found 
   2. unanswered-fd4918a971 (analyst upgrades on the fuel names; check the desk fact "News and filings that do NOT predict our stocks" first);
   3. then the thin cards.
   The priority-5 requests still wait for data/daily to finish.
+
+## 2026-11-30 22:30 ET: unanswered-bf1566fd05 (unanswered, priority 3): would per-name earnings and guidance headlines catch the stock-specific moves our company-name searches miss? FINISHED
+
+- Picked it because no priority-5 or -4 work is doable now: data/daily has reached 2025-05 with no _complete, so req-sim-official and req-second-sector-official still wait; req-x-retest waits until Dec 14; the priority-3 requests wait on dates (Dec 2 Oracle, about Dec 10 FERC/PJM, about Dec 14 conferences, Jan 2 claims). The 21:14 run named this one next.
+- **Method** (research/hunt_earnings_blindspots.py, results in research/hunt_earnings_blindspots.json):
+  - Re-ran the radar's own blind-spot rule (radar.find_spots: |move vs SPY| >= max(6%, 2.5 x the name's usual gap)) on official prices (data/candles15 closes, core 10 + SPY, 2016-01 to 2026-11). Dropped 41 group days (3+ names the same way). That leaves **407 stock-specific big moves**.
+  - "Caught by company-name searches" means a headline for that ticker in the co_* search archives (memory/history/headlines for 2008-18, memory/archive/headlines for 2019-26) or a 6+ feed headline, on the day or the day before. This is radar.explained()'s window.
+  - Built a **results calendar**: research/hunt_results_calendar.json has 227 dated results releases for CCJ, DNN, NXE, UEC, UUUU (2016-26) and LEU 2019-20. They come from company releases, SEC 6-K/8-K/10-Q indexes and newswires, with source pages listed. NXE before 2024 and the UEC 10-Q days come from the alphaquery aggregator and may be off by a day. The other names use memory/earnings_dates.json and the SEC 8-K item 2.02 days.
+- **Result: partly.**
+  - **2016-20:** 166 moves had a results calendar nearby. The archives caught 31. Of the 135 misses, **14 (10%)** were on a results day or the session after. Results windows are 3.8% of name-days, so that is 2.7x chance.
+  - **2021-26:** 181 moves had a calendar. The archives caught 101. Of the 80 misses, **17 (21%)** were on results windows, against 3.5% of name-days (6x chance). These misses are bigger: average |vs SPY| is 16% on results days and 11% on other days.
+  - **Upper bound on what per-name earnings searches could add: 31 of 215 misses, about 14% (21% recently).** About 80% of misses are not on results days.
+  - Some results-day misses are coincidences: UEC 2020-03-12, UUUU 2020-03-17 and LEU 2020-03-25 were COVID-crash days, and UEC's 10-Q days had no release.
+  - **By name:** LEU 10, CCJ 6, UUUU 5, UEC 4, BWXT 3. NXE and DNN results almost never move the stock (developers).
+- **The live radar is where it bites.** Of the 5 single-name blind spots in Oct-Nov 2026:
+  - 3 were results days: CCJ Oct 30, VST Nov 6, CEG Nov 9.
+  - LEU Nov 6 came two sessions after its results (analyst upgrades).
+  - That is earnings season, so this share won't hold all year.
+- **Fix proposal (for the bot's team, not a trading rule):** use the calendar the bot already has.
+  - When a spot lands on a known results day (d or d+1 in memory/earnings_dates.json), label it "results day" and explain it from the company's own release or its 8-K/6-K, instead of spending a Radar Scout lookup.
+  - Run the trial earnings and guidance searches (e.g. "Constellation Energy earnings guidance raised") only in results weeks.
+  - Guidance updates outside results days still need the press-release feed. Cameco's production cuts (Sep 3 2023, Aug 29 2025) are examples.
+- **Limits:**
+  - 60 moves had no calendar nearby: BWXT/VST 2019-20 and early 2016. They were left out.
+  - Release times are often unknown, so the window is d and d+1. Widening it to d-1..d+1 adds 2 misses.
+  - "Caught" means a headline existed that day, not that it named the right cause.
+  - The archives are thin before 2021 (UEC had 4 headlines in 2019).
+  - OKLO, SMR and NNE have no archive and were left out.
+- **Luck check:** none needed. This is a coverage count: no rule variants were tested and nothing was added to the trial inbox.
+- **Written:** research/hunt/answers.json ("for": "unanswered-bf1566fd05"), research/hunt_results_calendar.json, research/hunt_earnings_blindspots.py and .json.
+- **Still open:** nothing for this item. The results calendar can also fill memory/earnings_dates.json "past" for the miners, which is empty for NXE and DNN and holds 1-8 days for UUUU, UEC and CCJ. That file is the bot's to change.
+- **Next runs:**
+  1. unanswered-fd4918a971 (analyst upgrades on the fuel names; check the desk fact "News and filings that do NOT predict our stocks" first).
+  2. Then the thin cards.
+  3. req-bigtech-transcripts run 2 once Oracle's date notice is out (about Dec 2).
+  - The priority-5 requests still wait for data/daily.

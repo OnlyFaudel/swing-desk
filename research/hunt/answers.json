@@ -222,5 +222,99 @@
   "verdict": "rejected",
   "confidence": "medium",
   "found_at": "2026-11-30 21:14"
+ },
+ {
+  "for": "unanswered-bf1566fd05",
+  "question": "Would quarterly earnings and guidance headlines per name catch the stock-specific moves our company-name searches miss, across our basket, 2016-2026 in both halves?",
+  "answer": "Partly. Results days are where a lot of the missed moves cluster, but they are not most of the gap. On official prices (data/candles15), the radar's own blind-spot rule (|move vs SPY| >= max(6%, 2.5 x usual gap), group days dropped) gives 407 stock-specific big moves in the 10 core names, 2016-11/2026. With a results calendar for the name (347 of them), the company-name archives caught 31 of 166 in 2016-20 and 101 of 181 in 2021-26. Of the misses, 14 of 135 (10%) in 2016-20 and 17 of 80 (21%) in 2021-26 fell on a results day or the session after, against 3.8% and 3.5% of all name-days: 2.7x and 6x more than chance. So a per-name earnings/guidance search would have caught at most 31 of 215 misses (14%; 21% in 2021-26); about 80% of misses are on other days. Results-day misses are big (average |move vs SPY| 16% in 2021-26 vs 11% for other misses) and concentrated in LEU (10), CCJ (6), UUUU (5), UEC (4) and BWXT (3); NXE and DNN results almost never move the stock (developers). Some are coincidences rather than causes (UEC 2020-03-12, UUUU 2020-03-17, LEU 2020-03-25 were COVID-crash days; UEC 10-Q days have no release), so 14% is an upper bound. In the live radar it matters more: of the 5 single-name blind spots in Oct-Nov 2026, 3 were results days (CCJ Oct 30, VST Nov 6, CEG Nov 9) and a 4th (LEU Nov 6) came two sessions after results (analyst upgrades). Recommendation (fix proposal, not a trading rule): the cheapest catch is the calendar, not more searches. memory/earnings_dates.json already holds each name's results day; a spot on a known results day (d or d+1) can be labelled 'results day' and explained from the company's own release or 8-K/6-K, without spending a Radar Scout lookup; the trial searches like 'Constellation Energy earnings guidance raised' only need to run in results weeks. Non-results guidance updates (e.g. Cameco's Sep 3 2023 and Aug 29 2025 production cuts) still need the company-name/press-release feed.",
+  "cause_kind": "news",
+  "published": "",
+  "sources": [
+   "https://www.sec.gov/Archives/edgar/data/1009001/000119312519281162/d815943dex991.htm",
+   "https://www.sec.gov/Archives/edgar/data/1009001/000119312524252580/d814682dex991.htm",
+   "https://www.cameco.com/invest/financial-information/quarterly-reports/2023",
+   "https://www.cameco.com/media/news/cameco-reports-2026-second-quarter-results",
+   "https://www.sec.gov/Archives/edgar/data/1009001/000119312526049832/d34107dex991.htm",
+   "https://www.alphaquery.com/stock/CCJ/earnings-history",
+   "https://denisonmines.com/news/2019",
+   "https://denisonmines.com/news/2020",
+   "https://denisonmines.com/news/2021",
+   "https://denisonmines.com/news/2022",
+   "https://denisonmines.com/news/2023",
+   "https://denisonmines.com/news/2024",
+   "https://denisonmines.com/news/2026",
+   "https://prnewswire.com/news-releases/denison-reports-results-from-q3-2018-300748141.html",
+   "https://www.sec.gov/Archives/edgar/data/1063259/000165495425002884/a2024-12dmcyepressrelease.htm",
+   "https://www.alphaquery.com/stock/T.NXE/earnings-history",
+   "https://www.sec.gov/Archives/edgar/data/1698535/000127956920001561/ex992.htm",
+   "https://www.nexgenenergy.ca/news-releases/nexgen-energy-to-host-q2-2024-conference-call-on-rook-i-project-developments",
+   "https://www.newsfilecorp.com/release/272381/NexGen-Energy-to-Host-Q3-2025-Conference-Call",
+   "https://finviz.com/news/416590/nexgen-energy-to-host-q3-2026-conference-call",
+   "https://www.alphaquery.com/stock/UEC/earnings-history",
+   "https://www.sec.gov/Archives/edgar/data/1334933/000143774924007217/0001437749-24-007217-index.html",
+   "https://www.prnewswire.com/news-releases/uranium-energy-corp-files-fiscal-2025-annual-report-302565246.html",
+   "https://finviz.com/news/396246/uranium-energy-corp-reports-fiscal-2026-results",
+   "https://prnewswire.com/news-releases/energy-fuels-announces-2015-results-572161391.html",
+   "https://prnewswire.com/news-releases/energy-fuels-announces-2018-results-300810794.html",
+   "https://www.prnewswire.com/news-releases/energy-fuels-announces-q2-2025-results-302523909.html",
+   "https://www.stocktitan.net/news/UUUU/energy-fuels-announces-q2-2026-x3bbs0kuukus.html",
+   "https://www.prnewswire.com/news-releases/centrus-energy-corp-reports-financial-results-for-the-fourth-quarter-and-full-year-2018-300820671.html",
+   "https://www.sec.gov/Archives/edgar/data/1065059/000106505920000003/ex99-1_20200325.htm",
+   "https://www.prnewswire.com/news-releases/centrus-reports-third-quarter-2020-results-301172409"
+  ],
+  "checked": [
+   "data/candles15 daily closes (Alpaca), core 10 + SPY, 2016-01 to 2026-11",
+   "radar.find_spots rule re-run historically, group days (3+ names) dropped: 41 days",
+   "memory/history/headlines/co_*.json (2008-18) and memory/archive/headlines/co_*.json (2019-26): the company-name search archives",
+   "memory/events.json 6+ headlines (live feed, mostly 2026)",
+   "research/hunt_results_calendar.json: 227 results days for CCJ, DNN, NXE, UEC, UUUU (2016-26) and LEU 2019-20, gathered this run from company releases, SEC filings and newswires",
+   "memory/earnings_dates.json past + SEC 8-K item 2.02 days in memory/history_events.json for LEU, BWXT, VST, CEG, TLN",
+   "state.json news_radar spots (Oct-Nov 2026)"
+  ],
+  "results": {
+   "by_era": {
+    "2016-20": {
+     "spots": 212,
+     "calendar_known": 166,
+     "caught": 31,
+     "missed": 135,
+     "missed_on_results": 14,
+     "missed_on_results_wide": 16,
+     "share_missed_on_results": 0.104,
+     "caught_on_results": 6,
+     "caught_with_earnings_words": 1,
+     "mean_abs_ex_missed_results": 11.9,
+     "mean_abs_ex_missed_other": 11.3
+    },
+    "2021-26": {
+     "spots": 195,
+     "calendar_known": 181,
+     "caught": 101,
+     "missed": 80,
+     "missed_on_results": 17,
+     "missed_on_results_wide": 17,
+     "share_missed_on_results": 0.212,
+     "caught_on_results": 27,
+     "caught_with_earnings_words": 22,
+     "mean_abs_ex_missed_results": 16.1,
+     "mean_abs_ex_missed_other": 10.9
+    }
+   },
+   "base_rate_results_window": {
+    "2016-20": 0.038,
+    "2021-26": 0.035
+   },
+   "file": "research/hunt_earnings_blindspots.json",
+   "script": "research/hunt_earnings_blindspots.py"
+  },
+  "limits": "60 spots had no results calendar nearby (BWXT/VST 2019-20, early 2016) and were left out. Release times are often unknown, so the window is d and d+1 (d-1..d+1 adds 2 misses). The company-name archives are thin before 2021 (e.g. UEC 4 headlines in 2019), which is why far more is missed in 2016-20. 'Caught' means any headline that day, not that the headline gave the right cause. OKLO, SMR, NNE have no archive and were left out.",
+  "trials": {
+   "family": null,
+   "n": 0,
+   "note": "A coverage count, not a trading rule: no variants tested, nothing added to the trial inbox."
+  },
+  "verdict": "partly: add results-day labelling from the earnings calendar (and results-week earnings searches); it covers about 14-21% of missed moves, not most of them",
+  "confidence": "medium",
+  "found_at": "2026-11-30 22:30"
  }
 ]
