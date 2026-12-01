@@ -176,5 +176,51 @@
   ],
   "confidence": "high",
   "found_at": "2026-11-30 19:15"
+ },
+ {
+  "for": "unanswered-9cba67478c",
+  "question": "Do earnings-miss and guidance-cut keyword alerts for the uranium miners predict multi-day drift, worse than the 'company_update (miners)' baseline (about -0.9% over 20 sessions, 44% up)?",
+  "answer": "No tradeable drift. The bad news is priced on the day, and guidance cuts at Cameco were followed by gains, not losses. 15 dated miss/cut events (CCJ 8, UUUU 3, UEC 4; 2017-2026), official prices (daily closes from data/candles15), excess vs SPY, minus 0.2% cost, same-day entries averaged. Reaction window (close d-1 to close d+1): -3.8% average, 20% up (t -1.96). After the reaction (entry close d+1): all 15 events +2.3% at 5 sessions (t 1.10), -0.6% at 10 (t -0.19), +2.1% at 20 (n 13, t 0.80, 62% up). EPS/revenue misses only (11): +0.9% at 5, -5.3% at 10 (t -1.65, 36% up), -0.3% at 20 (n 9, t -0.10). Guidance cuts (5, all Cameco: Oct 2017, Oct 2021, Sep 2023, Aug 2025, Oct 2026): +5.1% at 5 sessions (t 3.25, 5 of 5 up), +4.9% at 10, +2.9% at 20 (n 4). A Cameco production cut is also a supply cut for the uranium market, which fits the existing supply_cut card (+3.4% pooled at 20 days); it is not a short signal. Entry at the close of the alert day (d) gives the same picture: misses -4.4% at 10 (t -1.48), -2.4% at 20 (t -0.65). Baseline re-built on official prices: company_update days for CCJ/UEC/UUUU/DNN (180 days, all 2016-18 because the SEC history file stops there for these names) -1.1% at 20 sessions, 39% up (t -1.07), matching the Radar's figure; an every-5th-session baseline for the same names is +1.3% at 20 (n 545). So miss days do not do reliably worse than the baseline after the day itself. Keep the keywords for explaining a move (cause tagging, as on Oct 30 2026), not as a trading trigger.",
+  "cause_kind": "news",
+  "published": "",
+  "sources": [
+   "https://www.nasdaq.com/articles/cameco-ccj-q2-earnings-miss-estimates",
+   "https://ca.investing.com/news/stock-market-news/cameco-stock-hit-as-earnings-miss-estimates-3257511",
+   "https://www.fool.ca/2021/10/29/cameco-tsxcco-stock-falls-after-revenue-miss/",
+   "https://mining.com/?p=1149175",
+   "https://www.tikr.com/blog/cameco-sinks-9-on-q3-adjusted-loss-as-ceo-insists-customer-requirements-do-not-disappear",
+   "https://www.webull.com/news/15853701122843648",
+   "https://wnn.world-nuclear.org/articles/cameco-revises-2023-canadian-production-forecast",
+   "https://www.kitco.com/news/off-the-wire/2025-08-29/cameco-flags-2025-production-hit-amid-mcarthur-river-mine-transition",
+   "https://globalnews.ca/news/3828476/cameco-third-quarter-loss-production-forecast",
+   "https://www.mining.com/cameco-posts-unexpected-third-quarter-loss-trims-production-outlook/",
+   "https://www.miningweekly.com/article/energy-fuels-sees-fy-uranium-output-at-lower-end-of-guidance-2024-11-04",
+   "https://seekingalpha.com/news/4513839-energy-fuels-reports-mixed-q3-results-initiates-2026-preliminary-guidance",
+   "https://www.benzinga.com/trading-ideas/movers/25/11/48631113/energy-fuels-stock-recovers-some-losses-from-q3-earnings-miss-whats-going-on",
+   "https://zacks.com/stock/news/3026514/uuuu-q3-earnings-miss-on-investment-losses-uranium-sales-rise",
+   "https://www.morningstar.com/news/pr-newswire/20261104to89432/energy-fuels-announces-q3-2026-results",
+   "https://www.zacks.com/stock/news/2430951/uec-earnings-miss-estimates-in-q2-uranium-sales-drive-revenues",
+   "https://www.fool.com/investing/2025/12/10/why-uranium-energy-stock-dropped-today",
+   "https://marketchameleon.com/articles/b/2025/12/10/uec-earnings-stock-drops-7-3-but-does-history-suggest-a-bounce-ahead",
+   "https://www.fool.com/investing/2026/06/09/why-uranium-energy-stock-crashed-today",
+   "https://earningswhispers.com/article/UEC/r43"
+  ],
+  "checked": [
+   "data/candles15 official Alpaca 15-minute bars (CCJ, UEC, UUUU, DNN, SPY), daily closes",
+   "memory/history_events.json company_update days for the miners (baseline)",
+   "memory/archive_events.json, history_events.json, events.json headline keyword scan for miss/cut words (only 2 hits: the archive has almost no earnings-miss headlines for the miners)",
+   "Zacks/Nasdaq, Proactive (investing.com), Motley Fool, mining.com, TIKR, Simply Wall St, World Nuclear News, Reuters via Kitco, Canadian Press, Benzinga, Seeking Alpha, PR Newswire, Earnings Whispers, MarketChameleon",
+   "research/trial_ledger.json family earnings_drift (8 trials before this run)"
+  ],
+  "limits": "Only 1 of 15 events is in 2016-20 (CCJ Oct 2017), so there is no first half: this cannot pass the house rules by design. Undated misses left out (UEC Q3 FY24, UEC Q1 FY25); NXE and DNN are developers with no earnings consensus that matters. UEC Mar 17 2025 is dated by the Zacks article (release may have been a few days earlier). UUUU Nov 4 2024 is 'lower end of guidance' (soft), counted only in 'all'. The Oct 30 2026 and Nov 4 2026 events lack a full 20-session window. Miss vs consensus comes from news articles, whose consensus figures differ (UUUU Q3 2025: -0.05 vs -0.06).",
+  "trials": {
+   "family": "earnings_drift",
+   "n": 18,
+   "hurdle_t": 2.55,
+   "note": "3 groups (all, misses, guidance cuts) x 3 horizons x 2 entries. N about 26 -> hurdle max(2, sqrt(2 ln 26)) = 2.55. Only 'guidance cuts, 5 sessions, entry d+1' clears it (t 3.25), on 5 events, all CCJ, all but one after 2021, and with the opposite sign to the question: not a result."
+  },
+  "verdict": "rejected",
+  "confidence": "medium",
+  "found_at": "2026-11-30 21:14"
  }
 ]
