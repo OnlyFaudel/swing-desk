@@ -17,6 +17,12 @@ THE PREPARATION:
 import sys, json, math, os, re, time, traceback, datetime as dt
 import urllib.request
 
+import secrets_guard  # keys and private values never reach a log, the feed, the saves or the page (Nov 30)
+secrets_guard.install()
+os.environ["PYTHONPATH"] = os.pathsep.join(  # the bot's own Python jobs load sitecustomize.py, which does the same for them
+    [os.path.dirname(os.path.abspath(__file__))] + [x for x in os.environ.get("PYTHONPATH", "").split(os.pathsep) if x])
+
+import jobguard  # no restart while data jobs run (Nov 30)
 import gate, signals, feed, shadow, options_rec, inbox, research_lab, desk_memory, collector, reactors, archive, discovery, dossier, jobs, peers, world, uprice, congress, price_events, people, notes, plant, optspec, sput, catalysts, redteam, earnings, weekly, weather, shocks, licenses, deals, radarlog, watchdog, recent, judgment, afterhours, market, news, intel, account, learning, ops, memory, patient, broker as brk, dashboard, darwin, teambook, pattern_lab, social, radar, ratekeeper, vault, ledger, bigdata, egress, hunt, failures, conditions, bench, playbook, sector_map, nonnews, datagaps, evolution, holders13f, players, mechanics
 from agents import Desk, Budget, MOCK
 
@@ -48,6 +54,7 @@ NOTIFY_ERR = []
 
 
 def notify(title, body, tags="chart_with_upwards_trend", priority="default", who=None):
+    title, body = secrets_guard.scrub(str(title)), secrets_guard.scrub(str(body))
     topic = ntfy_topic()
     print(f"[notify] {title} | {body}")
     w = who or feed.who_for_title(title)
@@ -2740,7 +2747,9 @@ def eia_switch(st, now):
     """Once, after hours, when the EIA key works (Faudel, Nov 30 2026: "switch gas and oil to EIA's official prices"): read
     EIA's whole daily price history, rebuild the macro events with it (price_events.py) and tell the team what changed.
     Retried hourly until EIA answers."""
-    if not os.environ.get("EIA_API_KEY") or st["flags"].get("eia_switch_done"):
+    # once more with the spot prices: the first switch ran at 5:35 PM on Nov 30 on the futures version (EIA's futures series
+    # end in April 2024, so it filled 2024-26 from UNG/USO); this rebuilds the history from Henry Hub and WTI spot
+    if not os.environ.get("EIA_API_KEY") or st["flags"].get("eia_switch_spot"):
         return None
     if not (now.weekday() >= 5 or now.time() >= dt.time(16, 30) or now.time() < dt.time(7, 0)):
         return None
@@ -2765,14 +2774,14 @@ def eia_switch(st, now):
     except Exception as e:
         print("eia switch fill", e)
     new = [e for e in json.load(open(price_events.PATH)) if e.get("ticker") == "_basket" and e.get("type", "").startswith(("macro_gas_", "macro_oil_"))]
-    st["flags"]["eia_switch_done"] = str(now.date())
+    st["flags"]["eia_switch_done"] = st["flags"]["eia_switch_spot"] = str(now.date())
     count = lambda ev, k, src=None: sum(1 for e in ev if e["type"].startswith(f"macro_{k}_") and (src is None or e.get("source") == src))
     same = lambda k: len({(e["date"], e["type"]) for e in old if e["type"].startswith(f"macro_{k}_")}
                          & {(e["date"], e["type"]) for e in new if e["type"].startswith(f"macro_{k}_")})
     pc = keyed.prices_context() or {}
     lat = "; ".join(f"{k} {v}" for k, v in pc.items() if k != "source" and ("Henry Hub" in k or "WTI crude oil spot" in k))
-    feed.post("macro", "Gas and oil now come from EIA's official daily prices (the NYMEX front months, without the jumps on "
-              f"contract expiry days). Rebuilt the macro event history: {count(new, 'gas', 'EIA (official)')} big gas days and "
+    feed.post("macro", "Gas and oil now come from EIA's official daily prices: Henry Hub and WTI spot (EIA's NYMEX futures "
+              f"series stop in April 2024). Rebuilt the macro event history: {count(new, 'gas', 'EIA (official)')} big gas days and "
               f"{count(new, 'oil', 'EIA (official)')} big oil days since 2007 from EIA (Yahoo's futures had {count(old, 'gas')} and "
               f"{count(old, 'oil')}; {same('gas')} and {same('oil')} are the same days). EIA posts these prices about once a week, "
               "so the days it hasn't posted yet come from UNG and USO on Alpaca until it catches up." + (f" Latest: {lat}." if lat else ""),
@@ -2965,6 +2974,38 @@ def intel_tick(st, today, force=False):
             st["flags"][f"candles1:{today}"] = True
             subprocess.Popen(["nice", "-n", "10", sys.executable, "candles.py", "daily"], cwd=ROOT, start_new_session=True,
                              env={**os.environ, "CANDLE_MIN": "1"}, stdout=open("/tmp/candles1_daily.log", "a"), stderr=subprocess.STDOUT)
+        # official daily prices for research (officialdaily.py, Nov 30: "keep yfinance out of all new work"): Alpaca daily
+        # bars for every research ticker since 2016, into data/daily; the first fill after the evening jobs, then a top-up
+        # each trading evening at 5:50 PM
+        try:
+            import officialdaily as _od
+            odone = _od.complete()
+            late = now.weekday() >= 5 or market.is_holiday(today) or now.time() >= dt.time(18, 10) or now.time() < dt.time(7, 30)
+            if not odone and late and time.time() - st["flags"].get("officialdaily_bf_t", 0) > 1800:
+                st["flags"]["officialdaily_bf_t"] = time.time()
+                subprocess.Popen(["nice", "-n", "15", sys.executable, "officialdaily.py", "backfill"], cwd=ROOT, start_new_session=True,
+                                 stdout=open("/tmp/officialdaily.log", "a"), stderr=subprocess.STDOUT)
+            elif (odone and now.weekday() < 5 and not market.is_holiday(today) and now.time() >= dt.time(17, 50)
+                  and not st["flags"].get(f"officialdaily:{today}")):
+                st["flags"][f"officialdaily:{today}"] = True
+                subprocess.Popen(["nice", "-n", "15", sys.executable, "officialdaily.py", "daily"], cwd=ROOT, start_new_session=True,
+                                 stdout=open("/tmp/officialdaily.log", "a"), stderr=subprocess.STDOUT)
+        except Exception as e_:
+            print("officialdaily launch", e_)
+        # real spreads at the open and close for the pairs and day/night tests (spreadlab.py, Nov 30): the quote sample at
+        # night until complete, then a nightly top-up of the 1-minute measures; it always stops by 6:15 AM on weekdays
+        try:
+            import spreadlab as _sl
+            nights_ = now.weekday() >= 5 or now.time() >= dt.time(20, 0) or now.time() < dt.time(6, 0)
+            if nights_ and time.time() - st["flags"].get("spreadlab_t", 0) > (3600 if not _sl.complete() else 20 * 3600):
+                st["flags"]["spreadlab_t"] = time.time()
+                hrs_ = 3.0
+                if now.weekday() < 5 and now.time() < dt.time(6, 0):
+                    hrs_ = max(0.1, (dt.datetime.combine(today, dt.time(6, 15)) - now.replace(tzinfo=None)).total_seconds() / 3600)
+                subprocess.Popen(["nice", "-n", "15", sys.executable, "spreadlab.py", f"{hrs_:.2f}"], cwd=ROOT, start_new_session=True,
+                                 stdout=open("/tmp/spreadlab.log", "a"), stderr=subprocess.STDOUT)
+        except Exception as e_:
+            print("spreadlab launch", e_)
         so_age = (time.time() - os.path.getmtime(holders13f.OUT)) if os.path.exists(holders13f.OUT) else 1e9
         if ((now.weekday() >= 5 or now.time() >= dt.time(20, 0)) and so_age > 6 * 86400
                 and time.time() - st["flags"].get("holders13f_t", 0) > 2 * 3600):
@@ -3014,6 +3055,25 @@ def intel_tick(st, today, force=False):
             st["flags"][f"insiders_up:{today}"] = True
             subprocess.Popen(["nice", "-n", "15", sys.executable, "insiders.py", "update"], cwd=ROOT, start_new_session=True,
                              stdout=open("/tmp/insiders.log", "a"), stderr=subprocess.STDOUT)
+        try:  # puts when the playbook and the team expect a drop: a forward paper book (putbook.py, Nov 30)
+            import putbook
+            putbook.tick(st, today, now, lambda txt, tk: feed.post("optspec", txt, tk, kind="learn"))
+        except Exception as e_:
+            print("putbook", type(e_).__name__, str(e_)[:160])
+        try:  # the hedges on the bench, re-tested each quarter on new data (hedgebench.py, Nov 30)
+            import hedgebench
+            hedgebench.tick(st, today, now, lambda txt: feed.post("researcher", txt, [], kind="learn"), hunt.add)
+        except Exception as e_:
+            print("hedgebench", type(e_).__name__, str(e_)[:160])
+        if now.time() >= dt.time(18, 20) and not st["flags"].get(f"trialbox:{today}"):  # researchers' tests join the trial ledger
+            st["flags"][f"trialbox:{today}"] = True
+            try:
+                import trialbox
+                got_ = trialbox.apply_inbox()
+                if got_:
+                    print("trial ledger: added", ", ".join(f"{g['family']} +{g['n']}" for g in got_), flush=True)
+            except Exception as e_:
+                print("trialbox", e_)
         launch_records(st, now, today)  # public records (records.py), each weekday evening; older House reports at night
         post_records(st)
         try:
@@ -3816,6 +3876,9 @@ def keep_records(st, today, now):
         try:
             import keyed
             keyed.grid(st, CFG)
+            a_ = keyed.eia_alert(st)  # Faudel, Nov 30: alert when the EIA key starts failing or hits its limit
+            if a_:
+                notify_once(st, a_[0], a_[1], a_[2])
         except Exception as ex_:
             print("keyed sources", ex_)
     if time.time() - st.get("hunt_at", 0) >= 900:  # the Hunter's queue: open questions out, answers back in (hunt.py)
@@ -5379,6 +5442,67 @@ def cycle(st, desk, br, ex, force=()):
               open(os.path.join(ROOT, "orders", "today.json"), "w"), indent=1)
 
 
+def save_guard(st, now):
+    """Faudel, Nov 30: "Before every save or push, check every outgoing file for the actual value of every key and
+    private setting in the VM's env file. If any value shows up anywhere, block the push, fix it, and alert me."
+    True = safe to push. A check that can't run blocks the push too (alert after three in a row)."""
+    g = st.setdefault("secrets_guard", {"blocked": [], "check_errors": 0})
+    try:
+        hits = secrets_guard.outgoing(ROOT)
+        g["check_errors"] = 0
+    except Exception as e:
+        g["check_errors"] = g.get("check_errors", 0) + 1
+        print("secrets guard: check failed", type(e).__name__, str(e)[:120])
+        if g["check_errors"] >= 3:
+            notify_once(st, "secrets_check", "Saves paused: leak check not running",
+                        f"The check for keys in outgoing files failed {g['check_errors']} times in a row ({type(e).__name__}), so "
+                        "nothing is pushed until it works again. The bot keeps trading; the page waits.")
+        return False
+    g["checked_at"] = now.strftime("%Y-%m-%d %H:%M")
+    if not hits:
+        return True
+    names = sorted({n for h in hits for n in h["names"]})
+    paths = sorted({h["path"] for h in hits})
+    done = secrets_guard.fix(ROOT, hits, f"desk {now:%F %H:%M} (leak check: hid {', '.join(names)} in {len(paths)} file(s))")
+    again = secrets_guard.outgoing(ROOT)
+    ok_ = not again
+    g["blocked"] = (g.get("blocked") or [])[-20:] + [{"at": now.strftime("%Y-%m-%d %H:%M"), "settings": names, "files": paths[:10],
+                                                     "fixed": ok_, "kept_on_vm": done.get("kept_local")}]
+    notify_once(st, f"secrets_block:{now:%H}:{','.join(names)}", "Save blocked: private value in a file",
+                f"{', '.join(names)} showed up in {', '.join(paths[:5])}{' and more' if len(paths) > 5 else ''}. "
+                + ("Hid it and pushed the clean version." if ok_ else
+                   "It is still there after the fix, so saves stay blocked until it's gone (ask Claude).")
+                + (f" Kept off GitHub: {', '.join(done['kept_local'][:5])}." if done.get("kept_local") else ""))
+    return ok_
+
+
+def secrets_sweep(st):
+    """Once after the Nov 30 lock-down: every file in the repo and on the page checked for every private value. Data
+    files are cleaned (the next save pushes them); a private value inside code is reported, never rewritten."""
+    if st["flags"].get("secrets_sweep_v1"):
+        return None
+    st["flags"]["secrets_sweep_v1"] = dt.datetime.now().strftime("%Y-%m-%d %H:%M")
+    r = secrets_guard.sweep(ROOT)
+    extra = [x["path"] for x in r["fixed"] if not x["path"].startswith(secrets_guard.SAVED)]
+    for p in extra:  # cleaned files the regular save doesn't add (research files written by the researchers)
+        os.system(f"cd {ROOT} && git add -- '{p}' >/dev/null 2>&1")
+    st.setdefault("secrets_guard", {"blocked": [], "check_errors": 0})["sweep"] = {
+        "at": st["flags"]["secrets_sweep_v1"], "checked": r["checked"], "fixed": [x["path"] for x in r["fixed"]],
+        "code": [x["path"] for x in r["code"]], "binary": [x["path"] for x in r["binary"]], "settings_checked": len(secrets_guard.values())}
+    found = r["fixed"] + r["code"] + r["binary"]
+    if found:
+        names = sorted({n for x in found for n in x["names"]})
+        notify_once(st, "secrets_sweep", "Private values found in the repo",
+                    f"{', '.join(names)} showed up in {len(found)} file(s). Cleaned: {', '.join(x['path'] for x in r['fixed'][:5]) or 'none'}."
+                    + (f" In code (not touched, ask Claude): {', '.join(x['path'] for x in r['code'][:5])}." if r["code"] else "")
+                    + (f" In binary files (ask Claude): {', '.join(x['path'] for x in r['binary'][:5])}." if r["binary"] else ""))
+    feed.post("engineer", f"Leak check: went through all {r['checked']} files in the repo and the page for the values of "
+              f"{len(secrets_guard.values())} keys and private settings. " + (f"Found and cleaned {len(r['fixed'])} file(s)"
+              + (f"; {len(r['code'])} code file(s) need a look" if r["code"] else "") + "." if found else "None found.")
+              + " From now on every save is checked before it's pushed, and keys are hidden from errors and logs.", [], kind="learn")
+    return r
+
+
 def main():
     args = sys.argv[1:]
     st = load_state()
@@ -5386,6 +5510,11 @@ def main():
     DESK["d"] = desk
     if os.environ.get("GITHUB_ACTIONS") and CFG.get("runner") == "vm" and args and args[0] in ("loop", "once"):
         print("runner is 'vm': GitHub run skipped so two copies never trade at once"); return
+    try:
+        if os.environ.get("AUTO_GIT") == "1":
+            secrets_sweep(st)  # once: anything private already in the repo or on the page
+    except Exception as e:
+        print("secrets sweep", type(e).__name__, str(e)[:120])
     br = brk.make(CFG, st)
     BROKER["b"] = br
     st["broker"] = br.name
@@ -5433,6 +5562,7 @@ def main():
         if time.time() - st.get("online_at", 0) > 6 * 3600:  # restarts after code updates happen often: announce only real starts
             notify("Swing Desk online", f"Always-on mode started ({br.name}). Hawk mode: live prices, news every minute.", tags="green_heart")
         st["online_at"] = time.time()
+        st.pop("restart_pending", None)  # this start already runs the newest code (systemd pulls before starting)
         last_cycle = 0
         alive = {"t": time.time()}
 
@@ -5452,6 +5582,21 @@ def main():
             alive["t"] = time.time()
             now = market.now_et()
             weekday = now.weekday() < 5
+            try:  # new code that waited for the data jobs loads at the first loop after the last one ends (jobguard.py)
+                jobs_ = jobguard.note(st, now)
+                go_, _why = jobguard.ready(st, now, weekday and not market.is_holiday(now.date()), jobs_)
+                if go_:
+                    print("new code: loading it now that the data jobs are done:", ", ".join(st["restart_pending"].get("files", [])[:8]), flush=True)
+                    st.pop("restart_pending", None)
+                    save_state(st)
+                    sys.exit(0)
+                msg_ = jobguard.overdue(st, now)
+                if msg_:
+                    notify_once(st, "restart_wait", "New code waiting for data jobs", msg_)
+            except SystemExit:
+                raise
+            except Exception as e:
+                print("job guard", type(e).__name__, str(e)[:120])
             active = weekday and dt.time(8, 0) <= now.time() <= dt.time(19, 0)  # every minute while it matters
             # off-hours: a full cycle every 10 min weeknights, 30 min weekends; in between, news every minute (news_tick) and your posts at once
             due = active or time.time() - last_cycle >= (600 if weekday else 1800)
@@ -5519,12 +5664,13 @@ def main():
                     except Exception as ex_:
                         print("secrets guard", ex_)
                     before = os.popen(f"git -C {ROOT} rev-parse HEAD").read().strip()
-                    rc = os.system(f"cd {ROOT} && for p in state.json docs orders data memory research/trial_ledger.json research/discoveries.json research/hunt/queue.json; do [ -e \"$p\" ] && git add -A \"$p\"; done; "
-                                   f"git commit -qm 'desk {now:%F %H:%M}' >/dev/null 2>&1; "
-                                   # a pull that stops halfway (as on Nov 25, 04:42) used to block every later save; clear it and fall back to a merge
-                                   f"(test -d .git/rebase-merge -o -d .git/rebase-apply) && git rebase --abort >/dev/null 2>&1; "
-                                   f"git pull -q --rebase --autostash -X theirs >/dev/null 2>&1 || {{ git rebase --abort >/dev/null 2>&1; "
-                                   f"git pull -q --no-rebase --no-edit -X ours >/dev/null 2>&1; }}; git push --progress 2>/tmp/desk_push.log")
+                    os.system(f"cd {ROOT} && for p in state.json docs orders data memory research/trial_ledger.json research/discoveries.json research/hunt/queue.json; do [ -e \"$p\" ] && git add -A \"$p\"; done; "
+                              f"git commit -qm 'desk {now:%F %H:%M}' >/dev/null 2>&1; "
+                              # a pull that stops halfway (as on Nov 25, 04:42) used to block every later save; clear it and fall back to a merge
+                              f"(test -d .git/rebase-merge -o -d .git/rebase-apply) && git rebase --abort >/dev/null 2>&1; "
+                              f"git pull -q --rebase --autostash -X theirs >/dev/null 2>&1 || {{ git rebase --abort >/dev/null 2>&1; "
+                              f"git pull -q --no-rebase --no-edit -X ours >/dev/null 2>&1; }}")
+                    rc = os.system(f"cd {ROOT} && git push --progress 2>/tmp/desk_push.log") if save_guard(st, now) else 0
                     if rc:  # one failed save is usually a collision with a chat session's push; alert only if it keeps failing
                         st["git_fail_since"] = st.get("git_fail_since") or time.time()
                         if time.time() - st["git_fail_since"] > 900:
@@ -5543,8 +5689,13 @@ def main():
                     changed = os.popen(f"git -C {ROOT} diff --name-only {before} HEAD -- '*.py' config.json requirements.txt deploy ':(exclude)research/'").read().strip()
                     if before and changed:  # new code arrived: restart so it runs (systemd brings the bot straight back)
                         print("new code:", changed.replace("\n", ", "))
+                        # ... unless a data job is running: a restart would end it (Faudel, Nov 30: "no pushes while data
+                        # jobs are running"). Then it waits for the last job (checked every loop, above).
+                        if jobguard.new_code(st, now, changed):
+                            save_state(st)
+                            sys.exit(0)
+                        print("new code waits for:", ", ".join(st["restart_pending"]["waiting_for"]), flush=True)
                         save_state(st)
-                        sys.exit(0)
             wake.wait(CFG.get("daemon_poll_seconds", 60) if active else 60)
             wake.clear()
     elif args[0] == "research":

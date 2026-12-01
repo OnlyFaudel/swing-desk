@@ -7,9 +7,24 @@ is missing, go get it", "Cards with few examples get marked thin, and the bot hu
 ## Sources you may use (Faudel, Nov 29 2026)
 
 Public, legal sources only, no getting around paywalls or site rules. Don't use yfinance or any other unofficial Yahoo
-reader, even for a quick price check (the bot is moving off Yahoo for that reason). For prices use the repo's own
-official data: `data/candles15/YYYY-MM.csv.gz` and `data/candles5/` (Alpaca, 2016 on: daily closes are the last bar
-of each day), `data/intraday/`, or the price moves already in `memory/*events*.json`. Never log in anywhere as Faudel,
+reader, even for a quick price check (the bot is moving off Yahoo for that reason; Faudel, Nov 30: "keep yfinance out of
+all new work"). For prices use the repo's own official data:
+- `officialdaily.load(tickers, start, end, field)` reads `data/daily/YYYY-MM.csv.gz`: Alpaca full-market daily prices
+  for about 670 stocks and funds since 2016 (field close/open/high/low/volume as traded, `ret` adjusted close-to-close,
+  `ron` adjusted overnight, `day` open-to-close), plus `^VIX` (Cboe), `DGS3MO`/`DGS10` (Treasury yields, %),
+  `HENRYHUB`, `WTI`, `BRENT` (EIA). The list is `research/official_universe.json`: append a ticker and the bot fetches
+  its history that evening.
+- `data/candles15/YYYY-MM.csv.gz` and `data/candles5/` (Alpaca, 2016 on) for our core names, `data/intraday/`, and the
+  price moves already in `memory/*events*.json`.
+History before 2016 has no official source yet; Faudel decides whether to skip that half or find one. Until then tests
+run 2016-20 and 2021-26 and say so.
+
+## Every test counts
+
+Never edit `research/trial_ledger.json`. Append what you tested to `research/trials_inbox.json` (format in its "about"):
+one entry per piece of work, `n` = rule variants tried, `family` = the ledger family it belongs to. The bot adds the
+entries to the ledger each evening. The luck bar for a family is max(2, sqrt(2 ln N)) on the t-stat (trades on the same
+day averaged first), after real costs, in both halves. Never log in anywhere as Faudel,
 never open X, Reddit or Truth Social pages directly, and never use apps' hidden code.
 
 ## Who writes what
