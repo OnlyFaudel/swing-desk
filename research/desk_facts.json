@@ -2106,6 +2106,38 @@
     "scout"
    ],
    "expires": "2027-09-30"
+  },
+  {
+   "topic": "Second sector that doesn't crash with uranium, on official data (Hunter round 100, req-second-sector-official, 2026-12-01)",
+   "answer": "research/next_sector/round100_second_sector_official.py, round100_results.json, candidates.md section 'Second sector on official data'. Official Alpaca daily data 2016-01 to 2026-11 (no Yahoo; eras 2016-20 and 2021-26). Nuclear core basket (10 names, equal weight): 26.1%/yr 2016-20, 34.3%/yr 2021-26; worst 5% of days average -5.3% (138 days); crashes of 25%+: 2017-02-14 to 2017-10-30 -25%, 2019-04-10 to 2020-03-18 -43%, 2021-11-12 to 2022-01-27 -33%, 2024-05-28 to 2024-08-05 -26%, 2025-01-23 to 2025-04-04 -40%, 2025-10-15 to 2025-11-21 -26%, 2026-01-28 to 2026-11-20 -54%. Screen of 45 Sector Scout baskets and ~100 funds: every stock basket fell on 70-94% of uranium's worst days and gained in at most 3 of 7 crashes. Least hit (about -1 to -2% on those days, i.e. a third of the basket's hit): gold royalty, regional banks, China ADRs, homebuilders; but royalty, banks and homebuilders rarely have sharp drops (0.4-0.7 per name per year) so the crash-rebound machine rarely triggers. Only China ADRs (1.9-2.6 sharp drops per name-year) and cancer/RNA biotech (1.9-2.8) rank in the top third on both. Round-70 screen (0.2% costs, t on days, lag 0): oncology/RNA biotech sharp +1.89%/buy day t2.9 vs SPY (2016-20 +2.1, 2021-26 +1.7), +1.43% t2.4 vs the other names; mRNA panic +3.53% t3.4 vs SPY but +0.98% vs other names and mostly 2016-20; China core sharp +1.34% t1.5 (+0.38% vs other names); gold majors sharp +2.77% vs SPY but -0.04% vs GDX; China new names panic +1.79% t1.9 vs SPY. Hedges (SH, BTAL, VIX, T-bills; staples flat since 2021) are the only things that rise on uranium's worst days. Counted: next_sector family, 84 variants (about 980 total, bar t>=3.7).",
+   "verdict": "No second sector passes on official data: no group we can trade the same way avoids uranium's worst days, and no shortlisted rebound rule clears t>=3.7 (best: oncology/RNA biotech sharp drops, t 2.9); diversification has to come from cash, hedges or a different machine.",
+   "status": "rejected",
+   "tickers": [
+    "CCJ",
+    "NXE",
+    "UEC",
+    "DNN",
+    "UUUU",
+    "LEU",
+    "BWXT",
+    "CEG",
+    "VST",
+    "TLN",
+    "XBI",
+    "FXI",
+    "GDX",
+    "KRE",
+    "ITB",
+    "SH",
+    "BTAL",
+    "BIL"
+   ],
+   "roles": [
+    "strategist",
+    "questioner",
+    "investigator"
+   ],
+   "source": "research/next_sector/round100_second_sector_official.py; research/next_sector/round100_results.json; research/next_sector/candidates.md"
   }
  ],
  "format": "Each fact: topic, answer (full evidence), verdict (one line), status (live | practice | rejected | context | event | ops), tickers, roles, optional expires (YYYY-MM-DD). factbook.py sends each agent the full answer only for the few facts relevant to what it is looking at, one line for the rest, and the rejected ideas as a do-not-propose list."
