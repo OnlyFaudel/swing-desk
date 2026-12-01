@@ -21,6 +21,32 @@
    "claim": "beats",
    "why": "A big group-wide jump on a day the market did nothing is usually sector news (supply cuts, policy, contracts) that the market re-prices over days, not a risk-on beta move. Explorer's basket-level check (2008-26, non-overlapping, 9 threshold/horizon variants looked at, so treat as snooped): +2.8% vs SPY over 10 sessions, t 2.0, positive in both eras; the narrower supply-headline subset showed no drift, so the lab's per-stock test decides.",
    "by": "explorer"
+  },
+  {
+   "id": "exp-20261201-1",
+   "name": "stock-specific crash: one nuclear stock down 10%+ while the group and the S&P are calm",
+   "conditions": [
+    {
+     "f": "ret_1d",
+     "op": "<=",
+     "v": -10
+    },
+    {
+     "f": "basket_ret_1d",
+     "op": ">=",
+     "v": -1.5
+    },
+    {
+     "f": "spy_ret_1d",
+     "op": ">=",
+     "v": -1.5
+    }
+   ],
+   "horizon": 20,
+   "universe": "nuclear",
+   "claim": "beats",
+   "why": "A one-stock crash on a calm day is company news (short reports, guidance, offerings); forced selling by holders of a single name can overshoot and mean-revert, as the sharp-drop rule assumes. Explorer round 101 on official 2016-26 data: +5.8% vs URA over 20 sessions, t 1.1, both eras positive but weak (18 variants looked at, treat as snooped); the lab's 2008-18 era is the independent check.",
+   "by": "explorer"
   }
  ]
 }

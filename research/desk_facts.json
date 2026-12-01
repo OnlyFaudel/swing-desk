@@ -2138,6 +2138,26 @@
     "investigator"
    ],
    "source": "research/next_sector/round100_second_sector_official.py; research/next_sector/round100_results.json; research/next_sector/candidates.md"
+  },
+  {
+   "topic": "Activist short reports on our names (Kerrisdale, Iceberg, Hunterbrook, J Capital, Fuzzy Panda, Spruce Point, Culper), and whether stock-specific crashes rebound differently, tested 2026-12-01",
+   "answer": "Explorer round 101 (research/round101_short_reports.py, official Alpaca daily data, 38 variants). (A) 8 dated activist short reports on our universe: UEC Kerrisdale 2023-03-23 (-14.7% day 0); SMR Iceberg Research 2023-10-19 (-11.5%, then -14.8% next day); NNE J Capital ~2024-07-18 (-15.8%, date inferred from news ids and price) followed by Hunterbrook 'Fission Impossible' Jul 19 (NNE -17.3% Mon Jul 22), one cluster; SMR Hunterbrook Media 'SEC investigation' 2024-07-29 (-12.4%); OKLO Kerrisdale 2024-11-20 (-3.9%, +20% next day); ASPI Fuzzy Panda 2024-11-26 midday (-23.5%, -14.2% next day); UEC Spruce Point 2025-09-18 10:18 ET (+0.2% close, -2.5% vs URA); NXE Culper 2026-02-06 (-0.4%, -6.6% vs URA). Day 0 averaged about -10% vs URA. Buying at the day-1 close, excess after 0.2% cost: 5 sessions -3.7% vs URA (2/8 up, t -1.1), 20 sessions -9.0% vs URA / -13.4% vs SPY (median -3.4% / -12.3%, t -1.1 / -1.5), 60 sessions +9.8% vs URA (6/8 up, t 0.6, carried by the 2024-25 SMR/OKLO mania). The three that kept falling (SMR Oct 2023, NNE Jul 2024, ASPI Nov 2024) all fell 11%+ on day 0; the two that barely moved on day 0 (UEC Sep 2025, NXE Feb 2026) beat the sector afterwards. n=8, all in 2023-26, so no two-era test is possible. (B) The general case with full history: a stock in our nuclear 10 (+8 speculative names) falling 7/10/15%+ in a day while URA and SPY are both >= -1.5%, bought next close: 5/20/60 sessions vs URA, best t 1.95 (nuclear10, -7%, 60 sessions), eras disagree on most variants (e.g. spec -15% 20 sessions: 2016-20 -10.4%, 2021-26 +15.6%); nothing clears the hurdle. (C) The live sharp-drop rule (15%+ five-session fall) split by whether URA was calm (stock-specific, like a short report) or also falling: stock-specific drops rebound about as well (10 sessions vs SPY +0.6 to +0.9% vs +0.0 to +1.3%; difference t between -0.3 and +0.5 across 8 variants, both eras). No new activist short report on our names turned up in a Dec 1 search (one search; the Aug 2026 FT piece only says shorts made ~$2B as SMR names fell). Variants: 12 + 18 + 8 = 38 (trials_inbox explorer-2026-12-01-round101).",
+   "source": "research/round101_short_reports.py ; https://www.fool.com/investing/2023/10/19/why-nuscale-power-stock-got-thrashed-on-thursday ; https://www.fool.com/investing/2023/03/24/why-uranium-energy-stock-keeps-going-down/ ; https://newsletter.hntrbrk.com/p/fission-impossible-nano-nuclear-nne ; https://www.tipranks.com/news/the-fly/j-capital-research-short-empty-shell-nano-nuclear-energy ; https://www.fool.com/investing/2024/07/29/why-nuscale-power-stock-is-crashing-today ; https://bnnbloomberg.ca/investing/2024/11/20/sam-altman-backed-oklo-slumps-after-kerrisdale-says-its-shorting-stock ; https://seekingalpha.com/news/4335677-asp-isotopes-sinks-amid-fuzzy-panda-short-report ; https://seekingalpha.com/news/4496134-uranium-energy-drops-after-short-report-from-spruce-point-capital ; https://stocktwits.com/news-articles/markets/equity/nxe-stock-slips-after-culper-research-reveals-short-position/cZbFjDsR4Fg ; https://seekingalpha.com/news/4634594-short-sellers-have-reaped-billions-in-profits-from-betting-against-small-modular-reactor",
+   "verdict": "Activist short reports hit our names about -10% vs the sector on the day and the big-drop ones tended to keep sliding for a month, but with 8 cases that is not a rule; don't short or chase them, and don't make the sharp-drop rule skip stock-specific drops (they rebound as well as sector-wide ones).",
+   "status": "rejected",
+   "tickers": [
+    "OKLO",
+    "SMR",
+    "NNE",
+    "ASPI",
+    "UEC",
+    "NXE",
+    "LTBR",
+    "LEU",
+    "UUUU",
+    "CCJ",
+    "DNN"
+   ]
   }
  ],
  "format": "Each fact: topic, answer (full evidence), verdict (one line), status (live | practice | rejected | context | event | ops), tickers, roles, optional expires (YYYY-MM-DD). factbook.py sends each agent the full answer only for the few facts relevant to what it is looking at, one line for the rest, and the rejected ideas as a do-not-propose list."
