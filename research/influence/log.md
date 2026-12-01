@@ -159,3 +159,35 @@ Dec 3 PUC, Dec 10 ERCOT, Dec 15 PJM, Dec 17 FERC still ahead. No Centrus lease n
   construction, fuel) so a hiring surge or cut shows up after ~3 months of history.
 - Next run: thread 1 (local and state decisions). First check: House BAAJA result, Dec 3 PUC vote on Docket 59399 (Comanche Peak-
   Amazon), Dec 7 Hazle Township vote, CEG-LS Power closing news, any lead-plaintiff motion news in the NuScale cases.
+
+## 2026-12-01 ~22:15 UTC, thread 1 (local and state decisions: Tennessee/TVA, Piketon, mine permits)
+First checks: House BAAJA RULE adopted 213-210 on Dec 1 (one Democrat yes); vote on agreeing to the Senate text expected the same
+evening, no final tally found by ~22:00 UTC (BAAJA fact updated). Dec 3 PUC, Dec 7 Hazle Twp, CEG-LS Power, NuScale lead plaintiff:
+nothing new yet.
+- TVA (new): board drops to 4 of 9 on Jan 3 2027 when holdovers Graham and Klein must leave = no quorum (5). Without a quorum TVA
+  cannot start new programs, so no Clinch River BWRX-300 build decision (NRC construction permit Sep 28 2026; TVA 10-K "has not yet
+  decided") and no ENTRA1/NuScale PPA (still none; TVA's Nov 13 investor call never mentioned ENTRA1 or NuScale). Nominations PN786
+  (Graham) and PN730 (Beaman) have had no EPW hearing; Democrats chair EPW from Jan 3, so restoration is spring 2027 at best.
+- Japan money: JBIC and NEXI listed 10 GE BWRX-300 projects (Clinch River 1-5, Bellefonte 5-9, up to $40B) on Oct 23 2026; their
+  rule allows a decision from ~Dec 7. Helps GEV, not SMR.
+- Piketon (new): SB Energy/OpenAI's 10 GW PORTS-Pike campus on and beside DOE's Portsmouth land, powered by 9.2-10 GW of NEW GAS
+  (no nuclear). Pike County commissioners approved a non-binding term sheet Nov 18 (~$3-4B payments, up to $1.5B PILOT); final vote
+  undated. OPSB local hearing on the first gas plant Dec 10; Army Corps FAST-41 permit target Jan 29 2027. Matters as context for LEU
+  (DOE busy leasing Portsmouth land while Centrus waits for its own lease, target Dec 31) and OKLO (neighbour; AI buyer chose gas).
+- Mine permits: CNSC licences for Rook I (Mar 2026) and Wheeler River (Feb 2026) are done; UEC Christensen Ranch (WDEQ, Mar 2026) and
+  Burke Hollow (TCEQ, production Apr 2026) done; UUUU Whirlwind/Energy Queen/Bullfrog permitting has no dated decision. Oklo's Oak Ridge
+  land transfer approved 5-1 (Apr 2026) but deeds wait on clawback terms. No dated state/provincial decision for the miners before mid-2027.
+- No price test: each item has n of 1-3 with uncertain dates (TVA-ENTRA1 day, Japan package day, NRC permit day); nothing queued,
+  0 variants, nothing added to trials_inbox.
+- Written: 3 desk facts (TVA quorum/JBIC = event to 2027-04-30; Piketon campus = event to 2027-03-31; mine/fuel-site permits = context
+  to 2027-06-30), BAAJA fact updated, 9 map entities, 5 upcoming decisions (Dec 7 JBIC/NEXI, Dec 10 OPSB, Jan 3 TVA quorum, Jan 29
+  Corps permit, Feb 2027 TVA board).
+- Access notes: thehill.com, cnbc.com, tva.com and rocketcitynow.com fetches failed (client_error); the web-fetch subagent worked for
+  local news, voltgridnews, utilitydive, TVA's q4cdn transcript, foejapan, canada.ca.
+- DATA REQUESTS FOR THE VM: (1) congress.gov API: status of nominations PN786 and PN730 (TVA) weekly until Jan 3, and any new TVA
+  nominations after Jan 3; (2) clerk.house.gov roll call for the Dec 1 vote on the Senate amendment to H.R. 2347 and the signing date
+  (congress.gov actions); (3) pages.py: watch JBIC's and NEXI's English "projects under consideration"/press-release pages for the US
+  SMR decision, and OPSB's case search for "Portsmouth Gas DevCo" (case number, evidentiary hearing date); (4) Pike County
+  commissioners' agenda page for the final SB Energy agreement vote.
+- Next run: thread 2 (regulators and dockets). First check: BAAJA final roll call and signing; Dec 3 Texas PUC vote on 59399; JBIC/NEXI
+  decision; Dec 10 ERCOT reports and OPSB hearing; DOE-Centrus lease news; Dec 11 funding deadline; Dec 15 PJM auction; Dec 17 FERC.
