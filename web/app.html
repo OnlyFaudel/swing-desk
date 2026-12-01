@@ -941,8 +941,10 @@ function stockState(t){
     } else if(V.v==="file"){
       const F=(window.FILES=window.FILES||{})[V.t];
       if(!F){h=top(V.t,true)+`<p class="empty">Opening the file…</p>`;
-        fetch(`dossiers/${encodeURIComponent(V.t)}.json?${Date.now()}`).then(r=>r.ok?r.json():Promise.reject(r.status)).then(d=>{window.FILES[V.t]=d; if(stack[stack.length-1]===V) render();})
-          .catch(e=>{window.FILES[V.t]={name:V.t,sections:{"Not available":{note:"This file isn't on the page yet. It appears after the bot's next run."}}}; if(stack[stack.length-1]===V) render();});
+        // read as text first: a NaN or Infinity left in a value (not valid JSON) becomes null instead of failing the whole file
+        fetch(`dossiers/${encodeURIComponent(V.t)}.json?${Date.now()}`).then(r=>r.ok?r.text():Promise.reject(r.status))
+          .then(tx=>JSON.parse(tx.replace(/([:\[,]\s*)-?(?:NaN|Infinity)(?=\s*[,\]\}])/g,"$1null"))).then(d=>{window.FILES[V.t]=d; if(stack[stack.length-1]===V) render();})
+          .catch(e=>{window.FILES[V.t]={name:V.t,failed:true,sections:{"Not available":{note:e===404?"This file isn't on the page yet. It appears after the bot's next run.":`This file couldn't be read (${e&&e.message?e.message:e}). Tap back and open it again; the bot rebuilds it every 30 minutes.`}}}; if(stack[stack.length-1]===V) render();});
       } else {
         const lab=k=>String(k).replace(/_/g," ").replace(/^./,c=>c.toUpperCase());
         const val=v=>v==null?"–":typeof v==="number"?String(v):typeof v==="string"?esc(v):esc(JSON.stringify(v));
@@ -955,6 +957,7 @@ function stockState(t){
           if(typeof v!=="object") return `<div class="notecard">${val(v)}</div>`;
           const simple=Object.entries(v).filter(([k,x])=>x==null||typeof x!=="object"), deep=Object.entries(v).filter(([k,x])=>x!=null&&typeof x==="object");
           return (simple.length?`<div class="notecard">${simple.map(([k,x])=>`<b>${esc(lab(k))}:</b> ${val(x)}`).join("<br>")}</div>`:"")+deep.map(([k,x])=>`<div style="margin:10px 0 4px;font-weight:600;font-size:14px">${esc(lab(k))}</div>`+block(x,depth+1)).join("");};
+        if(F.failed) delete window.FILES[V.t];  // a failed read is retried the next time the file is opened
         h=top(F.name||V.t,true)+`<p class="note" style="margin:0 0 6px">Updated ${esc(F.built||"")}. Tap a section.</p>`+
           Object.entries(F.sections||{}).map(([k,v],i)=>`<details ${i===0?"open":""} style="border-top:1px solid var(--line,#223);padding:8px 0"><summary style="cursor:pointer;font-weight:700;font-size:16px;padding:6px 0">${i+1}. ${esc(k)}</summary>${block(v,0)}</details>`).join("");
       }
