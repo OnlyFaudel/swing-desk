@@ -150,7 +150,7 @@ def run(start, S, cost=0.002, brake=0.25, brake_mult=0.5, rules=ALLR):
                 keep.append(p); continue
             done = False
             xf = (S.get("exits") or {}).get(p['k'])
-            if xf is not None:  # an exit variant under test (research/round112_rebound_exits.py): "hold" | ("sell", px) | ("part", frac)
+            if xf is not None:  # an exit variant under test (research/round114_rebound_exits.py): "hold" | ("sell", px) | ("part", frac)
                 act = xf(p, i)
                 if isinstance(act, tuple) and act[0] == "part":
                     q_ = p['q'] * act[1]
