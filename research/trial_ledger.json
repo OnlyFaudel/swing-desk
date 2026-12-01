@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-30",
+ "updated": "2026-12-01",
  "note": "Every rule variant ever backtested counts as a trial. Add to it whenever research tests something new.",
  "strategies": {
   "patient_levels": {
@@ -103,12 +103,14 @@
    "verdict": "2026-11-23 monthly proxy (SRUUF price vs 0.2374 lb/unit x Cameco monthly spot, Jul 2021-Oct 2026, 64 months): premium rising 3+ pts -> miners next month +6.2% (n=11); falling 3+ pts -> -0.8% (n=20); deep discount < -10% -> -5.9% (n=3). Too few months to trade; daily tracker started 2026-11-23 (first reading -20.3%, NAV $21.60, price $17.22)."
   },
   "earnings_drift": {
-   "trials": 8,
-   "verdict": "2026-11-23: 442 earnings 2010-2026 in our 10 stocks: reaction day moves 4.5% avg either way; next 5 days vs group -0.17% overall; +5% reactions faded -1.6% (older -0.3, newer -2.3: halves disagree); -5% reactions -0.4%; beats/misses ~0; beat+pop -0.7% (older +1.3, newer -1.8); no pre-earnings run-up (-0.26%, 48% up). No tradable drift. Keep stepping aside before earnings; earnings dates now in the catalyst calendar."
+   "trials": 26,
+   "verdict": "2026-11-30 21:14 hunter: uranium-miner earnings-miss and guidance-cut days (15 dated events CCJ/UUUU/UEC 2017-2026), drift 5/10/20 sessions vs SPY after 0.2% cost, entry at close of d or d+1, groups all/misses/guidance cuts; official 15-min-bar closes -> rejected: misses -5.3% at 10 sessions (t -1.65) but -0.3% at 20; guidance cuts (all Cameco) went UP +5.1% at 5 sessions (n 5); no 2016-20 half",
+   "source": "unanswered-9cba67478c"
   },
   "year_end_bounce": {
-   "trials": 3,
-   "verdict": "2026-11-23: buy the 3 worst year-to-date names among our 10 around Dec 18-24, sell around Jan 12-20, 2007-2025 (19 years): losers +13.9% avg (median ~+10.8%), up in 15 of 19 years; the whole group +11.1% avg (median ~+6.7%); best YTD names +7.5%; SPY +1.6%. Losers beat the group in 11 of 19 (the edge is mostly the group's year-end strength). 2008 (+98%) inflates the average. ADOPTED on paper: 3 losers, 10% each, Dec 18 -> mid-Jan."
+   "trials": 33,
+   "verdict": "2026-12-01 04:40 night_shift: round 106: live year-end bounce on official prices 2016-25: core 3 worst of our 10 (live timing, next-close entry, +OKLO/SMR/NNE/LTBR/ASPI list, hold to Jan 31) x comparisons vs SPY/rest/best, same rule on the 18th of the other 11 months (core + wide = 24 cells), broad worst-decile check, whole-account simulator with/without year-end -> core tier kept: +11.0%/yr, +8.8% vs SPY (t 1.8, both halves positive), +0.4 pt/yr to the account, no loser edge vs our other names in 2021-25",
+   "source": "night shift follow-through (live rule fires Dec 18)"
   },
   "hyperscaler_earnings": {
    "trials": 2,
@@ -135,16 +137,19 @@
    "verdict": "2026-11-23 (10 nuclear + ~74 related, daily, mid-2019 to Nov 2026, 138k stock-days; event = a +20% high within 10 days, base rate 5.1%): 20-day volatility >70%/yr 27.5% (5.4x) but also 6.9% fall 20%+; down 30%+ from 60-day high 28.0% (5.5x); up 15%+ in 5 days 27.0%; down 15%+ in 5 days 27.5% (9.4% fall 20%+); volume 3x 14.4% (2.9x); high vol + volume 3x 36.6% (7.2x), avg 10-day +7.4%, 9.8% fall 20%+ (n=276 overlapping days); both halves agree. Big runs come from volatile names in motion, in both directions; low volatility almost never (0.8%). Overlapping rows and survivorship (names picked after their run) inflate averages. Not a trade yet: a proper rule test with cooldowns and costs is next. | 2026-11-23 as trades (enter at close, hold 10 days, one at a time per stock, 0.1% cost, $20M+/day): jumpy+3x volume 115 trades +5.0% (older +1.5, newer +8.4: halves disagree), worst -49%; on up days +5.1%, down days +2.7% (older -3.1); jumpy + 30% under 2-month high 437 trades +4.2% (older +4.0, newer +4.5), worst -74%; BASELINE any jumpy day +2.8% (1,077). Edge over the baseline ~+1.5%, with huge tails. Not a rule; used as the Mover radar for the team."
   },
   "supply_shock_events": {
-   "trials": 3,
-   "verdict": "2026-11-23 (14 big producer cut/halt announcements 2016-2026: Kazatomprom, Cameco Cigar Lake/McArthur, Orano Niger, Paladin): other miners averaged +3.0% over 5 days and +9.5% over 20 days, but only 8 of 14 were up after 20 days, and every 2026 event was followed by falls. Too few events and too inconsistent to trade. Adopted as an alert with this history attached (shocks.py), not a rule."
+   "trials": 31,
+   "verdict": "2026-12-01 16:45 explorer: round 115: Kazatomprom quarterly operations/trading update days (28, 2019-2026): run-up d-5..d-1, hold into release d-1..d0, after d0 +5/+10/+20, groups all/eras/Feb-guidance/non-Feb, day-0 size vs normal, per-stock check; official Alpaca daily, miners minus SPY, 0.2% cost -> rejected: no direction edge (best t 0.95, eras flip on every window); day-0 moves ~1.6x normal only in 2021-26 (t 3.0), t 1.3 without DeepSeek day and Feb 2021 mania",
+   "source": "beat global_supply"
   },
   "license_events_2026": {
-   "trials": 2,
-   "verdict": "2026-11-23 (3 NRC approvals in 2026, 7 nuclear stocks): Kemmerer construction permit (Mar 4) day-1 0% to +4%, 5-day mostly negative; AP1000 update + Palisades amendment (Oct 14) fell 3-11% on a market-wide selloff day; X-energy Long Mott permit (Nov 9) day-1 +6% to +14% (OKLO +14%, LEU +12%), but 5-day -2% to -16%. First-day pops faded within a week. Only 3 events: context for the team (licenses.py), not a trading rule."
+   "trials": 5,
+   "verdict": "2026-12-01 06:40 creator: round 100: stock minus SPY around 8 company-specific NRC licensing milestones 2023-2026 (day 0, +5, +20 sessions; official daily ret; 0.2% cost) -> context only: day 0 -2.6% (6/8 negative), +20 sessions -2.3% mean t -0.3; no 2016-20 events, cannot meet both-eras rule; no rule proposed",
+   "source": "creator thread 2"
   },
   "news_pop_fade": {
-   "trials": 6,
-   "verdict": "2026-11-23 (15 nuclear stocks, 1999-2026, 400 stock-specific jumps of +8%+ on 2x volume with SPY under +2%, one per 10 days): all pops: median 5d -0.8%, 20d -3.0%, 43% up after 20 days, but averages near normal (fat right tail) and the halves disagree (pre-2019 faded, 2019+ didn't). Jumps of +15%+ (n=129): 5d median -3.5% older / -1.4% newer, 20d median -8.6% / -5.1%, both halves agree. 8-15% jumps: halves disagree. 2026: 14 of 20 pops lower 20 days later. Related universe (63 stocks, 1,222 events) shows no fade. Adopted: no conviction buys within 5 sessions of a +15% one-day jump (pop_guard). Not adopted: shorting/puts after pops (mean 20d return +0.3%, the right tail makes it a losing bet on average)."
+   "trials": 36,
+   "verdict": "2026-12-01 07:50 creator: round 109: own deal-headline pops (26 curated customer/partner/award headlines, 22 days, 2023-26) vs every other 2-day +10% pop (core 10 + OKLO/SMR/NNE, 2016-26): entry close d+1, 1/2/5/10/20 sessions vs SPY and NLR, by kind, reaction >= +10%, day-0 entry, leave-one-out, placebo draws -> rejected (buy side) / context (fade): deal pops -5.0% vs SPY over 20 sessions (median -4.1%, 32% up), big ones -5.9% over 5 (t -2.7, n 10) vs generic pops +3.5% mean; 2023-26 only, placebo p ~0.05, no 2016-20 sample",
+   "source": "creator thread 4"
   },
   "open_order_timing": {
    "trials": 4,
@@ -195,8 +200,8 @@
    "verdict": "2026-11-23 (62 Fed decisions 2019-2026, our 10 stocks equal weight): decision day +0.64% vs +0.14% normal (halves +0.73/+0.56, up 58%), 3 days before -0.07% vs +0.41% (halves disagree), 3 days after +0.48% vs +0.41%. The Fed-day edge is within noise (t about 1.3). Added Fed days to the catalyst calendar as context; no rule. CPI days not tested (release dates not reachable from the research machine)."
   },
   "insider_buys": {
-   "trials": 56,
-   "verdict": "2026-11-30 19:50 creator: round 99: Cohen-Malloy-Pomorski routine vs opportunistic insiders (9 signal sets: opportunistic/routine/unclassified buys and sells, clusters, $250k+ sells; 10/20/60 sessions; vs SPY and vs core peers; eras 2016-20 / 2021-26; official 15-min-bar closes, 13 core names) -> rejected: opportunistic buys +5.4% 20d in 2016-20 (VST only) but -1.9% in 2021-26; opportunistic sells followed by gains; routine-sell effect is one BWXT exec; 92% of core-name trades unclassifiable",
+   "trials": 116,
+   "verdict": "2026-12-01 15:45 creator: round 112: sector-wide insider buying (buyers30, breadth30, npr60 percentiles vs prior 504 sessions across the 80-stock Form 4 universe) -> core-13 basket vs SPY, top 10%/20%, all days vs sell-offs, hold 20/60, plus month-end correlations vs core basket and vs the 80-stock universe; official daily 2016-20 / 2021-26 -> rejected: no cell clears t 3, signs flip across eras (best buyers30 top-10% 20d +2.8 pts 2016-20, -1.1 2021-26), month-end correlations all negative (universe80 buyers30 2021-26 t -2.1)",
    "source": "creator thread 1"
   },
   "gap_bank_panic": {
@@ -228,8 +233,9 @@
    "verdict": "2026-11-23 (Thanksgiving week, S&P and CCJ since 1996, our 10 since 2008): the week before Thanksgiving week: our 10 -2.4% (up 6 of 18 years); Fri -> Wed of Thanksgiving week: S&P +0.69% vs +0.14% normal (up 73% of 30 years), our 10 +1.8% (up 67%), power trio +2.8% (2019-25); Tue -> Black Friday: S&P +0.33% (up 77%); Black Friday -> Monday: S&P -0.36% (up 40%), our 10 -0.5%, power trio -1.7% (up 1 of 7); Black Friday -> 2 weeks later: power trio -4.1% (up 2 of 7), miners +1.5%; Black Friday -> Dec 31: miners +3.0% (2008-25), power trio -2.1% (2019-25). Black Friday volume 0.55x normal, moves smaller (2.15% vs 2.88%). Small samples: put on the calendar for the team, no rule."
   },
   "thanksgiving_trades": {
-   "trials": 40,
-   "verdict": "2026-11-24 (9 windows x 4 groups: our 12 nuclear, 6 miners, power trio, 72 related stocks; 2008-18 vs 2019-25, 0.2% costs, $3+ and $5M/day; year-by-year back to 1998 for our stocks). Black Friday close -> Monday: our nuclear -1.71% (1998-2007), -0.37% (2008-18), -1.73% (2019-25), down 15 of 22 years; every group negative in both eras; related stocks beat the S&P 0 of 7 years 2019-25. The S&P's own Black Friday -> Monday dip (-0.25/-0.53/-0.30%) comes almost all from 2008 (-8.9%); 2009-18 averaged +0.3%: parking left alone. Tue close -> Black Friday close, our nuclear: +1.52% / +0.86% / +0.36% after costs (up 60/64/57% of years), vs the S&P +0.88% / +0.74%. Miners Mon -> Wed +0.53/+1.05% vs S&P (both eras). After Black Friday (1 week, 2 weeks, to Dec 31) the eras disagree (2008-18 up, 2019-25 down hard). ADOPTED (holiday_trades): Thanksgiving run-up (15% across the lineup, Tue close -> Black Friday close) and Black Friday exit (panic/auto trades due within 3 sessions sell at Black Friday's close). Small samples (11 and 7 years per era): small sizes."
+   "trials": 64,
+   "verdict": "2026-12-01 02:40 night_shift: round 104: Thanksgiving run-up on official prices 2016-26: whole-account simulator live / Thanksgiving gated / gated half size / dropped / gate on every rule (5 runs); event study Tue->Fri vs SPY/SSO/URA/ordinary weeks x gate open/shut x 2 halves + related, NRG, XLU checks (19 cells) -> rejected: Thanksgiving adds 0.0-0.1 pt/yr with or without the gate; 2021-25 no better than ordinary weeks; gate on every rule 29.2%/yr vs 36.2 (halves flip)",
+   "source": "research_queue Instant review fix (sold_too_early) x5, 2026-11-30"
   },
   "holidays_quarters_earnings": {
    "trials": 18,
@@ -316,8 +322,9 @@
    "verdict": "2026-11-24 23:40 (owner: test all 8 ideas). Santa rally (6 sessions before the last Dec session -> 2nd Jan session): our 10 +8.76%/+1.58% vs S&P (t 1.5/0.8, hindsight names, overlaps the live year-end trade), related +0.29/+0.83, big stocks +0.04/+0.58: rejected. Russell reconstitution (calendar proxy, no membership data), small nuclear names May 15 -> last June Friday: -2.75%/+9.30% vs S&P (t -1.0/1.0), after: -2.13/-3.95: rejected. Kazatomprom (London) +/-4% day -> our miners from the US close: only 11 events since 2019, next day -0.34/-0.91%, the move is already in the same-day close: rejected. Turn of month: already in strategy_sweep_2026_11. Investor days: no historical dates: not testable. Whole-account (all rules + big-stock sharp tier, base 25.2%/yr, 17.7/36.3, worst -40.5%): panic fill with big stocks 24.4% (18.3/33.4): rejected; comeback with big stocks 25.4% (18.1/36.1), worst -41.6%: rejected (mixed); sharp-drop x1.5 when VIX>30: 25.6% (18.2/36.6) but worst -46.3%: rejected; x0.5: 22.8%: rejected."
   },
   "year_end_wide": {
-   "trials": 3,
-   "verdict": "2026-11-24: year-end bounce on more stocks: 5 worst year-to-date, buy ~Dec 20, sell ~Jan 15, 2007-2025. Related: +0.73% vs S&P (2008-18, t 0.3, 8/12 years) / +5.34% (2019-25, t 1.5, 5/7). 115 big stocks: +3.38% (t 1.8, 9/12) / +3.53% (t 1.2, 6/7). Live rule (our 10, 3 worst): +6.07% / +3.89%. ADOPTED small: 5 worst related + big stocks at 3% each (one trade a year, thin evidence)."
+   "trials": 6,
+   "verdict": "2026-12-01 04:40 night_shift: round 106: wider year-end tier (5 worst YTD of related + tier-2, $3+), plus $5M/day floor and best-5 comparison, official prices 2016-25 -> rejected: +0.7% vs SPY (t 0.2; 2016-20 +0.8, 2021-25 +0.6); best-5 did better (+4.7%); switch off (config change for Faudel/Engineer)",
+   "source": "night shift follow-through"
   },
   "night_round_4_2026_11_25": {
    "trials": 9,
@@ -700,10 +707,78 @@
    "trials": 4,
    "verdict": "forward paper book from 2026-11-30: puts on our stocks or URA when the playbook and the team expect a drop; 4 variants (ATM or 5% below, 5 or 10 days); Alpaca's free quotes, worse of quote and real trades counts",
    "source": "putbook.py"
+  },
+  "next_sector": {
+   "trials": 84,
+   "verdict": "2026-12-01 00:30 hunter: round 100: second sector on official data. Descriptive screen of 45 Sector Scout baskets (rounds 66-82, US names) and ~100 round-86 funds on the nuclear core basket's worst 5% of days and 7 crashes (2016-26, no rule tuned), then the round-70 screen (sharp and panic rebound rules, entry lag 0/1, vs SPY/ETF/leave-one-out, 0.2% costs, t on days) on 7 baskets: oncology/RNA biotech, mRNA/cell/gene, China ADR core and small/mid, gold majors, plus China new names and biotech small/mid as check 2 -> rejected: nothing clears t>=3.7; best oncology/RNA sharp +1.89%/buy day t2.9 vs SPY (+1.43% t2.4 vs other names), mRNA panic t3.4 (mostly group bounce and 2016-20); every basket fell on 70-94% of uranium's worst days",
+   "source": "req-second-sector-official"
+  },
+  "short_reports": {
+   "trials": 38,
+   "verdict": "2026-12-01 00:40 explorer: round 101: 8 activist short reports on our names (day 0, d0/d1 entry, 5/20/60 sessions vs URA and SPY = 12 windows); stock-specific one-day crashes 7/10/15% x 5/20/60 sessions x 2 universes (18); sharp-drop rule split stock-specific vs sector-wide (8) -> rejected: short-report names fell ~-10% vs URA on day 0, 20-session drift -9% vs URA but t -1.1 (n 8, 2023-26 only); one-day stock-specific crashes no edge (best t 1.95, eras disagree); stock-specific sharp drops rebound like sector-wide ones (diff t -0.3 to 0.5)",
+   "source": "exp-20261201-1"
+  },
+  "pjm_auction": {
+   "trials": 42,
+   "verdict": "2026-12-01 01:40 night_shift: round 102: trim merchant power basket (VST/NRG/CEG/TLN) on PJM BRA results, 10 auctions 2016-26: trim at day-1 open/close/day-2 close x 5 conditions x abs/vs XLU (30), PEG/EXC and nuclear checks (4), base-rate pops 2/4/6% x 2 eras (6), 10:30 trim from 15-min bars (2) -> rejected as a rule: best t 1.8 (trim at day-1 open vs XLU, n 4); trim at day-1 close on price-up auctions +1.7% (t 0.5); pop-size trigger loses; other power pops keep running",
+   "source": "research_queue Questioner 2026-11-30 (PJM trim rule before Dec 15)"
+  },
+  "analyst_actions": {
+   "trials": 12,
+   "verdict": "2026-12-01 01:25 hunter: round 103: broker rating upgrades on LEU/CCJ/NXE/UEC (12 dated, 2016-26) and on the other core names (30) as the check; entry at the action-day close, 5/10/20 sessions vs SPY and URA, 0.2% cost, t on days, halves 2016-20 / 2021-26; official daily data -> rejected: day 0 +6.4%/+6.6% vs SPY (not tradeable), then 5d vs SPY -2.5% (t -0.65) / -4.4% (t -2.22); nothing clears 2.23 in both halves; other core names no edge, halves flip",
+   "source": "unanswered-fd4918a971"
+  },
+  "team_calls": {
+   "trials": 80,
+   "verdict": "2026-12-01 03:10 night_shift: round 105: single-name down calls on the 10 core names (any day, own -3% day, lags group 3+ pts, -10% in 5 sessions) x 3/5/10 sessions x basket above/below its 10-day average x eras 2016-20/2021-26 (72) + related-names check (8); official daily prices -> rejected: down calls right 48-51% with the basket rising, 36-44% with it falling (2021-26); basket-agreement rule would keep the worst calls; practice fact added",
+   "source": "research_queue wrong_calls (Nov 30)"
+  },
+  "contract_awards": {
+   "trials": 6,
+   "verdict": "2026-12-01 13:30 decision_makers: round 107: BWXT after 12 government contract releases (Navy NNPP, Army Janus) 2018-2026, day 0 / +5 / +20 sessions vs SPY and vs HII+GD, all and $1B+ only, official prices -> rejected: day 0 +0.9% vs SPY, +20 sessions +1.6% vs SPY (t 0.5) but -1.7% vs HII/GD; eras disagree vs peers",
+   "source": "influence thread 5"
+  },
+  "index_flow_closes": {
+   "trials": 18,
+   "verdict": "2026-12-01 05:30 night_shift: round 108: Russell June recon (11) and quad-witching (43) closes vs ordinary Fridays, 2016-26 official daily + 15-min: last-15-min move size and next-open reversal, close-to-close give-back (nuclear and all stocks, overnight and next day), down-5% close buy signal next day / 5 sessions, 0.2% cost -> rejected: bigger closing swings (0.77/0.69% vs 0.46%) and recon last-15 half reverses at the open (~0.3% either way), but close-to-close give-back and the down-5% signal are no different from ordinary Fridays",
+   "source": "desk fact: Index-fund flow days in December 2026"
+  },
+  "uranium_price_signals": {
+   "trials": 24,
+   "verdict": "2026-12-01 08:45 explorer: round 110: IMF monthly uranium price (FRED PURANUSDM) 1/3/6-month momentum and miner-vs-metal gap (3/6 months) at 1- and 2-month publication lags, basket corr + tercile spread, per-stock laggard tercile and 20-pt laggards, washout episode look; official Alpaca daily 2016-20 / 2021-26 -> rejected: no signal agrees in both eras (best t -2.0 in 2016-20 only, -0.3 in 2021-26); laggards-catch-up +2.4%/mo t 2.0 in 2016-20 but -0.2% in 2021-26",
+   "source": "explorer beat power_fuel_markets"
+  },
+  "rebound_exits": {
+   "trials": 30,
+   "verdict": "2026-12-01 15:15 chat: round 114: 5 rebound setups x 6 exits (trailing stop at 1/1.5/2 usual daily moves under the best close; split: half at +10%, trail the rest) vs today's exits, official prices 2016-10-17 to 2026-11-30, 0.2% costs, paired per bet + whole account (approved live settings) -> none passed: today's exits stay",
+   "source": "Faudel Dec 1 #4"
+  },
+  "daytrader_concepts": {
+   "trials": 38,
+   "verdict": "2026-12-01 17:31 chat: day-trader concepts as exact long-only rules on 1-minute history 2016 on (daytrade_concepts.py): opening range 5/15/30, liquidity sweep of yesterday's or the premarket low (5/15-minute reclaim), fair value gap on 1/5-minute candles (0.10%/0.25%), break of structure k2/k3 with 2R or close, order block 2x/3x, yesterday's high on 2x/3x volume; each all-day and 9:35-11:00; cash account (no shorts), costs incl. half the measured spread -> running nightly on the VM (200 days a night); results in memory/daytrade_concepts.json",
+   "source": "Faudel Dec 1 #6"
   }
  },
  "inbox_applied": [
   "chat-2026-11-30-round86",
-  "creator-2026-12-01-round99"
+  "chat-2026-12-01-daytrade-concepts",
+  "chat-2026-12-01-round114",
+  "creator-2026-12-01-round100",
+  "creator-2026-12-01-round109",
+  "creator-2026-12-01-round112",
+  "creator-2026-12-01-round99",
+  "decisionmakers-2026-12-01-round107-contract-awards",
+  "explorer-2026-12-01-round101",
+  "explorer-2026-12-01-round110",
+  "explorer-2026-12-01-round115",
+  "hunter-2026-12-01-fuel-upgrades",
+  "hunter-2026-12-01-miner-miss-drift",
+  "hunter-2026-12-01-round100-second-sector",
+  "nightshift-2026-12-01-round102",
+  "nightshift-2026-12-01-round104",
+  "nightshift-2026-12-01-round105",
+  "nightshift-2026-12-01-round106",
+  "nightshift-2026-12-01-round106-wide",
+  "nightshift-2026-12-01-round108-index-flow-closes"
  ]
 }
