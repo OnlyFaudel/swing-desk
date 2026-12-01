@@ -1281,23 +1281,59 @@
   },
   {
    "topic": "Index-fund flow days in December 2026: Russell reconstitution Dec 11, S&P/FTSE quarterly rebalance and quad witching Dec 18",
-   "answer": "Russell US indexes (now reconstituted twice a year; this is the first December one): rank day Oct 30, preliminary lists Nov 13 with updates Nov 20, Nov 27 and Dec 4, lock-down from Mon Nov 30, changes implemented at the close of Fri Dec 11 (NYSE closing auction / Nasdaq closing cross), new indexes from the open Mon Dec 14. Russell 1000/2000 breakpoint ~$5.8B; banding keeps members inside $2.5B-$9.8B where they are, so a Russell 1000 member moves down only below ~$2.5B and a Russell 2000 member moves up only above ~$9.8B. Russell 2000: 121-125 adds, 75-100 deletes; the June 2026 recon traded a record $553.9B at the close. None of our names is named in FTSE Russell's press material (the full lists are on its website; not read here). Our own rank-day estimates (Yahoo share counts x Oct 30 close, approximate): UUUU $2.0B, LEU $2.1B, SMR $2.3B (all under the $2.5B band: if any sat in the Russell 1000 it would drop to the Russell 2000, which usually means net index buying at the Dec 11 close), UEC $3.8B, OKLO $4.9B (inside the band: stay put), BWXT $12.0B, TLN $14.9B, NRG $20.2B (Russell 1000); LTBR $0.20B, ASPI $0.31B, URG $0.34B (Russell 2000 range, above the $144M floor). Then Fri Dec 18 close: quarterly options/futures expiration plus S&P 500/400/600 rebalance and FTSE Global Equity quarterly changes, all effective before the open Mon Dec 21 (S&P membership changes are usually announced the first Friday evening, i.e. ~Dec 4; not yet confirmed). Expect heavy closing volume and odd closing prints on Dec 11 and Dec 18 in our small names: closing-price signals (sharp drop, panic) on those two days can be flow-distorted. Earlier desk test: quad-witching days themselves showed no edge (rejected fact), so treat these as volume/execution days, not trade signals.",
-   "source": "LSEG/FTSE Russell press releases Sep 1 and Nov 13 2026 and insight Nov 25 2026 (lseg.com); FTSE Russell notice 'December 2026 Quarterly Changes' (Nov 13 2026); S&P DJI sector-index methodology note Nov 17 2026 (effective Dec 21); yfinance prices and share counts",
-   "verdict": "Dec 11 (Russell) and Dec 18 (S&P/FTSE rebalance + quad witching) are index-flow closes: expect distorted closing prices in our small names and check any signal fired on those closes twice; whether UUUU, LEU or SMR change Russell index is still unconfirmed.",
+   "answer": "Russell US indexes (now reconstituted twice a year; this is the first December one): rank day Oct 30, preliminary lists Nov 13 with updates Nov 20, Nov 27 and Dec 4, lock-down from Mon Nov 30, changes implemented at the close of Fri Dec 11 (NYSE closing auction / Nasdaq closing cross), new indexes from the open Mon Dec 14. Russell 1000/2000 breakpoint ~$5.8B; banding keeps members inside $2.5B-$9.8B where they are, so a Russell 1000 member moves down only below ~$2.5B and a Russell 2000 member moves up only above ~$9.8B. Russell 2000: 121-125 adds, 75-100 deletes; the June 2026 recon traded a record $553.9B at the close. Preliminary lists read Dec 1 (FTSE Russell ru3000-additions/deletions-20261113.pdf and the Nov 13 'Summary of preliminary changes'): of our list only URG (Ur-Energy) is touched - DELETED from the Russell 3000 (to the Microcap), after being added in June 2026; Uranium Royalty (UROY) is ADDED; also added Deep Fission (FISN) and Terrestrial Energy (IMSR), deleted enCore Energy (EU). CCJ NXE UEC DNN UUUU LEU BWXT CEG VST TLN OKLO SMR NNE LTBR ASPI NRG XE NUCL NWCL FRMI are on neither list. The summary says 10 companies move from the Russell 1000 to the Russell 2000 but names only 5 (Almonty, Fervo Energy, Euronet, MSG Rangers, Olin); the other 5 are unnamed, so whether UUUU/LEU/SMR move is still unconfirmed (the Nov 20/27 and Dec 4 updates were not read). URG closed $0.524 on Nov 30: -38.5% since the Oct 30 rank day (-35.5% vs SPY), -14.6% since the Nov 13 list, so the forced index selling into Dec 11 has company. Our own rank-day estimates (Yahoo share counts x Oct 30 close, approximate): UUUU $2.0B, LEU $2.1B, SMR $2.3B (all under the $2.5B band: if any sat in the Russell 1000 it would drop to the Russell 2000, which usually means net index buying at the Dec 11 close), UEC $3.8B, OKLO $4.9B (inside the band: stay put), BWXT $12.0B, TLN $14.9B, NRG $20.2B (Russell 1000); LTBR $0.20B, ASPI $0.31B, URG $0.34B (Russell 2000 range, above the $144M floor). Then Fri Dec 18 close: quarterly options/futures expiration plus S&P 500/400/600 rebalance and FTSE Global Equity quarterly changes, all effective before the open Mon Dec 21 (S&P membership changes are usually announced the first Friday evening, i.e. ~Dec 4; not yet confirmed). Expect heavy closing volume and odd closing prints on Dec 11 and Dec 18 in our small names: closing-price signals (sharp drop, panic) on those two days can be flow-distorted. Earlier desk test: quad-witching days themselves showed no edge (rejected fact), so treat these as volume/execution days, not trade signals. TESTED Dec 1 (round 108, official data, 11 June recons 2016-26 and 43 quad-witching days vs 494 ordinary Fridays): see the rejected fact 'Should a close-based signal fired on an index-flow close ... be discounted or delayed?'. In short: the last 15 minutes swing more (0.77% / 0.69% vs 0.46% vs SPY), about half of a recon-day last-15-minute move comes back at the next open (worth ~0.2-0.4% on the entry price, either direction), and the whole close-to-close move and the down-5% buy signal behave like any Friday's.",
+   "source": "LSEG/FTSE Russell press releases Sep 1 and Nov 13 2026 and insight Nov 25 2026 (lseg.com); FTSE Russell notice 'December 2026 Quarterly Changes' (Nov 13 2026); S&P DJI sector-index methodology note Nov 17 2026 (effective Dec 21); yfinance prices and share counts; FTSE Russell ru3000-additions-20261113.pdf, ru3000-deletions-20261113.pdf, 2026-russell-us-indexes-reconstitution-summary.pdf (read 2026-12-01); research/round108_index_flow_closes.py",
+   "verdict": "Dec 11 (Russell) and Dec 18 (S&P/FTSE rebalance + quad witching) are heavy-volume closes, but tested signals on such closes work as usual, so act on them normally; of our names only URG leaves the Russell 3000 (UROY joins), and UUUU/LEU/SMR moving to the Russell 2000 is still unconfirmed.",
    "status": "event",
    "tickers": [
+    "ASPI",
+    "EU",
+    "LEU",
+    "LTBR",
+    "NNE",
+    "OKLO",
+    "SMR",
+    "TLN",
+    "UEC",
+    "URG",
+    "UROY",
+    "UUUU"
+   ],
+   "expires": "2026-12-22"
+  },
+  {
+   "topic": "Should a close-based signal fired on an index-flow close (Russell reconstitution Dec 11, quad witching + S&P rebalance Dec 18) be discounted or delayed? (Night Shift round 108)",
+   "answer": "Official data 2016-26 (data/daily, data/candles15; 2016-20 and 2021-26), one number per day. Event days: 11 June Russell recons (no December recon before 2026) and 43 quad-witching Fridays; control: 494 other Fridays. (A) Last 15 minutes incl. the closing auction (close / 15:30 price, vs SPY, 7-13 nuclear names with 15-min bars): mean absolute move 0.77% on recon days and 0.69% on quad days vs 0.46% on ordinary Fridays (t 2.4 / 4.9); volume 1.2x / 1.4x its 20-day average vs 0.9x. On RECON days that last-15-minute move partly reverses at the next open: slope -0.56 (t -3.4; 9 of 11 years negative, both eras ~-0.55) vs -0.02 on Fridays; on quad days no reversal (+0.01). Size: ~half of a ~0.8% closing swing = ~0.2-0.4% on the entry price, in either direction, so zero on average for a buyer who doesn't pick the direction. (B) The whole close-to-close move (vs SPY) does NOT give back more the next morning or next day on recon or quad days than on any Friday: nuclear names diff t 0.0 / 0.2 (overnight), -0.7 / -2.0 (next day; the quad next-day reversal is all 2016-20, -0.41, while 2021-26 is +0.04, so it flips); all ~660 official stocks the same (diff t 0.5 / -1.9). (C) The close-based buy signal (nuclear stock down 5%+ vs SPY at the close, buy that close, 0.2% round-trip): recon days 11 cases next day +1.6% / 5 sessions +2.8%, quad days 42 cases +1.0% / +1.1%, vs ordinary Fridays -0.2% / +1.7% and all days +0.3% / +1.3%: no worse on index days (all t <= 1.1). 18 variants (trials_inbox family index_flow_closes). Caveat: Dec 11 2026 is the first December recon, so June recons are the stand-in.",
+   "verdict": "No: index-flow closes swing more in the last 15 minutes but signals fired on them pay like any other day's, so don't discount, double-check or delay a sharp_drop, panic or year-end entry on Dec 11 or Dec 18; at most expect the closing price to be ~0.3% off either way.",
+   "status": "rejected",
+   "tickers": [
+    "CCJ",
+    "NXE",
+    "UEC",
+    "DNN",
     "UUUU",
     "LEU",
-    "SMR",
-    "UEC",
+    "BWXT",
+    "CEG",
+    "VST",
+    "TLN",
     "OKLO",
+    "SMR",
     "NNE",
     "LTBR",
     "ASPI",
-    "URG",
-    "TLN"
+    "URG"
    ],
-   "expires": "2026-12-22"
+   "roles": [
+    "pm",
+    "risk",
+    "exec",
+    "strategist",
+    "researcher",
+    "level",
+    "questioner"
+   ],
+   "source": "research/round108_index_flow_closes.py and .json (official Alpaca SIP daily + 15-minute bars)"
   },
   {
    "topic": "FERC and PJM data-center (large-load and co-location) rule calendar, Dec 2026 - May 2027 (TLN, CEG, VST, NRG)",
@@ -2335,6 +2371,51 @@
     "NNE"
    ],
    "source": "research/round106_year_end.py, research/round106_year_end.json (Night Shift 2026-12-01)"
+  },
+  {
+   "topic": "Contracts, courts and divestitures with dates for our names (Dec 2026 - 2028): CEG's $5B LS Power sale, NuScale class actions, Army Janus, Navy contracts, Oklo Eielson, Talen v. FERC, Grand Canyon monument (Decision-Makers thread 5, 2026-12-01)",
+   "answer": "CEG: the DOJ consent decree from the Calpine deal (complaint + proposed decree Dec 5 2025, D.D.C.; Calpine closed Jan 7 2026) forced sales; agreements were due by Sep 4 2026 and are signed: Gregory stake sold Jan 2026 ($136M), Brazos Valley 606 MW to LS Power Oct 2026 ($860M, ~$250M gain in Q4 2026), and five PJM gas plants (Bethlehem, Hay Road, York 1-2, Edge Moor, ~4.4 GW) to LS Power for $5.0B (signed Mar 18 2026; needs DOJ sign-off under the decree and FERC approval of the ownership change). Q3 10-Q (Nov 9 2026): closing expected 'by the end of this year'; $5.66B held for sale at Sep 30. Also Crane: $1.0B DOE loan guarantee (Nov 2025) undrawn; the Oct 2026 $5.0B uprate commitment still needs a loan agreement; PJM found Crane grid upgrades with in-service dates as late as Dec 2030. SMR: two securities class actions in D. Oregon. Truedson v. NuScale, No. 26-cv-00328 (filed ~Feb 18 2026; class May 13 - Nov 6 2025; also names Fluor; ENTRA1 'had never built, financed, or operated any significant projects'; Nov 6 2025 $495M ENTRA1 payment, stock -12% over 2 days; lead-plaintiff deadline Apr 20 2026 passed). Chang v. NuScale, No. 3:26-cv-02483 (filed Nov 11 2026; class Feb 27 - Sep 10 2026; overstated first-mover edge, RoPower/TVA revenue and cash runway; Sep 11 2026 UBS Sell, target $10->$6, stock -15.7% to $8.61); LEAD-PLAINTIFF DEADLINE JAN 11 2027, then likely consolidation with the first case and a motion to dismiss months later. OKLO: Pomerantz 'investigation' notices only (no filed suit found). BWXT: Army Janus (DIU, OTA, up to $2.2B to FY2031 across 5 vendors) picked BWXT's 20 MWe BANR for Fort Campbell on Aug 26 2026 (16:05, after close); groundbreaking late 2028, operation early 2030s; other winners private or not ours (Radiant up to $750M/Fort Benning, GA-EMS/Fort Hood, Antares/Fort Bragg, Westinghouse/Fort Drum, 49% Cameco via Westinghouse); program goal first unit in service Sep 2028. Navy NNPP contract releases in 2025-26: $2.1B Feb 19 2025, $2.6B Jul 17 2025, $1.45B May 7 2026, $189M fuel Oct 1 2026 (BWXT usually announces its big Navy package Feb-May and fuel in the fall). OKLO Eielson AFB: still only the DLA Energy Notice of Intent to Award (Aug 31 2023; Air Force milestone notice Jun 2025); no signed PPA found. LEU: DOE HALEU deconversion IDIQ (Oct 8 2024, 6 awardees, $800M max total, $2M minimum each); Centrus bid on both Jun 2026 deconversion task orders (max $80M each), no award date. TLN: Talen v. FERC (5th Cir., No. 25-60019, the 2024 rejection of the Susquehanna-Amazon ISA) fully briefed Aug 2025; FERC argued Oct 3 2025 it is MOOT because Talen moved Amazon to a front-of-meter 17-year $18B PPA (Jun 11 2025); no ruling found; low stakes now. UUUU/uranium miners: the 9th Circuit upheld the Baaj Nwaavjo I'tah Kukveni monument (no new mining claims near the Grand Canyon) on Apr 1 2026; Trump cut Bears Ears and Grand Staircase ~90% on Jul 13 2026 and Newsweek (Jul 24) lists Baaj Nwaavjo as a possible next target; no date. A cut would reopen breccia-pipe ground next to Energy Fuels' Pinyon Plain (already grandfathered).",
+   "verdict": "The dated items are CEG's $5B LS Power closing (by Dec 31 2026, cash for buybacks) and NuScale's Jan 11 2027 class-action lead-plaintiff deadline; the rest (Janus, Navy contracts, Eielson, Talen v. FERC) have no near date and contract headlines have not been tradeable (round 107).",
+   "status": "event",
+   "tickers": [
+    "CEG",
+    "SMR",
+    "BWXT",
+    "OKLO",
+    "LEU",
+    "TLN",
+    "UUUU",
+    "UEC",
+    "CCJ"
+   ],
+   "roles": [
+    "strategist",
+    "pm",
+    "researcher",
+    "risk",
+    "investigator",
+    "questioner",
+    "scout"
+   ],
+   "expires": "2027-03-31"
+  },
+  {
+   "topic": "Buying BWXT after a big government contract release (Navy NNPP, Army Janus), official prices 2016-2026 (Decision-Makers round 107)",
+   "answer": "research/round107_contract_awards.py (results in round107_contract_awards.json). 12 BWXT releases of government awards with exact dates (2018-02-26 $492M, 2018-03-20 $151M, 2019-10-17 $806M, 2020-02-18 $1B, 2021-04-20 $2.2B, 2022-02-23 $1.04B, 2023-10-24 $300M, 2025-02-19 $2.1B, 2025-07-17 $2.6B, 2026-05-07 $1.45B, 2026-08-26 Janus after close -> day 0 Aug 27, 2026-10-01 $189M; Feb 2017 $795M left out, day unknown). Pre-market releases: day 0 = that session; entry at the day-0 close; 0.2% cost on the drift. BWXT vs SPY: day 0 +0.9% (t 1.4), days 1-5 +1.6% (t 1.2), days 1-20 +1.6% (t 0.5, half positive). Independent check vs the Navy shipbuilders (mean of HII, GD): day 0 +0.9%, days 1-20 -1.7% (a third positive). Eras: 2016-20 (n 4) days 1-20 +3.6% vs SPY / +1.8% vs peers; 2021-26 (n 8) +0.5% vs SPY / -3.4% vs peers. Any-day baseline 20-session excess: +0.2%/+0.4% vs SPY. $1B+ packages only (n 6): +2.1% vs SPY, -1.5% vs peers. Feb releases sit near Q4 earnings and the 2022-02-23 one was the day before Russia invaded Ukraine (the +16% outlier), so even the small day-0 pop is partly not the contract. 6 variants -> trials_inbox family contract_awards.",
+   "verdict": "Don't trade BWXT contract headlines: about +1% on the day, then nothing that survives a peer benchmark in either era (n 12); they are expected backlog, not news.",
+   "status": "rejected",
+   "tickers": [
+    "BWXT"
+   ],
+   "roles": [
+    "strategist",
+    "pm",
+    "researcher",
+    "risk",
+    "investigator",
+    "questioner",
+    "scout"
+   ]
   }
  ],
  "format": "Each fact: topic, answer (full evidence), verdict (one line), status (live | practice | rejected | context | event | ops), tickers, roles, optional expires (YYYY-MM-DD). factbook.py sends each agent the full answer only for the few facts relevant to what it is looking at, one line for the rest, and the rejected ideas as a do-not-propose list."

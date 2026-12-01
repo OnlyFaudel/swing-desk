@@ -126,3 +126,36 @@ First checks: BAAJA still not voted (Rules Committee Nov 30 4 pm, floor as early
   tickers weekly.
 - Next run: thread 5 (contracts, grants, courts, jobs, patents). First check: House BAAJA outcome (Dec 1-3), Dec 3 PUC vote on 59399,
   Dec 10 ERCOT reports, Dec 15 PJM auction, Dec 17 FERC meeting, Centrus lease news.
+
+## 2026-12-01 ~13:30 UTC, thread 5 (contracts, grants, courts, jobs, patents)
+First checks: House BAAJA rule + Senate amendment on the Dec 1 floor schedule (11 am), no result found yet -> next run records it.
+Dec 3 PUC, Dec 10 ERCOT, Dec 15 PJM, Dec 17 FERC still ahead. No Centrus lease news.
+- Contracts: Army Janus (DIU OTA, up to $2.2B to FY2031) picked BWXT's 20 MWe BANR for Fort Campbell Aug 26 2026 (after close);
+  others Radiant (up to $750M), GA-EMS, Antares, Westinghouse (eVinci, Fort Drum; 49% Cameco). OKLO/NNE/SMR not picked. Navy NNPP
+  packages to BWXT: $2.1B Feb 19 2025, $2.6B Jul 17 2025, $1.45B May 7 2026, $189M fuel Oct 1 2026. Oklo Eielson: still only the
+  Aug 31 2023 Notice of Intent to Award, no signed PPA found. Centrus: DOE deconversion IDIQ (Oct 2024, $800M max, 6 awardees), bid on
+  two Jun 2026 task orders (max $80M each), no award date.
+- Courts: NuScale has two D. Oregon class actions (Truedson 26-cv-00328, class May-Nov 2025, names Fluor; Chang 3:26-cv-02483 filed
+  Nov 11 2026, class Feb 27-Sep 10 2026, lead-plaintiff deadline Jan 11 2027). Oklo: law-firm "investigations" only. Talen v. FERC
+  (5th Cir. 25-60019) fully briefed Aug 2025, FERC says moot, no ruling found. 9th Cir. upheld Grand Canyon monument Apr 1 2026;
+  Bears Ears/Grand Staircase cut ~90% Jul 13 2026; Baaj Nwaavjo on press lists of next cuts (UUUU Pinyon Plain area), no date.
+- Divestitures: CEG's $5.0B sale of 5 PJM gas plants to LS Power (DOJ consent decree from Calpine) expected to close by Dec 31 2026;
+  Brazos Valley ($860M) closed Oct 2026 (~$250M Q4 gain). CEG's $1B Crane DOE guarantee undrawn; $5B uprate loan still conditional.
+- Jobs: jobs.py already snapshots 6 boards (Oklo 54 open roles flat Nov 23-30; Kairos 85, Valar 122, Antares 84, Radiant 44, CEG 7).
+  Only a week of history, nothing to read yet. NuScale posts on Jobvite (jobs.jobvite.com/nuscale-power), not covered.
+- Patents: skipped (no decision-maker angle; grants lag filings by years).
+- Test research/round107_contract_awards.py: 12 BWXT government-award releases 2018-26, entry at day-0 close, 0.2% cost.
+  Day 0 +0.9% vs SPY; +20 sessions +1.6% vs SPY (t 0.5) but -1.7% vs HII/GD; 2016-20 (n 4) +3.6%/+1.8%, 2021-26 (n 8)
+  +0.5%/-3.4%; any-day baseline +0.2-0.4%. REJECTED (contract headlines are expected backlog). 6 variants -> trials_inbox.
+- Written: 2 desk facts (contracts/courts/divestitures = event to 2027-03-31; BWXT contract headlines = rejected), 7 map entities,
+  3 upcoming decisions (Dec 31 CEG-LS Power close, Jan 11 2027 SMR lead-plaintiff deadline, Sep 2028 Janus first unit).
+- DATA REQUESTS FOR THE VM: (1) USAspending API spending_by_award for recipients BWX Technologies / BWXT Nuclear Operations Group /
+  Nuclear Fuel Services, American Centrifuge Operating, Oklo, NuScale, Lightbridge, NANO Nuclear, 2016-2026 (award id, action date,
+  amount, agency) -> research/influence/usaspending_awards.csv, so round107 can use obligation dates (and find the Feb 2017 $795M day);
+  (2) CourtListener (keyed.py already has the token path): add "LS Power" + "Constellation" and "Truedson"/"NuScale" and docket
+  25-60019 (5th Cir.) to COURT_NAMES or a watch list; post when a lead plaintiff is appointed or Talen v. FERC is decided;
+  (3) jobs.py: add NuScale (Jobvite page count, if its terms allow), The Nuclear Company (greenhouse "thenuclearcompany"), and check
+  whether Centrus, NANO Nuclear, X-energy, TerraPower publish greenhouse/ashby/lever boards; keep counts by keyword (licensing,
+  construction, fuel) so a hiring surge or cut shows up after ~3 months of history.
+- Next run: thread 1 (local and state decisions). First check: House BAAJA result, Dec 3 PUC vote on Docket 59399 (Comanche Peak-
+  Amazon), Dec 7 Hazle Township vote, CEG-LS Power closing news, any lead-plaintiff motion news in the NuScale cases.
