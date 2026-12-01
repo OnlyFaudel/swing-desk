@@ -1,5 +1,5 @@
 {
-"trials": 2,
+"trials": 6,
 "tests": [
 {
 "date": "2026-11-30",
@@ -94,6 +94,215 @@
 },
 "hurdle_t": 2.0,
 "verdict": "flipped"
+}
+},
+{
+"date": "2026-12-01",
+"key": "nuclear|20|beats|basket_ret_1d>=-1.5&ret_1d<=-10.0&spy_ret_1d>=-1.5",
+"pattern": {
+"name": "stock-specific crash: one nuclear stock down 10%+ while the group and the S&P ar",
+"conditions": [
+{
+"f": "ret_1d",
+"op": "<=",
+"v": -10.0
+},
+{
+"f": "basket_ret_1d",
+"op": ">=",
+"v": -1.5
+},
+{
+"f": "spy_ret_1d",
+"op": ">=",
+"v": -1.5
+}
+],
+"horizon": 20,
+"universe": "nuclear",
+"claim": "beats",
+"why": "A one-stock crash on a calm day is company news (short reports, guidance, offerings); forced selling by holders of a single name can overshoot and mean-revert, as the sharp-drop rule assumes. Explorer round 101 on official 2016-26 data: +5.8% vs URA over 20 sessions, t 1.1, both eras positive but we",
+"by": "explorer"
+},
+"result": {
+"trades": 10,
+"all": {
+"days": 10,
+"avg": -0.09,
+"t": -0.01,
+"won": 40
+},
+"eras": {
+"2008-18": {
+"days": 3,
+"avg": -5.99,
+"t": -0.81
+},
+"2019-26": {
+"days": 7,
+"avg": 2.44,
+"t": 0.25
+}
+},
+"hurdle_t": 2.0,
+"verdict": "too rare"
+},
+"queue_id": "exp-20261201-1"
+},
+{
+"date": "2026-12-01",
+"key": "nuclear|5|beats|dist_20d<=-3.0&vix>=18.0&vix_chg_1d<=-8.0",
+"pattern": {
+"name": "VIX relief: VIX falls 8%+ in a day from an elevated level, stock still below its",
+"conditions": [
+{
+"f": "vix_chg_1d",
+"op": "<=",
+"v": -8.0
+},
+{
+"f": "vix",
+"op": ">=",
+"v": 18.0
+},
+{
+"f": "dist_20d",
+"op": "<=",
+"v": -3.0
+}
+],
+"horizon": 5,
+"universe": "nuclear",
+"claim": "beats",
+"why": "Funds that cut risk during the spike (volatility-targeting and risk-parity funds) have to buy back as VIX drops. High-beta stocks that lagged the bounce should catch up. This is different from the existing 'VIX above 30 and falling' rule because it fires much more often.",
+"by": "hunter:regime"
+},
+"result": {
+"trades": 305,
+"all": {
+"days": 130,
+"avg": 0.93,
+"t": 1.39,
+"won": 53
+},
+"eras": {
+"2008-18": {
+"days": 64,
+"avg": 1.21,
+"t": 1.27
+},
+"2019-26": {
+"days": 59,
+"avg": 0.97,
+"t": 0.93
+}
+},
+"hurdle_t": 2.0,
+"verdict": "weak"
+}
+},
+{
+"date": "2026-12-01",
+"key": "nuclear|5|lags|basket_ret_5d>=8.0&ret_5d>=10.0&rsi14>=70.0",
+"pattern": {
+"name": "Basket overheated: nuclear basket up 8%+ in 5 days and the stock is up 10%+ in 5",
+"conditions": [
+{
+"f": "basket_ret_5d",
+"op": ">=",
+"v": 8.0
+},
+{
+"f": "ret_5d",
+"op": ">=",
+"v": 10.0
+},
+{
+"f": "rsi14",
+"op": ">=",
+"v": 70.0
+}
+],
+"horizon": 5,
+"universe": "nuclear",
+"claim": "lags",
+"why": "After a sector-wide burst, momentum buyers are already fully in and nobody new is left to buy. Retail-buzz spikes tend to reverse over 1-4 weeks. The earlier 'sector-only surge' test needed the S&P to be flat or down and flipped; this version makes no demand on the S&P and requires the stock itself ",
+"by": "hunter:regime"
+},
+"result": {
+"trades": 191,
+"all": {
+"days": 117,
+"avg": -0.05,
+"t": -0.05,
+"won": 46
+},
+"eras": {
+"2008-18": {
+"days": 34,
+"avg": -1.23,
+"t": -0.61
+},
+"2019-26": {
+"days": 80,
+"avg": 0.38,
+"t": 0.33
+}
+},
+"hurdle_t": 2.0,
+"verdict": "flipped"
+}
+},
+{
+"date": "2026-12-01",
+"key": "nuclear|10|beats|basket_ret_5d>=5.0&rel_5d<=-8.0&spy_dist_200d>=0.0",
+"pattern": {
+"name": "Laggard in a strong basket: basket up 5%+ in 5 days, stock lagging it by 8+ poin",
+"conditions": [
+{
+"f": "basket_ret_5d",
+"op": ">=",
+"v": 5.0
+},
+{
+"f": "rel_5d",
+"op": "<=",
+"v": -8.0
+},
+{
+"f": "spy_dist_200d",
+"op": ">=",
+"v": 0.0
+}
+],
+"horizon": 10,
+"universe": "nuclear",
+"claim": "beats",
+"why": "When the sector rallies and one name misses it, sector funds and ETFs rebalance by weight, which pulls capital toward the laggard. Fund flows into the sector lift every name, and the lagging stock was left behind without a company-specific reason. Wide, news-free gaps tend to close.",
+"by": "hunter:regime"
+},
+"result": {
+"trades": 219,
+"all": {
+"days": 174,
+"avg": -0.55,
+"t": -0.87,
+"won": 47
+},
+"eras": {
+"2008-18": {
+"days": 71,
+"avg": -0.54,
+"t": -0.79
+},
+"2019-26": {
+"days": 101,
+"avg": -0.38,
+"t": -0.39
+}
+},
+"hurdle_t": 2.0,
+"verdict": "weak"
 }
 }
 ]
