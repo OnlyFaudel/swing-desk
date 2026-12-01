@@ -28,6 +28,7 @@ import sizing  # earned sizing: tiers from the graded record and the luck bar, h
 import jackpot  # thesis bets with a fixed maximum loss, paper only, fed by the licensing calendar (Dec 1)
 import tiingo  # prices before 2016 for the 2011-2020 core test; VM-only storage, never the repo or the page (Dec 1)
 import misses  # the daily misses review and the page check: what we missed, and where each miss goes (Dec 1)
+import scoreboard  # the honest scoreboard (account vs just holding the S&P, where the money came from) and the Saturday report (Dec 1)
 import gate, signals, feed, shadow, options_rec, inbox, research_lab, desk_memory, collector, reactors, archive, discovery, dossier, jobs, peers, world, uprice, congress, price_events, people, notes, plant, optspec, sput, catalysts, redteam, earnings, weekly, weather, shocks, licenses, deals, radarlog, watchdog, recent, judgment, afterhours, market, news, intel, account, learning, ops, memory, patient, broker as brk, dashboard, darwin, teambook, pattern_lab, social, radar, ratekeeper, vault, ledger, bigdata, egress, hunt, failures, conditions, bench, playbook, sector_map, nonnews, datagaps, evolution, holders13f, players, mechanics
 from agents import Desk, Budget, MOCK
 
@@ -5789,6 +5790,11 @@ def main():
                             lambda key, title, body: notify_once(st, key, title, body))
             except Exception as e:
                 print("misses", type(e).__name__, secrets_guard.scrub(str(e))[:160])
+            try:  # the Saturday report: the honest scoreboard first, computed by code (scoreboard.py, Dec 1)
+                scoreboard.saturday(st, CFG, now, lambda txt, tk: feed.post("auditor", txt, tk, kind="learn", title="Saturday report"),
+                                    lambda title, body: notify(title, body, tags="bar_chart", who="auditor"))
+            except Exception as e:
+                print("saturday report", type(e).__name__, secrets_guard.scrub(str(e))[:160])
             try:  # prices before 2016 from Tiingo, kept on the VM only (personal-use terms); evenings until complete (tiingo.py, Dec 1)
                 tiingo.tick(st, now, lambda key, title, body: notify_once(st, key, title, body), CFG)
             except Exception as e:
