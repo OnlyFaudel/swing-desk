@@ -89,7 +89,29 @@ def _cards_for(e):
 
 
 def classify(title, etype=None):
-    return _cards_for({"title": title, "type": etype or ""})
+    out = _cards_for({"title": title, "type": etype or ""})
+    try:  # licensing headlines also get the licensing card (approvals, delays, denials; research/licensing/event_study.json)
+        import licenses
+        if licenses.is_license_news(title) and "licensing" not in out:
+            out.append("licensing")
+    except Exception:
+        pass
+    return out
+
+
+def licensing_card():
+    """The licensing card: what our stocks did around past approvals, delays and denials (Faudel, Dec 1 2026), from
+    research/licensing/event_study.json (research/licensing_events.py, official prices). Run-up before, the day, 5 and 20
+    days after, vs the S&P and vs our sector basket, split by the company itself vs read-through names and by timing."""
+    try:
+        d = json.load(open(os.path.join(ROOT, "research", "licensing", "event_study.json")))
+    except Exception:
+        return None
+    groups = [g for g in d.get("groups") or [] if g.get("pairs")]
+    n_events = len({r["date"] for r in d.get("rows") or []})
+    return {"name": "Licensing: approvals, delays and denials", "kind": "study", "examples_total": len(d.get("rows") or []),
+            "events": n_events, "groups": groups, "per_stock": d.get("per_stock") or {}, "line": d.get("line"),
+            "thin": n_events < 3 * THIN, "built_from": d.get("built"), "skipped": len(d.get("skipped") or [])}
 
 
 def _hunted():
@@ -251,6 +273,12 @@ def build(px=None, events=None, tickers=CORE):
                     "thin_for": thin_core, "broke": _broke(rows),
                     "latest": sorted(({k: r.get(k) for k in ("date", "ticker", "title", "r0", "r5")} for r in rows),
                                      key=lambda r: r["date"])[-5:]}
+    try:  # licensing: approvals, delays and denials, with the run-up before and the timing (research/licensing/event_study.json)
+        lc = licensing_card()
+        if lc:
+            out["licensing"] = lc
+    except Exception as e:
+        print("licensing card", e)
     if px is not None:
         try:  # the calendar cards: days rules force the big money to trade (mechanics.py)
             import mechanics
@@ -277,6 +305,18 @@ def card_text(cid, tickers=None, cards=None):
     c = cards.get(cid)
     if not c:
         return None
+    if c.get("kind") == "study":
+        f = lambda s_: f"{s_['median']:+.1f}%" if s_ else "n/a"
+        lines = [f"{c['name']}: {c['events']} dated events, {c['examples_total']} stock-events" + (" (THIN: few examples, treat as a hint)" if c.get("thin") else "")]
+        for g in c.get("groups") or []:
+            lines.append(f"  {g['name']} ({g['events']} events): 20 days before {f(g.get('pre20_x'))} vs S&P; day {f(g.get('r0_x'))}; "
+                         f"next 5 days {f(g.get('r5_x'))}; next 20 days {f(g.get('r20_x'))} ({f(g.get('r20_b'))} vs our sector)")
+        for t in (tickers or []):
+            p = (c.get("per_stock") or {}).get(t)
+            if p:
+                lines.append(f"  {t} ({p['pairs']} events): day {f(p.get('r0_x'))}, next 20 days {f(p.get('r20_x'))} vs S&P "
+                             f"({f(p.get('r20_b'))} vs our sector)")
+        return "\n".join(lines)
     if c.get("kind") == "calendar":
         import mechanics
         lines = [f"{c['name']} ({c.get('dates_from')}): {c['examples_total']} past dates" + (" (THIN)" if c.get("thin") else "")]

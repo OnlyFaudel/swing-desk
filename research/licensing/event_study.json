@@ -1,0 +1,2163 @@
+{
+ "built": "2026-12-01 04:29",
+ "method": "Events: research/licensing/events.json (each dated, sourced, with the company named and the listed stocks in the same line of business). Prices: official daily closes (data/daily, Alpaca bars), never Yahoo. For each event and stock: the 20 trading days before (did it run up into the date?), the reaction day, and the 5 and 20 days after the reaction day, each minus SPY over the same days and minus our sector basket (equal weight of every stock in the event file), because 2026's 54% sector slide would otherwise make every 20-day number look bad. Events whose public date isn't confirmed are left out until it is. Grouped by kind, by direct vs read-through, and by timing (approvals that came early vs the rest). Context for the team and the Jackpot desk, not a trading rule: no trials are logged.",
+ "line": "Licensing history 2022-26 (medians vs the S&P, then vs our sector basket; official prices): approvals for the company itself (13 events) -2.3% on the day after +2.5% in the 20 days before, -5.0% over the next 20 (+1.1% vs the sector); read-through names (21 stock-events) +0.2% on the day, -4.1% over 20 (-3.2% vs the sector); early approvals (3 events) +1.5% on the day, -18.2% over 20 (-9.9% vs the sector); delays (3) -1.1% on the day, -12.8% over 20 (-24.6% vs the sector); denials: 2 stock-events, too few to read. Small samples: context, not a rule.",
+ "groups": [
+  {
+   "name": "Approvals, the company itself",
+   "pairs": 13,
+   "events": 13,
+   "pre20_x": {
+    "n": 13,
+    "mean": 9.55,
+    "median": 2.47,
+    "up_share": 0.62
+   },
+   "r0_x": {
+    "n": 13,
+    "mean": -1.16,
+    "median": -2.34,
+    "up_share": 0.31
+   },
+   "r5_x": {
+    "n": 13,
+    "mean": 1.42,
+    "median": 1.86,
+    "up_share": 0.62
+   },
+   "r20_x": {
+    "n": 13,
+    "mean": -2.66,
+    "median": -4.96,
+    "up_share": 0.23
+   },
+   "pre20_b": {
+    "n": 13,
+    "mean": 13.1,
+    "median": 4.55,
+    "up_share": 0.92
+   },
+   "r0_b": {
+    "n": 13,
+    "mean": -0.98,
+    "median": 0.35,
+    "up_share": 0.54
+   },
+   "r5_b": {
+    "n": 13,
+    "mean": 0.19,
+    "median": 1.05,
+    "up_share": 0.62
+   },
+   "r20_b": {
+    "n": 13,
+    "mean": -1.12,
+    "median": 1.07,
+    "up_share": 0.54
+   }
+  },
+  {
+   "name": "Approvals, read-through names",
+   "pairs": 21,
+   "events": 11,
+   "pre20_x": {
+    "n": 21,
+    "mean": -1.24,
+    "median": -8.07,
+    "up_share": 0.29
+   },
+   "r0_x": {
+    "n": 21,
+    "mean": 1.09,
+    "median": 0.18,
+    "up_share": 0.52
+   },
+   "r5_x": {
+    "n": 21,
+    "mean": -3.55,
+    "median": -0.06,
+    "up_share": 0.48
+   },
+   "r20_x": {
+    "n": 17,
+    "mean": -5.84,
+    "median": -4.09,
+    "up_share": 0.35
+   },
+   "pre20_b": {
+    "n": 21,
+    "mean": 2.55,
+    "median": 2.16,
+    "up_share": 0.52
+   },
+   "r0_b": {
+    "n": 21,
+    "mean": -0.14,
+    "median": -0.36,
+    "up_share": 0.43
+   },
+   "r5_b": {
+    "n": 21,
+    "mean": -1.81,
+    "median": -1.53,
+    "up_share": 0.33
+   },
+   "r20_b": {
+    "n": 17,
+    "mean": -1.86,
+    "median": -3.19,
+    "up_share": 0.35
+   }
+  },
+  {
+   "name": "Approvals that came early (all names)",
+   "pairs": 13,
+   "events": 3,
+   "pre20_x": {
+    "n": 13,
+    "mean": -12.9,
+    "median": -14.37,
+    "up_share": 0.15
+   },
+   "r0_x": {
+    "n": 13,
+    "mean": 2.95,
+    "median": 1.52,
+    "up_share": 0.69
+   },
+   "r5_x": {
+    "n": 13,
+    "mean": -4.23,
+    "median": -0.06,
+    "up_share": 0.46
+   },
+   "r20_x": {
+    "n": 9,
+    "mean": -14.87,
+    "median": -18.25,
+    "up_share": 0.11
+   },
+   "pre20_b": {
+    "n": 13,
+    "mean": -5.17,
+    "median": -7.53,
+    "up_share": 0.31
+   },
+   "r0_b": {
+    "n": 13,
+    "mean": 0.71,
+    "median": -0.06,
+    "up_share": 0.46
+   },
+   "r5_b": {
+    "n": 13,
+    "mean": -1.36,
+    "median": -1.53,
+    "up_share": 0.31
+   },
+   "r20_b": {
+    "n": 9,
+    "mean": -5.87,
+    "median": -9.94,
+    "up_share": 0.33
+   }
+  },
+  {
+   "name": "Approvals on time or with no schedule (all names)",
+   "pairs": 21,
+   "events": 12,
+   "pre20_x": {
+    "n": 21,
+    "mean": 12.66,
+    "median": 1.75,
+    "up_share": 0.57
+   },
+   "r0_x": {
+    "n": 21,
+    "mean": -1.45,
+    "median": -2.34,
+    "up_share": 0.29
+   },
+   "r5_x": {
+    "n": 21,
+    "mean": -0.06,
+    "median": 0.22,
+    "up_share": 0.57
+   },
+   "r20_x": {
+    "n": 21,
+    "mean": -0.0,
+    "median": -1.93,
+    "up_share": 0.38
+   },
+   "pre20_b": {
+    "n": 21,
+    "mean": 13.87,
+    "median": 6.31,
+    "up_share": 0.9
+   },
+   "r0_b": {
+    "n": 21,
+    "mean": -1.19,
+    "median": -0.55,
+    "up_share": 0.48
+   },
+   "r5_b": {
+    "n": 21,
+    "mean": -0.86,
+    "median": 1.01,
+    "up_share": 0.52
+   },
+   "r20_b": {
+    "n": 21,
+    "mean": 0.32,
+    "median": -0.03,
+    "up_share": 0.48
+   }
+  },
+  {
+   "name": "Delays and slips (all names)",
+   "pairs": 5,
+   "events": 3,
+   "pre20_x": {
+    "n": 5,
+    "mean": 10.71,
+    "median": -7.15,
+    "up_share": 0.4
+   },
+   "r0_x": {
+    "n": 5,
+    "mean": -3.35,
+    "median": -1.1,
+    "up_share": 0.2
+   },
+   "r5_x": {
+    "n": 5,
+    "mean": -8.01,
+    "median": -9.44,
+    "up_share": 0.2
+   },
+   "r20_x": {
+    "n": 3,
+    "mean": -8.26,
+    "median": -12.77,
+    "up_share": 0.33
+   },
+   "pre20_b": {
+    "n": 5,
+    "mean": 8.98,
+    "median": -2.29,
+    "up_share": 0.4
+   },
+   "r0_b": {
+    "n": 5,
+    "mean": -0.39,
+    "median": -0.23,
+    "up_share": 0.4
+   },
+   "r5_b": {
+    "n": 5,
+    "mean": -4.07,
+    "median": -4.31,
+    "up_share": 0.0
+   },
+   "r20_b": {
+    "n": 3,
+    "mean": -22.89,
+    "median": -24.62,
+    "up_share": 0.0
+   }
+  },
+  {
+   "name": "Denials (all names)",
+   "pairs": 2,
+   "events": 2,
+   "pre20_x": {
+    "n": 2,
+    "mean": -5.36,
+    "median": -5.36,
+    "up_share": 0.0
+   },
+   "r0_x": {
+    "n": 2,
+    "mean": -0.79,
+    "median": -0.79,
+    "up_share": 0.5
+   },
+   "r5_x": {
+    "n": 2,
+    "mean": -1.64,
+    "median": -1.64,
+    "up_share": 0.5
+   },
+   "r20_x": {
+    "n": 2,
+    "mean": -5.7,
+    "median": -5.7,
+    "up_share": 0.0
+   },
+   "pre20_b": {
+    "n": 2,
+    "mean": -4.48,
+    "median": -4.48,
+    "up_share": 0.5
+   },
+   "r0_b": {
+    "n": 2,
+    "mean": 1.46,
+    "median": 1.46,
+    "up_share": 0.5
+   },
+   "r5_b": {
+    "n": 2,
+    "mean": -0.28,
+    "median": -0.28,
+    "up_share": 0.5
+   },
+   "r20_b": {
+    "n": 2,
+    "mean": -0.79,
+    "median": -0.79,
+    "up_share": 0.5
+   }
+  }
+ ],
+ "per_stock": {
+  "BWXT": {
+   "pairs": 1,
+   "pre20_x": {
+    "n": 1,
+    "mean": -8.07,
+    "median": -8.07,
+    "up_share": 0.0
+   },
+   "r0_x": {
+    "n": 1,
+    "mean": -2.1,
+    "median": -2.1,
+    "up_share": 0.0
+   },
+   "r5_x": {
+    "n": 1,
+    "mean": 0.04,
+    "median": 0.04,
+    "up_share": 1.0
+   },
+   "r20_x": {
+    "n": 1,
+    "mean": -5.24,
+    "median": -5.24,
+    "up_share": 0.0
+   },
+   "r0_b": {
+    "n": 1,
+    "mean": 3.55,
+    "median": 3.55,
+    "up_share": 1.0
+   },
+   "r20_b": {
+    "n": 1,
+    "mean": -1.07,
+    "median": -1.07,
+    "up_share": 0.0
+   },
+   "events": [
+    {
+     "date": "2026-10-14",
+     "kind": "approval",
+     "relation": "readthrough",
+     "title": "NRC renews the AP1000 design certification (Westinghouse, 49% Cameco)",
+     "r0_x": -2.1,
+     "r5_x": 0.04,
+     "r20_x": -5.24,
+     "r20_b": -1.07
+    }
+   ]
+  },
+  "CCJ": {
+   "pairs": 3,
+   "pre20_x": {
+    "n": 3,
+    "mean": -3.28,
+    "median": -8.27,
+    "up_share": 0.33
+   },
+   "r0_x": {
+    "n": 3,
+    "mean": -1.49,
+    "median": -1.1,
+    "up_share": 0.33
+   },
+   "r5_x": {
+    "n": 3,
+    "mean": -0.23,
+    "median": 0.22,
+    "up_share": 0.67
+   },
+   "r20_x": {
+    "n": 2,
+    "mean": 9.09,
+    "median": 9.09,
+    "up_share": 0.5
+   },
+   "r0_b": {
+    "n": 3,
+    "mean": -1.24,
+    "median": -0.23,
+    "up_share": 0.33
+   },
+   "r20_b": {
+    "n": 2,
+    "mean": 7.81,
+    "median": 7.81,
+    "up_share": 0.5
+   },
+   "events": [
+    {
+     "date": "2026-01-05",
+     "kind": "approval",
+     "relation": "readthrough",
+     "title": "DOE awards $2.7B enrichment task orders ($900M to Centrus; $28M to GLE)",
+     "r0_x": 0.97,
+     "r5_x": 8.52,
+     "r20_x": 25.67,
+     "r20_b": 18.94
+    },
+    {
+     "date": "2026-10-14",
+     "kind": "approval",
+     "relation": "direct",
+     "title": "NRC renews the AP1000 design certification (Westinghouse, 49% Cameco)",
+     "r0_x": -4.35,
+     "r5_x": 0.22,
+     "r20_x": -7.5,
+     "r20_b": -3.33
+    },
+    {
+     "date": "2026-11-13",
+     "kind": "delay",
+     "relation": "readthrough",
+     "title": "NRC pushes its Project IKE (Orano enrichment) review from April 30 to June 20, 2027",
+     "r0_x": -1.1,
+     "r5_x": -9.44,
+     "r20_x": null,
+     "r20_b": null
+    }
+   ]
+  },
+  "CEG": {
+   "pairs": 5,
+   "pre20_x": {
+    "n": 5,
+    "mean": -2.3,
+    "median": -1.4,
+    "up_share": 0.4
+   },
+   "r0_x": {
+    "n": 5,
+    "mean": -1.36,
+    "median": -1.86,
+    "up_share": 0.4
+   },
+   "r5_x": {
+    "n": 5,
+    "mean": 1.13,
+    "median": 2.09,
+    "up_share": 0.8
+   },
+   "r20_x": {
+    "n": 5,
+    "mean": -1.69,
+    "median": -1.93,
+    "up_share": 0.4
+   },
+   "r0_b": {
+    "n": 5,
+    "mean": -1.42,
+    "median": -1.21,
+    "up_share": 0.2
+   },
+   "r20_b": {
+    "n": 5,
+    "mean": -3.18,
+    "median": 1.62,
+    "up_share": 0.6
+   },
+   "events": [
+    {
+     "date": "2026-06-08",
+     "kind": "approval",
+     "relation": "direct",
+     "title": "NRC draft environmental assessment finds no significant impact from the Crane restart",
+     "r0_x": -1.86,
+     "r5_x": 2.55,
+     "r20_x": -3.29,
+     "r20_b": 4.46
+    },
+    {
+     "date": "2026-07-30",
+     "kind": "approval",
+     "relation": "readthrough",
+     "title": "NRC draft environmental assessment for the Duane Arnold restart",
+     "r0_x": 0.5,
+     "r5_x": -4.56,
+     "r20_x": 3.19,
+     "r20_b": -4.29
+    },
+    {
+     "date": "2026-09-18",
+     "kind": "approval",
+     "relation": "direct",
+     "title": "NRC final environmental assessment and FONSI for the Crane restart",
+     "r0_x": -2.96,
+     "r5_x": 2.09,
+     "r20_x": 6.34,
+     "r20_b": 20.86
+    },
+    {
+     "date": "2025-12-17",
+     "kind": "delay",
+     "relation": "readthrough",
+     "title": "Palisades restart pushed back to early 2026",
+     "r0_x": -5.64,
+     "r5_x": 3.91,
+     "r20_x": -12.77,
+     "r20_b": -38.54
+    },
+    {
+     "date": "2022-11-18",
+     "kind": "denial",
+     "relation": "readthrough",
+     "title": "DOE denies Holtec's credit application to keep Palisades open",
+     "r0_x": 3.16,
+     "r5_x": 1.65,
+     "r20_x": -1.93,
+     "r20_b": 1.62
+    }
+   ]
+  },
+  "DNN": {
+   "pairs": 2,
+   "pre20_x": {
+    "n": 2,
+    "mean": 3.04,
+    "median": 3.04,
+    "up_share": 1.0
+   },
+   "r0_x": {
+    "n": 2,
+    "mean": -0.33,
+    "median": -0.33,
+    "up_share": 0.5
+   },
+   "r5_x": {
+    "n": 2,
+    "mean": 4.52,
+    "median": 4.52,
+    "up_share": 1.0
+   },
+   "r20_x": {
+    "n": 2,
+    "mean": -6.13,
+    "median": -6.13,
+    "up_share": 0.0
+   },
+   "r0_b": {
+    "n": 2,
+    "mean": 0.05,
+    "median": 0.05,
+    "up_share": 0.5
+   },
+   "r20_b": {
+    "n": 2,
+    "mean": -2.57,
+    "median": -2.57,
+    "up_share": 0.5
+   },
+   "events": [
+    {
+     "date": "2026-02-19",
+     "kind": "approval",
+     "relation": "direct",
+     "title": "CNSC licenses Denison's Phoenix mine (decision Feb 18, announced Feb 19; 69 days after the hearing)",
+     "r0_x": 4.6,
+     "r5_x": 3.45,
+     "r20_x": -10.33,
+     "r20_b": -6.26
+    },
+    {
+     "date": "2026-03-05",
+     "kind": "approval",
+     "relation": "readthrough",
+     "title": "CNSC licenses NexGen's Rook I mine (14 business days after the hearing)",
+     "r0_x": -5.27,
+     "r5_x": 5.59,
+     "r20_x": -1.93,
+     "r20_b": 1.11
+    }
+   ]
+  },
+  "GEV": {
+   "pairs": 2,
+   "pre20_x": {
+    "n": 2,
+    "mean": 9.17,
+    "median": 9.17,
+    "up_share": 1.0
+   },
+   "r0_x": {
+    "n": 2,
+    "mean": 0.36,
+    "median": 0.36,
+    "up_share": 0.5
+   },
+   "r5_x": {
+    "n": 2,
+    "mean": 3.51,
+    "median": 3.51,
+    "up_share": 1.0
+   },
+   "r20_x": {
+    "n": 2,
+    "mean": 1.5,
+    "median": 1.5,
+    "up_share": 0.5
+   },
+   "r0_b": {
+    "n": 2,
+    "mean": -0.23,
+    "median": -0.23,
+    "up_share": 0.5
+   },
+   "r20_b": {
+    "n": 2,
+    "mean": 10.86,
+    "median": 10.86,
+    "up_share": 1.0
+   },
+   "events": [
+    {
+     "date": "2026-03-04",
+     "kind": "approval",
+     "relation": "readthrough",
+     "title": "NRC votes to issue TerraPower's Kemmerer construction permit",
+     "r0_x": -0.79,
+     "r5_x": 2.04,
+     "r20_x": 10.72,
+     "r20_b": 16.82
+    },
+    {
+     "date": "2026-09-29",
+     "kind": "approval",
+     "relation": "direct",
+     "title": "NRC issues TVA's Clinch River BWRX-300 construction permit, 4 months ahead of schedule",
+     "r0_x": 1.52,
+     "r5_x": 4.98,
+     "r20_x": -7.72,
+     "r20_b": 4.9
+    }
+   ]
+  },
+  "LEU": {
+   "pairs": 6,
+   "pre20_x": {
+    "n": 6,
+    "mean": -4.97,
+    "median": -12.8,
+    "up_share": 0.33
+   },
+   "r0_x": {
+    "n": 6,
+    "mean": 2.15,
+    "median": 1.22,
+    "up_share": 0.67
+   },
+   "r5_x": {
+    "n": 6,
+    "mean": -5.52,
+    "median": -3.37,
+    "up_share": 0.17
+   },
+   "r20_x": {
+    "n": 4,
+    "mean": 2.95,
+    "median": -6.18,
+    "up_share": 0.25
+   },
+   "r0_b": {
+    "n": 6,
+    "mean": 0.84,
+    "median": 1.17,
+    "up_share": 0.67
+   },
+   "r20_b": {
+    "n": 4,
+    "mean": 0.02,
+    "median": -1.28,
+    "up_share": 0.5
+   },
+   "events": [
+    {
+     "date": "2025-06-26",
+     "kind": "approval",
+     "relation": "direct",
+     "title": "NRC amendment 29 approves Piketon HALEU phase III operations",
+     "r0_x": -4.22,
+     "r5_x": -1.81,
+     "r20_x": 33.62,
+     "r20_b": 16.27
+    },
+    {
+     "date": "2026-01-05",
+     "kind": "approval",
+     "relation": "direct",
+     "title": "DOE awards $2.7B enrichment task orders ($900M to Centrus; $28M to GLE)",
+     "r0_x": 9.58,
+     "r5_x": 1.86,
+     "r20_x": -6.9,
+     "r20_b": -13.63
+    },
+    {
+     "date": "2026-03-04",
+     "kind": "approval",
+     "relation": "readthrough",
+     "title": "NRC votes to issue TerraPower's Kemmerer construction permit",
+     "r0_x": 2.2,
+     "r5_x": -0.06,
+     "r20_x": -5.45,
+     "r20_b": 0.65
+    },
+    {
+     "date": "2026-11-09",
+     "kind": "approval",
+     "relation": "readthrough",
+     "title": "NRC issues the Long Mott construction permit (X-energy Xe-100s); safety review one month early",
+     "r0_x": 9.81,
+     "r5_x": -15.19,
+     "r20_x": null,
+     "r20_b": null
+    },
+    {
+     "date": "2022-01-06",
+     "kind": "denial",
+     "relation": "readthrough",
+     "title": "NRC denies Oklo's first Aurora licence application",
+     "r0_x": -4.73,
+     "r5_x": -4.93,
+     "r20_x": -9.46,
+     "r20_b": -3.21
+    },
+    {
+     "date": "2026-11-13",
+     "kind": "delay",
+     "relation": "readthrough",
+     "title": "NRC pushes its Project IKE (Orano enrichment) review from April 30 to June 20, 2027",
+     "r0_x": 0.23,
+     "r5_x": -12.98,
+     "r20_x": null,
+     "r20_b": null
+    }
+   ]
+  },
+  "NEE": {
+   "pairs": 4,
+   "pre20_x": {
+    "n": 4,
+    "mean": -4.36,
+    "median": -5.85,
+    "up_share": 0.25
+   },
+   "r0_x": {
+    "n": 4,
+    "mean": -1.42,
+    "median": -1.58,
+    "up_share": 0.0
+   },
+   "r5_x": {
+    "n": 4,
+    "mean": -4.09,
+    "median": -4.67,
+    "up_share": 0.25
+   },
+   "r20_x": {
+    "n": 4,
+    "mean": -1.42,
+    "median": 0.05,
+    "up_share": 0.5
+   },
+   "r0_b": {
+    "n": 4,
+    "mean": -1.47,
+    "median": -1.03,
+    "up_share": 0.5
+   },
+   "r20_b": {
+    "n": 4,
+    "mean": -4.16,
+    "median": -2.76,
+    "up_share": 0.5
+   },
+   "events": [
+    {
+     "date": "2026-06-08",
+     "kind": "approval",
+     "relation": "readthrough",
+     "title": "NRC draft environmental assessment finds no significant impact from the Crane restart",
+     "r0_x": -2.36,
+     "r5_x": 0.4,
+     "r20_x": 3.25,
+     "r20_b": 11.0
+    },
+    {
+     "date": "2026-07-30",
+     "kind": "approval",
+     "relation": "direct",
+     "title": "NRC draft environmental assessment for the Duane Arnold restart",
+     "r0_x": -2.28,
+     "r5_x": -7.41,
+     "r20_x": -9.04,
+     "r20_b": -16.51
+    },
+    {
+     "date": "2026-09-18",
+     "kind": "approval",
+     "relation": "readthrough",
+     "title": "NRC final environmental assessment and FONSI for the Crane restart",
+     "r0_x": -0.88,
+     "r5_x": -6.72,
+     "r20_x": -1.04,
+     "r20_b": 13.48
+    },
+    {
+     "date": "2025-12-17",
+     "kind": "delay",
+     "relation": "readthrough",
+     "title": "Palisades restart pushed back to early 2026",
+     "r0_x": -0.17,
+     "r5_x": -2.63,
+     "r20_x": 1.14,
+     "r20_b": -24.62
+    }
+   ]
+  },
+  "NNE": {
+   "pairs": 6,
+   "pre20_x": {
+    "n": 6,
+    "mean": -2.25,
+    "median": -5.81,
+    "up_share": 0.17
+   },
+   "r0_x": {
+    "n": 6,
+    "mean": -0.19,
+    "median": -2.5,
+    "up_share": 0.33
+   },
+   "r5_x": {
+    "n": 6,
+    "mean": -1.07,
+    "median": -3.1,
+    "up_share": 0.33
+   },
+   "r20_x": {
+    "n": 5,
+    "mean": -13.76,
+    "median": -18.25,
+    "up_share": 0.2
+   },
+   "r0_b": {
+    "n": 6,
+    "mean": -0.03,
+    "median": 0.09,
+    "up_share": 0.5
+   },
+   "r20_b": {
+    "n": 5,
+    "mean": -8.38,
+    "median": -9.94,
+    "up_share": 0.2
+   },
+   "events": [
+    {
+     "date": "2025-05-29",
+     "kind": "approval",
+     "relation": "readthrough",
+     "title": "NRC approves NuScale US460 standard design",
+     "r0_x": -2.9,
+     "r5_x": -9.21,
+     "r20_x": 6.77,
+     "r20_b": -3.19
+    },
+    {
+     "date": "2026-03-04",
+     "kind": "approval",
+     "relation": "readthrough",
+     "title": "NRC votes to issue TerraPower's Kemmerer construction permit",
+     "r0_x": 0.6,
+     "r5_x": -4.9,
+     "r20_x": -18.25,
+     "r20_b": -12.15
+    },
+    {
+     "date": "2026-05-18",
+     "kind": "approval",
+     "relation": "direct",
+     "title": "NRC dockets the KRONOS MMR construction permit application",
+     "r0_x": -3.02,
+     "r5_x": 18.76,
+     "r20_x": -2.16,
+     "r20_b": 1.07
+    },
+    {
+     "date": "2026-06-16",
+     "kind": "approval",
+     "relation": "direct",
+     "title": "NRC issues the KRONOS review schedule (final safety evaluation Sep 2027)",
+     "r0_x": -3.67,
+     "r5_x": -1.3,
+     "r20_x": -32.58,
+     "r20_b": -17.7
+    },
+    {
+     "date": "2026-09-29",
+     "kind": "approval",
+     "relation": "readthrough",
+     "title": "NRC issues TVA's Clinch River BWRX-300 construction permit, 4 months ahead of schedule",
+     "r0_x": -2.11,
+     "r5_x": 2.48,
+     "r20_x": -22.56,
+     "r20_b": -9.94
+    },
+    {
+     "date": "2026-11-09",
+     "kind": "approval",
+     "relation": "readthrough",
+     "title": "NRC issues the Long Mott construction permit (X-energy Xe-100s); safety review one month early",
+     "r0_x": 9.96,
+     "r5_x": -12.25,
+     "r20_x": null,
+     "r20_b": null
+    }
+   ]
+  },
+  "NXE": {
+   "pairs": 2,
+   "pre20_x": {
+    "n": 2,
+    "mean": 0.76,
+    "median": 0.76,
+    "up_share": 0.5
+   },
+   "r0_x": {
+    "n": 2,
+    "mean": 0.21,
+    "median": 0.21,
+    "up_share": 0.5
+   },
+   "r5_x": {
+    "n": 2,
+    "mean": 2.71,
+    "median": 2.71,
+    "up_share": 1.0
+   },
+   "r20_x": {
+    "n": 2,
+    "mean": -2.88,
+    "median": -2.88,
+    "up_share": 0.0
+   },
+   "r0_b": {
+    "n": 2,
+    "mean": 0.59,
+    "median": 0.59,
+    "up_share": 1.0
+   },
+   "r20_b": {
+    "n": 2,
+    "mean": 0.67,
+    "median": 0.67,
+    "up_share": 0.5
+   },
+   "events": [
+    {
+     "date": "2026-02-19",
+     "kind": "approval",
+     "relation": "readthrough",
+     "title": "CNSC licenses Denison's Phoenix mine (decision Feb 18, announced Feb 19; 69 days after the hearing)",
+     "r0_x": 2.76,
+     "r5_x": 2.7,
+     "r20_x": -4.09,
+     "r20_b": -0.03
+    },
+    {
+     "date": "2026-03-05",
+     "kind": "approval",
+     "relation": "direct",
+     "title": "CNSC licenses NexGen's Rook I mine (14 business days after the hearing)",
+     "r0_x": -2.34,
+     "r5_x": 2.72,
+     "r20_x": -1.66,
+     "r20_b": 1.38
+    }
+   ]
+  },
+  "OKLO": {
+   "pairs": 4,
+   "pre20_x": {
+    "n": 4,
+    "mean": 18.63,
+    "median": -9.46,
+    "up_share": 0.25
+   },
+   "r0_x": {
+    "n": 4,
+    "mean": 2.55,
+    "median": 1.59,
+    "up_share": 0.75
+   },
+   "r5_x": {
+    "n": 4,
+    "mean": -6.28,
+    "median": -7.27,
+    "up_share": 0.25
+   },
+   "r20_x": {
+    "n": 3,
+    "mean": -16.43,
+    "median": -22.42,
+    "up_share": 0.33
+   },
+   "r0_b": {
+    "n": 4,
+    "mean": 1.66,
+    "median": 0.99,
+    "up_share": 0.5
+   },
+   "r20_b": {
+    "n": 3,
+    "mean": -13.51,
+    "median": -14.45,
+    "up_share": 0.0
+   },
+   "events": [
+    {
+     "date": "2025-05-29",
+     "kind": "approval",
+     "relation": "readthrough",
+     "title": "NRC approves NuScale US460 standard design",
+     "r0_x": -4.58,
+     "r5_x": -11.41,
+     "r20_x": 0.19,
+     "r20_b": -9.77
+    },
+    {
+     "date": "2026-03-04",
+     "kind": "approval",
+     "relation": "readthrough",
+     "title": "NRC votes to issue TerraPower's Kemmerer construction permit",
+     "r0_x": 3.01,
+     "r5_x": -3.12,
+     "r20_x": -22.42,
+     "r20_b": -16.32
+    },
+    {
+     "date": "2026-09-29",
+     "kind": "approval",
+     "relation": "readthrough",
+     "title": "NRC issues TVA's Clinch River BWRX-300 construction permit, 4 months ahead of schedule",
+     "r0_x": 0.18,
+     "r5_x": 1.93,
+     "r20_x": -27.07,
+     "r20_b": -14.45
+    },
+    {
+     "date": "2026-11-09",
+     "kind": "approval",
+     "relation": "readthrough",
+     "title": "NRC issues the Long Mott construction permit (X-energy Xe-100s); safety review one month early",
+     "r0_x": 11.6,
+     "r5_x": -12.5,
+     "r20_x": null,
+     "r20_b": null
+    }
+   ]
+  },
+  "SMR": {
+   "pairs": 5,
+   "pre20_x": {
+    "n": 5,
+    "mean": 9.58,
+    "median": -14.37,
+    "up_share": 0.4
+   },
+   "r0_x": {
+    "n": 5,
+    "mean": -0.75,
+    "median": -0.63,
+    "up_share": 0.4
+   },
+   "r5_x": {
+    "n": 5,
+    "mean": -5.22,
+    "median": -1.35,
+    "up_share": 0.4
+   },
+   "r20_x": {
+    "n": 4,
+    "mean": -8.61,
+    "median": -9.39,
+    "up_share": 0.25
+   },
+   "r0_b": {
+    "n": 5,
+    "mean": -1.6,
+    "median": -1.59,
+    "up_share": 0.2
+   },
+   "r20_b": {
+    "n": 4,
+    "mean": -7.1,
+    "median": -7.71,
+    "up_share": 0.25
+   },
+   "events": [
+    {
+     "date": "2023-01-19",
+     "kind": "approval",
+     "relation": "direct",
+     "title": "NuScale 50 MWe design certification final rule published",
+     "r0_x": 1.02,
+     "r5_x": -1.35,
+     "r20_x": -4.96,
+     "r20_b": -7.69
+    },
+    {
+     "date": "2025-05-29",
+     "kind": "approval",
+     "relation": "direct",
+     "title": "NRC approves NuScale US460 standard design",
+     "r0_x": -7.15,
+     "r5_x": -6.36,
+     "r20_x": 11.61,
+     "r20_b": 1.66
+    },
+    {
+     "date": "2026-03-04",
+     "kind": "approval",
+     "relation": "readthrough",
+     "title": "NRC votes to issue TerraPower's Kemmerer construction permit",
+     "r0_x": -0.63,
+     "r5_x": 0.01,
+     "r20_x": -13.82,
+     "r20_b": -7.72
+    },
+    {
+     "date": "2026-09-29",
+     "kind": "approval",
+     "relation": "readthrough",
+     "title": "NRC issues TVA's Clinch River BWRX-300 construction permit, 4 months ahead of schedule",
+     "r0_x": -1.71,
+     "r5_x": 1.4,
+     "r20_x": -27.26,
+     "r20_b": -14.64
+    },
+    {
+     "date": "2026-11-09",
+     "kind": "approval",
+     "relation": "readthrough",
+     "title": "NRC issues the Long Mott construction permit (X-energy Xe-100s); safety review one month early",
+     "r0_x": 4.72,
+     "r5_x": -19.81,
+     "r20_x": null,
+     "r20_b": null
+    }
+   ]
+  },
+  "UUUU": {
+   "pairs": 1,
+   "pre20_x": {
+    "n": 1,
+    "mean": 82.84,
+    "median": 82.84,
+    "up_share": 1.0
+   },
+   "r0_x": {
+    "n": 1,
+    "mean": -10.05,
+    "median": -10.05,
+    "up_share": 0.0
+   },
+   "r5_x": {
+    "n": 1,
+    "mean": -18.9,
+    "median": -18.9,
+    "up_share": 0.0
+   },
+   "r20_x": {
+    "n": 1,
+    "mean": -13.15,
+    "median": -13.15,
+    "up_share": 0.0
+   },
+   "r0_b": {
+    "n": 1,
+    "mean": -5.89,
+    "median": -5.89,
+    "up_share": 0.0
+   },
+   "r20_b": {
+    "n": 1,
+    "mean": -5.5,
+    "median": -5.5,
+    "up_share": 0.0
+   },
+   "events": [
+    {
+     "date": "2026-01-29",
+     "kind": "delay",
+     "relation": "direct",
+     "title": "La Jara Mesa permit dates extended a full year (record of decision Nov 2027 to Nov 2028)",
+     "r0_x": -10.05,
+     "r5_x": -18.9,
+     "r20_x": -13.15,
+     "r20_b": -5.5
+    }
+   ]
+  }
+ },
+ "rows": [
+  {
+   "date": "2023-01-19",
+   "kind": "approval",
+   "timing": "unknown",
+   "relation": "direct",
+   "ticker": "SMR",
+   "title": "NuScale 50 MWe design certification final rule published",
+   "weak_link": false,
+   "source": null,
+   "day": "2023-01-19",
+   "pre20": 6.69,
+   "r0": 0.29,
+   "pre20_x": 4.55,
+   "r0_x": 1.02,
+   "pre20_b": 2.74,
+   "r0_b": 0.35,
+   "r5": 2.79,
+   "r5_x": -1.35,
+   "r5_b": -3.37,
+   "r20": 0.1,
+   "r20_x": -4.96,
+   "r20_b": -7.69
+  },
+  {
+   "date": "2025-05-29",
+   "kind": "approval",
+   "timing": "unknown",
+   "relation": "direct",
+   "ticker": "SMR",
+   "title": "NRC approves NuScale US460 standard design",
+   "weak_link": false,
+   "source": "https://www.nrc.gov/facilities-safety/new-reactors/advanced-reactors/highlights/index?page=1",
+   "day": "2025-05-29",
+   "pre20": 109.41,
+   "r0": -6.76,
+   "pre20_x": 103.39,
+   "r0_x": -7.15,
+   "pre20_b": 67.53,
+   "r0_b": -3.69,
+   "r5": -5.85,
+   "r5_x": -6.36,
+   "r5_b": -6.31,
+   "r20": 15.83,
+   "r20_x": 11.61,
+   "r20_b": 1.66
+  },
+  {
+   "date": "2025-05-29",
+   "kind": "approval",
+   "timing": "unknown",
+   "relation": "readthrough",
+   "ticker": "OKLO",
+   "title": "NRC approves NuScale US460 standard design",
+   "weak_link": false,
+   "source": "https://www.nrc.gov/facilities-safety/new-reactors/advanced-reactors/highlights/index?page=1",
+   "day": "2025-05-29",
+   "pre20": 126.02,
+   "r0": -4.18,
+   "pre20_x": 120.0,
+   "r0_x": -4.58,
+   "pre20_b": 84.14,
+   "r0_b": -1.12,
+   "r5": -10.9,
+   "r5_x": -11.41,
+   "r5_b": -11.36,
+   "r20": 4.4,
+   "r20_x": 0.19,
+   "r20_b": -9.77
+  },
+  {
+   "date": "2025-05-29",
+   "kind": "approval",
+   "timing": "unknown",
+   "relation": "readthrough",
+   "ticker": "NNE",
+   "title": "NRC approves NuScale US460 standard design",
+   "weak_link": false,
+   "source": "https://www.nrc.gov/facilities-safety/new-reactors/advanced-reactors/highlights/index?page=1",
+   "day": "2025-05-29",
+   "pre20": 37.26,
+   "r0": -2.5,
+   "pre20_x": 31.23,
+   "r0_x": -2.9,
+   "pre20_b": -4.62,
+   "r0_b": 0.56,
+   "r5": -8.7,
+   "r5_x": -9.21,
+   "r5_b": -9.16,
+   "r20": 10.98,
+   "r20_x": 6.77,
+   "r20_b": -3.19
+  },
+  {
+   "date": "2025-06-26",
+   "kind": "approval",
+   "timing": "unknown",
+   "relation": "direct",
+   "ticker": "LEU",
+   "title": "NRC amendment 29 approves Piketon HALEU phase III operations",
+   "weak_link": false,
+   "source": null,
+   "day": "2025-06-26",
+   "pre20": 41.7,
+   "r0": -3.43,
+   "pre20_x": 39.0,
+   "r0_x": -4.22,
+   "pre20_b": 31.31,
+   "r0_b": -4.94,
+   "r5": 0.39,
+   "r5_x": -1.81,
+   "r5_b": 1.24,
+   "r20": 37.75,
+   "r20_x": 33.62,
+   "r20_b": 16.27
+  },
+  {
+   "date": "2026-01-05",
+   "kind": "approval",
+   "timing": "unknown",
+   "relation": "direct",
+   "ticker": "LEU",
+   "title": "DOE awards $2.7B enrichment task orders ($900M to Centrus; $28M to GLE)",
+   "weak_link": false,
+   "source": "https://www.ans.org/news/2026-01-06/article-7652/doe-awards-27b-for-haleu-and-leu-enrichment/",
+   "day": "2026-01-05",
+   "pre20": 1.64,
+   "r0": 10.24,
+   "pre20_x": 1.75,
+   "r0_x": 9.58,
+   "pre20_b": 1.49,
+   "r0_b": 3.82,
+   "r5": 2.95,
+   "r5_x": 1.86,
+   "r5_b": -1.39,
+   "r20": -6.64,
+   "r20_x": -6.9,
+   "r20_b": -13.63
+  },
+  {
+   "date": "2026-01-05",
+   "kind": "approval",
+   "timing": "unknown",
+   "relation": "readthrough",
+   "ticker": "CCJ",
+   "title": "DOE awards $2.7B enrichment task orders ($900M to Centrus; $28M to GLE)",
+   "weak_link": false,
+   "source": "https://www.ans.org/news/2026-01-06/article-7652/doe-awards-27b-for-haleu-and-leu-enrichment/",
+   "day": "2026-01-05",
+   "pre20": 10.18,
+   "r0": 1.63,
+   "pre20_x": 10.29,
+   "r0_x": 0.97,
+   "pre20_b": 10.04,
+   "r0_b": -4.79,
+   "r5": 9.6,
+   "r5_x": 8.52,
+   "r5_b": 5.27,
+   "r20": 25.94,
+   "r20_x": 25.67,
+   "r20_b": 18.94
+  },
+  {
+   "date": "2026-02-19",
+   "kind": "approval",
+   "timing": "on_time",
+   "relation": "direct",
+   "ticker": "DNN",
+   "title": "CNSC licenses Denison's Phoenix mine (decision Feb 18, announced Feb 19; 69 days after the hearing)",
+   "weak_link": false,
+   "source": "https://www.canada.ca/en/nuclear-safety-commission/news/2026/02/commission-issues-a-licence-to-denison-mines-corp-authorizing-site-preparation-and-construction-of-its-wheeler-river-project.html",
+   "day": "2026-02-19",
+   "pre20": 6.23,
+   "r0": 4.34,
+   "pre20_x": 4.95,
+   "r0_x": 4.6,
+   "pre20_b": 13.72,
+   "r0_b": 2.34,
+   "r5": 4.16,
+   "r5_x": 3.45,
+   "r5_b": 1.76,
+   "r20": -13.94,
+   "r20_x": -10.33,
+   "r20_b": -6.26
+  },
+  {
+   "date": "2026-02-19",
+   "kind": "approval",
+   "timing": "on_time",
+   "relation": "readthrough",
+   "ticker": "NXE",
+   "title": "CNSC licenses Denison's Phoenix mine (decision Feb 18, announced Feb 19; 69 days after the hearing)",
+   "weak_link": false,
+   "source": "https://www.canada.ca/en/nuclear-safety-commission/news/2026/02/commission-issues-a-licence-to-denison-mines-corp-authorizing-site-preparation-and-construction-of-its-wheeler-river-project.html",
+   "day": "2026-02-19",
+   "pre20": 0.33,
+   "r0": 2.49,
+   "pre20_x": -0.95,
+   "r0_x": 2.76,
+   "pre20_b": 7.82,
+   "r0_b": 0.5,
+   "r5": 3.4,
+   "r5_x": 2.7,
+   "r5_b": 1.01,
+   "r20": -7.7,
+   "r20_x": -4.09,
+   "r20_b": -0.03
+  },
+  {
+   "date": "2026-03-04",
+   "kind": "approval",
+   "timing": "early",
+   "relation": "readthrough",
+   "ticker": "GEV",
+   "title": "NRC votes to issue TerraPower's Kemmerer construction permit",
+   "weak_link": false,
+   "source": "https://www.nrc.gov/sites/default/files/cdn/doc-collection-news/2026/26-028.pdf",
+   "day": "2026-03-04",
+   "pre20": 11.53,
+   "r0": -0.09,
+   "pre20_x": 13.7,
+   "r0_x": -0.79,
+   "pre20_b": 13.61,
+   "r0_b": -1.75,
+   "r5": 0.76,
+   "r5_x": 2.04,
+   "r5_b": 4.08,
+   "r20": 6.36,
+   "r20_x": 10.72,
+   "r20_b": 16.82
+  },
+  {
+   "date": "2026-03-04",
+   "kind": "approval",
+   "timing": "early",
+   "relation": "readthrough",
+   "ticker": "LEU",
+   "title": "NRC votes to issue TerraPower's Kemmerer construction permit",
+   "weak_link": false,
+   "source": "https://www.nrc.gov/sites/default/files/cdn/doc-collection-news/2026/26-028.pdf",
+   "day": "2026-03-04",
+   "pre20": -26.14,
+   "r0": 2.9,
+   "pre20_x": -23.98,
+   "r0_x": 2.2,
+   "pre20_b": -24.07,
+   "r0_b": 1.24,
+   "r5": -1.34,
+   "r5_x": -0.06,
+   "r5_b": 1.97,
+   "r20": -9.81,
+   "r20_x": -5.45,
+   "r20_b": 0.65
+  },
+  {
+   "date": "2026-03-04",
+   "kind": "approval",
+   "timing": "early",
+   "relation": "readthrough",
+   "ticker": "OKLO",
+   "title": "NRC votes to issue TerraPower's Kemmerer construction permit",
+   "weak_link": false,
+   "source": "https://www.nrc.gov/sites/default/files/cdn/doc-collection-news/2026/26-028.pdf",
+   "day": "2026-03-04",
+   "pre20": -14.02,
+   "r0": 3.71,
+   "pre20_x": -11.85,
+   "r0_x": 3.01,
+   "pre20_b": -11.94,
+   "r0_b": 2.05,
+   "r5": -4.4,
+   "r5_x": -3.12,
+   "r5_b": -1.08,
+   "r20": -26.78,
+   "r20_x": -22.42,
+   "r20_b": -16.32
+  },
+  {
+   "date": "2026-03-04",
+   "kind": "approval",
+   "timing": "early",
+   "relation": "readthrough",
+   "ticker": "SMR",
+   "title": "NRC votes to issue TerraPower's Kemmerer construction permit",
+   "weak_link": false,
+   "source": "https://www.nrc.gov/sites/default/files/cdn/doc-collection-news/2026/26-028.pdf",
+   "day": "2026-03-04",
+   "pre20": -23.97,
+   "r0": 0.08,
+   "pre20_x": -21.8,
+   "r0_x": -0.63,
+   "pre20_b": -21.89,
+   "r0_b": -1.59,
+   "r5": -1.28,
+   "r5_x": 0.01,
+   "r5_b": 2.04,
+   "r20": -18.18,
+   "r20_x": -13.82,
+   "r20_b": -7.72
+  },
+  {
+   "date": "2026-03-04",
+   "kind": "approval",
+   "timing": "early",
+   "relation": "readthrough",
+   "ticker": "NNE",
+   "title": "NRC votes to issue TerraPower's Kemmerer construction permit",
+   "weak_link": false,
+   "source": "https://www.nrc.gov/sites/default/files/cdn/doc-collection-news/2026/26-028.pdf",
+   "day": "2026-03-04",
+   "pre20": -6.1,
+   "r0": 1.31,
+   "pre20_x": -3.93,
+   "r0_x": 0.6,
+   "pre20_b": -4.02,
+   "r0_b": -0.36,
+   "r5": -6.18,
+   "r5_x": -4.9,
+   "r5_b": -2.87,
+   "r20": -22.61,
+   "r20_x": -18.25,
+   "r20_b": -12.15
+  },
+  {
+   "date": "2026-03-05",
+   "kind": "approval",
+   "timing": "on_time",
+   "relation": "direct",
+   "ticker": "NXE",
+   "title": "CNSC licenses NexGen's Rook I mine (14 business days after the hearing)",
+   "weak_link": false,
+   "source": "https://www.canada.ca/en/nuclear-safety-commission/news/2026/03/commission-issues-a-licence-to-nexgen-energy-ltd-authorizing-site-preparation-and-construction-of-its-rook-i-project.html",
+   "day": "2026-03-05",
+   "pre20": 1.83,
+   "r0": -2.9,
+   "pre20_x": 2.47,
+   "r0_x": -2.34,
+   "pre20_b": 7.65,
+   "r0_b": 0.69,
+   "r5": 0.48,
+   "r5_x": 2.72,
+   "r5_b": 1.03,
+   "r20": -5.4,
+   "r20_x": -1.66,
+   "r20_b": 1.38
+  },
+  {
+   "date": "2026-03-05",
+   "kind": "approval",
+   "timing": "on_time",
+   "relation": "readthrough",
+   "ticker": "DNN",
+   "title": "CNSC licenses NexGen's Rook I mine (14 business days after the hearing)",
+   "weak_link": false,
+   "source": "https://www.canada.ca/en/nuclear-safety-commission/news/2026/03/commission-issues-a-licence-to-nexgen-energy-ltd-authorizing-site-preparation-and-construction-of-its-rook-i-project.html",
+   "day": "2026-03-05",
+   "pre20": 0.49,
+   "r0": -5.83,
+   "pre20_x": 1.13,
+   "r0_x": -5.27,
+   "pre20_b": 6.31,
+   "r0_b": -2.24,
+   "r5": 3.35,
+   "r5_x": 5.59,
+   "r5_b": 3.9,
+   "r20": -5.67,
+   "r20_x": -1.93,
+   "r20_b": 1.11
+  },
+  {
+   "date": "2026-05-18",
+   "kind": "approval",
+   "timing": "unknown",
+   "relation": "direct",
+   "ticker": "NNE",
+   "title": "NRC dockets the KRONOS MMR construction permit application",
+   "weak_link": false,
+   "source": "https://www.nrc.gov/facilities-safety/new-reactors/advanced-reactors/who-were-working-with/advanced-reactor-application-projects/university-of-illinois-urbana-champaign-kronos-micro-modular-reactor-kronos-mmr",
+   "day": "2026-05-18",
+   "pre20": -3.6,
+   "r0": -3.09,
+   "pre20_x": -7.69,
+   "r0_x": -3.02,
+   "pre20_b": 3.72,
+   "r0_b": 0.53,
+   "r5": 20.37,
+   "r5_x": 18.76,
+   "r5_b": 12.69,
+   "r20": -0.58,
+   "r20_x": -2.16,
+   "r20_b": 1.07
+  },
+  {
+   "date": "2026-06-08",
+   "kind": "approval",
+   "timing": "unknown",
+   "relation": "direct",
+   "ticker": "CEG",
+   "title": "NRC draft environmental assessment finds no significant impact from the Crane restart",
+   "weak_link": false,
+   "source": "https://www.nrc.gov/sites/default/files/cdn/doc-collection-news/2026/26-061.pdf",
+   "day": "2026-06-08",
+   "pre20": -18.13,
+   "r0": -1.63,
+   "pre20_x": -18.95,
+   "r0_x": -1.86,
+   "pre20_b": -1.66,
+   "r0_b": -3.1,
+   "r5": 4.66,
+   "r5_x": 2.55,
+   "r5_b": 1.57,
+   "r20": -2.45,
+   "r20_x": -3.29,
+   "r20_b": 4.46
+  },
+  {
+   "date": "2026-06-08",
+   "kind": "approval",
+   "timing": "unknown",
+   "relation": "readthrough",
+   "ticker": "NEE",
+   "title": "NRC draft environmental assessment finds no significant impact from the Crane restart",
+   "weak_link": false,
+   "source": "https://www.nrc.gov/sites/default/files/cdn/doc-collection-news/2026/26-061.pdf",
+   "day": "2026-06-08",
+   "pre20": -8.02,
+   "r0": -2.13,
+   "pre20_x": -8.83,
+   "r0_x": -2.36,
+   "pre20_b": 8.46,
+   "r0_b": -3.6,
+   "r5": 2.51,
+   "r5_x": 0.4,
+   "r5_b": -0.58,
+   "r20": 4.08,
+   "r20_x": 3.25,
+   "r20_b": 11.0
+  },
+  {
+   "date": "2026-06-16",
+   "kind": "approval",
+   "timing": "unknown",
+   "relation": "direct",
+   "ticker": "NNE",
+   "title": "NRC issues the KRONOS review schedule (final safety evaluation Sep 2027)",
+   "weak_link": false,
+   "source": "https://www.nrc.gov/facilities-safety/new-reactors/advanced-reactors/who-were-working-with/advanced-reactor-application-projects/university-of-illinois-urbana-champaign-kronos-micro-modular-reactor-kronos-mmr",
+   "day": "2026-06-16",
+   "pre20": 0.64,
+   "r0": -4.27,
+   "pre20_x": -1.48,
+   "r0_x": -3.67,
+   "pre20_b": 4.35,
+   "r0_b": -2.71,
+   "r5": -3.58,
+   "r5_x": -1.3,
+   "r5_b": -3.56,
+   "r20": -32.53,
+   "r20_x": -32.58,
+   "r20_b": -17.7
+  },
+  {
+   "date": "2026-07-30",
+   "kind": "approval",
+   "timing": "unknown",
+   "relation": "direct",
+   "ticker": "NEE",
+   "title": "NRC draft environmental assessment for the Duane Arnold restart",
+   "weak_link": false,
+   "source": "https://www.nrc.gov/facilities-safety/facility-finder/reactors/duan",
+   "day": "2026-07-30",
+   "pre20": 0.79,
+   "r0": -0.6,
+   "pre20_x": 3.1,
+   "r0_x": -2.28,
+   "pre20_b": 16.59,
+   "r0_b": -8.08,
+   "r5": -3.79,
+   "r5_x": -7.41,
+   "r5_b": -8.0,
+   "r20": -5.07,
+   "r20_x": -9.04,
+   "r20_b": -16.51
+  },
+  {
+   "date": "2026-07-30",
+   "kind": "approval",
+   "timing": "unknown",
+   "relation": "readthrough",
+   "ticker": "CEG",
+   "title": "NRC draft environmental assessment for the Duane Arnold restart",
+   "weak_link": false,
+   "source": "https://www.nrc.gov/facilities-safety/facility-finder/reactors/duan",
+   "day": "2026-07-30",
+   "pre20": 3.86,
+   "r0": 2.17,
+   "pre20_x": 6.18,
+   "r0_x": 0.5,
+   "pre20_b": 19.66,
+   "r0_b": -5.3,
+   "r5": -0.93,
+   "r5_x": -4.56,
+   "r5_b": -5.15,
+   "r20": 7.15,
+   "r20_x": 3.19,
+   "r20_b": -4.29
+  },
+  {
+   "date": "2026-09-18",
+   "kind": "approval",
+   "timing": "on_time",
+   "relation": "direct",
+   "ticker": "CEG",
+   "title": "NRC final environmental assessment and FONSI for the Crane restart",
+   "weak_link": false,
+   "source": "https://public-inspection.federalregister.gov/2026-19603.pdf",
+   "day": "2026-09-18",
+   "pre20": -4.15,
+   "r0": -3.08,
+   "pre20_x": -3.31,
+   "r0_x": -2.96,
+   "pre20_b": 4.55,
+   "r0_b": -0.55,
+   "r5": 3.36,
+   "r5_x": 2.09,
+   "r5_b": 4.3,
+   "r20": 6.54,
+   "r20_x": 6.34,
+   "r20_b": 20.86
+  },
+  {
+   "date": "2026-09-18",
+   "kind": "approval",
+   "timing": "on_time",
+   "relation": "readthrough",
+   "ticker": "NEE",
+   "title": "NRC final environmental assessment and FONSI for the Crane restart",
+   "weak_link": false,
+   "source": "https://public-inspection.federalregister.gov/2026-19603.pdf",
+   "day": "2026-09-18",
+   "pre20": -5.39,
+   "r0": -1.0,
+   "pre20_x": -4.55,
+   "r0_x": -0.88,
+   "pre20_b": 3.31,
+   "r0_b": 1.54,
+   "r5": -5.46,
+   "r5_x": -6.72,
+   "r5_b": -4.51,
+   "r20": -0.83,
+   "r20_x": -1.04,
+   "r20_b": 13.48
+  },
+  {
+   "date": "2026-09-29",
+   "kind": "approval",
+   "timing": "early",
+   "relation": "direct",
+   "ticker": "GEV",
+   "title": "NRC issues TVA's Clinch River BWRX-300 construction permit, 4 months ahead of schedule",
+   "weak_link": false,
+   "source": "https://www.nrc.gov/about-nrc/news-releases/2026/26-079",
+   "day": "2026-09-29",
+   "pre20": 4.15,
+   "r0": 1.34,
+   "pre20_x": 4.64,
+   "r0_x": 1.52,
+   "pre20_b": 16.38,
+   "r0_b": 1.28,
+   "r5": 6.93,
+   "r5_x": 4.98,
+   "r5_b": 1.05,
+   "r20": -7.0,
+   "r20_x": -7.72,
+   "r20_b": 4.9
+  },
+  {
+   "date": "2026-09-29",
+   "kind": "approval",
+   "timing": "early",
+   "relation": "readthrough",
+   "ticker": "OKLO",
+   "title": "NRC issues TVA's Clinch River BWRX-300 construction permit, 4 months ahead of schedule",
+   "weak_link": false,
+   "source": "https://www.nrc.gov/about-nrc/news-releases/2026/26-079",
+   "day": "2026-09-29",
+   "pre20": -7.55,
+   "r0": 0.0,
+   "pre20_x": -7.06,
+   "r0_x": 0.18,
+   "pre20_b": 4.68,
+   "r0_b": -0.06,
+   "r5": 3.88,
+   "r5_x": 1.93,
+   "r5_b": -2.01,
+   "r20": -26.35,
+   "r20_x": -27.07,
+   "r20_b": -14.45
+  },
+  {
+   "date": "2026-09-29",
+   "kind": "approval",
+   "timing": "early",
+   "relation": "readthrough",
+   "ticker": "SMR",
+   "title": "NRC issues TVA's Clinch River BWRX-300 construction permit, 4 months ahead of schedule",
+   "weak_link": false,
+   "source": "https://www.nrc.gov/about-nrc/news-releases/2026/26-079",
+   "day": "2026-09-29",
+   "pre20": -14.85,
+   "r0": -1.9,
+   "pre20_x": -14.37,
+   "r0_x": -1.71,
+   "pre20_b": -2.63,
+   "r0_b": -1.96,
+   "r5": 3.35,
+   "r5_x": 1.4,
+   "r5_b": -2.53,
+   "r20": -26.55,
+   "r20_x": -27.26,
+   "r20_b": -14.64
+  },
+  {
+   "date": "2026-09-29",
+   "kind": "approval",
+   "timing": "early",
+   "relation": "readthrough",
+   "ticker": "NNE",
+   "title": "NRC issues TVA's Clinch River BWRX-300 construction permit, 4 months ahead of schedule",
+   "weak_link": false,
+   "source": "https://www.nrc.gov/about-nrc/news-releases/2026/26-079",
+   "day": "2026-09-29",
+   "pre20": -10.07,
+   "r0": -2.29,
+   "pre20_x": -9.59,
+   "r0_x": -2.11,
+   "pre20_b": 2.16,
+   "r0_b": -2.35,
+   "r5": 4.43,
+   "r5_x": 2.48,
+   "r5_b": -1.45,
+   "r20": -21.85,
+   "r20_x": -22.56,
+   "r20_b": -9.94
+  },
+  {
+   "date": "2026-10-14",
+   "kind": "approval",
+   "timing": "unknown",
+   "relation": "direct",
+   "ticker": "CCJ",
+   "title": "NRC renews the AP1000 design certification (Westinghouse, 49% Cameco)",
+   "weak_link": false,
+   "source": null,
+   "day": "2026-10-14",
+   "pre20": -5.55,
+   "r0": -5.43,
+   "pre20_x": -8.27,
+   "r0_x": -4.35,
+   "pre20_b": 1.98,
+   "r0_b": 1.31,
+   "r5": 0.68,
+   "r5_x": 0.22,
+   "r5_b": 1.4,
+   "r20": -8.78,
+   "r20_x": -7.5,
+   "r20_b": -3.33
+  },
+  {
+   "date": "2026-10-14",
+   "kind": "approval",
+   "timing": "unknown",
+   "relation": "readthrough",
+   "ticker": "BWXT",
+   "title": "NRC renews the AP1000 design certification (Westinghouse, 49% Cameco)",
+   "weak_link": false,
+   "source": null,
+   "day": "2026-10-14",
+   "pre20": -5.34,
+   "r0": -3.18,
+   "pre20_x": -8.07,
+   "r0_x": -2.1,
+   "pre20_b": 2.18,
+   "r0_b": 3.55,
+   "r5": 0.5,
+   "r5_x": 0.04,
+   "r5_b": 1.22,
+   "r20": -6.52,
+   "r20_x": -5.24,
+   "r20_b": -1.07
+  },
+  {
+   "date": "2026-11-09",
+   "kind": "approval",
+   "timing": "early",
+   "relation": "readthrough",
+   "ticker": "LEU",
+   "title": "NRC issues the Long Mott construction permit (X-energy Xe-100s); safety review one month early",
+   "weak_link": false,
+   "source": "https://www.nrc.gov/sites/default/files/cdn/doc-collection-news/2026/26-083.pdf",
+   "day": "2026-11-09",
+   "pre20": -26.57,
+   "r0": 12.18,
+   "pre20_x": -21.01,
+   "r0_x": 9.81,
+   "pre20_b": -7.53,
+   "r0_b": 3.97,
+   "r5": -16.88,
+   "r5_x": -15.19,
+   "r5_b": -4.47
+  },
+  {
+   "date": "2026-11-09",
+   "kind": "approval",
+   "timing": "early",
+   "relation": "readthrough",
+   "ticker": "OKLO",
+   "title": "NRC issues the Long Mott construction permit (X-energy Xe-100s); safety review one month early",
+   "weak_link": false,
+   "source": "https://www.nrc.gov/sites/default/files/cdn/doc-collection-news/2026/26-083.pdf",
+   "day": "2026-11-09",
+   "pre20": -32.13,
+   "r0": 13.97,
+   "pre20_x": -26.57,
+   "r0_x": 11.6,
+   "pre20_b": -13.09,
+   "r0_b": 5.76,
+   "r5": -14.2,
+   "r5_x": -12.5,
+   "r5_b": -1.78
+  },
+  {
+   "date": "2026-11-09",
+   "kind": "approval",
+   "timing": "early",
+   "relation": "readthrough",
+   "ticker": "SMR",
+   "title": "NRC issues the Long Mott construction permit (X-energy Xe-100s); safety review one month early",
+   "weak_link": false,
+   "source": "https://www.nrc.gov/sites/default/files/cdn/doc-collection-news/2026/26-083.pdf",
+   "day": "2026-11-09",
+   "pre20": -29.44,
+   "r0": 7.09,
+   "pre20_x": -23.89,
+   "r0_x": 4.72,
+   "pre20_b": -10.4,
+   "r0_b": -1.12,
+   "r5": -21.51,
+   "r5_x": -19.81,
+   "r5_b": -9.09
+  },
+  {
+   "date": "2026-11-09",
+   "kind": "approval",
+   "timing": "early",
+   "relation": "readthrough",
+   "ticker": "NNE",
+   "title": "NRC issues the Long Mott construction permit (X-energy Xe-100s); safety review one month early",
+   "weak_link": false,
+   "source": "https://www.nrc.gov/sites/default/files/cdn/doc-collection-news/2026/26-083.pdf",
+   "day": "2026-11-09",
+   "pre20": -27.57,
+   "r0": 12.33,
+   "pre20_x": -22.02,
+   "r0_x": 9.96,
+   "pre20_b": -8.53,
+   "r0_b": 4.12,
+   "r5": -13.94,
+   "r5_x": -12.25,
+   "r5_b": -1.53
+  },
+  {
+   "date": "2025-12-17",
+   "kind": "delay",
+   "timing": "late",
+   "relation": "readthrough",
+   "ticker": "CEG",
+   "title": "Palisades restart pushed back to early 2026",
+   "weak_link": false,
+   "source": "https://www.michiganpublic.org/environment-climate-change/2025-12-17/palisades-nuclear-plant-restart-plans-pushed-back-to-early-2026",
+   "day": "2025-12-17",
+   "pre20": 7.96,
+   "r0": -6.74,
+   "pre20_x": 5.98,
+   "r0_x": -5.64,
+   "pre20_b": 7.33,
+   "r0_b": -1.21,
+   "r5": 6.74,
+   "r5_x": 3.91,
+   "r5_b": -1.44,
+   "r20": -9.75,
+   "r20_x": -12.77,
+   "r20_b": -38.54
+  },
+  {
+   "date": "2025-12-17",
+   "kind": "delay",
+   "timing": "late",
+   "relation": "readthrough",
+   "ticker": "NEE",
+   "title": "Palisades restart pushed back to early 2026",
+   "weak_link": false,
+   "source": "https://www.michiganpublic.org/environment-climate-change/2025-12-17/palisades-nuclear-plant-restart-plans-pushed-back-to-early-2026",
+   "day": "2025-12-17",
+   "pre20": -5.17,
+   "r0": -1.27,
+   "pre20_x": -7.15,
+   "r0_x": -0.17,
+   "pre20_b": -5.8,
+   "r0_b": 4.26,
+   "r5": 0.2,
+   "r5_x": -2.63,
+   "r5_b": -7.98,
+   "r20": 4.16,
+   "r20_x": 1.14,
+   "r20_b": -24.62
+  },
+  {
+   "date": "2026-01-29",
+   "kind": "delay",
+   "timing": "late",
+   "relation": "direct",
+   "ticker": "UUUU",
+   "title": "La Jara Mesa permit dates extended a full year (record of decision Nov 2027 to Nov 2028)",
+   "weak_link": false,
+   "source": "https://www.permits.performance.gov/sites/permits.dot.gov/files/2026-01/La%20Jara%20Mesa%20Executive%20Director%20Determination_1-29-2026.pdf",
+   "day": "2026-01-29",
+   "pre20": 83.94,
+   "r0": -10.25,
+   "pre20_x": 82.84,
+   "r0_x": -10.05,
+   "pre20_b": 52.37,
+   "r0_b": -5.89,
+   "r5": -21.26,
+   "r5_x": -18.9,
+   "r5_b": -5.84,
+   "r20": -14.31,
+   "r20_x": -13.15,
+   "r20_b": -5.5
+  },
+  {
+   "date": "2022-01-06",
+   "kind": "denial",
+   "timing": "unscheduled",
+   "relation": "readthrough",
+   "ticker": "LEU",
+   "title": "NRC denies Oklo's first Aurora licence application",
+   "weak_link": true,
+   "source": "https://www.ans.org/news/2025-09-29/article-7414/oklo-breaks-ground-at-inl-on-aurora-reactor/",
+   "day": "2022-01-06",
+   "pre20": -9.29,
+   "r0": -4.82,
+   "pre20_x": -9.32,
+   "r0_x": -4.73,
+   "pre20_b": -10.07,
+   "r0_b": -0.17,
+   "r5": -5.66,
+   "r5_x": -4.93,
+   "r5_b": -4.17,
+   "r20": -13.57,
+   "r20_x": -9.46,
+   "r20_b": -3.21
+  },
+  {
+   "date": "2022-11-18",
+   "kind": "denial",
+   "timing": "unscheduled",
+   "relation": "readthrough",
+   "ticker": "CEG",
+   "title": "DOE denies Holtec's credit application to keep Palisades open",
+   "weak_link": true,
+   "source": "https://lucian.uchicago.edu/blogs/atomicage/2022/11/22/nuclear-plant-along-lake-michigan-will-not-reopen-after-federal-application-denied-via-michigan-live",
+   "day": "2022-11-18",
+   "pre20": 6.49,
+   "r0": 3.61,
+   "pre20_x": -1.4,
+   "r0_x": 3.16,
+   "pre20_b": 1.11,
+   "r0_b": 3.08,
+   "r5": 1.62,
+   "r5_x": 1.65,
+   "r5_b": 3.61,
+   "r20": -5.97,
+   "r20_x": -1.93,
+   "r20_b": 1.62
+  },
+  {
+   "date": "2026-11-13",
+   "kind": "delay",
+   "timing": "late",
+   "relation": "readthrough",
+   "ticker": "LEU",
+   "title": "NRC pushes its Project IKE (Orano enrichment) review from April 30 to June 20, 2027",
+   "weak_link": false,
+   "source": "https://www.ans.org/news/article-8579/extension-for-rai-responses-delays-project-ike-review/",
+   "day": "2026-11-13",
+   "pre20": -18.18,
+   "r0": -0.13,
+   "pre20_x": -16.28,
+   "r0_x": 0.23,
+   "pre20_b": -6.71,
+   "r0_b": 1.1,
+   "r5": -21.54,
+   "r5_x": -12.98,
+   "r5_b": -4.31
+  },
+  {
+   "date": "2026-11-13",
+   "kind": "delay",
+   "timing": "late",
+   "relation": "readthrough",
+   "ticker": "CCJ",
+   "title": "NRC pushes its Project IKE (Orano enrichment) review from April 30 to June 20, 2027",
+   "weak_link": false,
+   "source": "https://www.ans.org/news/article-8579/extension-for-rai-responses-delays-project-ike-review/",
+   "day": "2026-11-13",
+   "pre20": -13.76,
+   "r0": -1.46,
+   "pre20_x": -11.86,
+   "r0_x": -1.1,
+   "pre20_b": -2.29,
+   "r0_b": -0.23,
+   "r5": -18.0,
+   "r5_x": -9.44,
+   "r5_b": -0.77
+  }
+ ],
+ "skipped": [
+  {
+   "date": "2026-11-10",
+   "title": "NexGen: Rook I shaft sinking now July 2027 (was Q1 2027)",
+   "why": "public date not confirmed yet"
+  }
+ ]
+}

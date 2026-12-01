@@ -23,6 +23,9 @@ os.environ["PYTHONPATH"] = os.pathsep.join(  # the bot's own Python jobs load si
     [os.path.dirname(os.path.abspath(__file__))] + [x for x in os.environ.get("PYTHONPATH", "").split(os.pathsep) if x])
 
 import jobguard  # no restart while data jobs run (Nov 30)
+import keycheck  # every key tested on a real request after each start (Dec 1)
+import sizing  # earned sizing: tiers from the graded record and the luck bar, hard caps (Dec 1)
+import jackpot  # thesis bets with a fixed maximum loss, paper only, fed by the licensing calendar (Dec 1)
 import gate, signals, feed, shadow, options_rec, inbox, research_lab, desk_memory, collector, reactors, archive, discovery, dossier, jobs, peers, world, uprice, congress, price_events, people, notes, plant, optspec, sput, catalysts, redteam, earnings, weekly, weather, shocks, licenses, deals, radarlog, watchdog, recent, judgment, afterhours, market, news, intel, account, learning, ops, memory, patient, broker as brk, dashboard, darwin, teambook, pattern_lab, social, radar, ratekeeper, vault, ledger, bigdata, egress, hunt, failures, conditions, bench, playbook, sector_map, nonnews, datagaps, evolution, holders13f, players, mechanics
 from agents import Desk, Budget, MOCK
 
@@ -185,6 +188,48 @@ class Exec:
         except Exception as e:
             ops.note_reject(self.st, CFG, notify, f"SPY parking sale: {e}")
 
+    def earned(self, t, notional, price, meta):
+        """Earned sizing (sizing.py): the setup's tier and the hard caps decide what this buy may use."""
+        today_ = market.now_et().date()
+        lp = {**(self.st.get("last_prices") or {}), **({t: price} if price else {})}
+        eq_ = account.equity(self.st["book"], lp)
+        setup = meta.get("setup")
+        want, sz = sizing.allow(self.st, setup, t, notional, eq_, lp, today_, CFG)
+        if not sz:
+            return notional, meta
+        meta = {**meta, "sizing": sz}
+        if sz["cuts"] and not self.st["flags"].get(f"sizecut:{setup}:{today_}"):  # once per setup a day (baskets buy 3-10 names)
+            self.st["flags"][f"sizecut:{setup}:{today_}"] = True
+            name = (sizing.SETUPS.get(setup) or {}).get("name", setup)
+            feed.post("risk", f"{t} {name}: the rule wanted ${notional:.0f}; it has earned ${want:.0f} "
+                      f"({'; '.join(sz['cuts'])}). Record: {sz['bets']} graded bets, t {sz['t']} vs its luck bar {sz['bar']}.",
+                      [t], kind="decision")
+        return want, meta
+
+    def keep_total(self, t, notional, price):
+        """Single stocks + the parked S&P fund stay within parking.max_total_pct overnight: sell fund shares first."""
+        pc = CFG.get("parking") or {}
+        pt = park_ticker(self.st)
+        if not pc.get("max_total_pct") or pt != pc.get("up_ticker", "SPY"):
+            return  # T-bills (below the S&P 200-day) are cash, not market risk
+        L = self.st["book"]["lots"].get(pt, {}).get("park", {})
+        px = spy_px(self.st, pt)
+        if not L.get("qty") or not px:
+            return
+        lp = {**(self.st.get("last_prices") or {}), **({t: price} if price else {}), pt: px}
+        eq_ = account.equity(self.st["book"], lp)
+        over = sizing.fund_excess(self.st, lp, eq_, notional, L["qty"] * px, CFG)
+        if over < 1:
+            return
+        qty = min(L["qty"], round(over * 1.01 / px, 6))
+        try:
+            log_order(self.st, self.br.market_sell(pt, qty, px, "pkx"),
+                      f"sold ${qty * px:.0f} of parked {pt}: stocks + the S&P fund stay within {pc['max_total_pct']}% overnight")
+            time.sleep(0 if self.br.name == "sim" else 2)
+            process_fills(self.st, self.br, self, market.now_et().date())
+        except Exception as e:
+            ops.note_reject(self.st, CFG, notify, f"parking trim {pt}: {e}")
+
     def buy_limit(self, t, qty, limit, tag, meta, note):
         self.ensure_cash(qty * limit)
         # same hard rule as market buys (2026-11-29 audit): never spend more than our own free cash. The paper broker
@@ -220,9 +265,14 @@ class Exec:
                           "This override gets scored against the plain rule.", [t], kind="decision")
             if notional < 5:
                 return None
+        if tag not in ("pk", "prr") and not (meta or {}).get("anchor") and not (meta or {}).get("sized"):
+            notional, meta = self.earned(t, notional, price, meta or {})
+            if notional < 5:
+                return None
         if price and meta and tag != "pk":  # the price the rule saw, so the scoreboard can measure slippage
             meta = {**meta, "signal_px": round(float(price), 4)}
         if tag != "pk":
+            self.keep_total(t, notional, price)
             self.ensure_cash(notional)
         # hard $1,000 rule: the broker paper account holds $100k, so it would happily lend us money. Our own books decide.
         have = free_cash(self.st, market.now_et().date())
@@ -562,6 +612,67 @@ def ex_cancel(st, t, why="rule"):
         BROKER["b"].cancel(a["order_id"])
 
 
+def sizing_tick(st, now):
+    """Once a day: every setup's earned tier (sizing.py). The first time it posts the whole table; after that only the
+    setups that moved, with why (a tier above New needs t at or above the luck bar of the family it was found in)."""
+    today = now.date()
+    S = st.setdefault("sizing", {})
+    if S.get("ticked") == str(today):
+        return
+    S["ticked"] = str(today)
+    n_before = len(S.get("changes", []))
+    rows = sizing.table(st, today, CFG)
+    if not st["flags"].get("sizing_live_v1"):
+        st["flags"]["sizing_live_v1"] = True
+        c = sizing.cfg_of(CFG)
+        lines = [f"{r['name']}: {r['tier_name']} ({r['size']}; {r['bets']} bets, t {r['t'] if r['t'] is not None else '-'} vs bar {r['bar']})"
+                 for r in rows]
+        feed.post("risk", "Earned sizing is live (approved Dec 1). A setup bets more only when its graded record clears the luck bar "
+                  "of the family it was found in. Caps for everyone, the best included: one idea at most "
+                  f"{c['idea_pct']}% a week, same-week rebound buys {c['rebound_week_pct']}% together, single stocks "
+                  f"{c['stocks_overnight_pct']}% overnight, stocks plus the 1x S&P fund {CFG.get('parking', {}).get('max_total_pct', 80)}%. "
+                  + " | ".join(lines), [], kind="decision", title="Earned sizing")
+        return
+    for ch in S.get("changes", [])[n_before:]:
+        name = (sizing.SETUPS.get(ch["setup"]) or {}).get("name", ch["setup"])
+        feed.post("risk", f"{name} moved from {ch['from']} to {ch['to']}: {ch['bets']} graded bets, t {ch['t']} vs its luck bar "
+                  f"{ch['bar']}. New size: {next((r['size'] for r in rows if r['setup'] == ch['setup']), '?')}.", [], kind="decision")
+
+
+def licensing_tick(st, now):
+    """Every weekday evening: read the official schedule pages in the licensing calendar (licenses.py). A date that moves
+    or a milestone that gets done is news: posted to the team, logged, and a phone alert when it hits one of our stocks, a
+    holding or an open Jackpot thesis. Other changes on those pages go to the page quietly."""
+    today = now.date()
+    if not (CFG.get("licensing_calendar") or {}).get("enabled", True):
+        return
+    if today.weekday() >= 5 or now.time() < dt.time(17, 30) or st["flags"].get(f"lic_track:{today}"):
+        return
+    st["flags"][f"lic_track:{today}"] = True
+    ch = licenses.track(today)
+    held = {t for t, l in st["book"]["lots"].items() if any((x or {}).get("qty", 0) > 1e-6 for x in l.values())}
+    jt = {t["position"]["ticker"] for t in jackpot.load()["theses"] if t.get("status") == "open"}
+    quiet = 0
+    for c in ch:
+        txt = licenses.change_text(c)
+        tk = [t for t in (c.get("tickers") or []) if t][:5]
+        if c["type"] == "unreadable":
+            feed.post("engineer", txt, [], kind="learn")
+        elif licenses.is_big(c):
+            big = "DATE MOVED" if c["type"] == "moved" else ("MILESTONE DONE" if c["type"] == "done" else "SCHEDULE PAGE")
+            feed.post("engineer", txt, tk, kind="alert", art={"big": big, "sub": str(c.get("project"))[:90]})
+            ew = st.setdefault("event_watch", [])  # the page's licensing alerts card
+            ew.append({"date": str(today), "kind": "license", "title": txt[:160], "tickers": tk})
+            del ew[:-60]
+            if set(tk) & (set(licenses.CORE) | held | jt) or c["type"] in ("moved", "done"):
+                notify(f"Licensing: {big.lower()}", _trim(txt, 300), tags="calendar", priority="high" if set(tk) & (held | jt) else "default",
+                       who="engineer")
+        elif quiet < 5:
+            quiet += 1
+            feed.post("engineer", txt, tk, kind="news")
+    st["license_view"] = licenses.summary()
+
+
 def dd_mult(st):
     """Account brake (research 2026-11-24, account_drawdown_brake): when the account is 25%+ below its peak, every new trade
     is half size until it recovers. Whole-bot backtest 2008-2026: 23.2%/yr vs 23.9% without it, worst drop -40.7% vs -51.3%
@@ -627,11 +738,12 @@ def arm(st, ex, prices, today, brk_state):
         if fv.get("until", "") >= str(today):
             sm *= fv.get("mult", 1.0)  # a discovery favors this stock for a few days
         dollars = min(slot_usd * sm * dd_mult(st), eq * CFG["max_position_pct"] / 100, cash)
+        dollars, sz = sizing.allow(st, "patient_level", t, dollars, eq, prices, today, CFG)  # earned sizing (Dec 1)
         if dollars < CFG["min_trade_usd"]:
             continue
         qty = dollars / c["entry"]
         o = ex.buy_limit(t, qty, c["entry"], "pl",
-                         {"setup": "patient_level", "stop": c["stop"], "target": c["target"], "zone": c["zone"],
+                         {"setup": "patient_level", "sized": True, "sizing": sz, "stop": c["stop"], "target": c["target"], "zone": c["zone"],
                           "max_days": c["max_days"], "by": "agents" if DESK["d"].available else "rules",
                           "why": f"support ${c['zone']} (R:R {c['reward_risk']}). {c.get('reason', '')}"[:200]},
                          f"Patient Levels buy above ${c['zone']}")
@@ -1865,10 +1977,27 @@ def park_check(st, ex, prices, today, now):
         return
     eq = account.equity(book, prices)
     idle = free_cash(st, today) - eq * cfg.get("keep_cash_pct", 3) / 100
+    if cfg.get("max_total_pct") and target == cfg.get("up_ticker", "SPY"):
+        # Faudel, Dec 1: "Count the S&P fund, and switch it to the 1x fund." Single stocks + the fund stay within
+        # max_total_pct overnight; whatever is left stays in cash (research/earned_sizing.json).
+        Lp = book["lots"].get(target, {}).get("park") or {}
+        have = Lp.get("qty", 0) * px
+        room = eq * cfg["max_total_pct"] / 100 - sizing.stock_exposure(st, prices) - have
+        if room < -1 and have > 0:
+            q = min(Lp["qty"], round(-room / px, 6))
+            try:
+                log_order(st, ex.br.market_sell(target, q, px, "pkx"), f"trimmed parked {target}: stocks + fund over {cfg['max_total_pct']}%")
+                time.sleep(0 if ex.br.name == "sim" else 2)
+                process_fills(st, ex.br, ex, today)
+                feed.post("exec", f"Trimmed ${q * px:.0f} of parked {target} so our stocks and the S&P fund stay within "
+                          f"{cfg['max_total_pct']}% of the account overnight.", [target], kind="alert")
+            except Exception as e:
+                ops.note_reject(st, CFG, notify, f"parking trim {target}: {e}")
+        idle = min(idle, max(0.0, room))
     if idle >= cfg.get("min_usd", 20):
         what = {"SSO": "a 2x S&P 500 fund (SSO), because the S&P is above its 200-day average",
                 "SGOV": "T-bills (SGOV), because the S&P is below its 200-day average",
-                "SPY": "the S&P 500 (SPY)"}.get(target, target)
+                "SPY": "the S&P 500 (SPY), because the S&P is above its 200-day average" if cfg.get("mode") == "trend_2x" else "the S&P 500 (SPY)"}.get(target, target)
         if ex.buy_market(target, idle, px, "pk", {"setup": "parking", "by": "rules"}, f"parked ${idle:.0f} idle cash in {target}"):
             feed.post("exec", f"Parked ${idle:.0f} of idle cash in {what}. It gets sold automatically the moment a trade needs the money.",
                       [target], kind="alert")
@@ -3060,6 +3189,14 @@ def intel_tick(st, today, force=False):
             putbook.tick(st, today, now, lambda txt, tk: feed.post("optspec", txt, tk, kind="learn"))
         except Exception as e_:
             print("putbook", type(e_).__name__, str(e_)[:160])
+        try:  # the Jackpot desk, paper only: quote check 15:45-15:58, grades after 16:30 (jackpot.py, Dec 1)
+            _px = st.get("last_prices") or {}
+            if (CFG.get("jackpot") or {}).get("enabled", True):
+                jackpot.tick(st, today, now, account.equity(st["book"], _px) if _px else st["book"]["cash"], _px,
+                             lambda txt, tk: feed.post("jackpot", txt, [t for t in tk if t], kind="decision"),
+                             lambda title, body: notify(title, body, tags="dart", who="jackpot"))
+        except Exception as e_:
+            print("jackpot", type(e_).__name__, secrets_guard.scrub(str(e_))[:160])
         try:  # the hedges on the bench, re-tested each quarter on new data (hedgebench.py, Nov 30)
             import hedgebench
             hedgebench.tick(st, today, now, lambda txt: feed.post("researcher", txt, [], kind="learn"), hunt.add)
@@ -4027,7 +4164,13 @@ def event_watch(st, items, today):
             kind, tick, title = dl, who, ("POWER DEAL NEWS" if dl == "deal" else "RUSSIAN URANIUM NEWS")
         else:
             who = licenses.tickers_for(text)
-            body = f"Licensing news: {it.get('title')}. {licenses.HISTORY}"
+            body = f"Licensing news: {it.get('title')}. {licenses.calendar_line(text)} {licenses.history_line()}"
+            for mv in licenses.news_moves(text):  # slip or early words about a tracked project: logged; the official page confirms
+                licenses.log({"seen": str(today), "type": "news", "milestone": mv["milestone"], "project": mv["project"],
+                              "row": f"news says {mv['direction']} ({mv['words']}): {it.get('title')}"[:200], "before": mv["official_date"],
+                              "after": None, "url": it.get("link") or it.get("url"), "tickers": mv["tickers"][:5]})
+                body += (f" The headline says {mv['project']} may move {mv['direction']} ('{mv['words']}'); the official date on file is "
+                         f"{mv['official_date'] or 'none'}. The evening check of the official page will confirm or not.")
             kind, tick, title = "license", who, "NRC LICENSING NEWS"
         rd = ""
         if DESK.get("d") and DESK["d"].available:
@@ -4036,7 +4179,7 @@ def event_watch(st, items, today):
                                   "plain sentences: what physically changes (pounds of uranium, a reactor's timeline) and which of our "
                                   "stocks it really affects. Say plainly if it is minor or already known. "
                                   '{"say":"","to":"team"}', {"headline": it.get("title"), "summary": it.get("summary", "")[:300],
-                                                            "history": shocks.HISTORY if sh else (deals.HISTORY if dl else licenses.HISTORY),
+                                                            "history": shocks.HISTORY if sh else (deals.HISTORY if dl else licenses.history_line()),
                                                             "power_deals_and_fuel_policy": deals.summary() if dl else None,
                                                             "license_tracker": licenses.summary() if lic else None,
                                                             "plants_now": plant.snapshot(st)}, max_tokens=350)
@@ -5270,6 +5413,13 @@ def review(st, desk, data, prices, today, brk_state):
                         st["strategy_note"] = sg.get("summary")
                     except Exception as e:
                         print("strategist failed", e)
+                    try:  # Jackpot desk (paper): weekly review of open theses (cheap model), then at most one new thesis
+                        _jp = lambda txt, tk: feed.post("jackpot", txt, [t for t in tk if t], kind="decision")
+                        if (CFG.get("jackpot") or {}).get("enabled", True):
+                            jackpot.review(st, desk, today, _jp)
+                            jackpot.propose(st, desk, today, eq, _jp)
+                    except Exception as e:
+                        print("jackpot weekly", type(e).__name__, secrets_guard.scrub(str(e))[:160])
                     st["audits"].append({"date": str(today), "scorecard": sc, "auditor": au})
                     del st["audits"][:-20]
             except Exception as e:
@@ -5477,29 +5627,43 @@ def save_guard(st, now):
 
 
 def secrets_sweep(st):
-    """Once after the Nov 30 lock-down: every file in the repo and on the page checked for every private value. Data
-    files are cleaned (the next save pushes them); a private value inside code is reported, never rewritten."""
-    if st["flags"].get("secrets_sweep_v1"):
+    """After the Nov 30 lock-down, and again whenever the set of keys and private settings changes (Dec 1: six new keys):
+    every file in the repo and on the page checked for every private value. Data files are cleaned (the next save pushes
+    them); a private value inside code is reported, never rewritten. Names only, never values, in the post and alerts."""
+    cov = secrets_guard.coverage()
+    g = st.setdefault("secrets_guard", {"blocked": [], "check_errors": 0})
+    g["coverage"] = cov
+    last = g.get("sweep") or {}
+    if st["flags"].get("secrets_sweep_v1") and (last.get("names") == cov["covered"]
+                                               or (last.get("names") is None and last.get("settings_checked") == len(cov["covered"]))):
+        last["names"] = cov["covered"]
         return None
-    st["flags"]["secrets_sweep_v1"] = dt.datetime.now().strftime("%Y-%m-%d %H:%M")
+    new_names = sorted(set(cov["covered"]) - set(last.get("names") or [])) if last else []
+    now_s = dt.datetime.now().strftime("%Y-%m-%d %H:%M")
+    st["flags"]["secrets_sweep_v1"] = st["flags"].get("secrets_sweep_v1") or now_s
     r = secrets_guard.sweep(ROOT)
     extra = [x["path"] for x in r["fixed"] if not x["path"].startswith(secrets_guard.SAVED)]
     for p in extra:  # cleaned files the regular save doesn't add (research files written by the researchers)
         os.system(f"cd {ROOT} && git add -- '{p}' >/dev/null 2>&1")
-    st.setdefault("secrets_guard", {"blocked": [], "check_errors": 0})["sweep"] = {
-        "at": st["flags"]["secrets_sweep_v1"], "checked": r["checked"], "fixed": [x["path"] for x in r["fixed"]],
-        "code": [x["path"] for x in r["code"]], "binary": [x["path"] for x in r["binary"]], "settings_checked": len(secrets_guard.values())}
+    g["sweep"] = {"at": now_s, "checked": r["checked"], "fixed": [x["path"] for x in r["fixed"]], "code": [x["path"] for x in r["code"]],
+                  "binary": [x["path"] for x in r["binary"]], "settings_checked": len(cov["covered"]), "names": cov["covered"],
+                  "new": new_names}
     found = r["fixed"] + r["code"] + r["binary"]
     if found:
         names = sorted({n for x in found for n in x["names"]})
-        notify_once(st, "secrets_sweep", "Private values found in the repo",
+        notify_once(st, f"secrets_sweep:{now_s}", "Private values found in the repo",
                     f"{', '.join(names)} showed up in {len(found)} file(s). Cleaned: {', '.join(x['path'] for x in r['fixed'][:5]) or 'none'}."
                     + (f" In code (not touched, ask Claude): {', '.join(x['path'] for x in r['code'][:5])}." if r["code"] else "")
                     + (f" In binary files (ask Claude): {', '.join(x['path'] for x in r['binary'][:5])}." if r["binary"] else ""))
-    feed.post("engineer", f"Leak check: went through all {r['checked']} files in the repo and the page for the values of "
-              f"{len(secrets_guard.values())} keys and private settings. " + (f"Found and cleaned {len(r['fixed'])} file(s)"
-              + (f"; {len(r['code'])} code file(s) need a look" if r["code"] else "") + "." if found else "None found.")
-              + " From now on every save is checked before it's pushed, and keys are hidden from errors and logs.", [], kind="learn")
+    if cov["not_hideable"]:
+        notify_once(st, "secrets_short:" + ",".join(cov["not_hideable"]), "A key is too short to hide",
+                    f"{', '.join(cov['not_hideable'])}: under 5 characters (or only digits), so the leak guard can't tell it apart "
+                    "from ordinary text. A longer value would let it be hidden everywhere.")
+    feed.post("engineer", "Leak check" + (f" for the new keys ({', '.join(new_names)})" if new_names else "") + f": went through all "
+              f"{r['checked']} files in the repo and the page for the values of {len(cov['covered'])} keys and private settings. "
+              + (f"Found and cleaned {len(r['fixed'])} file(s)" + (f"; {len(r['code'])} code file(s) need a look" if r["code"] else "") + "."
+                 if found else "None found.")
+              + " Every save is checked before it's pushed, and keys are hidden from errors and logs.", [], kind="learn")
     return r
 
 
@@ -5597,6 +5761,19 @@ def main():
                 raise
             except Exception as e:
                 print("job guard", type(e).__name__, str(e)[:120])
+            try:  # every key tested on a real request after each start; failures alert Faudel (keycheck.py, Dec 1)
+                keycheck.tick(st, now, lambda txt: feed.post("engineer", txt, [], kind="learn"),
+                              lambda key, title, body: notify_once(st, key, title, body))
+            except Exception as e:
+                print("key check", type(e).__name__, str(e)[:120])
+            try:  # earned sizing: today's tiers, and any setup that moved up or down (sizing.py, Dec 1)
+                sizing_tick(st, now)
+            except Exception as e:
+                print("sizing tick", type(e).__name__, str(e)[:120])
+            try:  # the licensing calendar: official schedule pages read every weekday evening; a moved date is news (licenses.py, Dec 1)
+                licensing_tick(st, now)
+            except Exception as e:
+                print("licensing tick", type(e).__name__, secrets_guard.scrub(str(e))[:120])
             active = weekday and dt.time(8, 0) <= now.time() <= dt.time(19, 0)  # every minute while it matters
             # off-hours: a full cycle every 10 min weeknights, 30 min weekends; in between, news every minute (news_tick) and your posts at once
             due = active or time.time() - last_cycle >= (600 if weekday else 1800)

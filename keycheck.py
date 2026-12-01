@@ -1,0 +1,243 @@
+"""Every key tested on a real request (Faudel, Dec 1 2026: "Test each one on real requests, turn on the sources that were
+waiting on them, and confirm the SEC requests now use my email. Make sure none of these values can show up in any save,
+log or post. Tell me if anything fails.").
+
+When: once after every start of the bot (keys only change through deploy/add-key.sh, which restarts it), when
+st["flags"]["keytest_now"] is set, and every hour for a test that failed (6 tries, then once a day). Each test is one small
+real request:
+  SEC_CONTACT_EMAIL       the SEC's User-Agent carries it (and no other site's does), and the SEC answers with it
+                          (Cameco's filing list)
+  YOUTUBE_API_KEY         YouTube's Data API answers a 1-unit request (of 10,000 a day)
+  COURTLISTENER_TOKEN     CourtListener's search answers with the token (dockets naming Cameco)
+  ERCOT_USERNAME / ERCOT_PASSWORD   ERCOT's login service gives an ID token
+  ERCOT_SUBSCRIPTION_KEY  ERCOT's public API answers with it (yesterday's load by weather zone)
+  EIA_API_KEY             from the bot's own hourly EIA calls (st["eia_key"])
+st["key_tests"] keeps names, answers (HTTP status, items) and scrubbed reasons: never a value. A failure alerts Faudel.
+"""
+import datetime as dt
+import json
+import os
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
+
+UA_PLAIN = "SwingDesk personal research"
+RETRY_S, MAX_RETRIES = 3600, 6
+
+
+def _get(url, headers, data=None, timeout=25):
+    """(status, body text); never raises for an HTTP error."""
+    req = urllib.request.Request(url, data=data, headers=headers)
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as r:
+            return r.status, r.read().decode("utf-8", "replace")
+    except urllib.error.HTTPError as e:
+        try:
+            body = e.read().decode("utf-8", "replace")
+        except Exception:
+            body = ""
+        return e.code, body
+    except Exception as e:
+        return 0, f"{type(e).__name__}: {e}"
+
+
+def _clean(text, n=400):
+    import secrets_guard
+    return secrets_guard.scrub(str(text or ""))[:n]
+
+
+def _res(ok, asked, status=None, items=None, why="", **extra):
+    return {"ok": bool(ok), "asked": asked, "status": status, **({"items": items} if items is not None else {}),
+            "why": _clean(why), "at": dt.datetime.now().strftime("%Y-%m-%d %H:%M"), **extra}
+
+
+def sec():
+    import contact
+    e = (os.environ.get("SEC_CONTACT_EMAIL") or "").strip()
+    if not e:
+        return _res(False, "the SEC contact email", why="SEC_CONTACT_EMAIL is not set: the SEC gets the placeholder address")
+    url = "https://data.sec.gov/submissions/CIK0001009001.json"  # Cameco's filing list
+    sec_ua, other_ua = contact.ua(url=url), contact.ua(url="https://apewisdom.io/api/v1.0/filter/all-stocks")
+    in_sec, in_other = e in sec_ua, e in other_ua
+    status, body = _get(url, {"User-Agent": sec_ua, "Accept": "application/json"})
+    n = None
+    try:
+        n = len(json.loads(body)["filings"]["recent"]["form"])
+    except Exception:
+        pass
+    why = ("" if status == 200 and in_sec and not in_other else
+           "the SEC's User-Agent doesn't carry the email" if not in_sec else
+           "other sites would get the email too" if in_other else f"the SEC answered {status}: {body[:100]}")
+    return _res(status == 200 and in_sec and not in_other, "Cameco's filing list from the SEC, with the contact email",
+                status, n, why, email_in_sec_requests=in_sec, email_to_other_sites=in_other, real_email=contact.real())
+
+
+def youtube():
+    k = os.environ.get("YOUTUBE_API_KEY")
+    if not k:
+        return None
+    url = "https://www.googleapis.com/youtube/v3/videos?" + urllib.parse.urlencode(
+        {"part": "id", "chart": "mostPopular", "maxResults": 1, "key": k})
+    status, body = _get(url, {"User-Agent": UA_PLAIN, "Accept": "application/json"})
+    if status == 200:
+        try:
+            n = len(json.loads(body).get("items") or [])
+        except Exception:
+            n = None
+        return _res(bool(n), "one most-popular video (1 quota unit of 10,000 a day)", status, n, "" if n else "no items")
+    reason = ""
+    try:
+        errs = (json.loads(body).get("error") or {}).get("errors") or []
+        reason = (errs[0].get("reason") if errs else "") or ""
+    except Exception:
+        pass
+    hint = {"keyInvalid": "Google says the key isn't valid (a typo, or the key was deleted)",
+            "badRequest": "Google says the key isn't valid",
+            "accessNotConfigured": "the YouTube Data API v3 isn't turned on in the key's Google Cloud project (APIs & Services, Library)",
+            "SERVICE_DISABLED": "the YouTube Data API v3 isn't turned on in the key's Google Cloud project",
+            "quotaExceeded": "today's YouTube quota is used up (it resets at midnight Pacific)",
+            "ipRefererBlocked": "the key is restricted to other websites or IP addresses",
+            "forbidden": "the key isn't allowed to call the YouTube API (check its API restrictions)"}.get(reason, "")
+    return _res(False, "one most-popular video (1 quota unit)", status, None, hint or f"{reason or 'no answer'}: {body[:120]}", reason=reason)
+
+
+def courtlistener():
+    tok = os.environ.get("COURTLISTENER_TOKEN")
+    if not tok:
+        return None
+    url = "https://www.courtlistener.com/api/rest/v4/search/?" + urllib.parse.urlencode({"q": '"Cameco"', "type": "r"})
+    status, body = _get(url, {"User-Agent": UA_PLAIN, "Authorization": f"Token {tok}", "Accept": "application/json"})
+    n = None
+    try:
+        d = json.loads(body)
+        n = d.get("count") if isinstance(d.get("count"), int) else len(d.get("results") or [])
+    except Exception:
+        pass
+    why = ("" if status == 200 else "CourtListener refused the token" if status in (401, 403) else
+           "CourtListener says slow down" if status == 429 else f"CourtListener answered {status}: {body[:100]}")
+    return _res(status == 200, "federal dockets naming Cameco (CourtListener search)", status, n, why)
+
+
+def ercot():
+    names = ("ERCOT_USERNAME", "ERCOT_PASSWORD", "ERCOT_SUBSCRIPTION_KEY")
+    if not all(os.environ.get(k) for k in names):
+        return None
+    body = urllib.parse.urlencode({"username": os.environ["ERCOT_USERNAME"], "password": os.environ["ERCOT_PASSWORD"],
+                                   "grant_type": "password", "scope": "openid fec253ea-0d06-4272-a5e6-b478baeecd70 offline_access",
+                                   "client_id": "fec253ea-0d06-4272-a5e6-b478baeecd70", "response_type": "id_token"}).encode()
+    status, txt = _get("https://ercotb2c.b2clogin.com/ercotb2c.onmicrosoft.com/B2C_1_PUBAPI-ROPC-FLOW/oauth2/v2.0/token",
+                       {"User-Agent": UA_PLAIN, "Content-Type": "application/x-www-form-urlencoded"}, data=body)
+    tok = None
+    try:
+        tok = json.loads(txt).get("id_token")
+    except Exception:
+        pass
+    if not tok:
+        why = "ERCOT's login refused the username or password" if status in (400, 401) else f"ERCOT's login answered {status}"
+        try:
+            desc = json.loads(txt).get("error_description") or ""
+            why += ": " + desc.split("\n")[0][:100] if desc else ""
+        except Exception:
+            pass
+        login = _res(False, "an ID token from ERCOT's login service", status, None, why)
+        return {"ERCOT_USERNAME": login, "ERCOT_PASSWORD": login,
+                "ERCOT_SUBSCRIPTION_KEY": _res(False, "ERCOT's public API", None, None, "not tried: the login failed first")}
+    login = _res(True, "an ID token from ERCOT's login service", status)
+    day = dt.date.today() - dt.timedelta(days=1)
+    url = "https://api.ercot.com/api/public-reports/np6-345-cd/act_sys_load_by_wzn?" + urllib.parse.urlencode(
+        {"operatingDayFrom": str(day), "operatingDayTo": str(day), "size": 50})
+    s2, t2 = _get(url, {"User-Agent": UA_PLAIN, "Ocp-Apim-Subscription-Key": os.environ["ERCOT_SUBSCRIPTION_KEY"],
+                        "Authorization": f"Bearer {tok}", "Accept": "application/json"})
+    n, diag = None, {}
+    try:
+        d2 = json.loads(t2)
+        n = len(d2.get("data") or [])
+        diag = {"keys": sorted(d2)[:8], "meta": {k: v for k, v in (d2.get("_meta") or {}).items() if isinstance(v, (int, str))}}
+    except Exception:
+        pass
+    if s2 == 200 and not n:  # no rows for the date filter: the newest rows without it (Dec 1: the filter came back empty)
+        s3, t3 = _get("https://api.ercot.com/api/public-reports/np6-345-cd/act_sys_load_by_wzn?" + urllib.parse.urlencode(
+            {"size": 5, "sort": "operatingDay", "dir": "desc"}), {"User-Agent": UA_PLAIN, "Accept": "application/json",
+                                                                  "Ocp-Apim-Subscription-Key": os.environ["ERCOT_SUBSCRIPTION_KEY"], "Authorization": f"Bearer {tok}"})
+        try:
+            d3 = json.loads(t3)
+            diag["unfiltered"] = {"status": s3, "rows": len(d3.get("data") or []), "first": (d3.get("data") or [None])[0],
+                                  "fields": [f.get("name") for f in (d3.get("fields") or [])][:6]}
+        except Exception:
+            diag["unfiltered"] = {"status": s3}
+    why = ("" if s2 == 200 and n else "ERCOT refused the subscription key" if s2 in (401, 403) else
+           f"ERCOT answered but sent no rows for {day} ({json.dumps(diag)[:300]})" if s2 == 200 else
+           "ERCOT says slow down" if s2 == 429 else f"ERCOT answered {s2}: {t2[:100]}")
+    data = _res(s2 == 200 and bool(n), "yesterday's actual load by weather zone (ERCOT public API)", s2, n, why, diag=diag)
+    return {"ERCOT_USERNAME": login, "ERCOT_PASSWORD": login, "ERCOT_SUBSCRIPTION_KEY": data}
+
+
+def eia(st):
+    if not os.environ.get("EIA_API_KEY"):
+        return None
+    k = st.get("eia_key") or {}
+    h = (st.get("keyed_health") or {}).get("EIA prices") or {}
+    ok = not k.get("fails") and (h.get("ok") or k.get("ok_at"))
+    return _res(ok, "the bot's own hourly EIA calls", None, h.get("items"),
+                "" if ok else (k.get("error") or h.get("error") or "no successful EIA call yet"), last_ok=k.get("ok_at"))
+
+
+def run_all(st):
+    out = {}
+    for name, fn in (("SEC_CONTACT_EMAIL", sec), ("YOUTUBE_API_KEY", youtube), ("COURTLISTENER_TOKEN", courtlistener)):
+        try:
+            r = fn()
+        except Exception as e:
+            r = _res(False, name, None, None, f"{type(e).__name__}: {e}")
+        if r is not None:
+            out[name] = r
+    try:
+        e = ercot()
+        if e:
+            out.update(e)
+    except Exception as ex:
+        out["ERCOT_SUBSCRIPTION_KEY"] = _res(False, "ERCOT", None, None, f"{type(ex).__name__}: {ex}")
+    e = eia(st)
+    if e:
+        out["EIA_API_KEY"] = e
+    return out
+
+
+def _line(name, r):
+    label = {"SEC_CONTACT_EMAIL": "SEC contact email", "YOUTUBE_API_KEY": "YouTube", "COURTLISTENER_TOKEN": "CourtListener",
+             "ERCOT_USERNAME": "ERCOT login", "ERCOT_SUBSCRIPTION_KEY": "ERCOT data", "EIA_API_KEY": "EIA"}.get(name, name)
+    if r["ok"]:
+        extra = {"SEC_CONTACT_EMAIL": " (in the SEC's requests only)", "COURTLISTENER_TOKEN": f" ({r.get('items')} dockets found)",
+                 "ERCOT_SUBSCRIPTION_KEY": f" ({r.get('items')} load rows)"}.get(name, "")
+        return f"{label} works{extra}"
+    return f"{label} FAILED: {r['why']}"
+
+
+def tick(st, now, post=None, alert=None, force=False):
+    """Run when due (see the docstring). Returns the results when it ran."""
+    kt = st.setdefault("key_tests", {})
+    started = st.get("online_at") or 0
+    failed = [n for n, r in (kt.get("results") or {}).items() if not r.get("ok")]
+    retry = failed and time.time() - (kt.get("t") or 0) > (RETRY_S if (kt.get("retries") or 0) < MAX_RETRIES else 86400)
+    if not (force or st["flags"].pop("keytest_now", None) or kt.get("started") != started or retry):
+        return None
+    res = run_all(st)
+    kt.update(results=res, at=now.strftime("%Y-%m-%d %H:%M"), t=time.time(), started=started,
+              retries=((kt.get("retries") or 0) + 1) if retry and kt.get("started") == started else 0)
+    try:
+        import keyed
+        st["keyed_missing"] = keyed.missing()  # the sources waiting on keys light up with them
+    except Exception:
+        pass
+    bad = {n: r for n, r in res.items() if not r["ok"]}
+    shown = [n for n in ("SEC_CONTACT_EMAIL", "YOUTUBE_API_KEY", "COURTLISTENER_TOKEN", "ERCOT_USERNAME", "ERCOT_SUBSCRIPTION_KEY", "EIA_API_KEY") if n in res]
+    if post and (kt.get("posted_started") != started or bad):
+        kt["posted_started"] = started
+        post("Key tests: " + "; ".join(_line(n, res[n]) for n in shown) + ".")
+    if alert:
+        for n, r in bad.items():
+            if n == "ERCOT_PASSWORD":
+                continue  # one alert for the login
+            alert(f"keytest:{n}:{r['why'][:40]}", f"Key test failed: {n}", f"{r['asked']}: {r['why']}")
+    return res
