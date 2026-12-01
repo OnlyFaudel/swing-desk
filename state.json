@@ -16825,17 +16825,17 @@
  },
  "spend": {
   "day": "2026-12-01",
-  "day_usd": 0.34059,
+  "day_usd": 0.34369,
   "month": "2026-12",
-  "month_usd": 0.34059,
-  "total_usd": 4.63075,
+  "month_usd": 0.34369,
+  "total_usd": 4.63385,
   "by_role": {
    "macro": 0.33813,
    "whale": 0.05766,
    "crowd": 0.04076,
    "level": 0.70623,
    "scout": 0.43775,
-   "review": 0.28872,
+   "review": 0.29182,
    "auditor": 0.04723,
    "strategist": 0.18937,
    "pm": 0.77507,
@@ -16973,8 +16973,8 @@
      0
     ],
     "review": [
-     0.00507,
-     3,
+     0.00817,
+     5,
      0
     ],
     "risk": [
@@ -17637,20 +17637,20 @@
  ],
  "broker": "alpaca-paper",
  "last_prices": {
-  "CCJ": 66.57,
+  "CCJ": 66.66,
   "NXE": 7.59,
-  "UEC": 6.2,
-  "DNN": 2.02,
-  "UUUU": 6.04,
-  "LEU": 88.86,
-  "BWXT": 120.48,
-  "CEG": 241.93,
-  "VST": 128.01,
-  "TLN": 377.65,
-  "AMD": 438.14,
-  "SPY": 735.2
+  "UEC": 6.25,
+  "DNN": 2.03,
+  "UUUU": 6.08,
+  "LEU": 89.72,
+  "BWXT": 120.7,
+  "CEG": 242.18,
+  "VST": 128.45,
+  "TLN": 378.57,
+  "AMD": 436.56,
+  "SPY": 735.13
  },
- "last_cycle": "2026-12-01 09:38 ET",
+ "last_cycle": "2026-12-01 09:41 ET",
  "ops": {
   "rejects": [
    1795639259.8065941,
@@ -17702,10 +17702,10 @@
   ]
  },
  "brakes": {
-  "equity": 1056.18,
-  "day_pct": 0.26,
-  "week_pct": 1.47,
-  "drawdown_pct": -0.4,
+  "equity": 1055.79,
+  "day_pct": 0.22,
+  "week_pct": 1.43,
+  "drawdown_pct": -0.43,
   "no_new_today": false,
   "no_new_week": false,
   "risk_mult": 1.0,
@@ -23635,6 +23635,14 @@
   [
    "2026-12-01 09:38",
    1056.18
+  ],
+  [
+   "2026-12-01 09:40",
+   1055.69
+  ],
+  [
+   "2026-12-01 09:41",
+   1055.79
   ]
  ],
  "nowcast": {
@@ -68501,7 +68509,7 @@
     0.8974
    ]
   },
-  "time": "2026-12-01 09:38"
+  "time": "2026-12-01 09:41"
  },
  "gap_flags": {},
  "inbox_seen": [
@@ -83154,6 +83162,48 @@
    ],
    "practice": false,
    "end": "09:38"
+  },
+  {
+   "id": "20261201094108845753",
+   "title": "Instant review: VST ran +5.1% after we sold",
+   "tickers": [
+    "VST"
+   ],
+   "kind": "postmortem",
+   "start": "2026-12-01 09:41",
+   "msgs": [
+    {
+     "t": "09:41",
+     "who": "review",
+     "to": "team",
+     "text": "The VST Thanksgiving run-up trade made a small gain (+0.27 P&L, exit $122.26) but it is flagged: the trade was a seasonal setup that exited after 2 sessions, and the desk's own research shows the Thanksgiving run-up earns almost nothing on its own after costs, and the basket-below-10-day-average gate should be checked and logged before any setup opens. So this is a process miss that happened to make money, not a rule that worked. I'd also flag that the logged exit was an early 2-session sale of a position whose hold the rule didn't clearly specify.",
+     "outcome": false,
+     "notes": "lesson: A winning Thanksgiving trade that skipped the basket gate and exited early is still a process failure; grade it on process, not P&L.\nbad luck or bad rule: decision\nfix: Make the basket-below-10-day-average gate a logged required check before any seasonal or holiday setup opens; then retest whether the Thanksgiving run-up earns anything beyond parking once the gate is applied to a sample large enough to judge (the desk's round 104 result says it adds nothing to the account either way, so retiring it is the likely answer).\nwhy: The desk's round 104 test found the Thanksgiving run-up adds about 0.06% of the account a year with or without the gate, and the gate was shut in several years. So the win was not evidence the rule works; the lesson is about process.\nfiles read: desk_lessons_from_our_mistakes, rule_scoreboard, desk_research_archive"
+    }
+   ],
+   "practice": false,
+   "end": "09:41"
+  },
+  {
+   "id": "20261201094111840333",
+   "title": "Instant review: VST ran +5.0% after we sold",
+   "tickers": [
+    "VST"
+   ],
+   "kind": "postmortem",
+   "start": "2026-12-01 09:41",
+   "msgs": [
+    {
+     "t": "09:41",
+     "who": "review",
+     "to": "risk",
+     "text": "The VST exit was a process failure, not a bad-luck loss: the Thanksgiving-type trade skipped the basket-below-10-day-average gate, and I'd grade the +$8.97 on process, not P&L. Exiting early for a Black Friday-to-Monday seasonal was an unsupported override of the rule's own exit. The desk's Thanksgiving research (round 104) already shows the gate and the edge are both weak in the recent era, so this is a reason to retire or gate that seasonal, not to trust it. I'd flag this to the Risk Manager rather than change any live rule on one trade.",
+     "outcome": false,
+     "notes": "lesson: A winning trade that skipped the basket gate or exited outside its rule is a process failure; grade it on process, not P&L.\nbad luck or bad rule: decision\nfix: Hard-enforce the basket-below-10-day-average gate in the holiday_trades() code path (or formally retire the Thanksgiving rule, per round 104), and log any manual early exit as an override that gets reviewed.\nwhy: The trade is flagged as sold_too_early on a Thanksgiving setup, and past lessons plus round 104 show the gate was not applied and the Thanksgiving bonus is gone in 2021-25. Outcome was positive, so the lesson is about process.\nfiles read: VST Snapshot, desk_research_archive"
+    }
+   ],
+   "practice": false,
+   "end": "09:41"
   }
  ],
  "feed": [
@@ -96551,6 +96601,36 @@
     "sub": "Instant review: the team learns from it right away"
    },
    "thread": null
+  },
+  {
+   "t": "2026-12-01 09:41",
+   "who": "review",
+   "kind": "learn",
+   "title": null,
+   "text": "The VST Thanksgiving run-up trade made a small gain (+0.27 P&L, exit $122.26) but it is flagged: the trade was a seasonal setup that exited after 2 sessions, and the desk's own research shows the Thanksgiving run-up earns almost nothing on its own after costs, and the basket-below-10-day-average gate should be checked and logged before any setup opens. So this is a process miss that happened to make money, not a rule that worked. I'd also flag that the logged exit was an early 2-session sale of a position whose hold the rule didn't clearly specify.\n\nLesson: A winning Thanksgiving trade that skipped the basket gate and exited early is still a process failure; grade it on process, not P&L.\nFix to test Saturday: Make the basket-below-10-day-average gate a logged required check before any seasonal or holiday setup opens; then retest whether the Thanksgiving run-up earns anything beyond parking once the gate is applied to a sample large enough to judge (the desk's round 104 result says it adds nothing to the account either way, so retiring it is the likely answer).",
+   "tickers": [
+    "VST"
+   ],
+   "art": {
+    "big": "VST ran +5.1% after we sold",
+    "sub": "Instant review: the team learns from it right away"
+   },
+   "thread": null
+  },
+  {
+   "t": "2026-12-01 09:41",
+   "who": "review",
+   "kind": "learn",
+   "title": null,
+   "text": "The VST exit was a process failure, not a bad-luck loss: the Thanksgiving-type trade skipped the basket-below-10-day-average gate, and I'd grade the +$8.97 on process, not P&L. Exiting early for a Black Friday-to-Monday seasonal was an unsupported override of the rule's own exit. The desk's Thanksgiving research (round 104) already shows the gate and the edge are both weak in the recent era, so this is a reason to retire or gate that seasonal, not to trust it. I'd flag this to the Risk Manager rather than change any live rule on one trade.\n\nLesson: A winning trade that skipped the basket gate or exited outside its rule is a process failure; grade it on process, not P&L.\nFix to test Saturday: Hard-enforce the basket-below-10-day-average gate in the holiday_trades() code path (or formally retire the Thanksgiving rule, per round 104), and log any manual early exit as an override that gets reviewed.",
+   "tickers": [
+    "VST"
+   ],
+   "art": {
+    "big": "VST ran +5.0% after we sold",
+    "sub": "Instant review: the team learns from it right away"
+   },
+   "thread": null
   }
  ],
  "feed_people": {
@@ -97963,9 +98043,9 @@
   ]
  },
  "intel_view": {
-  "updated": "2026-12-01 09:38",
+  "updated": "2026-12-01 09:41",
   "total": 1674,
-  "week": 691,
+  "week": 690,
   "places": {
    "Uranium price": 73,
    "South Korea": 58,
@@ -101216,6 +101296,14 @@
   {
    "q": "Instant review fix (sold_too_early): Add a required 'gate checked: yes/no, basket state at entry' field to every setup entry log; then test whether the Thanksgiving rule's exit timing matters (the rule has no edge over ordinary weeks in the archive, so it may simply be retired).",
    "date": "2026-12-01"
+  },
+  {
+   "q": "Instant review fix (sold_too_early): Make the basket-below-10-day-average gate a logged required check before any seasonal or holiday setup opens; then retest whether the Thanksgiving run-up earns anything beyond parking once the gate is applied to a sample large enough to judge (the desk's round 104 result says it adds nothing to the account either way, so retiring it is the likely answer).",
+   "date": "2026-12-01"
+  },
+  {
+   "q": "Instant review fix (sold_too_early): Hard-enforce the basket-below-10-day-average gate in the holiday_trades() code path (or formally retire the Thanksgiving rule, per round 104), and log any manual early exit as an override that gets reviewed.",
+   "date": "2026-12-01"
   }
  ],
  "research_candidates": [
@@ -101562,7 +101650,7 @@
    "built": "2026-12-01 09:26"
   }
  ],
- "heartbeat": "2026-12-01 09:38",
+ "heartbeat": "2026-12-01 09:41",
  "boss_watch": {
   "BWXT": "2026-12-01",
   "TLN": "2026-12-01",
@@ -101570,7 +101658,7 @@
   "LEU": "2026-12-07",
   "VST": "2026-12-07"
  },
- "_pushed_feed": 1057,
+ "_pushed_feed": 1046,
  "people_view": {
   "CCJ": {
    "ceo": "Mr. Timothy S. Gitzel",
@@ -101801,11 +101889,11 @@
   ]
  },
  "boss_watch_px": {
-  "BWXT": 120.4800033569336,
-  "TLN": 377.6499938964844,
-  "CEG": 241.92999267578125,
-  "LEU": 88.86070251464844,
-  "VST": 128.00999450683594
+  "BWXT": 120.69999694824219,
+  "TLN": 378.57000732421875,
+  "CEG": 242.1750030517578,
+  "LEU": 89.72480010986328,
+  "VST": 128.4499969482422
  },
  "notes_audit": {
   "scout": {
@@ -102363,8 +102451,8 @@
    "since": "2026-11-23"
   },
   "review": {
-   "asked": 20,
-   "used": 16,
+   "asked": 22,
+   "used": 18,
    "notes": {
     "CEG Leadership and insiders": 1,
     "TLN Leadership and insiders": 1,
@@ -102387,14 +102475,16 @@
     "LEU Ownership and analysts": 1,
     "UEC Deals and contracts": 2,
     "UEC Discoveries": 1,
-    "desk_lessons_from_our_mistakes": 3,
+    "desk_lessons_from_our_mistakes": 4,
     "DNN Snapshot": 1,
     "DNN Discoveries": 1,
     "SECTOR Basket gate for every rule": 1,
     "BWXT Deals and contracts": 1,
     "BWXT Snapshot": 1,
-    "rule_scoreboard": 1,
-    "CCJ Discoveries": 1
+    "rule_scoreboard": 2,
+    "CCJ Discoveries": 1,
+    "desk_research_archive": 2,
+    "VST Snapshot": 1
    },
    "since": "2026-11-23"
   },
@@ -102702,7 +102792,7 @@
    ],
    [
     "2026-12-01",
-    66.57
+    66.66
    ]
   ],
   "NXE": [
@@ -102946,7 +103036,7 @@
    ],
    [
     "2026-12-01",
-    6.2
+    6.25
    ]
   ],
   "DNN": [
@@ -103068,7 +103158,7 @@
    ],
    [
     "2026-12-01",
-    2.02
+    2.03
    ]
   ],
   "UUUU": [
@@ -103190,7 +103280,7 @@
    ],
    [
     "2026-12-01",
-    6.04
+    6.08
    ]
   ],
   "LEU": [
@@ -103312,7 +103402,7 @@
    ],
    [
     "2026-12-01",
-    88.86
+    89.72
    ]
   ],
   "BWXT": [
@@ -103434,7 +103524,7 @@
    ],
    [
     "2026-12-01",
-    120.48
+    120.7
    ]
   ],
   "CEG": [
@@ -103556,7 +103646,7 @@
    ],
    [
     "2026-12-01",
-    241.93
+    242.18
    ]
   ],
   "VST": [
@@ -103678,7 +103768,7 @@
    ],
    [
     "2026-12-01",
-    128.01
+    128.45
    ]
   ],
   "TLN": [
@@ -103800,7 +103890,7 @@
    ],
    [
     "2026-12-01",
-    377.65
+    378.57
    ]
   ],
   "AMD": [
@@ -103922,7 +104012,7 @@
    ],
    [
     "2026-12-01",
-    438.14
+    436.56
    ]
   ]
  },
@@ -107087,7 +107177,8 @@
    "date": "2026-11-27",
    "pnl": 0.27,
    "why_out": "Thanksgiving run-up trade: held 2 sessions",
-   "setup": "thanksgiving"
+   "setup": "thanksgiving",
+   "flagged": true
   },
   {
    "ticker": "CEG",
@@ -107164,7 +107255,8 @@
    "date": "2026-11-27",
    "pnl": 8.97,
    "why_out": "Black Friday exit: our stocks fell from Black Friday's close to Monday in 15 of the last 22 years, and this trade was due to end within 3 sessions anyway",
-   "setup": "panic_rebound"
+   "setup": "panic_rebound",
+   "flagged": true
   },
   {
    "ticker": "LEU",
@@ -111818,6 +111910,22 @@
    "lesson": "Before any setup opens a position, including Thanksgiving, check and log the basket-vs-10-day-average gate, and grade a win on process, not just P&L.",
    "cause": "decision",
    "fix": "Add a required 'gate checked: yes/no, basket state at entry' field to every setup entry log; then test whether the Thanksgiving rule's exit timing matters (the rule has no edge over ordinary weeks in the archive, so it may simply be retired)."
+  },
+  {
+   "date": "2026-12-01",
+   "kind": "sold_too_early",
+   "title": "VST ran +5.1% after we sold",
+   "lesson": "A winning Thanksgiving trade that skipped the basket gate and exited early is still a process failure; grade it on process, not P&L.",
+   "cause": "decision",
+   "fix": "Make the basket-below-10-day-average gate a logged required check before any seasonal or holiday setup opens; then retest whether the Thanksgiving run-up earns anything beyond parking once the gate is applied to a sample large enough to judge (the desk's round 104 result says it adds nothing to the account either way, so retiring it is the likely answer)."
+  },
+  {
+   "date": "2026-12-01",
+   "kind": "sold_too_early",
+   "title": "VST ran +5.0% after we sold",
+   "lesson": "A winning trade that skipped the basket gate or exited outside its rule is a process failure; grade it on process, not P&L.",
+   "cause": "decision",
+   "fix": "Hard-enforce the basket-below-10-day-average gate in the holiday_trades() code path (or formally retire the Thanksgiving rule, per round 104), and log any manual early exit as an override that gets reviewed."
   }
  ],
  "shadow": [
@@ -112210,7 +112318,7 @@
  },
  "watchdog": {},
  "watchdog_since": "2026-11-23 16:09",
- "watchdog_last": "2026-12-01 09:38",
+ "watchdog_last": "2026-12-01 09:41",
  "earnings_read": [
   "0001193125-26-439858",
   "0001062993-26-005762",
@@ -117747,38 +117855,38 @@
  "news_pending": [],
  "egress": {
   "month": "2026-12",
-  "bytes": 37285968,
-  "last_tx": 848951074,
+  "bytes": 37556714,
+  "last_tx": 849221820,
   "since": "2026-11-29 18:35",
   "parts": {
    "_month": "2026-12",
    "_start_bytes": 0,
    "_since": "2026-12-01 00:01",
    "fetch": [
-    15217702,
-    24356
+    15253312,
+    24418
    ],
    "fetch_new_connections": [
     0,
     198
    ],
    "ai": [
-    3939848,
-    129
+    4007580,
+    131
    ],
-   "_other_bytes": 16955964,
+   "_other_bytes": 17110218,
    "git": [
-    1172454,
-    26
+    1185604,
+    27
    ]
   },
-  "mb": 37.3,
-  "projected_month_mb": 710,
+  "mb": 37.6,
+  "projected_month_mb": 715,
   "split_pct": {
    "fetch": 41,
    "ai": 11,
    "git": 3,
-   "other": 45
+   "other": 46
   }
  },
  "source_health_at": 1796135854.4221654,
@@ -118993,7 +119101,7 @@
     "YOUTUBE_API_KEY"
    ]
   },
-  "checked_at": "2026-12-01 09:35",
+  "checked_at": "2026-12-01 09:38",
   "coverage": {
    "covered": [
     "ALPACA_KEY",
@@ -119014,7 +119122,7 @@
   }
  },
  "jobs_running": {
-  "at": "2026-12-01 09:38",
+  "at": "2026-12-01 09:41",
   "jobs": []
  },
  "putbook_view": {
