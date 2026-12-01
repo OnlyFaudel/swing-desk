@@ -89,7 +89,7 @@ def _save(doc):
 def _get(url):
     import contact
     import ratekeeper
-    return json.loads(ratekeeper.fetch(url, {"User-Agent": contact.ua(), "Accept": "application/json"}, timeout=40))
+    return json.loads(ratekeeper.fetch(url, {"User-Agent": contact.ua(url=url), "Accept": "application/json"}, timeout=40))
 
 
 def _bills(text):

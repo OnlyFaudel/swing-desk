@@ -46,6 +46,7 @@ PEOPLE = {
     "risk":      ("Risk Manager", "vetoes bad setups", 7),
     "auditor":   ("Auditor", "weekly scorecard", 1),
     "strategist": ("Strategist", "weekly theses", 2),
+    "jackpot":   ("Jackpot Desk", "thesis bets with a fixed maximum loss, paper only", 6),
     "postmortem": ("Postmortem", "why a trade won or lost", 3),
     "researcher": ("Research Lead", "proposes ideas and writes the notebook", 5),
     "hunter":    ("Pattern Hunter", "proposes patterns; code tests them on 2008-2026", 6),

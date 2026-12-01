@@ -314,8 +314,14 @@ def ercot(st):
     try:
         today = dt.date.today()
         load = _ercot("np6-345-cd/act_sys_load_by_wzn", {"operatingDayFrom": str(today - dt.timedelta(days=1)), "operatingDayTo": str(today), "size": 100})
+        how = "yesterday and today"
+        if not (load.get("data") or []):  # Dec 1: ERCOT answered with no rows for the date filter; try the newest rows unfiltered
+            diag = {"keys": sorted(load)[:8], "meta": {k: v for k, v in (load.get("_meta") or {}).items() if isinstance(v, (int, str))}}
+            load = _ercot("np6-345-cd/act_sys_load_by_wzn", {"size": 100, "sort": "operatingDay", "dir": "desc"})
+            how = f"newest rows (the date filter gave none: {json.dumps(diag)[:200]})"
         out = {"actual_load_rows": len(load.get("data") or []), "fields": [f.get("name") for f in (load.get("fields") or [])][:12],
-               "latest": (load.get("data") or [None])[-1]}
+               "latest": (load.get("data") or [None])[0 if "newest" in how else -1], "query": how,
+               "meta": {k: v for k, v in (load.get("_meta") or {}).items() if isinstance(v, (int, str))}}
         try:
             oc = _ercot("np3-233-cd/hourly_res_outage_cap", {"size": 50})
             out["outage_capacity_latest"] = (oc.get("data") or [None])[-1]
@@ -328,7 +334,8 @@ def ercot(st):
             pass
         prev.update({"ercot": out, "ercot_at": dt.datetime.now().strftime("%Y-%m-%d %H:%M")})
         json.dump(prev, open(GRID, "w"), indent=1)
-        _health(st, "ERCOT", out["actual_load_rows"] > 0, "" if out["actual_load_rows"] else "no rows", out["actual_load_rows"])
+        _health(st, "ERCOT", out["actual_load_rows"] > 0, "" if out["actual_load_rows"] else f"no rows ({out['query']}; {json.dumps(out['meta'])[:120]})",
+                out["actual_load_rows"])
         return out
     except Exception as e:
         _health(st, "ERCOT", False, f"{type(e).__name__}: {e}")

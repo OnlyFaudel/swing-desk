@@ -1,76 +1,684 @@
-"""Nuclear license tracker: where each new reactor project stands with the NRC and what comes next.
+"""Licensing calendar and schedule tracker (Faudel, Dec 1 2026: "Build a calendar of every dated milestone tied to our stocks
+and sector ... Track the schedules. A date that moves is news, so alert the team and log it. Feed it to the Jackpot desk.").
 
-Hand-kept list (researched Nov 2026). The collector flags new licensing headlines; shocks.py posts them.
-Dates are only filled in when a real date is known; otherwise `window` says roughly when.
+research/licensing/calendar.json is the hand-kept base: every dated milestone (NRC and CNSC licences, mine permits,
+restarts and new builds, enrichment and fuel plants, DOE awards) with its official date, its source, the stocks it hits and
+its kind. How often similar milestones slipped or came early is COMPUTED here from the file's track record (planned vs
+actual dates, each sourced) plus the dated history of each milestone, never typed by hand.
+
+Every evening the VM reads the official pages listed under "watch" (NRC review-schedule tables, the FAST-41 dashboard's
+change log, CNSC facility pages). A target date that moves, a target that turns into an actual date, or a licence date
+that changes is logged to memory/licensing_log.json and posted to the team; the live dates go to memory/licensing_live.json
+and override the base file. Headlines about a tracked project with slip or early words are logged as "news says" (the
+official page confirms or not). The Jackpot desk reads for_jackpot(): known dates are priced in, so it gets each date's
+base rate for slipping or coming early, and for dates past the longest options (2028-2030) the earlier checkpoints.
 """
 import datetime as dt
+import html as _html
+import json
+import os
+import re
 
-NRC_RULE = "NRC must now decide on new reactor applications within 18 months (2025 rules)."
+ROOT = os.path.dirname(os.path.abspath(__file__))
+CAL = os.path.join(ROOT, "research", "licensing", "calendar.json")
+STUDY = os.path.join(ROOT, "research", "licensing", "event_study.json")
+LOG = os.path.join(ROOT, "memory", "licensing_log.json")
+LIVE = os.path.join(ROOT, "memory", "licensing_live.json")
+WATCH = os.path.join(ROOT, "memory", "licensing_watch.json")
+CORE = ("CCJ", "NXE", "UEC", "DNN", "UUUU", "LEU", "BWXT", "CEG", "VST", "TLN")
+ON_TIME_DAYS = 15  # within this many days of the official date counts as on time
+MIN_LEAD_DAYS = 45  # a date closer than this is too close for a thesis bet (the market needs time to notice)
 
-PROJECTS = [
-    {"project": "Natrium, Kemmerer Unit 1 (Wyoming)", "company": "TerraPower (private) with GE Vernova Hitachi",
-     "tickers": ["GEV", "LEU"], "status": "Construction permit issued March 2026 (first for a non-light-water power reactor).",
-     "next": "Building; operating license application later", "window": "operation around 2030-31",
-     "why_it_matters": "Needs HALEU fuel, which mostly means Centrus (LEU). GE Vernova supplies the design."},
-    {"project": "Long Mott (Seadrift, Texas)", "company": "X-energy (private) and Dow", "tickers": ["LEU", "OKLO", "SMR", "NNE"],
-     "status": "Construction permit issued Nov 9 2026: first for a high-temperature gas reactor in nearly 60 years.",
-     "next": "Construction; operating license review", "window": "early 2030s",
-     "why_it_matters": "Proof the NRC can license advanced designs quickly. Read-through for every small-reactor stock."},
-    {"project": "Palisades restart (Michigan)", "company": "Holtec (private)", "tickers": ["CEG", "VST", "TLN"],
-     "status": "NRC approved a key license amendment Oct 14 2026.", "next": "Return to service", "window": "2027",
-     "why_it_matters": "First US plant restarted after shutdown; sets the template for other restarts (like Constellation's Crane)."},
-    {"project": "Palisades SMR-300 (two units)", "company": "Holtec (private)", "tickers": ["SMR", "OKLO"],
-     "status": "Partial construction permit application accepted Feb 2026; safety analysis report filed Sept 2026.",
-     "next": "NRC construction permit decision", "window": "2027 (18-month clock)",
-     "why_it_matters": "Competes with NuScale (SMR) for the same small-reactor customers."},
-    {"project": "AP1000 design certification update", "company": "Westinghouse (49% owned by Cameco)", "tickers": ["CCJ", "BWXT"],
-     "status": "NRC updated the AP1000 certification Oct 14 2026.", "next": "New AP1000 orders and construction starts",
-     "window": "2027 onward", "why_it_matters": "Each new AP1000 means fuel and services income for Cameco through Westinghouse."},
-    {"project": "Aurora powerhouse at Idaho National Lab", "company": "Oklo", "tickers": ["OKLO"],
-     "status": "Licensing with the NRC in progress.", "next": "NRC license decision", "window": "company targets operation by 2028",
-     "why_it_matters": "Oklo has no revenue yet: licensing news is the main thing that moves it."},
-    {"project": "US460 small reactor (77 MW modules)", "company": "NuScale", "tickers": ["SMR"],
-     "status": "NRC standard design approval May 2025.", "next": "A customer's construction permit application",
-     "window": "depends on a customer (TVA / ENTRA1 plans)", "why_it_matters": "Design is approved; what NuScale lacks is a firm order."},
-]
-
-# What licensing news has done to the stocks in 2026 (research/trial_ledger.json: license_events_2026).
-HISTORY = ("2026 licensing approvals: first-day moves were mixed (Long Mott permit: small-reactor stocks +7% to +14%; Kemmerer: +0% to +4%) "
-           "and most of it was gone within 5 trading days. Only 3 events, so this is context, not a trading rule.")
+NRC_RULE = ("NRC new-reactor reviews get a schedule of at most 18 months (2024 ADVANCE Act, 2025 executive orders); "
+            "contested hearings sit outside that schedule.")
 
 KEYWORDS = ("construction permit", "operating license", "combined license", "design certification", "design approval",
             "license amendment", "nrc approves", "nrc approved", "nrc accepts", "nrc issues", "license application",
-            "early site permit", "license renewal", "restart approval")
+            "early site permit", "license renewal", "restart approval", "limited work authorization", "licence",
+            "cnsc", "environmental assessment", "record of decision", "review schedule")
+
+SLIP = re.compile(r"\b(delay(s|ed)?|postpone[sd]?|push(es|ed)? back|slip(s|ped)?|behind schedule|later than (planned|expected)|"
+                  r"extend(s|ed)? the (deadline|schedule|review)|setback|paus(e|ed|es)|halt(s|ed)?|deni(es|ed|al)|reject(s|ed)?)\b", re.I)
+EARLY = re.compile(r"\b(ahead of schedule|earlier than (planned|expected)|accelerat(e|es|ed|ion)|months early|weeks early|"
+                   r"sooner than|moved up|fast[- ]track(s|ed)?)\b", re.I)
+
+_cache = {}
+
+
+# ---------------------------------------------------------------------------------------------------- loading
+def _load_json(path, default):
+    try:
+        mt = os.path.getmtime(path)
+    except OSError:
+        return default
+    hit = _cache.get(path)
+    if hit and hit[0] == mt:
+        return hit[1]
+    try:
+        d = json.load(open(path))
+    except Exception:
+        return default
+    _cache[path] = (mt, d)
+    return d
+
+
+def _save(path, d):
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    json.dump(d, open(path + ".tmp", "w"), indent=1, default=str)
+    os.replace(path + ".tmp", path)
+    _cache.pop(path, None)
+
+
+def calendar():
+    return _load_json(CAL, {"milestones": [], "track_record": [], "agency_record": [], "kinds": {}})
+
+
+def live():
+    return _load_json(LIVE, {})
+
+
+def _d(s):
+    try:
+        return dt.date.fromisoformat(str(s)[:10]) if s else None
+    except ValueError:
+        return None
+
+
+def milestones():
+    """The calendar with the live overlay applied: a date or status the VM saw change on an official page wins."""
+    lv = live()
+    out = []
+    for m in calendar().get("milestones", []):
+        m = dict(m)
+        o = lv.get(m["id"])
+        if o:
+            if o.get("date"):
+                if m.get("date") and o["date"] != m["date"]:
+                    m["base_date"] = m["date"]
+                m["date"], m["label"] = o["date"], o.get("label") or m.get("label")
+            for k in ("status", "done_on", "seen"):
+                if o.get(k):
+                    m[k] = o[k]
+            m["live_source"] = o.get("source")
+        out.append(m)
+    return out
+
+
+def get(mid):
+    return next((m for m in milestones() if m["id"] == mid), None)
+
+
+def auto_checked(m):
+    """True when the tracker can see this milestone get done on its official page by itself (a matched schedule row, or a
+    page whose change means done). Only these can be a Jackpot claim: the bot must be able to check it."""
+    w = (m or {}).get("watch") or {}
+    return bool(w.get("url") and (w.get("match") or w.get("on_change") == "done"))
+
+
+# ---------------------------------------------------------------------------------------------------- base rates
+def _days(a, b):
+    return (_d(b) - _d(a)).days if _d(a) and _d(b) else None
+
+
+WINDOW_DAYS = {"quarter": 91, "season": 91, "half": 182}
+
+
+def timing(planned, actual, precision="day"):
+    """early / on_time / late, judged at the precision the date was given in: a day within 15 days; a month, the same
+    month; a quarter, season or half-year, inside that window; a year, the same year."""
+    p, a = _d(planned), _d(actual)
+    if not p or not a:
+        return None
+    if precision == "month":
+        k = (a.year * 12 + a.month) - (p.year * 12 + p.month)
+    elif precision in WINDOW_DAYS:
+        k = -1 if a < p - dt.timedelta(days=WINDOW_DAYS[precision]) else (1 if a > p else 0)
+    elif precision == "year":
+        k = a.year - p.year
+    else:
+        k = 0 if abs((a - p).days) <= ON_TIME_DAYS else (a - p).days
+    return "early" if k < 0 else ("late" if k > 0 else "on_time")
+
+
+def base_rates(today=None):
+    """For each kind: how often similar milestones slipped or came early, from the sourced track record plus every
+    milestone's dated history (a date that moved). Late/early are measured against the first official date."""
+    today = today or dt.date.today()
+    cal = calendar()
+    rows = []
+    for r in cal.get("track_record", []):
+        if r.get("measure") == "days_after_hearing":
+            continue
+        pr = r.get("precision", "day")
+        if r.get("actual"):
+            rows.append({"kind": r["kind"], "what": r["what"], "days": _days(r["planned"], r["actual"]), "done": True, "src": r.get("source"),
+                         "timing": timing(r["planned"], r["actual"], pr)})
+        elif r.get("current") and r.get("current") != r.get("planned"):
+            rows.append({"kind": r["kind"], "what": r["what"], "days": _days(r["planned"], r["current"]), "done": False, "src": r.get("source"),
+                         "timing": timing(r["planned"], r["current"], pr)})
+        elif r.get("planned") and _d(r["planned"]) and _d(r["planned"]) < today:
+            rows.append({"kind": r["kind"], "what": r["what"], "days": (today - _d(r["planned"])).days, "done": False, "src": r.get("source"),
+                         "still_open": True, "timing": timing(r["planned"], str(today), pr)})
+    linked = {r.get("milestone") for r in cal.get("track_record", []) if r.get("milestone")}
+    for m in milestones():  # milestones whose official date moved (history) but are not in the track record
+        h = [x for x in (m.get("history") or []) if x.get("date")]
+        what = f"{m['project']}: {m['what']}"
+        if len(h) >= 2 and m["id"] not in linked and m.get("same_move_as") not in linked:
+            rows.append({"kind": m["kind"], "what": what, "days": _days(h[0]["date"], h[-1]["date"]), "done": m.get("status") == "done",
+                         "src": h[-1].get("source"), "timing": timing(h[0]["date"], h[-1]["date"], m.get("precision", "day"))})
+    hear = [r for r in cal.get("track_record", []) if r.get("measure") == "days_after_hearing" and r.get("actual")]
+    out = {}
+    for kind in cal.get("kinds", {}):
+        rr = [r for r in rows if r["kind"] == kind and r["days"] is not None and r.get("timing")]
+        early = [r for r in rr if r["timing"] == "early"]
+        late = [r for r in rr if r["timing"] == "late"]
+        ontime = [r for r in rr if r["timing"] == "on_time"]
+        d = sorted(r["days"] for r in rr)
+        o = {"n": len(rr), "early": len(early), "on_time": len(ontime), "late": len(late),
+             "median_days": d[len(d) // 2] if d else None,
+             "examples": [{"what": r["what"], "days": r["days"], "timing": r["timing"], "done": r["done"], "source": r.get("src")} for r in rr],
+             "agency": [f"{a['what']}: {a['value']}" for a in cal.get("agency_record", []) if a["kind"] == kind]}
+        if kind == "cnsc_decision" and hear:
+            lags = sorted(_days(r["planned"], r["actual"]) for r in hear)
+            o["days_after_hearing"] = lags
+        out[kind] = o
+    return out
+
+
+def base_rate_line(kind, rates=None):
+    """One plain sentence for a kind of milestone."""
+    b = (rates or base_rates()).get(kind) or {}
+    bits = []
+    if b.get("n"):
+        mo = lambda x: f"{abs(x) / 30.4:.0f} months" if abs(x) >= 45 else f"{abs(x)} days"
+        ex = sorted(b["examples"], key=lambda e: e["days"])
+        bits.append(f"{b['n']} past date{'s' if b['n'] != 1 else ''}: {b['early']} early, {b['on_time']} on time, {b['late']} late"
+                    + (f" (actual vs the date given: from {mo(ex[0]['days'])} {'before' if ex[0]['days'] < 0 else 'after'} to "
+                       f"{mo(ex[-1]['days'])} {'before' if ex[-1]['days'] < 0 else 'after'})" if len(ex) > 1 else ""))
+    if b.get("days_after_hearing"):
+        x = [str(v) for v in b["days_after_hearing"]]
+        bits.append("CNSC decisions came " + (", ".join(x[:-1]) + " and " + x[-1] if len(x) > 1 else x[0]) + " days after the hearing")
+    bits += b.get("agency") or []
+    return "; ".join(bits) if bits else "no history yet (thin)"
+
+
+# ---------------------------------------------------------------------------------------------------- calendar views
+def upcoming(today=None, days=400, include_undated=False):
+    today = today or dt.date.today()
+    end = today + dt.timedelta(days=days)
+    out = []
+    for m in milestones():
+        if m.get("status") == "done":
+            continue
+        d = _d(m.get("date"))
+        if d is None:
+            if include_undated:
+                out.append(m)
+            continue
+        if d >= today - dt.timedelta(days=60) and d <= end:  # recent past-due dates stay visible (a pending date is news)
+            out.append(m)
+    return sorted(out, key=lambda m: m.get("date") or "9999")
+
+
+def dated(days=45, today=None):
+    """Catalyst-calendar entries (the page's calendar card) for milestones in the next `days`."""
+    today = today or dt.date.today()
+    out = []
+    for m in upcoming(today, days):
+        d = _d(m["date"])
+        if d < today:
+            continue
+        tk = (m.get("tickers") or m.get("readthrough") or [""])[0]
+        out.append({"date": m["date"], "ticker": tk, "what": f"{m['project']}: {m['what']} ({m.get('label')})", "kind": "license"})
+    return out
+
+
+def checkpoints(mid, reach=None):
+    """The earlier milestones that lead to `mid` (checkpoint_for chains, then the same project), dated on or before
+    `reach` when given. These are what an options bet can use when the date itself is past the longest expiry."""
+    ms = milestones()
+    by = {m["id"]: m for m in ms}
+    tgt = by.get(mid)
+    if not tgt:
+        return []
+    chain, todo = [], [mid]
+    while todo:
+        cur = todo.pop()
+        for m in ms:
+            if m.get("checkpoint_for") == cur and m["id"] not in [c["id"] for c in chain]:
+                chain.append(m)
+                todo.append(m["id"])
+    for m in ms:
+        if m["project"] == tgt["project"] and m["id"] != mid and m["id"] not in [c["id"] for c in chain] and m.get("status") != "done":
+            if _d(m.get("date")) and (not _d(tgt.get("date")) or _d(m["date"]) <= _d(tgt["date"])):
+                chain.append(m)
+    chain = [c for c in chain if c.get("status") != "done" and _d(c.get("date")) and (reach is None or _d(c["date"]) <= reach)]
+    return sorted(chain, key=lambda c: c["date"])
+
+
+def for_jackpot(today=None, reach=None):
+    """Candidates for thesis bets: upcoming dated milestones that hit our stocks, each with its base rate for slipping or
+    coming early, and for dates past the options' reach (or undated) the checkpoints that fall inside it.
+    reach: the last date a bet can be built around (longest expiry minus the desk's 3-month cushion)."""
+    today = today or dt.date.today()
+    reach = reach or today + dt.timedelta(days=700)
+    rates = base_rates(today)
+    out = []
+    for m in upcoming(today, days=3000, include_undated=True):
+        if not (m.get("tickers") or m.get("readthrough")):
+            continue
+        d = _d(m.get("date"))
+        row = {"id": m["id"], "project": m["project"], "what": m["what"], "date": m.get("date"), "label": m.get("label"),
+               "date_type": m.get("date_type"), "kind": m["kind"], "tickers": m.get("tickers") or [], "readthrough": m.get("readthrough") or [],
+               "status": m.get("status"), "source": (m.get("source") or {}).get("url"), "bot_can_check_done": auto_checked(m),
+               "base_rate": base_rate_line(m["kind"], rates)}
+        if d and today + dt.timedelta(days=MIN_LEAD_DAYS) <= d <= reach:
+            row["playable"] = True
+        elif d and d < today + dt.timedelta(days=MIN_LEAD_DAYS):
+            row["playable"] = False
+            row["why_not"] = "too close: a bet needs months for the market to notice" if d >= today else "past due: watch for the slip"
+        else:
+            cps = [c for c in checkpoints(m["id"], reach) if _d(c["date"]) >= today + dt.timedelta(days=MIN_LEAD_DAYS)]
+            row["playable"] = bool(cps)
+            row["checkpoints"] = [{"id": c["id"], "what": c["what"], "date": c["date"], "label": c.get("label")} for c in cps]
+            if not cps:
+                row["why_not"] = "beyond the options' reach and no earlier checkpoint"
+        if m.get("history"):
+            row["moved"] = [f"{h.get('seen')}: {h.get('label')}" for h in m["history"]]
+        lags = (rates.get(m["kind"]) or {}).get("days_after_hearing")
+        if lags and m.get("hearing_end"):
+            he = _d(m["hearing_end"])
+            row["expected_window"] = f"{he + dt.timedelta(days=min(lags))} to {he + dt.timedelta(days=max(lags))} (past CNSC decisions after the hearing)"
+        out.append(row)
+    return out
+
+
+def projects_view(today=None):
+    """One line per project: its next milestone (the shape agents.py reads: project/status/next/window)."""
+    today = today or dt.date.today()
+    seen, out = set(), []
+    ms = milestones()
+    for m in sorted(ms, key=lambda x: (x.get("status") == "done", x.get("date") or "9999")):
+        if m["project"] in seen:
+            continue
+        seen.add(m["project"])
+        done = [x for x in ms if x["project"] == m["project"] and x.get("status") == "done"]
+        last = max(done, key=lambda x: x.get("done_on") or "")["what"] + f" ({max(done, key=lambda x: x.get('done_on') or '').get('done_on')})" if done else ""
+        nxt = m if m.get("status") != "done" else None
+        parts = ([f"Done: {last}."] if last else []) + (["PAST DUE."] if nxt and nxt.get("status") == "pending" else []) \
+            + ([] if nxt else ["Nothing pending on file."]) + (["Its date has moved before."] if nxt and nxt.get("history") else [])
+        out.append({"project": m["project"], "tickers": m.get("tickers") or m.get("readthrough") or [],
+                    "status": " ".join(parts),
+                    "next": nxt["what"] if nxt else "-", "window": (nxt.get("label") or nxt.get("date") or "no date") if nxt else "-",
+                    "why_it_matters": m.get("note") or ""})
+    return out
+
+
+# ---------------------------------------------------------------------------------------------------- news
+def _keys():
+    ks = []
+    for m in milestones():
+        for k in m.get("news_keys") or []:
+            ks.append((k.lower(), m))
+    return ks
 
 
 def is_license_news(text):
     t = (text or "").lower()
-    return any(k in t for k in KEYWORDS)
+    return any(k in t for k in KEYWORDS) and ("nrc" in t or "cnsc" in t or "nuclear" in t or "licen" in t or "permit" in t) \
+        or any(k in t for k, _ in _keys() if len(k) > 5 and ("licen" in t or "permit" in t or "approv" in t or "restart" in t))
 
 
-KEYS = {"Natrium": ("natrium", "kemmerer", "terrapower"), "Long Mott": ("long mott", "x-energy", "seadrift"),
-        "Palisades restart": ("palisades",), "Palisades SMR-300": ("smr-300", "holtec"), "AP1000": ("ap1000", "westinghouse"),
-        "Aurora": ("oklo", "aurora"), "US460": ("nuscale", "us460")}
+def projects_in(text):
+    t = (text or "").lower()
+    out = {}
+    for k, m in _keys():
+        if k in t:
+            out.setdefault(m["project"], []).append(m)
+    return out
 
 
 def tickers_for(text):
-    t = (text or "").lower()
     out = []
-    for p in PROJECTS:
-        for name, keys in KEYS.items():
-            if name.lower() in p["project"].lower() and any(k in t for k in keys):
-                out += [x for x in p["tickers"] if x not in out]
+    for ms in projects_in(text).values():
+        for m in ms:
+            for x in (m.get("tickers") or []) + (m.get("readthrough") or []):
+                if x not in out:
+                    out.append(x)
     return out or ["OKLO", "SMR", "NNE", "LEU"]
 
 
-def dated(days=45, today=None):
-    """Catalyst-calendar entries for milestones with a known date."""
-    today = today or dt.date.today()
-    end = str(today + dt.timedelta(days=days))
-    return [{"date": p["date"], "ticker": (p["tickers"] or [""])[0], "what": f"{p['project']}: {p['next']}", "kind": "license"}
-            for p in PROJECTS if p.get("date") and str(today) <= p["date"] <= end]
+def news_moves(text):
+    """A headline about a tracked project with slip or early words: [{project, direction, words, next milestone}]."""
+    sl, ea = SLIP.search(text or ""), EARLY.search(text or "")
+    if not (sl or ea):
+        return []
+    out = []
+    for proj, ms in projects_in(text).items():
+        nxt = sorted([m for m in ms if m.get("status") != "done"], key=lambda m: m.get("date") or "9999")
+        out.append({"project": proj, "direction": "later" if sl and not ea else ("earlier" if ea and not sl else "unclear"),
+                    "words": (sl or ea).group(0), "milestone": nxt[0]["id"] if nxt else None,
+                    "official_date": nxt[0].get("date") if nxt else None, "tickers": tickers_for(proj.lower())})
+    return out
+
+
+def calendar_line(text):
+    """For a licensing headline: the tracked project's next official date and how often such dates moved."""
+    lines = []
+    rates = None
+    for proj, ms in list(projects_in(text).items())[:2]:
+        nxt = sorted([m for m in ms if m.get("status") != "done" and m.get("date")], key=lambda m: m["date"])
+        if not nxt:
+            continue
+        rates = rates or base_rates()
+        m = nxt[0]
+        lines.append(f"Calendar: {proj}: {m['what']} officially {m.get('label') or m['date']} ({m.get('date_type', '').replace('_', ' ')}). "
+                     f"Similar dates: {base_rate_line(m['kind'], rates)}.")
+    return " ".join(lines)
+
+
+# ---------------------------------------------------------------------------------------------------- the event study line
+def history_line():
+    s = _load_json(STUDY, {})
+    return s.get("line") or ("Licensing approvals in 2023-26: first-day moves were mixed and most of it was gone within 5 trading days "
+                             "(research/licensing/event_study.json not built yet).")
+
+
+HISTORY = history_line()
 
 
 def summary():
-    return {"rule": NRC_RULE, "history": HISTORY,
-            "projects": [{k: p.get(k) for k in ("project", "company", "tickers", "status", "next", "window", "why_it_matters")} for p in PROJECTS]}
+    return {"rule": NRC_RULE, "history": history_line(), "projects": projects_view(),
+            "moves_logged": len(recent_log(365)), "last_moves": recent_log(30)[-5:]}
+
+
+# ---------------------------------------------------------------------------------------------------- the log
+def recent_log(days=30, today=None):
+    today = today or dt.date.today()
+    cut = str(today - dt.timedelta(days=days))
+    return [e for e in (_load_json(LOG, {"entries": []}).get("entries") or []) if str(e.get("seen", "")) >= cut]
+
+
+def log(entry):
+    import secrets_guard
+    d = _load_json(LOG, {"entries": []})
+    d = {"entries": list(d.get("entries") or [])}
+    d["entries"].append(secrets_guard.scrub_obj(entry))
+    d["entries"] = d["entries"][-1000:]
+    _save(LOG, d)
+
+
+def set_live(mid, **kw):
+    lv = dict(live())
+    cur = dict(lv.get(mid) or {})
+    cur.update({k: v for k, v in kw.items() if v is not None})
+    lv[mid] = cur
+    _save(LIVE, lv)
+
+
+# ---------------------------------------------------------------------------------------------------- page parsing
+MONTHS = {m: i for i, m in enumerate(("january", "february", "march", "april", "may", "june", "july", "august", "september",
+                                      "october", "november", "december"), 1)}
+SEASON_END = {"spring": (6, 20), "summer": (9, 22), "fall": (12, 20), "autumn": (12, 20), "winter": (3, 20)}
+DATE_RE = re.compile(r"(\d{1,2}/\d{1,2}/\d{4}|\d{2}-\d{2}-\d{4}|(?:January|February|March|April|May|June|July|August|September|October|"
+                     r"November|December)\s+(?:\d{1,2},\s*)?\d{4}|(?:Spring|Summer|Fall|Autumn|Winter)\s+\d{4})")
+FLAG_RE = re.compile(r"^\s*(?:\||[-\u2013\u2014])\s*(?:[-\u2013\u2014]\s*)?([AT])(?=\s|\||$)")
+BIG_WORDS = re.compile(r"final (safety|environmental|ea\b|documentation)|decision|permit (issued|granted)|licen[cs]e (issued|granted|renewed)|"
+                       r"renew|approv|denied|deni(al|es)|record of decision", re.I)
+
+
+def parse_date(s):
+    """'6/16/2026' / '11-17-2027' -> that day; 'February 2027' -> the month's last day (precision month); 'May 7, 2026';
+    'Fall 2026' -> the season's last day (precision season)."""
+    s = s.strip()
+    m = re.match(r"(\d{1,2})/(\d{1,2})/(\d{4})$", s) or re.match(r"(\d{2})-(\d{2})-(\d{4})$", s)
+    if m:
+        try:
+            return dt.date(int(m.group(3)), int(m.group(1)), int(m.group(2))), "day"
+        except ValueError:
+            return None, None
+    m = re.match(r"([A-Za-z]+)\s+(\d{1,2}),\s*(\d{4})$", s)
+    if m and m.group(1).lower() in MONTHS:
+        try:
+            return dt.date(int(m.group(3)), MONTHS[m.group(1).lower()], int(m.group(2))), "day"
+        except ValueError:
+            return None, None
+    m = re.match(r"([A-Za-z]+)\s+(\d{4})$", s)
+    if m and m.group(1).lower() in MONTHS:
+        y, mo = int(m.group(2)), MONTHS[m.group(1).lower()]
+        nxt = dt.date(y + (mo == 12), mo % 12 + 1, 1)
+        return nxt - dt.timedelta(days=1), "month"
+    if m and m.group(1).lower() in SEASON_END:
+        y = int(m.group(2)) + (m.group(1).lower() == "winter")
+        mo, dd = SEASON_END[m.group(1).lower()]
+        return dt.date(y, mo, dd), "season"
+    return None, None
+
+
+def page_text(raw):
+    """HTML -> one text line per table row / paragraph, cells joined with ' | '."""
+    if isinstance(raw, bytes):
+        raw = raw.decode("utf-8", "replace")
+    t = re.sub(r"(?is)<(script|style|noscript)[^>]*>.*?</\1>", " ", raw)
+    t = re.sub(r"(?i)</t[dh]\s*>", " | ", t)
+    t = re.sub(r"(?i)<br\s*/?>|</(tr|p|li|div|h[1-6]|dt|dd|caption)\s*>", "\n", t)
+    t = re.sub(r"(?s)<[^>]+>", " ", t)
+    t = _html.unescape(t).replace("\xa0", " ")
+    lines = []
+    for ln in t.split("\n"):
+        ln = re.sub(r"\s+", " ", ln).strip(" |")
+        if ln:
+            lines.append(ln)
+    return lines
+
+
+def _norm(s):
+    return re.sub(r"[^a-z0-9]+", " ", (s or "").lower()).strip()
+
+
+def parse_rows(lines, parser):
+    """{key: {"label", "context", "dates": [iso...], "flag": "A"|"T"|None, "precision", "done"}} for a page's dated rows.
+    A row's key is its own text (plus the section above it when the text is short, e.g. "Estimated Completion" under each
+    licensing action); a line that starts with its date (a news list) is keyed by the text after the date."""
+    rows, ctx = {}, ""
+    for ln in lines:
+        found = list(DATE_RE.finditer(ln))
+        if not found:
+            if len(ln) > 25 and not ln.lower().startswith(("skip to", "an official website", "here's how")):
+                ctx = ln
+            continue
+        label = ln[:found[0].start()].strip(" |:-\u2013\u2014")
+        dates, flag, prec = [], None, None
+        for f in found:
+            d, p = parse_date(f.group(1))
+            if d:
+                dates.append(str(d))
+                prec = p
+                fm = FLAG_RE.match(ln[f.end():])
+                if fm:
+                    flag = fm.group(1)
+                elif p == "season" or re.match(r"\s*\(?(projected|estimated|expected|target)", ln[f.end():], re.I):
+                    flag = flag or "T"
+        if not dates:
+            continue
+        done = None
+        if parser == "fast41_changes":
+            tail = ln[found[-1].end():].lower()
+            done = ("yes" in tail.split("---")[-1]) if "---" in tail else None
+        if not label:  # "November 2026: Commission public hearing ..." -> keyed by its title
+            label = ln[found[0].end():].strip(" |:-\u2013\u2014")[:160]
+            key = "item | " + _norm(label)[:90]
+        elif parser == "fast41_changes" or len(label) >= 30:
+            key = _norm(label)[:90]
+        else:
+            key = _norm(ctx)[:60] + " | " + _norm(label)[:60]
+        k, i = key, 2
+        while k in rows and rows[k]["dates"] != dates:
+            k, i = f"{key} #{i}", i + 1
+        rows[k] = {"label": (label or ctx)[:160], "context": ctx[:120], "dates": dates, "flag": flag, "precision": prec, "done": done}
+    return rows
+
+
+def _same(a, b, prec):
+    if not a or not b:
+        return a == b
+    return a[:7] == b[:7] if prec in ("month", "season") else a == b
+
+
+def _match(m, row):
+    keys = [k.lower() for k in ((m.get("watch") or {}).get("match") or [])]
+    hay = (row["label"] + " " + row.get("context", "")).lower()
+    return bool(keys) and any(k in hay for k in keys)
+
+
+def compare(url, parser, old, new, ms, today):
+    """Changes between two snapshots of one page, matched to calendar milestones where possible. The first reading
+    compares matched rows with the calendar's own dates (so a move since the research shows once), unless the milestone
+    says compare_base: false. A milestone with on_change: done is marked done when its row changes (a CNSC page's licence
+    dates change when the renewal is decided)."""
+    out = []
+    first = old is None
+    old = old or {}
+    for key, r in new.items():
+        hit = [m for m in ms if (m.get("watch") or {}).get("url") == url and _match(m, r)]
+        mid = hit[0]["id"] if hit else None
+        w = (hit[0].get("watch") or {}) if hit else {}
+        o = old.get(key)
+        cur = r["dates"][-1]
+        if parser == "fast41_changes":  # a change log: every new (milestone, original, current) line is a change
+            if o and o["dates"] == r["dates"] and o.get("done") == r.get("done"):
+                continue
+            if first and not hit:
+                continue
+            for m in hit:
+                base = m.get("date")
+                if r.get("done") and m.get("status") != "done":
+                    out.append({"type": "done", "milestone": m["id"], "row": r["label"], "before": base, "after": cur})
+                elif base and not _same(base, cur, r["precision"]):
+                    out.append({"type": "moved", "milestone": m["id"], "row": r["label"], "before": base, "after": cur})
+            if not hit and not first:
+                out.append({"type": "row_changed", "milestone": None, "row": r["label"], "before": (o or {}).get("dates"), "after": r["dates"]})
+            continue
+        if first:
+            for m in hit:
+                da = (m.get("watch") or {}).get("done_if_after")
+                if da and m.get("status") != "done" and _d(cur) and _d(cur) > _d(da) and _d(cur) <= today:
+                    out.append({"type": "done", "milestone": m["id"], "row": r["label"], "before": m.get("date"), "after": cur})
+                    continue
+                if not (m.get("watch") or {}).get("compare_base", True):
+                    continue
+                base = m.get("date")
+                actual = r["flag"] == "A" or (r["flag"] is None and _d(cur) and _d(cur) <= today)
+                if actual and m.get("status") != "done" and base and _d(cur) and abs((_d(cur) - _d(base)).days) < 400:
+                    out.append({"type": "done", "milestone": m["id"], "row": r["label"], "before": base, "after": cur})
+                elif not actual and base and not _same(base, cur, r["precision"]):
+                    out.append({"type": "moved", "milestone": m["id"], "row": r["label"], "before": base, "after": cur})
+            continue
+        if o is None:
+            if hit and hit[0].get("status") != "done":
+                kind = "moved" if r["flag"] == "T" or (_d(cur) and _d(cur) > today) else "done"
+                out.append({"type": kind, "milestone": mid, "row": r["label"], "before": hit[0].get("date"), "after": cur, "flag": r["flag"]})
+            else:
+                out.append({"type": "new_row", "milestone": mid, "row": r["label"], "before": None, "after": cur, "flag": r["flag"]})
+            continue
+        ocur = o["dates"][-1]
+        changed = not _same(ocur, cur, r["precision"]) or (len(r["dates"]) != len(o["dates"]) and parser != "cnsc_facility")
+        if hit and w.get("on_change") == "done" and changed:
+            out.append({"type": "done", "milestone": mid, "row": r["label"], "before": ocur, "after": cur})
+        elif o.get("flag") != "A" and r.get("flag") == "A":
+            out.append({"type": "done", "milestone": mid, "row": r["label"], "before": ocur, "after": cur})
+        elif o.get("flag") == "T" and r.get("flag") is None and changed and _d(cur) and _d(cur) <= today:
+            out.append({"type": "done", "milestone": mid, "row": r["label"], "before": ocur, "after": cur})
+        elif changed:
+            out.append({"type": "moved", "milestone": mid, "row": r["label"], "before": ocur, "after": cur, "flag": r.get("flag")})
+    return out
+
+
+def _fetch(url):
+    import ratekeeper
+    return ratekeeper.fetch(url, {"User-Agent": "Mozilla/5.0 (swing-desk licensing calendar; official pages only)",
+                                  "Accept": "text/html,application/xhtml+xml"}, timeout=30)
+
+
+def track(today=None, fetch=None):
+    """Read every watched official page once, compare with the last snapshot, log and return the changes.
+    Each change: {type moved|done|new_row|row_changed|unreadable, milestone, project, row, before, after, days, url, tickers}."""
+    today = today or dt.date.today()
+    fetch = fetch or _fetch
+    snap = dict(_load_json(WATCH, {}))
+    ms = milestones()
+    by = {m["id"]: m for m in ms}
+    urls = {}
+    for m in ms:
+        w = m.get("watch") or {}
+        if w.get("url"):
+            urls.setdefault(w["url"], w.get("parser", "text"))
+    changes = []
+    for url, parser in urls.items():
+        prev = snap.get(url) or {}
+        try:
+            lines = page_text(fetch(url))
+            rows = parse_rows(lines, parser)
+            if not rows:
+                raise ValueError("no dated rows on the page")
+        except Exception as e:
+            import secrets_guard
+            prev["fails"] = int(prev.get("fails", 0)) + 1
+            prev["last_error"] = secrets_guard.scrub(str(e))[:160]
+            snap[url] = prev
+            if prev["fails"] == 3:
+                changes.append({"type": "unreadable", "milestone": None, "url": url, "row": prev["last_error"]})
+            continue
+        for c in compare(url, parser, prev.get("rows"), rows, ms, today):
+            m = by.get(c.get("milestone")) or {}
+            c.update(url=url, project=m.get("project") or next((x["project"] for x in ms if (x.get("watch") or {}).get("url") == url), url),
+                     what=m.get("what"), tickers=(m.get("tickers") or []) + [t for t in (m.get("readthrough") or []) if t not in (m.get("tickers") or [])],
+                     days=_days(c.get("before"), c.get("after")) if isinstance(c.get("before"), str) else None,
+                     baseline=not prev.get("rows"))
+            changes.append(c)
+        snap[url] = {"rows": rows, "checked": str(today), "fails": 0}
+    seen_c, uniq = set(), []
+    for c in changes:  # one alert per milestone and kind (a CNSC renewal changes both licence dates)
+        k = (c.get("milestone"), c["type"]) if c.get("milestone") else id(c)
+        if k not in seen_c:
+            seen_c.add(k)
+            uniq.append(c)
+    changes = uniq
+    for c in changes:
+        mid = c.get("milestone")
+        if c["type"] in ("moved", "done") and mid:
+            set_live(mid, date=c["after"] if c["type"] == "moved" else None, status="done" if c["type"] == "done" else None,
+                     done_on=c["after"] if c["type"] == "done" else None, seen=str(today), source=c["url"],
+                     label=f"{c['row'][:80]} ({c['after']}, seen {today})")
+        log({"seen": str(today), **{k: c.get(k) for k in ("type", "milestone", "project", "what", "row", "before", "after", "days", "url", "tickers", "baseline")}})
+    _save(WATCH, snap)
+    return changes
+
+
+def change_text(c):
+    """A change in one plain sentence for the team."""
+    if c["type"] == "unreadable":
+        return f"Licensing calendar: can't read {c['url']} for 3 days ({c.get('row')}); its dates aren't being checked."
+    who = f"{c.get('project')}: {c.get('what') or c.get('row')}"
+    tk = f" Hits {', '.join(c['tickers'][:5])}." if c.get("tickers") else ""
+    if c["type"] == "moved":
+        d = c.get("days")
+        way = "" if d is None else (f" {abs(d)} days {'LATER' if d > 0 else 'EARLIER'}" if abs(d) < 60 else f" {abs(d) / 30.4:.0f} months {'LATER' if d > 0 else 'EARLIER'}")
+        return f"DATE MOVED{way}: {who} was {c.get('before')}, the official page now says {c.get('after')}.{tk} Source: {c['url']}"
+    if c["type"] == "done":
+        d = _days(c.get("before"), c.get("after")) if c.get("before") else None
+        when = "" if d is None else (" on schedule" if abs(d) <= ON_TIME_DAYS else f", {abs(d)} days {'early' if d < 0 else 'late'}")
+        return f"DONE{when}: {who} on {c.get('after')} (the date on file was {c.get('before')}).{tk} Source: {c['url']}"
+    if c["type"] == "new_row":
+        return f"New schedule line on the official page for {c.get('project')}: {c.get('row')} {c.get('after')}{' (' + c['flag'] + ')' if c.get('flag') else ''}. Source: {c['url']}"
+    return f"Schedule page changed for {c.get('project')}: {c.get('row')} now {c.get('after')}. Source: {c['url']}"
+
+
+def is_big(c):
+    """Moves and completions of a milestone on file are news, and so is any new or changed line on an official page that
+    reads like a decision (final reports, permits or licences issued, renewals, denials). The rest goes to the page quietly."""
+    if c.get("baseline") and not c.get("milestone"):
+        return False
+    if c["type"] in ("moved", "done") and c.get("milestone"):
+        return True
+    return c["type"] in ("new_row", "moved", "done", "row_changed") and bool(BIG_WORDS.search(str(c.get("row") or "")))

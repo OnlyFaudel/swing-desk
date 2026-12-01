@@ -35,7 +35,7 @@ CODES = {"P": "buy", "S": "sell", "M": "option exercise", "F": "tax withholding"
 def _get(url):
     import contact
     import ratekeeper
-    return ratekeeper.fetch(url, {"User-Agent": contact.ua()}, timeout=30)
+    return ratekeeper.fetch(url, {"User-Agent": contact.ua(url=url)}, timeout=30)
 
 
 def _out():
