@@ -1,3 +1,4 @@
+# RETIRED 2026-12-01: use research/round64_data_official.py (official data/daily prices, no Yahoo; Faudel, Nov 30).
 """Rebuilds the data files that research/round64_darwin_sweep.py (and round58) read from /tmp, using yfinance.
 
 Run once in a fresh environment:  python3 research/round64_data.py
