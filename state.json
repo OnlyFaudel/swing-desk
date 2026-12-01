@@ -16825,17 +16825,17 @@
  },
  "spend": {
   "day": "2026-12-01",
-  "day_usd": 0.34369,
+  "day_usd": 0.34519,
   "month": "2026-12",
-  "month_usd": 0.34369,
-  "total_usd": 4.63385,
+  "month_usd": 0.34519,
+  "total_usd": 4.63535,
   "by_role": {
    "macro": 0.33813,
    "whale": 0.05766,
    "crowd": 0.04076,
    "level": 0.70623,
    "scout": 0.43775,
-   "review": 0.29182,
+   "review": 0.29332,
    "auditor": 0.04723,
    "strategist": 0.18937,
    "pm": 0.77507,
@@ -16973,8 +16973,8 @@
      0
     ],
     "review": [
-     0.00817,
-     5,
+     0.00967,
+     6,
      0
     ],
     "risk": [
@@ -17637,20 +17637,20 @@
  ],
  "broker": "alpaca-paper",
  "last_prices": {
-  "CCJ": 66.66,
-  "NXE": 7.59,
-  "UEC": 6.25,
-  "DNN": 2.03,
-  "UUUU": 6.08,
-  "LEU": 89.72,
-  "BWXT": 120.7,
-  "CEG": 242.18,
-  "VST": 128.45,
-  "TLN": 378.57,
-  "AMD": 436.56,
-  "SPY": 735.13
+  "CCJ": 67.07,
+  "NXE": 7.64,
+  "UEC": 6.34,
+  "DNN": 2.04,
+  "UUUU": 6.16,
+  "LEU": 90.51,
+  "BWXT": 120.86,
+  "CEG": 242.85,
+  "VST": 128.86,
+  "TLN": 380.02,
+  "AMD": 437.01,
+  "SPY": 735.54
  },
- "last_cycle": "2026-12-01 09:41 ET",
+ "last_cycle": "2026-12-01 09:43 ET",
  "ops": {
   "rejects": [
    1795639259.8065941,
@@ -17702,10 +17702,10 @@
   ]
  },
  "brakes": {
-  "equity": 1055.79,
-  "day_pct": 0.22,
-  "week_pct": 1.43,
-  "drawdown_pct": -0.43,
+  "equity": 1055.9,
+  "day_pct": 0.23,
+  "week_pct": 1.44,
+  "drawdown_pct": -0.42,
   "no_new_today": false,
   "no_new_week": false,
   "risk_mult": 1.0,
@@ -23643,6 +23643,14 @@
   [
    "2026-12-01 09:41",
    1055.79
+  ],
+  [
+   "2026-12-01 09:42",
+   1056.11
+  ],
+  [
+   "2026-12-01 09:43",
+   1055.9
   ]
  ],
  "nowcast": {
@@ -68509,7 +68517,7 @@
     0.8974
    ]
   },
-  "time": "2026-12-01 09:41"
+  "time": "2026-12-01 09:43"
  },
  "gap_flags": {},
  "inbox_seen": [
@@ -83204,6 +83212,27 @@
    ],
    "practice": false,
    "end": "09:41"
+  },
+  {
+   "id": "20261201094325268197",
+   "title": "Instant review: NXE ran +5.0% after we sold",
+   "tickers": [
+    "NXE"
+   ],
+   "kind": "postmortem",
+   "start": "2026-12-01 09:43",
+   "msgs": [
+    {
+     "t": "09:43",
+     "who": "review",
+     "to": "team",
+     "text": "This NXE Thanksgiving trade made $0.95 but broke process: the basket-below-10-day-average gate apparently wasn't checked before entry, and it exited after 2 sessions rather than the rule's hold. Gross P&L doesn't rescue that. The desk's own round-104 test found the Thanksgiving rule adds nothing to the account with or without the gate, so this is a process lesson on a rule we should consider retiring, not a reason to change the sharp-drop or panic rules.",
+     "outcome": false,
+     "notes": "lesson: A winning Thanksgiving trade that skipped the basket gate and exited outside its rule is a process failure: grade it on process, not P&L.\nbad luck or bad rule: decision\nfix: Confirm from the trade log whether the basket gate was checked before the entry; if it wasn't, add a required gate-check field to the holiday_trades() entry log. Given round 104 showed the Thanksgiving rule adds nothing even with the gate, consider retiring it rather than tuning it.\nwhy: The trade's own record says the gate was skipped and the exit was early, so the process failed regardless of the $0.95 gain. Round 104 (official 2016-2026 prices) showed the Thanksgiving run-up adds about 0.06% a year to the account with or without the gate, so the outcome carries no signal either way.\nfiles read: NXE Snapshot, NXE Discoveries, rule_scoreboard"
+    }
+   ],
+   "practice": false,
+   "end": "09:43"
   }
  ],
  "feed": [
@@ -96631,6 +96660,21 @@
     "sub": "Instant review: the team learns from it right away"
    },
    "thread": null
+  },
+  {
+   "t": "2026-12-01 09:43",
+   "who": "review",
+   "kind": "learn",
+   "title": null,
+   "text": "This NXE Thanksgiving trade made $0.95 but broke process: the basket-below-10-day-average gate apparently wasn't checked before entry, and it exited after 2 sessions rather than the rule's hold. Gross P&L doesn't rescue that. The desk's own round-104 test found the Thanksgiving rule adds nothing to the account with or without the gate, so this is a process lesson on a rule we should consider retiring, not a reason to change the sharp-drop or panic rules.\n\nLesson: A winning Thanksgiving trade that skipped the basket gate and exited outside its rule is a process failure: grade it on process, not P&L.\nFix to test Saturday: Confirm from the trade log whether the basket gate was checked before the entry; if it wasn't, add a required gate-check field to the holiday_trades() entry log. Given round 104 showed the Thanksgiving rule adds nothing even with the gate, consider retiring it rather than tuning it.",
+   "tickers": [
+    "NXE"
+   ],
+   "art": {
+    "big": "NXE ran +5.0% after we sold",
+    "sub": "Instant review: the team learns from it right away"
+   },
+   "thread": null
   }
  ],
  "feed_people": {
@@ -98043,7 +98087,7 @@
   ]
  },
  "intel_view": {
-  "updated": "2026-12-01 09:41",
+  "updated": "2026-12-01 09:43",
   "total": 1674,
   "week": 690,
   "places": {
@@ -101304,6 +101348,10 @@
   {
    "q": "Instant review fix (sold_too_early): Hard-enforce the basket-below-10-day-average gate in the holiday_trades() code path (or formally retire the Thanksgiving rule, per round 104), and log any manual early exit as an override that gets reviewed.",
    "date": "2026-12-01"
+  },
+  {
+   "q": "Instant review fix (sold_too_early): Confirm from the trade log whether the basket gate was checked before the entry; if it wasn't, add a required gate-check field to the holiday_trades() entry log. Given round 104 showed the Thanksgiving rule adds nothing even with the gate, consider retiring it rather than tuning it.",
+   "date": "2026-12-01"
   }
  ],
  "research_candidates": [
@@ -101650,7 +101698,7 @@
    "built": "2026-12-01 09:26"
   }
  ],
- "heartbeat": "2026-12-01 09:41",
+ "heartbeat": "2026-12-01 09:43",
  "boss_watch": {
   "BWXT": "2026-12-01",
   "TLN": "2026-12-01",
@@ -101658,7 +101706,7 @@
   "LEU": "2026-12-07",
   "VST": "2026-12-07"
  },
- "_pushed_feed": 1046,
+ "_pushed_feed": 1048,
  "people_view": {
   "CCJ": {
    "ceo": "Mr. Timothy S. Gitzel",
@@ -101889,11 +101937,11 @@
   ]
  },
  "boss_watch_px": {
-  "BWXT": 120.69999694824219,
-  "TLN": 378.57000732421875,
-  "CEG": 242.1750030517578,
-  "LEU": 89.72480010986328,
-  "VST": 128.4499969482422
+  "BWXT": 120.86000061035156,
+  "TLN": 380.0199890136719,
+  "CEG": 242.84500122070312,
+  "LEU": 90.51000213623047,
+  "VST": 128.86000061035156
  },
  "notes_audit": {
   "scout": {
@@ -102451,8 +102499,8 @@
    "since": "2026-11-23"
   },
   "review": {
-   "asked": 22,
-   "used": 18,
+   "asked": 23,
+   "used": 19,
    "notes": {
     "CEG Leadership and insiders": 1,
     "TLN Leadership and insiders": 1,
@@ -102481,10 +102529,12 @@
     "SECTOR Basket gate for every rule": 1,
     "BWXT Deals and contracts": 1,
     "BWXT Snapshot": 1,
-    "rule_scoreboard": 2,
+    "rule_scoreboard": 3,
     "CCJ Discoveries": 1,
     "desk_research_archive": 2,
-    "VST Snapshot": 1
+    "VST Snapshot": 1,
+    "NXE Snapshot": 1,
+    "NXE Discoveries": 1
    },
    "since": "2026-11-23"
   },
@@ -102792,7 +102842,7 @@
    ],
    [
     "2026-12-01",
-    66.66
+    67.07
    ]
   ],
   "NXE": [
@@ -102914,7 +102964,7 @@
    ],
    [
     "2026-12-01",
-    7.59
+    7.64
    ]
   ],
   "UEC": [
@@ -103036,7 +103086,7 @@
    ],
    [
     "2026-12-01",
-    6.25
+    6.34
    ]
   ],
   "DNN": [
@@ -103158,7 +103208,7 @@
    ],
    [
     "2026-12-01",
-    2.03
+    2.04
    ]
   ],
   "UUUU": [
@@ -103280,7 +103330,7 @@
    ],
    [
     "2026-12-01",
-    6.08
+    6.16
    ]
   ],
   "LEU": [
@@ -103402,7 +103452,7 @@
    ],
    [
     "2026-12-01",
-    89.72
+    90.51
    ]
   ],
   "BWXT": [
@@ -103524,7 +103574,7 @@
    ],
    [
     "2026-12-01",
-    120.7
+    120.86
    ]
   ],
   "CEG": [
@@ -103646,7 +103696,7 @@
    ],
    [
     "2026-12-01",
-    242.18
+    242.85
    ]
   ],
   "VST": [
@@ -103768,7 +103818,7 @@
    ],
    [
     "2026-12-01",
-    128.45
+    128.86
    ]
   ],
   "TLN": [
@@ -103890,7 +103940,7 @@
    ],
    [
     "2026-12-01",
-    378.57
+    380.02
    ]
   ],
   "AMD": [
@@ -104012,7 +104062,7 @@
    ],
    [
     "2026-12-01",
-    436.56
+    437.01
    ]
   ]
  },
@@ -107247,7 +107297,8 @@
    "date": "2026-11-27",
    "pnl": 0.95,
    "why_out": "Thanksgiving run-up trade: held 2 sessions",
-   "setup": "thanksgiving"
+   "setup": "thanksgiving",
+   "flagged": true
   },
   {
    "ticker": "VST",
@@ -111926,6 +111977,14 @@
    "lesson": "A winning trade that skipped the basket gate or exited outside its rule is a process failure; grade it on process, not P&L.",
    "cause": "decision",
    "fix": "Hard-enforce the basket-below-10-day-average gate in the holiday_trades() code path (or formally retire the Thanksgiving rule, per round 104), and log any manual early exit as an override that gets reviewed."
+  },
+  {
+   "date": "2026-12-01",
+   "kind": "sold_too_early",
+   "title": "NXE ran +5.0% after we sold",
+   "lesson": "A winning Thanksgiving trade that skipped the basket gate and exited outside its rule is a process failure: grade it on process, not P&L.",
+   "cause": "decision",
+   "fix": "Confirm from the trade log whether the basket gate was checked before the entry; if it wasn't, add a required gate-check field to the holiday_trades() entry log. Given round 104 showed the Thanksgiving rule adds nothing even with the gate, consider retiring it rather than tuning it."
   }
  ],
  "shadow": [
@@ -112318,7 +112377,7 @@
  },
  "watchdog": {},
  "watchdog_since": "2026-11-23 16:09",
- "watchdog_last": "2026-12-01 09:41",
+ "watchdog_last": "2026-12-01 09:43",
  "earnings_read": [
   "0001193125-26-439858",
   "0001062993-26-005762",
@@ -117855,70 +117914,70 @@
  "news_pending": [],
  "egress": {
   "month": "2026-12",
-  "bytes": 37556714,
-  "last_tx": 849221820,
+  "bytes": 37792033,
+  "last_tx": 849457139,
   "since": "2026-11-29 18:35",
   "parts": {
    "_month": "2026-12",
    "_start_bytes": 0,
    "_since": "2026-12-01 00:01",
    "fetch": [
-    15253312,
-    24418
+    15283818,
+    24470
    ],
    "fetch_new_connections": [
     0,
     198
    ],
    "ai": [
-    4007580,
-    131
+    4040381,
+    132
    ],
-   "_other_bytes": 17110218,
+   "_other_bytes": 17267984,
    "git": [
-    1185604,
-    27
+    1199850,
+    28
    ]
   },
-  "mb": 37.6,
-  "projected_month_mb": 715,
+  "mb": 37.8,
+  "projected_month_mb": 718,
   "split_pct": {
-   "fetch": 41,
+   "fetch": 40,
    "ai": 11,
    "git": 3,
    "other": 46
   }
  },
- "source_health_at": 1796135854.4221654,
+ "source_health_at": 1796136209.3127413,
  "source_health": {
-  "at": "2026-12-01 09:35",
+  "at": "2026-12-01 09:43",
   "sites": {
    "news.google.com": {
-    "calls_24h": 21810,
-    "failed_24h": 243,
+    "calls_24h": 21883,
+    "failed_24h": 245,
     "status": "ok",
     "cool_min_left": 0,
     "last_error": "HTTP 429",
     "gone": [],
-    "last_ok": 1796135853
+    "last_ok": 1796136209
    },
    "feeds.finance.yahoo.com": {
-    "calls_24h": 13886,
+    "calls_24h": 13949,
     "failed_24h": 0,
     "status": "ok",
     "cool_min_left": 0,
     "last_error": "",
     "gone": [],
-    "last_ok": 1796135852
+    "last_ok": 1796136209
    },
    "data.sec.gov": {
-    "calls_24h": 10798,
+    "calls_24h": 10848,
     "failed_24h": 0,
     "status": "ok",
     "cool_min_left": 0,
     "last_error": "",
     "gone": [],
-    "last_ok": 1796135852
+    "last_ok": 1796136209
    },
    "efts.sec.gov": {
     "calls_24h": 1851,
@@ -117939,13 +117998,13 @@
     "last_ok": 1796135477
    },
    "www.cameco.com": {
-    "calls_24h": 1079,
+    "calls_24h": 1084,
     "failed_24h": 0,
     "status": "ok",
     "cool_min_left": 0,
     "last_error": "",
     "gone": [],
-    "last_ok": 1796135852
+    "last_ok": 1796136208
    },
    "api.bsky.app": {
     "calls_24h": 1056,
@@ -117957,13 +118016,13 @@
     "last_ok": 1796135480
    },
    "data.alpaca.markets": {
-    "calls_24h": 874,
+    "calls_24h": 878,
     "failed_24h": 0,
     "status": "ok",
     "cool_min_left": 0,
     "last_error": "",
     "gone": [],
-    "last_ok": 1796135741
+    "last_ok": 1796135923
    },
    "apewisdom.io": {
     "calls_24h": 720,
@@ -117975,85 +118034,85 @@
     "last_ok": 1796135469
    },
    "www.federalregister.gov": {
-    "calls_24h": 658,
+    "calls_24h": 660,
     "failed_24h": 1,
     "status": "ok",
     "cool_min_left": 0,
     "last_error": "URLError",
     "gone": [],
-    "last_ok": 1796135820
+    "last_ok": 1796135935
    },
    "www.world-nuclear-news.org": {
-    "calls_24h": 329,
+    "calls_24h": 330,
     "failed_24h": 0,
     "status": "ok",
     "cool_min_left": 0,
     "last_error": "",
     "gone": [],
-    "last_ok": 1796135820
+    "last_ok": 1796135935
    },
    "www.nrc.gov": {
-    "calls_24h": 329,
+    "calls_24h": 330,
     "failed_24h": 0,
     "status": "ok",
     "cool_min_left": 0,
     "last_error": "",
     "gone": [],
-    "last_ok": 1796135821
+    "last_ok": 1796135935
    },
    "www.ans.org": {
-    "calls_24h": 240,
+    "calls_24h": 241,
     "failed_24h": 0,
     "status": "ok",
     "cool_min_left": 0,
     "last_error": "",
     "gone": [],
-    "last_ok": 1796135606
+    "last_ok": 1796135935
    },
    "www.prnewswire.com": {
-    "calls_24h": 240,
+    "calls_24h": 241,
     "failed_24h": 0,
     "status": "ok",
     "cool_min_left": 0,
     "last_error": "",
     "gone": [],
-    "last_ok": 1796135606
+    "last_ok": 1796135935
    },
    "www.utilitydive.com": {
-    "calls_24h": 240,
+    "calls_24h": 241,
     "failed_24h": 0,
     "status": "ok",
     "cool_min_left": 0,
     "last_error": "",
     "gone": [],
-    "last_ok": 1796135606
+    "last_ok": 1796135935
    },
    "www.datacenterdynamics.com": {
-    "calls_24h": 240,
+    "calls_24h": 241,
     "failed_24h": 0,
     "status": "ok",
     "cool_min_left": 0,
     "last_error": "",
     "gone": [],
-    "last_ok": 1796135606
+    "last_ok": 1796135935
    },
    "www.powermag.com": {
-    "calls_24h": 240,
+    "calls_24h": 241,
     "failed_24h": 0,
     "status": "ok",
     "cool_min_left": 0,
     "last_error": "",
     "gone": [],
-    "last_ok": 1796135606
+    "last_ok": 1796135935
    },
    "www.iaea.org": {
-    "calls_24h": 240,
+    "calls_24h": 241,
     "failed_24h": 0,
     "status": "ok",
     "cool_min_left": 0,
     "last_error": "",
     "gone": [],
-    "last_ok": 1796135606
+    "last_ok": 1796135935
    },
    "www.cbc.ca": {
     "calls_24h": 89,
@@ -118122,7 +118181,7 @@
     "calls_24h": 30,
     "failed_24h": 28,
     "status": "cooling",
-    "cool_min_left": 12,
+    "cool_min_left": 6,
     "last_error": "URLError",
     "gone": [],
     "last_ok": 1796120710
@@ -119101,7 +119160,7 @@
     "YOUTUBE_API_KEY"
    ]
   },
-  "checked_at": "2026-12-01 09:38",
+  "checked_at": "2026-12-01 09:41",
   "coverage": {
    "covered": [
     "ALPACA_KEY",
@@ -119122,7 +119181,7 @@
   }
  },
  "jobs_running": {
-  "at": "2026-12-01 09:41",
+  "at": "2026-12-01 09:43",
   "jobs": []
  },
  "putbook_view": {
