@@ -2479,6 +2479,30 @@
    "expires": "2027-03-31",
    "source": "research/hunt_earnings_blindspots.py/.json; research/hunt/answers.json (Hunter, 2026-11-30 22:30)",
    "answers_question": "Radar: Test whether quarterly earnings and guidance headlines per name catch stock-specific moves our company-name searches miss, across our basket, 2008-2026 both eras."
+  },
+  {
+   "topic": "Own deal-headline pops (customer PPAs, fuel partners, government awards) in our names: drift or fade? (Creator round 109, 2026-12-01)",
+   "answer": "research/round109_deal_pops.py (JSON research/round109_deal_pops.json), official Alpaca daily prices (officialdaily), 0.2% round-trip cost. PART A: 26 curated company deal headlines on 22 days, 2023-10 to 2026-10 (own customer/offtake PPA, fuel/industrial partner, or government award/loan): SMR ENTRA1/Standard Power Oct 5 2023 and TVA-ENTRA1 Sep 2 2025; OKLO Switch Dec 18 2024, Eielson AFB award Jun 11 2025 (BusinessWire), Vertiv/Liberty Jul 22 2025, newcleo $2B Oct 17 2025 (BusinessWire), Meta Jan 9 2026, Centrus fuel Jun 18 2026; NNE BaRupOn 1 GW study Nov 24 2025; CEG Microsoft Sep 20 2024, Meta Jun 3 2025, CyrusOne Feb 9 2026, Amazon Oct 1 2026, Google Oct 6 2026; TLN Amazon Jun 11 2025; VST Comanche Peak Sep 29 2025, Meta Jan 9 2026; LEU DOE extension Jun 20 2025, KHNP/POSCO Aug 25 2025, Oklo fuel Jun 18 2026, $900M DOE HALEU Jul 6 2026, Antares Sep 17 2026; CCJ Westinghouse $80B Oct 28 2025, India supply Mar 2 2026; UUUU $725M US loan Jun 18 2026, A$180M Australia Oct 27 2026. Reaction close d-1 -> close d+1 vs SPY: +7.5% mean (82% up, t 4.0). ENTRY at the close of d+1 (no look-ahead), one number per day: next 5 sessions -2.0% vs SPY (36% up), 20 sessions -5.0% (median -4.1%, 32% up, t -1.1; leave-one-out -8.1% to -3.3%); vs the NLR nuclear ETF -3.5% over 20. Baseline for the same tickers on any day 2022-26: +2.5% mean, -0.7% median. By kind (20 sessions): customer -3.8% (n 15, 27% up), partner -10.5% (n 5), award -8.8% (n 5). The big pops (reaction >= +10%, n 10 days): 5 sessions -5.9% vs SPY (t -2.7, 2 of 10 up; vs NLR -4.3%, t -1.7), 20 sessions -4.1% mean but median -10.5% (3 of 10 up; OKLO-Switch +59% and LEU-Korea +29% are the exceptions). Worst fades: SMR Standard Power -41% and TVA -14%, UUUU A$180M -31%, CEG-Google -17%, CCJ-Westinghouse -16% over 20 sessions. PART B (the independent check, price only, both house eras): every other 2-day pop >= +10% vs SPY in the core 10 + OKLO/SMR/NNE: 2016-20 (103 days) 5 sessions -0.2%, 20 sessions +3.5% mean / -3.1% median (47% up); 2021-26 (169 days) +1.2% / +3.5% mean / -3.3% median (42% up). Generic pops do NOT fade on average (right-skewed: a few keep running). Placebo: drawing 10 generic 2021-26 pops at random gives a 5-session mean as bad as the deal pops' -5.9% only 4.6% of the time (22-draw 20-session mean <= -5.0%: 5.3%). So own-deal pops look worse than other pops, but n is 10-22, all 2023-26, and there is no 2016-20 sample (the reactor names listed 2022-24; no official news archive before 2019), so it cannot pass the both-eras rule. Not tradeable as a long-only rule (the fade needs a short), and the whole-account simulator was not run because nothing here is a win. ~30 variants (trials_inbox family news_pop_fade).",
+   "verdict": "Don't buy a name after its own deal-headline pop (and don't stretch earnings_pop to deals): deal pops were followed by -5% vs the S&P over 20 sessions (median, 2023-26, n 22) while other big pops were not; the fade is recent-only and small-sample, so it is a reason to trim into a deal pop, not a rule.",
+   "status": "rejected",
+   "tickers": [
+    "OKLO",
+    "SMR",
+    "NNE",
+    "LEU",
+    "CEG",
+    "VST",
+    "TLN",
+    "CCJ",
+    "UUUU"
+   ],
+   "roles": [
+    "researcher",
+    "strategist",
+    "pm",
+    "risk"
+   ],
+   "source": "research/round109_deal_pops.py; research/round109_deal_pops.json (Creator thread 4, 2026-12-01)"
   }
  ],
  "format": "Each fact: topic, answer (full evidence), verdict (one line), status (live | practice | rejected | context | event | ops), tickers, roles, optional expires (YYYY-MM-DD). factbook.py sends each agent the full answer only for the few facts relevant to what it is looking at, one line for the rest, and the rejected ideas as a do-not-propose list."
