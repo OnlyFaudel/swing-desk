@@ -350,10 +350,26 @@ def caught(st, s, own, trades, today):
     return best
 
 
+def exit_test():
+    """The rebound-exit test's verdict, if it has run (research/round114_rebound_exits.json)."""
+    try:
+        d = json.load(open(os.path.join(ROOT, "research", "round114_rebound_exits.json")))
+        return {"date": str(d.get("written", ""))[:10], "trials": d.get("trials"),
+                "passed": ", ".join(f"{p['setup']} {p['exit']}" for p in d.get("passed") or [])}
+    except Exception:
+        return None
+
+
 def route(kind, rec, history_n=0):
     """Where a miss goes, decided in code: (destination, plain words)."""
     if kind == "sold_early":
-        return "test", "the exit test running this week (trailing stop and split vs the +10% target)"
+        done = exit_test()
+        if done:
+            if done["passed"]:
+                return "test", f"the exit test found a better exit ({done['passed']}); it goes through the usual gates"
+            return "nothing", (f"already tested {done['date']}: none of {done['trials']} trailing or split exits beat today's; "
+                               "a re-test comes if early sales keep piling up")
+        return "test", "the exit test (trailing stop and split vs the +10% target)"
     if kind == "missed_winner":
         return "test", f"grading the {rec.get('who', 'skipper')}'s skips on its whole history"
     if kind == "page_broken":
@@ -421,8 +437,10 @@ def biggest(rev, n=3):
                           f"{m['ticker']}: {m['who']} skipped its ${m['entry']:g} setup {m['times']}x; it {m['verdict']}", m["route"]))
     for m in rev["movers"]:
         size = m["day_pct"] if m["why_big"] == "day" else (m.get("week_pct") or 0) / 2
-        items.append((size, "missed_mover", m["ticker"],
-                      f"{m['ticker']}: {m['day_pct']:+.1f}% today ({m['x']}x its usual move" + (f", {m['week_pct']:+.1f}% this week" if m.get("week_pct") else "") + "), not owned", m["route"]))
+        line = (f"{m['ticker']}: {m['day_pct']:+.1f}% today ({m['x']}x its usual move" + (f", {m['week_pct']:+.1f}% this week" if m.get("week_pct") else "") + "), not owned"
+                if m["why_big"] == "day" else
+                f"{m['ticker']}: {m['week_pct']:+.1f}% over 5 sessions ({m['day_pct']:+.1f}% today), not owned")
+        items.append((size, "missed_mover", m["ticker"], line, m["route"]))
     for m in rev["surprises"]:
         items.append((abs(m["day_pct"]), "surprise", m["ticker"], f"{m['ticker']} {m['day_pct']:+.1f}% surprise: {m['why']}", m["route"]))
     items.sort(key=lambda i: -i[0])
