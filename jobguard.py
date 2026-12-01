@@ -100,6 +100,25 @@ def new_code(st, now, changed, jobs=None):
     return False
 
 
+def key_request(st, now, root=ROOT):
+    """deploy/add-key.sh leaves the new key's NAME (never its value) in .restart_request (git-ignored). The restart it
+    needs then waits for a safe moment exactly like new code (ready(): no data job, not in market hours). Returns the
+    names taken; the file is removed."""
+    import re
+    rq = os.path.join(root, ".restart_request")
+    if not os.path.exists(rq):
+        return []
+    try:
+        names = sorted({n for n in open(rq).read().split() if re.fullmatch(r"[A-Z][A-Z0-9_]{2,39}", n)})[:10]
+    finally:
+        os.remove(rq)
+    if names:
+        rp = st.get("restart_pending") or {"since": now.strftime("%Y-%m-%d %H:%M"), "files": []}
+        rp["files"] = sorted(set(rp.get("files") or []) | {f"new key: {n}" for n in names})[:30]
+        st["restart_pending"] = rp
+    return names
+
+
 def ready(st, now, trading_day, jobs=None):
     """A waiting restart: (go, why). Goes at the first loop with no job running, never inside market hours."""
     rp = st.get("restart_pending")
