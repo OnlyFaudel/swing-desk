@@ -10,7 +10,10 @@ Faudel, Nov 30: "Lock it down against leaks":
 Which values: /etc/swingdesk.env is root-only on the VM (chmod 600), so the bot sees its variables through its own
 environment. Every variable there that isn't a standard system one or one of the bot's own public switches counts as
 private, and so does anything named like a secret. Values shorter than 8 characters, plain numbers, true/false and file
-paths are left out: they can't be told apart from ordinary text.
+paths are left out: they can't be told apart from ordinary text. Exception (Dec 1): a setting named like a credential
+(..._PASSWORD, ..._USERNAME, ..._EMAIL, ..._TOKEN, ..._KEY, ..._SECRET) counts from 5 characters, and a 5-7 character value
+is only hidden where it stands as a whole word, so ordinary words that merely contain it are left alone. coverage() lists
+which settings are covered (names only).
 """
 import gzip
 import os
@@ -37,8 +40,10 @@ PUBLIC = {"PATH", "HOME", "LANG", "LANGUAGE", "USER", "LOGNAME", "SHELL", "PWD",
           "SLOTSWAP", "GMIN", "MUT"}
 PUBLIC_PREFIX = ("LC_", "XDG_", "SSH_", "DESK_", "GIT_", "CONDA_", "PIP_", "PYTHON", "SYSTEMD_", "MPL", "OMP_", "MKL_",
                  "OPENBLAS_", "NUMEXPR_", "TF_", "CUDA")
-_URLQ = re.compile(r"((?:api_key|apikey|api-key|access_token|auth_token|token|password|passwd|secret|client_secret|signature)=)"
+_URLQ = re.compile(r"((?:api_key|apikey|api-key|access_token|auth_token|token|password|passwd|secret|client_secret|signature"
+                   r"|(?<=[?&])key)=)"  # ?key= / &key= in a URL: Google's APIs (YouTube) take the key there
                    r"[^&\s'\"<>\\]+", re.I)
+SHORT = 8  # values shorter than this are only matched as whole words
 TEXT = (".json", ".html", ".htm", ".md", ".txt", ".csv", ".js", ".xml", ".log", ".jsonl", ".yml", ".yaml", ".tsv", ".svg")
 CODE = (".py", ".sh", ".service", ".cfg", ".toml", ".ini")
 SAVED = ("state.json", "docs", "orders", "data", "memory", "research/trial_ledger.json", "research/discoveries.json",
@@ -46,9 +51,13 @@ SAVED = ("state.json", "docs", "orders", "data", "memory", "research/trial_ledge
 _C = {"t": 0, "items": None}
 
 
-def _skip_value(v):
+_CRED = re.compile(r"(KEY|TOKEN|SECRET|PASSWORD|PASS|USERNAME|EMAIL)$", re.I)
+
+
+def _skip_value(v, name=""):
     v = (v or "").strip()
-    return (len(v) < 8 or v.lower() in ("true", "false", "yes", "no", "on", "off", "none", "null")
+    least = 5 if _CRED.search(name or "") else SHORT
+    return (len(v) < least or v.lower() in ("true", "false", "yes", "no", "on", "off", "none", "null")
             or re.fullmatch(r"[\d.\-+:]+", v) is not None or v.startswith(("/", "~", "./")))
 
 
@@ -79,11 +88,16 @@ def secret_items(refresh=False):
         names = [k for k in os.environ if _is_private_name(k)]
     else:
         names = list(dict.fromkeys(names + [k for k in os.environ if _NAMES.search(k) and _is_private_name(k)]))
-    items = {}
+    items, skipped, covered = {}, [], {}
     for n in names:
         v = (os.environ.get(n) or "").strip().strip('"').strip("'")
-        if not _skip_value(v):
-            items[v] = n
+        if not _skip_value(v, n):
+            items.setdefault(v, n)
+            covered[n] = len(v)  # two settings can share a value (an email used as a login): both are covered
+        elif v and _CRED.search(n):
+            skipped.append(n)
+    _C["skipped"] = sorted(set(skipped))
+    _C["covered"] = covered
     _C["items"] = sorted(((n, v) for v, n in items.items()), key=lambda x: -len(x[1]))
     _C["t"] = time.time()
     return _C["items"]
@@ -108,7 +122,10 @@ def scrub(text, vals=None):
     for v in (vals if vals is not None else values()):
         for x in _variants(v):
             if x in text:
-                text = text.replace(x, HIDDEN)
+                if len(x) < SHORT:  # a short value: only where it stands alone
+                    text = re.sub(r"(?<![A-Za-z0-9])" + re.escape(x) + r"(?![A-Za-z0-9])", HIDDEN, text)
+                else:
+                    text = text.replace(x, HIDDEN)
     return _URLQ.sub(r"\1" + HIDDEN, text)
 
 
@@ -131,9 +148,21 @@ def find(data, items=None):
         data = data.encode("utf-8", "surrogateescape")
     hits = []
     for n, v in items:
-        if any(x.encode("utf-8") in data for x in _variants(v)):
-            hits.append(n)
+        for x in _variants(v):
+            b = x.encode("utf-8")
+            if b in data and (len(x) >= SHORT or re.search(rb"(?<![A-Za-z0-9])" + re.escape(b) + rb"(?![A-Za-z0-9])", data)):
+                hits.append(n)
+                break
     return hits
+
+
+def coverage():
+    """Names only: which settings are hidden everywhere, which only as whole words (5-7 characters), and which credential-
+    named settings are too short (under 5) or look like plain numbers to be hidden at all."""
+    secret_items(refresh=True)
+    cov = _C.get("covered") or {}
+    return {"covered": sorted(cov), "whole_word_only": sorted(n for n, k in cov.items() if k < SHORT),
+            "not_hideable": _C.get("skipped") or []}
 
 
 def _git(root, *args, binary=False, timeout=120):

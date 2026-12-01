@@ -23,6 +23,7 @@ os.environ["PYTHONPATH"] = os.pathsep.join(  # the bot's own Python jobs load si
     [os.path.dirname(os.path.abspath(__file__))] + [x for x in os.environ.get("PYTHONPATH", "").split(os.pathsep) if x])
 
 import jobguard  # no restart while data jobs run (Nov 30)
+import keycheck  # every key tested on a real request after each start (Dec 1)
 import gate, signals, feed, shadow, options_rec, inbox, research_lab, desk_memory, collector, reactors, archive, discovery, dossier, jobs, peers, world, uprice, congress, price_events, people, notes, plant, optspec, sput, catalysts, redteam, earnings, weekly, weather, shocks, licenses, deals, radarlog, watchdog, recent, judgment, afterhours, market, news, intel, account, learning, ops, memory, patient, broker as brk, dashboard, darwin, teambook, pattern_lab, social, radar, ratekeeper, vault, ledger, bigdata, egress, hunt, failures, conditions, bench, playbook, sector_map, nonnews, datagaps, evolution, holders13f, players, mechanics
 from agents import Desk, Budget, MOCK
 
@@ -5477,29 +5478,43 @@ def save_guard(st, now):
 
 
 def secrets_sweep(st):
-    """Once after the Nov 30 lock-down: every file in the repo and on the page checked for every private value. Data
-    files are cleaned (the next save pushes them); a private value inside code is reported, never rewritten."""
-    if st["flags"].get("secrets_sweep_v1"):
+    """After the Nov 30 lock-down, and again whenever the set of keys and private settings changes (Dec 1: six new keys):
+    every file in the repo and on the page checked for every private value. Data files are cleaned (the next save pushes
+    them); a private value inside code is reported, never rewritten. Names only, never values, in the post and alerts."""
+    cov = secrets_guard.coverage()
+    g = st.setdefault("secrets_guard", {"blocked": [], "check_errors": 0})
+    g["coverage"] = cov
+    last = g.get("sweep") or {}
+    if st["flags"].get("secrets_sweep_v1") and (last.get("names") == cov["covered"]
+                                               or (last.get("names") is None and last.get("settings_checked") == len(cov["covered"]))):
+        last["names"] = cov["covered"]
         return None
-    st["flags"]["secrets_sweep_v1"] = dt.datetime.now().strftime("%Y-%m-%d %H:%M")
+    new_names = sorted(set(cov["covered"]) - set(last.get("names") or [])) if last else []
+    now_s = dt.datetime.now().strftime("%Y-%m-%d %H:%M")
+    st["flags"]["secrets_sweep_v1"] = st["flags"].get("secrets_sweep_v1") or now_s
     r = secrets_guard.sweep(ROOT)
     extra = [x["path"] for x in r["fixed"] if not x["path"].startswith(secrets_guard.SAVED)]
     for p in extra:  # cleaned files the regular save doesn't add (research files written by the researchers)
         os.system(f"cd {ROOT} && git add -- '{p}' >/dev/null 2>&1")
-    st.setdefault("secrets_guard", {"blocked": [], "check_errors": 0})["sweep"] = {
-        "at": st["flags"]["secrets_sweep_v1"], "checked": r["checked"], "fixed": [x["path"] for x in r["fixed"]],
-        "code": [x["path"] for x in r["code"]], "binary": [x["path"] for x in r["binary"]], "settings_checked": len(secrets_guard.values())}
+    g["sweep"] = {"at": now_s, "checked": r["checked"], "fixed": [x["path"] for x in r["fixed"]], "code": [x["path"] for x in r["code"]],
+                  "binary": [x["path"] for x in r["binary"]], "settings_checked": len(cov["covered"]), "names": cov["covered"],
+                  "new": new_names}
     found = r["fixed"] + r["code"] + r["binary"]
     if found:
         names = sorted({n for x in found for n in x["names"]})
-        notify_once(st, "secrets_sweep", "Private values found in the repo",
+        notify_once(st, f"secrets_sweep:{now_s}", "Private values found in the repo",
                     f"{', '.join(names)} showed up in {len(found)} file(s). Cleaned: {', '.join(x['path'] for x in r['fixed'][:5]) or 'none'}."
                     + (f" In code (not touched, ask Claude): {', '.join(x['path'] for x in r['code'][:5])}." if r["code"] else "")
                     + (f" In binary files (ask Claude): {', '.join(x['path'] for x in r['binary'][:5])}." if r["binary"] else ""))
-    feed.post("engineer", f"Leak check: went through all {r['checked']} files in the repo and the page for the values of "
-              f"{len(secrets_guard.values())} keys and private settings. " + (f"Found and cleaned {len(r['fixed'])} file(s)"
-              + (f"; {len(r['code'])} code file(s) need a look" if r["code"] else "") + "." if found else "None found.")
-              + " From now on every save is checked before it's pushed, and keys are hidden from errors and logs.", [], kind="learn")
+    if cov["not_hideable"]:
+        notify_once(st, "secrets_short:" + ",".join(cov["not_hideable"]), "A key is too short to hide",
+                    f"{', '.join(cov['not_hideable'])}: under 5 characters (or only digits), so the leak guard can't tell it apart "
+                    "from ordinary text. A longer value would let it be hidden everywhere.")
+    feed.post("engineer", "Leak check" + (f" for the new keys ({', '.join(new_names)})" if new_names else "") + f": went through all "
+              f"{r['checked']} files in the repo and the page for the values of {len(cov['covered'])} keys and private settings. "
+              + (f"Found and cleaned {len(r['fixed'])} file(s)" + (f"; {len(r['code'])} code file(s) need a look" if r["code"] else "") + "."
+                 if found else "None found.")
+              + " Every save is checked before it's pushed, and keys are hidden from errors and logs.", [], kind="learn")
     return r
 
 
@@ -5597,6 +5612,11 @@ def main():
                 raise
             except Exception as e:
                 print("job guard", type(e).__name__, str(e)[:120])
+            try:  # every key tested on a real request after each start; failures alert Faudel (keycheck.py, Dec 1)
+                keycheck.tick(st, now, lambda txt: feed.post("engineer", txt, [], kind="learn"),
+                              lambda key, title, body: notify_once(st, key, title, body))
+            except Exception as e:
+                print("key check", type(e).__name__, str(e)[:120])
             active = weekday and dt.time(8, 0) <= now.time() <= dt.time(19, 0)  # every minute while it matters
             # off-hours: a full cycle every 10 min weeknights, 30 min weekends; in between, news every minute (news_tick) and your posts at once
             due = active or time.time() - last_cycle >= (600 if weekday else 1800)

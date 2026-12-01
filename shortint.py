@@ -47,7 +47,7 @@ def _save(doc):
 def _post(body):
     import contact
     import ratekeeper
-    raw = ratekeeper.fetch(URL, {"User-Agent": contact.ua(), "Accept": "application/json", "Content-Type": "application/json"},
+    raw = ratekeeper.fetch(URL, {"User-Agent": contact.ua(url=URL), "Accept": "application/json", "Content-Type": "application/json"},
                            data=json.dumps(body).encode(), timeout=40)
     rows = json.loads(raw or b"[]")
     if not isinstance(rows, list):
