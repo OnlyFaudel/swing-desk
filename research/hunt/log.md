@@ -737,3 +737,40 @@ One entry per run, newest at the bottom: time, item id and kind, what was found 
   - Next runs: skip this until DGS3MO is in data/daily.
   - Optional for the bot's team: the registry yardsticks in signals_registry.json live_rules are still Yahoo-era. The official ones are in the results JSON, and the bot's team decides whether to swap them.
 - **Next run:** req-second-sector-official (priority 4) is now doable: data/daily is complete, and check 3 can use the official simulator.
+
+## 2026-12-01 00:20 ET: req-second-sector-official (request, priority 4): second sector on official data, how candidates did on uranium's worst days, then the machine's checks. FINISHED
+- **Why this one:** the highest-priority open item. req-sim-official is done (only a rerun once DGS3MO lands), req-x-retest waits until Dec 14, and the 23:20 run named this one next. data/daily is complete (_complete true, 2016-01 to 2026-11).
+- **Done:**
+  - Script: research/next_sector/round100_second_sector_official.py. It reads the old baskets from the round 66-82 scripts with a parser, never running them. Results: round100_results.json.
+  - New section in candidates.md: "Second sector on official data", with the table Faudel asked for.
+  - Desk fact, status rejected.
+  - Trials inbox entry: family next_sector, n 84.
+- **(1) The nuclear core basket on official data:**
+  - Return: 26.1%/yr in 2016-20, 34.3%/yr in 2021-26.
+  - Worst 5% of days: average -5.3% (138 days).
+  - Crashes of 25%+: 2017-02-14 to 10-30 (-25%), 2019-04-10 to 2020-03-18 (-43%), 2021-11-12 to 2022-01-27 (-33%), 2024-05-28 to 08-05 (-26%), 2025-01-23 to 04-04 (-40%), 2025-10-15 to 11-21 (-26%), 2026-01-28 to 11-20 (-54%).
+  - The last five match round 86 (Yahoo). Apr-May 2022 is under 25% here. 2017 and 2019-20 appear only because the official record starts in 2016.
+- **(2) Worst days and crashes, 45 Sector Scout baskets plus about 100 round-86 funds:**
+  - Every stock basket fell on 70-94% of uranium's worst days, and none gained in more than 3 of the 7 crashes.
+  - Least hit (about -1 to -2% on those days, against the basket's -5%): gold royalty, regional banks, China ADRs, homebuilders. Correlation +0.2 to +0.45.
+  - Only hedges rise on those days: SH, BTAL, VIXY, TAIL, BIL, and long Treasuries a little in 2016-20.
+- **(3) Ranking on both "doesn't crash with uranium" and "trades like ours" (sharp drops per name per year):**
+  - The least-hit groups rarely crash: royalty 0.4, banks 0.6, homebuilders 0.7 sharp drops per name per year.
+  - Only China ADRs (1.9-2.6) and the cancer/RNA biotech baskets (1.9-2.8) rank in the top third on both.
+  - Shortlist: China ADR core (16), China ADR small/mid (8), oncology/RNA biotech (17), mRNA/cell/gene (14), gold majors (10). Check 2 on China new names (26) and biotech small/mid (12).
+- **(4) Check 1, the round-70 screen (0.2% costs, t on days):** nothing clears t >= 3.7.
+  - Oncology/RNA sharp: +1.89% per buy day, t 2.9 vs SPY (2016-20 +2.1, 2021-26 +1.7); +1.43%, t 2.4 vs the other names; next-close entry t 2.7.
+  - mRNA panic: +3.53%, t 3.4 vs SPY, but +0.98% vs the other names, and mostly from 2016-20.
+  - China core sharp: +1.34%, t 1.5 (+0.38% vs the other names: a group bounce).
+  - Gold majors sharp: +2.77% vs SPY but -0.04% vs GDX.
+  - China new names panic: +1.79%, t 1.9 vs SPY; +1.92%, t 3.0 vs the other names.
+  - Check 3 (the whole-account simulator) was skipped because nothing passed check 1. Round 82 already failed China ADRs at check 3.
+- **Verdict: no second sector passes on official data.**
+  - Nothing we can trade the same way avoids uranium's worst days.
+  - The groups that fall least are slow movers the machine rarely triggers on. The fast crash-and-rebound groups fall with uranium on most of its worst days.
+  - Diversification has to come from cash, hedges or a different machine. This matches round 86.
+- **Luck check:** family next_sector, 84 variants (7 baskets x 2 rules x 2 entries x 3 benchmarks), about 980 with this round, so the bar is t >= 3.7. The 45-basket and 100-fund screen was descriptive, with no rule tuned.
+- **Sources:** officialdaily (data/daily, Alpaca). No web sources needed.
+- **Still open:**
+  - Optional, Faudel's call: run the oncology/RNA basket in the official simulator as context only (it can't pass, since check 1 failed the luck bar).
+  - Otherwise finished. Next run: no priority-4 or -5 work is open (req-x-retest after Dec 14; req-sim-official waits for DGS3MO), so the priority-3 items come next.

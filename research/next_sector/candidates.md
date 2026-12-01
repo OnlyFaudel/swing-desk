@@ -482,3 +482,98 @@ Counted: 1 round, about 95 funds screened (no trading rule tuned), 1 trend rule 
    What is left either lacks 2008 history (EVs, cannabis), repeats tested drivers (oil and gas producers after oil
    services and natural gas; chip stocks, which are already in the nuclear desk's AI-power and tier-2 lists), or is rated a weaker
    fit in README.md (airlines, casinos). Faudel's call: whether check 4 should judge the returns above parking.
+
+## Second sector on official data (round 100, Hunter, 2026-12-01, req-second-sector-official)
+
+Faudel, Nov 30: "Instead of an opposite sector, look for one that doesn't crash on the same days as nuclear and that our
+system could trade the same way. Show me candidates and how they did on uranium's worst days." Script:
+research/next_sector/round100_second_sector_official.py, results in round100_results.json. Official data only
+(officialdaily, Alpaca adjusted daily returns, 2016-01 to 2026-11; no Yahoo), so the eras are 2016-20 and 2021-26.
+Every Sector Scout basket from rounds 66-82 (US-listed names only; the foreign lists have no Alpaca data; 45 baskets
+with 3+ names) and every round-86 fund (about 100). Missing from the official data: CEIX, CURLF, GTBIF, MSOS, GRID.
+
+**The yardstick.** The nuclear core basket (equal weight of the 10 core names that traded each day) made 26.1%/yr in
+2016-20 and 34.3%/yr in 2021-26. Its worst 5% of days (138 days) average -5.3% (-4.2% in 2016-20, -5.8% in 2021-26).
+Its crashes of 25%+ (peak to trough): 2017-02-14 to 2017-10-30 (-25%), 2019-04-10 to 2020-03-18 (-43%), 2021-11-12 to
+2022-01-27 (-33%), 2024-05-28 to 2024-08-05 (-26%), 2025-01-23 to 2025-04-04 (-40%), 2025-10-15 to 2025-11-21 (-26%),
+2026-01-28 to 2026-11-20 (-54%). The last five match round 86's Yahoo dates. Apr-May 2022 is under 25% on official data.
+2017 and 2019-20 show up as their own crashes only because the official record starts in 2016.
+
+**How the candidates did on uranium's worst days** (the table Faudel asked for; groups ordered roughly by how little they
+fell, then the reference funds). The crash returns are in the order of the seven crashes above.
+
+| Group | Corr with uranium 16-20 / 21-26 | Avg on uranium's worst 5% of days 16-20 / 21-26 | Fell on those days | Return in the 7 crashes (%) | Crashes it gained in | Sharp drops per name per year | Liquid names now |
+|---|---|---|---|---|---|---|---|
+| Gold royalty (WPM FNV RGLD OR) | +0.22 / +0.44 | -0.9% / -2.2% | 80% | +12 / -5 / -13 / -1 / +13 / -11 / -26 | 2/7 | 0.4 | 4 |
+| Regional banks (18) | +0.44 / +0.33 | -3.0% / -1.2% | 73% | +4 / -51 / -0 / +5 / -24 / +0 / -2 | 3/7 | 0.6 | 15 |
+| China ADRs, core (16) | +0.35 / +0.30 | -1.7% / -1.9% | 75% | +36 / -4 / -33 / -15 / +4 / -6 / -33 | 2/7 | 1.9 | 16 |
+| China ADRs, small/mid (8) | +0.27 / +0.29 | -1.4% / -2.1% | 70% | +23 / +10 / -41 / -14 / +3 / -7 / -39 | 3/7 | 2.6 | 8 |
+| Homebuilders (15) | +0.39 / +0.25 | -3.2% / -0.8% | 72% | +43 / -48 / -10 / +11 / -18 / -1 / -4 | 2/7 | 0.7 | 13 |
+| Gold majors (10) | +0.21 / +0.43 | -1.0% / -3.0% | 80% | -15 / +8 / -13 / +0 / +14 / -9 / -38 | 3/7 | 1.3 | 10 |
+| Biotech: oncology/RNA (17) | +0.38 / +0.37 | -2.6% / -1.7% | 78% | +58 / -16 / -27 / +5 / -28 / -4 / -8 | 2/7 | 1.9 | 10 |
+| Biotech: mRNA/cell/gene (14) | +0.33 / +0.39 | -2.4% / -2.5% | 73% | -8 / +37 / -38 / -9 / -32 / -24 / -3 | 1/7 | 2.8 | 10 |
+| Biotech small/mid (12) | +0.38 / +0.37 | -2.8% / -1.5% | 75% | +37 / -23 / -17 / +15 / -22 / -2 / -10 | 2/7 | 1.5 | 12 |
+| Shipping/tankers (18) | +0.48 / +0.40 | -3.0% / -1.9% | 75% | -2 / -23 / -8 / -16 / -19 / +15 / +30 | 2/7 | 1.0 | 15 |
+| Oil services (18) | +0.48 / +0.44 | -4.4% / -2.5% | 81% | -26 / -82 / +10 / -6 / -37 / +15 / -5 | 2/7 | 1.8 | 17 |
+| Grid equipment (18) | +0.54 / +0.61 | -2.7% / -3.0% | 88% | +0 / -43 / -11 / -16 / -34 / -4 / -9 | 1/7 | 0.7 | 18 |
+| Solar (11) | +0.43 / +0.42 | -3.2% / -2.7% | 82% | +45 / +17 / -46 / -24 / -19 / -8 / -61 | 2/7 | 3.1 | 10 |
+| Copper/industrial metals (10) | +0.56 / +0.58 | -3.6% / -3.5% | 91% | -9 / -62 / -1 / -20 / -20 / -7 / -25 | 0/7 | 1.9 | 9 |
+| Space (12) | +0.39 / +0.51 | -1.9% / -4.1% | 94% | +10 / -20 / -44 / +4 / -41 / -30 / -39 | 2/7 | 2.3 | 11 |
+| Bitcoin miners/AI hosts (11) | +0.21 / +0.50 | -2.5% / -6.3% | 91% | -8 / -82 / -60 / +9 / -50 / -44 / -54 | 1/7 | 3.6 | 10 |
+| SH short S&P (fund) | -0.54 / -0.56 | +1.8% / +1.5% | 10% | -10 / +13 / +7 / +4 / +21 / +2 / +4 | 6/7 | n/a | n/a |
+| BTAL anti-beta (fund) | -0.33 / -0.55 | +0.9% / +1.6% | 15% | +2 / +25 / +14 / +8 / +21 / +2 / +0 | 6/7 | n/a | n/a |
+| TLT long Treasuries (fund) | -0.23 / -0.03 | +0.5% / +0.1% | 47% | +6 / +18 / -3 / +11 / +8 / -1 / -3 | 4/7 | n/a | n/a |
+| BIL T-bills (fund) | -0.04 / +0.00 | +0.0% / +0.0% | 14% | +0 / +2 / -0 / +1 / +1 / +0 / +3 | 6/7 | n/a | n/a |
+| GLD gold (fund) | +0.07 / +0.33 | -0.1% / -1.1% | 73% | +4 / +14 / -4 / +2 / +10 / -3 / -35 | 4/7 | n/a | n/a |
+| XLP staples (fund) | +0.40 / +0.07 | -1.1% / +0.0% | 51% | +0 / +0 / +3 / +2 / +2 / -2 / +12 | 6/7 | n/a | n/a |
+| XLU utilities (fund) | +0.29 / +0.28 | -1.0% / -0.7% | 70% | +15 / -2 / +2 / +2 / -5 / -5 / +1 | 4/7 | n/a | n/a |
+| SPY (fund) | +0.55 / +0.55 | -1.9% / -1.4% | 91% | +12 / -17 / -7 / -2 / -17 / -1 / -0 | 1/7 | n/a | n/a |
+| SSO (our parking) (fund) | +0.54 / +0.55 | -3.7% / -2.9% | 91% | +22 / -35 / -15 / -6 / -32 / -3 / -6 | 1/7 | n/a | n/a |
+| URA (yardstick) (fund) | +0.81 / +0.93 | -3.1% / -5.2% | 100% | -38 / -44 / -33 / -26 / -33 / -28 / -57 | 0/7 | n/a | n/a |
+
+What the table says:
+- **No stock group stays up when uranium crashes.** Every one of the 45 baskets fell on 70-94% of uranium's worst
+  days, and none gained in more than 3 of the 7 crashes.
+- **The least-hit groups** lose about 1-2% on days the basket loses about 5%, so roughly a third of the hit: gold royalty,
+  regional banks, China ADRs and homebuilders. Daily correlation is still +0.2 to +0.45.
+- **Only hedges rise.** Short-S&P, anti-beta, VIX funds and T-bills go up, as round 86 found. Staples were flat on those
+  days in 2021-26.
+- **"Trades like ours."** Measured as sharp drops (15% in 5 sessions, liquid names) per name per year, the high-crash
+  groups lead: bitcoin miners 3.6, solar 3.1, mRNA 2.8, China small/mid 2.6, space 2.3. The least-hit groups mostly
+  rarely crash: royalty 0.4, banks 0.6, homebuilders 0.7. Only China ADRs (1.9-2.6) and the cancer/RNA biotech baskets
+  (1.9-2.8) rank in the top third on both.
+
+**The machine's check 1 (round-70 screen) on the shortlist.** Rules as before: sharp and panic rebound rules, 0.2% costs,
+t-stats on days. Each cell is the average per buy day, entry at the signal close, with t; 2016-20 / 2021-26 in brackets.
+
+| Basket | Sharp vs SPY | Sharp vs the other names | Panic vs SPY | Panic vs the other names |
+|---|---|---|---|---|
+| Biotech: oncology/RNA (17) | +1.89% t2.9 (+2.1 / +1.7) | +1.43% t2.4 (+0.8 / +2.0) | +0.95% t0.9 | -0.37% |
+| Biotech: mRNA/cell/gene (14) | +1.44% t2.1 (+2.0 / +1.2) | +0.76% t1.2 | +3.53% t3.4 (+5.5 / +2.0) | +0.98% t1.0 |
+| China ADRs core (16) | +1.34% t1.5 (+1.8 / +1.2) | +0.38% t0.5 | +1.12% t0.9 (+4.4 / -1.5) | +0.95% t1.2 |
+| China ADRs small/mid (8) | +1.26% t1.2 | +0.30% t0.3 | +1.83% t1.2 (+6.6 / -1.4) | +1.94% t1.9 (+4.4 / +0.3) |
+| Gold majors (10) | +2.77% t2.7 (+6.0 / +0.6) | -0.07% (GDX -0.04%) | +1.62% t1.0 | +0.41% |
+| Check 2, China new names (26) | +0.70% t1.0 | +0.58% t1.0 | +1.79% t1.9 (+2.2 / +1.3) | +1.92% t3.0 (+2.1 / +1.7) |
+| Check 2, biotech small/mid (12) | +0.82% t0.9 | +0.42% t0.5 | +1.71% t1.7 | -0.11% |
+
+Entry at the next close changes little. For example, oncology/RNA sharp is +1.65% t2.7 vs SPY and +1.30% t2.3 vs the
+other names.
+
+**Verdict: no second sector passes on official data.**
+- **Luck bar.** Nothing clears t >= 3.7 for the next_sector family (about 980 trials with this round). The closest:
+  - Oncology/RNA biotech's sharp rule (t 2.9, positive in both halves and partly its own, not just the group bounce).
+    That basket still fell on 78% of uranium's worst days.
+  - The mRNA panic rule (t 3.4). Almost all of it is the group bounce (+1.0% vs the other names) and the 2016-20 half.
+- **China ADRs** again work only as a group bounce (sharp rule +0.3-0.4% vs the other names). Round 82 already failed
+  them at check 3.
+- **Gold majors** are all gold-fund bounce.
+- **Check 3 skipped.** Nothing passed check 1, so the whole-account simulator (check 3) was not run. The official
+  simulator exists now (round64_data_official.py) if Faudel wants the oncology/RNA basket run there as context only.
+- **The honest answer to Faudel's question.** Nothing we can trade the same way avoids uranium's bad days. The groups
+  that fall least (royalty, banks, homebuilders) are slow movers the crash-rebound machine rarely triggers on. The fast
+  movers that crash often (biotech, China, solar, crypto miners, space) fall with uranium on most of its worst days.
+- **What does go the other way.** Hedges and cash. That points back to round 86's answer: diversify with a different
+  machine or with cash, not with a second sector run on this one.
+
+Counted: family next_sector, 84 rule variants (7 baskets x 2 rules x 2 entries x 3 benchmarks), plus a descriptive screen
+of 45 baskets and about 100 funds (no rule tuned).
