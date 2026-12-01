@@ -26,6 +26,9 @@ import jobguard  # no restart while data jobs run (Nov 30)
 import keycheck  # every key tested on a real request after each start (Dec 1)
 import sizing  # earned sizing: tiers from the graded record and the luck bar, hard caps (Dec 1)
 import jackpot  # thesis bets with a fixed maximum loss, paper only, fed by the licensing calendar (Dec 1)
+import tiingo  # prices before 2016 for the 2011-2020 core test; VM-only storage, never the repo or the page (Dec 1)
+import misses  # the daily misses review and the page check: what we missed, and where each miss goes (Dec 1)
+import scoreboard  # the honest scoreboard (account vs just holding the S&P, where the money came from) and the Saturday report (Dec 1)
 import gate, signals, feed, shadow, options_rec, inbox, research_lab, desk_memory, collector, reactors, archive, discovery, dossier, jobs, peers, world, uprice, congress, price_events, people, notes, plant, optspec, sput, catalysts, redteam, earnings, weekly, weather, shocks, licenses, deals, radarlog, watchdog, recent, judgment, afterhours, market, news, intel, account, learning, ops, memory, patient, broker as brk, dashboard, darwin, teambook, pattern_lab, social, radar, ratekeeper, vault, ledger, bigdata, egress, hunt, failures, conditions, bench, playbook, sector_map, nonnews, datagaps, evolution, holders13f, players, mechanics
 from agents import Desk, Budget, MOCK
 
@@ -541,7 +544,7 @@ def refresh_candidates(st, desk, data, prices, today, brk_state, force=False):
         if paused:  # one plain line instead of an AI call per stock that can only say the same thing (Nov 29: 7 near-identical skips)
             reason = "level buys are paused while the basket is below its 10-day average" + (f" ({b_pct:+.1f}%)" if b_pct is not None else "")
             why[t] = f"a support setup at ${s['zone']} is ready, but {reason}"
-            st["setup_log"].append({"date": str(today), "ticker": t, **s, "decision": "PAUSED", "reason": reason[:200], "evaluated": False})
+            st["setup_log"].append({"date": str(today), "time": market.now_et().strftime("%H:%M"), "ticker": t, **s, "decision": "PAUSED", "reason": reason[:200], "evaluated": False})
             del st["setup_log"][:-500]
             continue
         decision, reason = "ARM", "rules (agents off)"
@@ -563,7 +566,7 @@ def refresh_candidates(st, desk, data, prices, today, brk_state, force=False):
                 decision, reason = str(d0).upper(), v.get("reason") or lv.get("reason") or said[:200]
             except Exception as e:
                 print("level trader failed", e)
-        st["setup_log"].append({"date": str(today), "ticker": t, **s, "decision": decision, "reason": reason[:200], "evaluated": False})
+        st["setup_log"].append({"date": str(today), "time": market.now_et().strftime("%H:%M"), "ticker": t, **s, "decision": decision, "reason": reason[:200], "evaluated": False})
         del st["setup_log"][:-500]
         if decision != "ARM":
             why[t] = f"the Level Analyst skipped the setup: {reason}"[:200]
@@ -5746,6 +5749,12 @@ def main():
             alive["t"] = time.time()
             now = market.now_et()
             weekday = now.weekday() < 5
+            try:  # a key added with deploy/add-key.sh asks for a restart; it waits for a safe moment like new code (jobguard.py)
+                names_ = jobguard.key_request(st, now)
+                if names_:
+                    print("new key waits for a safe restart:", ", ".join(names_), flush=True)
+            except Exception as e:
+                print("restart request:", type(e).__name__, flush=True)
             try:  # new code that waited for the data jobs loads at the first loop after the last one ends (jobguard.py)
                 jobs_ = jobguard.note(st, now)
                 go_, _why = jobguard.ready(st, now, weekday and not market.is_holiday(now.date()), jobs_)
@@ -5774,6 +5783,22 @@ def main():
                 licensing_tick(st, now)
             except Exception as e:
                 print("licensing tick", type(e).__name__, secrets_guard.scrub(str(e))[:120])
+            try:  # catch our own misses: page check every 30 min in the session, the misses review at 4:30 PM (misses.py, Dec 1)
+                misses.page_tick(st, now, None, CFG)
+                misses.tick(st, CFG, now, weekday and not market.is_holiday(now.date()), DESK.get("d"),
+                            lambda txt, tk, art: feed.post("misses", txt, tk, kind="learn", title="What we missed today", art=art),
+                            lambda key, title, body: notify_once(st, key, title, body))
+            except Exception as e:
+                print("misses", type(e).__name__, secrets_guard.scrub(str(e))[:160])
+            try:  # the Saturday report: the honest scoreboard first, computed by code (scoreboard.py, Dec 1)
+                scoreboard.saturday(st, CFG, now, lambda txt, tk: feed.post("auditor", txt, tk, kind="learn", title="Saturday report"),
+                                    lambda title, body: notify(title, body, tags="bar_chart", who="auditor"))
+            except Exception as e:
+                print("saturday report", type(e).__name__, secrets_guard.scrub(str(e))[:160])
+            try:  # prices before 2016 from Tiingo, kept on the VM only (personal-use terms); evenings until complete (tiingo.py, Dec 1)
+                tiingo.tick(st, now, lambda key, title, body: notify_once(st, key, title, body), CFG)
+            except Exception as e:
+                print("tiingo tick", type(e).__name__, secrets_guard.scrub(str(e))[:120])
             active = weekday and dt.time(8, 0) <= now.time() <= dt.time(19, 0)  # every minute while it matters
             # off-hours: a full cycle every 10 min weeknights, 30 min weekends; in between, news every minute (news_tick) and your posts at once
             due = active or time.time() - last_cycle >= (600 if weekday else 1800)

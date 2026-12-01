@@ -18,7 +18,7 @@ Sections (same order in every file):
  14 Team notes          what the agents said about it, the owner's posts and reminders
 Files: memory/dossiers/<TICKER>.json  and a copy in docs/dossiers/ for the page.
 """
-import datetime as dt, json, os, statistics, time
+import datetime as dt, json, math, os, statistics, time
 
 import numpy as np
 
@@ -302,6 +302,25 @@ def build_sector(st):
         "Panic-day record": st.get("panic_log", [])[-20:]}}
 
 
+def _finite(o):
+    """Browsers can't read NaN or Infinity in a JSON file (the whole file fails to open, as UUUU's, LEU's, BWXT's and the
+    sector file did on Dec 1 2026): a number that isn't a real number is written as null."""
+    if isinstance(o, float):
+        return o if math.isfinite(o) else None
+    if isinstance(o, dict):
+        return {k: _finite(v) for k, v in o.items()}
+    if isinstance(o, (list, tuple)):
+        return [_finite(v) for v in o]
+    return o
+
+
+def page_json(d):
+    """The JSON text for a page file: finite numbers only, and checked the strict way a browser reads it."""
+    s = json.dumps(_finite(d), default=str, separators=(",", ":"), allow_nan=False)
+    json.loads(s, parse_constant=lambda c: (_ for _ in ()).throw(ValueError(f"{c} in page file")))
+    return s
+
+
 def build_all(st, data=None, tickers=None):
     os.makedirs(DIR, exist_ok=True); os.makedirs(PUB, exist_ok=True)
     idx = []
@@ -310,7 +329,13 @@ def build_all(st, data=None, tickers=None):
             d = build_sector(st) if t == "SECTOR" else build_one(t, st, data)
         except Exception as e:
             print("dossier failed", t, e); continue
-        s = json.dumps(d, default=str, separators=(",", ":"))
+        try:
+            s = page_json(d)
+        except Exception as e:
+            print("dossier unreadable", t, e)
+            st.setdefault("page_problems", {})[f"dossier:{t}"] = {"at": str(d.get("built")), "error": str(e)[:160]}
+            continue
+        (st.get("page_problems") or {}).pop(f"dossier:{t}", None)
         for p in (os.path.join(DIR, f"{t}.json"), os.path.join(PUB, f"{t}.json")):
             open(p, "w").write(s)
         snap = d["sections"].get("Snapshot", {})

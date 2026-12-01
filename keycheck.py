@@ -12,6 +12,7 @@ real request:
   ERCOT_USERNAME / ERCOT_PASSWORD   ERCOT's login service gives an ID token
   ERCOT_SUBSCRIPTION_KEY  ERCOT's public API answers with it (yesterday's load by weather zone)
   EIA_API_KEY             from the bot's own hourly EIA calls (st["eia_key"])
+  TIINGO_API_KEY          Tiingo answers a 1-request ask for SPY's listing details (key in the header, never the URL)
 st["key_tests"] keeps names, answers (HTTP status, items) and scrubbed reasons: never a value. A failure alerts Faudel.
 """
 import datetime as dt
@@ -173,6 +174,28 @@ def ercot():
     return {"ERCOT_USERNAME": login, "ERCOT_PASSWORD": login, "ERCOT_SUBSCRIPTION_KEY": data}
 
 
+def tiingo():
+    """One small real request: SPY's listing details (1 of 50 requests an hour). The key goes in the header, never the URL."""
+    k = (os.environ.get("TIINGO_API_KEY") or "").strip()
+    if not k:
+        return None
+    status, body = _get("https://api.tiingo.com/tiingo/daily/spy",
+                        {"User-Agent": UA_PLAIN, "Accept": "application/json", "Authorization": f"Token {k}"})
+    try:
+        d = json.loads(body)
+    except Exception:
+        d = None
+    detail = str(d.get("detail") or "") if isinstance(d, dict) else ""
+    if status == 200 and isinstance(d, dict) and d.get("ticker") and not detail:
+        return _res(True, "SPY's listing details from Tiingo (1 request of 50 an hour)", status, 1, "",
+                    history_from=str(d.get("startDate") or "")[:10])
+    limit = status == 429 or any(w in detail.lower() for w in ("allocation", "limit"))
+    why = ("Tiingo says the key hit its limit (50 requests an hour, 1,000 a day, 500 symbols a month)" if limit else
+           "Tiingo refused the key (a typo, or the key was reset)" if status in (401, 403) or "token" in detail.lower() else
+           f"Tiingo answered {status}: {detail or body[:100]}")
+    return _res(False, "SPY's listing details from Tiingo", status, None, why, kind="limit" if limit else "refused")
+
+
 def eia(st):
     if not os.environ.get("EIA_API_KEY"):
         return None
@@ -185,7 +208,8 @@ def eia(st):
 
 def run_all(st):
     out = {}
-    for name, fn in (("SEC_CONTACT_EMAIL", sec), ("YOUTUBE_API_KEY", youtube), ("COURTLISTENER_TOKEN", courtlistener)):
+    for name, fn in (("SEC_CONTACT_EMAIL", sec), ("YOUTUBE_API_KEY", youtube), ("COURTLISTENER_TOKEN", courtlistener),
+                     ("TIINGO_API_KEY", tiingo)):
         try:
             r = fn()
         except Exception as e:
@@ -206,7 +230,8 @@ def run_all(st):
 
 def _line(name, r):
     label = {"SEC_CONTACT_EMAIL": "SEC contact email", "YOUTUBE_API_KEY": "YouTube", "COURTLISTENER_TOKEN": "CourtListener",
-             "ERCOT_USERNAME": "ERCOT login", "ERCOT_SUBSCRIPTION_KEY": "ERCOT data", "EIA_API_KEY": "EIA"}.get(name, name)
+             "ERCOT_USERNAME": "ERCOT login", "ERCOT_SUBSCRIPTION_KEY": "ERCOT data", "EIA_API_KEY": "EIA",
+             "TIINGO_API_KEY": "Tiingo"}.get(name, name)
     if r["ok"]:
         extra = {"SEC_CONTACT_EMAIL": " (in the SEC's requests only)", "COURTLISTENER_TOKEN": f" ({r.get('items')} dockets found)",
                  "ERCOT_SUBSCRIPTION_KEY": f" ({r.get('items')} load rows)"}.get(name, "")
@@ -231,7 +256,8 @@ def tick(st, now, post=None, alert=None, force=False):
     except Exception:
         pass
     bad = {n: r for n, r in res.items() if not r["ok"]}
-    shown = [n for n in ("SEC_CONTACT_EMAIL", "YOUTUBE_API_KEY", "COURTLISTENER_TOKEN", "ERCOT_USERNAME", "ERCOT_SUBSCRIPTION_KEY", "EIA_API_KEY") if n in res]
+    shown = [n for n in ("SEC_CONTACT_EMAIL", "YOUTUBE_API_KEY", "COURTLISTENER_TOKEN", "ERCOT_USERNAME", "ERCOT_SUBSCRIPTION_KEY",
+                         "EIA_API_KEY", "TIINGO_API_KEY") if n in res]
     if post and (kt.get("posted_started") != started or bad):
         kt["posted_started"] = started
         post("Key tests: " + "; ".join(_line(n, res[n]) for n in shown) + ".")
