@@ -27,6 +27,7 @@ import keycheck  # every key tested on a real request after each start (Dec 1)
 import sizing  # earned sizing: tiers from the graded record and the luck bar, hard caps (Dec 1)
 import jackpot  # thesis bets with a fixed maximum loss, paper only, fed by the licensing calendar (Dec 1)
 import tiingo  # prices before 2016 for the 2011-2020 core test; VM-only storage, never the repo or the page (Dec 1)
+import misses  # the daily misses review and the page check: what we missed, and where each miss goes (Dec 1)
 import gate, signals, feed, shadow, options_rec, inbox, research_lab, desk_memory, collector, reactors, archive, discovery, dossier, jobs, peers, world, uprice, congress, price_events, people, notes, plant, optspec, sput, catalysts, redteam, earnings, weekly, weather, shocks, licenses, deals, radarlog, watchdog, recent, judgment, afterhours, market, news, intel, account, learning, ops, memory, patient, broker as brk, dashboard, darwin, teambook, pattern_lab, social, radar, ratekeeper, vault, ledger, bigdata, egress, hunt, failures, conditions, bench, playbook, sector_map, nonnews, datagaps, evolution, holders13f, players, mechanics
 from agents import Desk, Budget, MOCK
 
@@ -542,7 +543,7 @@ def refresh_candidates(st, desk, data, prices, today, brk_state, force=False):
         if paused:  # one plain line instead of an AI call per stock that can only say the same thing (Nov 29: 7 near-identical skips)
             reason = "level buys are paused while the basket is below its 10-day average" + (f" ({b_pct:+.1f}%)" if b_pct is not None else "")
             why[t] = f"a support setup at ${s['zone']} is ready, but {reason}"
-            st["setup_log"].append({"date": str(today), "ticker": t, **s, "decision": "PAUSED", "reason": reason[:200], "evaluated": False})
+            st["setup_log"].append({"date": str(today), "time": market.now_et().strftime("%H:%M"), "ticker": t, **s, "decision": "PAUSED", "reason": reason[:200], "evaluated": False})
             del st["setup_log"][:-500]
             continue
         decision, reason = "ARM", "rules (agents off)"
@@ -564,7 +565,7 @@ def refresh_candidates(st, desk, data, prices, today, brk_state, force=False):
                 decision, reason = str(d0).upper(), v.get("reason") or lv.get("reason") or said[:200]
             except Exception as e:
                 print("level trader failed", e)
-        st["setup_log"].append({"date": str(today), "ticker": t, **s, "decision": decision, "reason": reason[:200], "evaluated": False})
+        st["setup_log"].append({"date": str(today), "time": market.now_et().strftime("%H:%M"), "ticker": t, **s, "decision": decision, "reason": reason[:200], "evaluated": False})
         del st["setup_log"][:-500]
         if decision != "ARM":
             why[t] = f"the Level Analyst skipped the setup: {reason}"[:200]
@@ -5781,6 +5782,13 @@ def main():
                 licensing_tick(st, now)
             except Exception as e:
                 print("licensing tick", type(e).__name__, secrets_guard.scrub(str(e))[:120])
+            try:  # catch our own misses: page check every 30 min in the session, the misses review at 4:30 PM (misses.py, Dec 1)
+                misses.page_tick(st, now, None, CFG)
+                misses.tick(st, CFG, now, weekday and not market.is_holiday(now.date()), DESK.get("d"),
+                            lambda txt, tk, art: feed.post("misses", txt, tk, kind="learn", title="What we missed today", art=art),
+                            lambda key, title, body: notify_once(st, key, title, body))
+            except Exception as e:
+                print("misses", type(e).__name__, secrets_guard.scrub(str(e))[:160])
             try:  # prices before 2016 from Tiingo, kept on the VM only (personal-use terms); evenings until complete (tiingo.py, Dec 1)
                 tiingo.tick(st, now, lambda key, title, body: notify_once(st, key, title, body), CFG)
             except Exception as e:

@@ -5,7 +5,8 @@ get tested like any other idea before they change how we trade."
 
 memory/failures.json  {"items": [...newest last, capped], "counts": {kind: all-time count}, "weekly": [...]}
 Each item: id, at, kind, expected, happened, why, tickers, tags, cond (market conditions that day), ref.
-Kinds: losing_trade, paper_loss, wrong_call, wrong_news_call, empty_search, dead_source, error, missed_winner, card_broke.
+Kinds: losing_trade, paper_loss, wrong_call, wrong_news_call, empty_search, dead_source, error, missed_winner, card_broke,
+and from the daily misses review (misses.py): missed_mover, sold_early, page_broken, surprise.
 
 sync(st) runs nightly and collects them from what the bot already records (postmortems, calls, the radar, the site
 health, skipped setups), so nothing in the trading code had to change. weekly(st) clusters the last four weeks and sends
@@ -23,7 +24,10 @@ PATH = os.path.join(ROOT, "memory", "failures.json")
 CAP = 4000
 KINDS = {"losing_trade": "losing trade", "paper_loss": "losing practice trade", "wrong_call": "wrong prediction",
          "wrong_news_call": "wrong news call", "empty_search": "empty search", "dead_source": "dead source", "error": "error",
-         "missed_winner": "passed on a winner", "card_broke": "playbook card broke"}
+         "missed_winner": "passed on a winner", "card_broke": "playbook card broke",
+         # from the daily misses review (misses.py, Dec 1 2026)
+         "missed_mover": "big move we didn't own", "sold_early": "sold too early", "page_broken": "page broken",
+         "surprise": "move nobody saw coming"}
 
 
 def _load():
