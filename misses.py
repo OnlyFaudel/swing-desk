@@ -184,13 +184,15 @@ def skipped(setup_log, bars, today, paths=None):
         rec = {"ticker": t, "times": g["n"], "who": who, "why": g["reasons"][-1], "entry": entry, "stop": stop, "target": target,
                "low": lo, "high": hi, "close": close, "first_skip": min(g["times"]) if g["times"] else None}
         path = (paths or {}).get(t)
-        if entry is not None and rec["first_skip"] and path:
-            sim = simulate(path, rec["first_skip"], entry, stop, target)
+        caveat = "" if rec["first_skip"] else " (the first skip's time wasn't recorded: assumed the order rested from the open)"
+        if entry is not None and path:
+            sim = simulate(path, rec["first_skip"] or "09:30", entry, stop, target)
             rec["sim"] = sim
             if not sim["filled"]:
-                rec["verdict"] = f"wouldn't have filled: after the first skip at {rec['first_skip']} it never traded down to ${entry:g}"
+                rec["verdict"] = (f"wouldn't have filled: after the first skip at {rec['first_skip']} it never traded down to ${entry:g}"
+                                  if rec["first_skip"] else f"wouldn't have filled: it never traded down to ${entry:g} today")
             elif sim["how"] == "stop":
-                rec["verdict"] = f"would have filled at ${entry:g} and hit the ${stop:g} stop: the skip saved money"
+                rec["verdict"] = f"would have filled at ${entry:g} and hit the ${stop:g} stop: the skip saved money" + caveat
                 rec["saved"] = True
             else:
                 rec["gain_pct"] = sim["gain_pct"]
@@ -199,9 +201,9 @@ def skipped(setup_log, bars, today, paths=None):
                     rec["miss"] = True
                     rec["verdict"] = (f"would have filled at ${entry:g} ({sim['at']}) and "
                                       + (f"hit its ${target:g} target ({sim['gain_pct']:+.1f}%)" if rec["hit_target"]
-                                         else f"closed {sim['gain_pct']:+.1f}%"))
+                                         else f"closed {sim['gain_pct']:+.1f}%") + caveat)
                 else:
-                    rec["verdict"] = f"would have filled at ${entry:g} and closed {sim['gain_pct']:+.1f}%: the skip was right today"
+                    rec["verdict"] = f"would have filled at ${entry:g} and closed {sim['gain_pct']:+.1f}%: the skip was right today" + caveat
         elif None in (lo, close, entry):
             rec["verdict"] = "no price to judge"
         elif lo > entry:
@@ -267,8 +269,9 @@ def page_problems(st, docs, now, lineup, market_hours):
     return probs
 
 
-def page_tick(st, now, docs=None, cfg=None):
-    """Every 30 minutes from 9:30 AM to 4:30 PM on trading days: record today's page problems (deduped)."""
+def page_tick(st, now, docs=None, cfg=None, alert=None):
+    """Every 30 minutes from 9:30 AM to 4:30 PM on trading days: record today's page problems (deduped). A problem still
+    there at two checks in a row (30+ minutes) alerts Faudel once that day; one that clears by itself only goes in the note."""
     pc = st.setdefault("page_check", {})
     today = str(now.date())
     if pc.get("day") != today:
@@ -285,6 +288,15 @@ def page_tick(st, now, docs=None, cfg=None):
     for p in probs:
         if p["key"] not in have:
             pc["problems"].append({**p, "first_seen": now.strftime("%H:%M")})
+    streak = pc.setdefault("streak", {})
+    for k in list(streak):
+        if k not in {p["key"] for p in probs}:
+            del streak[k]
+    for p in probs:
+        streak[p["key"]] = streak.get(p["key"], 0) + 1
+        if streak[p["key"]] == 2 and alert:
+            alert(f"page:{p['key']}", "Page problem", f"{p['what']} (since {next((x['first_seen'] for x in pc['problems'] if x['key'] == p['key']), '?')}; "
+                  f"{p.get('detail', '')[:100]})")
     pc["now"] = [p["key"] for p in probs]
     return probs
 
@@ -705,9 +717,6 @@ def tick(st, cfg, now, trading_day, desk=None, post=None, alert=None, fetch=None
     if post:
         top = biggest(rev, 1)
         post(text, tickers, {"big": "WHAT WE MISSED", "sub": top[0]["line"][:80] if top else "nothing worth flagging today"})
-    if alert:
-        for p in rev["page"]:
-            alert(f"page:{p['key']}", "Page problem", f"{p['what']} ({p.get('detail', '')[:120]})")
     st["misses_view"] = {"date": rev["date"], "note": text, "top": biggest(rev), "caught": rev.get("caught"),
                          "skipped": [{k: m.get(k) for k in ("ticker", "times", "who", "verdict")} for m in rev["skipped"]][:10],
                          "sold_early": [{k: m.get(k) for k in ("ticker", "exit", "exit_day", "now", "after_pct", "setup")} for m in rev["sold_early"]][:10],

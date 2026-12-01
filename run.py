@@ -5784,7 +5784,7 @@ def main():
             except Exception as e:
                 print("licensing tick", type(e).__name__, secrets_guard.scrub(str(e))[:120])
             try:  # catch our own misses: page check every 30 min in the session, the misses review at 4:30 PM (misses.py, Dec 1)
-                misses.page_tick(st, now, None, CFG)
+                misses.page_tick(st, now, None, CFG, lambda key, title, body: notify_once(st, key, title, body))
                 misses.tick(st, CFG, now, weekday and not market.is_holiday(now.date()), DESK.get("d"),
                             lambda txt, tk, art: feed.post("misses", txt, tk, kind="learn", title="What we missed today", art=art),
                             lambda key, title, body: notify_once(st, key, title, body))
