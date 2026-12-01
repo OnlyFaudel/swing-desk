@@ -153,7 +153,7 @@ def check_transcripts():
         try:
             import contact
             import ratekeeper
-            raw = ratekeeper.fetch(u, {"User-Agent": contact.ua()}, timeout=40)
+            raw = ratekeeper.fetch(u, {"User-Agent": contact.ua(url=u)}, timeout=40)
             text = raw.decode("utf-8", "ignore") if isinstance(raw, bytes) else str(raw)
             text = re.sub(r"<(script|style)[^>]*>.*?</\1>", " ", text, flags=re.S | re.I)
             text = re.sub(r"<[^>]+>", " ", text)

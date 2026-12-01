@@ -67,7 +67,7 @@ def _save(k, doc):
 def _fetch(url, timeout=60):
     import contact
     import ratekeeper
-    return ratekeeper.fetch(url, {"User-Agent": contact.ua()}, timeout=timeout)
+    return ratekeeper.fetch(url, {"User-Agent": contact.ua(url=url)}, timeout=timeout)
 
 
 def _date(s):

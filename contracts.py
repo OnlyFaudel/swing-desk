@@ -84,7 +84,7 @@ def _save(doc):
 def _post(body):
     import contact
     import ratekeeper
-    raw = ratekeeper.fetch(API, {"User-Agent": contact.ua(), "Accept": "application/json", "Content-Type": "application/json"},
+    raw = ratekeeper.fetch(API, {"User-Agent": contact.ua(url=API), "Accept": "application/json", "Content-Type": "application/json"},
                            data=json.dumps(body).encode(), timeout=60)
     return json.loads(raw)
 

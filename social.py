@@ -152,7 +152,7 @@ def youtube_search(universe, follow):
     if not key:
         return []
     after = (dt.datetime.utcnow() - dt.timedelta(days=2)).strftime("%Y-%m-%dT%H:%M:%SZ")
-    posts = []
+    posts, errors = [], []
     for q in TOPICS + ["Cameco stock", "Oklo stock"]:
         try:
             d = _get("https://www.googleapis.com/youtube/v3/search?" + urllib.parse.urlencode(
@@ -166,7 +166,11 @@ def youtube_search(universe, follow):
                               "link": f"https://youtube.com/watch?v={(it.get('id') or {}).get('videoId')}", "id": (it.get("id") or {}).get("videoId"),
                               "topic": q})
         except Exception as e:
-            print("youtube", q, e)
+            import secrets_guard  # the key travels in YouTube's URL
+            errors.append(secrets_guard.scrub(f"{type(e).__name__}: {e}")[:120])
+            print("youtube", q, errors[-1])
+    if errors and not posts:  # every search failed: say so instead of looking healthy
+        raise RuntimeError(f"all {len(errors)} YouTube searches failed: {errors[0]}")
     return posts
 
 
@@ -209,8 +213,11 @@ def run(st, tickers, apewisdom=None):
         sources["bluesky"] = f"error: {str(e)[:80]}"
     if os.environ.get("YOUTUBE_API_KEY") and S.get("yt_day") != str(dt.date.today()) and dt.datetime.now().hour >= 17:
         S["yt_day"] = str(dt.date.today())  # ~6 searches once a day keeps well inside the free quota
-        posts += youtube_search(universe, S["follow"].get("youtube", {}))
-        sources["youtube"] = "ok"
+        try:
+            posts += youtube_search(universe, S["follow"].get("youtube", {}))
+            sources["youtube"] = "ok"
+        except Exception as e:
+            sources["youtube"] = f"error: {str(e)[:100]}"
     else:
         sources["youtube"] = "ok (daily)" if os.environ.get("YOUTUBE_API_KEY") else "no key (YOUTUBE_API_KEY)"
     seen_path = os.path.join(DIR, "_seen.json")  # ids of posts already counted (kept out of state.json and out of git)
