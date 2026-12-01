@@ -266,3 +266,25 @@ One entry per run: time, what was picked up (and from which log), what was found
   the year-end trade live ~Jan 13-15; DGS3MO still missing from data/daily (parking earns 0 in official simulator runs); Salem 1
   restart (reactors.csv still ends Nov 25); score the PJM trim rule ~Dec 23; practice-book trade list (run 4); re-score Nov 25-30
   team calls once Dec 1-7 closes are in.
+
+## 2026-12-01 ~10:30 UTC (run 5 of the night, dated-event follow-up)
+- Owner questions: none open (11 research_queue items, none "from": "owner"). Radar blind spots all have causes (Nov 4/6/9, Oct 30);
+  Pattern Lab ledger: both tests "flipped", nothing promising to re-check; pattern queue only holds exp-20261201-1 (waiting).
+- Picked: desk fact "Index-fund flow days in December 2026" (event, expires Dec 22): its verdict told every agent to "check any signal
+  fired on those closes twice" without a test, and left "do UUUU/LEU/SMR change Russell index" unconfirmed. Dec 11 is the first December
+  Russell recon; Dec 18 (quad witching + S&P rebalance) is the close where the year-end rule buys.
+- Did: read FTSE Russell's Nov 13 preliminary lists (ru3000 additions/deletions PDFs) and the Nov 13 summary. research/round108_index_flow_closes.py
+  (+ .json): official daily + 15-min bars 2016-26, 11 June recons and 43 quad days vs 494 ordinary Fridays, one number per day: last-15-minute
+  (closing auction) move size and next-open reversal; close-to-close give-back overnight / next day, nuclear names and all ~660 stocks; the
+  down-5% close buy signal next day / 5 sessions net of 0.2%. 18 variants (trials_inbox, family index_flow_closes).
+- Found: lists: of our names only URG is touched - deleted from the Russell 3000 (added only in June); UROY added; FISN and IMSR added; EU
+  (enCore) deleted. 10 Russell 1000 -> 2000 movers, only 5 named (none ours), so UUUU/LEU/SMR still unconfirmed. URG -38.5% since the
+  Oct 30 rank day, -14.6% since Nov 13. Test: last-15-minute swings bigger (0.77% recon / 0.69% quad vs 0.46%, t 2.4 / 4.9), and on recon
+  days about half of it comes back at the next open (slope -0.56, t -3.4, 9 of 11 years, both eras) - worth ~0.3% either way. Close-to-close
+  give-back no different from ordinary Fridays (diff t ~0); the down-5% close buy did no worse on index days (+1.0..1.6% next day).
+- Verdict: REJECTED fact added ("discount or delay close-based signals on index-flow closes": no); the event fact's verdict corrected
+  (act on signals normally; URG out, UROY in; UUUU/LEU/SMR move unconfirmed). Appended UROY and EU to official_universe.json.
+- Still open: read the Dec 4 final-update lists (or the Russell 2000 membership file) to settle UUUU/LEU/SMR; after Dec 14, check URG's
+  post-deletion rebound (deletions usually bounce after the effective date; one case, context only). Older items unchanged: Salem 1 restart
+  (reactors.csv still ends Nov 25), score the PJM rule ~Dec 23, year_end_wide decision before Dec 18, practice-book trade list, re-score
+  Nov 25-30 team calls after Dec 7, DGS3MO missing from data/daily.
