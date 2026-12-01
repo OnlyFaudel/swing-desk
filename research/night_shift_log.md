@@ -223,3 +223,23 @@ One entry per run: time, what was picked up (and from which log), what was found
 - Note: DGS3MO is still missing from data/daily (T-bill parking earned 0 in all runs; equal across runs, so the comparisons hold).
 - Still open: Salem 1 restart (reactors.csv still ends Nov 25 in the repo); "down calls while the basket rises" (wrong_calls item,
   needs the scored calls record); practice-book trade list (run 4); score the PJM rule ~Dec 23; Engineer's earnings_pop date fix.
+
+## 2026-12-01 ~08:10 UTC (run 3 of the night, team-calls follow-up)
+- Owner questions: none open (12 research_queue items, none "from": "owner"). The three Radar items are answered in research/hunt/answers.json;
+  the code-audit items are Engineer work; the practice-book replay still has no trade list; Salem 1: reactors.csv still ends Nov 25 (0%).
+- Picked: research_queue "Instant review fix (wrong_calls)" (Nov 30): do single-name down calls fired while the basket rises fail against the
+  group's bounce; if so require basket-trend agreement. Unanswered, and it shapes every agent call: state.json holds 205 team calls Nov 23-30,
+  85% of them DOWN.
+- Did: research/round105_down_calls.py (+ JSON). Part A: re-scored the live calls on official closes (abs / vs group mates / vs SPY, basket
+  state at the prior close). Part B: 10 core names, any day + 3 down-call triggers (own -3% day, lags group 3+ pts, -10% in 5 sessions),
+  3/5/10 sessions, basket above/below its 10-day average, 2016-20 and 2021-26, one event per ticker per window, per-day clustering, short vs
+  group net of 0.2%. Check: related names. 80 variants (trials_inbox, family team_calls).
+- Found: basket rising -> down calls right 48-51% (coin flip); basket falling -> worse: after an own -3% day 46.0%/41.0% right (stock then
+  +1.2% t 2.2 / +2.0% t 4.2 over 5 sessions), after -10% in 5 days 35.8%/44.1%. A stock lagging its group by 3+ pts then beats it +0.95%
+  (t 3.7) / +0.45% (t 2.0) over 3 sessions. Short vs group loses after costs in 69 of 72 cells. Live: 22 scorable (Nov 23-24), 21 down calls
+  right 3x absolute but 13x vs the group: all made in a falling basket, then the basket bounced (one episode).
+- Verdict: REJECTED (desk fact answers the queue item): the proposed rule would keep the worst down calls. Practice fact added for all
+  agents: no "it fell so it keeps falling" calls; make down calls only on a new stock-specific reason and state them vs the group.
+- Still open: Engineer could default single-name calls to vs="group" (code, not done here; the grader already supports it) and the agent
+  prompts' down bias; re-score the Nov 25-30 calls once Dec 1-7 closes are in; Salem 1 restart (DATA REQUEST: commit reactors.csv daily);
+  practice-book trade list (run 4); score the PJM trim rule ~Dec 23; exp-20261201-1 waits for the Pattern Lab.
