@@ -420,8 +420,656 @@
      "win_share": 1.0
     }
    }
+  },
+  "strategy-9172bebde0": {
+   "id": "strategy-9172bebde0",
+   "kind": "strategy",
+   "name": "hedge SH: anti-S&P 500 (inverse fund)",
+   "benched": "2026-11-30",
+   "why": "round 86 and Nov 20: hedges fall short as a cure (none rises on uranium's worst days AND pays to hold); benched for quarterly re-tests on new data (Faudel, Nov 30)",
+   "spec": {
+    "ticker": "SH",
+    "family": "safety_nets",
+    "retest": "quarterly",
+    "threshold_pct": -3.6,
+    "pass": {
+     "avg_pct": 0.5,
+     "up_share": 0.6,
+     "t": "luck bar of safety_nets",
+     "blend": "beats basket + T-bills on return per worst drop"
+    },
+    "baseline": {
+     "all": {
+      "what": "anti-S&P 500 (inverse fund)",
+      "worst_days": 137,
+      "avg_on_worst_pct": 1.53,
+      "up_share_on_worst": 0.89,
+      "t_on_worst": 10.32,
+      "corr": -0.54,
+      "per_year_pct": -12.6,
+      "blend_per_year_pct": 9.9,
+      "blend_worst_drop_pct": -29.6,
+      "blend_return_per_drop": 0.335,
+      "cash_blend_return_per_drop": 0.572
+     },
+     "2016-20": {
+      "what": "anti-S&P 500 (inverse fund)",
+      "worst_days": 25,
+      "avg_on_worst_pct": 2.58,
+      "up_share_on_worst": 0.76,
+      "t_on_worst": 4.25,
+      "corr": -0.54,
+      "per_year_pct": -16.3,
+      "blend_per_year_pct": 5.9,
+      "blend_worst_drop_pct": -22.2,
+      "blend_return_per_drop": 0.267,
+      "cash_blend_return_per_drop": 0.653
+     },
+     "2021-26": {
+      "what": "anti-S&P 500 (inverse fund)",
+      "worst_days": 112,
+      "avg_on_worst_pct": 1.3,
+      "up_share_on_worst": 0.92,
+      "t_on_worst": 11.56,
+      "corr": -0.56,
+      "per_year_pct": -9.3,
+      "blend_per_year_pct": 13.4,
+      "blend_worst_drop_pct": -29.6,
+      "blend_return_per_drop": 0.454,
+      "cash_blend_return_per_drop": 0.654
+     }
+    },
+    "data": "officialdaily (Alpaca SIP) since 2016"
+   },
+   "paper": [],
+   "status": "bench",
+   "history": [
+    "2026-11-30: benched: round 86 and Nov 20: hedges fall short as a cure (none rises on uranium's worst days AND pays to hold); benched for quarterly re-tests on new data (Faudel, Nov "
+   ],
+   "cond_at_bench": {
+    "uranium": "rising",
+    "market": "nervous",
+    "vix": 23.8,
+    "trend": "down"
+   }
+  },
+  "strategy-81a34378a1": {
+   "id": "strategy-81a34378a1",
+   "kind": "strategy",
+   "name": "hedge PSQ: anti-Nasdaq 100 (inverse fund)",
+   "benched": "2026-11-30",
+   "why": "round 86 and Nov 20: hedges fall short as a cure (none rises on uranium's worst days AND pays to hold); benched for quarterly re-tests on new data (Faudel, Nov 30)",
+   "spec": {
+    "ticker": "PSQ",
+    "family": "safety_nets",
+    "retest": "quarterly",
+    "threshold_pct": -3.6,
+    "pass": {
+     "avg_pct": 0.5,
+     "up_share": 0.6,
+     "t": "luck bar of safety_nets",
+     "blend": "beats basket + T-bills on return per worst drop"
+    },
+    "baseline": {
+     "all": {
+      "what": "anti-Nasdaq 100 (inverse fund)",
+      "worst_days": 138,
+      "avg_on_worst_pct": 1.97,
+      "up_share_on_worst": 0.85,
+      "t_on_worst": 11.95,
+      "corr": -0.52,
+      "per_year_pct": -17.1,
+      "blend_per_year_pct": 7.0,
+      "blend_worst_drop_pct": -33.8,
+      "blend_return_per_drop": 0.208,
+      "cash_blend_return_per_drop": 0.572
+     },
+     "2016-20": {
+      "what": "anti-Nasdaq 100 (inverse fund)",
+      "worst_days": 26,
+      "avg_on_worst_pct": 2.63,
+      "up_share_on_worst": 0.73,
+      "t_on_worst": 4.41,
+      "corr": -0.48,
+      "per_year_pct": -22.6,
+      "blend_per_year_pct": 1.4,
+      "blend_worst_drop_pct": -33.8,
+      "blend_return_per_drop": 0.041,
+      "cash_blend_return_per_drop": 0.653
+     },
+     "2021-26": {
+      "what": "anti-Nasdaq 100 (inverse fund)",
+      "worst_days": 112,
+      "avg_on_worst_pct": 1.82,
+      "up_share_on_worst": 0.88,
+      "t_on_worst": 12.38,
+      "corr": -0.55,
+      "per_year_pct": -12.2,
+      "blend_per_year_pct": 12.0,
+      "blend_worst_drop_pct": -29.3,
+      "blend_return_per_drop": 0.41,
+      "cash_blend_return_per_drop": 0.654
+     }
+    },
+    "data": "officialdaily (Alpaca SIP) since 2016"
+   },
+   "paper": [],
+   "status": "bench",
+   "history": [
+    "2026-11-30: benched: round 86 and Nov 20: hedges fall short as a cure (none rises on uranium's worst days AND pays to hold); benched for quarterly re-tests on new data (Faudel, Nov "
+   ],
+   "cond_at_bench": {
+    "uranium": "rising",
+    "market": "nervous",
+    "vix": 23.8,
+    "trend": "down"
+   }
+  },
+  "strategy-f2c80d8da8": {
+   "id": "strategy-f2c80d8da8",
+   "kind": "strategy",
+   "name": "hedge VIXY: volatility (VIX futures)",
+   "benched": "2026-11-30",
+   "why": "round 86 and Nov 20: hedges fall short as a cure (none rises on uranium's worst days AND pays to hold); benched for quarterly re-tests on new data (Faudel, Nov 30)",
+   "spec": {
+    "ticker": "VIXY",
+    "family": "safety_nets",
+    "retest": "quarterly",
+    "threshold_pct": -3.6,
+    "pass": {
+     "avg_pct": 0.5,
+     "up_share": 0.6,
+     "t": "luck bar of safety_nets",
+     "blend": "beats basket + T-bills on return per worst drop"
+    },
+    "baseline": {
+     "all": {
+      "what": "volatility (VIX futures)",
+      "worst_days": 138,
+      "avg_on_worst_pct": 6.05,
+      "up_share_on_worst": 0.82,
+      "t_on_worst": 9.09,
+      "corr": -0.45,
+      "per_year_pct": -47.6,
+      "blend_per_year_pct": -10.0,
+      "blend_worst_drop_pct": -73.9,
+      "blend_return_per_drop": -0.135,
+      "cash_blend_return_per_drop": 0.572
+     },
+     "2016-20": {
+      "what": "volatility (VIX futures)",
+      "worst_days": 26,
+      "avg_on_worst_pct": 10.13,
+      "up_share_on_worst": 0.85,
+      "t_on_worst": 4.91,
+      "corr": -0.46,
+      "per_year_pct": -45.5,
+      "blend_per_year_pct": -8.6,
+      "blend_worst_drop_pct": -70.6,
+      "blend_return_per_drop": -0.122,
+      "cash_blend_return_per_drop": 0.653
+     },
+     "2021-26": {
+      "what": "volatility (VIX futures)",
+      "worst_days": 112,
+      "avg_on_worst_pct": 5.1,
+      "up_share_on_worst": 0.81,
+      "t_on_worst": 7.98,
+      "corr": -0.46,
+      "per_year_pct": -49.3,
+      "blend_per_year_pct": -11.1,
+      "blend_worst_drop_pct": -61.2,
+      "blend_return_per_drop": -0.181,
+      "cash_blend_return_per_drop": 0.654
+     }
+    },
+    "data": "officialdaily (Alpaca SIP) since 2016"
+   },
+   "paper": [],
+   "status": "bench",
+   "history": [
+    "2026-11-30: benched: round 86 and Nov 20: hedges fall short as a cure (none rises on uranium's worst days AND pays to hold); benched for quarterly re-tests on new data (Faudel, Nov "
+   ],
+   "cond_at_bench": {
+    "uranium": "rising",
+    "market": "nervous",
+    "vix": 23.8,
+    "trend": "down"
+   }
+  },
+  "strategy-bbedbcdba4": {
+   "id": "strategy-bbedbcdba4",
+   "kind": "strategy",
+   "name": "hedge TLT: long Treasury bonds",
+   "benched": "2026-11-30",
+   "why": "round 86 and Nov 20: hedges fall short as a cure (none rises on uranium's worst days AND pays to hold); benched for quarterly re-tests on new data (Faudel, Nov 30)",
+   "spec": {
+    "ticker": "TLT",
+    "family": "safety_nets",
+    "retest": "quarterly",
+    "threshold_pct": -3.6,
+    "pass": {
+     "avg_pct": 0.5,
+     "up_share": 0.6,
+     "t": "luck bar of safety_nets",
+     "blend": "beats basket + T-bills on return per worst drop"
+    },
+    "baseline": {
+     "all": {
+      "what": "long Treasury bonds",
+      "worst_days": 138,
+      "avg_on_worst_pct": 0.03,
+      "up_share_on_worst": 0.52,
+      "t_on_worst": 0.21,
+      "corr": -0.1,
+      "per_year_pct": -0.8,
+      "blend_per_year_pct": 15.9,
+      "blend_worst_drop_pct": -32.5,
+      "blend_return_per_drop": 0.489,
+      "cash_blend_return_per_drop": 0.572
+     },
+     "2016-20": {
+      "what": "long Treasury bonds",
+      "worst_days": 26,
+      "avg_on_worst_pct": 0.47,
+      "up_share_on_worst": 0.73,
+      "t_on_worst": 1.12,
+      "corr": -0.23,
+      "per_year_pct": 7.8,
+      "blend_per_year_pct": 18.6,
+      "blend_worst_drop_pct": -20.4,
+      "blend_return_per_drop": 0.912,
+      "cash_blend_return_per_drop": 0.653
+     },
+     "2021-26": {
+      "what": "long Treasury bonds",
+      "worst_days": 112,
+      "avg_on_worst_pct": -0.08,
+      "up_share_on_worst": 0.47,
+      "t_on_worst": -0.69,
+      "corr": -0.03,
+      "per_year_pct": -7.6,
+      "blend_per_year_pct": 13.6,
+      "blend_worst_drop_pct": -32.5,
+      "blend_return_per_drop": 0.419,
+      "cash_blend_return_per_drop": 0.654
+     }
+    },
+    "data": "officialdaily (Alpaca SIP) since 2016"
+   },
+   "paper": [],
+   "status": "bench",
+   "history": [
+    "2026-11-30: benched: round 86 and Nov 20: hedges fall short as a cure (none rises on uranium's worst days AND pays to hold); benched for quarterly re-tests on new data (Faudel, Nov "
+   ],
+   "cond_at_bench": {
+    "uranium": "rising",
+    "market": "nervous",
+    "vix": 23.8,
+    "trend": "down"
+   }
+  },
+  "strategy-cd94407b53": {
+   "id": "strategy-cd94407b53",
+   "kind": "strategy",
+   "name": "hedge IEF: 7-10 year Treasury bonds",
+   "benched": "2026-11-30",
+   "why": "round 86 and Nov 20: hedges fall short as a cure (none rises on uranium's worst days AND pays to hold); benched for quarterly re-tests on new data (Faudel, Nov 30)",
+   "spec": {
+    "ticker": "IEF",
+    "family": "safety_nets",
+    "retest": "quarterly",
+    "threshold_pct": -3.6,
+    "pass": {
+     "avg_pct": 0.5,
+     "up_share": 0.6,
+     "t": "luck bar of safety_nets",
+     "blend": "beats basket + T-bills on return per worst drop"
+    },
+    "baseline": {
+     "all": {
+      "what": "7-10 year Treasury bonds",
+      "worst_days": 138,
+      "avg_on_worst_pct": 0.0,
+      "up_share_on_worst": 0.49,
+      "t_on_worst": 0.05,
+      "corr": -0.08,
+      "per_year_pct": 1.0,
+      "blend_per_year_pct": 16.7,
+      "blend_worst_drop_pct": -31.8,
+      "blend_return_per_drop": 0.526,
+      "cash_blend_return_per_drop": 0.572
+     },
+     "2016-20": {
+      "what": "7-10 year Treasury bonds",
+      "worst_days": 26,
+      "avg_on_worst_pct": 0.22,
+      "up_share_on_worst": 0.69,
+      "t_on_worst": 1.5,
+      "corr": -0.24,
+      "per_year_pct": 4.3,
+      "blend_per_year_pct": 16.5,
+      "blend_worst_drop_pct": -20.2,
+      "blend_return_per_drop": 0.814,
+      "cash_blend_return_per_drop": 0.653
+     },
+     "2021-26": {
+      "what": "7-10 year Treasury bonds",
+      "worst_days": 112,
+      "avg_on_worst_pct": -0.05,
+      "up_share_on_worst": 0.44,
+      "t_on_worst": -0.87,
+      "corr": -0.0,
+      "per_year_pct": -1.8,
+      "blend_per_year_pct": 16.9,
+      "blend_worst_drop_pct": -31.8,
+      "blend_return_per_drop": 0.533,
+      "cash_blend_return_per_drop": 0.654
+     }
+    },
+    "data": "officialdaily (Alpaca SIP) since 2016"
+   },
+   "paper": [],
+   "status": "bench",
+   "history": [
+    "2026-11-30: benched: round 86 and Nov 20: hedges fall short as a cure (none rises on uranium's worst days AND pays to hold); benched for quarterly re-tests on new data (Faudel, Nov "
+   ],
+   "cond_at_bench": {
+    "uranium": "rising",
+    "market": "nervous",
+    "vix": 23.8,
+    "trend": "down"
+   }
+  },
+  "strategy-e514244765": {
+   "id": "strategy-e514244765",
+   "kind": "strategy",
+   "name": "hedge UUP: the US dollar",
+   "benched": "2026-11-30",
+   "why": "round 86 and Nov 20: hedges fall short as a cure (none rises on uranium's worst days AND pays to hold); benched for quarterly re-tests on new data (Faudel, Nov 30)",
+   "spec": {
+    "ticker": "UUP",
+    "family": "safety_nets",
+    "retest": "quarterly",
+    "threshold_pct": -3.6,
+    "pass": {
+     "avg_pct": 0.5,
+     "up_share": 0.6,
+     "t": "luck bar of safety_nets",
+     "blend": "beats basket + T-bills on return per worst drop"
+    },
+    "baseline": {
+     "all": {
+      "what": "the US dollar",
+      "worst_days": 138,
+      "avg_on_worst_pct": 0.19,
+      "up_share_on_worst": 0.67,
+      "t_on_worst": 3.3,
+      "corr": -0.15,
+      "per_year_pct": 3.1,
+      "blend_per_year_pct": 18.0,
+      "blend_worst_drop_pct": -27.3,
+      "blend_return_per_drop": 0.66,
+      "cash_blend_return_per_drop": 0.572
+     },
+     "2016-20": {
+      "what": "the US dollar",
+      "worst_days": 26,
+      "avg_on_worst_pct": 0.04,
+      "up_share_on_worst": 0.46,
+      "t_on_worst": 0.19,
+      "corr": -0.02,
+      "per_year_pct": -0.5,
+      "blend_per_year_pct": 13.9,
+      "blend_worst_drop_pct": -20.4,
+      "blend_return_per_drop": 0.679,
+      "cash_blend_return_per_drop": 0.653
+     },
+     "2021-26": {
+      "what": "the US dollar",
+      "worst_days": 112,
+      "avg_on_worst_pct": 0.22,
+      "up_share_on_worst": 0.71,
+      "t_on_worst": 4.27,
+      "corr": -0.23,
+      "per_year_pct": 6.2,
+      "blend_per_year_pct": 21.7,
+      "blend_worst_drop_pct": -27.3,
+      "blend_return_per_drop": 0.794,
+      "cash_blend_return_per_drop": 0.654
+     }
+    },
+    "data": "officialdaily (Alpaca SIP) since 2016"
+   },
+   "paper": [],
+   "status": "bench",
+   "history": [
+    "2026-11-30: benched: round 86 and Nov 20: hedges fall short as a cure (none rises on uranium's worst days AND pays to hold); benched for quarterly re-tests on new data (Faudel, Nov "
+   ],
+   "cond_at_bench": {
+    "uranium": "rising",
+    "market": "nervous",
+    "vix": 23.8,
+    "trend": "down"
+   }
+  },
+  "strategy-05a047c06b": {
+   "id": "strategy-05a047c06b",
+   "kind": "strategy",
+   "name": "hedge DBMF: trend following (managed futures)",
+   "benched": "2026-11-30",
+   "why": "round 86 and Nov 20: hedges fall short as a cure (none rises on uranium's worst days AND pays to hold); benched for quarterly re-tests on new data (Faudel, Nov 30)",
+   "spec": {
+    "ticker": "DBMF",
+    "family": "safety_nets",
+    "retest": "quarterly",
+    "threshold_pct": -3.6,
+    "pass": {
+     "avg_pct": 0.5,
+     "up_share": 0.6,
+     "t": "luck bar of safety_nets",
+     "blend": "beats basket + T-bills on return per worst drop"
+    },
+    "baseline": {
+     "all": {
+      "what": "trend following (managed futures)",
+      "worst_days": 125,
+      "avg_on_worst_pct": -0.31,
+      "up_share_on_worst": 0.38,
+      "t_on_worst": -3.1,
+      "corr": 0.17,
+      "per_year_pct": 8.0,
+      "blend_per_year_pct": 21.8,
+      "blend_worst_drop_pct": -29.2,
+      "blend_return_per_drop": 0.748,
+      "cash_blend_return_per_drop": 0.572
+     },
+     "2016-20": {
+      "what": "trend following (managed futures)",
+      "worst_days": 13,
+      "avg_on_worst_pct": -0.61,
+      "up_share_on_worst": 0.15,
+      "t_on_worst": -1.31,
+      "corr": 0.07,
+      "per_year_pct": 2.1,
+      "blend_per_year_pct": 19.9,
+      "blend_worst_drop_pct": -26.7,
+      "blend_return_per_drop": 0.743,
+      "cash_blend_return_per_drop": 0.653
+     },
+     "2021-26": {
+      "what": "trend following (managed futures)",
+      "worst_days": 112,
+      "avg_on_worst_pct": -0.28,
+      "up_share_on_worst": 0.4,
+      "t_on_worst": -2.8,
+      "corr": 0.19,
+      "per_year_pct": 9.7,
+      "blend_per_year_pct": 23.5,
+      "blend_worst_drop_pct": -29.2,
+      "blend_return_per_drop": 0.806,
+      "cash_blend_return_per_drop": 0.654
+     }
+    },
+    "data": "officialdaily (Alpaca SIP) since 2016"
+   },
+   "paper": [],
+   "status": "bench",
+   "history": [
+    "2026-11-30: benched: round 86 and Nov 20: hedges fall short as a cure (none rises on uranium's worst days AND pays to hold); benched for quarterly re-tests on new data (Faudel, Nov "
+   ],
+   "cond_at_bench": {
+    "uranium": "rising",
+    "market": "nervous",
+    "vix": 23.8,
+    "trend": "down"
+   }
+  },
+  "strategy-8dda5b3c4e": {
+   "id": "strategy-8dda5b3c4e",
+   "kind": "strategy",
+   "name": "hedge KMLM: trend following (KFA managed futures)",
+   "benched": "2026-11-30",
+   "why": "round 86 and Nov 20: hedges fall short as a cure (none rises on uranium's worst days AND pays to hold); benched for quarterly re-tests on new data (Faudel, Nov 30)",
+   "spec": {
+    "ticker": "KMLM",
+    "family": "safety_nets",
+    "retest": "quarterly",
+    "threshold_pct": -3.6,
+    "pass": {
+     "avg_pct": 0.5,
+     "up_share": 0.6,
+     "t": "luck bar of safety_nets",
+     "blend": "beats basket + T-bills on return per worst drop"
+    },
+    "baseline": {
+     "all": {
+      "what": "trend following (KFA managed futures)",
+      "worst_days": 112,
+      "avg_on_worst_pct": 0.12,
+      "up_share_on_worst": 0.48,
+      "t_on_worst": 1.13,
+      "corr": -0.02,
+      "per_year_pct": 6.8,
+      "blend_per_year_pct": 22.3,
+      "blend_worst_drop_pct": -42.6,
+      "blend_return_per_drop": 0.523,
+      "cash_blend_return_per_drop": 0.572
+     },
+     "2016-20": {
+      "what": "trend following (KFA managed futures)",
+      "worst_days": 0,
+      "avg_on_worst_pct": null,
+      "up_share_on_worst": null,
+      "t_on_worst": null,
+      "corr": null,
+      "per_year_pct": null,
+      "blend_per_year_pct": 23.0,
+      "blend_worst_drop_pct": -42.6,
+      "blend_return_per_drop": 0.54,
+      "cash_blend_return_per_drop": 0.653
+     },
+     "2021-26": {
+      "what": "trend following (KFA managed futures)",
+      "worst_days": 112,
+      "avg_on_worst_pct": 0.12,
+      "up_share_on_worst": 0.48,
+      "t_on_worst": 1.13,
+      "corr": -0.02,
+      "per_year_pct": 6.0,
+      "blend_per_year_pct": 21.7,
+      "blend_worst_drop_pct": -29.2,
+      "blend_return_per_drop": 0.743,
+      "cash_blend_return_per_drop": 0.654
+     }
+    },
+    "data": "officialdaily (Alpaca SIP) since 2016"
+   },
+   "paper": [],
+   "status": "bench",
+   "history": [
+    "2026-11-30: benched: round 86 and Nov 20: hedges fall short as a cure (none rises on uranium's worst days AND pays to hold); benched for quarterly re-tests on new data (Faudel, Nov "
+   ],
+   "cond_at_bench": {
+    "uranium": "rising",
+    "market": "nervous",
+    "vix": 23.8,
+    "trend": "down"
+   }
+  },
+  "strategy-94623c3274": {
+   "id": "strategy-94623c3274",
+   "kind": "strategy",
+   "name": "hedge BIL: cash (1-3 month T-bills)",
+   "benched": "2026-11-30",
+   "why": "round 86 and Nov 20: hedges fall short as a cure (none rises on uranium's worst days AND pays to hold); benched for quarterly re-tests on new data (Faudel, Nov 30)",
+   "spec": {
+    "ticker": "BIL",
+    "family": "safety_nets",
+    "retest": "quarterly",
+    "threshold_pct": -3.6,
+    "pass": {
+     "avg_pct": 0.5,
+     "up_share": 0.6,
+     "t": "luck bar of safety_nets",
+     "blend": "beats basket + T-bills on return per worst drop"
+    },
+    "baseline": {
+     "all": {
+      "what": "cash (1-3 month T-bills)",
+      "worst_days": 138,
+      "avg_on_worst_pct": 0.01,
+      "up_share_on_worst": 0.57,
+      "t_on_worst": 6.51,
+      "corr": -0.01,
+      "per_year_pct": 2.2,
+      "blend_per_year_pct": 17.3,
+      "blend_worst_drop_pct": -30.3,
+      "blend_return_per_drop": 0.572,
+      "cash_blend_return_per_drop": 0.572
+     },
+     "2016-20": {
+      "what": "cash (1-3 month T-bills)",
+      "worst_days": 26,
+      "avg_on_worst_pct": 0.0,
+      "up_share_on_worst": 0.38,
+      "t_on_worst": 0.5,
+      "corr": -0.04,
+      "per_year_pct": 1.0,
+      "blend_per_year_pct": 14.5,
+      "blend_worst_drop_pct": -22.1,
+      "blend_return_per_drop": 0.653,
+      "cash_blend_return_per_drop": 0.653
+     },
+     "2021-26": {
+      "what": "cash (1-3 month T-bills)",
+      "worst_days": 112,
+      "avg_on_worst_pct": 0.01,
+      "up_share_on_worst": 0.62,
+      "t_on_worst": 7.47,
+      "corr": 0.0,
+      "per_year_pct": 3.2,
+      "blend_per_year_pct": 19.8,
+      "blend_worst_drop_pct": -30.3,
+      "blend_return_per_drop": 0.654,
+      "cash_blend_return_per_drop": 0.654
+     }
+    },
+    "data": "officialdaily (Alpaca SIP) since 2016"
+   },
+   "paper": [],
+   "status": "bench",
+   "history": [
+    "2026-11-30: benched: round 86 and Nov 20: hedges fall short as a cure (none rises on uranium's worst days AND pays to hold); benched for quarterly re-tests on new data (Faudel, Nov "
+   ],
+   "cond_at_bench": {
+    "uranium": "rising",
+    "market": "nervous",
+    "vix": 23.8,
+    "trend": "down"
+   }
   }
  },
  "attempts": 0,
- "updated": "2026-11-30 21:35"
+ "updated": "2026-11-30 22:09"
 }
