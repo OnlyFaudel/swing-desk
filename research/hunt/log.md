@@ -789,3 +789,33 @@ One entry per run, newest at the bottom: time, item id and kind, what was found 
 - **Data gap (not new, no free fix found):** Canadian brokers' rating changes on NXE, UEC and DNN are missing from every free history we hold (Benzinga via Alpaca keeps ~7 months; the older table has almost no Canadian firms). No official source exists for broker ratings; the only routes are paid feeds, so nothing was added to sources.json.
 - Sources: https://quantisnow.com/insight/nexgen-energy-upgraded-by-rbc-capital-mkts-2703340, https://www.marketbeat.com/instant-alerts/cameco-tsecco-upgraded-to-buy-at-ubs-group-2026-07-27/, https://www.cnbc.com/2021/11/03/uranium-name-cameco-a-bet-on-nuclear-power-jumps-after-bank-of-america-upgrade.html, https://www.tipranks.com/news/the-fly/cameco-upgraded-to-buy-from-hold-at-cantor-fitzgerald, https://www.tipranks.com/news/the-fly/cameco-upgraded-to-action-list-buy-from-buy-at-td-securities, https://www.tipranks.com/news/the-fly/uranium-energy-upgraded-to-buy-from-speculative-buy-at-canaccord-thefly, https://www.marketbeat.com/instant-alerts/cameco-nyseccj-trading-up-61-on-analyst-upgrade-2026-03-09/, https://www.marketbeat.com/instant-alerts/nexgen-energy-tsenxe-shares-up-17-on-analyst-upgrade-2025-09-26, https://stockanalysis.com/stocks/uec/ratings, https://benzinga.com/quote/UEC/analyst-ratings, https://benzinga.com/quote/NXE/analyst-ratings
 - **Still open:** nothing for this item. Next runs: the thin cards (priority 3), then req-bigtech-transcripts run 2 once Oracle's date notice is out (~Dec 2).
+
+## 2026-12-01 02:16 ET: thin_card-02c729a484 (thin_card, priority 3): index additions and removals for the core names. FINISHED for this pass (12 examples, card had 0)
+- **Why this one:** nothing at priority 5 or 4 is doable (req-sim-official waits for DGS3MO, still not in data/daily at 02:10; req-x-retest waits until Dec 14). The priority-3 requests are waiting on dates (see the 01:25 entry), so the thin cards came next, as that run said. index_change was the thinnest that matters to every core name: 0 examples, thin for all 10. events.json was empty before this run.
+- **Added 12 events to events.json** (card index_change; first-public date, evening releases counted from the next session):
+  - VST 2024-05-06: joins S&P 500 (from MidCap 400). Announced 2024-05-03 18:04 ET.
+  - VST 2024-11-04: joins the Dow Jones Utility Average. Announced 2024-11-01, time not printed (after the close inferred).
+  - TLN 2025-05-27: on Russell's preliminary Russell 3000 additions list, posted 2025-05-23 after the close (May 26 holiday).
+  - TLN 2025-08-26: joins S&P MidCap 400. Announced 2025-08-25 17:18 ET.
+  - LEU 2026-07-02: joins S&P SmallCap 600. Public by 09:47 ET the same day (intraday release, so r0 is partly pre-news).
+  - CEG 2022-01-27: joins S&P 500 on the Exelon spin-off. About 18:44 ET Jan 26 (inferred from the wire id). CEG has no regular-way prices before Feb 2, so expect no r0.
+  - DNN 2021-03-15 and NXE 2021-03-15: added to the S&P/TSX Composite (review out Fri Mar 12 after the close).
+  - NXE 2019-09-16: DELETED from the S&P/TSX Composite (review Fri Sep 13). The only removal found.
+  - NXE 2025-12-05: added to the S&P/ASX 200 (ASX line; low weight for us).
+  - UEC 2017-06-19 and UUUU 2018-06-18: Russell 3000 additions. Dates from the lists the companies cite; Russell's first preliminary list came a week earlier each year, so these two first-public dates may be a week late (said in each note).
+- **Checked and found nothing to add:**
+  - S&P/TSX reviews 2017-09, 2019-09 (TSX 60), 2020-06, 2022-03, 2022-09, 2024-06, 2024-12, 2025-12, 2026-06 and 2026-09: no uranium name added or deleted. The only hits were sub-index style changes (NXE and CCO out of momentum/high-beta sub-indices, Sept 2017), left out.
+  - Russell 3000 additions lists 2024-05-24 (prelim) and 2026-11-13: none of our 13 names.
+  - MSCI's November 2026 review summary: no names given; nothing usable.
+  - S&P US release of 2026-09-04: none of our names.
+- **Claims left out as unverified:**
+  - "NexGen added to TSX 60" (Kalkine, 2025-07-23): no S&P release found, no date.
+  - "Energy Fuels added to TSX SmallCap" (Dec 2025): secondary only.
+  - "Energy Fuels removed from several Russell indexes" (Kalkine, July 2026): no list or date.
+- **No examples found for CCJ or BWXT since 2016.** CCJ has been in the S&P/TSX 60 throughout. BWXT had no S&P 500 move.
+- **Luck check:** none. No rule was tested; the VM computes the moves. Nothing added to the trial inbox.
+- **Verdict:** the card goes from 0 to 12 examples (9 additions to big indices, 1 removal, 2 Russell additions). That is still thin per stock (NXE 3, VST 2, TLN 2, others 1), so the card stays thin; the VM can now give it a pooled read.
+- **Sources:** the URLs in each events.json entry; also https://www.spglobal.com/spdji/en/documents/indexnews/announcements/20260605-1483742/1483742_2026-06-05compositereview-pr.pdf, https://www.spglobal.com/spdji/en/documents/indexnews/announcements/20260904-1484997/1484997_2026-09-04compositereview-pr.pdf, https://spglobal.com/spdji/en/documents/indexnews/announcements/20220304-1450346/1450346_2022-03-04compositereview-pr.pdf, https://spglobal.com/spdji/en/documents/indexnews/announcements/20241206-1475785/1475785_2024-12-06compositereview-pr.pdf, https://www.lseg.com/content/dam/ftse-russell/en_us/documents/other/ru3000-additions-preliminary-20240524.pdf, https://www.lseg.com/content/dam/ftse-russell/en_us/documents/other/ru3000-additions-20261113.pdf, https://www.msci.com/downloads/web/msci-com/indexes/quarterly-index-review/insights-from-msci-november-2026-index-review.pdf
+- **Still open:**
+  - More history needs the Russell 1000/2000 move lists (rank-day tier changes) and MSCI's per-name lists, neither of which search surfaces. A later run could look for the companies' own "joins Russell 2000/1000" releases for LEU, UEC, OKLO and SMR (2020-2026).
+  - Next run: thin_card-f648a97056 (13D/13G stakes, 18) or thin_card-27100a970e (coverage after an offering, 11), the next thinnest. Or req-bigtech-transcripts run 2 once Oracle's date notice is out (~Dec 2).
