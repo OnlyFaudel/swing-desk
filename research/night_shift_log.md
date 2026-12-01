@@ -199,3 +199,27 @@ One entry per run: time, what was picked up (and from which log), what was found
 - Still open: score this rule live on ~Dec 23 (day-1 pop and the 20 sessions after); confirm PJM's own results date; Radar's analyst-
   upgrade / earnings-miss questions (need rating-change and earnings-date history: DATA REQUEST for the VM if wanted); the "basket gate in
   code" audit items are Engineer work (code), not research; practice-book trade list (run 4) still missing.
+
+## 2026-12-01 ~07:40 UTC (run 2 of the night, live-rule follow-up)
+- Owner questions: none open (15 research_queue items, none "from": "owner"). The Radar's three questions and the Nov 4/6 blind
+  spots are already answered by the Hunter (research/hunt/answers.json, round 103).
+- Picked: the five "Instant review fix (sold_too_early)" items (Nov 30): put the basket-below-10-day gate on every entry path and
+  re-test the Thanksgiving run-up with the gate; retire it if it earns nothing on its own. Five near-duplicates of one open
+  question about a LIVE money rule; round 86 had only Yahoo numbers.
+- Did: research/round104_thanksgiving_gate.py (round64 official simulator + round 86 gate; 5 account runs: live, Thanksgiving gated,
+  gated half size, Thanksgiving dropped, gate on every rule) and research/round104_thanksgiving_events.py (every Thanksgiving
+  2016-26, Tue close -> Black Friday close vs SPY / SSO parking / URA / ordinary Tue->Thu windows, gate open vs shut, related names,
+  NRG, XLU). Official data only, start 2016-10-17. 24 variants (trials_inbox, family thanksgiving_trades).
+- Found: Thanksgiving 2016-20 +0.89% (5/5 up, +1.0% better than ordinary weeks, t 3.1); 2021-25 +0.24%, no better than ordinary
+  weeks (t 0.0) and +0.05% vs SSO parking. Account: live 36.2%/yr, Thanksgiving gated 36.3, dropped 36.3: the rule adds nothing either
+  way. The gate shut in 2018, 2019, 2021 (-5.05%, Omicron) and 2026 (+4.90%); its apparent help is one year. Gate on every rule:
+  29.2%/yr vs 36.2 (2016-20 36.2 vs 29.4 BETTER, 2021-26 24.7 vs 41.7 much worse), worst -31.3 vs -32.9: halves flip, and Yahoo
+  2008-18 said it hurt too.
+- Verdict: two rejected desk facts. Thanksgiving run-up: retire as a live rule (practice-only); it answers the "Enforce ... retire it"
+  item. Gate on every rule: still no on official data; it answers the "Hard-code ... every entry rule" item (also clears the
+  same-prefix "every entry path ... unit test" item). The "Confirm in code that every calendar/seasonal rule" and "Add an automated
+  pre-trade check" items are duplicates of these two facts; the queue can drop them. Retiring the rule is a config change for
+  Faudel / the Engineer (thanksgiving_pct or the holiday_trades() switch), not done here.
+- Note: DGS3MO is still missing from data/daily (T-bill parking earned 0 in all runs; equal across runs, so the comparisons hold).
+- Still open: Salem 1 restart (reactors.csv still ends Nov 25 in the repo); "down calls while the basket rises" (wrong_calls item,
+  needs the scored calls record); practice-book trade list (run 4); score the PJM rule ~Dec 23; Engineer's earnings_pop date fix.
