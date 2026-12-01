@@ -70,13 +70,18 @@ COLS = list(C.columns); CI = {t: k for k, t in enumerate(COLS)}
 REBOUND = ("panic", "sharp", "comeback", "fear", "yearend")
 ALLR = ("panic", "sharp", "comeback", "fear", "ai", "yearend", "tg")
 TIERNAME = ["New", "Earning", "Proven", "Best"]
+FAMILY = {"panic": "panic_day_rebound", "sharp": "strategy_sweep_2026_11", "comeback": "intraday_comeback",
+          "fear": "cross_market_signals", "ai": "cross_market_signals", "yearend": "year_end_bounce", "tg": "thanksgiving_trades"}
+_LEDGER = json.load(open(os.path.join(ROOT, "research", "trial_ledger.json")))["strategies"]
+TRIALS = {k: int((_LEDGER.get(f) or {}).get("trials") or 0) for k, f in FAMILY.items()}
+BARS = {k: round(max(2.0, np.sqrt(2 * np.log(max(n, 2)))), 2) for k, n in TRIALS.items()}   # same rule as trialbox.bar()
 
 
 def run(start, S, cost=0.002, brake=0.25, brake_mult=0.5, rules=ALLR):
     days = idx[idx >= start]
     I = {d: i for i, d in enumerate(idx)}
     cash = 1000.0; pos = []; curve = []; state = {}
-    TR = []; bets = {}; rec = {k: [] for k in rules}; tcache = {}; tlog = {k: [] for k in rules}
+    TR = []; bets = {}; rec = {k: [] for k in rules}; recw = {k: [] for k in rules}; tcache = {}; tlog = {k: [] for k in rules}
     expo, parkf, gaps, buys = [], [], [], []
     earned = S.get("tiers", False)
     wk = lambda i: tuple(idx[i].isocalendar()[:2])
@@ -91,11 +96,12 @@ def run(start, S, cost=0.002, brake=0.25, brake_mult=0.5, rules=ALLR):
         t = m / (sd / np.sqrt(n)) if sd > 0 else 0.0
         hit = (a > 0).mean()
         tr = 0
-        if m > 0 and hit >= S["hit"]:
+        bar = (S.get("bars") or {}).get(k)
+        if m > 0 and hit >= S["hit"] and (bar is None or t >= bar):
             tr = 1
-            if n >= S["n_proven"] and t >= S["t_proven"]:
+            if n >= S["n_proven"] and t >= max(S["t_proven"], bar or 0):
                 tr = 2
-                if n >= S["n_best"] and t >= S["t_best"]:
+                if n >= S["n_best"] and t >= max(S["t_best"], bar or 0):
                     tr = 3
         if S.get("credit"):          # research credit: the record can lift a rule above its start tier, not sink it
             tr = max(tr, st0)
@@ -161,6 +167,7 @@ def run(start, S, cost=0.002, brake=0.25, brake_mult=0.5, rules=ALLR):
         for key, b in bets.items():
             if not b['final'] and b['open'] == 0 and key[1] != cw:
                 b['final'] = True; rec[key[0]].append((b['last_i'], b['pnl'] / b['cost']))
+                recw[key[0]].append(("%d-W%02d" % key[1], str(idx[b['last_i']].date()), round(b['pnl'] / b['cost'], 5)))
         val = cash + sum(p['q'] * (C.iat[i, p['j']] if not np.isnan(C.iat[i, p['j']]) else p['e']) for p in pos)
         curve.append(val); state['peak'] = max(state.get('peak', val), val)
         held = {p['j'] for p in pos}
@@ -275,7 +282,7 @@ def run(start, S, cost=0.002, brake=0.25, brake_mult=0.5, rules=ALLR):
     return dict(e=e, expo=pd.Series(expo, index=days), park=pd.Series(parkf, index=days),
                 gaps=pd.DataFrame(gaps, columns=['d', 'stocks', 'park']).set_index('d'),
                 trades=pd.DataFrame(TR, columns=['rule', 'yr', 'ret', 'held', 'entry', 'exit', 'cost']),
-                buys=pd.DataFrame(buys, columns=['d', 'rule', 'tk', 'frac', 'tier']), tlog=tlog, rec=rec, swaps=state.get('swaps', 0))
+                buys=pd.DataFrame(buys, columns=['d', 'rule', 'tk', 'frac', 'tier']), tlog=tlog, rec=rec, recw=recw, swaps=state.get('swaps', 0))
 
 
 def close_lot(p, px, i, TR, bets, cost):
@@ -325,6 +332,9 @@ CAPS = dict(idea_cap=0.20, cluster=0.30, ovn=0.60)
 EARN = dict(tiers=True, tiermode="mult", mult={0: 0.25, 1: 0.5, 2: 0.75, 3: 1.0}, start_tier=1, credit=False,
             n_earn=8, hit=0.5, n_proven=20, t_proven=2.0, n_best=40, t_best=3.0, recent=10, bad_hit=0.4)
 PROPOSED = dict(BASE, **EARN, **CAPS)          # tiers graded on every signal (ext_rec = the uncapped run's record)
+APPROVED = dict(PROPOSED, bars=BARS, start_tier=0, park_lev=1, park_cap=0.80)   # Faudel, Dec 1 3:32 AM
+SIM_TO_LIVE = {"panic": "panic_rebound", "sharp": "sharp_drop", "comeback": "comeback", "fear": "fear_fade", "ai": "ai_power",
+               "yearend": "year_end", "tg": "thanksgiving"}
 VARIANTS = [
     ("today (as the simulator had it: stops fill at the stop even on a gap)", dict(BASE, gapfix=False)),
     ("today's sizes", dict(BASE)),
@@ -341,8 +351,13 @@ VARIANTS = [
     ("PROPOSED + stocks and S&P fund together at most 80% overnight", dict(PROPOSED, park_cap=0.80)),
     ("PROPOSED + park in the 1x S&P fund instead of 2x", dict(PROPOSED, park_lev=1)),
     ("today's sizes + park in the 1x S&P fund instead of 2x", dict(BASE, park_lev=1)),
+    ("APPROVED: luck-bar tiers + caps 20/30/60 + 1x fund, stocks and fund at most 80% overnight", dict(APPROVED)),
+    ("approved but stocks and fund at most 90%", dict(APPROVED, park_cap=0.90)),
+    ("approved but stocks and fund at most 70%", dict(APPROVED, park_cap=0.70)),
+    ("approved but the 2x fund, uncounted", dict(APPROVED, park_lev=2, park_cap=None)),
 ]
 STRESS = ["today's sizes", "PROPOSED: tiers (tested rules start at 1/2) + caps 20/30/60",
+          "APPROVED: luck-bar tiers + caps 20/30/60 + 1x fund, stocks and fund at most 80% overnight",
           "PROPOSED + stocks and S&P fund together at most 70% overnight", "PROPOSED + park in the 1x S&P fund instead of 2x"]
 
 
@@ -352,16 +367,16 @@ def starting_tiers(rec):
     for k, v in rec.items():
         a = np.array([x for _, x in v]); n = len(a)
         m = a.mean(); sd = a.std(ddof=1); t = m / (sd / np.sqrt(n)); hit = (a > 0).mean(); last = a[-10:]
-        tr = 0
-        if n >= EARN["n_earn"] and m > 0 and hit >= EARN["hit"]:
+        tr = 0; b = BARS[k]
+        if n >= EARN["n_earn"] and m > 0 and hit >= EARN["hit"] and t >= b:
             tr = 1
-            if n >= EARN["n_proven"] and t >= EARN["t_proven"]:
+            if n >= EARN["n_proven"]:
                 tr = 2
-                if n >= EARN["n_best"] and t >= EARN["t_best"]:
+                if n >= EARN["n_best"] and t >= max(EARN["t_best"], b):
                     tr = 3
         if len(last) >= EARN["recent"] and last.mean() < 0 and (last > 0).mean() < EARN["bad_hit"]:
             tr = max(0, tr - 1)
-        rows[k] = dict(bets=n, avg_pct=round(m * 100, 2), won_pct=round(hit * 100), t=round(t, 2), last10_avg_pct=round(last.mean() * 100, 2),
+        rows[k] = dict(bets=n, avg_pct=round(m * 100, 2), won_pct=round(hit * 100), t=round(t, 2), bar=float(BARS[k]), family=FAMILY[k], last10_avg_pct=round(last.mean() * 100, 2),
                        last10_won=int((last > 0).sum()), tier=TIERNAME[tr], share_of_tested_size=EARN["mult"][tr])
     return rows
 
@@ -389,6 +404,12 @@ if __name__ == "__main__":
                   f"| stocks avg {st['stock_exposure']['avg']:.0f}% max {st['stock_exposure']['max']:.0f}% | {time.time() - t0:.0f}s", flush=True)
         if not extra:
             out["starting_tiers"] = starting_tiers(base['rec'])
+            out["bars"] = {k: float(v) for k, v in BARS.items()}; out["trials"] = TRIALS
+            # the live bot's history record (sizing.py): every signal on official prices, one bet per rule per ISO week
+            json.dump({"written": time.strftime("%Y-%m-%d %H:%M"), "source": "research/earned_sizing.py (today's sizes run, official prices, "
+                       "0.2% round trip; a bet = one rule's buys in one ISO week, graded when its last lot closed)", "start": start,
+                       "bets": {SIM_TO_LIVE[k]: [{"week": w, "closed": c, "ret": r} for w, c, r in v] for k, v in base['recw'].items()}},
+                      open(os.path.join(ROOT, "research", "earned_records.json"), "w"), indent=0)
             for nm in ("today's sizes", "PROPOSED: tiers (tested rules start at 1/2) + caps 20/30/60"):
                 tr = keep[nm]['trades']; w = tr[(tr.exit >= "2026-01-29") & (tr.exit <= "2026-11-20")]
                 e = keep[nm]['e']; a0, a1 = e.loc[:"2026-01-28"].iloc[-1], e.loc[:"2026-11-20"].iloc[-1]
