@@ -204,6 +204,22 @@ def lines_funds(pl):
     return out
 
 
+def lines_concepts():
+    """The day-trader concepts lab (daytrade_concepts.py): how far the history is, what passes, the best so far."""
+    try:
+        d = json.load(open(os.path.join(ROOT, "memory", "daytrade_concepts.json")))
+    except Exception:
+        return ["The day-trader concepts start their nightly runs this week; no results yet."]
+    out = [f"{d['trials']} rules tested (family {d['family']}, luck bar {d['bar']}), {d.get('days_cached', 0)} days of 1-minute history "
+           f"replayed so far ({d.get('first_day')} to {d.get('last_day')}). "
+           + (f"Passing: {', '.join(d['passes'])}; they go to the paper desk, never straight to money." if d.get("passes")
+              else "None passes yet.")]
+    for b_ in (d.get("best") or [])[:3]:
+        out.append(f"{b_['rule']}: {b_['avg_pct_per_day']:+.3f}% a day after costs over {b_['days']} days, t {b_['t']} "
+                   f"(halves {b_['older_half']:+.3f} / {b_['newer_half']:+.3f}).")
+    return out
+
+
 def saturday(st, cfg, now, post=None, notify=None, docs=None):
     """Saturdays from 9 AM, once. Returns the page path."""
     if now.weekday() != 5 or now.time() < dt.time(9, 0) or (st.get("flags") or {}).get(f"saturday_report:{now.date()}"):
@@ -218,6 +234,7 @@ def saturday(st, cfg, now, post=None, notify=None, docs=None):
         {"title": "Were the skips right?", "paragraphs": lines_skips(st.get("skip_grades"))},
         {"title": "Exit test (rebound setups)", "paragraphs": lines_exits()},
         {"title": "Big money (13F funds): would copying them have paid?", "paragraphs": lines_funds(st.get("players"))},
+        {"title": "Day-trader concepts as tested rules", "paragraphs": lines_concepts()},
         {"title": "How each agent developed", "paragraphs": ["Agent notebooks, weekly grades and version history start the week of "
                                                              "Dec 7; the first development report is Saturday, Dec 12."]},
     ]
