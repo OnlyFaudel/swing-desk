@@ -2560,6 +2560,37 @@
     "LEU"
    ],
    "expires": "2027-03-31"
+  },
+  {
+   "topic": "Sector-wide insider buying as a timing signal for our basket (aggregate Form 4 breadth across the 80-stock energy/power/infra universe), tested 2016-2026 (Creator round 112)",
+   "answer": "Idea (Seyhun 1988, Lakonishok-Lee 2001: insiders as a group buy before rebounds): when many officers/directors across our whole 80-stock universe buy in the open market at once, buy or size up the core basket. Data: SEC Insider Transactions Data Sets (research/insider_trades_edgar.csv.gz, Form 4 2006 - 2026-09-30), officer/director open-market buys (P) and sales (S) >= $10k; a filing counts from the session AFTER its filing date, entry at that close, 0.2% cost; official Alpaca daily returns (officialdaily), equal-weight core basket of 13 names (CCJ NXE UEC DNN UUUU LEU BWXT CEG VST TLN OKLO SMR NNE, whichever were listed), 2016-20 and 2021-26 (no official prices before 2016). Signals, each as a percentile vs its own prior 504 sessions: buyers30 (distinct insider-stock buyers, 30 days), breadth30 (stocks with a buy, 30 days), npr60 (buyers/(buyers+sellers), 60 days). Events = top 10% or top 20%, non-overlapping, hold 20 or 60 sessions, plus the same inside sell-offs (basket down >= 15% over 60 sessions). Results, basket vs SPY minus the all-days average (the basket beat SPY by +1.3%/20d in 2016-20 and +2.3%/20d in 2021-26 on any day): buyers30 top 10%, 20d: +2.8 pts (t 2.0 raw, n 13) in 2016-20 but -1.1 pts (n 11) in 2021-26; 60d: -1.1 / +2.3. breadth30 top 10%, 20d: +1.1 / -0.8; 60d: +2.0 / +1.8 (t 1.2 / 2.0 raw, n 12 / 9). npr60 top 10%: +0.1 / -0.1 (20d), +3.5 / +1.6 (60d, n 6 / 6). Inside sell-offs the insider signal adds nothing to the sell-off itself (edge mostly -0.4 to -14 pts; n 2-10). Month-end check (percentile vs next month's basket minus SPY): correlations -0.10 / -0.19, -0.04 / -0.03, -0.04 / -0.06 (all t < 1.6, all negative). Independent check on the insiders' own 80-stock universe vs SPY: +0.04 / -0.25 (t -2.1, i.e. MORE insider buying, WORSE next month in 2021-26), +0.07 / -0.03, +0.01 / -0.05. 60 variants tried; the multiple-testing hurdle is t ~3 and nothing reaches it, nothing agrees in sign across both eras and both targets, and samples are 6-23 events per cell. Whole-account simulator not run (nothing passed). Context: open-market insider BUYING across the universe has been near zero since mid-2026 (UUUU CEO Bhappu 74,000 shares at $13.08 on Jul 7 2026 and chair Hansen 4,000 on Jul 8 were among the last sizable ones; VST's Burke Sep 1); no new buys or activist 13Ds found for Nov 30 - Dec 1 2026. The SEC data set ends Sep 30 2026, so the bot's own Form 4 feed (memory/insider_trades.json) is the only current view.",
+   "source": "research/round112_insider_breadth.py, research/round112_insider_breadth.json; Lakonishok & Lee, 'Are Insider Trades Informative?', Review of Financial Studies 2001",
+   "verdict": "Sector-wide insider buying does not time our basket (no cell clears t 3, signs flip between 2016-20 and 2021-26, month-end correlations are slightly negative); don't buy, size up or wait for a wave of insider buying across the sector.",
+   "status": "rejected",
+   "tickers": [
+    "CCJ",
+    "NXE",
+    "UEC",
+    "DNN",
+    "UUUU",
+    "LEU",
+    "BWXT",
+    "CEG",
+    "VST",
+    "TLN",
+    "OKLO",
+    "SMR",
+    "NNE"
+   ],
+   "roles": [
+    "whale",
+    "pm",
+    "strategist",
+    "researcher",
+    "investigator",
+    "scout",
+    "questioner"
+   ]
   }
  ],
  "format": "Each fact: topic, answer (full evidence), verdict (one line), status (live | practice | rejected | context | event | ops), tickers, roles, optional expires (YYYY-MM-DD). factbook.py sends each agent the full answer only for the few facts relevant to what it is looking at, one line for the rest, and the rejected ideas as a do-not-propose list."
