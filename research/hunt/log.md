@@ -1135,3 +1135,68 @@ One entry per run, newest at the bottom: time, item id and kind, what was found 
 - **Luck check:** no rule variant was tested, so nothing went to the trial inbox.
 - **Still open (next run picks this up, part-done):** pass 2 covers section 6 (IMF Cashin/McDermott/Scott, NBER Jacks, World Bank CMO, Erten-Ocampo, capex lags) and section 4 (Palisades/Crane/Duane Arnold restart dates, uprates, new builds, data-center deals with MW and terms; read research/desk_facts.json and memory/contracts.json first). It also covers the rest of section 3 (Kazatomprom 2027, the Russian ban waiver ending Dec 31 2027, Cigar Lake, Orano, enrichment, and Langer Heinrich and Rook I from research/licensing/calendar.json), plus term contracting by year for 2010-2022 from Cameco's annual MD&As, the Crux Dec 1 "$99" article, and dated sources for McArthur. Pass 3 is section 7 in full.
 - **Sources:** https://www.cameco.com/invest/markets/uranium-price, https://www.yellowcakeplc.com/uranium-market/, https://www.cruxinvestor.com/posts/uranium-contract-price-hits-96-50-deeper-supply-deficits-ahead, https://www.cruxinvestor.com/posts/ai-power-demand-utility-undercontracting-tighten-uranium-supply-as-contract-prices-reach-90-per-pound, https://investingnews.com/uranium-forecast-q2-2025/, https://finsee.ai/earnings/ccj/2026/q3/en/, https://zacks.com/stock/news/3023346/cameco-q3-earnings-call-highlights-uranium-pricing-discipline, https://seekingalpha.com/pr/20707115, https://www.eia.gov/uranium/marketing/index.php, https://www.eia.gov/uranium/marketing/table12.php, https://www.spglobal.com/energy/en/news-research/latest-news/electric-power/080526-us-nuclear-reactor-operators-bought-less-u3o8-held-more-inventory-in-2025-eia, https://world-nuclear-news.org/articles/kazatomprom-to-lower-uranium-production-in-2026, https://world-nuclear-news.org/articles/niger-reveals-plans-to-sell-somair-uranium, https://wnn.world-nuclear.org/articles/niger-awards-arlit-uranium-mining-permit-to-state-owned-company
+
+## 2026-12-01 18:22 ET: req-cycle-bottom-thesis (request, priority 5): sourced evidence for "our sector is near a cyclical bottom" and the case against. Runs 2+3 in one session, FINISHED (all seven sections sourced; optional follow-ups listed in the file)
+
+- **Why this one:** the 17:20 ET run left it part-done for the next run, and it is the highest-priority open item. Queue: 0 open.
+- **File:** research/thesis/cycle_bottom_evidence.md (sections 3, 4, 6 and 7 written or extended; the "$99" note in section 1 corrected). No new script.
+- **Correction:** the "record US$99" is TradeTech's long-term indicator for 2026-10-31 (published Nov 2), not a November print. TradeTech held $97 from June to September. Cameco's $98 is the average of UxC and TradeTech. Source: Crux 2026-11-03.
+- **Supply (section 3):**
+  - Kazatomprom 2026 guidance is 27.5-29.0 ktU (100%), reiterated with H1 results (Aug 2026).
+  - Its acid plant (TQZ) slipped to Q3 2027-Q1 2028.
+  - It has given no 2027 figure. Management says 2027 will be "broadly consistent with 2026", and formal guidance comes ~early Feb 2027.
+  - Cigar Lake 2026 guidance is 17.5-18.0 Mlb after a two-week stop at McClean Lake in July. McArthur River and Key Lake were suspended in May 2026 (bridge flood).
+  - US Russian LEU waivers end no later than 2028-01-01 (NRC backgrounder).
+  - Red Book 2026: 2024 production 61.9 ktU vs ~64.5 ktU of needs; new mines take 15-20 years.
+- **Demand (section 4):**
+  - Palisades is still in cold shutdown (2026-11-30), about a year late.
+  - Crane is on track for 2H 2027, but its NRC decision only comes in 2027. Duane Arnold targets Q1 2029.
+  - CEG and VST uprates: ~1.1 GW and 433 MW, with DOE conditional loans.
+  - There is still no definitive US AP1000 order (Cameco Q3 MD&A). Darlington SMR is late and over budget.
+  - Hyperscaler nuclear: ~13 GW in total, of which ~6.9 GW are PPAs (Carnegie).
+  - IEA WEO 2026 raised 2050 nuclear to 886 GW. The tripling pledge now has 39 countries.
+  - Read: demand slipped on timing, not on size.
+- **Cycle research (section 6):**
+  - Commodity slumps outlast booms and show no duration dependence (Cashin et al. 1999/2002). Metal slumps average ~54 months (HWWI 2014).
+  - Super-cycles last 30-40 years, peaking ~16-20 years after the start (Erten-Ocampo; Jacks).
+  - The average real commodity bust is -30% (Jacks).
+  - Mine lead times are ~16-18 years (S&P, IEA).
+  - No academic study of whether uranium equities lead the commodity was found. Sprott calls the 2026 fall a liquidity shock (it is a fund sponsor, so not neutral).
+- **Case against (section 7):** eight points, each with who makes it:
+  - utilities have inventory and term volumes are down ~15% y/y; TD Cowen's model shows a 2030-33 surplus;
+  - AI buyers choose gas for speed;
+  - new builds keep slipping;
+  - CCJ earnings estimates have been cut, and it doubled its ATM to US$1B;
+  - Goldman (Paladin) and BMO (UEC) downgraded on valuation;
+  - SMR and OKLO keep diluting and short interest is 16-17%;
+  - the equities had tripled before falling;
+  - SPUT at a ~15% discount can't buy.
+- **Verdict:** the evidence supports "an equity correction inside a commodity upswing". It does not support a cycle bottom in the 2016 sense. The bear case is strong on timing and weak on direction. Nothing found dates the equity low. Dated tests:
+  - Texas PUC vote on VST-AWS, 12-03
+  - JBIC BWRX-300 decision, ~12-07
+  - TVA quorum lost, 01-03
+  - Kazatomprom and Cameco 2027 plans, Feb 2027
+  - FERC ruling on ER27-531, by 03-16
+- **Approvals:** two subagent fetches hit approval or were refused and were not retried: an S&P Global July 2026 permitting article and the BusinessWire Cigar Lake restart release (2026-07-14). If Faudel sees pending approvals for those, they can be declined.
+- **Luck check:** no rule variant was tested, so nothing goes to the trial inbox.
+- **Still open (optional, not blocking):**
+  - Nov 30 month-end prices, once Cameco posts them
+  - Langer Heinrich, Orano output, conversion and SWU prices
+  - term contracting by year for 2010-22
+  - EIA Table S1a
+  - pre-2016 equity prices, for how the stocks behaved in the last bust
+- **Sources:** all are in the file. The main new ones:
+  - https://www.cruxinvestor.com/posts/record-us-99-uranium-contract-price-favors-miners-with-supply-left-to-sell
+  - https://www.kazatomprom.kz/en/media/view/Kazatomprom%20announces%201H2026%20Financial%20Results
+  - https://www.nrc.gov/reading-rm/doc-collections/fact-sheets/uranium-import-ban.html
+  - https://oecd-nea.org/jcms/pl_121582/adequate-uranium-resources-available-but-sustained-investment-essential-to-support-global-nuclear-capacity-growth
+  - https://world-nuclear-news.org/articles/palisades-enters-cold-shutdown-on-road-to-restart
+  - https://www.sec.gov/Archives/edgar/data/0001009001/000119312526439858/d106072dex992.htm
+  - https://carnegieendowment.org/research/2026/06/beyond-the-hype-assessing-hyperscaler-nuclear-commitments-against-us-energy-realities
+  - https://www.nber.org/papers/w18874
+  - https://desapublications.un.org/working-papers/super-cycles-commodity-prices-mid-nineteenth-century
+  - https://www.spglobal.com/market-intelligence/en/news-insights/research/from-6years-to-18years-the-increasing-trend-of-mine-lead-times
+  - https://sprott.com/insights/uranium-miners-a-liquidity-shock-not-a-broken-thesis/
+  - https://oilprice.com/Alternative-Energy/Nuclear-Power/Uranium-Hits-Record-High-While-Nuclear-Stocks-Slide.html
+  - https://www.tikr.com/blog/cameco-sinks-12-in-a-week-to-a-new-52-week-low-is-the-selling-overdone
+  - https://www.benzinga.com/markets/equities/26/09/61885903
