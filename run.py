@@ -24,6 +24,7 @@ os.environ["PYTHONPATH"] = os.pathsep.join(  # the bot's own Python jobs load si
 
 import jobguard  # no restart while data jobs run (Nov 30)
 import keycheck  # every key tested on a real request after each start (Dec 1)
+import sizing  # earned sizing: tiers from the graded record and the luck bar, hard caps (Dec 1)
 import gate, signals, feed, shadow, options_rec, inbox, research_lab, desk_memory, collector, reactors, archive, discovery, dossier, jobs, peers, world, uprice, congress, price_events, people, notes, plant, optspec, sput, catalysts, redteam, earnings, weekly, weather, shocks, licenses, deals, radarlog, watchdog, recent, judgment, afterhours, market, news, intel, account, learning, ops, memory, patient, broker as brk, dashboard, darwin, teambook, pattern_lab, social, radar, ratekeeper, vault, ledger, bigdata, egress, hunt, failures, conditions, bench, playbook, sector_map, nonnews, datagaps, evolution, holders13f, players, mechanics
 from agents import Desk, Budget, MOCK
 
@@ -186,6 +187,48 @@ class Exec:
         except Exception as e:
             ops.note_reject(self.st, CFG, notify, f"SPY parking sale: {e}")
 
+    def earned(self, t, notional, price, meta):
+        """Earned sizing (sizing.py): the setup's tier and the hard caps decide what this buy may use."""
+        today_ = market.now_et().date()
+        lp = {**(self.st.get("last_prices") or {}), **({t: price} if price else {})}
+        eq_ = account.equity(self.st["book"], lp)
+        setup = meta.get("setup")
+        want, sz = sizing.allow(self.st, setup, t, notional, eq_, lp, today_, CFG)
+        if not sz:
+            return notional, meta
+        meta = {**meta, "sizing": sz}
+        if sz["cuts"] and not self.st["flags"].get(f"sizecut:{setup}:{today_}"):  # once per setup a day (baskets buy 3-10 names)
+            self.st["flags"][f"sizecut:{setup}:{today_}"] = True
+            name = (sizing.SETUPS.get(setup) or {}).get("name", setup)
+            feed.post("risk", f"{t} {name}: the rule wanted ${notional:.0f}; it has earned ${want:.0f} "
+                      f"({'; '.join(sz['cuts'])}). Record: {sz['bets']} graded bets, t {sz['t']} vs its luck bar {sz['bar']}.",
+                      [t], kind="decision")
+        return want, meta
+
+    def keep_total(self, t, notional, price):
+        """Single stocks + the parked S&P fund stay within parking.max_total_pct overnight: sell fund shares first."""
+        pc = CFG.get("parking") or {}
+        pt = park_ticker(self.st)
+        if not pc.get("max_total_pct") or pt != pc.get("up_ticker", "SPY"):
+            return  # T-bills (below the S&P 200-day) are cash, not market risk
+        L = self.st["book"]["lots"].get(pt, {}).get("park", {})
+        px = spy_px(self.st, pt)
+        if not L.get("qty") or not px:
+            return
+        lp = {**(self.st.get("last_prices") or {}), **({t: price} if price else {}), pt: px}
+        eq_ = account.equity(self.st["book"], lp)
+        over = sizing.fund_excess(self.st, lp, eq_, notional, L["qty"] * px, CFG)
+        if over < 1:
+            return
+        qty = min(L["qty"], round(over * 1.01 / px, 6))
+        try:
+            log_order(self.st, self.br.market_sell(pt, qty, px, "pkx"),
+                      f"sold ${qty * px:.0f} of parked {pt}: stocks + the S&P fund stay within {pc['max_total_pct']}% overnight")
+            time.sleep(0 if self.br.name == "sim" else 2)
+            process_fills(self.st, self.br, self, market.now_et().date())
+        except Exception as e:
+            ops.note_reject(self.st, CFG, notify, f"parking trim {pt}: {e}")
+
     def buy_limit(self, t, qty, limit, tag, meta, note):
         self.ensure_cash(qty * limit)
         # same hard rule as market buys (2026-11-29 audit): never spend more than our own free cash. The paper broker
@@ -221,9 +264,14 @@ class Exec:
                           "This override gets scored against the plain rule.", [t], kind="decision")
             if notional < 5:
                 return None
+        if tag not in ("pk", "prr") and not (meta or {}).get("anchor") and not (meta or {}).get("sized"):
+            notional, meta = self.earned(t, notional, price, meta or {})
+            if notional < 5:
+                return None
         if price and meta and tag != "pk":  # the price the rule saw, so the scoreboard can measure slippage
             meta = {**meta, "signal_px": round(float(price), 4)}
         if tag != "pk":
+            self.keep_total(t, notional, price)
             self.ensure_cash(notional)
         # hard $1,000 rule: the broker paper account holds $100k, so it would happily lend us money. Our own books decide.
         have = free_cash(self.st, market.now_et().date())
@@ -563,6 +611,33 @@ def ex_cancel(st, t, why="rule"):
         BROKER["b"].cancel(a["order_id"])
 
 
+def sizing_tick(st, now):
+    """Once a day: every setup's earned tier (sizing.py). The first time it posts the whole table; after that only the
+    setups that moved, with why (a tier above New needs t at or above the luck bar of the family it was found in)."""
+    today = now.date()
+    S = st.setdefault("sizing", {})
+    if S.get("ticked") == str(today):
+        return
+    S["ticked"] = str(today)
+    n_before = len(S.get("changes", []))
+    rows = sizing.table(st, today, CFG)
+    if not st["flags"].get("sizing_live_v1"):
+        st["flags"]["sizing_live_v1"] = True
+        c = sizing.cfg_of(CFG)
+        lines = [f"{r['name']}: {r['tier_name']} ({r['size']}; {r['bets']} bets, t {r['t'] if r['t'] is not None else '-'} vs bar {r['bar']})"
+                 for r in rows]
+        feed.post("risk", "Earned sizing is live (approved Dec 1). A setup bets more only when its graded record clears the luck bar "
+                  "of the family it was found in. Caps for everyone, the best included: one idea at most "
+                  f"{c['idea_pct']}% a week, same-week rebound buys {c['rebound_week_pct']}% together, single stocks "
+                  f"{c['stocks_overnight_pct']}% overnight, stocks plus the 1x S&P fund {CFG.get('parking', {}).get('max_total_pct', 80)}%. "
+                  + " | ".join(lines), [], kind="decision", title="Earned sizing")
+        return
+    for ch in S.get("changes", [])[n_before:]:
+        name = (sizing.SETUPS.get(ch["setup"]) or {}).get("name", ch["setup"])
+        feed.post("risk", f"{name} moved from {ch['from']} to {ch['to']}: {ch['bets']} graded bets, t {ch['t']} vs its luck bar "
+                  f"{ch['bar']}. New size: {next((r['size'] for r in rows if r['setup'] == ch['setup']), '?')}.", [], kind="decision")
+
+
 def dd_mult(st):
     """Account brake (research 2026-11-24, account_drawdown_brake): when the account is 25%+ below its peak, every new trade
     is half size until it recovers. Whole-bot backtest 2008-2026: 23.2%/yr vs 23.9% without it, worst drop -40.7% vs -51.3%
@@ -628,11 +703,12 @@ def arm(st, ex, prices, today, brk_state):
         if fv.get("until", "") >= str(today):
             sm *= fv.get("mult", 1.0)  # a discovery favors this stock for a few days
         dollars = min(slot_usd * sm * dd_mult(st), eq * CFG["max_position_pct"] / 100, cash)
+        dollars, sz = sizing.allow(st, "patient_level", t, dollars, eq, prices, today, CFG)  # earned sizing (Dec 1)
         if dollars < CFG["min_trade_usd"]:
             continue
         qty = dollars / c["entry"]
         o = ex.buy_limit(t, qty, c["entry"], "pl",
-                         {"setup": "patient_level", "stop": c["stop"], "target": c["target"], "zone": c["zone"],
+                         {"setup": "patient_level", "sized": True, "sizing": sz, "stop": c["stop"], "target": c["target"], "zone": c["zone"],
                           "max_days": c["max_days"], "by": "agents" if DESK["d"].available else "rules",
                           "why": f"support ${c['zone']} (R:R {c['reward_risk']}). {c.get('reason', '')}"[:200]},
                          f"Patient Levels buy above ${c['zone']}")
@@ -1866,10 +1942,27 @@ def park_check(st, ex, prices, today, now):
         return
     eq = account.equity(book, prices)
     idle = free_cash(st, today) - eq * cfg.get("keep_cash_pct", 3) / 100
+    if cfg.get("max_total_pct") and target == cfg.get("up_ticker", "SPY"):
+        # Faudel, Dec 1: "Count the S&P fund, and switch it to the 1x fund." Single stocks + the fund stay within
+        # max_total_pct overnight; whatever is left stays in cash (research/earned_sizing.json).
+        Lp = book["lots"].get(target, {}).get("park") or {}
+        have = Lp.get("qty", 0) * px
+        room = eq * cfg["max_total_pct"] / 100 - sizing.stock_exposure(st, prices) - have
+        if room < -1 and have > 0:
+            q = min(Lp["qty"], round(-room / px, 6))
+            try:
+                log_order(st, ex.br.market_sell(target, q, px, "pkx"), f"trimmed parked {target}: stocks + fund over {cfg['max_total_pct']}%")
+                time.sleep(0 if ex.br.name == "sim" else 2)
+                process_fills(st, ex.br, ex, today)
+                feed.post("exec", f"Trimmed ${q * px:.0f} of parked {target} so our stocks and the S&P fund stay within "
+                          f"{cfg['max_total_pct']}% of the account overnight.", [target], kind="alert")
+            except Exception as e:
+                ops.note_reject(st, CFG, notify, f"parking trim {target}: {e}")
+        idle = min(idle, max(0.0, room))
     if idle >= cfg.get("min_usd", 20):
         what = {"SSO": "a 2x S&P 500 fund (SSO), because the S&P is above its 200-day average",
                 "SGOV": "T-bills (SGOV), because the S&P is below its 200-day average",
-                "SPY": "the S&P 500 (SPY)"}.get(target, target)
+                "SPY": "the S&P 500 (SPY), because the S&P is above its 200-day average" if cfg.get("mode") == "trend_2x" else "the S&P 500 (SPY)"}.get(target, target)
         if ex.buy_market(target, idle, px, "pk", {"setup": "parking", "by": "rules"}, f"parked ${idle:.0f} idle cash in {target}"):
             feed.post("exec", f"Parked ${idle:.0f} of idle cash in {what}. It gets sold automatically the moment a trade needs the money.",
                       [target], kind="alert")
@@ -5617,6 +5710,10 @@ def main():
                               lambda key, title, body: notify_once(st, key, title, body))
             except Exception as e:
                 print("key check", type(e).__name__, str(e)[:120])
+            try:  # earned sizing: today's tiers, and any setup that moved up or down (sizing.py, Dec 1)
+                sizing_tick(st, now)
+            except Exception as e:
+                print("sizing tick", type(e).__name__, str(e)[:120])
             active = weekday and dt.time(8, 0) <= now.time() <= dt.time(19, 0)  # every minute while it matters
             # off-hours: a full cycle every 10 min weeknights, 30 min weekends; in between, news every minute (news_tick) and your posts at once
             due = active or time.time() - last_cycle >= (600 if weekday else 1800)

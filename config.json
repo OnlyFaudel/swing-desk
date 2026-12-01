@@ -547,7 +547,8 @@
   "paper_unleashed": {
     "enabled": true,
     "trade_size_pct": 20,
-    "note": "Paper only (switches off automatically on a LIVE broker): no fixed number of trades (as many as setups and cash allow, each ~20% of the account), no sector filter, huddles and research whenever there's something new, no daily agent cap. The only number left is the monthly $ ceiling, because it's real money."
+    "note": "Paper only (switches off automatically on a LIVE broker): no fixed number of trades (as many as setups and cash allow, each ~20% of the account), no sector filter, huddles and research whenever there's something new, no daily agent cap. The only number left is the monthly $ ceiling, because it's real money.",
+    "_note_2026_12_01": "Each Patient Levels order is 20% x its earned tier (sizing.py): New = 1/4 until the record clears the patient_levels luck bar."
   },
   "intel": {
     "enabled": true,
@@ -672,7 +673,8 @@
     "max_pct_each": 30,
     "max_total_pct": 60,
     "max_days": 10,
-    "_note": "Paper: the team's own calls from news + desk notes (not a tested rule). Size = 30% x conviction/10 x record multiplier (0.5-2x after 5 trades). Own stop/target/days; every trade scored."
+    "_note": "Paper: the team's own calls from news + desk notes (not a tested rule). Size = 30% x conviction/10 x record multiplier (0.5-2x after 5 trades). Own stop/target/days; every trade scored.",
+    "_note_2026_12_01": "Earned sizing caps these at the team-call tier (New 5% of the account per idea until the record clears its luck bar); the conviction score no longer sets size."
   },
   "social": {
     "enabled": true,
@@ -702,10 +704,12 @@
     "min_usd": 20,
     "_note": "Idle cash goes into SPY near the close and is sold on demand when any trade needs it. Tested with the panic rule 2019-2026: 37%/yr vs 25% with cash idle; worst drop -31% vs -23%.",
     "mode": "trend_2x",
-    "up_ticker": "SSO",
+    "up_ticker": "SPY",
     "down_ticker": "SGOV",
     "trend_note": "Research 2026-11-24 (park_trend_leverage): SSO above the S&P 200-day average, T-bills below: 2007-26 13.0%/yr vs 10.5% SPY, worst drop -40% vs -55%; better in 2007-18 (10.2 vs 7.0) and 2019-26 (17.5 vs 16.1). mode 'spy' = old behaviour.",
-    "keep_cash_note": "10% stays in cash (was 3%) so after-hours dip buys can be funded after the close, when the parked fund cannot be sold with a market order."
+    "keep_cash_note": "10% stays in cash (was 3%) so after-hours dip buys can be funded after the close, when the parked fund cannot be sold with a market order.",
+    "max_total_pct": 80,
+    "fund_note_2026_12_01": "Faudel, Dec 1 2026: 'Count the S&P fund, and switch it to the 1x fund. Our edge is nuclear, and the parking spot shouldn't be our biggest risk.' Above the S&P 200-day the idle cash sits in SPY (was SSO, 2x); our single stocks plus the fund stay within max_total_pct of the account overnight (fund shares are sold first when a stock buy would go over); below the 200-day it sits in T-bills (SGOV), which do not count. research/earned_sizing.json: with the luck-bar tiers and caps, 2019-26 17.0%/yr, worst drop -18.0% (2x uncounted: 23.6%, -31.8%)."
   },
   "options_spec": {
     "enabled": true,
@@ -884,6 +888,36 @@
     "drawdown_pct": 25,
     "mult": 0.5,
     "note": "Half size on every new trade while the account is 25%+ below its peak. Research 2026-11-24: account_drawdown_brake."
+  },
+  "earned_sizing": {
+    "enabled": true,
+    "idea_pct": 20,
+    "rebound_week_pct": 30,
+    "stocks_overnight_pct": 60,
+    "mult": [
+      0.25,
+      0.5,
+      0.75,
+      1.0
+    ],
+    "team_pct": [
+      5,
+      10,
+      15,
+      20
+    ],
+    "min_bets": [
+      8,
+      20,
+      40
+    ],
+    "best_t": 3.0,
+    "bad_run": [
+      10,
+      4
+    ],
+    "cutover": "2026-12-01",
+    "_note": "Earned sizing (sizing.py), approved by Faudel Dec 1 2026 with every tier above New tied to the luck bar of the family the setup was found in (trialbox.bar: max(2, sqrt(2 ln trials))). Tier from the graded record (one bet = one setup's buys in one ISO week; history = every signal on official prices 2016-Nov 2026 in research/earned_records.json, then live paper trades from cutover): New 1/4 of the tested size (team calls 5%); Earning 1/2 (10%): 8+ bets, average > 0, half won, t >= bar; Proven 3/4 (15%): 20+ bets, t >= bar; Best full (20%): 40+ bets, t >= max(3, bar). A bad run (last 10 bets losing on average, fewer than 4 won) drops one tier. Hard caps for everyone: one idea idea_pct of the account a week, rebound buys within 5 sessions rebound_week_pct together, single stocks stocks_overnight_pct; stocks + the S&P fund parking.max_total_pct. Research: research/earned_sizing.py/.json."
   },
   "year_end_wide": {
     "enabled": true,
