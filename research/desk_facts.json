@@ -2503,6 +2503,23 @@
     "risk"
    ],
    "source": "research/round109_deal_pops.py; research/round109_deal_pops.json (Creator thread 4, 2026-12-01)"
+  },
+  {
+   "topic": "Do uranium miners catch up when they fall behind the uranium price? Uranium price momentum and the miner-vs-metal gap as signals for next month (Explorer round 110, 2026-12-01)",
+   "answer": "research/round110_uranium_price_miners.py. Uranium: IMF 'Global price of Uranium' (FRED PURANUSDM, official monthly average, 2015-01 to 2026-09; FRED last updated 2026-10-22, October not yet out), embedded in the script. Stocks: official Alpaca daily (officialdaily), miner basket CCJ/NXE/UEC/DNN/UUUU/URG equal weight, zero-volume filler rows masked; outcome = next calendar month basket return minus SPY, non-overlapping months, 2016-20 (59 months) vs 2021-26 (69). Signals: uranium 1/3/6-month change, and the GAP = miners' 3- or 6-month return minus uranium's change (negative = miners lagging the metal), at a strict 2-month publication lag (IMF month m used for month m+2) and a soft 1-month lag. RESULTS: no signal holds in both eras. Uranium momentum: correlations -0.26 to +0.04, the only |t| >= 2 is the strict 1-month change in 2016-20 (t -2.0, NEGATIVE: miners did worse after uranium rose) and it is -0.3 in 2021-26. Miner-vs-metal gap (basket): 2016-20 laggards beat leaders (GAP3 tercile spread -5.4%/mo, t -1.3) but 2021-26 the opposite (GAP6 leaders beat laggards +7.6%/mo, t 1.95) = flipped. Per stock (9 names incl. LEU, URA, URNM, own 3-month return minus uranium's): laggard tercile minus the rest +2.4%/mo (t 2.0) in 2016-20 but -0.2%/mo (t -0.3) in 2021-26; names lagging uranium by 20+ pts: next month +6.2% vs SPY (t 1.7) 2016-20, +1.9% (t 0.7) 2021-26. WASHOUT CONTEXT (anecdotal, n 8, overlapping): every month-end since 2016 where the basket was down 25%+ over 3 months: next 3 months vs SPY +6.3% (Apr 2017), +32.3% (Mar 2020), +37.3% (Jan 2022), +24.0% (Jun 2022), +29.0% (Aug 2024), +13.4% (Feb 2025), +36.4% (Mar 2025), -18.7% (Jul 2026); whether uranium was flat/up (the 'gap' cases) or also falling made no difference. Nov 2026: basket -46.8% over Sep-Nov (CCJ -33%, UEC -50%, UUUU -60%, URG -64%) while IMF uranium rose +4.9% Jun->Sep, the deepest 3-month fall in the 2016-26 sample (COVID was -34%). Market levels read 2026-12-01 (non-official aggregators, for context only): spot ~$89.6/lb Nov 30 (Yellowcake composite), TradeTech long-term $99 (Nov 17, nominal record), Cameco Oct month-end term $98 / spot $91.55; SPUT at a ~16% discount to NAV (not buying); URNM reported outflows of ~16% in Sept and ~11% in Oct (unverified). 24 variants (trials_inbox explorer-2026-12-01-round110). Simulator: not run (monthly signal, no rule proposed).",
+   "verdict": "The uranium price doesn't predict next month's miners, and miners that fall behind the metal don't reliably catch up (the eras disagree), so don't buy CCJ/NXE/UEC/DNN/UUUU 'because spot held $90'; the Sep-Nov 2026 -47% fall is a sector washout for the panic and sharp-drop rules to handle, not a commodity signal.",
+   "status": "rejected",
+   "tickers": [
+    "CCJ",
+    "NXE",
+    "UEC",
+    "DNN",
+    "UUUU",
+    "URG",
+    "LEU",
+    "URA",
+    "URNM"
+   ]
   }
  ],
  "format": "Each fact: topic, answer (full evidence), verdict (one line), status (live | practice | rejected | context | event | ops), tickers, roles, optional expires (YYYY-MM-DD). factbook.py sends each agent the full answer only for the few facts relevant to what it is looking at, one line for the rest, and the rejected ideas as a do-not-propose list."
