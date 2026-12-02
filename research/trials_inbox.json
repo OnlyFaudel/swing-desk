@@ -250,6 +250,16 @@
    "what": "Thematic ETF flow days: URA/NLR day <= -3%/-5% (non-panic) or >= +3%/+5% with volume 0/2/3x its 20-day average -> ETF-held fuel/reactor basket (and power names) minus SPY over 5/10/20 sessions, 0.2% cost, one event per 5 sessions, 2016-20 vs 2021-26, heavy-minus-normal-volume contrast, random-day placebo (research/round122_etf_flow_days.py, official daily)",
    "verdict": "Rejected: down-side rebound flips sign between eras (URA -3% on 2x volume 5d +2.4% n12 / -0.7% n15); flow proxy adds nothing over same-size drops; up flow days did not fade. Simulator not run.",
    "for": "creator thread 4 (from thread-1 13G ETF ownership fact)"
+  },
+  {
+   "id": "nightshift-20261202-group-crash",
+   "at": "2026-12-02 04:40",
+   "by": "night_shift",
+   "family": "group_crash",
+   "n": 185,
+   "what": "Group-level crash rule vs the stock-level sharp-drop rule: 8 triggers (core basket -10/-12.5/-15% in 5d at signal and next close, URA -10/-15%, sharp-rule days split by group crash) x 4 instruments (basket, URA, sharp picks, worst 3) x 4 exits; plus 9 whole-account runs (add-on sizes/timing/trigger/hold, URA, replacing sharp) (research/round123_group_crash.py, research/round123_group_account.py, official 2016-26)",
+   "verdict": "Rejected: basket +2.1% vs SPY on basket-crash days vs sharp picks +3.6%; account 36.9%/yr baseline vs 31.9-36.3% with a group add-on and 27.5-30.0% replacing sharp.",
+   "for": "research/next_sector/candidates.md open item 5; desk fact 51"
   }
  ]
 }
