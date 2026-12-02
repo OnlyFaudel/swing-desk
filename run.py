@@ -36,6 +36,7 @@ import twin  # the aggressive twin: every trade at the rule's own size, no caps,
 import preopen  # the evening post before each trading day: conditions, press or back off, what we improve next (Dec 1)
 import econ  # Saturdays: each stock's moves split by factor, what leads what, broken relationships (Dec 1)
 import worldbrief  # the weekly world brief's expectations, graded as they come due (Dec 1)
+import events  # the official event calendar, a tested card for every event, odds registered and graded (Dec 2)
 import gate, signals, feed, shadow, options_rec, inbox, research_lab, desk_memory, collector, reactors, archive, discovery, dossier, jobs, peers, world, uprice, congress, price_events, people, notes, plant, optspec, sput, catalysts, redteam, earnings, weekly, weather, shocks, licenses, deals, radarlog, watchdog, recent, judgment, afterhours, market, news, intel, account, learning, ops, memory, patient, broker as brk, dashboard, darwin, teambook, pattern_lab, social, radar, ratekeeper, vault, ledger, bigdata, egress, hunt, failures, conditions, bench, playbook, sector_map, nonnews, datagaps, evolution, holders13f, players, mechanics
 from agents import Desk, Budget, MOCK
 
@@ -680,6 +681,30 @@ def licensing_tick(st, now):
     st["flags"][f"lic_track:{today}"] = True
     license_changes(st, today, licenses.track(today))
     st["license_view"] = licenses.summary()
+
+
+def held_groups(st):
+    """The event-card groups we hold a position in (a hedge only makes sense for those)."""
+    held = {t for t, lots in (st.get("book") or {}).get("lots", {}).items() if any((L or {}).get("qty", 0) > 1e-6 for L in lots.values())}
+    return tuple(g for g, tk in events.GROUPS.items() if held & set(tk))
+
+
+def events_tick(st, now):
+    """The official event calendar (events.py, Dec 2): from 8:15 PM every evening, weekends too: calendar rebuilt from the
+    official sources, yesterday's odds graded, a card for every event in the next 3 days and for every event Faudel asked
+    about, the next session's odds registered. Retried up to 3 times, 15 minutes apart."""
+    today = now.date()
+    if now.time() < events.RUN_AT or st["flags"].get(f"events:{today}"):
+        return None
+    tries = st["flags"].get(f"events_try:{today}", 0)
+    if tries >= 3 or time.time() - st.get("events_try_at", 0) < 900:
+        return None
+    st["flags"][f"events_try:{today}"], st["events_try_at"] = tries + 1, time.time()
+
+    def post(txt, c):
+        tk = [t for t in T if c and t in (c.get("event") or "")]
+        feed.post("events", txt, tk, kind="learn", title="Event card" if c else "Event calendar")
+    return events.evening(st, now, post, is_holiday=market.is_holiday, held_groups=held_groups(st), force=True)
 
 
 def twin_tick(st, now):
@@ -3640,7 +3665,23 @@ def handle_owner_posts(st, desk, ex, data, prices, today, brk_state):
 
 OWNER_READ = ("Faudel types fast on his phone: read his words for what he most likely means (for example 'data bases' usually "
               "means data centers and 'up lift' a big increase) and, if it matters, say in a few words which reading you used.")
+_UNCARDED = re.compile(r"\b(retail sales|ism|pmi|housing starts|durable goods|consumer (?:sentiment|confidence)|opec|ecb|bank of japan|boj|"
+                       r"elections?|tariffs?|government shutdown|debt ceiling|trade deficit|industrial production|beige book|"
+                       r"jackson hole|uranium (?:auction|tender)|sprott|spot price report)\b", re.I)  # events with no card type yet
 _WANTS_SCAN = re.compile(r"\b(levels?|setups?|support|scan|rescan|buy|buys|buying|entry|entries|dips?)\b", re.I)
+
+
+def _say_long(who, text, to="team", limit=880):
+    """A thread message is cut at 900 characters: longer texts (an event card) go out in parts, split between lines."""
+    part = ""
+    for ln in str(text).split("\n"):
+        if part and len(part) + 1 + len(ln) > limit:
+            feed.say(who, part, to=to)
+            part = ln
+        else:
+            part = f"{part}\n{ln}" if part else ln
+    if part:
+        feed.say(who, part[:limit], to=to)
 
 
 def owner_scan(st, desk, ex, data, prices, today, brk_state, text):
@@ -3693,6 +3734,32 @@ def owner_scan(st, desk, ex, data, prices, today, brk_state, text):
             elif new:
                 feed.say("exec", "The market is closed, so these buys go in at the next open: " + ", ".join(new), to="owner", outcome=True)
         ans, done = None, []
+        concrete = []  # every answer ends in an order, a card, a queued test or a graded expectation (Faudel, Dec 2)
+        ev_kinds, ev_cards = events.kinds_in(text)[:3], {}
+        for k in ev_kinds:  # a known event is a research question: its card, from the official calendar, before anyone talks
+            try:
+                c, msg = events.card_for(k, today, held_groups=held_groups(st))
+            except Exception as e:
+                c, msg = None, f"the card couldn't be built ({type(e).__name__}: {secrets_guard.scrub(str(e))[:80]})"
+            if c:
+                ev_cards[k] = {"event": c["event"], "when": c["when"], "expected": c.get("expected"), "verdict": c["verdict"],
+                               "registered_odds": c["expectation"]}
+                _say_long("events", "From the official calendar: " + events.card_text(c), "owner")
+                done.append(f"posted the {c['event'][:60]} card ({c['when'].replace('T', ' ')}{' ET' if 'T' in c['when'] else ''})"); concrete.append("card")
+            else:
+                ev_cards[k] = {"no_card": msg}
+                events.ask(k, text, today)
+                feed.say("events", f"{k}: {msg}. Logged; the 8:15 PM run answers it with a card.", to="owner")
+                done.append(f"queued the {k} card for the 8:15 PM run"); concrete.append("card queued")
+        other = _UNCARDED.findall(text)
+        if other and not ev_kinds:  # an event we have no card type for: that's a miss (Faudel, Dec 2)
+            what = ", ".join(sorted({o.lower() for o in other}))[:80]
+            failures.log("no_card", f"a card or test for what Faudel asked about ({what})", text[:200], "no card type for this event yet",
+                         key=f"no_card|{what}|{today}", day=today)
+            events.improver_request(f"build a card for {what}", f"Faudel asked: {text[:160]}", what, today=today)
+            feed.say("events", f"We have no card for {what} yet. That's a miss: logged, and the Improver builds the card at its next "
+                     "run (7:07 PM) from official sources; the 8:15 PM run posts it.", to="owner")
+            done.append(f"logged a miss (no card for {what}) and queued the card with the Improver"); concrete.append("miss logged")
         if desk.available:
             ctx = {"boss_post": text, "setups_found": found, "why_no_setup": why, "info_only": info, "market_open": is_open,
                    "nowcast": st.get("nowcast"), "prices": {t: prices.get(t) for t in T}, "open_trades": {t: account.lot(st["book"], t, "trade")
@@ -3709,6 +3776,15 @@ def owner_scan(st, desk, ex, data, prices, today, brk_state, text):
                                 "'no trades' if orders_today has buys.",
                    "recent_headlines": [f["title"] for f in st["news_feed"]][-10:], "research_notebook": research_lab.highlights(st)}
             ctx["local_intel"] = collector.digest(days=7, top=40) if dump else intel_brief()
+            try:
+                ctx["EVENT_CALENDAR"] = events.calendar_view(today, 10)
+            except Exception as e:
+                ctx["EVENT_CALENDAR"] = {"note": f"unreadable ({type(e).__name__})"}
+            ctx["EVENT_CARDS_FOR_THIS_POST"] = ev_cards
+            ctx["EVENT_RULES"] = ("Event dates and times come ONLY from EVENT_CALENDAR (official sources: BEA, BLS dates via the St. Louis "
+                                  "Fed, the Fed, EIA, Treasury, the companies). If the boss names an event on a day EVENT_CALENDAR doesn't "
+                                  "show, say plainly that it isn't scheduled then and give the real date and time; never agree to a date "
+                                  "you can't see there. A card's verdict (trade, hedge, nothing) comes from a test; quote its numbers.")
             # everyone hears the boss, but each specialist adds ONE new point from its own seat or stays quiet (Nov 29: five near-identical answers)
             said = []
             for role, seat in (("macro", "the market and sector mood"), ("whale", "options, short volume and insider moves"),
@@ -3732,16 +3808,21 @@ def owner_scan(st, desk, ex, data, prices, today, brk_state, text):
                                "story a friend told him), give both sides with numbers and dates: what supports it, what argues "
                                "against it, and what would make the desk act. If our files don't cover it, use web search (current, "
                                "reputable sources) to check the facts before answering, and name the sources in a few words; never "
-                               "answer 'no evidence' only because our files are silent. Then turn his post into action. "
-                               "Allowed actions: cancel_buy (drop a waiting/resting buy), exit (sell an open trade), watch (focus a "
-                               "ticker: the team checks it in every meeting for 5 days), research (queue a question for the research "
-                               "team, who have web access and test ideas on 2008-2026 data; use it for anything that needs testing), "
-                               "remember (ONLY when the boss literally gave an instruction in this post: put his exact words in "
-                               "owner_words; never turn the team's own view into his instruction), none. Rule trades (panic, sharp-drop, "
-                               "comeback, Thanksgiving, parking...) run on their own; you can't place new trades from here. End with "
-                               "exactly what you did. "
+                               "answer 'no evidence' only because our files are silent. Follow EVENT_RULES. Then turn his post into "
+                               "CONCRETE actions: an order, a card, a queued test or a graded expectation. Never 'watch' or 'keep an eye "
+                               "on': those aren't actions. Allowed: cancel_buy (drop a resting buy), exit (sell an open trade), card "
+                               "(build or update the card for an event kind on EVENT_CALENDAR; kind is one of " + ", ".join(sorted(events.IMPORTANT | {"claims", "opex", "auction_bill", "eia_oil"}))
+                               + "), test (queue a test for the research team, who have web access and 2016-2026 data: say what is tested, "
+                               "on which data, and what result would change what we do), expect (register a graded probability that "
+                               "the uranium miners close up on a date: date YYYY-MM-DD and p between 0 and 1; code grades it that "
+                               "evening), no_card (he asked about an event or a question we have no card or test for: name it in text; "
+                               "it's logged as a miss and the Improver builds it at its next run), remember (ONLY when the boss literally gave "
+                               "an instruction in this post: his exact words in owner_words). Rule trades (panic, sharp-drop, comeback, "
+                               "Thanksgiving, parking...) run on their own; you can't place new trades from here. End with exactly what "
+                               "you did. "
                                '{"say":"","to":"You","post":"one-line headline of what the team found",'
-                               '"actions":[{"type":"cancel_buy|exit|watch|research|remember|none","ticker":"","text":"","owner_words":""}]}',
+                               '"actions":[{"type":"cancel_buy|exit|card|test|expect|no_card|remember","ticker":"","kind":"","date":"",'
+                               '"p":0.5,"text":"","owner_words":""}]}',
                                {**ctx, "already_said": said}, web_search=int((CFG.get("owner_posts") or {}).get("web_searches", 0) or 0),
                                max_tokens=900, to="owner")
             except Exception as e:
@@ -3751,19 +3832,40 @@ def owner_scan(st, desk, ex, data, prices, today, brk_state, text):
                     continue
                 typ, t, txt = str(a.get("type", "")).lower(), str(a.get("ticker") or "").upper(), str(a.get("text") or "")[:300]
                 if typ == "cancel_buy" and t in st["candidates"]:
-                    st["candidates"].pop(t); ex_cancel(st, t, "owner/team answer"); done.append(f"canceled the buy on {t}")
+                    st["candidates"].pop(t); ex_cancel(st, t, "owner/team answer"); done.append(f"canceled the buy on {t}"); concrete.append("order")
                 elif typ == "exit" and t in T and account.lot(st["book"], t, "trade")["qty"] > 1e-6:
                     if is_open:
-                        ex.exit_trade(t, prices[t], "owner's call: " + txt[:100]); done.append(f"sold {t}")
+                        ex.exit_trade(t, prices[t], "owner's call: " + txt[:100]); done.append(f"sold {t}"); concrete.append("order")
                     else:
-                        account.lot(st["book"], t, "trade")["exit_next_open"] = "owner's call: " + txt[:100]; done.append(f"{t} will be sold at the open")
-                elif typ == "watch" and t:
-                    st.setdefault("boss_watch", {})[t] = sessions_after(str(today), 5); done.append(f"watching {t} closely for 5 days")
-                elif typ == "research" and txt:
+                        account.lot(st["book"], t, "trade")["exit_next_open"] = "owner's call: " + txt[:100]; done.append(f"{t} will be sold at the open"); concrete.append("order")
+                elif typ == "card" and str(a.get("kind") or "").lower() in events.IMPORTANT | {"claims", "opex", "auction_bill", "eia_oil"}:
+                    k = str(a["kind"]).lower()
+                    if k in ev_cards and "no_card" not in ev_cards[k]:
+                        continue  # already posted above
+                    try:
+                        c, msg = events.card_for(k, today, held_groups=held_groups(st))
+                    except Exception as e:
+                        c, msg = None, f"failed ({type(e).__name__})"
+                    if c:
+                        _say_long("events", "From the official calendar: " + events.card_text(c), "owner")
+                        done.append(f"posted the {c['event'][:60]} card"); concrete.append("card")
+                    else:
+                        events.ask(k, text, today); done.append(f"queued the {k} card for the 8:15 PM run ({msg})"); concrete.append("card queued")
+                elif typ == "expect":
+                    rid = events.register_claim(txt or text[:120], a.get("date"), a.get("p"), "pm", today=today)
+                    if rid:
+                        done.append(f"registered the call: uranium miners up on {a.get('date')} at {round(100 * float(a.get('p')))}% "
+                                    "(graded by code that evening)"); concrete.append("expectation")
+                elif typ == "no_card" and txt:
+                    failures.log("no_card", "a card or test for what Faudel asked about", txt[:200], "the team had none",
+                                 key=f"no_card|{txt[:60]}|{today}", day=today)
+                    events.improver_request(f"build a card or test: {txt[:120]}", f"Faudel asked: {text[:160]}", txt[:60], today=today)
+                    done.append(f"logged a miss (no card or test for {txt[:80]}); the Improver builds it at its next run"); concrete.append("miss logged")
+                elif typ in ("research", "test") and txt:
                     # "from": "owner" + his words: the scheduled research chats answer these first, as a desk fact with
                     # "answers_question" = his words, and announce_answers() tells him when it lands
                     st.setdefault("research_queue", []).append({"q": txt, "date": str(today), "from": "owner", "asked": text[:300]})
-                    done.append("asked the research team (they have web access) to dig into it; you'll get their answer here")
+                    done.append(f"queued a test with the research team: {txt[:120]}"); concrete.append("test queued")
                 elif typ == "remember" and txt:
                     said_w = str(a.get("owner_words") or "")
                     norm = lambda x: re.sub(r"[^a-z0-9 ]", "", x.lower()).split()
@@ -3772,8 +3874,17 @@ def owner_scan(st, desk, ex, data, prices, today, brk_state, text):
                         done.append(f"the team will keep your instruction (\"{said_w[:80]}\") in mind for a week")
                     else:
                         print("refused a 'remember' that was not the owner's own words:", txt[:120])
-            if done:
-                feed.say("exec", "Done: " + "; ".join(done) + ".", outcome=True, to="owner")
+        if wants_scan and (found or info or lines):
+            concrete.append("rescan")
+        if not concrete:  # a vague answer is a miss: logged, and the question becomes a queued test (Faudel, Dec 2)
+            failures.log("vague_answer", "an order, a card, a queued test or a graded expectation", text[:200],
+                         "the team's answer ended without a concrete action", key=f"vague|{text[:60]}|{today}", day=today)
+            st.setdefault("research_queue", []).append({"q": f"Answer with a test or a card: {text[:240]}", "date": str(today),
+                                                         "from": "owner", "asked": text[:300]})
+            events.improver_request("answer with a card or test", f"Faudel asked: {text[:160]}", text[:60], today=today)
+            done.append("the answer had no order, card, test or graded call, so that's logged as a miss and your question is queued as a test")
+        if done:
+            feed.say("exec", "Done: " + "; ".join(done) + ".", outcome=True, to="owner")
         headline = (ans or {}).get("post") or (f"Found {len(found)} setup{'s' if len(found) != 1 else ''}" if found else "The team looked into it")
         feed.post("pm", ((ans or {}).get("say") or "\n".join(lines) or "The team couldn't answer right now (the AI agents are off).")
                   + (("\n\nDone: " + "; ".join(done) + ".") if done else ""),
@@ -5894,6 +6005,10 @@ def main():
                 twin_tick(st, now)
             except Exception as e:
                 print("twin tick", type(e).__name__, secrets_guard.scrub(str(e))[:120])
+            try:  # the official event calendar, its cards and graded odds, from 8:15 PM (events.py, Dec 2)
+                events_tick(st, now)
+            except Exception as e:
+                print("events", type(e).__name__, secrets_guard.scrub(str(e))[:160])
             try:  # before the open: conditions, which setups press or back off, sizes, what the team improves next (preopen.py)
                 preopen.tick(st, now, CFG, lambda txt: feed.post("conditions", txt, [], kind="learn", title="Before the open"),
                              market.is_holiday)
