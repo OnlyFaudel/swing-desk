@@ -297,3 +297,22 @@ Rotation: 1 insiders/holders -> 2 government/regulators -> 3 people -> 4 idea la
   runs should only record new events (big 13D, Form 144 waves, holder exits) unless new data (Canadian SEDI) appears.
 - Next run: thread 2 (government): House permitting result (H.R. 2347 Senate amendment), Dec 3 Texas PUC Comanche Peak vote,
   Dec 11 funding deadline, NRC December actions. Still waiting on VM: round78/83/84/99 JSON.
+
+## 2026-12-02 ~01:00 UTC, thread 2 (government: permitting bill through Congress, Dec 11 deadline, AP1000 federal pipeline)
+- Owner questions: none open (19 research_queue items, none "from": "owner").
+- PERMITTING BILL DONE IN CONGRESS: House concurred in the Senate amendment to H.R. 2347 (BAAJA) 249-176 on Tue Dec 1 ~5:53 pm ET,
+  after the close (R 202-11, D 46-165; rule 213-210 earlier). Same text as the Senate, so it goes to Trump (supports it; 10 days,
+  Sundays excepted, after presentment). Run-up Nov 24 -> Dec 1 close: fuel/reactor basket +12.2% vs SPY, power +3.7% (also GLE
+  license + rebound). Wed Dec 2 is the reaction day. Facts 92 and 54 updated (verdict: calendar date, not a trade).
+- Dec 11 funding deadline: no vote schedule; White House floated a CR to Mar 31, some Democrats want February (Newsweek Nov 30).
+  round89 had used yfinance and missed the Jan 31-Feb 3 2026 lapse, so re-ran it on official prices: research/round116_shutdowns_
+  official.py (2016-26, 4 shutdowns + 20 averted deadlines, 24 cells). Nothing holds in both eras (Jan 2026 lapse: fuel/reactor
+  -10.3% vs SPY next 10 sessions, power +9.6%). Shutdown fact updated; 24 variants to trials_inbox (family funding_deadlines).
+- New event fact: big US reactors (AP1000). DOE's $17.5B conditional supply-chain loan (Jun 23) still has no named partners; the
+  Westinghouse-US government definitive agreements and the $120B Korea framework are still pending; BWXT's CEO expects the first
+  US new-build orders by YE2026 / 1H27. Past federal Westinghouse headlines faded: Oct 28 2025 $80B deal CCJ +23% then -16% vs SPY
+  over 20 sessions (BWXT -16%); Jun 23 2026 loan CCJ +3% then -18% (BWXT -15%). Don't chase the first-order pop (fits round109).
+- Nothing new from the NRC on our companies since GLE's Nov 30 license. Texas PUC Comanche Peak vote still on the Dec 3 agenda.
+- Next run: thread 3 (people). Also record (a) the Dec 2 reaction to the House pass (fuel/reactor and power baskets vs SPY) and the
+  signing date; (b) the Dec 3 Texas PUC Comanche Peak result (VST); (c) any CR text/vote before Dec 11. Still waiting on VM:
+  round78/83/84/99 JSON.
