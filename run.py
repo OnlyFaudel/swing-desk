@@ -33,6 +33,7 @@ import misses  # the daily misses review and the page check: what we missed, and
 import scoreboard  # the honest scoreboard (account vs just holding the S&P, where the money came from) and the Saturday report (Dec 1)
 import changelog  # every improvement tried, shipped, failed or rolled back; a short post every evening (Dec 1)
 import twin  # the aggressive twin: every trade at the rule's own size, no caps, scored against our book weekly (Dec 1)
+import preopen  # the evening post before each trading day: conditions, press or back off, what we improve next (Dec 1)
 import gate, signals, feed, shadow, options_rec, inbox, research_lab, desk_memory, collector, reactors, archive, discovery, dossier, jobs, peers, world, uprice, congress, price_events, people, notes, plant, optspec, sput, catalysts, redteam, earnings, weekly, weather, shocks, licenses, deals, radarlog, watchdog, recent, judgment, afterhours, market, news, intel, account, learning, ops, memory, patient, broker as brk, dashboard, darwin, teambook, pattern_lab, social, radar, ratekeeper, vault, ledger, bigdata, egress, hunt, failures, conditions, bench, playbook, sector_map, nonnews, datagaps, evolution, holders13f, players, mechanics
 from agents import Desk, Budget, MOCK
 
@@ -5883,6 +5884,11 @@ def main():
                 twin_tick(st, now)
             except Exception as e:
                 print("twin tick", type(e).__name__, secrets_guard.scrub(str(e))[:120])
+            try:  # before the open: conditions, which setups press or back off, sizes, what the team improves next (preopen.py)
+                preopen.tick(st, now, CFG, lambda txt: feed.post("conditions", txt, [], kind="learn", title="Before the open"),
+                             market.is_holiday)
+            except Exception as e:
+                print("pre-open post", type(e).__name__, secrets_guard.scrub(str(e))[:120])
             try:  # the change log: what was tried, passed, shipped, failed or rolled back since yesterday, posted at 9 PM (changelog.py)
                 changelog.daily(st, now, lambda txt: feed.post("improver", txt, [], kind="learn", title="Changelog"))
             except Exception as e:
