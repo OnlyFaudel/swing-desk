@@ -47,6 +47,32 @@
    "claim": "beats",
    "why": "A one-stock crash on a calm day is company news (short reports, guidance, offerings); forced selling by holders of a single name can overshoot and mean-revert, as the sharp-drop rule assumes. Explorer round 101 on official 2016-26 data: +5.8% vs URA over 20 sessions, t 1.1, both eras positive but weak (18 variants looked at, treat as snooped); the lab's 2008-18 era is the independent check.",
    "by": "explorer"
+  },
+  {
+   "id": "ns-20261202-1",
+   "name": "VIX relief, related names, 10 sessions: VIX -8%+ from 18+, stock 3%+ below its 20-day average",
+   "conditions": [
+    {
+     "f": "vix_chg_1d",
+     "op": "<=",
+     "v": -8
+    },
+    {
+     "f": "vix",
+     "op": ">=",
+     "v": 18
+    },
+    {
+     "f": "dist_20d",
+     "op": "<=",
+     "v": -3
+    }
+   ],
+   "horizon": 10,
+   "universe": "related",
+   "claim": "beats",
+   "why": "Out-of-sample check, not a fresh idea: on official 2016-26 data the related list beat SPY by +1.4% over 10 sessions after VIX relief days (beta-adjusted +1.2%, t 2.6, both halves; +1.1% more than ordinary nervous-market dips, t 2.1) while the nuclear 10 and the whole market showed nothing beyond beta. Best of ~57 variants (round 119), so only the lab's 2008-18 era can confirm it.",
+   "by": "night_shift"
   }
  ]
 }
