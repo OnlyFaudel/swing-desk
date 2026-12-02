@@ -1,19 +1,19 @@
 {
- "at": "2026-12-02 05:35",
- "item": "req-claims-log",
+ "at": "2026-12-02 07:19",
+ "item": "req-bigtech-transcripts",
  "status": "partial",
  "siblings": [
   {
    "name": "Swing Desk: Playbook & Data Hunter",
    "status": "ROUTINE_RUN_STATUS_PENDING (this run)",
-   "fired_at": "2026-12-02T10:10:05Z",
+   "fired_at": "2026-12-02T12:10:34Z",
    "finished_at": ""
   },
   {
    "name": "Swing Desk: Night Shift",
-   "status": "ROUTINE_RUN_STATUS_PENDING (running, fired 05:06 ET)",
-   "fired_at": "2026-12-02T10:06:28Z",
-   "finished_at": ""
+   "status": "ROUTINE_RUN_STATUS_SUCCEEDED",
+   "fired_at": "2026-12-02T11:06:18Z",
+   "finished_at": "2026-12-02T11:13:17Z"
   },
   {
    "name": "Swing Desk: Decision-Makers researcher",
@@ -52,7 +52,7 @@
    "finished_at": ""
   }
  ],
- "research_minutes_today": 154,
+ "research_minutes_today": 163,
  "trouble": "",
- "note": "research_minutes_today counts the UTC day 2026-12-02 from usage.json (this run's finish estimated at 10:35Z; the running Night Shift not counted yet). req-claims-log is a standing request, so 'partial' means it stays open by design, not that this run stopped early."
+ "note": "research_minutes_today counts the UTC day 2026-12-02 from usage.json (this run's finish estimated at 12:19Z). The Hunter's schedule is every 2 hours (cron '9 */2 * * *'), not hourly. 'partial' = the request waits on Oracle's date notice (expected today) and January notices, not an early stop."
 }
