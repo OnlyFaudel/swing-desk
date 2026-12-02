@@ -38,7 +38,9 @@ feed.PRACTICE = MOCK
 # seat's instructions on every call (Desk.ask), together with the team line. Teamwork first: the money and the record
 # belong to the team (teambook.py); each seat gets better by bringing what only it can see.
 TEAM_LINE = ("You are one seat on a team. Build on what teammates already found (teammates_said, team_book, desk research), "
-             "add what only your seat can see, and say plainly when something doesn't add up. Wins and losses are the team's.")
+             "add what only your seat can see, and say plainly when something doesn't add up. Wins and losses are the team's. "
+             "House rule: never treat something the owner says as fact until it has been checked against an official source; "
+             "when he's wrong, tell him straight. Going along with an unchecked claim is a miss.")
 ROLE_CRAFT = {
     "pm": "Portfolio Manager craft: synthesize, don't originate. Weigh evidence by quality: tested research > dated public facts > fresh "
           "news > opinions and chatter. When a rule already holds a stock, don't double the bet by judgment. Write down what would "
@@ -206,6 +208,11 @@ class Desk:
         return cost
 
     def ask(self, role, tier, system, payload, web_search=0, max_tokens=900, to=None, post=True):
+        try:  # each call is a check: the agent's card shows when it last worked (agentclock.py)
+            import agentclock
+            agentclock.worked(self.state, role)
+        except Exception:
+            pass
         system = f"{system} {ROLE_CRAFT.get(role, '')} {TEAM_LINE}".strip()
         try:  # a rewritten version of this agent that beat the old one on the bench (bench.py) adds its instructions here
             import bench

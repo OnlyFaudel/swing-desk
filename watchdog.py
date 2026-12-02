@@ -80,6 +80,12 @@ def check(st, now, cclock, is_holiday, notify, post):
         notify("Missed job" + ("s" if len(out) > 1 else "") + ": " + ", ".join(o.split(" (")[0] for o in out)[:120],
                "; ".join(out)[:400])
         post("These scheduled jobs didn't run on time: " + "; ".join(out) + ".")
+        try:  # the Improver hears about every missed job too, so silence never hides a broken agent (Faudel, Dec 2)
+            import events
+            for o in out:
+                events.improver_request(f"missed job: {o.split(' (')[0]}", o, d, today=now.date())
+        except Exception as e:
+            print("watchdog improver", e)
     for k in [k for k in ran if k.split(":")[-1] < str(now.date() - dt.timedelta(days=10))]:
         del ran[k]
     st["watchdog_last"] = now.strftime("%Y-%m-%d %H:%M")

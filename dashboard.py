@@ -7,7 +7,8 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 def slim(state):
     """Only what the page shows: the full record (2.5 MB of practice trades, caches, seen-lists) stays in state.json."""
     s = {k: v for k, v in state.items() if k not in ("cache", "seen_news", "intel_handed", "alpaca_seen_fills", "audits", "learning_log",
-                                                     "setup_log", "research_candidates", "stocktwits", "intel_history", "event_memory")}
+                                                     "setup_log", "research_candidates", "stocktwits", "intel_history", "event_memory",
+                                                     "agent_clock")}  # the page shows agent_schedule, not the clock's raw counts
     sh = state.get("shadow_desk") or {}
     try:
         import shadow

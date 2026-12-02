@@ -37,6 +37,8 @@ import preopen  # the evening post before each trading day: conditions, press or
 import econ  # Saturdays: each stock's moves split by factor, what leads what, broken relationships (Dec 1)
 import worldbrief  # the weekly world brief's expectations, graded as they come due (Dec 1)
 import events  # the official event calendar, a tested card for every event, odds registered and graded (Dec 2)
+import factcheck  # house rule: every claim of Faudel's checked against official sources before the team answers (Dec 2)
+import agentclock  # every agent's schedule and last check on its card; a missed schedule alerts Faudel and the Improver (Dec 2)
 import gate, signals, feed, shadow, options_rec, inbox, research_lab, desk_memory, collector, reactors, archive, discovery, dossier, jobs, peers, world, uprice, congress, price_events, people, notes, plant, optspec, sput, catalysts, redteam, earnings, weekly, weather, shocks, licenses, deals, radarlog, watchdog, recent, judgment, afterhours, market, news, intel, account, learning, ops, memory, patient, broker as brk, dashboard, darwin, teambook, pattern_lab, social, radar, ratekeeper, vault, ledger, bigdata, egress, hunt, failures, conditions, bench, playbook, sector_map, nonnews, datagaps, evolution, holders13f, players, mechanics
 from agents import Desk, Budget, MOCK
 
@@ -3735,7 +3737,22 @@ def owner_scan(st, desk, ex, data, prices, today, brk_state, text):
                 feed.say("exec", "The market is closed, so these buys go in at the next open: " + ", ".join(new), to="owner", outcome=True)
         ans, done = None, []
         concrete = []  # every answer ends in an order, a card, a queued test or a graded expectation (Faudel, Dec 2)
+        said_by = {}  # each teammate's point and the claims of his it builds on (the fact-check house rule)
         ev_kinds, ev_cards = events.kinds_in(text)[:3], {}
+        # house rule (Faudel, Dec 2): every claim he makes is checked against official sources before anyone answers
+        try:
+            cal_events = json.load(open(events.OUT)).get("events") or []
+        except Exception:
+            cal_events = []
+        try:
+            claims = factcheck.check(text, today, cal_events, ev_kinds, data, prices, is_open, desk if desk.available else None,
+                                     {"EVENT_CALENDAR": events.calendar_view(today, 10)},
+                                     web_search=int((CFG.get("owner_posts") or {}).get("web_searches", 0) or 0) or 2)
+        except Exception as e:
+            print("fact check failed", type(e).__name__, str(e)[:160])
+            claims = []
+        if factcheck.thread_text(claims):
+            _say_long("questioner", factcheck.thread_text(claims), "owner")
         for k in ev_kinds:  # a known event is a research question: its card, from the official calendar, before anyone talks
             try:
                 c, msg = events.card_for(k, today, held_groups=held_groups(st))
@@ -3781,12 +3798,13 @@ def owner_scan(st, desk, ex, data, prices, today, brk_state, text):
             except Exception as e:
                 ctx["EVENT_CALENDAR"] = {"note": f"unreadable ({type(e).__name__})"}
             ctx["EVENT_CARDS_FOR_THIS_POST"] = ev_cards
+            ctx.update(factcheck.team_rules(claims))
             ctx["EVENT_RULES"] = ("Event dates and times come ONLY from EVENT_CALENDAR (official sources: BEA, BLS dates via the St. Louis "
                                   "Fed, the Fed, EIA, Treasury, the companies). If the boss names an event on a day EVENT_CALENDAR doesn't "
                                   "show, say plainly that it isn't scheduled then and give the real date and time; never agree to a date "
                                   "you can't see there. A card's verdict (trade, hedge, nothing) comes from a test; quote its numbers.")
             # everyone hears the boss, but each specialist adds ONE new point from its own seat or stays quiet (Nov 29: five near-identical answers)
-            said = []
+            said, said_by = [], {}
             for role, seat in (("macro", "the market and sector mood"), ("whale", "options, short volume and insider moves"),
                                ("crowd", "what retail traders and analysts are saying"), ("risk", "what could go wrong with what the boss wants")):
                 try:
@@ -3795,10 +3813,13 @@ def owner_scan(st, desk, ex, data, prices, today, brk_state, text):
                                    "(see already_said): a fact, a number or a date, in 1-2 plain sentences. Don't restate the basket "
                                    "rule or anything in already_said. If you have nothing new from your seat, return {\"quiet\": true} "
                                    "and nothing else. Loyal but honest: if what he wants would break the rules (buys only at support "
-                                   'with a stop), say so and offer the closest thing that doesn\'t. {"say":"","to":"You"}',
+                                   "with a stop), say so and offer the closest thing that doesn't. Follow FACT_RULE: never build on a "
+                                   "claim of his that FACT_CHECK doesn't mark right. "
+                                   '{"say":"","to":"You","builds_on":[]}',
                                    {**ctx, "already_said": said}, max_tokens=260)
                     if isinstance(out, dict) and out.get("say") and out.get("quiet") is not True:
                         said.append(f"{role}: {str(out['say'])[:300]}")
+                        said_by[role] = {"text": str(out["say"])[:300], "builds_on": out.get("builds_on")}
                 except Exception as e:
                     feed.say("system", f"{role} couldn't answer: {e}"[:150]); break
             try:
@@ -3808,7 +3829,10 @@ def owner_scan(st, desk, ex, data, prices, today, brk_state, text):
                                "story a friend told him), give both sides with numbers and dates: what supports it, what argues "
                                "against it, and what would make the desk act. If our files don't cover it, use web search (current, "
                                "reputable sources) to check the facts before answering, and name the sources in a few words; never "
-                               "answer 'no evidence' only because our files are silent. Follow EVENT_RULES. Then turn his post into "
+                               "answer 'no evidence' only because our files are silent. Follow EVENT_RULES and FACT_RULE: if FACT_CHECK has a "
+                               "wrong claim, your first sentence tells him straight, with the right fact and its source, and "
+                               "\"corrected\" lists its number; never answer as if a claim marked wrong or unverified were true. "
+                               "Then turn his post into "
                                "CONCRETE actions: an order, a card, a queued test or a graded expectation. Never 'watch' or 'keep an eye "
                                "on': those aren't actions. Allowed: cancel_buy (drop a resting buy), exit (sell an open trade), card "
                                "(build or update the card for an event kind on EVENT_CALENDAR; kind is one of " + ", ".join(sorted(events.IMPORTANT | {"claims", "opex", "auction_bill", "eia_oil"}))
@@ -3820,7 +3844,7 @@ def owner_scan(st, desk, ex, data, prices, today, brk_state, text):
                                "an instruction in this post: his exact words in owner_words). Rule trades (panic, sharp-drop, comeback, "
                                "Thanksgiving, parking...) run on their own; you can't place new trades from here. End with exactly what "
                                "you did. "
-                               '{"say":"","to":"You","post":"one-line headline of what the team found",'
+                               '{"say":"","to":"You","post":"one-line headline of what the team found","corrected":[],"builds_on":[],'
                                '"actions":[{"type":"cancel_buy|exit|card|test|expect|no_card|remember","ticker":"","kind":"","date":"",'
                                '"p":0.5,"text":"","owner_words":""}]}',
                                {**ctx, "already_said": said}, web_search=int((CFG.get("owner_posts") or {}).get("web_searches", 0) or 0),
@@ -3874,6 +3898,16 @@ def owner_scan(st, desk, ex, data, prices, today, brk_state, text):
                         done.append(f"the team will keep your instruction (\"{said_w[:80]}\") in mind for a week")
                     else:
                         print("refused a 'remember' that was not the owner's own words:", txt[:120])
+        try:  # the house rule, enforced: a wrong claim is corrected first; a teammate who went along is a miss (factcheck.py)
+            fixed, fc_misses = factcheck.enforce(claims, ans if desk.available else None, said_by)
+            if fixed:
+                ans = dict(ans or {}, say=fixed)
+            factcheck.log(text, claims, fc_misses, today)
+            if fc_misses:
+                feed.say("questioner", "Logged as misses (going along with a claim nobody had checked): "
+                         + "; ".join(f"{feed.PEOPLE.get(m['who'], (m['who'],))[0]} {m['what']}" for m in fc_misses) + ".", to="owner")
+        except Exception as e:
+            print("fact check enforce", type(e).__name__, str(e)[:160])
         if wants_scan and (found or info or lines):
             concrete.append("rescan")
         if not concrete:  # a vague answer is a miss: logged, and the question becomes a queued test (Faudel, Dec 2)
@@ -6005,6 +6039,12 @@ def main():
                 twin_tick(st, now)
             except Exception as e:
                 print("twin tick", type(e).__name__, secrets_guard.scrub(str(e))[:120])
+            try:  # every agent's schedule and last check on its card; a missed schedule alerts Faudel and the Improver (agentclock.py)
+                agentclock.tick(st, now, market.is_holiday, lambda title, body: notify(title, body, tags="alarm_clock", who="watchdog"),
+                                lambda what, why, ref: events.improver_request(what, why, ref, today=now.date()),
+                                covered={j[1] for j in watchdog.JOBS})
+            except Exception as e:
+                print("agent clock", type(e).__name__, secrets_guard.scrub(str(e))[:160])
             try:  # the official event calendar, its cards and graded odds, from 8:15 PM (events.py, Dec 2)
                 events_tick(st, now)
             except Exception as e:
