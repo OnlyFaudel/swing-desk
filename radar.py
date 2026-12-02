@@ -335,8 +335,10 @@ def investigate(st, desk, spot, watching):
     when = (f" ({spot['session']}, as of {spot.get('live_at', '')} ET, still under way)" if spot.get("session") else "")
     return desk.ask("radar", "fast",
                     "Radar Scout. A big move in our stocks that NOTHING in our news feed explained (a blind spot in our net): "
-                    f"{what}{when}. 1) Search the web for the real cause, using news from the day before and the day of the move "
-                    "(earnings, a policy or political decision, a deal, an analyst call, a sector story...). 2) Our news radar "
+                    f"{what}{when}. 1) Find the real cause: OUR_DATA first (our vault keeps every headline, filing and post we saw, "
+                    "routed or not); if it isn't there, name what to look up in need_web (e.g. 'why LEU jumped on 2026-11-06') and "
+                    "it is searched on the web next, using news from the day before and the day of the move (earnings, a policy or "
+                    "political decision, a deal, an analyst call, a sector story...). 2) Our news radar "
                     "watches Google News searches and routes a headline to a stock by keywords. Propose how it should catch THIS "
                     "KIND of story next time, ideally before the move: 1-3 short Google News searches about the driver behind it, "
                     "not just the company name (e.g. 'Texas data center moratorium'), and 3-6 lowercase keyword phrases such "
@@ -349,7 +351,7 @@ def investigate(st, desk, spot, watching):
                     '"searches":[""],"keywords":[""],"tickers":["which of OUR stocks this driver moves"],"recurring":true,'
                     '"say":"one plain sentence for the team"}',
                     {"blind_spot": spot, "already_watching": watching, "our_stocks": {t: NAMES.get(t, t) for t in watching}},
-                    web_search=3, max_tokens=900)
+                    web_search=3, max_tokens=900, focus=f"{' '.join(tk)} {spot.get('date', '')} {what}")
 
 
 def weigh(st, desk, spot, found, added):
@@ -592,7 +594,7 @@ def sweep(st, desk, now, tickers, recent_titles, searches=3):
                    "and power prices. Skip anything in already_have. Return at most 5 genuinely new, specific items (no recaps or "
                    'opinion pieces). {"items":[{"ticker":"","title":"","source":"","url":"","why":"<15 words"}]}',
                    {"already_have": recent_titles[-60:], "time_now_et": now.strftime("%Y-%m-%d %H:%M")}, web_search=searches, max_tokens=900,
-                   post=False)  # quiet: what it finds reaches the team through the News Scout, not as a raw list
+                   post=False, focus=" ".join(tickers) + " uranium nuclear ERCOT data center")  # off; if turned on it goes data-first too  # quiet: what it finds reaches the team through the News Scout, not as a raw list
     try:
         import vault
         vault.save("web", "Web sweep", [dict(it, link=it.get("url")) for it in (out or {}).get("items") or [] if isinstance(it, dict)])
