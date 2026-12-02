@@ -4,7 +4,9 @@
 # Names the bot reads: YOUTUBE_API_KEY, EIA_API_KEY, COURTLISTENER_TOKEN, ERCOT_USERNAME, ERCOT_PASSWORD,
 # ERCOT_SUBSCRIPTION_KEY, PJM_API_KEY, REDDIT_CLIENT_ID, REDDIT_SECRET, CONGRESS_API_KEY, BSKY_HANDLE, BSKY_APP_PASSWORD,
 # TIINGO_API_KEY (prices before 2016; kept on this VM only, per Tiingo's personal-use terms),
-# SEC_CONTACT_EMAIL (your email for the SEC, kept off the public repo)
+# SEC_CONTACT_EMAIL (your email for the SEC, kept off the public repo),
+# ALPACA_LAB_KEY and ALPACA_LAB_SECRET (the Galapagos lab: the SECOND paper account's keys, Dec 2 2026; paper keys only:
+# the bot checks that Alpaca's live endpoint refuses them and won't use a key it accepts)
 #
 # The bot loads a new key when it restarts. Since Dec 1 2026 this script no longer restarts it on the spot (a restart ends
 # any data job that is running, Faudel's rule of Nov 30): it asks the bot to restart at its first safe moment instead
@@ -12,7 +14,7 @@
 # bot then tests the key on a real request and posts the result ("Key tests: ...").
 set -e
 NAME="$1"
-NAMES="YOUTUBE_API_KEY EIA_API_KEY COURTLISTENER_TOKEN ERCOT_USERNAME ERCOT_PASSWORD ERCOT_SUBSCRIPTION_KEY PJM_API_KEY REDDIT_CLIENT_ID REDDIT_SECRET CONGRESS_API_KEY BSKY_HANDLE BSKY_APP_PASSWORD TIINGO_API_KEY SEC_CONTACT_EMAIL"
+NAMES="YOUTUBE_API_KEY EIA_API_KEY COURTLISTENER_TOKEN ERCOT_USERNAME ERCOT_PASSWORD ERCOT_SUBSCRIPTION_KEY PJM_API_KEY REDDIT_CLIENT_ID REDDIT_SECRET CONGRESS_API_KEY BSKY_HANDLE BSKY_APP_PASSWORD TIINGO_API_KEY SEC_CONTACT_EMAIL ALPACA_LAB_KEY ALPACA_LAB_SECRET"
 case " $NAMES " in
   *" $NAME "*) [ -n "$NAME" ] || { echo "Give the key's name, e.g. TIINGO_API_KEY"; exit 1; } ;;
   *) echo "Unknown name '$NAME'. Use one of: $NAMES"; exit 1 ;;
