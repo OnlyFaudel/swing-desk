@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-01",
+ "updated": "2026-12-02",
  "note": "Every rule variant ever backtested counts as a trial. Add to it whenever research tests something new.",
  "strategies": {
   "patient_levels": {
@@ -125,8 +125,9 @@
    "verdict": "2026-11-23: term-minus-spot gap buckets (monthly, 2007-2026): no clean pattern (+4.1%/-1.4%/+2.0%/+1.3% next month). Not used."
   },
   "uranium_spot_momentum": {
-   "trials": 2,
-   "verdict": "2026-11-23: month where spot uranium rose 5%+: miners (CCJ, UEC, DNN, UUUU, NXE) next month +6.5% avg (older +3.1, newer +8.8) vs +1.7% any month, n=50; spot fell 5%+: ~0. ADOPTED on paper: after a +5% spot month, buy the 5 miners at 4% each for 20 sessions, and tell the team to favor miners."
+   "trials": 54,
+   "verdict": "2026-12-02 06:40 nightshift: round 126: live uranium_momentum rule on official daily 2016-26 (Cameco month-end spot trigger, thresholds 3/5/7/10%, entry session 1/2/3/5, hold 10/20, URA, per stock, spot-down, own-momentum control) + 7 whole-account simulator runs -> keep small: +3.2% vs SPY per firing (t 1.3, both halves positive), account +0.9 pt/yr all from 2021-26; Yahoo +6.5% claim halves; daily Sprott trigger untested",
+   "source": "night shift run 6"
   },
   "power_weather": {
    "trials": 8,
@@ -298,8 +299,9 @@
    "verdict": "2026-11-24 (owner: 'take profits whenever we can in a losing market'). Every panic-rule trade 2008-2026 on 88 nuclear+related stocks (1,937 trades), sell during the day the moment +5/7/10/15% is hit vs live (+10% at a close, else day 6), 0.2% costs. 2019-26: live +3.44% avg; +5% limit +2.03%, +7% +2.45%, +10% +2.73%. With the S&P under its 200-day (the losing-market case): live +3.02%, +5% +1.51% (t -4.1 vs live), +7% +2.00% (t -3.2), +10% +2.26% (t -3.6). 2008-18 downtrend: +10% limit +0.11% vs live (t 0.6, noise), +5% -0.44%. Early profit-taking shrinks the worst 5% of trades (-18.8% -> -13.3%) but costs 1-1.5% per trade on average: rebounds that run keep running, and the losers still lose in full. Rejected. The owner's earlier idea (sell a 5%+ morning gap, buy back at the close) passed and is live as gap_bank."
   },
   "sharp_drop_add": {
-   "trials": 9,
-   "verdict": "2026-11-24 (owner: 'think of more ideas'). Sharp-drop trades (live rule, 86 nuclear+related stocks, 0.2% costs). Ideas: (B) size by 1/volatility: no better (2019-26 +1.26% vs S&P vs live +1.47%): rejected. (C) wait for the first green close before buying: 2019-26 +0.49% vs live +1.47% (t 1.0): rejected, the edge is buying the drop itself. (D) second buy of the same dollars when the trade falls another 10%: happened in 32% of trades; the second buy alone 2008-18 +3.53% (+2.47% vs S&P, t 2.3, n 155), 2019-26 +4.13% (+2.58%, t 3.1, n 206), held ~5 days. Variants: -7% +2.20/+2.70 (t 2.4/3.4); -12% +1.86/+2.63 (t 1.4/2.8); -15% +0.71/+3.48. Related names only (independent check) +3.10/+2.76 (t 2.9/2.4); nuclear only 2008-18 n=17 -2.64% (too few), 2019-26 +2.35% (t 1.9). Cost: worst 5% of whole trades -31% at double size vs -21%. ADOPTED at -10%, once per trade, total sharp-drop money capped at 45% of the account, account brake applies."
+   "trials": 10,
+   "verdict": "2026-12-02 05:30 night_shift: round 125: official simulator rerun with BIL as the T-bill parking rate (DGS3MO missing); the sharp-drop second buy (SADD=1, 45% cap) re-run on official 2016-26 data with zero and BIL parking; the 24 other runs re-score existing live rules, no new hypotheses -> parking adds +0.3 pt/yr, no verdict changes; second buy 39.7%/yr vs 37.2% but worst drop -36.2% vs -32.9% and the 2008-18 half that rejected it has no official data: stays off",
+   "source": "night shift open item: DGS3MO missing"
   },
   "congress_trades": {
    "trials": 12,
@@ -757,20 +759,90 @@
    "trials": 38,
    "verdict": "2026-12-01 17:31 chat: day-trader concepts as exact long-only rules on 1-minute history 2016 on (daytrade_concepts.py): opening range 5/15/30, liquidity sweep of yesterday's or the premarket low (5/15-minute reclaim), fair value gap on 1/5-minute candles (0.10%/0.25%), break of structure k2/k3 with 2R or close, order block 2x/3x, yesterday's high on 2x/3x volume; each all-day and 9:35-11:00; cash account (no shorts), costs incl. half the measured spread -> running nightly on the VM (200 days a night); results in memory/daytrade_concepts.json",
    "source": "Faudel Dec 1 #6"
+  },
+  "funding_deadlines": {
+   "trials": 24,
+   "verdict": "2026-12-01 19:50 creator: round 116: funding deadlines/shutdowns re-run on official Alpaca daily 2016-2026 incl. the Jan 31-Feb 3 2026 lapse: 2 baskets (fuel/reactor, power) x PRE10/POST10/POST20 x shutdown/averted x 2 eras, minus SPY, one obs per event -> context: nothing holds in both eras (power POST20 after averted deadlines t 2.1 only 2021-26); no rule",
+   "source": "thread 2 Dec 11 deadline"
+  },
+  "moment_conditions": {
+   "trials": 72,
+   "verdict": "2026-12-01 19:50 chat session: Are setups stronger in conditions like now (miners 40-50%+ below their 2-year high, term price at a 3-year high or rising, a rebound underway)? 9 condition variants x 7 setups + 9 pooled, official prices 2016-26 (research/round117_moment_conditions.py) -> Not proven. Pooled: bets in deep drawdowns averaged +6.3% vs +1.8% (t 3.3 for the mean, t 2.27 for the difference, bar 2.92); no setup clears the bar. No press; a pre-registered live rule (moment.py) presses or backs off once the record clears it.",
+   "source": "Faudel 2026-12-01 19:14 item 3"
+  },
+  "investor_days": {
+   "trials": 30,
+   "verdict": "2026-12-01 23:55 creator: Company investor/analyst days (65 dated events 2016-26, nuclear core + power/grid related; research/investor_days.json): run-up from announcement, 5 sessions into, event day, 5 and 20 after, vs SPY and XLU, groups and targets/earnings slices, random-date placebo (research/round118_investor_days.py) -> Rejected: week-before sag -1.5% (t -2.8) only significant in 2021-26 (2016-20 t -0.9); event-day and after windows not significant; speculative names' event pops faded within 20 sessions.",
+   "source": "creator thread 3"
+  },
+  "vix_relief": {
+   "trials": 57,
+   "verdict": "2026-12-02 01:40 night_shift: Independent check of Pattern Lab's VIX relief result (VIX -8%+ from 18+, stock 3%+ below 20-day avg): nuclear 10 at 6 horizons x 2 entry lags, related list and whole market, nervous-market placebo, 18 threshold neighbours, fear-fade overlap, beta-adjusted versions (research/round119_vix_relief.py, official 2016-26) -> Rejected: nuclear relief minus placebo +0.8% over 10 sessions (t 0.6) at next-close entry; whole market flat; related list +1.2% beta-adjusted (t 2.6) queued for the lab's 2008-18 check as ns-20261202-1.",
+   "source": "pattern lab 2026-12-01 VIX relief (hunter:regime)"
+  },
+  "etf_flow_days": {
+   "trials": 117,
+   "verdict": "2026-12-02 03:55 creator: Thematic ETF flow days: URA/NLR day <= -3%/-5% (non-panic) or >= +3%/+5% with volume 0/2/3x its 20-day average -> ETF-held fuel/reactor basket (and power names) minus SPY over 5/10/20 sessions, 0.2% cost, one event per 5 sessions, 2016-20 vs 2021-26, heavy-minus-normal-volume contrast, random-day placebo (research/round122_etf_flow_days.py, official daily) -> Rejected: down-side rebound flips sign between eras (URA -3% on 2x volume 5d +2.4% n12 / -0.7% n15); flow proxy adds nothing over same-size drops; up flow days did not fade. Simulator not run.",
+   "source": "creator thread 4 (from thread-1 13G ETF ownership fact)"
+  },
+  "group_crash": {
+   "trials": 185,
+   "verdict": "2026-12-02 04:40 night_shift: Group-level crash rule vs the stock-level sharp-drop rule: 8 triggers (core basket -10/-12.5/-15% in 5d at signal and next close, URA -10/-15%, sharp-rule days split by group crash) x 4 instruments (basket, URA, sharp picks, worst 3) x 4 exits; plus 9 whole-account runs (add-on sizes/timing/trigger/hold, URA, replacing sharp) (research/round123_group_crash.py, research/round123_group_account.py, official 2016-26) -> Rejected: basket +2.1% vs SPY on basket-crash days vs sharp picks +3.6%; account 36.9%/yr baseline vs 31.9-36.3% with a group add-on and 27.5-30.0% replacing sharp.",
+   "source": "research/next_sector/candidates.md open item 5; desk fact 51"
+  },
+  "state_nuclear_support": {
+   "trials": 4,
+   "verdict": "2026-12-02 12:30 decision_makers: 11 state nuclear-support decisions 2016-26 (ZEC/CMC laws, NY/NJ commission votes, appeals and Supreme Court rulings), owners EXC/PEG/CEG; 2-day reaction and 20-session drift vs XLU and vs SPY (research/round124_state_nuclear_support.py, official daily) -> Rejected: 2-day +0.70% vs XLU (t 1.95) then drift -1.12% (t -1.5); vs SPY drift +1.2% below CEG's any-day drift; halves disagree on size, n 7/4.",
+   "source": "influence thread 2"
+  },
+  "reactor_orders": {
+   "trials": 6,
+   "verdict": "2026-12-02 08:45 explorer: round 128: 8 dated reactor-vendor decisions 2022-26 (Westinghouse foreign wins/loss, NuScale Romania, US $80B for scale); CCJ/BWXT/SMR minus URA, 2-day headline and 20-session drift -> rejected: CCJ +1.4% vs URA on foreign wins (noise-sized), no drift; NuScale wins fade -15%",
+   "source": "explorer run 10"
+  },
+  "lockup_expiry": {
+   "trials": 60,
+   "verdict": "2026-12-02 12:30 creator: round 129: 53 traditional IPOs in the official universe 2016-2026, 180-day lock-up end; 6 windows (10 before, around -5..+5, day 0, 10 before + day 0, 10/20 after) x vs SPY / vs equal-weight universe x all / 2016-20 / 2021-26 / energy IPOs, plus 12 placebo cells; official Alpaca daily ret, 0.2% cost on buy-after trades -> rejected: around-unlock -4.9% (2016-20, t -1.9) / -5.2% (2021-26, t -1.2), placebo p 0.005 / 0.07; under the t 3 bar; buy-after-unlock -0.6% / +1.1% at 10 sessions; caution only",
+   "source": "creator thread 1"
+  },
+  "nrc_rule_days": {
+   "trials": 7,
+   "verdict": "2026-12-02 15:50 creator: round 131: EO 14300 signing + 11 NRC rule documents (May 2025 - Nov 2026), first public day; reactor basket OKLO SMR NNE LEU BWXT LTBR minus SPY, 3 windows (react 2d, drift 5/10 after day+1, 0.2% cost), rules-only cut, ISR miners single event, placebo all windows -> context only: rule days react mean -1.2% (ex-EO), drift10 +0.4% vs placebo -1.1% (t +0.2); EO itself +32.7%; 18 months of history, no two-era test possible",
+   "source": "creator thread 2"
+  },
+  "liquidity_shock": {
+   "trials": 24,
+   "verdict": "2026-12-02 16:55 explorer: round 132: nuclear core 10 down 20/25/30% in 20 sessions (or 35/45% in 60, or 35% below the 200-day) split by S&P above/below its 200-day, 10 and 20 sessions, official data 2016-20 vs 2021-26 -> sector-only crashes (S&P above its 200-day) don't rebound (0 to -4% vs SPY, best t 1.9 carried by 2021-22 uranium spikes); market-wide versions rebound but that is the existing panic rule",
+   "source": "explorer beat etf_flows"
+  },
+  "uranium_trade_decisions": {
+   "trials": 8,
+   "verdict": "2026-12-02 19:30 decision-makers: round 133: 8 US uranium trade-protection decisions 2018-2026 (232 steps, 2019 quota refusal, reserve money, critical list, Proclamation 11001) signed toward US miners, spread UEC/UUUU/URG minus CCJ/DNN/NXE, 2-day reaction and 20-session drift after day 1 (0.4% cost), check vs URA; plus 6 Russian enriched-uranium restrictions on LEU minus SPY; eras 2016-20 / 2021-26 -> rejected: signed reaction +3.4% is all the 2019 refusal (-30%); signed drift +1.6% (t 0.5; 2016-20 +2.9%, 2021-26 -0.6%); LEU after Russian-ban steps drift -6.1% (1/6 up)",
+   "source": "decision-makers thread 3"
   }
  },
  "inbox_applied": [
   "chat-2026-11-30-round86",
   "chat-2026-12-01-daytrade-concepts",
   "chat-2026-12-01-round114",
+  "chat-20261201-moment",
   "creator-2026-12-01-round100",
   "creator-2026-12-01-round109",
   "creator-2026-12-01-round112",
+  "creator-2026-12-01-round116",
   "creator-2026-12-01-round99",
+  "creator-2026-12-02-round129",
+  "creator-2026-12-02-round131",
+  "creator-20261202-etf-flow",
+  "creator-20261202-investor-days",
   "decisionmakers-2026-12-01-round107-contract-awards",
+  "decisionmakers-2026-12-02-round133",
+  "decisionmakers-20261202-state-nuclear-support",
+  "exp-20261202-reactor-orders",
   "explorer-2026-12-01-round101",
   "explorer-2026-12-01-round110",
   "explorer-2026-12-01-round115",
+  "explorer-2026-12-02-round132",
   "hunter-2026-12-01-fuel-upgrades",
   "hunter-2026-12-01-miner-miss-drift",
   "hunter-2026-12-01-round100-second-sector",
@@ -779,6 +851,10 @@
   "nightshift-2026-12-01-round105",
   "nightshift-2026-12-01-round106",
   "nightshift-2026-12-01-round106-wide",
-  "nightshift-2026-12-01-round108-index-flow-closes"
+  "nightshift-2026-12-01-round108-index-flow-closes",
+  "nightshift-20261202-group-crash",
+  "nightshift-20261202-tbill-parking",
+  "nightshift-20261202-uranium-momentum",
+  "nightshift-20261202-vix-relief"
  ]
 }
