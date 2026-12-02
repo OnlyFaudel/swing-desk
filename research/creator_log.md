@@ -368,3 +368,21 @@ Rotation: 1 insiders/holders -> 2 government/regulators -> 3 people -> 4 idea la
 - Not recorded (run was pre-market): Dec 2 reaction to the House permitting pass; Dec 3 Texas PUC Comanche Peak vote.
 - Next run: thread 1 (insiders/holders) or record first: Dec 2 permitting-bill reaction + signing date, Dec 3 PUC result (VST),
   LEU Dec 7 investor day (out-of-sample for round118).
+
+## 2026-12-02 ~17:30 UTC, thread 1 (insiders/big holders: IPO lock-up expiries)
+- Owner questions: none open (16 research_queue items, none "from": "owner").
+- Current flow: no open-market insider buys in our U.S. names since VST's Burke (Sep 2); VM Form 4 file (Dec 1 17:30) shows only
+  sales: TLN COO 10b5-1 (Nov 19, ~$19.8M) and CNO/CAO non-plan; OKLO Dec 1 small same-price sells (sell-to-cover on vesting).
+  No new 13D/13G found by search. Canadian names: SEDI mirrors (wealthawesome, HL/FactSet, TipRanks) show nothing after Jun 9 (NXE)
+  / Jul 1 (CCJ); NexGen insiders' big option-related selling May 28-29 2026 (Curyer 3.0M sh at C$16.19) added to the Canadian fact.
+- New idea for thread 1 (ledger had 0 'lockup' trials): pre-IPO holders' 180-day lock-up end. research/round129_lockup_expiry.py
+  (official daily, 53 traditional IPOs in the universe 2016-26, hand-excluded SPACs/spin-offs/up-listings, placebo 2,000 draws).
+  Around the unlock (-5..+5) -4.9% vs SPY in 2016-20 (t -1.9, placebo p 0.005) and -5.2% in 2021-26 (t -1.2, p 0.07); 10 before +
+  day 0 -1.3% / -8.9%; buying after the unlock earns nothing (-0.6% / +1.1% at 10 sessions). Same sign both eras but under the t 3
+  bar; REJECTED fact added (with the caution: don't open a new position in a recent IPO the week before its unlock). Simulator not
+  run (fresh listings almost never enter the trading universe, filter would bind on ~0 trades). 60 variants (family lockup_expiry).
+- Out-of-sample later: FRMI, NUCL, XE, NWCL are in official_universe.json but not yet in data/daily; once fetched, check FRMI (~Mar
+  30 2026, fell ~25% with earnings), NUCL (~Aug 24 2026), XE (Sep 1 or Oct 24 2026, sources disagree) and NWCL (~late Mar 2027).
+- Next run: thread 2 (government): Dec 2 reaction to the House permitting pass + signing date, Dec 3 Texas PUC Comanche Peak vote
+  (VST), Dec 11 funding deadline/CR, NRC December actions; LEU Dec 7 investor day (out-of-sample for round118). Still waiting on
+  VM: round78/83/84 JSON (round99 JSON is on main but is still the 13-name version, not the widened rerun).
