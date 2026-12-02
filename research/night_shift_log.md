@@ -372,3 +372,26 @@ One entry per run: time, what was picked up (and from which log), what was found
   fetch needs approval). Older: Dec 2 permitting-bill reaction + signing date; Dec 3 PUC Comanche Peak vote; Dec 4 Russell final lists
   (UUUU/LEU/SMR); LEU Dec 7 investor day; ns-20261202-1 lab result; year_end_wide decision before Dec 18; PJM rule ~Dec 23; re-score
   Nov 25-30 calls after Dec 7; DGS3MO missing; gate fails open (Engineer); EIA key and Salem LER Questioner items untouched.
+
+## 2026-12-02 ~09:40 UTC (run 4 of the night, group-level crash rule)
+- Owner questions: none open (18 research_queue items, none "from": "owner"). Pattern Lab: ns-20261202-1 still not in the ledger.
+  Radar: all 9 blind spots have causes. Dated items (Dec 2 bill reaction, Dec 3 PUC, Dec 4 Russell) not due before the open.
+- Picked: research/next_sector/candidates.md "Open (for the Night Shift)" #5 + desk fact 51's "not tested yet": a GROUP-level crash
+  rule (core basket or URA down 10-15% in 5 sessions) vs the live stock-level sharp-drop rule, in the whole-account simulator. Picked
+  because it could change a live rule (the sharp drop earns ~7 pts/yr) and the official simulator now exists.
+- Did: research/round123_group_crash.py (+ .json; per trade, official 2016-26, signal-close entry + next-close check, live sharp exits
+  and 5/10/20 holds, vs SPY, 0.2% cost, non-overlapping episodes) and research/round123_group_account.py (round64 simulator copy with a
+  GROUP rule; live settings, psize 0.75; DGS3MO still missing so parking below the 200-day earns 0 in all runs). 185 variants.
+- Found: basket -10% (35 days): basket +2.1% vs SPY (t 1.8), URA +0.4%, sharp picks the same days +3.6% (t 2.2). On all 55 sharp-rule
+  days: sharp picks +4.2% (t 3.2) vs basket +2.0% vs URA +1.1% (stock choice adds ~2 pts, unlike round 70's Yahoo +0.3%). Account:
+  baseline 36.9%/yr (29.4 / 43.0), worst -32.9%; group add-on 31.9-36.3% (URA 20% best at 36.3, still lower; worst deeper in all);
+  replacing sharp 27.5-30.0% vs no-sharp 29.6%. Group lots averaged ~+1.1% (2021-26) and -6..-13% (2016-20).
+- Verdict: REJECTED fact added (group-level crash rule); fact 51 updated (TESTED pointer, new verdict); candidates.md item 5 struck;
+  trials_inbox nightshift-20261202-group-crash (family group_crash, 185). Keep picking the crashed stocks.
+- Queue hygiene not done: the second Salem 1 Questioner item ("Pull the NRC event notifications and the Salem 1 licensee event reports
+  directly from nrc.gov ... record any stated expected return date") is answered by fact 96 (no date posted, no event report) but
+  fact 96's answers_question holds the other phrasing; the bot's cleanup can match it, or the next run can add a short linking fact
+  after re-reading the Dec 2 NRC status page.
+- Still open: Dec 2 permitting-bill reaction + signing date; Dec 3 Texas PUC Comanche Peak vote (VST); Dec 4 Russell final lists;
+  LEU Dec 7 investor day; ns-20261202-1 lab result; year_end_wide decision before Dec 18; PJM rule ~Dec 23; re-score Nov 25-30 calls
+  after Dec 7; DGS3MO missing (all official simulator runs park at 0 below the 200-day); gate fails open (Engineer); EIA key item.

@@ -465,8 +465,10 @@ Counted: 1 round, about 95 funds screened (no trading rule tuned), 1 trend rule 
 2. ~~Rare earths with only the names that have 2008 history~~ done (round 70): works vs the S&P both eras, ~0 vs the group.
 3. ~~Group share screen, incl. our own names vs URA/URNM~~ done (round 70): see above.
 4. ~~Grid equipment, oil services, shipping, homebuilders, regional banks, cannabis, solar, coal~~ done (rounds 70-71): all rejected.
-5. Live-desk follow-up (not this thread): a group-level crash rule (URNM or the core basket down 10-15% in 5 sessions)
-   vs the stock-level sharp/panic rules, whole-account simulator, both eras (URA from 2010; LOO basket before).
+5. ~~Live-desk follow-up (not this thread): a group-level crash rule (URNM or the core basket down 10-15% in 5 sessions)
+   vs the stock-level sharp/panic rules, whole-account simulator, both eras~~ done (Night Shift round 123, 2026-12-02,
+   official 2016-26): rejected. Sharp picks beat the basket by ~2 pts per trade; every group add-on or replacement lowers
+   the account (36.9%/yr baseline vs 27.5-36.3%). See the desk fact 'Group-level crash rule'.
 6. Still untested and niche: steel (CLF, NUE, STLD, X gone), lithium on its own, water utilities, airlines, gaming/casinos,
    uranium-adjacent Canadian juniors on TSX-V (data access), plus hydrogen and fuel cells and fertilizers/potash.
    Faudel answered on 2026-11-29: keep testing with the same machine until one passes (see README.md for the pass bar
