@@ -2,6 +2,36 @@
  "about": "The Improver's queue (research/improver/next.json). Items: id, what, why, source, status (open | testing | shipped | failed | benched), family, added, updated. The 3 most important open items come first: the bot's 8:45 PM 'Before the open' post shows them as what the team is improving next.",
  "items": [
   {
+   "id": "imp-20261202-1",
+   "what": "Wake test: do the trigger-only agents (Radar Scout, Postmortem) wake up often enough?",
+   "why": "Faudel, Dec 2: they looked dead on the agent list (Radar Scout's last post Nov 30, Postmortem's Dec 1) while they were checking and finding nothing. Measure how often each trigger fired (state agent_clock days; the radar's blind-spot log; closed trades, the twin's and the shadow desk's) and what a wider trigger or a scheduled run would have added, graded on outcomes; decide keep / widen / add a schedule, ship it, say why",
+   "source": "Faudel 2026-12-02",
+   "status": "open",
+   "family": "agent_wakes",
+   "added": "2026-12-02",
+   "updated": "2026-12-02"
+  },
+  {
+   "id": "imp-20261202-2",
+   "what": "Missed schedules: find and fix every agent or job that missed its run",
+   "why": "memory/improver_requests.json items 'agent missed its schedule' and 'missed job' (agentclock.py, watchdog.py); fix with a test or log why skipping was right",
+   "source": "Faudel 2026-12-02",
+   "status": "open",
+   "family": null,
+   "added": "2026-12-02",
+   "updated": "2026-12-02"
+  },
+  {
+   "id": "imp-20261202-3",
+   "what": "Fact-check misses: rewrite the instructions of any agent that went along with an unchecked claim twice",
+   "why": "memory/claim_checks.json misses (house rule, Dec 2); a candidate in research/hunt/agent_candidates.json runs beside the old version on the bench",
+   "source": "Faudel 2026-12-02",
+   "status": "open",
+   "family": null,
+   "added": "2026-12-02",
+   "updated": "2026-12-02"
+  },
+  {
    "id": "imp-20261201-1",
    "what": "Weekly data-use audit: which data we collect that no decision reads",
    "why": "first pass this weekend (vault, option chains, 1-minute history, players, licensing calendar, grid data, filings)",
