@@ -249,6 +249,8 @@ nav.more button{font-weight:500;font-size:13.5px;padding:6px 10px;border-bottom-
 .row2 .av{width:48px;height:48px;font-size:14px}
 .row2 > div{min-width:0}.row2 b{display:block;font-size:15px}.row2 > div > span{display:block;font-size:13px;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .row2 small{font-size:12px;color:var(--ink2)}
+.row2 > div > em{display:block;font-style:normal;font-size:12px;color:var(--ink2);opacity:.8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row2 > div > em.late{color:var(--loss);opacity:1}
 .prof{text-align:center;padding:6px 0 14px}
 .prof .av{width:76px;height:76px;font-size:22px;margin:0 auto}
 .prof b{display:block;font-size:18px;margin-top:8px}.prof > span:not(.av){font-size:13.5px;color:var(--ink2)}
@@ -908,6 +910,8 @@ function stockState(t){
   $("dmbtn").onclick=()=>openDM({v:"inbox"}); $("dmscrim").onclick=close;
   document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("dm").hidden) close();});
   setTimeout(()=>{placeDM(); WIDE.addEventListener("change",placeDM);},0);
+  const SC=S.agent_schedule||{};
+  const schedLine=sc=>sc.late?`Missed: ${sc.late}`:[sc.next?`Next ${sc.next}`:sc.wakes?`Wakes on ${sc.wakes}`:sc.runs,sc.checked?`checked ${ago(sc.checked)}${sc.result==="nothing to post"?", nothing to post":""}`:""].filter(Boolean).join(" · ");
   const top=(title,canBack)=>(canBack=canBack&&stack.length>1,0)||`<div class="dmtop">${canBack?`<button data-act="back" aria-label="Back">←</button>`:""}<h2>${esc(title)}</h2><button data-act="close" aria-label="Close">✕</button></div>`;
   const bubble=(m,me)=>`<div class="bb${me?" me":""}">${me?"":AV(m.who)}<div class="bub" style="margin-left:${me?0:8}px"><div class="who"><b>${esc(nm(m.who))}</b>${m.to&&m.to!=="team"?` to ${esc(nm(m.to))}`:""} ${esc(m.t)}</div><div class="txt">${esc(m.text)}</div>${m.c?`<div class="ctx">${esc(m.c.title)}</div>`:""}</div></div>`;
   function render(){try{render_()}catch(e){$("dmbody").innerHTML=top("Something went wrong",true)+`<p class="empty">${esc(e.message)}</p>`;$("dmbody").querySelectorAll("[data-act=back]").forEach(b=>b.onclick=back);$("dmbody").querySelectorAll("[data-act=close]").forEach(b=>b.onclick=close);}}
@@ -920,9 +924,9 @@ function stockState(t){
         `<a class="row2" href="weekly/index.html" target="_blank" rel="noopener" style="text-decoration:none"><span class="av c1" aria-hidden="true">N</span><div><b>Nuclear Weekly</b><span>The Friday research note on nuclear and uranium, ready to share</span></div><small>↗</small></a>`+
         `<button class="row2" data-go="files"><span class="av c4" aria-hidden="true">▤</span><div><b>Stock files</b><span>Everything on each stock: bosses, insiders, owners, analysts, money, lawsuits, deals, news and history</span></div><small></small></button>`+
         `<button class="row2" data-go="notebook"><span class="av c5" aria-hidden="true">✎</span><div><b>Research notebook</b><span>${(S.research_log||[]).length} studies, ${(S.research_log||[]).reduce((a,x)=>a+(x.trials||0),0)} tests run; ${NB.length} agent idea${NB.length===1?"":"s"}</span></div><small></small></button>`+`<button class="row2" data-go="intel"><span class="av c2" aria-hidden="true">◉</span><div><b>Intel collector</b><span>${(S.intel_view||{}).week||0} local and official stories this week, ${((S.intel_view||{}).bursts||[]).length} places in a burst</span></div><small></small></button><button class="row2" data-go="memory"><span class="av c3" aria-hidden="true">◷</span><div><b>Desk memory</b><span>${(S.memory_view||{}).events||0} past events remembered, ${((S.memory_view||{}).watch||[]).filter(w=>!w.surfaced).length} reminders ahead</span></div><small></small></button><div class="sect">The team</div>`+
-        people.filter(w=>act[w]).map(w=>{const lc=MS.filter(m=>m.who===w).pop(), lp=(S.feed||[]).filter(p=>p.who===w).pop();
-          const last=(lp&&(!lc||lp.t>=lc.ts))?{text:lp.text,ts:lp.t}:lc?{text:lc.text,ts:lc.ts}:null;
-          return `<button class="row2" data-agent="${esc(w)}">${AV(w)}<div><b>${esc(nm(w))}</b><span>${last?esc(last.text):esc((PP[w]||{}).bio||"")}</span></div><small>${last?ago(last.ts):""}</small></button>`}).join("");
+        [...new Set([...people,...Object.keys(SC)])].filter(w=>PP[w]&&w!=="system"&&(act[w]||SC[w])).map(w=>{const lc=MS.filter(m=>m.who===w).pop(), lp=(S.feed||[]).filter(p=>p.who===w).pop();
+          const last=(lp&&(!lc||lp.t>=lc.ts))?{text:lp.text,ts:lp.t}:lc?{text:lc.text,ts:lc.ts}:null, sc=SC[w];
+          return `<button class="row2" data-agent="${esc(w)}">${AV(w)}<div><b>${esc(nm(w))}</b><span>${last?esc(last.text):esc((PP[w]||{}).bio||"")}</span>${sc?`<em class="${sc.late?"late":""}">${esc(schedLine(sc))}</em>`:""}</div><small>${last?ago(last.ts):""}</small></button>`}).join("");
     } else if(V.v==="notebook"){
       const NB=(S.notebook||[]).slice().reverse();
       const RL=(S.research_log||[]).slice().reverse(), nice2=k=>k.replace(/_/g," ");
@@ -978,8 +982,9 @@ function stockState(t){
         (Q.length?Q.map(q=>`<div class="notecard"><small>${esc(q.t)}, asked ${esc(nm(q.asked))}, <b class="${q.verdict==="relevant"?"pos":q.verdict==="irrelevant"?"mut":""}">${esc(q.verdict||"?")}</b>${q.action&&q.action!=="none"?`, ${esc(q.action)}`:""}</small><b>${esc(q.question)}</b>\n${esc(q.answer||"")}</div>`).join(""):`<p class="empty">No questions yet. The first round runs within two hours.</p>`);
     } else if(V.v==="agent"){
       const w=V.w, ps=partners(w), notes=MS.filter(m=>m.who===w&&m.notes), groups=CH.filter(c=>c.msgs.some(m=>m.who===w)), posts=(S.feed||[]).filter(q=>q.who===w);
-      const tk_=(S.track||{})[w];
-      h=top(nm(w),true)+`<div class="prof">${AV(w)}<b>${esc(nm(w))}</b><span>${esc((PP[w]||{}).bio||"")}</span>${tk_&&tk_.calls?`<div class="trk"><b class="${tk_.right/tk_.calls>=.5?"pos":"neg"}">Right ${tk_.right} of ${tk_.calls} calls (${Math.round(tk_.right/tk_.calls*100)}%)</b>${(tk_.last||[]).slice().reverse().map(x=>`<span>${esc(x)}</span>`).join("")}</div>`:`<div class="trk"><span>No scored calls yet. Each prediction this agent makes is checked against what the stock actually does.</span></div>`}</div>`+
+      const tk_=(S.track||{})[w], sc=SC[w];
+      const schedCard=sc?`<div class="trk"><b>${sc.late?`<span class="neg" style="display:inline;font-size:14px">Missed its schedule</span>`:"Schedule"}</b><span>Runs: ${esc(sc.runs)}</span>${sc.wakes?`<span>Wakes on: ${esc(sc.wakes)}</span>`:""}${sc.next?`<span>Next run: ${esc(sc.next)}</span>`:""}<span>Last checked: ${sc.checked?esc(sc.checked.slice(5))+" ("+esc(sc.result||"")+")":"not seen since the clock started"}</span>${sc.posted?`<span>Last posted: ${esc(sc.posted.slice(5))}</span>`:""}${sc.late?`<span class="neg">${esc(sc.late)}. Faudel and the Improver were alerted.</span>`:""}</div>`:"";
+      h=top(nm(w),true)+`<div class="prof">${AV(w)}<b>${esc(nm(w))}</b><span>${esc((PP[w]||{}).bio||"")}</span>${tk_&&tk_.calls?`<div class="trk"><b class="${tk_.right/tk_.calls>=.5?"pos":"neg"}">Right ${tk_.right} of ${tk_.calls} calls (${Math.round(tk_.right/tk_.calls*100)}%)</b>${(tk_.last||[]).slice().reverse().map(x=>`<span>${esc(x)}</span>`).join("")}</div>`:`<div class="trk"><span>No scored calls yet. Each prediction this agent makes is checked against what the stock actually does.</span></div>`}${schedCard}</div>`+
         `<button class="row2" data-notes="${esc(w)}"><span class="av c${col(w)}" aria-hidden="true">✎</span><div><b>${w==="owner"?"Your posts":"Own notes"}</b><span>${w==="owner"?"what you asked the team":notes.length+" note"+(notes.length===1?"":"s")+": the reasoning behind each message"}</span></div><small></small></button>`+
         `<div class="sect">Direct messages</div>`+(ps.length?ps.map(p=>{const lm=p.msgs[p.msgs.length-1];return `<button class="row2" data-pair="${esc(w)}|${esc(p.other)}">${AV(p.other)}<div><b>${esc(nm(p.other))}</b><span>${esc(nm(lm.who))}: ${esc(lm.text)}</span></div><small>${ago(lm.ts)}</small></button>`}).join(""):`<p class="empty">No one-on-one messages yet.</p>`)+
         `<div class="sect">Posts</div>`+(posts.length?posts.slice(-12).reverse().map(q=>`<details class="notecard" style="cursor:pointer"><summary style="list-style:none"><small>${esc(ago(q.t))}${q.title?", "+esc(q.title):""}</small><br>${esc(String(q.text||"").slice(0,110))}${String(q.text||"").length>110?"…":""}</summary><p style="margin:8px 0 0;white-space:pre-wrap">${esc(q.text||"")}</p></details>`).join(""):`<p class="empty">No posts yet.</p>`)+
