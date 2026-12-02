@@ -652,9 +652,18 @@ def licensing_tick(st, now):
     if today.weekday() >= 5 or now.time() < dt.time(17, 30) or st["flags"].get(f"lic_track:{today}"):
         return
     st["flags"][f"lic_track:{today}"] = True
-    ch = licenses.track(today)
+    license_changes(st, today, licenses.track(today))
+    st["license_view"] = licenses.summary()
+
+
+def license_changes(st, today, ch):
+    """Post licensing-calendar changes (from the official pages, or a licence the news confirmed issued): a moved date or a
+    done milestone is an alert and a phone buzz; other changes on those pages go to the page quietly."""
     held = {t for t, l in st["book"]["lots"].items() if any((x or {}).get("qty", 0) > 1e-6 for x in l.values())}
-    jt = {t["position"]["ticker"] for t in jackpot.load()["theses"] if t.get("status") == "open"}
+    try:
+        jt = {t["position"]["ticker"] for t in jackpot.load()["theses"] if t.get("status") == "open"}
+    except Exception:
+        jt = set()
     quiet = 0
     for c in ch:
         txt = licenses.change_text(c)
@@ -673,7 +682,6 @@ def licensing_tick(st, now):
         elif quiet < 5:
             quiet += 1
             feed.post("engineer", txt, tk, kind="news")
-    st["license_view"] = licenses.summary()
 
 
 def dd_mult(st):
@@ -4129,6 +4137,16 @@ def event_watch(st, items, today):
     Same story from a second outlet is skipped; routine NRC paperwork goes to the page quietly, no phone buzz."""
     import hashlib
     sent = st.setdefault("event_watch", [])
+    done = []
+    for it in items:  # 'licence issued' headlines: every outlet counts here, before the same-story filter below drops them
+        try:
+            done += licenses.news_done(it.get("title"), f"{it.get('title', '')} {it.get('summary', '')}", it.get("link") or it.get("url"),
+                                       today, it.get("ts"))
+        except Exception as e:
+            print("licence news done", e)
+    if done:
+        license_changes(st, today, done)
+        st["license_view"] = licenses.summary()
     n_today = sum(1 for e in sent if e.get("date") == str(today))
     for it in items:
         if n_today >= 4:
