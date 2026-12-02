@@ -179,11 +179,12 @@ def cycle(ok, now=None, err=None):
     now = now or time.time()
     if ok:
         RUN["ok"], RUN["bad"] = RUN["ok"] + 1, 0
-        if RUN["ok"] >= GOOD_CYCLES and now - RUN["t"] >= GOOD_AFTER:
+        if not RUN.get("marked") and RUN["ok"] >= GOOD_CYCLES and now - RUN["t"] >= GOOD_AFTER:
             d = load()
             if (d.get("good") or {}).get("fp") != RUN["fp"]:
                 d["good"] = {"fp": RUN["fp"], "commit": RUN["commit"], "since": now}
                 save(d)
+            RUN["marked"] = True
         return None
     RUN["bad"] += 1
     d = load()
