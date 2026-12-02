@@ -222,3 +222,39 @@ Clinch River decision not found; no DOE-Centrus lease news. Nothing changed ther
   HB5513 weekly from Jan 2027.
 - Next run: thread 3 (political money and lobbying). First check: Dec 3 Texas PUC 59399 result (VST), BAAJA signing date, Illinois
   veto-session outcome, Dec 4 NJ comments closed, Dec 7 JBIC/NEXI, LEU Dec 7 investor day, Dec 11 funding deadline, Dec 15 PJM auction.
+
+## 2026-12-02 ~19:30 UTC, thread 3 (political money and lobbying: the uranium import fight, the Graham Act, oversight gavels)
+First checks: BAAJA signing set for Thu Dec 3 at the Interior Department (White House via political.org/GSM Dec 2); Illinois POWER Act
+had no veto-session vote (failed May 31, back in 2027); Dec 3 Texas PUC vote, JBIC/NEXI, DOE-Centrus lease: nothing new yet.
+- Uranium trade fight (who decides, who pays to push): a remedy under Proclamation 11001 sits with Lutnick (Commerce) and Greer
+  (USTR), no deadline after the Jul 13 2026 update, no Federal Register action. FOR protection: Energy Fuels (BIS-2025-0025 comment
+  May 16 2025: variable tariff on all foreign U3O8 waived for buyers with >=5% US supply, 7-10 yrs, 20M lb / $2B reserve; hired
+  Brownstein Jun 2026), UPA/Invariant (Q1 2026: reserve funding, FY27 NDAA defense purchases of US-origin unobligated uranium), UEC
+  (reserve offer May 21 2026). EXPOSED: Cameco (Q3 lobbying tripled; MD&A says uranium no longer excluded from potential tariffs on
+  Canadian energy products). 54 House Democrats incl. Huffman (Aug 17 2026) attacked price floors in minerals deals, and they hold
+  the gavels from Jan 3, so 'no remedy' is the base case.
+- Graham Sanctioning Russia and Iran Act (signed Sep 18 2026, H.R. 5334; Senate 86-11, House 262-159): orders enforcement of the
+  Russian LEU ban incl. swaps, KEEPS the statutory waivers to Jan 1 2028, Rosatom leadership sanctions from Jan 1 2028. New to the
+  desk. LEU's TENEX cliff stays Dec 31 2027.
+- Oversight from Jan 3 2027: Garcia (Oversight), Lofgren (Science; referred Wright to DOJ Aug 4 2026), Heinrich/Huffman (equity-stake
+  document demand Feb 2 2026), Blumenthal/Schiff/Warren (14 minerals deals, $8.9B, Jul 30 2026), Markey (Wright-Oklo, Sep 2025).
+  Exposed: CCJ (Cameco itself lists 'Congressional investigations' of the Westinghouse partnership), OKLO, UUUU (federal loan), LEU.
+- Energy-Water appropriators: Fleischmann (chair, Oak Ridge) / Kaptur (ranking, Toledo, in line for 2027); Senate FY27 bill Nuclear
+  Energy $1.8B + $1B IIJA repurposed to SMRs/advanced reactors/enrichment. The Dec 11 CR length decides whether any of it happens.
+- Test research/round133_uranium_trade_decisions.py (official daily 2016-26): 8 US trade-protection decisions, spread UEC/UUUU/URG
+  minus CCJ/DNN/NXE. Signed 2-day reaction +3.4% (6/8) = all the 2019 refusal (-29.9%); Jan 14 2026 'no tariff' proclamation moved the
+  spread +4.3% (read as still alive). Signed 20-session drift after day 1 +1.6% (t 0.5; 2016-20 +2.9%, 2021-26 -0.6%), vs URA similar.
+  6 Russian-ban steps: LEU vs SPY reaction +1.2%, drift -6.1% (1/6 up). REJECTED; 8 variants to trials_inbox. Nothing queued.
+- Written: 3 desk facts (uranium trade fight = event to 2027-06-30; round133 = rejected; Democratic oversight = event to 2027-06-30);
+  BAAJA, lobbying and state facts updated; 7 new map entities, UPA and Cameco entries updated; 4 upcoming decisions (Dec 3 signing,
+  Jan 2027 committee organizing, ~Mar 3 FERC 90-day clock, Dec 31 2027 Russian waivers end).
+- Access notes: regulations.gov BIS-2025-0025-0093 (UPA comment) and silmarilmedia.com failed; one lda.senate.gov print page hit
+  ROBOTS_UNREACHABLE; mining-journal is paywalled; notus.org redirects off-host. Law-firm memos, senate.gov/house.gov letters, Cameco's
+  SEC 6-K, lda.gov print pages and regulations.gov 0144 worked.
+- DATA REQUESTS FOR THE VM: (1) LDA API: Q4 2026 LD-2s (due Jan 20) for Energy Fuels (Brownstein), UPA (Invariant), UEC, Cameco,
+  Centrus, Oklo: issue text and bill numbers, flag any new 'Section 232' or 'price floor' wording; (2) congress.gov API: FY27 NDAA
+  conference text, search 'unobligated uranium' / 'uranium reserve'; CR text after Dec 11 for Energy-Water anomalies; (3) Federal
+  Register API weekly: presidential documents or Commerce/USTR notices with 'uranium' + 'Section 232' or 'minimum import price';
+  (4) regulations.gov API: list BIS-2025-0025 commenters with 'uranium' in the title (Cameco, utilities, NEI positions).
+- Next run: thread 4 (ownership and boards). First check: BAAJA signed Dec 3 (record the time), Dec 3 Texas PUC 59399 vote (VST),
+  Dec 7 JBIC/NEXI and LEU investor day, Dec 11 CR length and Energy-Water anomalies, Dec 15 PJM auction, Dec 21 EL27-11 filings.
