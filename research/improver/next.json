@@ -1,0 +1,45 @@
+{
+ "about": "The Improver's queue (research/improver/next.json). Items: id, what, why, source, status (open | testing | shipped | failed | benched), family, added, updated. The 3 most important open items come first: the bot's 8:45 PM 'Before the open' post shows them as what the team is improving next.",
+ "items": [
+  {
+   "id": "imp-20261201-1",
+   "what": "Weekly data-use audit: which data we collect that no decision reads",
+   "why": "first pass this weekend (vault, option chains, 1-minute history, players, licensing calendar, grid data, filings)",
+   "source": "Faudel 2026-12-01 item 2",
+   "status": "open",
+   "family": null,
+   "added": "2026-12-01",
+   "updated": "2026-12-01"
+  },
+  {
+   "id": "imp-20261201-2",
+   "what": "Grade the Level Analyst's skips",
+   "why": "69 skips captured since Dec 1, graded 8 sessions later; if most were wrong, test loosening the skip rule",
+   "source": "memory/skip_grades.json",
+   "status": "open",
+   "family": "agent_skips",
+   "added": "2026-12-01",
+   "updated": "2026-12-01"
+  },
+  {
+   "id": "imp-20261201-3",
+   "what": "Do power prices move before VST, TLN and CEG?",
+   "why": "no wholesale power price history yet: the bot should save ERCOT hub day-ahead prices (key already on the VM), then test",
+   "source": "econ.py data request",
+   "status": "open",
+   "family": "econ_leadlag",
+   "added": "2026-12-01",
+   "updated": "2026-12-01"
+  },
+  {
+   "id": "imp-20261201-4",
+   "what": "Deep-drawdown press for Sharp drop",
+   "why": "its deep-drawdown bets average +4.7% vs +1.1% (t 1.57, bar 2.92); live bets add evidence",
+   "source": "research/round117_moment_conditions.json",
+   "status": "testing",
+   "family": "moment_conditions",
+   "added": "2026-12-01",
+   "updated": "2026-12-01"
+  }
+ ]
+}
