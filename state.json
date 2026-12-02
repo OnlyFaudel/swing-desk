@@ -1221,7 +1221,8 @@
   "premarket:2026-12-02": true,
   "weather:2026-12-02": true,
   "questioner:2026-12-02:4": true,
-  "reactors:2026-12-02": true
+  "reactors:2026-12-02": true,
+  "plantrep:2026-12-02": true
  },
  "benchmark": {
   "shares": {
@@ -19105,10 +19106,10 @@
  },
  "spend": {
   "day": "2026-12-02",
-  "day_usd": 0.15389,
+  "day_usd": 0.15809,
   "month": "2026-12",
-  "month_usd": 1.2906,
-  "total_usd": 5.58077,
+  "month_usd": 1.2948,
+  "total_usd": 5.58497,
   "by_role": {
    "macro": 0.36797,
    "whale": 0.06122,
@@ -19123,7 +19124,7 @@
    "investigator": 0.80664,
    "postmortem": 0.02811,
    "researcher": 0.03546,
-   "engineer": 0.21231,
+   "engineer": 0.21651,
    "questioner": 0.33102,
    "radar": 0.20843,
    "hunter": 0.04156,
@@ -19219,8 +19220,8 @@
      0
     ],
     "engineer": [
-     0.04842,
-     23,
+     0.05262,
+     25,
      0
     ],
     "pm": [
@@ -20317,7 +20318,7 @@
   "TLN": 381.39,
   "SPY": 739.14
  },
- "last_cycle": "2026-12-02 08:34 ET",
+ "last_cycle": "2026-12-02 08:35 ET",
  "ops": {
   "rejects": [
    1795639259.8065941,
@@ -74097,57 +74098,6 @@
  },
  "chats": [
   {
-   "id": "20261120112522134620",
-   "title": "Daily review Fri Nov 20 + weekly strategy",
-   "tickers": [
-    "BWXT",
-    "CCJ",
-    "CEG",
-    "DNN",
-    "LEU",
-    "NXE",
-    "TLN",
-    "UEC",
-    "UUUU",
-    "VST"
-   ],
-   "kind": "review",
-   "start": "2026-11-20 06:25",
-   "msgs": [
-    {
-     "t": "06:25",
-     "who": "officer",
-     "to": "team",
-     "text": "Numbers for the reviewer: account $1,000.00 vs $1,000 start, +0.00% this week; the S&P buy-and-hold would be at $1,000.00. 0 trade(s) closed today. Settled cash $1,000.00.",
-     "outcome": false
-    },
-    {
-     "t": "06:25",
-     "who": "review",
-     "to": "team",
-     "text": "{\"_raw\": \"{\\\"to\\\":\\\"team\\\",\\\"say\\\":\\\"Nothing traded today, so the account is flat at $1,000, tied with the S&P buy-and-hold. I agree with the Account Officer's numbers, and I'm flagging that one waiting order's expiry date of Nov 26 looks like Thanksgiving, when the market is closed.\\\",\\\"headline\\\":",
-     "outcome": false
-    },
-    {
-     "t": "06:25",
-     "who": "auditor",
-     "to": "team",
-     "text": "{\"_raw\": \"{\\\"to\\\":\\\"Reviewer\\\",\\\"say\\\":\\\"Nothing traded, so there is no real result to grade yet: 0 trades, $0 P&L, flat with the S&P. I agree with your flat-account read, but your message came through as broken text (cut off mid-sentence), so please resend it cleanly. Your Nov 26 flag is worth chec",
-     "outcome": false
-    },
-    {
-     "t": "06:25",
-     "who": "strategist",
-     "to": "review",
-     "text": "Reviewer, I agree your Nov 26 flag is likely right: it's Thanksgiving and the market is closed, so that order's expiry should be counted in trading sessions (Nov 27 is only a half day). I have no thesis this week. Search was unavailable, so I couldn't check for new policy news. The option-market readings are thin and today is expiry day, so I'd treat them as noise, and the Account Officer's flat $1,000 is a fine place to wait.",
-     "outcome": false,
-     "notes": "No strong thesis this week. I couldn't run web searches (the search tool hit its usage limit), so I haven't checked for new tariff, sanctions, enrichment or data-center power news. The desk's own inputs show no material news, no open theses and an empty radar. The only dated events are UEC earnings on 2026-12-08 and the FOMC meeting on 2026-12-09, and both are after the 5-session window for any order placed now. Today is monthly options expiry and next week is a holiday week (closed Nov 26, half day Nov 27), so the options and volume readings are distorted. Memory gives no edge either. UEC's recent median earnings move is only about 1.7%, which is too small to trade. LEU's earnings moves are large (about 12% median over the last 12), but no LEU date is on the calendar. If a real catalyst appears, such as a Section 232 uranium decision, a Russian-uranium waiver change, a hyperscaler nucle"
-    }
-   ],
-   "practice": false,
-   "end": "06:25"
-  },
-  {
    "id": "20261120071722988339",
    "title": "Pre-market check-in Fri Nov 20",
    "tickers": [
@@ -88161,6 +88111,31 @@
    ],
    "practice": false,
    "end": "08:02"
+  },
+  {
+   "id": "20261202083518177243",
+   "title": "Plant report Dec 02",
+   "tickers": [
+    "CCJ",
+    "CEG",
+    "LEU",
+    "TLN",
+    "VST"
+   ],
+   "kind": "research",
+   "start": "2026-12-02 08:35",
+   "msgs": [
+    {
+     "t": "08:35",
+     "who": "engineer",
+     "to": "team",
+     "text": "Morning plant read: Dresden 3 is back in service after a 25-day outage ended Nov 20, but it tripped offline again Nov 29 (2 days so far, short-term); Salem 1 has been in a 58-day refuel since Oct 4. Fleet running 91.8% for CEG, 100% for VST and TLN, with no PJM or ERCOT weather forecast loaded, so no price-spike call today. Dresden is routine-looking but the repeat trip is worth watching, and a 2-day trip is too small to move CEG on its own, so I'm not buying or selling on the plant news. I agree with nothing specific yet because no teammate notes were passed in.",
+     "outcome": false,
+     "notes": "why: Checked open and recent outages against the fleet data: the Dresden 3 repeat trip is a 2-day event with no price impact, and the Salem 1 refuel is scheduled. No weather data for PJM or ERCOT means no power-price catalyst, so this is a monitor-only read.\ndate: 2026-12-03\nticker: VST\nwhat: Texas PUC vote on the Comanche Peak - Amazon direct power deal (Docket 59399); Texas restrictions have historically favored TLN over VST and NRG.\ndate: 2026-12-07\nticker: LEU\nwhat: Centrus Investor Day at Piketon: possible guidance, HALEU and contract updates; a volatility date, no proven edge.\nfiles read: CEG Places and operations, VST Places and operations"
+    }
+   ],
+   "practice": false,
+   "end": "08:35"
   }
  ],
  "feed": [
@@ -103675,6 +103650,23 @@
     "sub": "What nobody had noticed yet, checked"
    },
    "thread": null
+  },
+  {
+   "t": "2026-12-02 08:35",
+   "who": "engineer",
+   "kind": "data",
+   "title": null,
+   "text": "Morning plant read: Dresden 3 is back in service after a 25-day outage ended Nov 20, but it tripped offline again Nov 29 (2 days so far, short-term); Salem 1 has been in a 58-day refuel since Oct 4. Fleet running 91.8% for CEG, 100% for VST and TLN, with no PJM or ERCOT weather forecast loaded, so no price-spike call today. Dresden is routine-looking but the repeat trip is worth watching, and a 2-day trip is too small to move CEG on its own, so I'm not buying or selling on the plant news. I agree with nothing specific yet because no teammate notes were passed in.",
+   "tickers": [
+    "CEG",
+    "TLN",
+    "VST"
+   ],
+   "art": {
+    "big": "Plant report",
+    "sub": "Reactors, mines and fuel, Dec 02"
+   },
+   "thread": null
   }
  ],
  "feed_people": {
@@ -105315,7 +105307,7 @@
   ]
  },
  "intel_view": {
-  "updated": "2026-12-02 08:34",
+  "updated": "2026-12-02 08:35",
   "total": 1891,
   "week": 714,
   "places": {
@@ -106028,7 +106020,6 @@
   "51b075c72a966d41",
   "f3afa8d6a24239f3",
   "dd908034b43ee500",
-  "c71238280e152d73",
   "88813f2311f7a1b2",
   "f88ba68b2c94d1a7",
   "9449b89ccd00fa86",
@@ -106292,6 +106283,7 @@
   "5298ad87eeddc34f",
   "a6c1efb2cca87a7b",
   "206bba44e59c59ee",
+  "afd8290622043c62",
   "946095cbe66689d4",
   "26652cf90e01656a",
   "b69ac39a67825ca3",
@@ -106397,7 +106389,7 @@
   "096f1d51d1fb61ac",
   "60f43d37a2701c1f",
   "85de31670d4daf9d",
-  "afd8290622043c62",
+  "c71238280e152d73",
   "23f0910e96eb7de3"
  ],
  "panic_log": [
@@ -109034,7 +109026,7 @@
    "built": "2026-12-02 08:18"
   }
  ],
- "heartbeat": "2026-12-02 08:34",
+ "heartbeat": "2026-12-02 08:35",
  "boss_watch": {
   "BWXT": "2026-12-01",
   "TLN": "2026-12-01",
@@ -109602,11 +109594,11 @@
    "since": "2026-11-23"
   },
   "engineer": {
-   "asked": 120,
-   "used": 118,
+   "asked": 121,
+   "used": 119,
    "notes": {
     "SECTOR Reactors and power": 3,
-    "CEG Places and operations": 50,
+    "CEG Places and operations": 51,
     "UEC Deals and contracts": 1,
     "UEC Places and operations": 15,
     "license_tracker": 9,
@@ -109616,7 +109608,7 @@
     "LEU Places and operations": 27,
     "NRC license tracker": 1,
     "power_deals_and_fuel_policy": 4,
-    "VST Places and operations": 13,
+    "VST Places and operations": 14,
     "CEG Business": 5,
     "NXE Places and operations": 5,
     "plants_now: fleet status and open outages": 1,
@@ -120072,7 +120064,7 @@
  },
  "watchdog": {},
  "watchdog_since": "2026-11-23 16:09",
- "watchdog_last": "2026-12-02 08:34",
+ "watchdog_last": "2026-12-02 08:35",
  "earnings_read": [
   "0001193125-26-439858",
   "0001062993-26-005762",
@@ -127021,33 +127013,33 @@
  "news_pending": [],
  "egress": {
   "month": "2026-12",
-  "bytes": 175854792,
-  "last_tx": 987519898,
+  "bytes": 176030292,
+  "last_tx": 987695398,
   "since": "2026-11-29 18:35",
   "parts": {
    "_month": "2026-12",
    "_start_bytes": 0,
    "_since": "2026-12-01 00:01",
    "fetch": [
-    51940415,
-    82654
+    51958738,
+    82685
    ],
    "fetch_new_connections": [
     0,
     473
    ],
    "ai": [
-    14502816,
-    467
+    14594903,
+    469
    ],
-   "_other_bytes": 57741320,
+   "_other_bytes": 57789389,
    "git": [
-    51670241,
-    119
+    51687262,
+    120
    ]
   },
-  "mb": 175.9,
-  "projected_month_mb": 2111,
+  "mb": 176.0,
+  "projected_month_mb": 2112,
   "split_pct": {
    "fetch": 30,
    "ai": 8,
@@ -127880,7 +127872,7 @@
   },
   "_t": 1796216325.482391
  },
- "radar_live_at": 1796217859.5790994,
+ "radar_live_at": 1796218525.8195405,
  "overnight_health": {
   "at": "2026-12-02 03:58",
   "priced": [
@@ -128627,7 +128619,7 @@
     "YOUTUBE_API_KEY"
    ]
   },
-  "checked_at": "2026-12-02 08:22",
+  "checked_at": "2026-12-02 08:34",
   "coverage": {
    "covered": [
     "ALPACA_KEY",
@@ -128648,7 +128640,7 @@
   }
  },
  "jobs_running": {
-  "at": "2026-12-02 08:34",
+  "at": "2026-12-02 08:35",
   "jobs": []
  },
  "putbook_view": {
