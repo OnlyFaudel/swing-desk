@@ -213,5 +213,22 @@
    "q23_26": 39.9
   }
  },
- "trials": "none (a rebuild, not a new test)"
+ "trials": "none (a rebuild, not a new test)",
+ "tbill_parking_check": {
+  "by": "Night Shift round 125, 2026-12-02",
+  "how": "research/round125_tbill_parking.py: ^IRX built from BIL's official dividend-adjusted daily return (SGOV from Jul 2020 as a check), since DGS3MO is still missing",
+  "live_with_bil": {
+   "cagr": 37.2,
+   "h2016_20": 29.6,
+   "h2021_26": 43.3,
+   "worst_drop": -32.9
+  },
+  "live_with_zero_rerun_dec2": {
+   "cagr": 36.9,
+   "h2016_20": 29.4,
+   "h2021_26": 43.0,
+   "worst_drop": -32.9
+  },
+  "note": "the Dec 2 rerun with 0% parking gives 36.9 (data through Dec 1) vs the Dec 1 36.2 above; parking adds +0.3 pt a year and no rule's leave-one-out moves by more than 0.2 pt (see research/round125_tbill_parking.json)"
+ }
 }

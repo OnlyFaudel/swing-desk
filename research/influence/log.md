@@ -191,3 +191,34 @@ nothing new yet.
   commissioners' agenda page for the final SB Energy agreement vote.
 - Next run: thread 2 (regulators and dockets). First check: BAAJA final roll call and signing; Dec 3 Texas PUC vote on 59399; JBIC/NEXI
   decision; Dec 10 ERCOT reports and OPSB hearing; DOE-Centrus lease news; Dec 11 funding deadline; Dec 15 PJM auction; Dec 17 FERC.
+
+## 2026-12-02 ~12:30 UTC, thread 2 (regulators and dockets: PJM capacity-market complaint, state commissions outside TX/PA/NY/OH)
+First checks: BAAJA signing not announced yet (Congress done Dec 1, 249-176); Dec 3 Texas PUC vote on 59399 not yet held; JBIC/NEXI
+Clinch River decision not found; no DOE-Centrus lease news. Nothing changed there.
+- FERC (new, the dated one): Exelon v. PJM, EL27-11 (filed Nov 3 2026, fast-track): replace PJM's 3-year-forward capacity auction
+  with a prompt auction from 2030/31, so the May 2027 auction (first after the price collar ends) would not run. PJM opposes fast
+  track (Nov 4); FERC notice Nov 13: comments/answers due Dec 21 2026. Exelon wants an order by Jan 31 2027; PJM says Feb 28 (it posts
+  2030/31 parameters by Mar 1). FERC meetings Jan 21, Feb 18. Generators' positions arrive Dec 21. Matters to CEG/VST/TLN/NRG.
+- New Jersey: Power NJ Act (signed Jul 13 2026) = at least 1,100 MW of new advanced nuclear via capacity certificates. BPU (Pres.
+  Hertz-Shargel): EOI guidance comments close Dec 4, final guidance Jan 2027, EOIs Mar 2027, provisional qualification Jun 2027.
+  CY24 ZEC refunds done (May 2026, CEG ~$84M).
+- Maryland: PSC (Chair Barve) must adopt nuclear procurement rules by Jul 1 2027; PC 74 gave CEG two gas plants (150 + 564 MW, Dec 30
+  2025; CPCN filings by Jul 1 2027); 2026 RELIEF Act cut the large-load tariff threshold to 25 MW. Calvert Cliffs-Amazon 690 MW PPA
+  incl. 190 MW uprate (2030-32) is grid-delivered, so no co-location ruling; NRC uprate amendment not yet filed.
+- Illinois: ICC (Chair Scott) raised ComEd large-load deposits Mar 19 2026; ComEd's 30 data-center hookups cost $3.1B vs $721M deposits
+  (P2026-0364); POWER Act (SB4016/HB5513) had no floor vote by Dec 1 in the veto session's final week, likely 2027.
+- DOE federal-land campuses: Paducah (Brookfield/NextEra, gas) and Savannah River (Amentum, gas bridging to nuclear); none of ours.
+- Test research/round124_state_nuclear_support.py: 11 state nuclear-support decisions 2016-26 (ZEC laws, NY/NJ votes, court wins),
+  owners EXC/PEG/CEG, official daily. 2-day +0.70% vs XLU (t 1.95, 8/11), then 20-session drift -1.12% (t -1.5); vs SPY drift +1.2%
+  but below CEG's any-day drift (+2.9%). 2016-20 (n 7) and 2021-26 (n 4) same shape. REJECTED; 4 variants to trials_inbox.
+- Written: 3 desk facts (EL27-11 = event to 2027-06-30; NJ/MD/IL state calendar = event to 2027-07-31; round124 = rejected), Piketon
+  fact updated (DOE sites chose gas), 5 map entities, 9 upcoming decisions.
+- Access notes: ferc.gov news pages, pv-magazine (redirect loop), justia dockets and the MD PSC staff-report PDF (302) failed; Utility
+  Dive, PJM filing PDFs, federalregister public-inspection, nj.gov, psc.maryland.gov, mgaleg, capitolnewsillinois worked.
+- DATA REQUESTS FOR THE VM: (1) FERC eLibrary docket EL27-11: list of intervenors and their positions after Dec 21 (CEG, VST, TLN,
+  NRG, IMM, states), and any order; (2) 3rd Cir. No. 26-1901 Exelon Corp v. FERC (CourtListener): which order is challenged, argument
+  date; (3) Maryland PSC PC 71 docket: were proposed nuclear procurement regulations filed by Sep 1 2026, and RM docket number;
+  (4) ICC e-docket P2026-0364 and the data-center inquiry docket: schedule and proposed-order date; (5) ILGA bill status for SB4016/
+  HB5513 weekly from Jan 2027.
+- Next run: thread 3 (political money and lobbying). First check: Dec 3 Texas PUC 59399 result (VST), BAAJA signing date, Illinois
+  veto-session outcome, Dec 4 NJ comments closed, Dec 7 JBIC/NEXI, LEU Dec 7 investor day, Dec 11 funding deadline, Dec 15 PJM auction.

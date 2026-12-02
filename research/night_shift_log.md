@@ -395,3 +395,25 @@ One entry per run: time, what was picked up (and from which log), what was found
 - Still open: Dec 2 permitting-bill reaction + signing date; Dec 3 Texas PUC Comanche Peak vote (VST); Dec 4 Russell final lists;
   LEU Dec 7 investor day; ns-20261202-1 lab result; year_end_wide decision before Dec 18; PJM rule ~Dec 23; re-score Nov 25-30 calls
   after Dec 7; DGS3MO missing (all official simulator runs park at 0 below the 200-day); gate fails open (Engineer); EIA key item.
+
+## 2026-12-02 ~10:30 UTC (run 5 of the night, T-bill parking in the official simulator)
+- Owner questions: none open (15 research_queue items, none "from": "owner"). Pattern Lab: nothing new (ns-20261202-1 still not in
+  the ledger). Radar: all blind spots have causes. Dated items (Dec 2 bill reaction, Dec 3 PUC, Dec 4 Russell) not due before the open.
+- Picked: "DGS3MO missing from data/daily", carried as open in this log since Dec 1: every official simulator run parks cash at 0%
+  below the S&P 200-day, and several recent verdicts (round 104 gate, 120 year-end, 123 group crash) were within ~1 pt of baseline.
+- Did: research/round125_tbill_parking.py (+ .json). Stand-in from data already saved: BIL's official dividend-adjusted daily ret as
+  the parking rate (matches T-bill yields minus its fee: 2019 +2.03%, 2023 +4.94%, 2024 +5.20%, 2025 +4.14%); SGOV from Jul 2020 as an
+  independent check. 3 parking versions x (live + 7 leave-one-out) + group-crash add-on + sharp second buy = 28 simulator runs.
+- Found: live 36.9%/yr (29.4 / 43.0) -> 37.2% (29.6 / 43.3) with BIL, same with SGOV; worst drop -32.9% unchanged. Rule contributions
+  move 0.1-0.2 pt at most (sharp +7.3, panic +4.4, AI +3.2, comeback +2.9, fear +1.3, year-end +0.4, Thanksgiving -0.1). Group add-on
+  still below baseline (36.6 vs 37.2). Side result: the sharp-drop second buy on official data is 39.7% (29.5 / 48.0) vs 37.2%, worst
+  -36.2% vs -32.9%; its Nov 29 switch-off rested on the Yahoo 2008-18 half, which has no official source, so it stays off.
+- Verdict: ops desk fact (official baseline with T-bills = 37.2%/yr; no verdict changes; BIL is the stand-in until DGS3MO lands);
+  tbill_parking_check added to round64_official_results.json; trials_inbox 1 variant (family sharp_drop_add).
+- Engineer/VM: DGS3MO and DGS10 are still absent after the Treasury fallback (Dec 1 18:02 refresh): check the VM log for
+  "officialdaily macro Treasury" errors. Simplest fix if Treasury stays unreachable: have round64_data_official.py fall back to
+  BIL's ret (as round 125 does). Not done here (a research-file change to the shared builder is the Hunter's call).
+- Still open: the second-buy question needs a 2008-18 official source (Faudel's call on older history); Dec 2 permitting-bill
+  reaction + signing date; Dec 3 Texas PUC Comanche Peak vote (VST); Dec 4 Russell final lists (UUUU/LEU/SMR); LEU Dec 7 investor day;
+  ns-20261202-1 lab result; year_end_wide decision before Dec 18; PJM rule ~Dec 23; re-score Nov 25-30 calls after Dec 7; gate fails
+  open (Engineer); EIA key Questioner item (state.json eia_key not readable from this run) and the second Salem 1 linking item.
