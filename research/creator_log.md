@@ -386,3 +386,19 @@ Rotation: 1 insiders/holders -> 2 government/regulators -> 3 people -> 4 idea la
 - Next run: thread 2 (government): Dec 2 reaction to the House permitting pass + signing date, Dec 3 Texas PUC Comanche Peak vote
   (VST), Dec 11 funding deadline/CR, NRC December actions; LEU Dec 7 investor day (out-of-sample for round118). Still waiting on
   VM: round78/83/84 JSON (round99 JSON is on main but is still the 13-name version, not the widened rerun).
+
+## 2026-12-02 ~20:50 UTC, thread 2 (government: NRC EO 14300 rule calendar)
+- Owner questions: none open (17 research_queue items, none "from": "owner").
+- Checks: permitting bill (BAAJA) still unsigned as of this run (White House Dec 1 release, no ceremony date); CR: no new text as of
+  Dec 1, end-date talk Feb / Mar 31 / mid-April 2027 (both facts updated). Dec 2 prices not yet in data/daily, so the reaction is
+  still unrecorded. Texas PUC Comanche Peak vote is tomorrow (Dec 3).
+- New: the NRC missed EO 14300's 18-month final-rule deadline (~Nov 23 2026) on 15 of ~27 rules; its own table dates them Dec 15
+  2026 - Sep 24 2027. For our names: Part 57 microreactor rule Jan 26 2027 (OKLO, NNE, BWXT), reactor licensing/siting Feb 26 2027,
+  radiation protection (ALARA) Feb 25 2027, materials licensing Feb 2 2027 (LEU), ISR mining rule Jul 2 2027 (UEC/URG/UUUU, then a
+  state-adoption lag). Done: DOE/DoW-authorized-design bridge rule (effective ~Nov 25), Part 53 (effective Apr 29 2026).
+- Test research/round131_nrc_rule_days.py: rule days do nothing (reactor basket react -1.2% mean ex-EO, drift10 +0.4% vs placebo
+  -1.1%, t +0.2); only the EO signing itself moved the group (+32.7%). Context only (18 months of history). Event fact added
+  (expires 2027-09-30). 7 variants (family nrc_rule_days).
+- Next run: thread 3 (people) or record first: Dec 2 basket reaction to the House pass + the signing date when announced, Dec 3 PUC
+  result (VST), LEU Dec 7 investor day (out-of-sample for round118), Dec 11 CR outcome. ACRS direct-final comment deadline Dec 17:
+  a significant adverse comment would withdraw it (watch, low impact).
