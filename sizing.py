@@ -155,7 +155,16 @@ def tier(st, setup, today, cfg=None):
     hist = [b for b in (history().get(setup) or []) if b.get("closed", "") < c["cutover"]]
     bets = hist + live_bets(st, setup, c["cutover"], today)
     tr, n, t, won = grade([b["ret"] for b in bets], c, bar_)
+    adj, adj_why = 0, None
+    if not spec.get("team"):  # conditions like now: one tier up or down in a deep sector drawdown, once proven (moment.py)
+        try:
+            import moment
+            adj, adj_why = moment.adjust(st, setup, today, cfg)
+        except Exception as e:
+            adj_why = f"conditions check failed ({type(e).__name__})"
+    earned_tr, tr = tr, min(3, max(0, tr + adj))
     info = {"date": str(today), "tier": tr, "tier_name": TIERS[tr], "bets": n, "history_bets": len(hist), "t": t, "won": won,
+            "earned_tier": TIERS[earned_tr], "moment": adj, "moment_why": adj_why,
             "bar": round(bar_, 2), "family": fam, "team": bool(spec.get("team")),
             "size": (f"{c['team_pct'][tr]}% per idea" if spec.get("team") else f"{FRAC.get(c['mult'][tr], c['mult'][tr])} of its tested size")}
     old = cache.get(setup)
