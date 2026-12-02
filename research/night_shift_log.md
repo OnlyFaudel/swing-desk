@@ -326,3 +326,27 @@ One entry per run: time, what was picked up (and from which log), what was found
   Dec 2 permitting-bill reaction (Creator); year_end_wide decision before Dec 18; score PJM rule ~Dec 23; re-score Nov 25-30 calls
   after Dec 7; DGS3MO missing from data/daily; Questioner's TLN Nov 17 Form 4 10b5-1 item (bot's cleanup regex says it was answered
   overnight, but the Dec 1 copy is still queued with no fact pointing at it).
+
+## 2026-12-02 ~07:40 UTC (run 2 of the night, basket-gate audit + live replay)
+- Owner questions: none open (20 research_queue items, none "from": "owner"). Pattern Lab: nothing new since run 1 (ns-20261202-1
+  not in the ledger yet). Radar: all blind spots have causes. Dated items (Dec 3 PUC vote, Dec 4 Russell lists) not due yet.
+- Picked: the basket-gate cluster in research_queue (11 of 20 items, Questioner + Instant review, Nov 28-Dec 1). Facts 85/86/114/115
+  had settled the policy (gate level buys only), but nobody had audited ALL buy paths, replayed the bot's real buys, or answered
+  whether the gate stops a resting limit from filling.
+- Did: read run.py/broker.py (17 buy paths), pulled the history of the gate (fetched history back to Nov 19), and
+  research/round120_gate_audit.py (+ .json): the gate rebuilt from official 15-min bars at the minute of each of the 26 buys in
+  orders_log, and 2016-26 counts of intraday up->down flips with a fill-exposure proxy for the 20-min hourly-cache lag. 0 variants.
+- Found: only Patient Levels reads the gate (scan pause + arm() cancel every 120-s cycle); every other path skips it by design.
+  Before commit ffe65f61 (Nov 23 13:38 ET) arm() skipped it on PAPER, so 4 level orders went in at -6.5..-13.9% (only CEG Nov 20
+  filled, -$0.11). Since then no level order below the average. The 16 ungated rule buys (panic 3, sharp-drop 3, Thanksgiving 10)
+  all bought at -7.8..-13.7% and made +$76. Real flaw: pulse_up "is False" checks mean a failed/empty Yahoo hourly fetch leaves the
+  gate OPEN (fails open). Lag: 361 intraday flips in 2016-26; fill odds in the 30 min after a flip = any random hour (28.9% vs 28.5%
+  to touch -0.5%), so the ~22-min lag is harmless. Today's CEG/BWXT/DNN resting buys are not blocked (basket +6.4% above average).
+- Verdict: 2 ops facts (answer the "Grep the entry code..." and "Read the order-placement path..." items). Engineer work, not done
+  here: make the gate fail closed when sync_state errors; the 9 remaining near-duplicate gate items in research_queue (Engineer
+  audit + unit test, Instant review "enforce gate"/"retire Thanksgiving", the 9,844-trade practice replay, gate-state field on
+  calls) are all covered by facts 85/86/114/115 + today's two and could be cleared by the bot's cleanup regex (like the 10b5-1 one).
+- Still open: Dec 2 permitting-bill reaction + signing date; Dec 3 Texas PUC Comanche Peak vote (VST); Dec 4 Russell final lists
+  (UUUU/LEU/SMR); LEU Dec 7 investor day (out-of-sample for round118); lab result for ns-20261202-1; year_end_wide decision before
+  Dec 18; score PJM rule ~Dec 23; re-score Nov 25-30 calls after Dec 7; DGS3MO missing from data/daily; India-tagged story burst
+  and EIA key items (Questioner, Dec 1) untouched.
