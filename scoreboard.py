@@ -272,6 +272,30 @@ def _event_lines():
         return [f"Event grades unreadable ({type(e).__name__})."]
 
 
+def _web_lines(st, now):
+    """Our data first, web search last (Dec 2): how often the team answered from our own data, how often it needed the
+    web (each one a data gap for the missing-data hunt), and how many questions went to the Hunter instead."""
+    try:
+        days = ((st.get("web_gate") or {}).get("days") or {})
+        week = [d for k, d in days.items() if k >= str(now.date() - __import__("datetime").timedelta(days=6))]
+        if not week:
+            return ["No web-capable questions yet this week (the data-first rule started Dec 2)."]
+        tot = {k: sum(d.get(k, 0) for d in week) for k in ("asked", "ours", "web", "searches", "gaps", "hunter")}
+        lines = [f"{tot['asked']} questions could have used the web; {tot['ours']} were answered from our own data, {tot['web']} "
+                 f"needed a web look-up ({tot['searches']} searches, about ${tot['searches'] * 0.01:.2f}), and {tot['hunter']} "
+                 f"research question{'' if tot['hunter'] == 1 else 's'} went to the Hunter instead of paid searches. Each fact we lacked is a data gap "
+                 f"({tot['gaps']} this week) that the missing-data hunt tries to source, so next time it's in our data."]
+        rec = (st.get("web_gate") or {}).get("recent") or []
+        if rec:
+            lines.append("Latest facts we had to look up: " + "; ".join(f"{r['role']}: {', '.join(r['need'])[:90]}" for r in rec[-4:]) + ".")
+        g = (st.get("data_gaps") or {})
+        if isinstance(g, dict) and g:
+            lines.append("Data gaps now: " + ", ".join(f"{v} {k}" for k, v in list(g.items())[:5] if isinstance(v, (int, float))) + ".")
+        return lines
+    except Exception as e:
+        return [f"Data-first record unreadable ({type(e).__name__})."]
+
+
 def _twin_lines(st):
     try:
         import twin
@@ -301,6 +325,7 @@ def saturday(st, cfg, now, post=None, notify=None, docs=None):
         {"title": "The world brief: did the team's common sense hold up?", "paragraphs": _world_lines()},
         {"title": "Event cards: did the team's odds hold up?", "paragraphs": _event_lines()},
         {"title": "Your claims, checked: how often the team corrected you", "paragraphs": _claim_lines(now)},
+        {"title": "Our data first: what we had to look up", "paragraphs": _web_lines(st, now)},
         {"title": "How each agent developed", "paragraphs": ["Agent notebooks, weekly grades and version history start the week of "
                                                              "Dec 7; the first development report is Saturday, Dec 12."]},
     ]

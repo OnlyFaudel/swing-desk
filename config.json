@@ -44,6 +44,10 @@
   },
   "web_search_per_call": 0.01,
   "news_analyst_web_searches": 2,
+  "web_last": {
+    "max_web_passes_per_day": 12,
+    "_note": "Our data first, web search last (Faudel, Dec 2 2026). Every web-capable agent answers first from our vault and feeds with no web tool; a web pass runs only for the facts it names as missing (each logged as a data gap for the missing-data hunt), at most this many passes a day. Past that, and for real research questions, the question goes to the Hunter's queue on Faudel's Claude plan instead of paid searches."
+  },
   "materiality_to_convene_desk": 7,
   "desk_cooldown_minutes": 120,
   "budget_daily_usd": null,
@@ -977,6 +981,15 @@
     }
   },
   "night_news_seconds": 60,
+  "galapagos": {
+    "ai_budget_usd": 10,
+    "approved": "Faudel, Wed Dec 2 2026, 6:15 PM ET: 'approve $10 a month for the AI islands'. A separate budget: island calls (roles starting 'island') count here, not in the team's research_budget or budget_monthly_usd.",
+    "lab_account": "The second Alpaca paper account, opened Dec 2 2026 at $100,000. Keys: ALPACA_LAB_KEY and ALPACA_LAB_SECRET in /etc/swingdesk.env (deploy/add-key.sh). Paper only: keycheck.alpaca_lab() refuses a key that Alpaca's live endpoint accepts.",
+    "ai_islands": ["news", "bottom_fisher", "macro", "options_jackpot", "momentum"],
+    "blind": ["bottom_fisher", "momentum"],
+    "_blind_note": "Faudel, Dec 2 6:19 PM: 'Keep a few islands from seeing the main team's opinions so they don't all start thinking like it, and keep the variety check in place.' Blind islands see the main book's facts (levels, setups, positions, conditions, cards) but not the agents' reasons, stance or theses (galapagos.main_book_view). At least 2 AI islands stay blind.",
+    "data_first": true
+  },
   "research_budget": {
     "approved": true,
     "approved_on": "2026-11-29",

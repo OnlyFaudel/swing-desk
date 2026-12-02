@@ -27,15 +27,24 @@ How it works (all free, no AI):
 import datetime as dt
 
 DEFAULT_PARTS = {"news_reading": ["scout", "investigator"], "radar": ["radar"], "sweep": ["sweep"]}
-PART_NAMES = {"team": "the trading team", "news_reading": "news reading", "radar": "the radar", "sweep": "the web sweep"}
+PART_NAMES = {"team": "the trading team", "news_reading": "news reading", "radar": "the radar", "sweep": "the web sweep",
+              "islands": "the AI islands"}
 
 
 def part(role, cfg=None):
+    if str(role).startswith("island"):  # the Galapagos' AI islands: their own $10 a month (Dec 2), never the team's money
+        return "islands"
     parts = ((cfg or {}).get("research_budget") or {}).get("parts") or DEFAULT_PARTS
     for p, roles in parts.items():
         if role in roles:
             return p
     return "team"
+
+
+def islands_usd(spend, month=None):
+    """This month's AI-island spend: their own budget (config galapagos.ai_budget_usd), kept out of the team's totals."""
+    month = month or str(dt.date.today())[:7]
+    return round(sum(v[0] for r, v in ((spend.get("month_by_role") or {}).get(month) or {}).items() if str(r).startswith("island")), 4)
 
 
 def month_spend(spend, cfg=None, month=None):
@@ -172,13 +181,15 @@ def report(state, cfg, today=None):
             rv = ((val.get(p) or {}).get("roles") or {}).get(role) or {"n": 0, "usd": 0.0}
             roles[role] = {"part": p, "month_usd": round(usd, 3), "scored_30d": rv["n"], "value_30d_usd": rv["usd"],
                            "flag": rv["n"] >= 20 and rv["usd"] < usd}
-    total = sum(d["usd"] for d in ms.values())
+    total = sum(d["usd"] for p, d in ms.items() if p != "islands")
     eq = _stake(state, cfg) * 100 / (rb.get("stake_pct", 10) or 10)
     return {"month": str(today)[:7], "spent_usd": round(total, 2), "approved": bool(rb.get("approved")),
             "budget_usd": rb.get("monthly_usd") if rb.get("approved") else cfg.get("budget_monthly_usd"),
             "proposed_usd": rb.get("monthly_usd"), "credit_left_usd": round((cfg.get("budget_total_usd") or 0) - spend.get("total_usd", 0), 2),
             "stake_usd": stake, "hurdle_pct_of_account": round(total / eq * 100, 2) if eq else None,
-            "parts": parts, "roles_costing_more_than_they_bring": sorted(r for r, x in roles.items() if x["flag"]), "roles": roles}
+            "parts": parts, "roles_costing_more_than_they_bring": sorted(r for r, x in roles.items() if x["flag"]), "roles": roles,
+            "islands": {"spent_usd": round((ms.get("islands") or {}).get("usd", 0.0), 2),
+                        "budget_usd": (cfg.get("galapagos") or {}).get("ai_budget_usd")}}
 
 
 def breakeven(cost_month, equity, avg_move_pct=6.0, stake_pct=10):
@@ -232,7 +243,7 @@ def alerts(state, cfg, notify):
     led = state.setdefault("ledger", {})
     month = str(dt.date.today())[:7]
     budget = rb.get("monthly_usd") if rb.get("approved") else cfg.get("budget_monthly_usd")
-    used = sp.get("month_usd", 0.0) if sp.get("month") == month else 0.0
+    used = (sp.get("month_usd", 0.0) - islands_usd(sp, month)) if sp.get("month") == month else 0.0
     pct = rb.get("alert_pct", 80)
     if budget and used >= budget * pct / 100 and led.get("alert_month") != month:
         led["alert_month"] = month

@@ -13,6 +13,9 @@ real request:
   ERCOT_SUBSCRIPTION_KEY  ERCOT's public API answers with it (yesterday's load by weather zone)
   EIA_API_KEY             from the bot's own hourly EIA calls (st["eia_key"])
   TIINGO_API_KEY          Tiingo answers a 1-request ask for SPY's listing details (key in the header, never the URL)
+  ALPACA_LAB_KEY / ALPACA_LAB_SECRET   the Galapagos lab's account (Dec 2): Alpaca's PAPER endpoint answers it, its LIVE
+                          endpoint refuses it, and it isn't the main account. A key that the live endpoint accepts is
+                          refused: the islands never get near real money.
 st["key_tests"] keeps names, answers (HTTP status, items) and scrubbed reasons: never a value. A failure alerts Faudel.
 """
 import datetime as dt
@@ -196,6 +199,64 @@ def tiingo():
     return _res(False, "SPY's listing details from Tiingo", status, None, why, kind="limit" if limit else "refused")
 
 
+LAB_PAPER = "https://paper-api.alpaca.markets/v2/account"
+LAB_LIVE = "https://api.alpaca.markets/v2/account"
+
+
+def alpaca_lab():
+    """The Galapagos lab (Faudel, Dec 2: "The second paper account is open at $100,000"; "Islands use paper keys only, can
+    never touch a real-money account"). Read-only account requests; the key goes in headers only."""
+    k, s = (os.environ.get("ALPACA_LAB_KEY") or "").strip(), (os.environ.get("ALPACA_LAB_SECRET") or "").strip()
+    if not k and not s:
+        return None
+    asked = "the lab's paper account (Alpaca)"
+    if not (k and s):
+        return _res(False, asked, why="only one of ALPACA_LAB_KEY and ALPACA_LAB_SECRET is set: add both", kind="refused")
+    if k == (os.environ.get("ALPACA_KEY") or "").strip():
+        return _res(False, asked, why="the lab key is the main account's key; the lab needs the second paper account's own "
+                                      "keys (refused)", kind="refused")
+    if k.upper().startswith("AK"):  # Alpaca's live keys start with AK, paper keys with PK
+        return _res(False, asked, why="this looks like a LIVE (real-money) key; the lab takes paper keys only, so the bot "
+                                      "won't use it (refused)", kind="refused", live=True)
+    h = {"APCA-API-KEY-ID": k, "APCA-API-SECRET-KEY": s, "User-Agent": UA_PLAIN, "Accept": "application/json"}
+    live, _ = _get(LAB_LIVE, h)
+    if live == 200:
+        return _res(False, asked, 200, why="Alpaca's LIVE endpoint accepted this key, so it can reach real money; the lab "
+                                           "takes paper keys only and the bot won't use it (refused)", kind="refused", live=True)
+    status, body = _get(LAB_PAPER, h)
+    try:
+        d = json.loads(body)
+    except Exception:
+        d = None
+    if status == 200 and isinstance(d, dict) and d.get("status"):
+        main_id = ""
+        mk, ms = (os.environ.get("ALPACA_KEY") or "").strip(), (os.environ.get("ALPACA_SECRET") or "").strip()
+        if mk and ms:
+            s2, b2 = _get(LAB_PAPER, {"APCA-API-KEY-ID": mk, "APCA-API-SECRET-KEY": ms, "User-Agent": UA_PLAIN})
+            try:
+                main_id = json.loads(b2).get("id") if s2 == 200 else ""
+            except Exception:
+                main_id = ""
+        if main_id and main_id == d.get("id"):
+            return _res(False, asked, 200, why="these keys open the MAIN paper account; the lab needs the second one "
+                                               "(refused)", kind="refused")
+        try:
+            eq = round(float(d.get("equity") or 0))
+        except (TypeError, ValueError):
+            eq = None
+        return _res(True, asked, 200, None, "", equity=eq, live_refused=live in (401, 403),
+                    live_check="refused by the live endpoint" if live in (401, 403) else f"live endpoint answered {live}")
+    why = ("Alpaca's paper endpoint refused the lab key (a typo, or the secret doesn't match)" if status in (401, 403) else
+           f"Alpaca's paper endpoint answered {status}")
+    return _res(False, asked, status, None, why, kind="refused" if status in (401, 403) else "")
+
+
+def lab_ok(st):
+    """True only when the last key test passed for the lab: the islands' broker checks this before any order."""
+    r = ((st.get("key_tests") or {}).get("results") or {}).get("ALPACA_LAB_KEY") or {}
+    return bool(r.get("ok")) and not r.get("live")
+
+
 def eia(st):
     if not os.environ.get("EIA_API_KEY"):
         return None
@@ -209,7 +270,7 @@ def eia(st):
 def run_all(st):
     out = {}
     for name, fn in (("SEC_CONTACT_EMAIL", sec), ("YOUTUBE_API_KEY", youtube), ("COURTLISTENER_TOKEN", courtlistener),
-                     ("TIINGO_API_KEY", tiingo)):
+                     ("TIINGO_API_KEY", tiingo), ("ALPACA_LAB_KEY", alpaca_lab)):
         try:
             r = fn()
         except Exception as e:
@@ -231,7 +292,7 @@ def run_all(st):
 def _label(name):
     return {"SEC_CONTACT_EMAIL": "SEC contact email", "YOUTUBE_API_KEY": "YouTube", "COURTLISTENER_TOKEN": "CourtListener",
             "ERCOT_USERNAME": "ERCOT login", "ERCOT_SUBSCRIPTION_KEY": "ERCOT data", "EIA_API_KEY": "EIA",
-            "TIINGO_API_KEY": "Tiingo"}.get(name, name)
+            "TIINGO_API_KEY": "Tiingo", "ALPACA_LAB_KEY": "Lab paper account (Galapagos)"}.get(name, name)
 
 
 def _line(name, r):
@@ -240,7 +301,8 @@ def _line(name, r):
         return f"{label} didn't answer ({r['why'][:90]}); the key wasn't refused, retrying hourly"
     if r["ok"]:
         extra = {"SEC_CONTACT_EMAIL": " (in the SEC's requests only)", "COURTLISTENER_TOKEN": f" ({r.get('items')} dockets found)",
-                 "ERCOT_SUBSCRIPTION_KEY": f" ({r.get('items')} load rows)"}.get(name, "")
+                 "ERCOT_SUBSCRIPTION_KEY": f" ({r.get('items')} load rows)",
+                 "ALPACA_LAB_KEY": f" (paper, ${r.get('equity'):,}; {r.get('live_check')})" if r.get("equity") is not None else ""}.get(name, "")
         return f"{label} works{extra}"
     return f"{label} FAILED: {r['why']}"
 
