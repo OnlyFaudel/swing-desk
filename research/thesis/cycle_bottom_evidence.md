@@ -346,3 +346,21 @@ contracting totals for 2026 (UxC/Cameco, ~Jan-Feb 2027), SPUT's discount closing
 - Dated catalysts found so far: Texas PUC vote on VST-AWS Comanche Peak 2026-12-03; JBIC/NEXI BWRX-300 financing decision
   ~2026-12-07; TVA board quorum lost 2027-01-03; Kazatomprom 2027 guidance ~early Feb 2027; FERC ruling on PJM ER27-531 by
   2027-03-16; Crane NRC decision 2027; Russian LEU waivers end by 2028-01-01.
+
+## Late addition (Hunter, 2026-12-02, from req-claims-log run 3)
+
+- **Kazakhstan plans a state strategic uranium reserve by end-2027** (target at least 150,000 t by 2050). First dated public
+  report: Kazakhstan Today, Nov 3 2026 10:31 Almaty (Deputy PM Zhumangarin at a government meeting); Tokayev backed it in
+  late October (Mining.com.au Nov 25, no exact date); Atomic Energy Agency chair Satkaliyev (Nov 2, and Kursiv Nov 16): some
+  deposits "will be mothballed and reserved for future generations". The reserve may mix deposits left in the ground,
+  natural-uranium stocks and finished fuel; the split and financing are not set. For the thesis: only the stock and fuel
+  parts take mined pounds off the market (Benchmark: deposits set aside cost the market "nothing today"), so it is a
+  supply-side plus of unknown size, not a measured one. Watch Kazatomprom's 2027 guidance (~early Feb 2027) for any pounds
+  routed to the reserve. Sources: https://www.kt.kz/eng/government/kazakhstan_to_create_strategic_uranium_reserve_for_its_1378003564.html ,
+  https://timesca.com/kazakhstan-uranium-reserve-planned-2027/ , https://mining.com.au/kazakhstans-uranium-reserve-plan-could-deepen-looming-supply-deficit/ ,
+  https://kz.kursiv.media/en/2026-11-16/engk-yeri-kazakhstan-to-mothball-uranium-deposits-for-future-nuclear-plants/
+- **Term contracting, 2026 year to date (secondary, TD Cowen on UxC data, Unbiased Headlines Oct 1 2026):** just over 38M lb
+  by late August (about -15% y/y), 42.2M lb by Sep 15 (about -3% vs 2025's pace), "tracking at the bottom of the past five
+  years". Cameco (Q3 call Oct 30): utilities still "continuing to purchase below replacement requirements". Supports the
+  "contracting is behind, the gap is the catalyst" leg; the Nov-Dec months (historically 26-30M lb in a month) decide 2026.
+  https://unbiasedheadlines.com/article/uranium-hits-all-time-high-of-96-a-pound-while-cameco-and-nuclear-stocks-keep-falling
