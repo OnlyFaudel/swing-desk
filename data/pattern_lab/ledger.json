@@ -1,5 +1,5 @@
 {
-"trials": 6,
+"trials": 10,
 "tests": [
 {
 "date": "2026-11-30",
@@ -303,6 +303,215 @@
 },
 "hurdle_t": 2.0,
 "verdict": "weak"
+}
+},
+{
+"date": "2026-12-02",
+"key": "related|10|beats|dist_20d<=-3.0&vix>=18.0&vix_chg_1d<=-8.0",
+"pattern": {
+"name": "VIX relief, related names, 10 sessions: VIX -8%+ from 18+, stock 3%+ below its 2",
+"conditions": [
+{
+"f": "vix_chg_1d",
+"op": "<=",
+"v": -8.0
+},
+{
+"f": "vix",
+"op": ">=",
+"v": 18.0
+},
+{
+"f": "dist_20d",
+"op": "<=",
+"v": -3.0
+}
+],
+"horizon": 10,
+"universe": "related",
+"claim": "beats",
+"why": "Out-of-sample check, not a fresh idea: on official 2016-26 data the related list beat SPY by +1.4% over 10 sessions after VIX relief days (beta-adjusted +1.2%, t 2.6, both halves; +1.1% more than ordinary nervous-market dips, t 2.1) while the nuclear 10 and the whole market showed nothing beyond bet",
+"by": "night_shift"
+},
+"result": {
+"trades": 2694,
+"all": {
+"days": 205,
+"avg": 0.84,
+"t": 2.42,
+"won": 56
+},
+"eras": {
+"2008-18": {
+"days": 102,
+"avg": 0.4,
+"t": 0.84
+},
+"2019-26": {
+"days": 91,
+"avg": 1.46,
+"t": 2.74
+}
+},
+"hurdle_t": 2.0,
+"verdict": "weak"
+},
+"queue_id": "ns-20261202-1"
+},
+{
+"date": "2026-12-02",
+"key": "related|5|beats|gap<=-2.0&intraday>=4.0&off_high_20d<=-15.0",
+"pattern": {
+"name": "Failed breakdown: new 20-day low intraday area then close back up",
+"conditions": [
+{
+"f": "off_high_20d",
+"op": "<=",
+"v": -15.0
+},
+{
+"f": "intraday",
+"op": ">=",
+"v": 4.0
+},
+{
+"f": "gap",
+"op": "<=",
+"v": -2.0
+}
+],
+"horizon": 5,
+"universe": "related",
+"claim": "beats",
+"why": "A stock gaps down, then buyers push it up 4%+ from the open. Shorts who sold the gap are trapped and must buy back, and dip buyers have shown up. Opens that sell off and then recover are a sign sellers are exhausted.",
+"by": "hunter:reversal"
+},
+"result": {
+"trades": 365,
+"all": {
+"days": 155,
+"avg": 0.64,
+"t": 0.59,
+"won": 52
+},
+"eras": {
+"2008-18": {
+"days": 69,
+"avg": 2.66,
+"t": 2.2
+},
+"2019-26": {
+"days": 83,
+"avg": -1.08,
+"t": -0.61
+}
+},
+"hurdle_t": 2.15,
+"verdict": "flipped"
+}
+},
+{
+"date": "2026-12-02",
+"key": "nuclear|5|beats|ret_1d<=-5.0&rsi14<=30.0&vol_ratio>=2.5",
+"pattern": {
+"name": "Capitulation volume: heavy-volume drop with RSI washed out",
+"conditions": [
+{
+"f": "vol_ratio",
+"op": ">=",
+"v": 2.5
+},
+{
+"f": "rsi14",
+"op": "<=",
+"v": 30.0
+},
+{
+"f": "ret_1d",
+"op": "<=",
+"v": -5.0
+}
+],
+"horizon": 5,
+"universe": "nuclear",
+"claim": "beats",
+"why": "Volume 2.5x normal on a big drop with RSI at 30 or below usually means forced sellers (margin calls, fund redemptions) have dumped their shares. Once they finish, the price tends to bounce. It's a different trigger from the desk's panic-day rule, which needs the S&P down 2%+.",
+"by": "hunter:reversal"
+},
+"result": {
+"trades": 29,
+"all": {
+"days": 27,
+"avg": -0.39,
+"t": -0.18,
+"won": 44
+},
+"eras": {
+"2008-18": {
+"days": 14,
+"avg": -0.59,
+"t": -0.16
+},
+"2019-26": {
+"days": 9,
+"avg": 0.07,
+"t": 0.03
+}
+},
+"hurdle_t": 2.15,
+"verdict": "too rare"
+}
+},
+{
+"date": "2026-12-02",
+"key": "nuclear|10|lags|dist_20d>=8.0&off_high_252d<=-40.0&ret_5d>=12.0",
+"pattern": {
+"name": "Bounce fade: stock far above 20-day average after sharp 5-day jump in a stock th",
+"conditions": [
+{
+"f": "ret_5d",
+"op": ">=",
+"v": 12.0
+},
+{
+"f": "off_high_252d",
+"op": "<=",
+"v": -40.0
+},
+{
+"f": "dist_20d",
+"op": ">=",
+"v": 8.0
+}
+],
+"horizon": 10,
+"universe": "nuclear",
+"claim": "lags",
+"why": "A sharp rally in a stock still 40%+ below its yearly high is often short covering. Once the forced buying ends, the price tends to give back part of the gain. This matches the desk fact that retail-buzz spikes reverse. It fits today, with the basket up 12.9% but the uranium ETFs still down about 30%",
+"by": "hunter:reversal"
+},
+"result": {
+"trades": 43,
+"all": {
+"days": 40,
+"avg": -0.74,
+"t": -0.3,
+"won": 55
+},
+"eras": {
+"2008-18": {
+"days": 21,
+"avg": -2.01,
+"t": -0.54
+},
+"2019-26": {
+"days": 17,
+"avg": 1.1,
+"t": 0.32
+}
+},
+"hurdle_t": 2.15,
+"verdict": "flipped"
 }
 }
 ]
