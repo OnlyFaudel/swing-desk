@@ -316,3 +316,20 @@ Rotation: 1 insiders/holders -> 2 government/regulators -> 3 people -> 4 idea la
 - Next run: thread 3 (people). Also record (a) the Dec 2 reaction to the House pass (fuel/reactor and power baskets vs SPY) and the
   signing date; (b) the Dec 3 Texas PUC Comanche Peak result (VST); (c) any CR text/vote before Dec 11. Still waiting on VM:
   round78/83/84/99 JSON.
+
+## 2026-12-02 ~05:00 UTC, thread 3 (people: investor days, LEU Dec 7)
+- Owner questions: none open (20 research_queue items, none "from": "owner").
+- People news: Centrus (LEU) Investor Day Mon Dec 7, 9:00 ET at Piketon (Vexler, Tinelli, Brouillette fireside; announced Nov 24, no
+  targets promised). BofA cut SMR $12 -> $4 Dec 1 (stock still +4%). UUUU gadolinium/terbium milestones Dec 1. Kazatomprom's Q3
+  accounts came out Nov 27 without the auditor's report (investigations). DOE picks 3 of 5 nuclear-campus states by Dec 31 (UT, TN,
+  OK, LA, ID). Nothing new from hyperscaler energy people. Facts 62 (calendar) and 60 (Kazatomprom) updated.
+- Built the missing data: research/investor_days.json, 65 dated company investor/analyst days 2016-26 (nuclear core + power/grid).
+  Test research/round118_investor_days.py (official daily, vs SPY/XLU, 0.2% cost, clustered by day, placebo): week BEFORE -1.5%
+  (t -2.8) but only 2021-26 is significant (placebo p 0.006; 2016-20 -0.7%, t -0.9); event day +1.0% (t 1.5), after nothing;
+  SMR 2023 / NNE 2025 popped then lost 30-41% in 20 sessions. REJECTED fact added; 30 variants (family investor_days).
+  LEU now +6% vs SPY since its Nov 24 announcement. Simulator not run (nothing passed).
+- Not done (pre-market): Dec 2 reaction to the House permitting pass; Dec 3 Texas PUC Comanche Peak vote.
+- Next run: thread 4 (idea lab) or record first: Dec 2 basket reaction to the permitting bill + signing date, Dec 3 PUC result,
+  LEU Dec 7 investor-day move (out-of-sample check for round118). Idea candidate: "pre-event sag" across ALL scheduled company
+  events we have dates for (investor days + KAP updates + earnings) as one pooled test. DATA REQUEST for the VM: EDGAR 8-K
+  Item 7.01 filings whose exhibit says "investor day"/"analyst day" for the 670-stock universe (more events for round118).
