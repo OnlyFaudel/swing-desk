@@ -236,6 +236,26 @@ def lines_improvements(now):
     return out
 
 
+def _world_lines():
+    try:
+        import worldbrief
+        return worldbrief.lines(json.load(open(worldbrief.OUT)))
+    except FileNotFoundError:
+        return ["The first world brief lands this weekend; its expectations get graded as they come due."]
+    except Exception as e:
+        return [f"World brief grades unreadable ({type(e).__name__})."]
+
+
+def _econ_lines():
+    try:
+        import econ
+        return econ.lines(json.load(open(econ.OUT)))
+    except FileNotFoundError:
+        return ["The econometrics run Saturdays at 6 AM; the first results land here next week."]
+    except Exception as e:
+        return [f"Econometrics unreadable ({type(e).__name__})."]
+
+
 def _twin_lines(st):
     try:
         import twin
@@ -261,6 +281,8 @@ def saturday(st, cfg, now, post=None, notify=None, docs=None):
         {"title": "Day-trader concepts as tested rules", "paragraphs": lines_concepts()},
         {"title": "Getting better: what the team changed, week by week", "paragraphs": lines_improvements(now)},
         {"title": "The aggressive twin vs our careful book", "paragraphs": _twin_lines(st)},
+        {"title": "What moved our stocks, and what leads what", "paragraphs": _econ_lines()},
+        {"title": "The world brief: did the team's common sense hold up?", "paragraphs": _world_lines()},
         {"title": "How each agent developed", "paragraphs": ["Agent notebooks, weekly grades and version history start the week of "
                                                              "Dec 7; the first development report is Saturday, Dec 12."]},
     ]
