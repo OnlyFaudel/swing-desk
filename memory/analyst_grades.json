@@ -6338,7 +6338,7 @@
 "base_day": "2026-09-01",
 "d0_vs_group": 1.06,
 "before_20d_vs_group": 6.36,
-"vs_group_3m": -21.67,
+"vs_group_3m": -21.49,
 "final": false,
 "ticker": "UUUU",
 "date": "2026-09-01",
@@ -7890,8 +7890,24 @@
 "analyst": null,
 "source": "benzinga",
 "after_a_run": true
+},
+"CEG|2026-12-02|NUCLEAR": {
+"base_day": "2026-12-02",
+"d0_vs_group": 1.25,
+"before_20d_vs_group": -7.05,
+"final": false,
+"ticker": "CEG",
+"date": "2026-12-02",
+"firm": "NUCLEAR",
+"kind": "rating change",
+"dir": 1,
+"group": "its sub-group (VST, TLN)",
+"what": "up ->",
+"analyst": null,
+"source": "news headline (Google News: Constellation Energy nuclea)",
+"after_a_run": false
 }
 },
-"built": "2026-12-01 16:13",
+"built": "2026-12-02 16:12",
 "method": "Grading, the same idea as our own agents: an analyst's rating or price-target change is a call on the stock against\nits group. It is right when the stock then beats its group (or lags it, for a bearish call) over 3 months, and over 6\nmonths. Measured from the close of the action day: the first-day jump is not credited, since nobody could trade it.\n\"After a run\" = the stock had already moved 10+ points the same way vs its group in the 20 days before (chasing).\nNeutral starts (Hold, Equal-Weight) and unchanged targets are logged but not graded. A grade is final once its 6 months\nare up, and is never recomputed (so grades from Yahoo's long history survive the move to Alpaca's, which starts in 2016)."
 }

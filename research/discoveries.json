@@ -1,8 +1,8 @@
 {
- "run_at": "2026-12-01 16:10",
- "events": 53035,
- "tests_tonight": 397,
- "tests_ever": 446,
+ "run_at": "2026-12-02 16:10",
+ "events": 53263,
+ "tests_tonight": 410,
+ "tests_ever": 459,
  "keys_seen": [
   "analyst_downgrade (all our stocks)|x20",
   "analyst_downgrade (all our stocks)|x5",
@@ -63,6 +63,18 @@
   "hunted_sprott_buying cheered (first day +3% or more) (all our stocks)|x5",
   "hunted_stake_disclosed (all our stocks)|x20",
   "hunted_stake_disclosed (all our stocks)|x5",
+  "hunted_uranium_price (all our stocks)|x20",
+  "hunted_uranium_price (all our stocks)|x5",
+  "hunted_uranium_price (fuel and tech)|x20",
+  "hunted_uranium_price (fuel and tech)|x5",
+  "hunted_uranium_price (miners)|x20",
+  "hunted_uranium_price (miners)|x5",
+  "hunted_uranium_price (power)|x20",
+  "hunted_uranium_price (power)|x5",
+  "hunted_uranium_price cheered (first day +3% or more) (all our stocks)|x20",
+  "hunted_uranium_price cheered (first day +3% or more) (all our stocks)|x5",
+  "hunted_uranium_price punished (first day -3% or worse) (all our stocks)|x20",
+  "hunted_uranium_price punished (first day -3% or worse) (all our stocks)|x5",
   "hunted_yellow_cake (all our stocks)|x20",
   "hunted_yellow_cake (all our stocks)|x5",
   "hunted_yellow_cake (miners)|x20",
@@ -237,6 +249,7 @@
   "news_disruption punished (first day -3% or worse) (all our stocks)|x5",
   "news_financing (all our stocks)|x20",
   "news_financing (all our stocks)|x5",
+  "news_financing (miners)|x20",
   "news_financing (miners)|x5",
   "news_financing (power)|x20",
   "news_financing (power)|x5",
@@ -461,7 +474,7 @@
    "up_share": 0.55,
    "older_avg": 1.27,
    "newer_avg": 0.99,
-   "p": 1.5626440719063443e-08,
+   "p": 1.5639691237379816e-08,
    "first": "2007-01-04",
    "last": "2026-11-16",
    "survives": true
@@ -475,7 +488,7 @@
    "up_share": 0.55,
    "older_avg": 1.21,
    "newer_avg": 0.99,
-   "p": 5.905880731494352e-08,
+   "p": 5.909067686294295e-08,
    "first": "2007-01-04",
    "last": "2026-11-20",
    "survives": true
@@ -489,7 +502,7 @@
    "up_share": 0.35,
    "older_avg": -1.63,
    "newer_avg": -0.99,
-   "p": 1.934640808621139e-05,
+   "p": 1.93497554033404e-05,
    "first": "2007-02-15",
    "last": "2026-03-02",
    "survives": true
@@ -527,11 +540,11 @@
    "event": "price_new_52w_high (all our stocks)",
    "metric": "x5",
    "n": 704,
-   "avg_pct": -0.85,
+   "avg_pct": -0.86,
    "up_share": 0.42,
-   "older_avg": -1.11,
+   "older_avg": -1.12,
    "newer_avg": -0.59,
-   "p": 0.00025182336584468303,
+   "p": 0.00023712169661043575,
    "first": "2007-02-07",
    "last": "2026-04-13",
    "survives": true
@@ -573,7 +586,7 @@
    "up_share": 0.55,
    "older_avg": 1.91,
    "newer_avg": 1.34,
-   "p": 0.0011404660828747853,
+   "p": 0.0011408762522050243,
    "first": "2008-01-17",
    "last": "2026-11-16",
    "survives": true
@@ -591,20 +604,23 @@
    "first": "2006-01-04",
    "last": "2026-09-17",
    "survives": true
-  },
+  }
+ ],
+ "method": "same-week events count once; single stocks vs the basket, sector news vs the basket's normal trend; older and newer half must agree; Benjamini-Hochberg 10% across the night's tests",
+ "closest_misses": [
   {
    "key": "news_restart (miners)|x5",
    "event": "news_restart (miners)",
    "metric": "x5",
-   "n": 86,
-   "avg_pct": -1.45,
-   "up_share": 0.37,
+   "n": 87,
+   "avg_pct": -1.37,
+   "up_share": 0.38,
    "older_avg": -1.43,
-   "newer_avg": -1.46,
-   "p": 0.0016132492018784577,
+   "newer_avg": -1.31,
+   "p": 0.0027560844216174447,
    "first": "2011-07-30",
-   "last": "2026-11-17",
-   "survives": true
+   "last": "2026-11-24",
+   "survives": false
   },
   {
    "key": "company_update (miners)|x20",
@@ -618,11 +634,8 @@
    "p": 0.0029968954742422135,
    "first": "2006-01-04",
    "last": "2026-10-30",
-   "survives": true
-  }
- ],
- "method": "same-week events count once; single stocks vs the basket, sector news vs the basket's normal trend; older and newer half must agree; Benjamini-Hochberg 10% across the night's tests",
- "closest_misses": [
+   "survives": false
+  },
   {
    "key": "company_update (all our stocks)|x20",
    "event": "company_update (all our stocks)",
@@ -646,7 +659,7 @@
    "up_share": 0.43,
    "older_avg": -0.37,
    "newer_avg": -2.28,
-   "p": 0.005480356659485167,
+   "p": 0.005479773638643931,
    "first": "2017-10-05",
    "last": "2025-10-14",
    "survives": false
@@ -660,7 +673,7 @@
    "up_share": 0.58,
    "older_avg": 1.91,
    "newer_avg": 1.33,
-   "p": 0.006564041141902774,
+   "p": 0.006565157252526116,
    "first": "2007-10-04",
    "last": "2026-11-20",
    "survives": false
@@ -688,7 +701,7 @@
    "up_share": 0.49,
    "older_avg": 1.91,
    "newer_avg": 1.02,
-   "p": 0.007029656659654207,
+   "p": 0.006936850096927074,
    "first": "2007-01-04",
    "last": "2026-11-02",
    "survives": false
@@ -778,20 +791,6 @@
    "survives": false
   },
   {
-   "key": "news_contract (miners)|x20",
-   "event": "news_contract (miners)",
-   "metric": "x20",
-   "n": 101,
-   "avg_pct": -1.82,
-   "up_share": 0.38,
-   "older_avg": -0.83,
-   "newer_avg": -2.8,
-   "p": 0.019845458613693856,
-   "first": "2010-08-05",
-   "last": "2026-11-02",
-   "survives": false
-  },
-  {
    "key": "price_3_down_days (power)|x5",
    "event": "price_3_down_days (power)",
    "metric": "x5",
@@ -806,31 +805,17 @@
    "survives": false
   },
   {
-   "key": "price_3_down_days (miners)|x20",
-   "event": "price_3_down_days (miners)",
+   "key": "news_contract (miners)|x20",
+   "event": "news_contract (miners)",
    "metric": "x20",
-   "n": 1058,
-   "avg_pct": 0.92,
-   "up_share": 0.49,
-   "older_avg": 0.82,
-   "newer_avg": 1.02,
-   "p": 0.021068899127656082,
-   "first": "2007-01-04",
+   "n": 101,
+   "avg_pct": -1.81,
+   "up_share": 0.38,
+   "older_avg": -0.83,
+   "newer_avg": -2.77,
+   "p": 0.02055900347977664,
+   "first": "2010-08-05",
    "last": "2026-11-02",
-   "survives": false
-  },
-  {
-   "key": "price_3_down_days (power)|x20",
-   "event": "price_3_down_days (power)",
-   "metric": "x20",
-   "n": 106,
-   "avg_pct": 3.0,
-   "up_share": 0.66,
-   "older_avg": 2.33,
-   "newer_avg": 3.68,
-   "p": 0.024535734134898884,
-   "first": "2017-02-23",
-   "last": "2026-10-26",
    "survives": false
   }
  ]
