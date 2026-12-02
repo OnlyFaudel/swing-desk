@@ -349,3 +349,22 @@ Rotation: 1 insiders/holders -> 2 government/regulators -> 3 people -> 4 idea la
 - Next run: thread 5 (data scout) or record first: Dec 2 reaction to the House permitting pass + signing date, Dec 3 Texas PUC
   Comanche Peak vote (VST), LEU Dec 7 investor day (out-of-sample for round118). DATA REQUEST for the VM: daily ETF shares
   outstanding for URA/NLR/URNM/NUKZ (issuer holdings/NAV files) would give a real flow series instead of the volume proxy.
+
+## 2026-12-02 ~13:30 UTC, thread 5 (data scout: real ETF flow data for URA/NLR/URNM/URNJ/NUKZ)
+- Owner questions: none open (15 research_queue items, none "from": "owner").
+- Asked last run: daily ETF shares outstanding for a real flow series. Finding: no free official daily flow HISTORY exists. SEC Form
+  N-PORT Data Sets (quarterly zips 2019Q4-2026Q3) carry each fund's MONTHLY sales/reinvestments/redemptions (Item B.6) and net
+  assets, but only quarter-end reports are public, up to 60 days after the quarter -> 2-4 months stale; the more-frequent N-PORT
+  rule is delayed to Nov 17 2027 / May 18 2028 (SEC 2025-64). Issuer pages show today's shares outstanding only (URNM Dec 1:
+  41,115,000 sh, $1.569B, -0.21% premium; URNJ 17,810,000 sh, $273.2M). Global X / VanEck pages unreadable from the cloud.
+- Wrote research/round127_etf_flows_nport.py (VM download + reduce + test: real flows vs round 122's volume proxy, flows vs
+  returns, quarter flow -> ETF-held basket 20/60d from the public date). Selftest passes; not run on real data (sec.gov 403 here).
+  Era 1 is ~5 quarters, so it cannot pass the two-era bar: context only. Ops fact added. 0 variants on real data.
+- DATA REQUESTS: (a) VM: `SCR=/tmp/r127 python3 research/round127_etf_flows_nport.py download && python3
+  research/round127_etf_flows_nport.py test`, commit research/round127_etf_flows.csv + .json (~10 GB streamed, each zip deleted
+  after reduction); (b) Engineer, after the close (rehearse + pushcheck): extend sput.py's pattern to a daily snapshot of shares
+  outstanding/NAV/premium for URA, NLR, URNM, URNJ, NUKZ from the issuer fund pages (memory/intel/etf_flows.json) so a daily
+  flow history starts now; (c) still pending: round78/83/84/99 runs.
+- Not recorded (run was pre-market): Dec 2 reaction to the House permitting pass; Dec 3 Texas PUC Comanche Peak vote.
+- Next run: thread 1 (insiders/holders) or record first: Dec 2 permitting-bill reaction + signing date, Dec 3 PUC result (VST),
+  LEU Dec 7 investor day (out-of-sample for round118).

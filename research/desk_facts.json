@@ -2968,6 +2968,37 @@
     "engineer"
    ],
    "expires": "2027-06-30"
+  },
+  {
+   "topic": "Real fund flows (creations/redemptions) for the nuclear/uranium ETFs URA, NLR, URNM, URNJ, NUKZ: where official data exists and how fresh it is (Creator data scout, round 127, 2026-12-02)",
+   "answer": "Why it matters: Global X (URA) and VanEck (NLR) each own 5-7% of OKLO, SMR, LTBR, NNE and LEU (13G), so ETF creations/redemptions are forced buying/selling in those names; round 122 had to use ETF volume as a stand-in and was rejected. Sources found: (1) SEC Form N-PORT Data Sets (official, free, quarterly zips 2019Q4-2026Q3, 230-450 MB each, sec.gov/data-research/sec-markets-data/form-n-port-data-sets; readme sec.gov/files/nport_readme.pdf). Table FUND_REPORTED_INFO carries each fund's MONTHLY flows (Item B.6: SALES_FLOW_MON1-3, REINVESTMENT_FLOW_MON1-3, REDEMPTION_FLOW_MON1-3) and NET_ASSETS; SUBMISSION has REPORT_DATE and FILING_DATE; join on ACCESSION_NUMBER. Only the quarter-end reports are public, up to 60 days after the quarter ends, so a month's flow is 2-4 months old when we can see it. The SEC's 2024 amendments (more frequent public N-PORT data) were pushed to Nov 17 2027 (larger fund groups) / May 18 2028 (smaller) by release 2025-64 (Apr 16 2025), so nothing fresher before then. Monthly history since Oct 2019 = about 85 months per fund. (2) Issuer fund pages show TODAY's shares outstanding, NAV and premium only, no history download: Sprott URNM Dec 1 2026: 41,115,000 shares, net assets $1.569B, NAV $38.17, premium -0.21%; URNJ: 17,810,000 shares, $273.2M, NAV $15.34, -0.13% (sprottetfs.com fund pages; quarterly full-holdings PDFs back to Mar 2024). Global X (URA) and VanEck (NLR) pages could not be read from the cloud Creator (refused/server error); the VM should check them. A day-by-day flow history therefore only exists if the bot starts saving the daily shares-outstanding number itself (change in shares x NAV = that day's flow). (3) No free official daily flow history found (DTCC/ETF data vendors are paid). Built research/round127_etf_flows_nport.py (download on the VM, reduce each zip to our funds' rows, test): A = do real monthly flows track round 122's heavy-volume proxy and chase returns; B = quarter's summed flow (asset-weighted) top/bottom third -> ETF-held basket vs SPY 20/60 sessions from the day it became public; C = average staleness. Selftest passes (plumbing only); not yet run on real data (sec.gov refuses the cloud Creator). Era 1 has only ~5 quarters (2019Q4-2020), so the flow data cannot pass the house two-era bar: it is context (who is leaving or joining the theme), not a timing signal.",
+   "verdict": "Official ETF flow data exists only monthly (SEC N-PORT, 2-4 months stale, from Oct 2019), so it is context, not a trade signal; a usable daily flow series needs the bot to start saving each fund's shares outstanding every day.",
+   "status": "ops",
+   "tickers": [
+    "URA",
+    "NLR",
+    "URNM",
+    "URNJ",
+    "NUKZ",
+    "OKLO",
+    "SMR",
+    "LTBR",
+    "NNE",
+    "LEU",
+    "CCJ",
+    "UEC",
+    "DNN",
+    "NXE",
+    "UUUU"
+   ],
+   "roles": [
+    "researcher",
+    "engineer",
+    "whale",
+    "scout",
+    "questioner"
+   ],
+   "expires": "2027-11-17"
   }
  ],
  "format": "Each fact: topic, answer (full evidence), verdict (one line), status (live | practice | rejected | context | event | ops), tickers, roles, optional expires (YYYY-MM-DD). factbook.py sends each agent the full answer only for the few facts relevant to what it is looking at, one line for the rest, and the rejected ideas as a do-not-propose list."
