@@ -68,7 +68,7 @@ def build(st, today, tiers, mview, weather, nxt):
             by.setdefault(r["tier_name"], []).append(r["name"])
         lines.append("Sizes: " + "; ".join(f"{k} ({', '.join(v)})" for k, v in by.items() if v) + ".")
     if nxt:
-        lines.append("Improving next: " + "; ".join(f"{w}" + (f" ({y})" if y else "") for w, y in nxt) + ".")
+        lines.append("Improving next: " + "; ".join(f"{w}" + (f": {y}" if y else "") for w, y in nxt) + ".")
     else:
         lines.append("Improving next: the Improver's first run picks from today's misses, skips, exits and sizing.")
     return "\n".join(lines)
