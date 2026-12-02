@@ -2,7 +2,8 @@
 
 Faudel, Nov 30 2026: "make tonight's timing the rule: no pushes while data jobs are running."
 
-**Run `python3 pushcheck.py` before every push.** Exit 0 means go; exit 1 prints why to wait.
+**Run `bash tests/run.sh` and `python3 pushcheck.py` before every code push.** The tests must end with `ALL PASSED`;
+pushcheck exit 0 means go, exit 1 prints why to wait. (Faudel, Dec 1: ship only when all tests pass, outside market hours.)
 
 ## Which pushes count
 
@@ -25,3 +26,9 @@ The bot lists its jobs from the operating system every loop (`jobguard.py`): eve
 except itself. When new code arrives while a job runs, the restart waits and happens at the first loop after the last
 job ends. A restart that had to wait never lands in market hours: it waits for 4:05 PM. Jobs are never killed for a
 restart. If the wait passes 3 hours, Faudel gets one alert naming the jobs.
+
+New code that breaks is rolled back by the bot itself (`bootguard.py`, Dec 1). A code version that ran 30 minutes with
+2 clean cycles is the good one. A newer version that exits at start 3 times within 30 minutes, or whose first 3 cycles
+all fail, gets every code file put back to the good version in one commit (`rollback: code back to ...`), pushed, logged
+in `memory/changelog.json`, with one alert to Faudel. Before re-pushing a change that was rolled back, find out why it
+broke: the same code pushed again is not rolled back a second time, it only alerts.

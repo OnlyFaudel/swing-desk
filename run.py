@@ -17,6 +17,8 @@ THE PREPARATION:
 import sys, json, math, os, re, time, traceback, datetime as dt
 import urllib.request
 
+import bootguard  # first: new code that keeps crashing at start, or whose first cycles all fail, is rolled back (Dec 1)
+bootguard.boot()
 import secrets_guard  # keys and private values never reach a log, the feed, the saves or the page (Nov 30)
 secrets_guard.install()
 os.environ["PYTHONPATH"] = os.pathsep.join(  # the bot's own Python jobs load sitecustomize.py, which does the same for them
@@ -29,6 +31,11 @@ import jackpot  # thesis bets with a fixed maximum loss, paper only, fed by the 
 import tiingo  # prices before 2016 for the 2011-2020 core test; VM-only storage, never the repo or the page (Dec 1)
 import misses  # the daily misses review and the page check: what we missed, and where each miss goes (Dec 1)
 import scoreboard  # the honest scoreboard (account vs just holding the S&P, where the money came from) and the Saturday report (Dec 1)
+import changelog  # every improvement tried, shipped, failed or rolled back; a short post every evening (Dec 1)
+import twin  # the aggressive twin: every trade at the rule's own size, no caps, scored against our book weekly (Dec 1)
+import preopen  # the evening post before each trading day: conditions, press or back off, what we improve next (Dec 1)
+import econ  # Saturdays: each stock's moves split by factor, what leads what, broken relationships (Dec 1)
+import worldbrief  # the weekly world brief's expectations, graded as they come due (Dec 1)
 import gate, signals, feed, shadow, options_rec, inbox, research_lab, desk_memory, collector, reactors, archive, discovery, dossier, jobs, peers, world, uprice, congress, price_events, people, notes, plant, optspec, sput, catalysts, redteam, earnings, weekly, weather, shocks, licenses, deals, radarlog, watchdog, recent, judgment, afterhours, market, news, intel, account, learning, ops, memory, patient, broker as brk, dashboard, darwin, teambook, pattern_lab, social, radar, ratekeeper, vault, ledger, bigdata, egress, hunt, failures, conditions, bench, playbook, sector_map, nonnews, datagaps, evolution, holders13f, players, mechanics
 from agents import Desk, Budget, MOCK
 
@@ -256,7 +263,18 @@ class Exec:
         log_order(self.st, o, note)
         return o
 
+    def _twin_alone(self, t, usd, price, tag, meta):
+        """Our book takes nothing (caps, the PM's stance, no free cash): the aggressive twin takes the trade alone."""
+        if usd and tag not in ("pk", "pkx", "prr"):
+            try:
+                twin.solo_buy(self.st, t, usd, price, meta, tag, market.now_et().date())
+            except Exception as e:
+                print("twin alone", type(e).__name__, str(e)[:100])
+
     def buy_market(self, t, notional, price, tag, meta, note):
+        if tag not in ("pk", "pkx", "prr") and meta is not None and "twin_usd" not in meta:  # the twin's size: the rule's own (twin.py)
+            meta = {**meta, "twin_usd": round(float(notional), 2)}
+        rule_usd_ = (meta or {}).get("twin_usd")
         if tag in ("au", "pr") and (meta or {}).get("setup") in judgment.JUDGED:  # the PM's daily stance on this strategy
             today_ = market.now_et().date()
             rule_usd = notional
@@ -267,10 +285,12 @@ class Exec:
                           + (f"${notional:.0f}" if notional >= 5 else "nothing today") + f". Why: {why or 'today stance'}. "
                           "This override gets scored against the plain rule.", [t], kind="decision")
             if notional < 5:
+                self._twin_alone(t, rule_usd_, price, tag, meta)
                 return None
         if tag not in ("pk", "prr") and not (meta or {}).get("anchor") and not (meta or {}).get("sized"):
             notional, meta = self.earned(t, notional, price, meta or {})
             if notional < 5:
+                self._twin_alone(t, rule_usd_, price, tag, meta)
                 return None
         if price and meta and tag != "pk":  # the price the rule saw, so the scoreboard can measure slippage
             meta = {**meta, "signal_px": round(float(price), 4)}
@@ -285,6 +305,7 @@ class Exec:
                 notional = have
             else:
                 feed.post("exec", f"{t}: skipped ({note}); no free cash of our own (${have:.0f}) and nothing left to sell from parking.", [t], kind="alert")
+                self._twin_alone(t, rule_usd_, price, tag, meta)
                 return None
         try:
             o = self.br.market_buy(t, notional, price, tag)
@@ -357,7 +378,12 @@ def process_fills(st, br, ex, today):
         meta = st["pending_meta"].pop(f.get("client_id"), None)
         (st.get("pending_buys") or {}).pop(f.get("client_id"), None)
         tag = account.tag_of(f.get("client_id"))
+        qty_before_ = account.lot(book, f["symbol"], twin.kind_of(tag))["qty"]
         rec = account.apply_fill(book, f, today, meta)
+        try:  # the aggressive twin makes the same trade at the rule's own size (twin.py)
+            twin.on_fill(st, f, meta, tag, qty_before_, today, account.equity(book, st.get("last_prices") or {}))
+        except Exception as e:
+            print("twin fill", type(e).__name__, str(e)[:100])
         if tag == "pl" and f["side"] == "buy":
             st["armed"].pop(f["symbol"], None)
             st["candidates"].pop(f["symbol"], None)
@@ -652,9 +678,50 @@ def licensing_tick(st, now):
     if today.weekday() >= 5 or now.time() < dt.time(17, 30) or st["flags"].get(f"lic_track:{today}"):
         return
     st["flags"][f"lic_track:{today}"] = True
-    ch = licenses.track(today)
+    license_changes(st, today, licenses.track(today))
+    st["license_view"] = licenses.summary()
+
+
+def twin_tick(st, now):
+    """The aggressive twin's evening (twin.py): resting solo buys, solo exits, parking, and both books marked, on official
+    daily bars once today's bar is out (from 6:30 PM, retried every 30 minutes up to 4 times)."""
+    today = now.date()
+    lp = st.get("last_prices") or {}
+    eq = account.equity(st["book"], lp)
+    tw = twin.init(st, eq, today)
+    if now.weekday() >= 5 or market.is_holiday(today) or now.time() < dt.time(18, 30) or st["flags"].get(f"twin:{today}"):
+        return None
+    tries = st["flags"].get(f"twin_try:{today}", 0)
+    if tries >= 4 or time.time() - st.get("twin_try_at", 0) < 1800:
+        return None
+    st["flags"][f"twin_try:{today}"], st["twin_try_at"] = tries + 1, time.time()
+    pt = park_ticker(st)
+    parked = any((l.get("park") or {}).get("qty", 0) > 1e-6 for l in st["book"]["lots"].values())
+    names = sorted({s_["t"] for s_ in tw["solo"].values() if s_.get("status") in ("pending", "open")} | {L["t"] for L in tw["lots"].values()} | {pt, "SPY"})
+    closes, bars = misses.fetch_closes(names, 20)
+    if not bars.get("SPY") or str(bars["SPY"].get("day", ""))[:10] != str(today):
+        return None  # today's official bar isn't out yet
+    pr = None
+    if pt in closes and closes[pt].dropna().size >= 2:
+        c_ = closes[pt].dropna()
+        pr = float(c_.iloc[-1] / c_.iloc[-2] - 1) if str(c_.index[-1].date()) == str(today) else None
+    out = twin.evening(st, today, bars, eq, parked, pr)
+    st["flags"][f"twin:{today}"] = True
+    st["twin_view"] = twin.score(tw)
+    for c in (out or {}).get("closed") or []:
+        feed.post("twin", f"Twin closed {c['t']} ({c.get('setup') or 'trade'}, taken alone: our book had no room): {c['ret']:+.1f}%, "
+                  f"${c['pnl']:+.2f} ({c['how']}).", [c["t"]], kind="note")
+    return out
+
+
+def license_changes(st, today, ch):
+    """Post licensing-calendar changes (from the official pages, or a licence the news confirmed issued): a moved date or a
+    done milestone is an alert and a phone buzz; other changes on those pages go to the page quietly."""
     held = {t for t, l in st["book"]["lots"].items() if any((x or {}).get("qty", 0) > 1e-6 for x in l.values())}
-    jt = {t["position"]["ticker"] for t in jackpot.load()["theses"] if t.get("status") == "open"}
+    try:
+        jt = {t["position"]["ticker"] for t in jackpot.load()["theses"] if t.get("status") == "open"}
+    except Exception:
+        jt = set()
     quiet = 0
     for c in ch:
         txt = licenses.change_text(c)
@@ -673,7 +740,6 @@ def licensing_tick(st, now):
         elif quiet < 5:
             quiet += 1
             feed.post("engineer", txt, tk, kind="news")
-    st["license_view"] = licenses.summary()
 
 
 def dd_mult(st):
@@ -743,10 +809,17 @@ def arm(st, ex, prices, today, brk_state):
         dollars = min(slot_usd * sm * dd_mult(st), eq * CFG["max_position_pct"] / 100, cash)
         dollars, sz = sizing.allow(st, "patient_level", t, dollars, eq, prices, today, CFG)  # earned sizing (Dec 1)
         if dollars < CFG["min_trade_usd"]:
+            try:  # capped to nothing: the aggressive twin rests the buy alone at the rule's own size (twin.py)
+                twin.solo_buy(st, t, slot_usd * sm, None, {"setup": "patient_level", "stop": c["stop"], "target": c["target"],
+                              "max_days": c["max_days"], "valid_until": c.get("valid_until")}, "pl", today, limit=c["entry"],
+                              key=f"{t}|pl|{c.get('created')}|{c['entry']}")
+            except Exception as e:
+                print("twin alone", type(e).__name__, str(e)[:100])
             continue
         qty = dollars / c["entry"]
         o = ex.buy_limit(t, qty, c["entry"], "pl",
-                         {"setup": "patient_level", "sized": True, "sizing": sz, "stop": c["stop"], "target": c["target"], "zone": c["zone"],
+                         {"setup": "patient_level", "sized": True, "sizing": sz, "twin_usd": round(slot_usd * sm, 2),
+                          "stop": c["stop"], "target": c["target"], "zone": c["zone"],
                           "max_days": c["max_days"], "by": "agents" if DESK["d"].available else "rules",
                           "why": f"support ${c['zone']} (R:R {c['reward_risk']}). {c.get('reason', '')}"[:200]},
                          f"Patient Levels buy above ${c['zone']}")
@@ -4129,6 +4202,16 @@ def event_watch(st, items, today):
     Same story from a second outlet is skipped; routine NRC paperwork goes to the page quietly, no phone buzz."""
     import hashlib
     sent = st.setdefault("event_watch", [])
+    done = []
+    for it in items:  # 'licence issued' headlines: every outlet counts here, before the same-story filter below drops them
+        try:
+            done += licenses.news_done(it.get("title"), f"{it.get('title', '')} {it.get('summary', '')}", it.get("link") or it.get("url"),
+                                       today, it.get("ts"))
+        except Exception as e:
+            print("licence news done", e)
+    if done:
+        license_changes(st, today, done)
+        st["license_view"] = licenses.summary()
     n_today = sum(1 for e in sent if e.get("date") == str(today))
     for it in items:
         if n_today >= 4:
@@ -5730,6 +5813,10 @@ def main():
             notify("Swing Desk online", f"Always-on mode started ({br.name}). Hawk mode: live prices, news every minute.", tags="green_heart")
         st["online_at"] = time.time()
         st.pop("restart_pending", None)  # this start already runs the newest code (systemd pulls before starting)
+        try:  # a new code version is a 'shipped' line in the change log, naming the commits (changelog.py)
+            changelog.note_version(st, bootguard.RUN.get("fp"), bootguard.RUN.get("commit"))
+        except Exception as e:
+            print("changelog version", type(e).__name__, str(e)[:120])
         last_cycle = 0
         alive = {"t": time.time()}
 
@@ -5790,11 +5877,32 @@ def main():
                             lambda key, title, body: notify_once(st, key, title, body))
             except Exception as e:
                 print("misses", type(e).__name__, secrets_guard.scrub(str(e))[:160])
+            try:  # the world brief's expectations: price claims graded by code as they come due (worldbrief.py, Dec 1)
+                worldbrief.tick(st, now)
+            except Exception as e:
+                print("world grades", type(e).__name__, secrets_guard.scrub(str(e))[:120])
+            try:  # Saturdays 6 AM, before the report: factor split, leads and breaks on official prices (econ.py, Dec 1)
+                econ.tick(st, now, lambda txt: feed.post("researcher", txt, [], kind="learn", title="What moved our stocks"))
+            except Exception as e:
+                print("econ", type(e).__name__, secrets_guard.scrub(str(e))[:160])
             try:  # the Saturday report: the honest scoreboard first, computed by code (scoreboard.py, Dec 1)
                 scoreboard.saturday(st, CFG, now, lambda txt, tk: feed.post("auditor", txt, tk, kind="learn", title="Saturday report"),
                                     lambda title, body: notify(title, body, tags="bar_chart", who="auditor"))
             except Exception as e:
                 print("saturday report", type(e).__name__, secrets_guard.scrub(str(e))[:160])
+            try:  # the aggressive twin: same trades at the rules' own sizes, no caps; marked every evening (twin.py, Dec 1)
+                twin_tick(st, now)
+            except Exception as e:
+                print("twin tick", type(e).__name__, secrets_guard.scrub(str(e))[:120])
+            try:  # before the open: conditions, which setups press or back off, sizes, what the team improves next (preopen.py)
+                preopen.tick(st, now, CFG, lambda txt: feed.post("conditions", txt, [], kind="learn", title="Before the open"),
+                             market.is_holiday)
+            except Exception as e:
+                print("pre-open post", type(e).__name__, secrets_guard.scrub(str(e))[:120])
+            try:  # the change log: what was tried, passed, shipped, failed or rolled back since yesterday, posted at 9 PM (changelog.py)
+                changelog.daily(st, now, lambda txt: feed.post("improver", txt, [], kind="learn", title="Changelog"))
+            except Exception as e:
+                print("changelog", type(e).__name__, secrets_guard.scrub(str(e))[:120])
             try:  # prices before 2016 from Tiingo, kept on the VM only (personal-use terms); evenings until complete (tiingo.py, Dec 1)
                 tiingo.tick(st, now, lambda key, title, body: notify_once(st, key, title, body), CFG)
             except Exception as e:
@@ -5832,6 +5940,7 @@ def main():
                         research_run(st, desk)
                     else:
                         cycle(st, desk, br, ex)
+                    bootguard.cycle(True)
                     if not active and not archive.complete():  # nights and weekends: read old news, 4 minutes at a time
                         prog = archive.step(240)
                         st["archive_progress"] = prog
@@ -5849,6 +5958,9 @@ def main():
                                      key=f"err|{type(e).__name__}|{tb_.filename}|{tb_.lineno}|{now:%Y-%m-%d}")
                     except Exception:
                         pass
+                    if bootguard.cycle(False, err=traceback.format_exc()[-1500:]) == "rollback":  # new code whose first cycles all fail
+                        save_state(st)
+                        sys.exit(0)
                 st["heartbeat"] = now.strftime("%Y-%m-%d %H:%M")
                 save_state(st)
                 if time.time() - last_dash > 300:
@@ -5888,7 +6000,7 @@ def main():
                         pass
                     last_push = time.time()
                     # research/ scripts never run inside the bot, and the scheduled researchers push them during market hours: no restart for those
-                    changed = os.popen(f"git -C {ROOT} diff --name-only {before} HEAD -- '*.py' config.json requirements.txt deploy ':(exclude)research/'").read().strip()
+                    changed = os.popen(f"git -C {ROOT} diff --name-only {before} HEAD -- '*.py' config.json requirements.txt deploy ':(exclude)research/' ':(exclude)tests/'").read().strip()
                     if before and changed:  # new code arrived: restart so it runs (systemd brings the bot straight back)
                         print("new code:", changed.replace("\n", ", "))
                         # ... unless a data job is running: a restart would end it (Faudel, Nov 30: "no pushes while data
