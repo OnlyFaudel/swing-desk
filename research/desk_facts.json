@@ -2825,6 +2825,30 @@
    ],
    "expires": "2027-06-30",
    "answers_question": "Questioner: Pull the six India-tagged story links and check each for its original publication date and whether it repeats an older Indian uranium story. If most are recycled, log it as noise and track whether CCJ reverses within 5 sessions, matching the desk's recycled-news finding."
+  },
+  {
+   "topic": "Thematic nuclear ETF flow days (URA/NLR heavy-volume moves) as a trade in the names the ETFs own: buy after flow-driven selling, or avoid chasing flow-driven buying? (Creator thread 4, 2026-12-02)",
+   "answer": "WHY: thread 1 found Global X (URA) and VanEck (NLR) each own 5-7% of OKLO, SMR, LTBR, NNE and LEU (13G, Sep 30 2026) and the uranium ETFs cut positions in Q3 (13F), so ETF creations/redemptions should push these names around regardless of news; the ETF literature says such flow-driven moves partly reverse. TEST research/round122_etf_flow_days.py (official daily data 2016-26, results in research/round122_etf_flow_days.json): flow proxy = the ETF's volume vs its prior 20-session average (creation data not in our files), known at the close; entry at the trigger close; basket = equal weight of the ETF-held fuel/reactor names trading that day (CCJ NXE UEC DNN UUUU LEU BWXT OKLO SMR NNE LTBR URG UROY EU) minus SPY, 0.2% cost; S&P panic days (SPY <= -2%) excluded on the down side (the live panic rule owns them); one event per 5 sessions (clustered by day); eras 2016-20 / 2021-26 (no official data before 2016). RESULTS, DOWN side (the trade): URA -3% day on 2x+ volume: 5 sessions +2.4% (n 12, t 1.1) in 2016-20 but -0.7% (n 15, t -0.4) in 2021-26; 20 sessions +3.7% / -2.1%: signs flip. 3x volume: n 5 / 3, noise. URA -5% days in 2021-26 kept FALLING (all volumes: 20 sessions -3.1%, n 29, t -1.3; on 2x volume -5.6%, n 7, t -2.1) while an average non-panic day was followed by +1.6% (placebo, 1,421 days). Heavy-volume drops minus same-size drops on normal volume (what the flow proxy adds): 2016-20 +2.1% at 5 sessions (t 0.9), 2021-26 -0.6% (t -0.3), 20 sessions -3.0% (t -0.7): nothing. Independent trigger NLR -3% on 2x volume: n 3 / 4, signs flip. Independent outcome, power names (CEG VST TLN) on URA -3% days 2021-26: +0.8% at 5 sessions (t 0.8), n 5 on heavy volume. UP side (the 'don't chase' guard): URA +5% days on 2x volume were followed by MORE gains, not a fade: 20 sessions +3.5% (n 7) / +6.2% (n 20, t 2.1) vs placebo +0.7% / +1.6%; NLR +3% on 2x volume 2021-26 +20.9% in 20 sessions (n 5). So the flow-reversal mechanism does not show up in our names; if anything 2021-26 ETF-flow days continued in their own direction (momentum), but those cells are small, one-era and do not survive 117 variants. Simulator: not run (nothing passed). Trials: 117 variants (trials_inbox creator-20261202-etf-flow, family etf_flow_days).",
+   "verdict": "Rejected: buying our ETF-held nuclear names after heavy-volume selling in URA/NLR has no edge in either era (signs flip), and heavy-volume ETF up days did not fade either, so neither a flow-rebound rule nor a flow 'don't chase' guard is justified.",
+   "status": "rejected",
+   "tickers": [
+    "CCJ",
+    "NXE",
+    "UEC",
+    "DNN",
+    "UUUU",
+    "LEU",
+    "BWXT",
+    "OKLO",
+    "SMR",
+    "NNE",
+    "LTBR",
+    "URG",
+    "UROY",
+    "EU",
+    "URA",
+    "NLR"
+   ]
   }
  ],
  "format": "Each fact: topic, answer (full evidence), verdict (one line), status (live | practice | rejected | context | event | ops), tickers, roles, optional expires (YYYY-MM-DD). factbook.py sends each agent the full answer only for the few facts relevant to what it is looking at, one line for the rest, and the rejected ideas as a do-not-propose list."

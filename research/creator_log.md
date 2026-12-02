@@ -333,3 +333,19 @@ Rotation: 1 insiders/holders -> 2 government/regulators -> 3 people -> 4 idea la
   LEU Dec 7 investor-day move (out-of-sample check for round118). Idea candidate: "pre-event sag" across ALL scheduled company
   events we have dates for (investor days + KAP updates + earnings) as one pooled test. DATA REQUEST for the VM: EDGAR 8-K
   Item 7.01 filings whose exhibit says "investor day"/"analyst day" for the 670-stock universe (more events for round118).
+
+## 2026-12-02 ~08:55 UTC, thread 4 (idea lab: thematic-ETF flow days)
+- Owner questions: none open (18 research_queue items, none "from": "owner").
+- Idea from thread 1 (13G: URA/NLR own 5-7% of OKLO, SMR, LTBR, NNE, LEU; 13F showed uranium-ETF outflows): ETF creations/
+  redemptions push the held names regardless of news, so flow-driven moves should reverse. Skipped last run's "pooled pre-event
+  sag" idea: the ledger already has the pre-earnings window (5 sessions before: -0.65% / -0.13%, no rule), so pooling would mostly
+  repeat it.
+- Test research/round122_etf_flow_days.py (official daily 2016-26; flow proxy = ETF volume vs prior 20-day avg; entry at the trigger
+  close; ETF-held basket minus SPY; 0.2% cost; non-panic days; one event per 5 sessions; placebo). URA -3% on 2x volume: 5d +2.4%
+  (n 12) 2016-20 vs -0.7% (n 15) 2021-26, signs flip; heavy-minus-normal-volume drops add nothing; NLR as independent trigger n 3-4;
+  URA -5% drops in 2021-26 kept falling (-5.6% 20d on heavy volume, n 7). Up flow days did not fade (URA +5% on 2x volume 2021-26
+  +6.2% 20d, n 20). REJECTED fact added; 117 variants to trials_inbox (family etf_flow_days). Simulator not run (nothing passed;
+  note round64_data_official.py now exists, so future winners can go through the simulator).
+- Next run: thread 5 (data scout) or record first: Dec 2 reaction to the House permitting pass + signing date, Dec 3 Texas PUC
+  Comanche Peak vote (VST), LEU Dec 7 investor day (out-of-sample for round118). DATA REQUEST for the VM: daily ETF shares
+  outstanding for URA/NLR/URNM/NUKZ (issuer holdings/NAV files) would give a real flow series instead of the volume proxy.
