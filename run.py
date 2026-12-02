@@ -513,6 +513,21 @@ def sessions_after(d0, n):
         return str(np.busday_offset(d0, n, roll="forward"))
 
 
+def level_memo(st, t, s, today):
+    """The same setup, the same day, the price within 2 points of where it was and no new headline on the stock: the Level
+    Analyst already judged it, and asking again changed nothing but the bill (Dec 2: about 100 calls a day, mostly
+    repeats). Returns (key, news mark, the earlier judgment if it still holds, else {})."""
+    try:
+        dist_b = round(float(s.get("dist_to_entry_pct") or 0) / 2)
+    except (TypeError, ValueError):
+        dist_b = 0
+    key = f"{s.get('zone')}|{s.get('entry')}|{s.get('stop')}|{s.get('target')}|{dist_b}"
+    news = max([f.get("seen") or f.get("ts") or 0 for f in st.get("news_feed") or [] if f.get("ticker") == t] or [0])
+    old = (st.get("level_seen") or {}).get(t) or {}
+    same = old.get("key") == key and old.get("date") == str(today) and old.get("news") == news and old.get("decision")
+    return key, news, (old if same else {})
+
+
 def refresh_candidates(st, desk, data, prices, today, brk_state, force=False):
     """Find a support setup for each lineup stock without a trade; keep it (fixed zone) for up to 5 sessions."""
     P = CFG["patient"]
@@ -577,7 +592,12 @@ def refresh_candidates(st, desk, data, prices, today, brk_state, force=False):
             del st["setup_log"][:-500]
             continue
         decision, reason = "ARM", "rules (agents off)"
-        if desk.available:
+        lkey, lnews, seen_ = level_memo(st, t, s, today)
+        reused = bool(desk.available and seen_)
+        asked_ok = False
+        if reused:
+            decision, reason = seen_["decision"], seen_["reason"]
+        elif desk.available:
             try:
                 lv = desk.level_trader({t: s}, {"strategy": "Patient Levels: order rests up to 5 sessions, max hold 3 days",
                                                 "morning_intel": {k: (st.get("morning") or {}).get(k) for k in ("whale", "crowd", "macro")},
@@ -593,9 +613,13 @@ def refresh_candidates(st, desk, data, prices, today, brk_state, force=False):
                 said = str(lv.get("say") or "")
                 d0 = v.get("decision") or lv.get("decision") or ("SKIP" if re.search(r"\bskip", said, re.I) else "ARM")
                 decision, reason = str(d0).upper(), v.get("reason") or lv.get("reason") or said[:200]
+                asked_ok = True
             except Exception as e:
                 print("level trader failed", e)
-        st["setup_log"].append({"date": str(today), "time": market.now_et().strftime("%H:%M"), "ticker": t, **s, "decision": decision, "reason": reason[:200], "evaluated": False})
+        if asked_ok:  # only a real judgment is kept (a failed call is asked again next scan)
+            st.setdefault("level_seen", {})[t] = {"key": lkey, "date": str(today), "news": lnews, "decision": decision, "reason": reason[:200]}
+        st["setup_log"].append({"date": str(today), "time": market.now_et().strftime("%H:%M"), "ticker": t, **s, "decision": decision, "reason": reason[:200], "evaluated": False,
+                                **({"reused": True} if reused else {})})
         del st["setup_log"][:-500]
         if decision != "ARM":
             why[t] = f"the Level Analyst skipped the setup: {reason}"[:200]
@@ -3827,9 +3851,10 @@ def owner_scan(st, desk, ex, data, prices, today, brk_state, text):
                                f"Portfolio Manager. The OWNER (your boss) posted; teammates added their points (already_said). {OWNER_READ} "
                                "Answer HIS question first, directly, in plain English. If it's an idea or a view (a sector, a stock, a "
                                "story a friend told him), give both sides with numbers and dates: what supports it, what argues "
-                               "against it, and what would make the desk act. If our files don't cover it, use web search (current, "
-                               "reputable sources) to check the facts before answering, and name the sources in a few words; never "
-                               "answer 'no evidence' only because our files are silent. Follow EVENT_RULES and FACT_RULE: if FACT_CHECK has a "
+                               "against it, and what would make the desk act. Our data first (OUR_DATA, our feeds, the calendar and cards); "
+                               "if a fact you need isn't there, name it in need_web (it is looked up on the web next, then you answer, "
+                               "naming the sources in a few words), and put a question that needs real research in \"research\" for "
+                               "the Hunter; never answer 'no evidence' only because our files are silent. Follow EVENT_RULES and FACT_RULE: if FACT_CHECK has a "
                                "wrong claim, your first sentence tells him straight, with the right fact and its source, and "
                                "\"corrected\" lists its number; never answer as if a claim marked wrong or unverified were true. "
                                "Then turn his post into "
@@ -3848,7 +3873,7 @@ def owner_scan(st, desk, ex, data, prices, today, brk_state, text):
                                '"actions":[{"type":"cancel_buy|exit|card|test|expect|no_card|remember","ticker":"","kind":"","date":"",'
                                '"p":0.5,"text":"","owner_words":""}]}',
                                {**ctx, "already_said": said}, web_search=int((CFG.get("owner_posts") or {}).get("web_searches", 0) or 0),
-                               max_tokens=900, to="owner")
+                               max_tokens=900, to="owner", focus=text)
             except Exception as e:
                 print("owner answer failed", e)
             for a in (ans or {}).get("actions") or []:

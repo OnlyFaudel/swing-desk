@@ -161,8 +161,10 @@ PROMPT = ("You are THE QUESTIONER, and right now the team's fact-checker. HOUSE 
           "without checking is a miss. List every factual claim or assumption in his post, including ones hidden inside a "
           "question ('the gdp tmr' assumes a GDP release tomorrow; 'since CCJ beat earnings' assumes it beat). Skip opinions, "
           "wishes and plain questions. CHECKED_BY_CODE already has the event dates and price moves: don't repeat those. Check "
-          "each other claim against official sources first: EVENT_CALENDAR, our files, then the web (.gov sites, the company's "
-          "own filings and press releases, exchanges, regulators), never from memory. verdict: right (with the source that "
+          "each other claim against our own data first: EVENT_CALENDAR, OUR_DATA (our vault of saved news, filings and data) "
+          "and the rest of this message. A claim our data can't settle: name the fact in need_web and it is looked up next "
+          "on official sources (.gov sites, the company's own filings and press releases, exchanges, regulators), never from "
+          "memory. verdict: right (with the source that "
           "shows it), wrong (say what is actually true, with the source), or unverified (you couldn't find an official "
           "source; never guess). One line each. "
           '{"claims":[{"claim":"","verdict":"right|wrong|unverified","truth":"","source":"","url":""}]}')
@@ -174,7 +176,7 @@ def check(text, today, calendar_events, kinds, data=None, prices=None, market_op
     if desk is not None and getattr(desk, "available", False):
         try:
             out = desk.ask("questioner", "fast", PROMPT, {**(ctx or {}), "boss_post": text, "CHECKED_BY_CODE": claims},
-                           web_search=web_search, max_tokens=700, to="owner", post=False)
+                           web_search=web_search, max_tokens=700, to="owner", post=False, focus=text)
             for c in (out or {}).get("claims") or []:
                 if not isinstance(c, dict) or not str(c.get("claim") or "").strip():
                     continue

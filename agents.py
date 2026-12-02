@@ -27,7 +27,7 @@ Research basis: LLMs add value extracting/judging information; live AI-trading c
 money when models also sized and executed. So agents advise, code enforces.
 Set DESK_MOCK=1 to run with fake answers (no key, no cost).
 """
-import json, os, re, datetime as dt
+import json, os, re, sys, datetime as dt
 import egress
 import feed
 
@@ -41,6 +41,23 @@ TEAM_LINE = ("You are one seat on a team. Build on what teammates already found 
              "add what only your seat can see, and say plainly when something doesn't add up. Wins and losses are the team's. "
              "House rule: never treat something the owner says as fact until it has been checked against an official source; "
              "when he's wrong, tell him straight. Going along with an unchecked claim is a miss.")
+# Our data first, web search last (Faudel, Dec 2 2026): "Every agent and AI island reads from the vault and the bot's feeds
+# first, including the fact check. Web search is only for something our data doesn't have, and every time it's needed, log
+# it as a data gap so the missing-data hunt adds that source. Deeper research questions go to the Hunter's queue on my
+# Claude plan instead of paid searches." Desk.ask runs every web-capable call this way: a first answer with no web tool
+# (OUR_DATA added), then a web pass only for the facts the agent names as missing, each one logged as a data gap.
+OURS_FIRST = (' OUR DATA FIRST: answer from what this message holds. OUR_DATA has what our vault of saved news, filings, posts '
+              'and data (and the Hunter\'s past research) says about it; the rest is the bot\'s live feeds. You have no web '
+              'access in this step. If one specific fact you need is missing from our data, add "need_web":["the exact fact, '
+              'e.g. CCJ Q3 2026 delivered pounds"] (at most 3 short lookups) and still give your best answer from our data, '
+              'saying what is missing; it is looked up next. Never fill a gap from memory. A question that needs real research '
+              '(several sources, history, a study) goes in "research":"the question" instead: it goes to the research '
+              'queue (the Hunter), not the web.')
+WEB_PASS = ('Our data lacked these facts: {need}. Look them up now with the web search tool, ONLY these (primary sources first: '
+            '.gov sites, the company\'s own filings and releases, exchanges, regulators). Then give your complete final answer '
+            'in the same JSON format as before, without "need_web", naming the source of each fact you found.')
+
+
 ROLE_CRAFT = {
     "pm": "Portfolio Manager craft: synthesize, don't originate. Weigh evidence by quality: tested research > dated public facts > fresh "
           "news > opinions and chatter. When a rule already holds a stock, don't double the bet by judgment. Write down what would "
@@ -179,8 +196,16 @@ class Desk:
         total_cap = self.cfg.get("budget_total_usd")  # matches the prepaid credit: stop before the balance hits zero
         if total_cap is not None and self.spend.get("total_usd", 0) >= total_cap:
             raise Budget(f"Agent budget reached: ${self.spend.get('total_usd', 0):.2f} of the ${total_cap:.2f} credit used. Add credit and raise budget_total_usd.")
-        if (day_cap is not None and self.spend["day_usd"] >= day_cap) or self.spend["month_usd"] >= self.cfg["budget_monthly_usd"]:
-            raise Budget(f"Agent budget reached (today ${self.spend['day_usd']:.2f}, month ${self.spend['month_usd']:.2f})")
+        isl = round(sum(v[0] for r_, v in ((self.spend.get("month_by_role") or {}).get(month) or {}).items()
+                        if str(r_).startswith("island")), 5)
+        if str(role or "").startswith("island"):  # the AI islands' own budget (Faudel, Dec 2: "approve $10 a month")
+            cap_i = float(((self.cfg.get("galapagos") or {}).get("ai_budget_usd")) or 0)
+            if isl >= cap_i:
+                raise Budget(f"The AI islands have used their ${cap_i:.2f} for this month (${isl:.2f}); they wait for the 1st or "
+                             "your OK. The main team keeps running.")
+            return
+        if (day_cap is not None and self.spend["day_usd"] >= day_cap) or self.spend["month_usd"] - isl >= self.cfg["budget_monthly_usd"]:
+            raise Budget(f"Agent budget reached (today ${self.spend['day_usd']:.2f}, month ${self.spend['month_usd'] - isl:.2f})")
         if role:  # the money rule (ledger.py): each part of the AI spend has its own monthly cap inside the total
             try:
                 import ledger
@@ -205,14 +230,27 @@ class Desk:
         m[0], m[1], m[2] = round(m[0] + cost, 5), m[1] + 1, m[2] + int(searches or 0)
         for k in sorted(mb)[:-6]:
             del mb[k]
+        ms = self.spend.setdefault("month_by_site", {})  # {month: {"role:where": [usd, calls]}}: which call costs what (Dec 2)
+        v = ms.setdefault(str(dt.date.today())[:7], {}).setdefault(f"{role}:{getattr(self, '_site', '?')}", [0.0, 0])
+        v[0], v[1] = round(v[0] + cost, 5), v[1] + 1
+        for k in sorted(ms)[:-3]:
+            del ms[k]
         return cost
 
-    def ask(self, role, tier, system, payload, web_search=0, max_tokens=900, to=None, post=True):
+    def ask(self, role, tier, system, payload, web_search=0, max_tokens=900, to=None, post=True, focus=None):
         try:  # each call is a check: the agent's card shows when it last worked (agentclock.py)
             import agentclock
             agentclock.worked(self.state, role)
         except Exception:
             pass
+        try:  # where the call comes from, for the cost per call site (a Desk helper names its own caller too)
+            f = sys._getframe(1)
+            site = f.f_code.co_name
+            if f.f_code.co_filename.endswith("agents.py") and f.f_back is not None:
+                site = f"{site}<{f.f_back.f_code.co_name}"
+            self._site = site[:60]
+        except Exception:
+            self._site = "?"
         system = f"{system} {ROLE_CRAFT.get(role, '')} {TEAM_LINE}".strip()
         try:  # a rewritten version of this agent that beat the old one on the bench (bench.py) adds its instructions here
             import bench
@@ -319,6 +357,18 @@ class Desk:
         if mates:
             payload = ({**payload, "teammates_said": mates} if isinstance(payload, dict)
                        else f"{payload}\n\nTEAMMATES SAID:\n" + "\n".join(mates))
+        # our data first, web search last (Faudel, Dec 2): the first answer never has the web tool; it reads our vault and feeds
+        web_allowed = max(0, int(web_search or 0))
+        web_search = 0
+        if web_allowed:
+            system += OURS_FIRST
+            try:
+                ours = self.our_data(focus if focus is not None else payload)
+                if ours:
+                    payload = ({**payload, "OUR_DATA": ours} if isinstance(payload, dict)
+                               else f"{payload}\n\nOUR_DATA:\n{json.dumps(ours, default=str)}")
+            except Exception as e:
+                print("our data", type(e).__name__, str(e)[:120])
         user = payload if isinstance(payload, str) else json.dumps(payload, default=str)
         if MOCK:
             out = mock_answer(role, user)
@@ -336,62 +386,71 @@ class Desk:
         else:
             kw["output_config"] = {"effort": "low"}
             kw["max_tokens"] = max(max_tokens, 2500)
-        if web_search:
-            # basic, direct search (web_search_20250305). The newer 20260209 version runs searches from inside code execution
-            # by default ("dynamic filtering"), which our models refused: every Radar Scout search on Nov 29 came back as an
-            # error. The newer version with allowed_callers ["direct"] is the fallback.
-            kw["tools"] = [{"type": "web_search_20250305", "name": "web_search", "max_uses": web_search}]
-        wh = self.state.setdefault("web_search_health", {"ok": 0, "errors": {}}) if web_search else None
-        try:
-            resp = self._create(**kw)
-        except Exception as e:
-            msg = str(e).lower()
-            if web_search and "tool" in msg:
-                wh["refused"] = {"at": dt.datetime.now().strftime("%Y-%m-%d %H:%M"), "model": model, "error": str(e)[:300]}
-                try:
-                    kw["tools"] = [{"type": "web_search_20260209", "name": "web_search", "max_uses": web_search, "allowed_callers": ["direct"]}]
-                    resp = self._create(**kw)
-                except Exception as e2:
-                    wh["refused"]["fallback_error"] = str(e2)[:300]
-                    kw.pop("tools")  # answer without the web rather than not at all (the prompt says never to invent)
-                    resp = self._create(**kw)
-            elif "thinking" in msg or "output_config" in msg or "effort" in msg:  # model refused the setting: give it room instead
-                kw.pop("thinking", None); kw.pop("output_config", None)
-                kw["max_tokens"] = max(kw["max_tokens"], 3000)
-                resp = self._create(**kw)
-            else:
-                raise
-        searches = 0
-        try:
-            searches = resp.usage.server_tool_use.web_search_requests or 0
-        except Exception:
-            pass
-        if wh is not None:  # did the searches really work? (errors come back inside the answer, not as an exception)
+
+        def run(kw, n_web):
+            """One model call (n_web > 0 gives it the web search tool, at most n_web searches). Returns text, cost, searches."""
+            kw = dict(kw)
+            if n_web:
+                # basic, direct search (web_search_20250305). The newer 20260209 version runs searches from inside code execution
+                # by default ("dynamic filtering"), which our models refused: every Radar Scout search on Nov 29 came back as an
+                # error. The newer version with allowed_callers ["direct"] is the fallback.
+                kw["tools"] = [{"type": "web_search_20250305", "name": "web_search", "max_uses": n_web}]
+            wh = self.state.setdefault("web_search_health", {"ok": 0, "errors": {}}) if n_web else None
             try:
-                ok_n, errs = 0, {}
-                for b in resp.content:
-                    if getattr(b, "type", "") == "web_search_tool_result":
-                        c = getattr(b, "content", None)
-                        if isinstance(c, list):
-                            ok_n += 1
-                        else:
-                            code = getattr(c, "error_code", None) or (c.get("error_code") if isinstance(c, dict) else None) or "error"
-                            errs[code] = errs.get(code, 0) + 1
-                wh["ok"] = wh.get("ok", 0) + ok_n
-                for k_, v_ in errs.items():
-                    wh.setdefault("errors", {})[k_] = wh["errors"].get(k_, 0) + v_
-                wh["last"] = {"at": dt.datetime.now().strftime("%Y-%m-%d %H:%M"), "role": role, "model": model, "searches_ok": ok_n,
-                              "errors": errs, "tool": (kw.get("tools") or [{}])[0].get("type", "none")}
-            except Exception as e_:
-                print("web search health", e_)
-        cost = self._charge(role, model, resp.usage, searches)
-        text = "".join(b.text for b in resp.content if getattr(b, "type", "") == "text")
-        if not text.strip() or getattr(resp, "stop_reason", "") == "max_tokens":  # ran out of room: one retry with more
-            kw["max_tokens"] = int(max_tokens * 2.5)
-            resp = self._create(**kw)
-            cost += self._charge(role, model, resp.usage, 0)
-            text = "".join(b.text for b in resp.content if getattr(b, "type", "") == "text") or text
+                resp = self._create(**kw)
+            except Exception as e:
+                msg = str(e).lower()
+                if n_web and "tool" in msg:
+                    wh["refused"] = {"at": dt.datetime.now().strftime("%Y-%m-%d %H:%M"), "model": model, "error": str(e)[:300]}
+                    try:
+                        kw["tools"] = [{"type": "web_search_20260209", "name": "web_search", "max_uses": n_web, "allowed_callers": ["direct"]}]
+                        resp = self._create(**kw)
+                    except Exception as e2:
+                        wh["refused"]["fallback_error"] = str(e2)[:300]
+                        kw.pop("tools")  # answer without the web rather than not at all (the prompt says never to invent)
+                        resp = self._create(**kw)
+                elif "thinking" in msg or "output_config" in msg or "effort" in msg:  # model refused the setting: give it room instead
+                    kw.pop("thinking", None); kw.pop("output_config", None)
+                    kw["max_tokens"] = max(kw["max_tokens"], 3000)
+                    resp = self._create(**kw)
+                else:
+                    raise
+            searches = 0
+            try:
+                searches = resp.usage.server_tool_use.web_search_requests or 0
+            except Exception:
+                pass
+            if wh is not None:  # did the searches really work? (errors come back inside the answer, not as an exception)
+                try:
+                    ok_n, errs = 0, {}
+                    for b in resp.content:
+                        if getattr(b, "type", "") == "web_search_tool_result":
+                            c = getattr(b, "content", None)
+                            if isinstance(c, list):
+                                ok_n += 1
+                            else:
+                                code = getattr(c, "error_code", None) or (c.get("error_code") if isinstance(c, dict) else None) or "error"
+                                errs[code] = errs.get(code, 0) + 1
+                    wh["ok"] = wh.get("ok", 0) + ok_n
+                    for k_, v_ in errs.items():
+                        wh.setdefault("errors", {})[k_] = wh["errors"].get(k_, 0) + v_
+                    wh["last"] = {"at": dt.datetime.now().strftime("%Y-%m-%d %H:%M"), "role": role, "model": model, "searches_ok": ok_n,
+                                  "errors": errs, "tool": (kw.get("tools") or [{}])[0].get("type", "none")}
+                except Exception as e_:
+                    print("web search health", e_)
+            cost = self._charge(role, model, resp.usage, searches)
+            text = "".join(b.text for b in resp.content if getattr(b, "type", "") == "text")
+            if not text.strip() or getattr(resp, "stop_reason", "") == "max_tokens":  # ran out of room: one retry with more
+                kw["max_tokens"] = max(kw["max_tokens"], int(max_tokens * 2.5))
+                resp = self._create(**kw)
+                cost += self._charge(role, model, resp.usage, 0)
+                text = "".join(b.text for b in resp.content if getattr(b, "type", "") == "text") or text
+            return text, cost, searches
+
+        text, cost, _ = run(kw, 0)
         out = parse_json(text)
+        if web_allowed:
+            out, cost = self._web_last(role, out, text, kw, run, web_allowed, focus if focus is not None else payload, cost)
         out["_cost"] = round(cost, 4)
         try:
             notes.record(self.state, role, out, offered)
@@ -486,6 +545,104 @@ class Desk:
                         pass
                     self.state.setdefault("calls", []).append(rec)
 
+    # ---------------- our data first, web search last (Faudel, Dec 2)
+    def tickers(self):
+        out = set()
+        for k in ("tickers", "watchlist", "context_tickers", "core_tickers", "always_include"):
+            v = self.cfg.get(k)
+            if isinstance(v, list):
+                out |= {str(x).upper() for x in v if isinstance(x, str)}
+        return out | {"SPY", "QQQ", "URA", "URNM", "SRUUF", "NNE"}
+
+    def our_data(self, about, limit=8):
+        """What our own files hold on this: the vault's best matches (14 days) and the Hunter's past answers."""
+        import vault
+        text = (about if isinstance(about, str) else json.dumps(about, default=str))[:4000]
+        tk = self.tickers()
+        terms = vault.terms_of(text, tk)
+        if not terms:
+            return None
+        must = [t for t in terms if t.upper() in tk]
+        hits = vault.lookup(terms, days=14, limit=limit, must_any=must)
+        found = []
+        try:
+            import hunt
+            for a in hunt.results("answers")[-60:]:
+                q = f"{a.get('question', '')} {a.get('answer', '')}".lower()
+                n = sum(1 for t in terms if t in q)
+                if n >= min(2, len(terms)):
+                    found.append((n, {"question": str(a.get("question", ""))[:200], "answer": str(a.get("answer", ""))[:500]}))
+        except Exception as e:
+            print("our data: hunter answers", e)
+        found = [x for _, x in sorted(found, key=lambda y: -y[0])[:3]]
+        return {"searched_for": terms, "vault_matches": hits, "hunter_answers": found,
+                "note": "From our own files (vault: last 14 days of saved news, filings, posts and data). Empty means we hold "
+                        "nothing on it: say so, and name the missing fact in need_web."}
+
+    def _web_last(self, role, out, text, kw, run, allowed, about, cost):
+        """After the data-first answer: send research questions to the Hunter, log every missing fact as a data gap, and
+        only then look those facts up on the web (one more call, at most `allowed` searches)."""
+        need = out.get("need_web")
+        need = [need] if isinstance(need, str) else (need if isinstance(need, list) else [])
+        need = [str(x).strip()[:160] for x in need if str(x).strip()][:3]
+        deep = str(out.get("research") or "").strip()[:300]
+        about = (about if isinstance(about, str) else json.dumps(about, default=str))[:160]
+        g = self.state.setdefault("web_gate", {"days": {}, "recent": []})
+        day = g["days"].setdefault(str(dt.date.today()), {"asked": 0, "ours": 0, "web": 0, "searches": 0, "gaps": 0, "hunter": 0})
+        for d_ in sorted(g["days"])[:-14]:
+            del g["days"][d_]
+        day["asked"] += 1
+        if deep:
+            try:
+                import hunt
+                hunt.add("unanswered", f"{role}:{re.sub(r'[^a-z0-9]+', ' ', deep.lower())[:120]}", deep,
+                         {"from": role, "about": about, "asked": dt.datetime.now().strftime("%Y-%m-%d %H:%M")}, priority=3)
+                day["hunter"] += 1
+            except Exception as e:
+                print("research to the Hunter", e)
+        if not need:
+            day["ours"] += 1
+            return out, cost
+        try:
+            import datagaps
+            for n in need:
+                datagaps.log("web:" + re.sub(r"[^a-z0-9]+", "-", n.lower()).strip("-")[:70], n,
+                             f"{role} had to look it up on the web ({about[:120]})")
+        except Exception as e:
+            print("data gap log", e)
+        day["gaps"] += len(need)
+        g["recent"] = (g.get("recent") or [])[-19:] + [{"at": dt.datetime.now().strftime("%Y-%m-%d %H:%M"), "role": role, "need": need}]
+        cap = int((self.cfg.get("web_last") or {}).get("max_web_passes_per_day", 12))
+        if day["web"] >= cap:  # enough paid look-ups today: the question waits for the Hunter (Faudel's Claude plan) instead
+            try:
+                import hunt
+                for n in need:
+                    hunt.add("unanswered", f"web:{n.lower()[:120]}", n, {"from": role, "about": about, "why": "daily web limit"}, priority=2)
+                day["hunter"] += 1
+            except Exception as e:
+                print("web limit to the Hunter", e)
+            out["_web_skipped"] = "daily limit"
+            return out, cost
+        try:
+            self._check_budget(role)
+        except Budget:
+            out["_web_skipped"] = "budget"
+            return out, cost
+        msgs = [kw["messages"][0], {"role": "assistant", "content": text or "{}"},
+                {"role": "user", "content": WEB_PASS.format(need="; ".join(need))}]
+        text2, c2, n_s = run({**kw, "messages": msgs}, min(allowed, len(need)))
+        cost += c2
+        day["web"] += 1
+        day["searches"] += n_s
+        out2 = parse_json(text2)
+        if "_raw" in out2 and len(out2) <= 1:  # the web answer was unreadable: keep the data-first one
+            return out, cost
+        out2.pop("need_web", None)
+        out2["_web_for"] = need
+        if deep:
+            out2.setdefault("research", deep)
+        return out2, cost
+
     def record(self, entry):
         entry["time"] = dt.datetime.now().strftime("%Y-%m-%d %H:%M")
         self.log.append(entry)
@@ -511,15 +668,18 @@ class Desk:
 
     # ---------------- 2 investigator
     def investigator(self, t, material, recent, chart, card=None, ripple=None):
-        return self.ask("investigator", "smart",
+        # Haiku 5.5 since Dec 2 (was Sonnet 5.5, about $0.034 a call): its daily cost tripled in a week while its 15 scored
+        # calls were 2 right, so the Sonnet premium wasn't paying for itself. The Improver tests the switch weekly.
+        return self.ask("investigator", "fast",
                         f"Investigator for {t}. Decide if this news gives an edge now: is it new or already priced in "
-                        "(compare the price move since publication), will it matter for days/weeks, good or bad? Use web "
-                        "search only to confirm facts or find the primary source. "
+                        "(compare the price move since publication), will it matter for days/weeks, good or bad? Our data "
+                        "first: OUR_DATA and the headlines here; name a fact we lack (e.g. the primary source's numbers) in need_web. "
                         '{"summary":"2 sentences","novelty":"new|partly|priced_in","direction":"up|down|neutral",'
                         '"durability":"one_day|days|weeks","confidence":0,"key_risk":"","trade_idea":"buy|avoid|exit|none"}',
                         {"material_news": material, "other_recent_headlines": recent[:12], "chart": chart,
                          **({"playbook_card": card} if card else {}), **({"sector_ripple": ripple} if ripple else {})},
-                        web_search=self.cfg["news_analyst_web_searches"])
+                        web_search=self.cfg["news_analyst_web_searches"],
+                        focus=f"{t} " + " ".join(str(m.get("title", "")) if isinstance(m, dict) else str(m) for m in (material if isinstance(material, list) else [material]))[:800])
 
     # ---------------- 3 filings
     def filings(self, t, filings):
@@ -645,15 +805,16 @@ class Desk:
         return self.ask("strategist", "smart",
                         "Strategist. Like a specialist commodity trader, connect the dots: tariffs, trade wars, sanctions, "
                         "wars, energy and nuclear policy, AI data-center power demand, supply disruptions (mines, enrichment, "
-                        "chip fabs), and the desk's own MEMORY of how each stock reacted to each event type. Use web search "
-                        "to check what is scheduled (policy decisions, deadlines, earnings, auctions). Write at most 3 theses "
+                        "chip fabs), and the desk's own MEMORY of how each stock reacted to each event type. What is scheduled comes "
+                        "from EVENT_CALENDAR and coming_up (official sources); policy deadlines our data lacks go in need_web. Write at most 3 theses "
                         "that are specific and testable: what you expect, the catalyst and date, what would confirm or kill "
                         "it, and how to express it. Expressions: 'stock' (the desk's rules may act) or 'option_idea' (owner "
                         "alert only, must be a capped-loss structure; the account is ~$1,000 so cost matters). Say 'no strong "
                         "thesis this week' when that is the truth. "
                         '{"theses":[{"tickers":["CCJ"],"thesis":"","catalyst":"","catalyst_date":"YYYY-MM-DD or unknown",'
                         '"direction":"up|down|volatile","confirms":"","kills":"","expression":"stock|option_idea","conviction":"low|med|high"}],'
-                        '"summary":""}', data, web_search=3, max_tokens=1500)
+                        '"summary":""}', data, web_search=3, max_tokens=1500,
+                        focus="uranium enrichment reactors nuclear policy tariffs sanctions data center power " + " ".join(sorted(self.cfg.get("tickers") or [])[:6]))
 
     def auditor(self, scorecard):
         return self.ask("auditor", "smart",
