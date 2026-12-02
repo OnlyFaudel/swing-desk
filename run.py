@@ -17,6 +17,8 @@ THE PREPARATION:
 import sys, json, math, os, re, time, traceback, datetime as dt
 import urllib.request
 
+import bootguard  # first: new code that keeps crashing at start, or whose first cycles all fail, is rolled back (Dec 1)
+bootguard.boot()
 import secrets_guard  # keys and private values never reach a log, the feed, the saves or the page (Nov 30)
 secrets_guard.install()
 os.environ["PYTHONPATH"] = os.pathsep.join(  # the bot's own Python jobs load sitecustomize.py, which does the same for them
@@ -5850,6 +5852,7 @@ def main():
                         research_run(st, desk)
                     else:
                         cycle(st, desk, br, ex)
+                    bootguard.cycle(True)
                     if not active and not archive.complete():  # nights and weekends: read old news, 4 minutes at a time
                         prog = archive.step(240)
                         st["archive_progress"] = prog
@@ -5867,6 +5870,9 @@ def main():
                                      key=f"err|{type(e).__name__}|{tb_.filename}|{tb_.lineno}|{now:%Y-%m-%d}")
                     except Exception:
                         pass
+                    if bootguard.cycle(False, err=traceback.format_exc()[-1500:]) == "rollback":  # new code whose first cycles all fail
+                        save_state(st)
+                        sys.exit(0)
                 st["heartbeat"] = now.strftime("%Y-%m-%d %H:%M")
                 save_state(st)
                 if time.time() - last_dash > 300:
