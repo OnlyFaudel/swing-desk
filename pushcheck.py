@@ -32,8 +32,8 @@ def git(*a):
 
 
 def restarts_bot(path):
-    """The same files run.py restarts for: '*.py' config.json requirements.txt deploy, never research/."""
-    if path.startswith("research/"):
+    """The same files run.py restarts for: '*.py' config.json requirements.txt deploy, never research/ or tests/."""
+    if path.startswith(("research/", "tests/")):
         return False
     return path in ("config.json", "requirements.txt") or path.startswith("deploy/") or fnmatch.fnmatch(path, "*.py")
 

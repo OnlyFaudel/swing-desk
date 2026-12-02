@@ -220,6 +220,30 @@ def lines_concepts():
     return out
 
 
+def lines_improvements(now):
+    """The change log, week by week: is the team improving itself (changelog.py)."""
+    try:
+        import changelog
+        ws = changelog.weeks(now, 6)
+    except Exception as e:
+        return [f"Change log unreadable ({type(e).__name__})."]
+    if not any(sum(w[k] for k in ("tried", "passed", "shipped", "failed", "rolled_back")) for w in ws):
+        return ["No improvements logged yet. The Improver runs every evening and on weekends from Dec 2."]
+    out = ["Week of: tried / passed / shipped / failed / rolled back."]
+    for w in ws:
+        out.append(f"{w['week']}: {w['tried']} / {w['passed']} / {w['shipped']} / {w['failed']} / {w['rolled_back']}"
+                   + (f". Shipped: {'; '.join(w['shipped_what'][:3])}" if w["shipped_what"] else ""))
+    return out
+
+
+def _twin_lines(st):
+    try:
+        import twin
+        return twin.lines(st.get("twin"))
+    except Exception as e:
+        return [f"Twin unreadable ({type(e).__name__})."]
+
+
 def saturday(st, cfg, now, post=None, notify=None, docs=None):
     """Saturdays from 9 AM, once. Returns the page path."""
     if now.weekday() != 5 or now.time() < dt.time(9, 0) or (st.get("flags") or {}).get(f"saturday_report:{now.date()}"):
@@ -235,6 +259,8 @@ def saturday(st, cfg, now, post=None, notify=None, docs=None):
         {"title": "Exit test (rebound setups)", "paragraphs": lines_exits()},
         {"title": "Big money (13F funds): would copying them have paid?", "paragraphs": lines_funds(st.get("players"))},
         {"title": "Day-trader concepts as tested rules", "paragraphs": lines_concepts()},
+        {"title": "Getting better: what the team changed, week by week", "paragraphs": lines_improvements(now)},
+        {"title": "The aggressive twin vs our careful book", "paragraphs": _twin_lines(st)},
         {"title": "How each agent developed", "paragraphs": ["Agent notebooks, weekly grades and version history start the week of "
                                                              "Dec 7; the first development report is Saturday, Dec 12."]},
     ]
