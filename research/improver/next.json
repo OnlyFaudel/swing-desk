@@ -2,6 +2,26 @@
  "about": "The Improver's queue (research/improver/next.json). Items: id, what, why, source, status (open | testing | shipped | failed | benched), family, added, updated. The 3 most important open items come first: the bot's 8:45 PM 'Before the open' post shows them as what the team is improving next.",
  "items": [
   {
+   "id": "imp-20261202-4",
+   "what": "PM: stop turning 'don't buy' into 'down' calls (0 of 12 right, all 21 calls 'down')",
+   "why": "Faudel, Dec 2: 'If the 16% is real, find the pattern the agents keep getting wrong and have the Improver fix it, the PM first.' The grading is right (re-graded from daily prices: 116 of 121 match). The PM's calls restate inaction (gate closed, no order, 'nothing requires an exit', 'no edge') as 'down' forecasts, after drops, while the group rebounded +9%. Rewrite its call instructions and test on the bench: fewer calls, no gate-driven 'down' calls, its skip/hold decisions unchanged. Keep the rules as they are.",
+   "source": "research/improver/calls_audit_2026-12-02.md",
+   "status": "open",
+   "family": "agent_calls",
+   "added": "2026-12-02",
+   "updated": "2026-12-02"
+  },
+  {
+   "id": "imp-20261202-5",
+   "what": "Then Level, Risk, Macro, Investigator and Scout: the same call fix, one agent at a time",
+   "why": "112 of 123 graded calls were 'down', 94% of them after the stock fell (avg -8.3% over 5 days), and the agents piled onto each other's call (123 calls = 49 distinct bets). After the PM's rewrite passes the bench, the same fix for the agents with the most graded calls.",
+   "source": "research/improver/calls_audit_2026-12-02.md",
+   "status": "open",
+   "family": "agent_calls",
+   "added": "2026-12-02",
+   "updated": "2026-12-02"
+  },
+  {
    "id": "imp-20261202-1",
    "what": "Wake test: do the trigger-only agents (Radar Scout, Postmortem) wake up often enough?",
    "why": "Faudel, Dec 2: they looked dead on the agent list (Radar Scout's last post Nov 30, Postmortem's Dec 1) while they were checking and finding nothing. Measure how often each trigger fired (state agent_clock days; the radar's blind-spot log; closed trades, the twin's and the shadow desk's) and what a wider trigger or a scheduled run would have added, graded on outcomes; decide keep / widen / add a schedule, ship it, say why",
