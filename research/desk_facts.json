@@ -817,8 +817,8 @@
   },
   {
    "topic": "How much of our own sharp-drop and panic rebounds is the nuclear group bouncing? (stock vs URA and vs the other core names, Night Shift round 70, 2026-11-29)",
-   "answer": "Round 70 ran the live sharp-drop and panic rules on the 13 core names (CCJ, NXE, UEC, DNN, UUUU, LEU, BWXT, CEG, VST, TLN, OKLO, SMR, NNE), 2008-2026, 0.2% costs, per-day clustering, judged three ways. Sharp drop, signal close: +1.4% vs the S&P (t 1.4; 2019-26 +1.8%), +1.0% vs URA (2010-18 -1.0%, 23 days), +0.8% vs the other 12 names (2019-26 only +0.3%). Panic, signal close: +2.1% vs the S&P (t 2.4), +0.8% vs URA, +1.6% vs the other names (2019-26 +0.2%). Median: half of each stock's 5-day crash is the group's move; 28% of sharp drops happen with the group down less than 5%. So since 2019 most of what these two rules earn over the S&P is the nuclear group's own rebound, not the chosen stock's; per-stock selection adds little. Per-trade view only; the whole-account simulator (rounds 64 and 69) still shows the live desk beating parking in all four sub-periods. Not tested yet: a group-level version (buy URA/URNM or the basket after a group crash) versus the stock-level rules.",
-   "verdict": "Context: since 2019 our crash-rebound trades mostly collect the nuclear group's bounce (vs the other core names +0.3% sharp, +0.2% panic); worth testing whether a group-level entry does as well with less single-stock risk.",
+   "answer": "Round 70 ran the live sharp-drop and panic rules on the 13 core names (CCJ, NXE, UEC, DNN, UUUU, LEU, BWXT, CEG, VST, TLN, OKLO, SMR, NNE), 2008-2026, 0.2% costs, per-day clustering, judged three ways. Sharp drop, signal close: +1.4% vs the S&P (t 1.4; 2019-26 +1.8%), +1.0% vs URA (2010-18 -1.0%, 23 days), +0.8% vs the other 12 names (2019-26 only +0.3%). Panic, signal close: +2.1% vs the S&P (t 2.4), +0.8% vs URA, +1.6% vs the other names (2019-26 +0.2%). Median: half of each stock's 5-day crash is the group's move; 28% of sharp drops happen with the group down less than 5%. So since 2019 most of what these two rules earn over the S&P is the nuclear group's own rebound, not the chosen stock's; per-stock selection adds little. Per-trade view only; the whole-account simulator (rounds 64 and 69) still shows the live desk beating parking in all four sub-periods. TESTED Dec 2 2026 (round 123, official 2016-26): a group-level version loses to the stock-level rules, per trade (sharp picks +4.2% vs SPY on their days vs the basket +2.0%, URA +1.1%) and in the whole account (every add-on or replacement lower); see the group-level crash rule fact.",
+   "verdict": "Context: on Yahoo 2019-26 our crash-rebound trades looked like mostly the group's bounce, but on official 2016-26 data the crashed stock beats the basket by ~2 pts per trade and a group-level rule lowers the account (round 123), so keep the stock-level rules.",
    "status": "context",
    "tickers": [
     "CCJ",
@@ -2849,6 +2849,33 @@
     "URA",
     "NLR"
    ]
+  },
+  {
+   "topic": "Group-level crash rule: buy the whole nuclear basket (or URA) after a group crash instead of, or on top of, the stock-level sharp-drop rule (Night Shift round 123, 2026-12-02; candidates.md open item 5 / fact 51)",
+   "answer": "Question left open by fact 51 (round 70 on Yahoo: since 2019 the sharp-drop and panic rebounds mostly collect the group's bounce) and candidates.md item 5: does a group-level rule (core basket or URA down 10-15% in 5 sessions) do as well with less single-stock risk? Official data only (data/daily 2016-01 to 2026-12-01, Alpaca adjusted returns; zero-volume filler rows masked), halves 2016-20 and 2021-26 (no official source before 2016, so no 2008-15 check), entry at the signal-day close (next close as a check), exits like the live sharp rule (+10% close or 10 sessions) and fixed 5/10/20 sessions, excess vs SPY over the same window, 0.2% round trip, one trade per episode (no overlaps), so each signal day counts once. PER TRADE (research/round123_group_crash.py + .json): basket (equal weight of CCJ NXE UEC DNN UUUU LEU BWXT CEG VST TLN) down 10%+ in 5 sessions, 35 signal days (8 / 27): buying the basket +2.1% vs SPY (t 1.8; 2016-20 +1.4%, 2021-26 +2.2%), URA +0.4% (t 0.4), the live sharp-drop picks on the same days +3.6% (t 2.2, n 30), the 3 worst names +2.7%. Deeper triggers do not help: -12.5% (18 days) basket +1.4% (t 0.7), sharp picks +1.3%; -15% (9 days) basket +3.6% (t 1.2), URA +0.1%, sharp +0.9%; URA itself down 10% (25 days) URA +0.05%, basket +0.9%, sharp picks +3.1%. On ALL sharp-rule days (any core name -15% in 5 sessions, 55 days): sharp picks +4.2% (t 3.2; 2021-26 +4.3%, t 3.1), basket +2.0% (t 2.0), URA +1.1% (t 1.3), so on official data the chosen stock adds about 2 points per trade over the basket, the opposite of round 70's '+0.3% vs the other names'. URA is always the weakest (it holds foreign miners and Kazatomprom, not our names). Basket risk IS lower (worst single sharp name on a live exit -22.6% raw), but the return is lower too. WHOLE ACCOUNT (research/round123_group_account.py = round64_darwin_sweep.py with a GROUP rule; live settings WIDE=1 RES=0.1 SLOTSWAP=sharp GMIN=0.06 psize 0.75, data from research/round64_data_official.py, from 2016-10-17; DGS3MO still missing so T-bill parking earns 0 in every run): baseline 36.9%/yr (2016-20 29.4%, 2021-26 43.0%), worst -32.9%. ADDING a group rule (basket -10% in 5 sessions, buy every liquid core name not held, sharp exits): 20% size bought before the stock rules 33.2%/yr (25.5 / 39.4), worst -36.6%; bought after them 34.0% (26.8 / 39.8); 10% size 33.8%; -15% trigger 35.4% (27.4 / 41.9); 20-session hold / +15% target 31.9%; URA instead of the basket 36.3% (29.4 / 41.9), worst -34.6%. Every add-on loses in 2021-26 and none gains in 2016-20; the group lots averaged only +1.1% (2021-26) and -6% to -13% (2016-20, n 4-8) and take cash the stock rules would have used. REPLACING the sharp rule: no sharp rule 29.6%/yr (23.7 / 34.5); no sharp + basket 30% 27.5%; no sharp + URA 30% 30.0% (24.4 / 34.7), i.e. the group version recovers none of the ~7 points a year the stock-level sharp rule earns. Trials: 185 (176 per-trade cells + 9 account runs; trials_inbox nightshift-20261202-group-crash, family group_crash).",
+   "verdict": "Rejected: a group-level crash rule (buy the core basket or URA after the basket falls 10-15% in 5 sessions) earns less than the stock-level sharp-drop picks on the same days and lowers the whole account in every version (add-on 31.9-36.3%/yr vs 36.9%; as a replacement 27.5-30.0%), so keep picking the crashed stocks.",
+   "status": "rejected",
+   "tickers": [
+    "CCJ",
+    "NXE",
+    "UEC",
+    "DNN",
+    "UUUU",
+    "LEU",
+    "BWXT",
+    "CEG",
+    "VST",
+    "TLN",
+    "URA"
+   ],
+   "roles": [
+    "strategist",
+    "researcher",
+    "pm",
+    "risk"
+   ],
+   "expires": "2027-12-31",
+   "source": "research/round123_group_crash.py (+ .json), research/round123_group_account.py on research/round64_data_official.py (Night Shift 2026-12-02)"
   }
  ],
  "format": "Each fact: topic, answer (full evidence), verdict (one line), status (live | practice | rejected | context | event | ops), tickers, roles, optional expires (YYYY-MM-DD). factbook.py sends each agent the full answer only for the few facts relevant to what it is looking at, one line for the rest, and the rejected ideas as a do-not-propose list."
