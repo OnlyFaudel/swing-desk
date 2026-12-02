@@ -350,3 +350,25 @@ One entry per run: time, what was picked up (and from which log), what was found
   (UUUU/LEU/SMR); LEU Dec 7 investor day (out-of-sample for round118); lab result for ns-20261202-1; year_end_wide decision before
   Dec 18; score PJM rule ~Dec 23; re-score Nov 25-30 calls after Dec 7; DGS3MO missing from data/daily; India-tagged story burst
   and EIA key items (Questioner, Dec 1) untouched.
+
+## 2026-12-02 ~08:50 UTC (run 3 of the night, Questioner queue: India burst + TLN Form 4)
+- Owner questions: none open (18 research_queue items, none "from": "owner"). Pattern Lab: no new result (latest two Dec 1 tests
+  flipped/weak); Radar: all blind spots have causes; dated items (Dec 2 bill reaction, Dec 3 PUC, Dec 4 Russell) not due before the open.
+- Picked: the two Questioner items on the Dec 1 "India" burst (6 stories vs ~1.4 normal, tagged CCJ; Questioner + Investigator both left it
+  "unsure / research") and, as queue hygiene, the TLN Nov 17 Form 4 item (fact 0 already had the answer but no answers_question link).
+- Did: research/round121_india_burst.py (intel items, official daily CCJ vs NXE/UEC/DNN/UUUU/URG, TLN Form 4 parse). Sources: WNN Dec 1
+  (NPCIL quote), Cameco 6-K ex. 99.1 (Mar 2 2026 India deal), Astana Times / Construction Review (Kazakhstan item dates), IAEA RDS-2
+  editions 2017-2025 (Table 10 grid connections). 0 trading variants (nothing added to trials_inbox).
+- Found: the burst is REAL and new: RAPP-8 first criticality Nov 30 2026 03:35 IST (not on grid yet; COD by Mar 31 2027); ~10 of 13 India
+  items are duplicate coverage of it; the "Kazakhstan new deal with India/China" item is a Nov 4 story re-dated Nov 24 (India deal disclosed
+  Feb 2026). CCJ showed no India move: -0.8 / -1.4 pts vs miner peers on Nov 30 / Dec 1. Cameco's real India link is its Mar 2 2026
+  contract (22M lb, 2027-35, ~$2.6B), which itself only gave +1.3 pts vs peers. TLN: COO Berryman's 56,091 sh (~$19.8M) Nov 17 sale has the
+  10b5-1 box ticked; other TLN officer sales Nov 11-23 are small, non-plan (~$3.2M: Casulli x2, Plagens); TLN +7.5% vs SPY +0.9% since.
+- Verdict: context fact (India burst = real but immaterial, no action), practice fact (no CCJ/miner calls on foreign reactor milestones or
+  country bursts; nothing to fade), fact 0 refreshed and linked to the TLN item. 3 queue items should clear.
+- DATA REQUEST for the VM: day-level first-grid-connection dates for all world reactors 2016-26 from IAEA PRIS reactor pages (IAEA's printed
+  tables are month-level only), so the milestone idea can get a real event study if anyone re-proposes it.
+- Still open: score CCJ minus peers Dec 1 -> Dec 8 (expect ~0); RAPP-8 IAEA-safeguards status unconfirmed; TLN plan adoption date (SEC page
+  fetch needs approval). Older: Dec 2 permitting-bill reaction + signing date; Dec 3 PUC Comanche Peak vote; Dec 4 Russell final lists
+  (UUUU/LEU/SMR); LEU Dec 7 investor day; ns-20261202-1 lab result; year_end_wide decision before Dec 18; PJM rule ~Dec 23; re-score
+  Nov 25-30 calls after Dec 7; DGS3MO missing; gate fails open (Engineer); EIA key and Salem LER Questioner items untouched.
