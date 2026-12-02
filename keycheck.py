@@ -228,15 +228,50 @@ def run_all(st):
     return out
 
 
+def _label(name):
+    return {"SEC_CONTACT_EMAIL": "SEC contact email", "YOUTUBE_API_KEY": "YouTube", "COURTLISTENER_TOKEN": "CourtListener",
+            "ERCOT_USERNAME": "ERCOT login", "ERCOT_SUBSCRIPTION_KEY": "ERCOT data", "EIA_API_KEY": "EIA",
+            "TIINGO_API_KEY": "Tiingo"}.get(name, name)
+
+
 def _line(name, r):
-    label = {"SEC_CONTACT_EMAIL": "SEC contact email", "YOUTUBE_API_KEY": "YouTube", "COURTLISTENER_TOKEN": "CourtListener",
-             "ERCOT_USERNAME": "ERCOT login", "ERCOT_SUBSCRIPTION_KEY": "ERCOT data", "EIA_API_KEY": "EIA",
-             "TIINGO_API_KEY": "Tiingo"}.get(name, name)
+    label = _label(name)
+    if not r["ok"] and r.get("kind") == "network":
+        return f"{label} didn't answer ({r['why'][:90]}); the key wasn't refused, retrying hourly"
     if r["ok"]:
         extra = {"SEC_CONTACT_EMAIL": " (in the SEC's requests only)", "COURTLISTENER_TOKEN": f" ({r.get('items')} dockets found)",
                  "ERCOT_SUBSCRIPTION_KEY": f" ({r.get('items')} load rows)"}.get(name, "")
         return f"{label} works{extra}"
     return f"{label} FAILED: {r['why']}"
+
+
+NET_ALERT_H = 12  # a service that doesn't answer (network trouble or its own outage) alerts only after this many hours
+
+
+def kind_of(name, r, st=None):
+    """Why a test failed: 'key' (refused: a wrong, revoked or restricted key, or a setting), 'limit' (over its quota),
+    'network' (no answer, a timeout or the service's own error: nothing to swap), or None when it worked."""
+    if r.get("ok"):
+        return None
+    if name == "EIA_API_KEY":
+        return ((st or {}).get("eia_key") or {}).get("kind") or "network"
+    if str(r.get("why") or "").startswith("not tried"):
+        return "skipped"  # e.g. ERCOT's data key when the login failed first: the login's alert covers it
+    k = str(r.get("kind") or "")
+    if k in ("limit", "refused"):
+        return "limit" if k == "limit" else "key"
+    reason = str(r.get("reason") or "")
+    if reason == "quotaExceeded":
+        return "limit"
+    if reason:
+        return "key"
+    s = r.get("status")
+    why = str(r.get("why") or "").lower()
+    if s == 429 or "slow down" in why or "limit" in why:
+        return "limit"
+    if s in (400, 401, 403) or "refused" in why or "doesn't carry" in why or "other sites" in why or "not set" in why:
+        return "key"
+    return "network"
 
 
 def tick(st, now, post=None, alert=None, force=False):
@@ -256,6 +291,13 @@ def tick(st, now, post=None, alert=None, force=False):
     except Exception:
         pass
     bad = {n: r for n, r in res.items() if not r["ok"]}
+    down = kt.setdefault("down_since", {})
+    for n, r in res.items():
+        r["kind"] = kind_of(n, r, st)
+        if r["kind"] == "network":
+            down.setdefault(n, time.time())
+        else:
+            down.pop(n, None)
     shown = [n for n in ("SEC_CONTACT_EMAIL", "YOUTUBE_API_KEY", "COURTLISTENER_TOKEN", "ERCOT_USERNAME", "ERCOT_SUBSCRIPTION_KEY",
                          "EIA_API_KEY", "TIINGO_API_KEY") if n in res]
     if post and (kt.get("posted_started") != started or bad):
@@ -263,7 +305,14 @@ def tick(st, now, post=None, alert=None, force=False):
         post("Key tests: " + "; ".join(_line(n, res[n]) for n in shown) + ".")
     if alert:
         for n, r in bad.items():
-            if n == "ERCOT_PASSWORD":
-                continue  # one alert for the login
+            if n == "ERCOT_PASSWORD" or n == "EIA_API_KEY" or r["kind"] == "skipped":
+                continue  # one alert for the ERCOT login; EIA's alerts come from its own hourly calls (keyed.eia_alert)
+            if r["kind"] == "network":  # no answer is not a refused key: only a long outage is worth a phone alert
+                hours = (time.time() - down.get(n, time.time())) / 3600
+                if hours >= NET_ALERT_H:
+                    alert(f"keytest_down:{n}", f"{_label(n)} not answering",
+                          f"{_label(n)} hasn't answered for {hours:.0f} hours ({r['why'][:120]}). It hasn't refused the key, so "
+                          "there's nothing to swap yet: it looks like their outage or the network.")
+                continue
             alert(f"keytest:{n}:{r['why'][:40]}", f"Key test failed: {n}", f"{r['asked']}: {r['why']}")
     return res
