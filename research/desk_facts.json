@@ -2742,6 +2742,51 @@
     "TLN"
    ],
    "expires": "2027-12-31"
+  },
+  {
+   "topic": "Basket gate, full code audit of all 17 buy paths and a replay of every buy the bot placed Nov 20-Dec 1 2026 against the falling-basket check (Night Shift round 120, 2026-12-02)",
+   "answer": "CODE (run.py on main @eb730eb, read 2026-12-02; extends fact 'Where the basket-below-10-day-average check runs' from Nov 30). The gate is sync_state(): equal-weight hourly basket of the 10 core names (Yahoo 1h bars via yfshim, 60-day window) vs its 70-hour (= 10-session) average; config sync.pulse_filter=true. Only ONE path reads it: Patient Levels, twice (the setup scan marks ready setups PAUSED, ~line 522; arm() cancels every resting level order and places none while pulse_up is False, ~line 778). Every other buy path skips it: panic_rebound (panic_check, buy ~1645; own gates: 3:30-3:58 pm, S&P -2%+, stock -3%+ and 15%+ under its 20-day high, smaller size under the S&P 200-day), the panic gap-bank buy-back (~1454), sharp_drop (~2392, incl. the swap; the second buy ~2266 is off), comeback (~2225; only while the S&P is under its 200-day), thanksgiving (holiday_trades ~2784), year_end and year_end_wide and uranium_momentum (seasonal_check ~2131/2155/2178), ai_power and fear_fade (signal_trades ~2436), earnings_pop (~2537), ah_dip after-hours limit (~2659), discovery trades (auto_check ~2880), conviction buys (~4610), team picks (team_session ~4884; obeys the loss brakes and the promotion gate only), and SPY parking (~2077, not a trade). broker.py has no basket check. On paper, the daily loss brake (no_new_today) also does not block most of these (they check it only when not unleashed()). This matches the desk's decision (facts 85 and 115: gating every rule costs 7 pts a year on official prices). HISTORY: before commit ffe65f61 (Nov 23 2026 13:38 ET, 'falling-sector rule applies on paper too') arm() skipped the gate on paper, so level buys were NOT gated until then. REPLAY (research/round120_gate_audit.py + .json; gate rebuilt from official Alpaca 15-min bars at the minute of each order and 20 min earlier, since the bot caches hourly bars 20 min): 26 buys in state.json orders_log. While the basket was BELOW its average: 4 level orders (CEG Nov 20 13:20 at -13.0%, filled and closed at once, -$0.11, 'no stop could be placed'; TLN Nov 23 09:36 at -13.9% and 11:58 at -7.3%, BWXT 13:30 at -6.5%, all cancelled unfilled, BWXT by the rule itself at 13:43 right after the fix), 3 panic_rebound (UUUU/LEU/VST Nov 20 15:34, basket -13.7%: $450 in, +$30.89, avg +6.9%), 3 sharp_drop (AMD/NNE/SMR Nov 24 15:40, basket -7.8%: $303 in, +$38.97, avg +12.9%), 10 thanksgiving (Nov 24 15:40, basket -7.8%: $151.50 in, +$6.31, avg +4.2%), plus 1 SPY parking. Since Nov 23 13:38 no level order went in below the average: CEG Nov 30 12:40 (+3.3%), CEG/BWXT Dec 1 09:36 (+3.2%), DNN Dec 1 10:06 (+5.9%). Every ungated rule buy bought on a falling-basket day and all 16 made money (+$76 total), which is what the research said those rules are for; n is tiny and proves nothing either way. ONE REAL GAP: both gate checks test pulse_up 'is False', so if sync_state() throws (Yahoo hourly fetch fails) or fewer than 2 names have hourly bars, pulse_up is missing and the gate is treated as OPEN (fails open) for level buys. Engineer fix: treat a missing/failed pulse as closed for level buys, and log it. 0 trading variants (an audit, not a strategy test); nothing added to trials_inbox.",
+   "verdict": "Only Patient Levels checks the basket gate (on paper only since the Nov 23 13:38 fix); all 16 other rule buys since Nov 20 went in with the basket 7-14% below its average, as designed, and made +$76; the one real flaw is that the gate fails open when the hourly data fetch fails (Engineer: fail closed).",
+   "status": "ops",
+   "tickers": [
+    "CEG",
+    "BWXT",
+    "TLN",
+    "DNN",
+    "UUUU",
+    "LEU",
+    "VST",
+    "AMD",
+    "NNE",
+    "SMR"
+   ],
+   "roles": [
+    "engineer",
+    "risk",
+    "pm",
+    "questioner"
+   ],
+   "expires": "2027-03-31",
+   "answers_question": "Questioner: Grep the entry code for every path that can open a buy (panic_rebound, sharp_drop, thanksgiving, comeback, fear, ai_day, year_end, level buys) and confirm each calls the basket-below-10-day-average check before order submission. Then replay the last 60 days of order decisions and list every buy placed while the basket sat below its 10-day average, tagged by path."
+  },
+  {
+   "topic": "Does the basket gate stop a RESTING level limit from filling, and would today's resting buys (CEG 237.77, BWXT 116.58, DNN 1.88) be blocked? (Night Shift round 120, 2026-12-02)",
+   "answer": "CODE (run.py @eb730eb): Patient Levels buys are DAY limit orders (broker.py: re-placed each morning). arm() runs every bot cycle (poll_seconds 120) and, whenever pulse_up is False, cancels EVERY armed order ('falling-sector rule') and places none; the setup scan also stops arming new ones. So the gate covers standing limits, not just new entries, with a lag: the pulse comes from Yahoo hourly bars cached up to 20 minutes (market.fetch_hourly), so a resting limit can stay live for up to ~22 minutes after the basket actually crosses below its 70-hour average. Not gated at all: the ah_dip after-hours limit (16:30-19:45, by design). And if the hourly fetch fails, the gate fails open (see the round-120 audit fact). HOW MUCH THE LAG MATTERS (research/round120_gate_audit.py, official 15-min bars 2016-26, gate rebuilt the same way): 535 up-to-down flips, 361 of them during the session (~33 a year; 174 at the open, where the morning re-placement already checks first). In the 30 minutes after an intraday flip, a core name's low reaches 0.5% under the flip price 28.9% of the time and 1% under 10.8% (n 322 flips), the same as any random hour (28.5% / 10.6%, n ~2,000): the lag window is no more dangerous than normal, and with only 0-3 level orders resting it means at most a few stray fills a year. TODAY: the last bot read (Dec 1 close) has the basket +6.35% ABOVE its 70-hour average (official rebuild +6.7% at 15:52), so none of the three resting buys (CEG 237.77, BWXT 116.58, DNN 1.88, valid to Dec 4) would be blocked now; if the basket turns down they are cancelled within one cache refresh. 0 trading variants.",
+   "verdict": "Yes, the gate also cancels resting level limits every cycle (up to ~22 minutes late because of the hourly cache, which history says is harmless); today's CEG/BWXT/DNN buys are not blocked because the basket sits ~6% above its average.",
+   "status": "ops",
+   "tickers": [
+    "CEG",
+    "BWXT",
+    "DNN"
+   ],
+   "roles": [
+    "engineer",
+    "risk",
+    "pm",
+    "questioner"
+   ],
+   "expires": "2026-12-31",
+   "answers_question": "Questioner: Read the order-placement path: does the gate run only when the bot creates a new entry, or also before a standing limit can fill? Then list every live resting buy (CEG 237.77, BWXT 116.58, DNN 1.88) and check which would be blocked today with the basket below its 10-day average."
   }
  ],
  "format": "Each fact: topic, answer (full evidence), verdict (one line), status (live | practice | rejected | context | event | ops), tickers, roles, optional expires (YYYY-MM-DD). factbook.py sends each agent the full answer only for the few facts relevant to what it is looking at, one line for the rest, and the rejected ideas as a do-not-propose list."
