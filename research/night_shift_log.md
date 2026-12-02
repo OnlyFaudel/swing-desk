@@ -417,3 +417,29 @@ One entry per run: time, what was picked up (and from which log), what was found
   reaction + signing date; Dec 3 Texas PUC Comanche Peak vote (VST); Dec 4 Russell final lists (UUUU/LEU/SMR); LEU Dec 7 investor day;
   ns-20261202-1 lab result; year_end_wide decision before Dec 18; PJM rule ~Dec 23; re-score Nov 25-30 calls after Dec 7; gate fails
   open (Engineer); EIA key Questioner item (state.json eia_key not readable from this run) and the second Salem 1 linking item.
+
+## 2026-12-02 ~11:40 UTC (run 6 of the night, live uranium_momentum rule on official data)
+- Owner questions: none open (15 research_queue items, none "from": "owner"). Pattern Lab: nothing new (ns-20261202-1 still not in
+  the ledger). Radar: all blind spots have causes. Dated items (Dec 2 bill reaction, Dec 3 PUC, Dec 4 Russell) not due before the open.
+- Picked: the live uranium_momentum rule (run.py seasonal_check), found while checking which live rules lack an official check: it
+  rests on the Nov 23 Yahoo test ("+6.5% next month, 2007-2026"), is not in the whole-account simulator (round 64/125 contributions
+  list leaves it out), round 110 tested the IMF monthly average rather than the rule's Cameco month-end trigger, and the code
+  silently switches its trigger to the Sprott-trust daily price once sput.json has 22 rows (~Dec 22).
+- Did: research/round126_uranium_momentum.py (+ .json; per trade, official daily 2016-26, 45 variants incl. own-momentum control),
+  research/round126_umom_account.py (round 123 simulator copy + UMOM rule) and round126_umom_runs.py (+ round126_umom_account.json;
+  7 runs, BIL parking). Cameco page read via search result: Nov 30 2026 spot $89.78 / LT $98.50, posted by Dec 2 (not at the bot's
+  Dec 1 fetch), so the realistic entry is session 2-3 of the month.
+- Found: main (5%, session 2, 20 sessions) +3.2% vs SPY per firing (t 1.3, n 30; 2016-20 +4.0%, 2021-26 +2.9%); session 5 entry 0.0%;
+  session 1 +6.3% over 10 sessions (t 2.9) but not reachable with a 7 am daily fetch. Spot flag survives the miners' own-month
+  control (+5.8%, t 1.9). Account 37.2 -> 38.1%/yr (2016-20 29.6 -> 29.2, 2021-26 43.3 -> 45.2), worst -32.9% unchanged.
+- Verdict: live desk fact added: keep it small, don't size up, Yahoo claim halves; Engineer should keep the Cameco month-end trigger
+  until the Sprott-daily version is tested. trials_inbox nightshift-20261202-uranium-momentum (52, family uranium_spot_momentum).
+  No firing in December (Nov spot -1.9%).
+- DATA REQUEST for the VM: Sprott Physical Uranium Trust daily NAV/units/pounds history since its Jul 2021 launch (Sprott's
+  historical NAV download) into data/daily or memory/intel, so the daily trigger can be tested before ~Dec 22. ENGINEER (code, not
+  done here): run.py seasonal_check docstring/feed still quote "+6.5% ... both halves positive"; decide whether sput.spot_momentum
+  should replace the Cameco trigger.
+- Still open: Dec 2 permitting-bill reaction + signing date; Dec 3 Texas PUC Comanche Peak vote (VST); Dec 4 Russell final lists;
+  LEU Dec 7 investor day; ns-20261202-1 lab result; year_end_wide decision before Dec 18; PJM rule ~Dec 23; re-score Nov 25-30 calls
+  after Dec 7; DGS3MO missing; gate fails open (Engineer); EIA key and second Salem 1 linking Questioner items; the Black Friday exit
+  (Yahoo "15 of 22 years") has no official check yet (next use Nov 2027, low priority).
