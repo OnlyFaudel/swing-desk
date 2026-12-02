@@ -37,8 +37,9 @@ def improving(limit=3):
     return out[:limit]
 
 
-def build(st, today, tiers, mview, weather, nxt):
-    """The post text. tiers: sizing.table rows; mview: moment.view; weather: conditions.label text."""
+def build(st, today, tiers, mview, weather, nxt, events_=None):
+    """The post text. tiers: sizing.table rows; mview: moment.view; weather: conditions.label text; events_: tomorrow's
+    events with their cards' verdicts and the team's registered odds (events.tomorrow_lines)."""
     day = next_session(today)
     lines = [f"Before the open, {day:%a %b} {day.day}."]
     sec = []
@@ -50,6 +51,9 @@ def build(st, today, tiers, mview, weather, nxt):
         sec.append(f"term price ${t['usd']:.2f} ({t['month']}{', a record' if t.get('record') else (', a 3-year high' if t.get('high_36m') else '')})")
     lines.append("Conditions: " + "; ".join([weather] + sec) + "."
                  + (" That's a deep sector drawdown: setups proven stronger in these conditions press, losing ones back off." if mview.get("deep") else ""))
+    if events_ is not None:
+        lines.append("Events (official times, New York; the team's odds are registered now and graded tomorrow evening): "
+                     + ("; ".join(events_) if events_ else "none on the official calendars") + ".")
     acts = mview.get("setups") or {}
     pressed = [f"{v['name']} ({v['why'].split(': ', 1)[-1]})" for v in acts.values() if v["action"] == "press"]
     backed = [f"{v['name']} ({v['why'].split(': ', 1)[-1]})" for v in acts.values() if v["action"] == "back off"]
@@ -96,7 +100,12 @@ def tick(st, now, cfg, post, is_holiday=None):
         weather = conditions.label(conditions.tag(today))
     except Exception:
         weather = "market weather unknown"
-    txt = build(st, today, tiers, mview, weather, improving())
+    try:
+        import events
+        ev = events.tomorrow_lines(st, today, is_holiday)
+    except Exception as e:
+        ev = [f"event calendar unreadable ({type(e).__name__})"]
+    txt = build(st, today, tiers, mview, weather, improving(), ev)
     st["preopen_view"] = {"date": str(today), "for": str(nxt_day), "text": txt, "deep": mview.get("deep"),
                           "actions": {k: v["action"] for k, v in (mview.get("setups") or {}).items()}}
     post(txt)

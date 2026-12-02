@@ -27,7 +27,9 @@ KINDS = {"losing_trade": "losing trade", "paper_loss": "losing practice trade", 
          "missed_winner": "passed on a winner", "card_broke": "playbook card broke",
          # from the daily misses review (misses.py, Dec 1 2026)
          "missed_mover": "big move we didn't own", "sold_early": "sold too early", "page_broken": "page broken",
-         "surprise": "move nobody saw coming"}
+         "surprise": "move nobody saw coming",
+         # Faudel's questions (events.py and run.py owner_scan, Dec 2 2026)
+         "no_card": "asked about something with no card or test", "vague_answer": "answer without a concrete action"}
 
 
 def _load():

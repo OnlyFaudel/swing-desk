@@ -1,0 +1,202 @@
+"""The official event calendar (events.py, Dec 2 2026): each source parsed from a copy of its real page (BEA's calendar file,
+the Fed's meeting page, FRED's BLS dates, EIA's schedules, TreasuryDirect), exact New York times, nothing guessed (a
+source that returns nothing is flagged); cards tested against the luck bar ("nothing" only from a test, "no test yet" when
+the history is short); odds registered the evening before and graded by code; Faudel's event questions answered with the
+card; every miss queued for the Improver."""
+import os, sys, json, tempfile, datetime as dt, types
+sys.path.insert(0, os.getcwd())
+os.environ["DESK_MOCK"] = "1"
+import numpy as np
+import pandas as pd
+sys.modules["trialbox"] = types.SimpleNamespace(add=lambda *a, **k: None)
+import events as E
+
+ok = True
+
+
+def check(cond, what):
+    global ok
+    print(("PASS " if cond else "FAIL ") + what)
+    ok = ok and bool(cond)
+
+
+d0 = tempfile.mkdtemp()
+for k in ("OUT", "CARDS", "EXPECT", "GDPNOW_CACHE", "HISTORY", "VM_REQUESTS", "IMPROVER_REQ", "REQUESTS", "SEED"):
+    setattr(E, k, os.path.join(d0, k.lower() + ".json"))
+
+# ---------------------------------------------------------------- the sources, from copies of their real pages
+ICS = "\r\n".join([
+    "BEGIN:VCALENDAR", "BEGIN:VEVENT", "DTSTART:20261202T133000Z", "SUMMARY:GDP by County and Personal Income by County\\, 2025",
+    "END:VEVENT", "BEGIN:VEVENT", "DTSTART:20261223T133000Z",
+    "SUMMARY:GDP (Third Estimate)\\, Industries\\, Corporate Profits\\, State GDP\\, and State Personal Income\\, 3rd Quart",
+    " er 2026", "END:VEVENT", "BEGIN:VEVENT", "DTSTART:20261223T133000Z", "SUMMARY:Personal Income and Outlays\\, November 2026",
+    "END:VEVENT", "BEGIN:VEVENT", "DTSTART:20250327T123000Z",
+    "SUMMARY:Gross Domestic Product\\, 4th Quarter and Year 2024 (Third Estimate)\\, GDP by Industry\\, and Corporate Profits",
+    "END:VEVENT", "BEGIN:VEVENT", "DTSTART:20250916T140000Z", "SUMMARY:Gross Domestic Product for Puerto Rico\\, 2023", "END:VEVENT",
+    "END:VCALENDAR"])
+ev = E.parse_ics(ICS)
+check(any(e["when"] == "2026-12-23T08:30" and e["title"].endswith("3rd Quarter 2026") for e in ev),
+      "the calendar file: folded lines joined, 13:30 UTC is 8:30 AM New York in December")
+check(any(e["when"] == "2025-03-27T08:30" for e in ev), "and 12:30 UTC is 8:30 AM in March (daylight time)")
+b = E.bea(ICS)
+gd = [e for e in b if e["kind"] == "gdp"]
+check([(e["when"], e["stage"]) for e in gd] == [("2026-12-23T08:30", "third"), ("2025-03-27T08:30", "third")],
+      f"GDP: both third estimates kept even though their titles say 'GDP by Industry'; GDP by County and Puerto Rico dropped ({[(e['when'], e['stage']) for e in gd]})")
+check(any(e["kind"] == "pce" and e["when"] == "2026-12-23T08:30" for e in b), "PCE (personal income and outlays) at 8:30 AM Dec 23")
+check(not any(e["when"].startswith("2026-12-03") for e in b), "and no GDP release on Dec 3 (the date the team accepted)")
+
+FOMC = ("<h4>2026 FOMC Meetings</h4><div>January</div><div>27-28</div><div>Minutes: Released February 18, 2026</div>"
+        "<div>December</div><div>8-9*</div><div>2027 FOMC Meetings</div><div>Jan/Feb</div><div>31-1</div>")
+f = E.fomc(FOMC)
+got = {(e["kind"], e["when"]) for e in f}
+check(("fomc", "2026-01-28T14:00") in got and ("fomc_minutes", "2026-02-18T14:00") in got, "Fed: decision 2 PM on the last day; minutes on the date the Fed posted")
+check(("fomc", "2026-12-09T14:00") in got and ("fomc_minutes", "2026-12-30T14:00") in got
+      and any(e.get("time_rule") for e in f if e["when"] == "2026-12-30T14:00"), "minutes not yet posted: 3 weeks later, marked as the Fed's practice")
+check(("fomc", "2027-02-01T14:00") in got, "a Jan/Feb meeting (Jan 31-Feb 1) ends Feb 1")
+
+FRED = ("<td>Friday December 04, 2026</td><td>7:30 am</td><td>Employment Situation</td>"
+        "<td>Friday January 08, 2027</td><td>Updated</td><td>7:30 am</td>")
+fr = E.fred_calendar(FRED, "jobs", "Jobs report")
+check([e["when"] for e in fr] == ["2026-12-04T08:30", "2027-01-08T08:30"], f"BLS dates via FRED: 7:30 Central is 8:30 New York ({[e['when'] for e in fr]})")
+
+NGS = ("<tr><td>November 26, 2026</td><td>November 25, 2026</td><td>Wednesday</td><td>12:00 p.m.</td></tr>"
+       "<tr><td>December 24, 2026</td><td>December 23, 2026</td><td>Wednesday</td><td>12:00 p.m.</td></tr>")
+g = E.eia_weekly(NGS, "eia_gas", "EIA natural gas storage report", 3, dt.date(2026, 11, 20), dt.date(2026, 12, 31))
+gw = [e["when"] for e in g]
+check("2026-11-25T12:00" in gw and "2026-12-23T12:00" in gw and "2026-12-03T10:30" in gw and "2026-11-26T10:30" not in gw,
+      f"EIA gas storage: Thursdays 10:30 AM, moved where EIA lists a holiday exception ({gw})")
+
+TD = [{"competitiveAuctionCloseDate": "2026-12-03T00:00:00", "competitiveAuctionCloseTime": "11:30 AM", "securityType": "Bill", "securityTerm": "4-Week"},
+      {"competitiveAuctionCloseDate": "2026-12-03T00:00:00", "competitiveAuctionCloseTime": "11:30 AM", "securityType": "Bill", "securityTerm": "8-Week"},
+      {"competitiveAuctionCloseDate": "2026-12-09T00:00:00", "competitiveAuctionCloseTime": "01:00 PM", "securityType": "Note", "securityTerm": "10-Year"}]
+t = E.treasury(TD)
+check([(e["kind"], e["when"]) for e in t] == [("auction_bill", "2026-12-03T11:30"), ("auction_bill", "2026-12-03T11:30"), ("auction_long", "2026-12-09T13:00")],
+      "Treasury: bills vs notes, at the close time TreasuryDirect lists")
+
+STEO = ("<th>Release date</th><th>Notes</th><td>November 2026</td><td>11/10/2026</td><td>December 2026</td><td>12/08/2026</td>"
+        "<td>January 2027</td><td>01/12/2027</td><h3>About the</h3><td>12/31/2030</td>")
+s_ = E.eia_steo(STEO)
+check([e["when"] for e in s_] == ["2026-11-10T12:00", "2026-12-08T12:00", "2027-01-12T12:00"], "EIA's energy outlook: its schedule, at noon")
+EPM = "<p>Release Date:</p><p>November 24, 2026</p><p>Next Release Date:</p><p>December 23, 2026</p>"
+p_ = E.eia_power(EPM)
+check([e["when"] for e in p_] == ["2026-11-24", "2026-12-23"], "EIA's power monthly: this and the next issue, no time (EIA publishes none)")
+
+today = dt.date(2026, 12, 2)
+PAGES = {E.BEA_ICS: ICS, E.FOMC: FOMC, E.NGS: NGS, E.WPSR: "", E.STEO: STEO, E.EPM: EPM, E.TD_UPCOMING: json.dumps(TD)}
+
+
+def fetch(url, binary=False):
+    if url.startswith("https://fred.stlouisfed.org/releases/calendar?rid=50"):
+        return FRED
+    if url.startswith("https://fred.stlouisfed.org/releases/calendar"):
+        return ""
+    if url in PAGES:
+        return PAGES[url]
+    raise RuntimeError("offline")
+
+
+import market
+cal = E.build(today, 60, fetch, market.is_holiday)
+ids = [e["id"] for e in cal["events"]]
+check(len(ids) == len(set(ids)), "every event has its own id (two bill auctions at 11:30 don't collide)")
+check(all(e["when"][:10] >= "2026-12-02" for e in cal["events"]) and any(e["when"] == "2025-03-27T08:30" for e in cal["past"]),
+      "past entries kept apart (they feed the history), the calendar is upcoming only")
+w = {e["when"]: e for e in cal["events"]}
+check(w.get("2026-12-04T08:30", {}).get("kind") == "jobs" and w.get("2026-12-23T08:30") and w.get("2026-12-03T08:30", {}).get("kind") == "claims"
+      and w.get("2026-12-08T12:00", {}).get("kind") == "eia_steo" and w.get("2026-12-18T16:00", {}).get("kind") == "index",
+      "jobs Fri 8:30, claims Thu 8:30, EIA outlook Tue noon, the quarterly rebalance on the third Friday after the close")
+check(cal["health"]["BLS via FRED: cpi"]["ok"] is False and cal["health"]["BEA (GDP, PCE)"]["ok"] is True,
+      "a source that returned nothing is flagged, never filled in")
+
+# ---------------------------------------------------------------- history, tests and cards
+seed = {"kinds": {"jobs": [str(d.date()) for d in pd.date_range("2016-01-08", "2026-11-06", freq="MS") + pd.Timedelta(days=6)]},
+        "gdp": {"2016-04-28": "advance", "2016-05-27": "second", "2016-06-28": "third", "2025-03-27": "third"}}
+json.dump(seed, open(E.SEED, "w"))
+pj = E.past_days("jobs", [], today=today, seed=E._seed())
+check(len(pj) == len(seed["kinds"]["jobs"]) and pj[-1]["day"] == "2026-11-07", "jobs history from the archive file")
+pg = E.past_days("gdp", [{"kind": "gdp", "stage": "third", "when": "2026-09-30T08:30"}], today=today, stage="third", seed=E._seed())
+check([x["day"] for x in pg] == ["2016-06-28", "2025-03-27", "2026-09-30"], "third estimates: the archive plus the calendar's own past entries")
+pa = E.past_days("gdp", [], [{"release": "2016-04-28", "surprise": -0.7}], today=today, stage="advance", seed=E._seed())
+check(pa == [{"day": "2016-04-28", "surprise": -0.7}], "advance estimates carry the GDPNow surprise")
+pc = E.past_days("claims", [], today=today)
+check(len(pc) > 500 and all(dt.date.fromisoformat(x["day"]).weekday() == 3 and x["approx"] for x in pc), "claims: every Thursday, marked approximate")
+
+rng = np.random.default_rng(7)
+days = pd.bdate_range("2016-01-04", "2026-12-01")
+cols = sorted({t for g in E.GROUPS.values() for t in g})
+R = pd.DataFrame(rng.normal(0, 0.02, (len(days), len(cols))), index=days, columns=cols)
+evd = [{"day": str(d.date())} for d in days[::21]]
+rx = E.reactions(evd, R)
+check(rx["uranium miners"]["n"] == len(evd) and 0 <= rx["uranium miners"]["big_pct"] <= 100, "reactions per group")
+n = 111
+bar = E.bar_for(n)
+check(abs(bar - 3.07) < 0.01, f"luck bar for 111 tests {bar:.2f}")
+v = E.verdict(rx, bar)
+check(v["call"] == "nothing" and "under the bar" in v["why"], f"noise: nothing, because the test says so ({v['why'][:90]})")
+R2 = R.copy()
+for d in evd:
+    R2.loc[pd.Timestamp(d["day"]), E.GROUPS["uranium miners"]] += 0.03
+v2 = E.verdict(E.reactions(evd, R2), bar)
+check(v2["call"] == "trade" and "uranium miners rise" in v2["why"], f"a real effect, in both halves: trade ({v2['why'][:80]})")
+v3 = E.verdict(E.reactions(evd[:5], R), bar)
+check(v3["call"] == "no test yet" and "5 past releases" in v3["why"], "5 releases: no test yet, and it says when the test runs")
+x = E.expectation(rx)
+check(0 < x["p_up"] < 1 and 0 < x["p_big"] < 1 and x["n"] == len(evd), "registered odds from the history")
+
+# ---------------------------------------------------------------- the evening run
+json.dump({"track": [{"release": "2016-04-28", "quarter": "2016-03-31", "gdpnow": 0.6, "actual": 0.5, "surprise": -0.1}],
+           "latest": ["2026-11-25", 2.9], "bea_latest": ["Q3 2026", 4.3, "Nov 25, 2026"]}, open(E.GDPNOW_CACHE, "w"))
+json.dump({"items": [{"id": "gdp-ask", "kind": "gdp", "asked": "2026-12-02", "why": "Faudel asked about the GDP tomorrow"}]}, open(E.REQUESTS, "w"))
+posts = []
+st = {"flags": {}}
+check(E.evening(st, dt.datetime(2026, 12, 2, 20, 0), lambda t_, c: posts.append((t_, c)), fetch, market.is_holiday) is None, "not before 8:15 PM")
+cards = E.evening(st, dt.datetime(2026, 12, 2, 20, 16), lambda t_, c: posts.append((t_, c)), fetch, market.is_holiday,
+                  load_returns=lambda: R)
+txt = [p[0] for p in posts]
+check(st["flags"].get("events:2026-12-02") and os.path.exists(E.OUT) and os.path.exists(E.CARDS), "ran once, saved the calendar and the cards")
+check(txt and txt[0].startswith("Card, as asked") and "2026-12-23 08:30 ET" in txt[0] and "Q3 2026 stands at 4.3%" in txt[0],
+      "Faudel's GDP question: the Dec 23 card first, with BEA's current estimate as the expectation")
+check(any(t_.startswith("Jobs report") and "2026-12-04 08:30 ET" in t_ and "Verdict:" in t_ for t_ in txt), "the jobs card (Fri 8:30) posted 2 days ahead")
+check(any(t_.startswith("Routine events next") and "jobless claims" in t_ for t_ in txt), "routine events in one post")
+check(any("returned nothing" in t_ and "never guessed" in t_ for t_ in txt), "the empty sources are named in a post")
+reg = json.load(open(E.EXPECT))["items"]
+check(reg and all(r["day"] == "2026-12-03" for r in reg), "odds registered for the next session's events only")
+imp = json.load(open(E.IMPROVER_REQ))["items"]
+check(any(i["what"].startswith("build the test for") for i in imp), "a card without enough history queues its test with the Improver")
+n_posts = len(posts)
+E.evening(st, dt.datetime(2026, 12, 2, 22, 0), lambda t_, c: posts.append((t_, c)), fetch, market.is_holiday, load_returns=lambda: R)
+check(len(posts) == n_posts, "once a day")
+st["flags"].pop("events:2026-12-02")
+E.evening(st, dt.datetime(2026, 12, 2, 22, 0), lambda t_, c: posts.append((t_, c)), fetch, market.is_holiday, load_returns=lambda: R)
+check(not any(p[0].startswith("Card, as asked") or p[0].startswith("Jobs report") for p in posts[n_posts:]), "a card is posted once")
+
+# grading: the next day closes up, odds graded with a Brier score
+R3 = pd.concat([R, pd.DataFrame([[0.05] * len(cols)], index=[pd.Timestamp("2026-12-03")], columns=cols)])
+gr = E.grade(R3, dt.date(2026, 12, 3))
+check(all(x.get("graded") and x["up"] and x["big"] for x in gr["items"] if x["day"] == "2026-12-03") and gr["score"]["graded"] == len(reg),
+      "graded by code the next evening: miners up 5%, a big day")
+check(E.score_lines()[0].startswith(f"Event expectations: {len(reg)} graded"), "the Saturday report line")
+rid = E.register_claim("miners up after the jobs report", "2026-12-04", 0.6, today=today)
+check(rid and E.register_claim("too late", "2026-12-01", 0.6, today=today) is None, "a team call registers; one for a past day doesn't")
+
+# ---------------------------------------------------------------- Faudel's questions
+check(E.kinds_in("you guys are taking into account the gdp tmr right?") == ["gdp"], "'the gdp tmr' is a GDP question")
+check(E.kinds_in("what did the fed minutes say") == ["fomc_minutes", "fomc"] and E.kinds_in("I'm fed up") == [], "Fed words, not 'fed up'")
+c, t_ = E.card_for("gdp", today, load_returns=lambda: R)
+check(c and c["when"] == "2026-12-23T08:30" and "Verdict:" in t_, "on demand: the next GDP card from the calendar")
+c2, why = E.card_for("ppi", today, load_returns=lambda: R)
+check(c2 is None and "no ppi event" in why, "no PPI on the calendar (FRED returned nothing): said so, nothing invented")
+E.ask("cpi", "CPI next week?", today)
+check([r["kind"] for r in E.requests_due({"flags": {}})] == ["gdp", "cpi"], "his question is logged for the evening run")
+check(E.improver_request("x", "y", "z", today=today) and not E.improver_request("x", "y", "z", today=today), "a miss is queued once")
+view = E.calendar_view(today, 10)
+check(any(e["kind"] == "jobs" and isinstance(e["card"], dict) for e in view["events"]), "the team sees the calendar with each card's verdict")
+tl = E.tomorrow_lines(st, today, market.is_holiday)
+check(tl and all(l.startswith(("08:30", "10:30", "11:30")) for l in tl), f"the 8:45 PM post's event lines ({tl[:2]})")
+
+import preopen
+txt = preopen.build({}, today, [], {"setups": {}}, "calm", [], tl)
+check("Events (official times" in txt and "08:30 Weekly jobless claims" in txt, "the pre-open post lists tomorrow's events with the odds")
+
+print("t50 OK" if ok else "t50 FAILED")
+sys.exit(0 if ok else 1)
