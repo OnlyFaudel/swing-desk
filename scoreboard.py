@@ -204,6 +204,66 @@ def lines_funds(pl):
     return out
 
 
+def lines_concepts():
+    """The day-trader concepts lab (daytrade_concepts.py): how far the history is, what passes, the best so far."""
+    try:
+        d = json.load(open(os.path.join(ROOT, "memory", "daytrade_concepts.json")))
+    except Exception:
+        return ["The day-trader concepts start their nightly runs this week; no results yet."]
+    out = [f"{d['trials']} rules tested (family {d['family']}, luck bar {d['bar']}), {d.get('days_cached', 0)} days of 1-minute history "
+           f"replayed so far ({d.get('first_day')} to {d.get('last_day')}). "
+           + (f"Passing: {', '.join(d['passes'])}; they go to the paper desk, never straight to money." if d.get("passes")
+              else "None passes yet.")]
+    for b_ in (d.get("best") or [])[:3]:
+        out.append(f"{b_['rule']}: {b_['avg_pct_per_day']:+.3f}% a day after costs over {b_['days']} days, t {b_['t']} "
+                   f"(halves {b_['older_half']:+.3f} / {b_['newer_half']:+.3f}).")
+    return out
+
+
+def lines_improvements(now):
+    """The change log, week by week: is the team improving itself (changelog.py)."""
+    try:
+        import changelog
+        ws = changelog.weeks(now, 6)
+    except Exception as e:
+        return [f"Change log unreadable ({type(e).__name__})."]
+    if not any(sum(w[k] for k in ("tried", "passed", "shipped", "failed", "rolled_back")) for w in ws):
+        return ["No improvements logged yet. The Improver runs every evening and on weekends from Dec 2."]
+    out = ["Week of: tried / passed / shipped / failed / rolled back."]
+    for w in ws:
+        out.append(f"{w['week']}: {w['tried']} / {w['passed']} / {w['shipped']} / {w['failed']} / {w['rolled_back']}"
+                   + (f". Shipped: {'; '.join(w['shipped_what'][:3])}" if w["shipped_what"] else ""))
+    return out
+
+
+def _world_lines():
+    try:
+        import worldbrief
+        return worldbrief.lines(json.load(open(worldbrief.OUT)))
+    except FileNotFoundError:
+        return ["The first world brief lands this weekend; its expectations get graded as they come due."]
+    except Exception as e:
+        return [f"World brief grades unreadable ({type(e).__name__})."]
+
+
+def _econ_lines():
+    try:
+        import econ
+        return econ.lines(json.load(open(econ.OUT)))
+    except FileNotFoundError:
+        return ["The econometrics run Saturdays at 6 AM; the first results land here next week."]
+    except Exception as e:
+        return [f"Econometrics unreadable ({type(e).__name__})."]
+
+
+def _twin_lines(st):
+    try:
+        import twin
+        return twin.lines(st.get("twin"))
+    except Exception as e:
+        return [f"Twin unreadable ({type(e).__name__})."]
+
+
 def saturday(st, cfg, now, post=None, notify=None, docs=None):
     """Saturdays from 9 AM, once. Returns the page path."""
     if now.weekday() != 5 or now.time() < dt.time(9, 0) or (st.get("flags") or {}).get(f"saturday_report:{now.date()}"):
@@ -218,6 +278,11 @@ def saturday(st, cfg, now, post=None, notify=None, docs=None):
         {"title": "Were the skips right?", "paragraphs": lines_skips(st.get("skip_grades"))},
         {"title": "Exit test (rebound setups)", "paragraphs": lines_exits()},
         {"title": "Big money (13F funds): would copying them have paid?", "paragraphs": lines_funds(st.get("players"))},
+        {"title": "Day-trader concepts as tested rules", "paragraphs": lines_concepts()},
+        {"title": "Getting better: what the team changed, week by week", "paragraphs": lines_improvements(now)},
+        {"title": "The aggressive twin vs our careful book", "paragraphs": _twin_lines(st)},
+        {"title": "What moved our stocks, and what leads what", "paragraphs": _econ_lines()},
+        {"title": "The world brief: did the team's common sense hold up?", "paragraphs": _world_lines()},
         {"title": "How each agent developed", "paragraphs": ["Agent notebooks, weekly grades and version history start the week of "
                                                              "Dec 7; the first development report is Saturday, Dec 12."]},
     ]
