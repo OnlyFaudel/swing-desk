@@ -1,112 +1,112 @@
 {
- "built": "2026-12-01 04:29",
+ "built": "2026-12-02 04:15",
  "method": "Events: research/licensing/events.json (each dated, sourced, with the company named and the listed stocks in the same line of business). Prices: official daily closes (data/daily, Alpaca bars), never Yahoo. For each event and stock: the 20 trading days before (did it run up into the date?), the reaction day, and the 5 and 20 days after the reaction day, each minus SPY over the same days and minus our sector basket (equal weight of every stock in the event file), because 2026's 54% sector slide would otherwise make every 20-day number look bad. Events whose public date isn't confirmed are left out until it is. Grouped by kind, by direct vs read-through, and by timing (approvals that came early vs the rest). Context for the team and the Jackpot desk, not a trading rule: no trials are logged.",
- "line": "Licensing history 2022-26 (medians vs the S&P, then vs our sector basket; official prices): approvals for the company itself (13 events) -2.3% on the day after +2.5% in the 20 days before, -5.0% over the next 20 (+1.1% vs the sector); read-through names (21 stock-events) +0.2% on the day, -4.1% over 20 (-3.2% vs the sector); early approvals (3 events) +1.5% on the day, -18.2% over 20 (-9.9% vs the sector); delays (3) -1.1% on the day, -12.8% over 20 (-24.6% vs the sector); denials: 2 stock-events, too few to read. Small samples: context, not a rule.",
+ "line": "Licensing history 2022-26 (medians vs the S&P, then vs our sector basket; official prices): approvals for the company itself (19 events) -1.9% on the day after +3.1% in the 20 days before, -2.2% over the next 20 (+0.5% vs the sector); read-through names (32 stock-events) -0.4% on the day, -1.5% over 20 (-0.3% vs the sector); early approvals (3 events) +1.5% on the day, -18.2% over 20 (-12.5% vs the sector); delays (4) -0.2% on the day, -6.6% over 20 (-7.4% vs the sector); denials: 6 stock-events, too few to read. Small samples: context, not a rule.",
  "groups": [
   {
    "name": "Approvals, the company itself",
-   "pairs": 13,
-   "events": 13,
+   "pairs": 19,
+   "events": 19,
    "pre20_x": {
-    "n": 13,
-    "mean": 9.55,
-    "median": 2.47,
-    "up_share": 0.62
+    "n": 19,
+    "mean": 7.42,
+    "median": 3.1,
+    "up_share": 0.68
    },
    "r0_x": {
-    "n": 13,
-    "mean": -1.16,
-    "median": -2.34,
-    "up_share": 0.31
+    "n": 19,
+    "mean": -0.09,
+    "median": -1.93,
+    "up_share": 0.42
    },
    "r5_x": {
-    "n": 13,
-    "mean": 1.42,
-    "median": 1.86,
-    "up_share": 0.62
+    "n": 19,
+    "mean": 1.38,
+    "median": 0.22,
+    "up_share": 0.53
    },
    "r20_x": {
-    "n": 13,
-    "mean": -2.66,
-    "median": -4.96,
-    "up_share": 0.23
+    "n": 19,
+    "mean": 0.33,
+    "median": -2.16,
+    "up_share": 0.42
    },
    "pre20_b": {
-    "n": 13,
-    "mean": 13.1,
-    "median": 4.55,
-    "up_share": 0.92
+    "n": 19,
+    "mean": 8.01,
+    "median": 4.2,
+    "up_share": 0.74
    },
    "r0_b": {
-    "n": 13,
-    "mean": -0.98,
-    "median": 0.35,
-    "up_share": 0.54
+    "n": 19,
+    "mean": -0.22,
+    "median": 0.03,
+    "up_share": 0.58
    },
    "r5_b": {
-    "n": 13,
-    "mean": 0.19,
-    "median": 1.05,
-    "up_share": 0.62
+    "n": 19,
+    "mean": 0.13,
+    "median": -0.75,
+    "up_share": 0.42
    },
    "r20_b": {
-    "n": 13,
-    "mean": -1.12,
-    "median": 1.07,
-    "up_share": 0.54
+    "n": 19,
+    "mean": -0.78,
+    "median": 0.48,
+    "up_share": 0.53
    }
   },
   {
    "name": "Approvals, read-through names",
-   "pairs": 21,
-   "events": 11,
+   "pairs": 32,
+   "events": 16,
    "pre20_x": {
-    "n": 21,
-    "mean": -1.24,
-    "median": -8.07,
-    "up_share": 0.29
+    "n": 32,
+    "mean": 3.27,
+    "median": -4.24,
+    "up_share": 0.41
    },
    "r0_x": {
-    "n": 21,
-    "mean": 1.09,
-    "median": 0.18,
-    "up_share": 0.52
+    "n": 32,
+    "mean": 0.3,
+    "median": -0.39,
+    "up_share": 0.47
    },
    "r5_x": {
-    "n": 21,
-    "mean": -3.55,
-    "median": -0.06,
-    "up_share": 0.48
+    "n": 32,
+    "mean": 0.99,
+    "median": 0.34,
+    "up_share": 0.59
    },
    "r20_x": {
-    "n": 17,
-    "mean": -5.84,
-    "median": -4.09,
-    "up_share": 0.35
+    "n": 28,
+    "mean": -0.31,
+    "median": -1.48,
+    "up_share": 0.46
    },
    "pre20_b": {
-    "n": 21,
-    "mean": 2.55,
-    "median": 2.16,
-    "up_share": 0.52
+    "n": 32,
+    "mean": 3.11,
+    "median": -1.73,
+    "up_share": 0.44
    },
    "r0_b": {
-    "n": 21,
-    "mean": -0.14,
-    "median": -0.36,
-    "up_share": 0.43
+    "n": 32,
+    "mean": -0.31,
+    "median": -0.72,
+    "up_share": 0.41
    },
    "r5_b": {
-    "n": 21,
-    "mean": -1.81,
-    "median": -1.53,
-    "up_share": 0.33
+    "n": 32,
+    "mean": 0.38,
+    "median": -0.11,
+    "up_share": 0.5
    },
    "r20_b": {
-    "n": 17,
-    "mean": -1.86,
-    "median": -3.19,
-    "up_share": 0.35
+    "n": 28,
+    "mean": 0.41,
+    "median": -0.29,
+    "up_share": 0.43
    }
   },
   {
@@ -139,185 +139,185 @@
    },
    "pre20_b": {
     "n": 13,
-    "mean": -5.17,
-    "median": -7.53,
+    "mean": -6.2,
+    "median": -7.94,
     "up_share": 0.31
    },
    "r0_b": {
     "n": 13,
-    "mean": 0.71,
-    "median": -0.06,
+    "mean": 0.73,
+    "median": -0.09,
     "up_share": 0.46
    },
    "r5_b": {
     "n": 13,
-    "mean": -1.36,
-    "median": -1.53,
-    "up_share": 0.31
+    "mean": -2.21,
+    "median": -2.9,
+    "up_share": 0.23
    },
    "r20_b": {
     "n": 9,
-    "mean": -5.87,
-    "median": -9.94,
-    "up_share": 0.33
+    "mean": -7.56,
+    "median": -12.52,
+    "up_share": 0.22
    }
   },
   {
    "name": "Approvals on time or with no schedule (all names)",
-   "pairs": 21,
-   "events": 12,
+   "pairs": 38,
+   "events": 21,
    "pre20_x": {
-    "n": 21,
-    "mean": 12.66,
-    "median": 1.75,
-    "up_share": 0.57
+    "n": 38,
+    "mean": 10.88,
+    "median": 2.2,
+    "up_share": 0.63
    },
    "r0_x": {
-    "n": 21,
-    "mean": -1.45,
-    "median": -2.34,
-    "up_share": 0.29
+    "n": 38,
+    "mean": -0.8,
+    "median": -2.02,
+    "up_share": 0.37
    },
    "r5_x": {
-    "n": 21,
-    "mean": -0.06,
-    "median": 0.22,
-    "up_share": 0.57
+    "n": 38,
+    "mean": 2.97,
+    "median": 1.13,
+    "up_share": 0.61
    },
    "r20_x": {
-    "n": 21,
-    "mean": -0.0,
-    "median": -1.93,
-    "up_share": 0.38
+    "n": 38,
+    "mean": 3.46,
+    "median": 0.49,
+    "up_share": 0.53
    },
    "pre20_b": {
-    "n": 21,
-    "mean": 13.87,
-    "median": 6.31,
-    "up_share": 0.9
+    "n": 38,
+    "mean": 8.75,
+    "median": 4.04,
+    "up_share": 0.63
    },
    "r0_b": {
-    "n": 21,
-    "mean": -1.19,
-    "median": -0.55,
-    "up_share": 0.48
+    "n": 38,
+    "mean": -0.62,
+    "median": -0.51,
+    "up_share": 0.47
    },
    "r5_b": {
-    "n": 21,
-    "mean": -0.86,
-    "median": 1.01,
-    "up_share": 0.52
+    "n": 38,
+    "mean": 1.14,
+    "median": 0.93,
+    "up_share": 0.55
    },
    "r20_b": {
-    "n": 21,
-    "mean": 0.32,
-    "median": -0.03,
-    "up_share": 0.48
+    "n": 38,
+    "mean": 1.7,
+    "median": 0.32,
+    "up_share": 0.53
    }
   },
   {
    "name": "Delays and slips (all names)",
-   "pairs": 5,
-   "events": 3,
+   "pairs": 7,
+   "events": 4,
    "pre20_x": {
-    "n": 5,
-    "mean": 10.71,
-    "median": -7.15,
-    "up_share": 0.4
+    "n": 7,
+    "mean": 2.58,
+    "median": -11.86,
+    "up_share": 0.29
    },
    "r0_x": {
-    "n": 5,
-    "mean": -3.35,
-    "median": -1.1,
-    "up_share": 0.2
+    "n": 7,
+    "mean": -1.7,
+    "median": -0.17,
+    "up_share": 0.43
    },
    "r5_x": {
-    "n": 5,
-    "mean": -8.01,
-    "median": -9.44,
-    "up_share": 0.2
+    "n": 7,
+    "mean": -5.02,
+    "median": -2.63,
+    "up_share": 0.43
    },
    "r20_x": {
-    "n": 3,
-    "mean": -8.26,
-    "median": -12.77,
-    "up_share": 0.33
+    "n": 5,
+    "mean": -6.74,
+    "median": -6.62,
+    "up_share": 0.2
    },
    "pre20_b": {
-    "n": 5,
-    "mean": 8.98,
-    "median": -2.29,
-    "up_share": 0.4
+    "n": 7,
+    "mean": 6.92,
+    "median": -0.55,
+    "up_share": 0.43
    },
    "r0_b": {
-    "n": 5,
-    "mean": -0.39,
-    "median": -0.23,
-    "up_share": 0.4
+    "n": 7,
+    "mean": -0.18,
+    "median": -0.13,
+    "up_share": 0.43
    },
    "r5_b": {
-    "n": 5,
-    "mean": -4.07,
-    "median": -4.31,
+    "n": 7,
+    "mean": -3.61,
+    "median": -2.9,
     "up_share": 0.0
    },
    "r20_b": {
-    "n": 3,
-    "mean": -22.89,
-    "median": -24.62,
+    "n": 5,
+    "mean": -14.08,
+    "median": -7.44,
     "up_share": 0.0
    }
   },
   {
    "name": "Denials (all names)",
-   "pairs": 2,
-   "events": 2,
+   "pairs": 6,
+   "events": 4,
    "pre20_x": {
-    "n": 2,
-    "mean": -5.36,
-    "median": -5.36,
+    "n": 6,
+    "mean": -7.08,
+    "median": -8.79,
     "up_share": 0.0
    },
    "r0_x": {
-    "n": 2,
-    "mean": -0.79,
-    "median": -0.79,
-    "up_share": 0.5
+    "n": 6,
+    "mean": -2.64,
+    "median": -2.48,
+    "up_share": 0.33
    },
    "r5_x": {
-    "n": 2,
-    "mean": -1.64,
-    "median": -1.64,
-    "up_share": 0.5
+    "n": 6,
+    "mean": 6.36,
+    "median": 2.15,
+    "up_share": 0.67
    },
    "r20_x": {
-    "n": 2,
-    "mean": -5.7,
-    "median": -5.7,
-    "up_share": 0.0
+    "n": 6,
+    "mean": 7.36,
+    "median": 4.62,
+    "up_share": 0.67
    },
    "pre20_b": {
-    "n": 2,
-    "mean": -4.48,
-    "median": -4.48,
-    "up_share": 0.5
+    "n": 6,
+    "mean": -13.64,
+    "median": -16.12,
+    "up_share": 0.17
    },
    "r0_b": {
-    "n": 2,
-    "mean": 1.46,
-    "median": 1.46,
+    "n": 6,
+    "mean": -0.29,
+    "median": 0.42,
     "up_share": 0.5
    },
    "r5_b": {
-    "n": 2,
-    "mean": -0.28,
-    "median": -0.28,
+    "n": 6,
+    "mean": 1.78,
+    "median": -0.27,
     "up_share": 0.5
    },
    "r20_b": {
-    "n": 2,
-    "mean": -0.79,
-    "median": -0.79,
+    "n": 6,
+    "mean": 1.0,
+    "median": -1.32,
     "up_share": 0.5
    }
   }
@@ -351,14 +351,14 @@
    },
    "r0_b": {
     "n": 1,
-    "mean": 3.55,
-    "median": 3.55,
+    "mean": 3.5,
+    "median": 3.5,
     "up_share": 1.0
    },
    "r20_b": {
     "n": 1,
-    "mean": -1.07,
-    "median": -1.07,
+    "mean": -1.45,
+    "median": -1.45,
     "up_share": 0.0
    },
    "events": [
@@ -370,7 +370,7 @@
      "r0_x": -2.1,
      "r5_x": 0.04,
      "r20_x": -5.24,
-     "r20_b": -1.07
+     "r20_b": -1.45
     }
    ]
   },
@@ -402,14 +402,14 @@
    },
    "r0_b": {
     "n": 3,
-    "mean": -1.24,
-    "median": -0.23,
+    "mean": -0.87,
+    "median": -0.13,
     "up_share": 0.33
    },
    "r20_b": {
     "n": 2,
-    "mean": 7.81,
-    "median": 7.81,
+    "mean": 8.76,
+    "median": 8.76,
     "up_share": 0.5
    },
    "events": [
@@ -421,7 +421,7 @@
      "r0_x": 0.97,
      "r5_x": 8.52,
      "r20_x": 25.67,
-     "r20_b": 18.94
+     "r20_b": 21.23
     },
     {
      "date": "2026-10-14",
@@ -431,7 +431,7 @@
      "r0_x": -4.35,
      "r5_x": 0.22,
      "r20_x": -7.5,
-     "r20_b": -3.33
+     "r20_b": -3.71
     },
     {
      "date": "2026-11-13",
@@ -446,42 +446,42 @@
    ]
   },
   "CEG": {
-   "pairs": 5,
+   "pairs": 8,
    "pre20_x": {
-    "n": 5,
-    "mean": -2.3,
-    "median": -1.4,
-    "up_share": 0.4
+    "n": 8,
+    "mean": -1.36,
+    "median": 1.4,
+    "up_share": 0.5
    },
    "r0_x": {
-    "n": 5,
-    "mean": -1.36,
-    "median": -1.86,
-    "up_share": 0.4
+    "n": 8,
+    "mean": -2.29,
+    "median": -1.9,
+    "up_share": 0.38
    },
    "r5_x": {
-    "n": 5,
-    "mean": 1.13,
-    "median": 2.09,
-    "up_share": 0.8
+    "n": 8,
+    "mean": 1.43,
+    "median": 1.87,
+    "up_share": 0.62
    },
    "r20_x": {
-    "n": 5,
-    "mean": -1.69,
-    "median": -1.93,
-    "up_share": 0.4
+    "n": 8,
+    "mean": 0.04,
+    "median": 0.63,
+    "up_share": 0.5
    },
    "r0_b": {
-    "n": 5,
-    "mean": -1.42,
-    "median": -1.21,
-    "up_share": 0.2
+    "n": 8,
+    "mean": -1.55,
+    "median": -0.86,
+    "up_share": 0.38
    },
    "r20_b": {
-    "n": 5,
-    "mean": -3.18,
-    "median": 1.62,
-    "up_share": 0.6
+    "n": 8,
+    "mean": -5.59,
+    "median": -0.75,
+    "up_share": 0.5
    },
    "events": [
     {
@@ -492,7 +492,7 @@
      "r0_x": -1.86,
      "r5_x": 2.55,
      "r20_x": -3.29,
-     "r20_b": 4.46
+     "r20_b": 3.0
     },
     {
      "date": "2026-07-30",
@@ -502,7 +502,7 @@
      "r0_x": 0.5,
      "r5_x": -4.56,
      "r20_x": 3.19,
-     "r20_b": -4.29
+     "r20_b": -1.54
     },
     {
      "date": "2026-09-18",
@@ -512,7 +512,7 @@
      "r0_x": -2.96,
      "r5_x": 2.09,
      "r20_x": 6.34,
-     "r20_b": 20.86
+     "r20_b": 17.13
     },
     {
      "date": "2025-12-17",
@@ -522,7 +522,7 @@
      "r0_x": -5.64,
      "r5_x": 3.91,
      "r20_x": -12.77,
-     "r20_b": -38.54
+     "r20_b": -35.2
     },
     {
      "date": "2022-11-18",
@@ -532,47 +532,77 @@
      "r0_x": 3.16,
      "r5_x": 1.65,
      "r20_x": -1.93,
-     "r20_b": 1.62
+     "r20_b": 0.04
+    },
+    {
+     "date": "2024-11-04",
+     "kind": "denial",
+     "relation": "readthrough",
+     "title": "FERC rejects the amended Susquehanna-Amazon interconnection service agreement (2-1 vote)",
+     "r0_x": -12.24,
+     "r5_x": -0.07,
+     "r20_x": 3.56,
+     "r20_b": -8.56
+    },
+    {
+     "date": "2025-09-30",
+     "kind": "approval",
+     "relation": "direct",
+     "title": "NRC restores Peach Bottom's 80-year licence end dates (2053/2054) after the new environmental review",
+     "r0_x": -1.93,
+     "r5_x": 8.4,
+     "r20_x": 13.85,
+     "r20_b": 3.61
+    },
+    {
+     "date": "2025-12-16",
+     "kind": "approval",
+     "relation": "direct",
+     "title": "NRC renews Clinton (initial, to 2047) and Dresden (subsequent, to 2049/2051) licences (Constellation release)",
+     "r0_x": 2.65,
+     "r5_x": -2.51,
+     "r20_x": -8.65,
+     "r20_b": -23.19
     }
    ]
   },
   "DNN": {
-   "pairs": 2,
+   "pairs": 5,
    "pre20_x": {
-    "n": 2,
-    "mean": 3.04,
-    "median": 3.04,
-    "up_share": 1.0
+    "n": 5,
+    "mean": 1.51,
+    "median": 1.81,
+    "up_share": 0.8
    },
    "r0_x": {
-    "n": 2,
-    "mean": -0.33,
-    "median": -0.33,
-    "up_share": 0.5
+    "n": 5,
+    "mean": 2.73,
+    "median": 4.6,
+    "up_share": 0.8
    },
    "r5_x": {
-    "n": 2,
-    "mean": 4.52,
-    "median": 4.52,
-    "up_share": 1.0
+    "n": 5,
+    "mean": 2.85,
+    "median": 3.45,
+    "up_share": 0.8
    },
    "r20_x": {
-    "n": 2,
-    "mean": -6.13,
-    "median": -6.13,
-    "up_share": 0.0
+    "n": 5,
+    "mean": -0.94,
+    "median": -1.93,
+    "up_share": 0.4
    },
    "r0_b": {
-    "n": 2,
-    "mean": 0.05,
-    "median": 0.05,
-    "up_share": 0.5
+    "n": 5,
+    "mean": 1.76,
+    "median": 2.21,
+    "up_share": 0.8
    },
    "r20_b": {
-    "n": 2,
-    "mean": -2.57,
-    "median": -2.57,
-    "up_share": 0.5
+    "n": 5,
+    "mean": 1.42,
+    "median": 0.9,
+    "up_share": 0.6
    },
    "events": [
     {
@@ -583,7 +613,7 @@
      "r0_x": 4.6,
      "r5_x": 3.45,
      "r20_x": -10.33,
-     "r20_b": -6.26
+     "r20_b": -6.49
     },
     {
      "date": "2026-03-05",
@@ -593,7 +623,37 @@
      "r0_x": -5.27,
      "r5_x": 5.59,
      "r20_x": -1.93,
-     "r20_b": 1.11
+     "r20_b": 0.9
+    },
+    {
+     "date": "2023-11-09",
+     "kind": "approval",
+     "relation": "readthrough",
+     "title": "Saskatchewan grants provincial environmental assessment approval for NexGen's Rook I",
+     "r0_x": 4.75,
+     "r5_x": 7.69,
+     "r20_x": 11.76,
+     "r20_b": 9.71
+    },
+    {
+     "date": "2025-03-12",
+     "kind": "delay",
+     "relation": "readthrough",
+     "title": "CNSC proposes Rook I hearing dates of Nov 19 2025 and Feb 9-13 2026; NexGen 'considering the implications of the timing'",
+     "r0_x": 3.88,
+     "r5_x": 3.45,
+     "r20_x": -6.62,
+     "r20_b": -5.39
+    },
+    {
+     "date": "2025-08-05",
+     "kind": "approval",
+     "relation": "direct",
+     "title": "Saskatchewan grants provincial environmental assessment approval for Denison's Wheeler River (Phoenix ISR)",
+     "r0_x": 5.67,
+     "r5_x": -5.92,
+     "r20_x": 2.4,
+     "r20_b": 8.37
     }
    ]
   },
@@ -625,14 +685,14 @@
    },
    "r0_b": {
     "n": 2,
-    "mean": -0.23,
-    "median": -0.23,
+    "mean": -0.3,
+    "median": -0.3,
     "up_share": 0.5
    },
    "r20_b": {
     "n": 2,
-    "mean": 10.86,
-    "median": 10.86,
+    "mean": 9.09,
+    "median": 9.09,
     "up_share": 1.0
    },
    "events": [
@@ -644,7 +704,7 @@
      "r0_x": -0.79,
      "r5_x": 2.04,
      "r20_x": 10.72,
-     "r20_b": 16.82
+     "r20_b": 15.84
     },
     {
      "date": "2026-09-29",
@@ -654,47 +714,47 @@
      "r0_x": 1.52,
      "r5_x": 4.98,
      "r20_x": -7.72,
-     "r20_b": 4.9
+     "r20_b": 2.33
     }
    ]
   },
   "LEU": {
-   "pairs": 6,
+   "pairs": 8,
    "pre20_x": {
-    "n": 6,
-    "mean": -4.97,
+    "n": 8,
+    "mean": -8.26,
     "median": -12.8,
-    "up_share": 0.33
-   },
-   "r0_x": {
-    "n": 6,
-    "mean": 2.15,
-    "median": 1.22,
-    "up_share": 0.67
-   },
-   "r5_x": {
-    "n": 6,
-    "mean": -5.52,
-    "median": -3.37,
-    "up_share": 0.17
-   },
-   "r20_x": {
-    "n": 4,
-    "mean": 2.95,
-    "median": -6.18,
     "up_share": 0.25
    },
-   "r0_b": {
+   "r0_x": {
+    "n": 8,
+    "mean": 3.31,
+    "median": 3.08,
+    "up_share": 0.75
+   },
+   "r5_x": {
+    "n": 8,
+    "mean": -3.06,
+    "median": -0.94,
+    "up_share": 0.38
+   },
+   "r20_x": {
     "n": 6,
-    "mean": 0.84,
-    "median": 1.17,
-    "up_share": 0.67
+    "mean": -0.0,
+    "median": -6.18,
+    "up_share": 0.17
+   },
+   "r0_b": {
+    "n": 8,
+    "mean": 2.7,
+    "median": 2.8,
+    "up_share": 0.75
    },
    "r20_b": {
-    "n": 4,
-    "mean": 0.02,
-    "median": -1.28,
-    "up_share": 0.5
+    "n": 6,
+    "mean": 0.21,
+    "median": -0.21,
+    "up_share": 0.33
    },
    "events": [
     {
@@ -705,7 +765,7 @@
      "r0_x": -4.22,
      "r5_x": -1.81,
      "r20_x": 33.62,
-     "r20_b": 16.27
+     "r20_b": 17.74
     },
     {
      "date": "2026-01-05",
@@ -715,7 +775,7 @@
      "r0_x": 9.58,
      "r5_x": 1.86,
      "r20_x": -6.9,
-     "r20_b": -13.63
+     "r20_b": -11.34
     },
     {
      "date": "2026-03-04",
@@ -725,7 +785,7 @@
      "r0_x": 2.2,
      "r5_x": -0.06,
      "r20_x": -5.45,
-     "r20_b": 0.65
+     "r20_b": -0.33
     },
     {
      "date": "2026-11-09",
@@ -745,7 +805,7 @@
      "r0_x": -4.73,
      "r5_x": -4.93,
      "r20_x": -9.46,
-     "r20_b": -3.21
+     "r20_b": -4.88
     },
     {
      "date": "2026-11-13",
@@ -756,46 +816,66 @@
      "r5_x": -12.98,
      "r20_x": null,
      "r20_b": null
+    },
+    {
+     "date": "2023-12-12",
+     "kind": "approval",
+     "relation": "readthrough",
+     "title": "NRC Commission directs staff to issue Kairos Hermes construction permit (first non-light-water test reactor)",
+     "r0_x": 3.95,
+     "r5_x": 0.28,
+     "r20_x": -3.37,
+     "r20_b": 0.16
+    },
+    {
+     "date": "2024-11-20",
+     "kind": "approval",
+     "relation": "readthrough",
+     "title": "NRC Commission directs staff to issue Kairos Hermes 2 construction permits ('in less than 18 months')",
+     "r0_x": 9.66,
+     "r5_x": 8.37,
+     "r20_x": -8.45,
+     "r20_b": -0.09
     }
    ]
   },
   "NEE": {
-   "pairs": 4,
+   "pairs": 5,
    "pre20_x": {
-    "n": 4,
-    "mean": -4.36,
-    "median": -5.85,
-    "up_share": 0.25
+    "n": 5,
+    "mean": -3.66,
+    "median": -4.55,
+    "up_share": 0.2
    },
    "r0_x": {
-    "n": 4,
-    "mean": -1.42,
-    "median": -1.58,
-    "up_share": 0.0
+    "n": 5,
+    "mean": -0.56,
+    "median": -0.88,
+    "up_share": 0.2
    },
    "r5_x": {
-    "n": 4,
-    "mean": -4.09,
-    "median": -4.67,
-    "up_share": 0.25
+    "n": 5,
+    "mean": -2.74,
+    "median": -2.63,
+    "up_share": 0.4
    },
    "r20_x": {
-    "n": 4,
-    "mean": -1.42,
-    "median": 0.05,
-    "up_share": 0.5
+    "n": 5,
+    "mean": 0.0,
+    "median": 1.14,
+    "up_share": 0.6
    },
    "r0_b": {
-    "n": 4,
-    "mean": -1.47,
-    "median": -1.03,
-    "up_share": 0.5
+    "n": 5,
+    "mean": -1.25,
+    "median": -1.11,
+    "up_share": 0.4
    },
    "r20_b": {
-    "n": 4,
-    "mean": -4.16,
-    "median": -2.76,
-    "up_share": 0.5
+    "n": 5,
+    "mean": -3.69,
+    "median": -2.68,
+    "up_share": 0.4
    },
    "events": [
     {
@@ -806,7 +886,7 @@
      "r0_x": -2.36,
      "r5_x": 0.4,
      "r20_x": 3.25,
-     "r20_b": 11.0
+     "r20_b": 9.54
     },
     {
      "date": "2026-07-30",
@@ -816,7 +896,7 @@
      "r0_x": -2.28,
      "r5_x": -7.41,
      "r20_x": -9.04,
-     "r20_b": -16.51
+     "r20_b": -13.77
     },
     {
      "date": "2026-09-18",
@@ -826,7 +906,7 @@
      "r0_x": -0.88,
      "r5_x": -6.72,
      "r20_x": -1.04,
-     "r20_b": 13.48
+     "r20_b": 9.75
     },
     {
      "date": "2025-12-17",
@@ -836,47 +916,57 @@
      "r0_x": -0.17,
      "r5_x": -2.63,
      "r20_x": 1.14,
-     "r20_b": -24.62
+     "r20_b": -21.29
+    },
+    {
+     "date": "2022-02-24",
+     "kind": "denial",
+     "relation": "direct",
+     "title": "NRC Commission cuts Peach Bottom (and Turkey Point) 80-year licences back to 60 years pending a new environmental review (CLI-22-04)",
+     "r0_x": 2.91,
+     "r5_x": 2.64,
+     "r20_x": 5.69,
+     "r20_b": -2.68
     }
    ]
   },
   "NNE": {
-   "pairs": 6,
+   "pairs": 8,
    "pre20_x": {
-    "n": 6,
-    "mean": -2.25,
-    "median": -5.81,
-    "up_share": 0.17
+    "n": 8,
+    "mean": 9.06,
+    "median": -2.71,
+    "up_share": 0.38
    },
    "r0_x": {
-    "n": 6,
-    "mean": -0.19,
-    "median": -2.5,
-    "up_share": 0.33
+    "n": 8,
+    "mean": -2.1,
+    "median": -2.96,
+    "up_share": 0.25
    },
    "r5_x": {
-    "n": 6,
-    "mean": -1.07,
-    "median": -3.1,
-    "up_share": 0.33
+    "n": 8,
+    "mean": 0.84,
+    "median": -1.19,
+    "up_share": 0.38
    },
    "r20_x": {
-    "n": 5,
-    "mean": -13.76,
-    "median": -18.25,
-    "up_share": 0.2
+    "n": 7,
+    "mean": -6.01,
+    "median": -2.16,
+    "up_share": 0.43
    },
    "r0_b": {
-    "n": 6,
-    "mean": -0.03,
-    "median": 0.09,
-    "up_share": 0.5
+    "n": 8,
+    "mean": -1.94,
+    "median": -1.42,
+    "up_share": 0.38
    },
    "r20_b": {
-    "n": 5,
-    "mean": -8.38,
-    "median": -9.94,
-    "up_share": 0.2
+    "n": 7,
+    "mean": -5.88,
+    "median": -4.9,
+    "up_share": 0.14
    },
    "events": [
     {
@@ -887,7 +977,7 @@
      "r0_x": -2.9,
      "r5_x": -9.21,
      "r20_x": 6.77,
-     "r20_b": -3.19
+     "r20_b": -4.37
     },
     {
      "date": "2026-03-04",
@@ -897,7 +987,7 @@
      "r0_x": 0.6,
      "r5_x": -4.9,
      "r20_x": -18.25,
-     "r20_b": -12.15
+     "r20_b": -13.13
     },
     {
      "date": "2026-05-18",
@@ -907,7 +997,7 @@
      "r0_x": -3.02,
      "r5_x": 18.76,
      "r20_x": -2.16,
-     "r20_b": 1.07
+     "r20_b": -1.94
     },
     {
      "date": "2026-06-16",
@@ -917,7 +1007,7 @@
      "r0_x": -3.67,
      "r5_x": -1.3,
      "r20_x": -32.58,
-     "r20_b": -17.7
+     "r20_b": -18.9
     },
     {
      "date": "2026-09-29",
@@ -927,7 +1017,7 @@
      "r0_x": -2.11,
      "r5_x": 2.48,
      "r20_x": -22.56,
-     "r20_b": -9.94
+     "r20_b": -12.52
     },
     {
      "date": "2026-11-09",
@@ -938,46 +1028,66 @@
      "r5_x": -12.25,
      "r20_x": null,
      "r20_b": null
+    },
+    {
+     "date": "2024-09-16",
+     "kind": "approval",
+     "relation": "readthrough",
+     "title": "NRC issues construction permit for Abilene Christian University's molten salt research reactor (Natura Resources)",
+     "r0_x": -7.24,
+     "r5_x": -1.07,
+     "r20_x": 20.49,
+     "r20_b": -4.9
+    },
+    {
+     "date": "2024-11-20",
+     "kind": "approval",
+     "relation": "readthrough",
+     "title": "NRC Commission directs staff to issue Kairos Hermes 2 construction permits ('in less than 18 months')",
+     "r0_x": -8.41,
+     "r5_x": 14.25,
+     "r20_x": 6.21,
+     "r20_b": 14.57
     }
    ]
   },
   "NXE": {
-   "pairs": 2,
+   "pairs": 5,
    "pre20_x": {
-    "n": 2,
-    "mean": 0.76,
-    "median": 0.76,
-    "up_share": 0.5
+    "n": 5,
+    "mean": -3.59,
+    "median": -0.95,
+    "up_share": 0.4
    },
    "r0_x": {
-    "n": 2,
-    "mean": 0.21,
-    "median": 0.21,
-    "up_share": 0.5
+    "n": 5,
+    "mean": 2.53,
+    "median": 2.76,
+    "up_share": 0.8
    },
    "r5_x": {
-    "n": 2,
-    "mean": 2.71,
-    "median": 2.71,
-    "up_share": 1.0
+    "n": 5,
+    "mean": 0.12,
+    "median": 1.43,
+    "up_share": 0.6
    },
    "r20_x": {
-    "n": 2,
-    "mean": -2.88,
-    "median": -2.88,
-    "up_share": 0.0
+    "n": 5,
+    "mean": 1.65,
+    "median": -1.66,
+    "up_share": 0.4
    },
    "r0_b": {
-    "n": 2,
-    "mean": 0.59,
-    "median": 0.59,
-    "up_share": 1.0
+    "n": 5,
+    "mean": 1.56,
+    "median": 0.03,
+    "up_share": 0.6
    },
    "r20_b": {
-    "n": 2,
-    "mean": 0.67,
-    "median": 0.67,
-    "up_share": 0.5
+    "n": 5,
+    "mean": 4.02,
+    "median": 1.17,
+    "up_share": 0.6
    },
    "events": [
     {
@@ -988,7 +1098,7 @@
      "r0_x": 2.76,
      "r5_x": 2.7,
      "r20_x": -4.09,
-     "r20_b": -0.03
+     "r20_b": -0.25
     },
     {
      "date": "2026-03-05",
@@ -998,47 +1108,77 @@
      "r0_x": -2.34,
      "r5_x": 2.72,
      "r20_x": -1.66,
-     "r20_b": 1.38
+     "r20_b": 1.17
+    },
+    {
+     "date": "2023-11-09",
+     "kind": "approval",
+     "relation": "direct",
+     "title": "Saskatchewan grants provincial environmental assessment approval for NexGen's Rook I",
+     "r0_x": 8.1,
+     "r5_x": -3.62,
+     "r20_x": 5.45,
+     "r20_b": 3.4
+    },
+    {
+     "date": "2025-03-12",
+     "kind": "delay",
+     "relation": "direct",
+     "title": "CNSC proposes Rook I hearing dates of Nov 19 2025 and Feb 9-13 2026; NexGen 'considering the implications of the timing'",
+     "r0_x": 0.95,
+     "r5_x": 1.43,
+     "r20_x": -2.32,
+     "r20_b": -1.09
+    },
+    {
+     "date": "2025-08-05",
+     "kind": "approval",
+     "relation": "readthrough",
+     "title": "Saskatchewan grants provincial environmental assessment approval for Denison's Wheeler River (Phoenix ISR)",
+     "r0_x": 3.17,
+     "r5_x": -2.63,
+     "r20_x": 10.89,
+     "r20_b": 16.86
     }
    ]
   },
   "OKLO": {
-   "pairs": 4,
+   "pairs": 6,
    "pre20_x": {
-    "n": 4,
-    "mean": 18.63,
+    "n": 6,
+    "mean": 10.14,
     "median": -9.46,
-    "up_share": 0.25
-   },
-   "r0_x": {
-    "n": 4,
-    "mean": 2.55,
-    "median": 1.59,
-    "up_share": 0.75
-   },
-   "r5_x": {
-    "n": 4,
-    "mean": -6.28,
-    "median": -7.27,
-    "up_share": 0.25
-   },
-   "r20_x": {
-    "n": 3,
-    "mean": -16.43,
-    "median": -22.42,
     "up_share": 0.33
    },
-   "r0_b": {
-    "n": 4,
-    "mean": 1.66,
-    "median": 0.99,
+   "r0_x": {
+    "n": 6,
+    "mean": 0.76,
+    "median": -0.78,
     "up_share": 0.5
    },
+   "r5_x": {
+    "n": 6,
+    "mean": 1.81,
+    "median": -0.6,
+    "up_share": 0.5
+   },
+   "r20_x": {
+    "n": 5,
+    "mean": 1.87,
+    "median": 0.19,
+    "up_share": 0.6
+   },
+   "r0_b": {
+    "n": 6,
+    "mean": 0.38,
+    "median": -0.95,
+    "up_share": 0.33
+   },
    "r20_b": {
-    "n": 3,
-    "mean": -13.51,
-    "median": -14.45,
-    "up_share": 0.0
+    "n": 5,
+    "mean": -0.73,
+    "median": -10.95,
+    "up_share": 0.4
    },
    "events": [
     {
@@ -1049,7 +1189,7 @@
      "r0_x": -4.58,
      "r5_x": -11.41,
      "r20_x": 0.19,
-     "r20_b": -9.77
+     "r20_b": -10.95
     },
     {
      "date": "2026-03-04",
@@ -1059,7 +1199,7 @@
      "r0_x": 3.01,
      "r5_x": -3.12,
      "r20_x": -22.42,
-     "r20_b": -16.32
+     "r20_b": -17.3
     },
     {
      "date": "2026-09-29",
@@ -1069,7 +1209,7 @@
      "r0_x": 0.18,
      "r5_x": 1.93,
      "r20_x": -27.07,
-     "r20_b": -14.45
+     "r20_b": -17.02
     },
     {
      "date": "2026-11-09",
@@ -1080,46 +1220,66 @@
      "r5_x": -12.5,
      "r20_x": null,
      "r20_b": null
+    },
+    {
+     "date": "2024-09-16",
+     "kind": "approval",
+     "relation": "readthrough",
+     "title": "NRC issues construction permit for Abilene Christian University's molten salt research reactor (Natura Resources)",
+     "r0_x": -1.73,
+     "r5_x": 32.6,
+     "r20_x": 57.86,
+     "r20_b": 32.46
+    },
+    {
+     "date": "2024-11-20",
+     "kind": "approval",
+     "relation": "readthrough",
+     "title": "NRC Commission directs staff to issue Kairos Hermes 2 construction permits ('in less than 18 months')",
+     "r0_x": -3.93,
+     "r5_x": 3.36,
+     "r20_x": 0.79,
+     "r20_b": 9.15
     }
    ]
   },
   "SMR": {
-   "pairs": 5,
+   "pairs": 8,
    "pre20_x": {
-    "n": 5,
-    "mean": 9.58,
-    "median": -14.37,
-    "up_share": 0.4
+    "n": 8,
+    "mean": 17.87,
+    "median": 3.06,
+    "up_share": 0.62
    },
    "r0_x": {
-    "n": 5,
-    "mean": -0.75,
-    "median": -0.63,
-    "up_share": 0.4
+    "n": 8,
+    "mean": -2.15,
+    "median": -1.17,
+    "up_share": 0.25
    },
    "r5_x": {
-    "n": 5,
-    "mean": -5.22,
-    "median": -1.35,
-    "up_share": 0.4
+    "n": 8,
+    "mean": 2.15,
+    "median": 0.7,
+    "up_share": 0.62
    },
    "r20_x": {
-    "n": 4,
-    "mean": -8.61,
-    "median": -9.39,
-    "up_share": 0.25
+    "n": 7,
+    "mean": -5.7,
+    "median": -13.82,
+    "up_share": 0.29
    },
    "r0_b": {
-    "n": 5,
-    "mean": -1.6,
-    "median": -1.59,
-    "up_share": 0.2
+    "n": 8,
+    "mean": -2.4,
+    "median": -1.84,
+    "up_share": 0.25
    },
    "r20_b": {
-    "n": 4,
-    "mean": -7.1,
-    "median": -7.71,
-    "up_share": 0.25
+    "n": 7,
+    "mean": -7.34,
+    "median": -8.7,
+    "up_share": 0.29
    },
    "events": [
     {
@@ -1130,7 +1290,7 @@
      "r0_x": 1.02,
      "r5_x": -1.35,
      "r20_x": -4.96,
-     "r20_b": -7.69
+     "r20_b": -6.96
     },
     {
      "date": "2025-05-29",
@@ -1140,7 +1300,7 @@
      "r0_x": -7.15,
      "r5_x": -6.36,
      "r20_x": 11.61,
-     "r20_b": 1.66
+     "r20_b": 0.48
     },
     {
      "date": "2026-03-04",
@@ -1150,7 +1310,7 @@
      "r0_x": -0.63,
      "r5_x": 0.01,
      "r20_x": -13.82,
-     "r20_b": -7.72
+     "r20_b": -8.7
     },
     {
      "date": "2026-09-29",
@@ -1160,7 +1320,7 @@
      "r0_x": -1.71,
      "r5_x": 1.4,
      "r20_x": -27.26,
-     "r20_b": -14.64
+     "r20_b": -17.22
     },
     {
      "date": "2026-11-09",
@@ -1171,6 +1331,87 @@
      "r5_x": -19.81,
      "r20_x": null,
      "r20_b": null
+    },
+    {
+     "date": "2023-12-12",
+     "kind": "approval",
+     "relation": "readthrough",
+     "title": "NRC Commission directs staff to issue Kairos Hermes construction permit (first non-light-water test reactor)",
+     "r0_x": -8.55,
+     "r5_x": 24.45,
+     "r20_x": -20.25,
+     "r20_b": -16.72
+    },
+    {
+     "date": "2024-09-16",
+     "kind": "approval",
+     "relation": "readthrough",
+     "title": "NRC issues construction permit for Abilene Christian University's molten salt research reactor (Natura Resources)",
+     "r0_x": -0.15,
+     "r5_x": 11.29,
+     "r20_x": 40.19,
+     "r20_b": 14.8
+    },
+    {
+     "date": "2024-11-20",
+     "kind": "approval",
+     "relation": "readthrough",
+     "title": "NRC Commission directs staff to issue Kairos Hermes 2 construction permits ('in less than 18 months')",
+     "r0_x": -4.77,
+     "r5_x": 7.6,
+     "r20_x": -25.4,
+     "r20_b": -17.04
+    }
+   ]
+  },
+  "TLN": {
+   "pairs": 1,
+   "pre20_x": {
+    "n": 1,
+    "mean": -8.31,
+    "median": -8.31,
+    "up_share": 0.0
+   },
+   "r0_x": {
+    "n": 1,
+    "mean": -2.02,
+    "median": -2.02,
+    "up_share": 0.0
+   },
+   "r5_x": {
+    "n": 1,
+    "mean": 17.99,
+    "median": 17.99,
+    "up_share": 1.0
+   },
+   "r20_x": {
+    "n": 1,
+    "mean": 19.09,
+    "median": 19.09,
+    "up_share": 1.0
+   },
+   "r0_b": {
+    "n": 1,
+    "mean": 2.88,
+    "median": 2.88,
+    "up_share": 1.0
+   },
+   "r20_b": {
+    "n": 1,
+    "mean": 6.98,
+    "median": 6.98,
+    "up_share": 1.0
+   },
+   "events": [
+    {
+     "date": "2024-11-04",
+     "kind": "denial",
+     "relation": "direct",
+     "title": "FERC rejects the amended Susquehanna-Amazon interconnection service agreement (2-1 vote)",
+     "r0_x": -2.02,
+     "r5_x": 17.99,
+     "r20_x": 19.09,
+     "r20_b": 6.98
     }
    ]
   },
@@ -1202,14 +1443,14 @@
    },
    "r0_b": {
     "n": 1,
-    "mean": -5.89,
-    "median": -5.89,
+    "mean": -6.32,
+    "median": -6.32,
     "up_share": 0.0
    },
    "r20_b": {
     "n": 1,
-    "mean": -5.5,
-    "median": -5.5,
+    "mean": -7.44,
+    "median": -7.44,
     "up_share": 0.0
    },
    "events": [
@@ -1221,7 +1462,78 @@
      "r0_x": -10.05,
      "r5_x": -18.9,
      "r20_x": -13.15,
-     "r20_b": -5.5
+     "r20_b": -7.44
+    }
+   ]
+  },
+  "VST": {
+   "pairs": 3,
+   "pre20_x": {
+    "n": 3,
+    "mean": -8.07,
+    "median": -13.32,
+    "up_share": 0.33
+   },
+   "r0_x": {
+    "n": 3,
+    "mean": -1.35,
+    "median": -2.64,
+    "up_share": 0.33
+   },
+   "r5_x": {
+    "n": 3,
+    "mean": 10.76,
+    "median": 11.47,
+    "up_share": 0.67
+   },
+   "r20_x": {
+    "n": 3,
+    "mean": 18.34,
+    "median": 18.99,
+    "up_share": 1.0
+   },
+   "r0_b": {
+    "n": 3,
+    "mean": -0.33,
+    "median": -0.73,
+    "up_share": 0.33
+   },
+   "r20_b": {
+    "n": 3,
+    "mean": 9.8,
+    "median": 15.1,
+    "up_share": 0.67
+   },
+   "events": [
+    {
+     "date": "2024-07-30",
+     "kind": "approval",
+     "relation": "direct",
+     "title": "NRC renews Comanche Peak Units 1 and 2 licences for 20 years (Vistra)",
+     "r0_x": -2.64,
+     "r5_x": 11.47,
+     "r20_x": 18.99,
+     "r20_b": 20.62
+    },
+    {
+     "date": "2024-11-04",
+     "kind": "denial",
+     "relation": "readthrough",
+     "title": "FERC rejects the amended Susquehanna-Amazon interconnection service agreement (2-1 vote)",
+     "r0_x": -2.94,
+     "r5_x": 20.89,
+     "r20_x": 27.21,
+     "r20_b": 15.1
+    },
+    {
+     "date": "2025-07-07",
+     "kind": "approval",
+     "relation": "direct",
+     "title": "NRC renews Perry licence for 20 years, to 2046 (Vistra release)",
+     "r0_x": 1.53,
+     "r5_x": -0.09,
+     "r20_x": 8.82,
+     "r20_b": -6.31
     }
    ]
   }
@@ -1241,14 +1553,14 @@
    "r0": 0.29,
    "pre20_x": 4.55,
    "r0_x": 1.02,
-   "pre20_b": 2.74,
-   "r0_b": 0.35,
+   "pre20_b": 4.34,
+   "r0_b": 0.38,
    "r5": 2.79,
    "r5_x": -1.35,
-   "r5_b": -3.37,
+   "r5_b": -2.88,
    "r20": 0.1,
    "r20_x": -4.96,
-   "r20_b": -7.69
+   "r20_b": -6.96
   },
   {
    "date": "2025-05-29",
@@ -1264,14 +1576,14 @@
    "r0": -6.76,
    "pre20_x": 103.39,
    "r0_x": -7.15,
-   "pre20_b": 67.53,
-   "r0_b": -3.69,
+   "pre20_b": 70.74,
+   "r0_b": -4.02,
    "r5": -5.85,
    "r5_x": -6.36,
-   "r5_b": -6.31,
+   "r5_b": -7.07,
    "r20": 15.83,
    "r20_x": 11.61,
-   "r20_b": 1.66
+   "r20_b": 0.48
   },
   {
    "date": "2025-05-29",
@@ -1287,14 +1599,14 @@
    "r0": -4.18,
    "pre20_x": 120.0,
    "r0_x": -4.58,
-   "pre20_b": 84.14,
-   "r0_b": -1.12,
+   "pre20_b": 87.34,
+   "r0_b": -1.44,
    "r5": -10.9,
    "r5_x": -11.41,
-   "r5_b": -11.36,
+   "r5_b": -12.12,
    "r20": 4.4,
    "r20_x": 0.19,
-   "r20_b": -9.77
+   "r20_b": -10.95
   },
   {
    "date": "2025-05-29",
@@ -1310,14 +1622,14 @@
    "r0": -2.5,
    "pre20_x": 31.23,
    "r0_x": -2.9,
-   "pre20_b": -4.62,
-   "r0_b": 0.56,
+   "pre20_b": -1.42,
+   "r0_b": 0.23,
    "r5": -8.7,
    "r5_x": -9.21,
-   "r5_b": -9.16,
+   "r5_b": -9.92,
    "r20": 10.98,
    "r20_x": 6.77,
-   "r20_b": -3.19
+   "r20_b": -4.37
   },
   {
    "date": "2025-06-26",
@@ -1333,14 +1645,14 @@
    "r0": -3.43,
    "pre20_x": 39.0,
    "r0_x": -4.22,
-   "pre20_b": 31.31,
-   "r0_b": -4.94,
+   "pre20_b": 30.49,
+   "r0_b": -4.96,
    "r5": 0.39,
    "r5_x": -1.81,
-   "r5_b": 1.24,
+   "r5_b": 1.16,
    "r20": 37.75,
    "r20_x": 33.62,
-   "r20_b": 16.27
+   "r20_b": 17.74
   },
   {
    "date": "2026-01-05",
@@ -1356,14 +1668,14 @@
    "r0": 10.24,
    "pre20_x": 1.75,
    "r0_x": 9.58,
-   "pre20_b": 1.49,
-   "r0_b": 3.82,
+   "pre20_b": 1.1,
+   "r0_b": 4.86,
    "r5": 2.95,
    "r5_x": 1.86,
-   "r5_b": -1.39,
+   "r5_b": -0.75,
    "r20": -6.64,
    "r20_x": -6.9,
-   "r20_b": -13.63
+   "r20_b": -11.34
   },
   {
    "date": "2026-01-05",
@@ -1379,14 +1691,14 @@
    "r0": 1.63,
    "pre20_x": 10.29,
    "r0_x": 0.97,
-   "pre20_b": 10.04,
-   "r0_b": -4.79,
+   "pre20_b": 9.64,
+   "r0_b": -3.74,
    "r5": 9.6,
    "r5_x": 8.52,
-   "r5_b": 5.27,
+   "r5_b": 5.91,
    "r20": 25.94,
    "r20_x": 25.67,
-   "r20_b": 18.94
+   "r20_b": 21.23
   },
   {
    "date": "2026-02-19",
@@ -1402,14 +1714,14 @@
    "r0": 4.34,
    "pre20_x": 4.95,
    "r0_x": 4.6,
-   "pre20_b": 13.72,
-   "r0_b": 2.34,
+   "pre20_b": 11.55,
+   "r0_b": 2.55,
    "r5": 4.16,
    "r5_x": 3.45,
-   "r5_b": 1.76,
+   "r5_b": 1.72,
    "r20": -13.94,
    "r20_x": -10.33,
-   "r20_b": -6.26
+   "r20_b": -6.49
   },
   {
    "date": "2026-02-19",
@@ -1425,14 +1737,14 @@
    "r0": 2.49,
    "pre20_x": -0.95,
    "r0_x": 2.76,
-   "pre20_b": 7.82,
-   "r0_b": 0.5,
+   "pre20_b": 5.65,
+   "r0_b": 0.7,
    "r5": 3.4,
    "r5_x": 2.7,
-   "r5_b": 1.01,
+   "r5_b": 0.97,
    "r20": -7.7,
    "r20_x": -4.09,
-   "r20_b": -0.03
+   "r20_b": -0.25
   },
   {
    "date": "2026-03-04",
@@ -1448,14 +1760,14 @@
    "r0": -0.09,
    "pre20_x": 13.7,
    "r0_x": -0.79,
-   "pre20_b": 13.61,
-   "r0_b": -1.75,
+   "pre20_b": 12.8,
+   "r0_b": -1.49,
    "r5": 0.76,
    "r5_x": 2.04,
-   "r5_b": 4.08,
+   "r5_b": 4.2,
    "r20": 6.36,
    "r20_x": 10.72,
-   "r20_b": 16.82
+   "r20_b": 15.84
   },
   {
    "date": "2026-03-04",
@@ -1471,14 +1783,14 @@
    "r0": 2.9,
    "pre20_x": -23.98,
    "r0_x": 2.2,
-   "pre20_b": -24.07,
-   "r0_b": 1.24,
+   "pre20_b": -24.87,
+   "r0_b": 1.5,
    "r5": -1.34,
    "r5_x": -0.06,
-   "r5_b": 1.97,
+   "r5_b": 2.09,
    "r20": -9.81,
    "r20_x": -5.45,
-   "r20_b": 0.65
+   "r20_b": -0.33
   },
   {
    "date": "2026-03-04",
@@ -1494,14 +1806,14 @@
    "r0": 3.71,
    "pre20_x": -11.85,
    "r0_x": 3.01,
-   "pre20_b": -11.94,
-   "r0_b": 2.05,
+   "pre20_b": -12.75,
+   "r0_b": 2.31,
    "r5": -4.4,
    "r5_x": -3.12,
-   "r5_b": -1.08,
+   "r5_b": -0.96,
    "r20": -26.78,
    "r20_x": -22.42,
-   "r20_b": -16.32
+   "r20_b": -17.3
   },
   {
    "date": "2026-03-04",
@@ -1517,14 +1829,14 @@
    "r0": 0.08,
    "pre20_x": -21.8,
    "r0_x": -0.63,
-   "pre20_b": -21.89,
-   "r0_b": -1.59,
+   "pre20_b": -22.7,
+   "r0_b": -1.32,
    "r5": -1.28,
    "r5_x": 0.01,
-   "r5_b": 2.04,
+   "r5_b": 2.16,
    "r20": -18.18,
    "r20_x": -13.82,
-   "r20_b": -7.72
+   "r20_b": -8.7
   },
   {
    "date": "2026-03-04",
@@ -1540,14 +1852,14 @@
    "r0": 1.31,
    "pre20_x": -3.93,
    "r0_x": 0.6,
-   "pre20_b": -4.02,
-   "r0_b": -0.36,
+   "pre20_b": -4.83,
+   "r0_b": -0.09,
    "r5": -6.18,
    "r5_x": -4.9,
-   "r5_b": -2.87,
+   "r5_b": -2.75,
    "r20": -22.61,
    "r20_x": -18.25,
-   "r20_b": -12.15
+   "r20_b": -13.13
   },
   {
    "date": "2026-03-05",
@@ -1563,14 +1875,14 @@
    "r0": -2.9,
    "pre20_x": 2.47,
    "r0_x": -2.34,
-   "pre20_b": 7.65,
-   "r0_b": 0.69,
+   "pre20_b": 6.35,
+   "r0_b": 0.03,
    "r5": 0.48,
    "r5_x": 2.72,
-   "r5_b": 1.03,
+   "r5_b": 1.8,
    "r20": -5.4,
    "r20_x": -1.66,
-   "r20_b": 1.38
+   "r20_b": 1.17
   },
   {
    "date": "2026-03-05",
@@ -1586,14 +1898,14 @@
    "r0": -5.83,
    "pre20_x": 1.13,
    "r0_x": -5.27,
-   "pre20_b": 6.31,
-   "r0_b": -2.24,
+   "pre20_b": 5.0,
+   "r0_b": -2.89,
    "r5": 3.35,
    "r5_x": 5.59,
-   "r5_b": 3.9,
+   "r5_b": 4.66,
    "r20": -5.67,
    "r20_x": -1.93,
-   "r20_b": 1.11
+   "r20_b": 0.9
   },
   {
    "date": "2026-05-18",
@@ -1609,14 +1921,14 @@
    "r0": -3.09,
    "pre20_x": -7.69,
    "r0_x": -3.02,
-   "pre20_b": 3.72,
-   "r0_b": 0.53,
+   "pre20_b": 4.2,
+   "r0_b": 0.38,
    "r5": 20.37,
    "r5_x": 18.76,
-   "r5_b": 12.69,
+   "r5_b": 10.96,
    "r20": -0.58,
    "r20_x": -2.16,
-   "r20_b": 1.07
+   "r20_b": -1.94
   },
   {
    "date": "2026-06-08",
@@ -1632,14 +1944,14 @@
    "r0": -1.63,
    "pre20_x": -18.95,
    "r0_x": -1.86,
-   "pre20_b": -1.66,
-   "r0_b": -3.1,
+   "pre20_b": -3.28,
+   "r0_b": -2.8,
    "r5": 4.66,
    "r5_x": 2.55,
-   "r5_b": 1.57,
+   "r5_b": 1.26,
    "r20": -2.45,
    "r20_x": -3.29,
-   "r20_b": 4.46
+   "r20_b": 3.0
   },
   {
    "date": "2026-06-08",
@@ -1655,14 +1967,14 @@
    "r0": -2.13,
    "pre20_x": -8.83,
    "r0_x": -2.36,
-   "pre20_b": 8.46,
-   "r0_b": -3.6,
+   "pre20_b": 6.84,
+   "r0_b": -3.3,
    "r5": 2.51,
    "r5_x": 0.4,
-   "r5_b": -0.58,
+   "r5_b": -0.89,
    "r20": 4.08,
    "r20_x": 3.25,
-   "r20_b": 11.0
+   "r20_b": 9.54
   },
   {
    "date": "2026-06-16",
@@ -1678,14 +1990,14 @@
    "r0": -4.27,
    "pre20_x": -1.48,
    "r0_x": -3.67,
-   "pre20_b": 4.35,
-   "r0_b": -2.71,
+   "pre20_b": 2.09,
+   "r0_b": -3.55,
    "r5": -3.58,
    "r5_x": -1.3,
-   "r5_b": -3.56,
+   "r5_b": -3.76,
    "r20": -32.53,
    "r20_x": -32.58,
-   "r20_b": -17.7
+   "r20_b": -18.9
   },
   {
    "date": "2026-07-30",
@@ -1701,14 +2013,14 @@
    "r0": -0.6,
    "pre20_x": 3.1,
    "r0_x": -2.28,
-   "pre20_b": 16.59,
-   "r0_b": -8.08,
+   "pre20_b": 16.24,
+   "r0_b": -7.67,
    "r5": -3.79,
    "r5_x": -7.41,
-   "r5_b": -8.0,
+   "r5_b": -7.2,
    "r20": -5.07,
    "r20_x": -9.04,
-   "r20_b": -16.51
+   "r20_b": -13.77
   },
   {
    "date": "2026-07-30",
@@ -1724,14 +2036,14 @@
    "r0": 2.17,
    "pre20_x": 6.18,
    "r0_x": 0.5,
-   "pre20_b": 19.66,
-   "r0_b": -5.3,
+   "pre20_b": 19.31,
+   "r0_b": -4.89,
    "r5": -0.93,
    "r5_x": -4.56,
-   "r5_b": -5.15,
+   "r5_b": -4.35,
    "r20": 7.15,
    "r20_x": 3.19,
-   "r20_b": -4.29
+   "r20_b": -1.54
   },
   {
    "date": "2026-09-18",
@@ -1747,14 +2059,14 @@
    "r0": -3.08,
    "pre20_x": -3.31,
    "r0_x": -2.96,
-   "pre20_b": 4.55,
-   "r0_b": -0.55,
+   "pre20_b": 3.87,
+   "r0_b": -0.74,
    "r5": 3.36,
    "r5_x": 2.09,
-   "r5_b": 4.3,
+   "r5_b": 3.98,
    "r20": 6.54,
    "r20_x": 6.34,
-   "r20_b": 20.86
+   "r20_b": 17.13
   },
   {
    "date": "2026-09-18",
@@ -1770,14 +2082,14 @@
    "r0": -1.0,
    "pre20_x": -4.55,
    "r0_x": -0.88,
-   "pre20_b": 3.31,
-   "r0_b": 1.54,
+   "pre20_b": 2.63,
+   "r0_b": 1.34,
    "r5": -5.46,
    "r5_x": -6.72,
-   "r5_b": -4.51,
+   "r5_b": -4.84,
    "r20": -0.83,
    "r20_x": -1.04,
-   "r20_b": 13.48
+   "r20_b": 9.75
   },
   {
    "date": "2026-09-29",
@@ -1793,14 +2105,14 @@
    "r0": 1.34,
    "pre20_x": 4.64,
    "r0_x": 1.52,
-   "pre20_b": 16.38,
-   "r0_b": 1.28,
+   "pre20_b": 14.47,
+   "r0_b": 0.88,
    "r5": 6.93,
    "r5_x": 4.98,
-   "r5_b": 1.05,
+   "r5_b": -0.4,
    "r20": -7.0,
    "r20_x": -7.72,
-   "r20_b": 4.9
+   "r20_b": 2.33
   },
   {
    "date": "2026-09-29",
@@ -1816,14 +2128,14 @@
    "r0": 0.0,
    "pre20_x": -7.06,
    "r0_x": 0.18,
-   "pre20_b": 4.68,
-   "r0_b": -0.06,
+   "pre20_b": 2.77,
+   "r0_b": -0.46,
    "r5": 3.88,
    "r5_x": 1.93,
-   "r5_b": -2.01,
+   "r5_b": -3.45,
    "r20": -26.35,
    "r20_x": -27.07,
-   "r20_b": -14.45
+   "r20_b": -17.02
   },
   {
    "date": "2026-09-29",
@@ -1839,14 +2151,14 @@
    "r0": -1.9,
    "pre20_x": -14.37,
    "r0_x": -1.71,
-   "pre20_b": -2.63,
-   "r0_b": -1.96,
+   "pre20_b": -4.54,
+   "r0_b": -2.36,
    "r5": 3.35,
    "r5_x": 1.4,
-   "r5_b": -2.53,
+   "r5_b": -3.98,
    "r20": -26.55,
    "r20_x": -27.26,
-   "r20_b": -14.64
+   "r20_b": -17.22
   },
   {
    "date": "2026-09-29",
@@ -1862,14 +2174,14 @@
    "r0": -2.29,
    "pre20_x": -9.59,
    "r0_x": -2.11,
-   "pre20_b": 2.16,
-   "r0_b": -2.35,
+   "pre20_b": 0.24,
+   "r0_b": -2.75,
    "r5": 4.43,
    "r5_x": 2.48,
-   "r5_b": -1.45,
+   "r5_b": -2.9,
    "r20": -21.85,
    "r20_x": -22.56,
-   "r20_b": -9.94
+   "r20_b": -12.52
   },
   {
    "date": "2026-10-14",
@@ -1885,14 +2197,14 @@
    "r0": -5.43,
    "pre20_x": -8.27,
    "r0_x": -4.35,
-   "pre20_b": 1.98,
-   "r0_b": 1.31,
+   "pre20_b": -2.16,
+   "r0_b": 1.25,
    "r5": 0.68,
    "r5_x": 0.22,
-   "r5_b": 1.4,
+   "r5_b": 1.06,
    "r20": -8.78,
    "r20_x": -7.5,
-   "r20_b": -3.33
+   "r20_b": -3.71
   },
   {
    "date": "2026-10-14",
@@ -1908,14 +2220,14 @@
    "r0": -3.18,
    "pre20_x": -8.07,
    "r0_x": -2.1,
-   "pre20_b": 2.18,
-   "r0_b": 3.55,
+   "pre20_b": -1.95,
+   "r0_b": 3.5,
    "r5": 0.5,
    "r5_x": 0.04,
-   "r5_b": 1.22,
+   "r5_b": 0.88,
    "r20": -6.52,
    "r20_x": -5.24,
-   "r20_b": -1.07
+   "r20_b": -1.45
   },
   {
    "date": "2026-11-09",
@@ -1931,11 +2243,11 @@
    "r0": 12.18,
    "pre20_x": -21.01,
    "r0_x": 9.81,
-   "pre20_b": -7.53,
-   "r0_b": 3.97,
+   "pre20_b": -7.94,
+   "r0_b": 4.1,
    "r5": -16.88,
    "r5_x": -15.19,
-   "r5_b": -4.47
+   "r5_b": -5.93
   },
   {
    "date": "2026-11-09",
@@ -1951,11 +2263,11 @@
    "r0": 13.97,
    "pre20_x": -26.57,
    "r0_x": 11.6,
-   "pre20_b": -13.09,
-   "r0_b": 5.76,
+   "pre20_b": -13.5,
+   "r0_b": 5.89,
    "r5": -14.2,
    "r5_x": -12.5,
-   "r5_b": -1.78
+   "r5_b": -3.24
   },
   {
    "date": "2026-11-09",
@@ -1971,11 +2283,11 @@
    "r0": 7.09,
    "pre20_x": -23.89,
    "r0_x": 4.72,
-   "pre20_b": -10.4,
-   "r0_b": -1.12,
+   "pre20_b": -10.81,
+   "r0_b": -0.99,
    "r5": -21.51,
    "r5_x": -19.81,
-   "r5_b": -9.09
+   "r5_b": -10.55
   },
   {
    "date": "2026-11-09",
@@ -1991,11 +2303,11 @@
    "r0": 12.33,
    "pre20_x": -22.02,
    "r0_x": 9.96,
-   "pre20_b": -8.53,
-   "r0_b": 4.12,
+   "pre20_b": -8.95,
+   "r0_b": 4.26,
    "r5": -13.94,
    "r5_x": -12.25,
-   "r5_b": -1.53
+   "r5_b": -2.99
   },
   {
    "date": "2025-12-17",
@@ -2011,14 +2323,14 @@
    "r0": -6.74,
    "pre20_x": 5.98,
    "r0_x": -5.64,
-   "pre20_b": 7.33,
-   "r0_b": -1.21,
+   "pre20_b": 7.24,
+   "r0_b": -0.98,
    "r5": 6.74,
    "r5_x": 3.91,
-   "r5_b": -1.44,
+   "r5_b": -1.01,
    "r20": -9.75,
    "r20_x": -12.77,
-   "r20_b": -38.54
+   "r20_b": -35.2
   },
   {
    "date": "2025-12-17",
@@ -2034,14 +2346,14 @@
    "r0": -1.27,
    "pre20_x": -7.15,
    "r0_x": -0.17,
-   "pre20_b": -5.8,
-   "r0_b": 4.26,
+   "pre20_b": -5.88,
+   "r0_b": 4.5,
    "r5": 0.2,
    "r5_x": -2.63,
-   "r5_b": -7.98,
+   "r5_b": -7.55,
    "r20": 4.16,
    "r20_x": 1.14,
-   "r20_b": -24.62
+   "r20_b": -21.29
   },
   {
    "date": "2026-01-29",
@@ -2057,14 +2369,14 @@
    "r0": -10.25,
    "pre20_x": 82.84,
    "r0_x": -10.05,
-   "pre20_b": 52.37,
-   "r0_b": -5.89,
+   "pre20_b": 57.19,
+   "r0_b": -6.32,
    "r5": -21.26,
    "r5_x": -18.9,
-   "r5_b": -5.84,
+   "r5_b": -6.47,
    "r20": -14.31,
    "r20_x": -13.15,
-   "r20_b": -5.5
+   "r20_b": -7.44
   },
   {
    "date": "2022-01-06",
@@ -2080,14 +2392,14 @@
    "r0": -4.82,
    "pre20_x": -9.32,
    "r0_x": -4.73,
-   "pre20_b": -10.07,
-   "r0_b": -0.17,
+   "pre20_b": -10.52,
+   "r0_b": -1.1,
    "r5": -5.66,
    "r5_x": -4.93,
-   "r5_b": -4.17,
+   "r5_b": -4.57,
    "r20": -13.57,
    "r20_x": -9.46,
-   "r20_b": -3.21
+   "r20_b": -4.88
   },
   {
    "date": "2022-11-18",
@@ -2103,14 +2415,14 @@
    "r0": 3.61,
    "pre20_x": -1.4,
    "r0_x": 3.16,
-   "pre20_b": 1.11,
-   "r0_b": 3.08,
+   "pre20_b": 1.57,
+   "r0_b": 3.0,
    "r5": 1.62,
    "r5_x": 1.65,
-   "r5_b": 3.61,
+   "r5_b": 2.96,
    "r20": -5.97,
    "r20_x": -1.93,
-   "r20_b": 1.62
+   "r20_b": 0.04
   },
   {
    "date": "2026-11-13",
@@ -2126,11 +2438,11 @@
    "r0": -0.13,
    "pre20_x": -16.28,
    "r0_x": 0.23,
-   "pre20_b": -6.71,
-   "r0_b": 1.1,
+   "pre20_b": -8.08,
+   "r0_b": 1.2,
    "r5": -21.54,
    "r5_x": -12.98,
-   "r5_b": -4.31
+   "r5_b": -4.98
   },
   {
    "date": "2026-11-13",
@@ -2146,17 +2458,557 @@
    "r0": -1.46,
    "pre20_x": -11.86,
    "r0_x": -1.1,
-   "pre20_b": -2.29,
-   "r0_b": -0.23,
+   "pre20_b": -3.66,
+   "r0_b": -0.13,
    "r5": -18.0,
    "r5_x": -9.44,
-   "r5_b": -0.77
+   "r5_b": -1.45
+  },
+  {
+   "date": "2022-02-24",
+   "kind": "denial",
+   "timing": "unscheduled",
+   "relation": "direct",
+   "ticker": "NEE",
+   "title": "NRC Commission cuts Peach Bottom (and Turkey Point) 80-year licences back to 60 years pending a new environmental review (CLI-22-04)",
+   "weak_link": false,
+   "source": "https://www.nrc.gov/docs/ML2205/ML22055A557.pdf",
+   "day": "2022-02-24",
+   "pre20": -3.7,
+   "r0": 4.31,
+   "pre20_x": -0.85,
+   "r0_x": 2.91,
+   "pre20_b": -1.79,
+   "r0_b": -1.11,
+   "r5": 4.44,
+   "r5_x": 2.64,
+   "r5_b": -3.5,
+   "r20": 10.95,
+   "r20_x": 5.69,
+   "r20_b": -2.68
+  },
+  {
+   "date": "2023-11-09",
+   "kind": "approval",
+   "timing": "unknown",
+   "relation": "direct",
+   "ticker": "NXE",
+   "title": "Saskatchewan grants provincial environmental assessment approval for NexGen's Rook I",
+   "weak_link": false,
+   "source": "https://www.theglobeandmail.com/investing/markets/stocks/NXE/pressreleases/21861375/nexgen-receives-provincial-environmental-assessment-approval-for-the-rook-i-project/",
+   "day": "2023-11-09",
+   "pre20": 2.14,
+   "r0": 7.32,
+   "pre20_x": 1.92,
+   "r0_x": 8.1,
+   "pre20_b": 4.98,
+   "r0_b": 8.6,
+   "r5": 0.16,
+   "r5_x": -3.62,
+   "r5_b": -3.35,
+   "r20": 11.53,
+   "r20_x": 5.45,
+   "r20_b": 3.4
+  },
+  {
+   "date": "2023-11-09",
+   "kind": "approval",
+   "timing": "unknown",
+   "relation": "readthrough",
+   "ticker": "DNN",
+   "title": "Saskatchewan grants provincial environmental assessment approval for NexGen's Rook I",
+   "weak_link": false,
+   "source": "https://www.theglobeandmail.com/investing/markets/stocks/NXE/pressreleases/21861375/nexgen-receives-provincial-environmental-assessment-approval-for-the-rook-i-project/",
+   "day": "2023-11-09",
+   "pre20": 2.03,
+   "r0": 3.97,
+   "pre20_x": 1.81,
+   "r0_x": 4.75,
+   "pre20_b": 4.87,
+   "r0_b": 5.26,
+   "r5": 11.46,
+   "r5_x": 7.69,
+   "r5_b": 7.95,
+   "r20": 17.83,
+   "r20_x": 11.76,
+   "r20_b": 9.71
+  },
+  {
+   "date": "2023-12-12",
+   "kind": "approval",
+   "timing": "unknown",
+   "relation": "readthrough",
+   "ticker": "SMR",
+   "title": "NRC Commission directs staff to issue Kairos Hermes construction permit (first non-light-water test reactor)",
+   "weak_link": false,
+   "source": "https://www.nrc.gov/cdn/doc-collection-news/2023/23-078.pdf",
+   "day": "2023-12-12",
+   "pre20": 47.85,
+   "r0": -8.09,
+   "pre20_x": 42.99,
+   "r0_x": -8.55,
+   "pre20_b": 40.43,
+   "r0_b": -7.67,
+   "r5": 26.76,
+   "r5_x": 24.45,
+   "r5_b": 25.25,
+   "r20": -17.61,
+   "r20_x": -20.25,
+   "r20_b": -16.72
+  },
+  {
+   "date": "2023-12-12",
+   "kind": "approval",
+   "timing": "unknown",
+   "relation": "readthrough",
+   "ticker": "LEU",
+   "title": "NRC Commission directs staff to issue Kairos Hermes construction permit (first non-light-water test reactor)",
+   "weak_link": false,
+   "source": "https://www.nrc.gov/cdn/doc-collection-news/2023/23-078.pdf",
+   "day": "2023-12-12",
+   "pre20": -3.52,
+   "r0": 4.41,
+   "pre20_x": -8.38,
+   "r0_x": 3.95,
+   "pre20_b": -10.94,
+   "r0_b": 4.84,
+   "r5": 2.59,
+   "r5_x": 0.28,
+   "r5_b": 1.09,
+   "r20": -0.73,
+   "r20_x": -3.37,
+   "r20_b": 0.16
+  },
+  {
+   "date": "2024-07-30",
+   "kind": "approval",
+   "timing": "unknown",
+   "relation": "direct",
+   "ticker": "VST",
+   "title": "NRC renews Comanche Peak Units 1 and 2 licences for 20 years (Vistra)",
+   "weak_link": false,
+   "source": "https://www.nrc.gov/cdn/doc-collection-news/2024/24-062.pdf",
+   "day": "2024-07-30",
+   "pre20": -17.14,
+   "r0": -3.14,
+   "pre20_x": -17.24,
+   "r0_x": -2.64,
+   "pre20_b": -8.94,
+   "r0_b": -2.2,
+   "r5": 7.81,
+   "r5_x": 11.47,
+   "r5_b": 15.79,
+   "r20": 22.59,
+   "r20_x": 18.99,
+   "r20_b": 20.62
+  },
+  {
+   "date": "2024-09-16",
+   "kind": "approval",
+   "timing": "unknown",
+   "relation": "readthrough",
+   "ticker": "SMR",
+   "title": "NRC issues construction permit for Abilene Christian University's molten salt research reactor (Natura Resources)",
+   "weak_link": false,
+   "source": "https://www.nrc.gov/cdn/doc-collection-news/2024/24-071.pdf",
+   "day": "2024-09-16",
+   "pre20": 3.2,
+   "r0": 0.0,
+   "pre20_x": 1.58,
+   "r0_x": -0.15,
+   "pre20_b": -5.59,
+   "r0_b": 0.05,
+   "r5": 12.5,
+   "r5_x": 11.29,
+   "r5_b": -2.46,
+   "r20": 44.01,
+   "r20_x": 40.19,
+   "r20_b": 14.8
+  },
+  {
+   "date": "2024-09-16",
+   "kind": "approval",
+   "timing": "unknown",
+   "relation": "readthrough",
+   "ticker": "OKLO",
+   "title": "NRC issues construction permit for Abilene Christian University's molten salt research reactor (Natura Resources)",
+   "weak_link": false,
+   "source": "https://www.nrc.gov/cdn/doc-collection-news/2024/24-071.pdf",
+   "day": "2024-09-16",
+   "pre20": -15.53,
+   "r0": -1.58,
+   "pre20_x": -17.15,
+   "r0_x": -1.73,
+   "pre20_b": -24.32,
+   "r0_b": -1.54,
+   "r5": 33.82,
+   "r5_x": 32.6,
+   "r5_b": 18.85,
+   "r20": 61.67,
+   "r20_x": 57.86,
+   "r20_b": 32.46
+  },
+  {
+   "date": "2024-09-16",
+   "kind": "approval",
+   "timing": "unknown",
+   "relation": "readthrough",
+   "ticker": "NNE",
+   "title": "NRC issues construction permit for Abilene Christian University's molten salt research reactor (Natura Resources)",
+   "weak_link": false,
+   "source": "https://www.nrc.gov/cdn/doc-collection-news/2024/24-071.pdf",
+   "day": "2024-09-16",
+   "pre20": 81.53,
+   "r0": -7.09,
+   "pre20_x": 79.91,
+   "r0_x": -7.24,
+   "pre20_b": 72.74,
+   "r0_b": -7.04,
+   "r5": 0.14,
+   "r5_x": -1.07,
+   "r5_b": -14.82,
+   "r20": 24.31,
+   "r20_x": 20.49,
+   "r20_b": -4.9
+  },
+  {
+   "date": "2024-11-04",
+   "kind": "denial",
+   "timing": "unscheduled",
+   "relation": "direct",
+   "ticker": "TLN",
+   "title": "FERC rejects the amended Susquehanna-Amazon interconnection service agreement (2-1 vote)",
+   "weak_link": false,
+   "source": "https://www.utilitydive.com/news/ferc-interconnection-isa-talen-amazon-data-center-susquehanna-exelon/731841/",
+   "day": "2024-11-04",
+   "pre20": -8.65,
+   "r0": -2.23,
+   "pre20_x": -8.31,
+   "r0_x": -2.02,
+   "pre20_b": -21.72,
+   "r0_b": 2.88,
+   "r5": 23.07,
+   "r5_x": 17.99,
+   "r5_b": 10.31,
+   "r20": 25.08,
+   "r20_x": 19.09,
+   "r20_b": 6.98
+  },
+  {
+   "date": "2024-11-04",
+   "kind": "denial",
+   "timing": "unscheduled",
+   "relation": "readthrough",
+   "ticker": "CEG",
+   "title": "FERC rejects the amended Susquehanna-Amazon interconnection service agreement (2-1 vote)",
+   "weak_link": false,
+   "source": "https://www.utilitydive.com/news/ferc-interconnection-isa-talen-amazon-data-center-susquehanna-exelon/731841/",
+   "day": "2024-11-04",
+   "pre20": -9.6,
+   "r0": -12.46,
+   "pre20_x": -9.26,
+   "r0_x": -12.24,
+   "pre20_b": -22.68,
+   "r0_b": -7.35,
+   "r5": 5.01,
+   "r5_x": -0.07,
+   "r5_b": -7.75,
+   "r20": 9.54,
+   "r20_x": 3.56,
+   "r20_b": -8.56
+  },
+  {
+   "date": "2024-11-04",
+   "kind": "denial",
+   "timing": "unscheduled",
+   "relation": "readthrough",
+   "ticker": "VST",
+   "title": "FERC rejects the amended Susquehanna-Amazon interconnection service agreement (2-1 vote)",
+   "weak_link": false,
+   "source": "https://www.utilitydive.com/news/ferc-interconnection-isa-talen-amazon-data-center-susquehanna-exelon/731841/",
+   "day": "2024-11-04",
+   "pre20": -13.66,
+   "r0": -3.15,
+   "pre20_x": -13.32,
+   "r0_x": -2.94,
+   "pre20_b": -26.73,
+   "r0_b": 1.95,
+   "r5": 25.97,
+   "r5_x": 20.89,
+   "r5_b": 13.21,
+   "r20": 33.2,
+   "r20_x": 27.21,
+   "r20_b": 15.1
+  },
+  {
+   "date": "2024-11-20",
+   "kind": "approval",
+   "timing": "unknown",
+   "relation": "readthrough",
+   "ticker": "SMR",
+   "title": "NRC Commission directs staff to issue Kairos Hermes 2 construction permits ('in less than 18 months')",
+   "weak_link": false,
+   "source": "https://www.nrc.gov/cdn/doc-collection-news/2024/24-081.pdf",
+   "day": "2024-11-20",
+   "pre20": 51.71,
+   "r0": -4.74,
+   "pre20_x": 50.52,
+   "r0_x": -4.77,
+   "pre20_b": 42.93,
+   "r0_b": -3.29,
+   "r5": 9.01,
+   "r5_x": 7.6,
+   "r5_b": 4.91,
+   "r20": -26.15,
+   "r20_x": -25.4,
+   "r20_b": -17.04
+  },
+  {
+   "date": "2024-11-20",
+   "kind": "approval",
+   "timing": "unknown",
+   "relation": "readthrough",
+   "ticker": "OKLO",
+   "title": "NRC Commission directs staff to issue Kairos Hermes 2 construction permits ('in less than 18 months')",
+   "weak_link": false,
+   "source": "https://www.nrc.gov/cdn/doc-collection-news/2024/24-081.pdf",
+   "day": "2024-11-20",
+   "pre20": 4.66,
+   "r0": -3.9,
+   "pre20_x": 3.46,
+   "r0_x": -3.93,
+   "pre20_b": -4.13,
+   "r0_b": -2.46,
+   "r5": 4.77,
+   "r5_x": 3.36,
+   "r5_b": 0.67,
+   "r20": 0.05,
+   "r20_x": 0.79,
+   "r20_b": 9.15
+  },
+  {
+   "date": "2024-11-20",
+   "kind": "approval",
+   "timing": "unknown",
+   "relation": "readthrough",
+   "ticker": "NNE",
+   "title": "NRC Commission directs staff to issue Kairos Hermes 2 construction permits ('in less than 18 months')",
+   "weak_link": false,
+   "source": "https://www.nrc.gov/cdn/doc-collection-news/2024/24-081.pdf",
+   "day": "2024-11-20",
+   "pre20": 7.26,
+   "r0": -8.37,
+   "pre20_x": 6.06,
+   "r0_x": -8.41,
+   "pre20_b": -1.52,
+   "r0_b": -6.93,
+   "r5": 15.66,
+   "r5_x": 14.25,
+   "r5_b": 11.55,
+   "r20": 5.47,
+   "r20_x": 6.21,
+   "r20_b": 14.57
+  },
+  {
+   "date": "2024-11-20",
+   "kind": "approval",
+   "timing": "unknown",
+   "relation": "readthrough",
+   "ticker": "LEU",
+   "title": "NRC Commission directs staff to issue Kairos Hermes 2 construction permits ('in less than 18 months')",
+   "weak_link": false,
+   "source": "https://www.nrc.gov/cdn/doc-collection-news/2024/24-081.pdf",
+   "day": "2024-11-20",
+   "pre20": -26.63,
+   "r0": 9.69,
+   "pre20_x": -27.82,
+   "r0_x": 9.66,
+   "pre20_b": -35.41,
+   "r0_b": 11.14,
+   "r5": 9.78,
+   "r5_x": 8.37,
+   "r5_b": 5.67,
+   "r20": -9.2,
+   "r20_x": -8.45,
+   "r20_b": -0.09
+  },
+  {
+   "date": "2025-03-12",
+   "kind": "delay",
+   "timing": "late",
+   "relation": "direct",
+   "ticker": "NXE",
+   "title": "CNSC proposes Rook I hearing dates of Nov 19 2025 and Feb 9-13 2026; NexGen 'considering the implications of the timing'",
+   "weak_link": false,
+   "source": "https://www.nexgenenergy.ca/news-releases/nexgen-receives-cnsc-commission-hearing-dates-for-the-rook-i-project",
+   "day": "2025-03-12",
+   "pre20": -27.19,
+   "r0": 1.48,
+   "pre20_x": -19.1,
+   "r0_x": 0.95,
+   "pre20_b": -0.55,
+   "r0_b": -1.24,
+   "r5": 2.91,
+   "r5_x": 1.43,
+   "r5_b": -2.9,
+   "r20": -4.16,
+   "r20_x": -2.32,
+   "r20_b": -1.09
+  },
+  {
+   "date": "2025-03-12",
+   "kind": "delay",
+   "timing": "late",
+   "relation": "readthrough",
+   "ticker": "DNN",
+   "title": "CNSC proposes Rook I hearing dates of Nov 19 2025 and Feb 9-13 2026; NexGen 'considering the implications of the timing'",
+   "weak_link": false,
+   "source": "https://www.nexgenenergy.ca/news-releases/nexgen-receives-cnsc-commission-hearing-dates-for-the-rook-i-project",
+   "day": "2025-03-12",
+   "pre20": -24.44,
+   "r0": 4.41,
+   "pre20_x": -16.35,
+   "r0_x": 3.88,
+   "pre20_b": 2.19,
+   "r0_b": 1.69,
+   "r5": 4.93,
+   "r5_x": 3.45,
+   "r5_b": -0.88,
+   "r20": -8.45,
+   "r20_x": -6.62,
+   "r20_b": -5.39
+  },
+  {
+   "date": "2025-07-07",
+   "kind": "approval",
+   "timing": "unknown",
+   "relation": "direct",
+   "ticker": "VST",
+   "title": "NRC renews Perry licence for 20 years, to 2046 (Vistra release)",
+   "weak_link": false,
+   "source": "https://investor.vistracorp.com/2025-07-07-Vistra-Receives-Approval-to-Extend-Operation-of-Perry-Nuclear-Plant-Through-2046",
+   "day": "2025-07-07",
+   "pre20": 11.3,
+   "r0": 0.78,
+   "pre20_x": 6.36,
+   "r0_x": 1.53,
+   "pre20_b": -1.05,
+   "r0_b": -0.73,
+   "r5": 0.57,
+   "r5_x": -0.09,
+   "r5_b": -4.37,
+   "r20": 10.51,
+   "r20_x": 8.82,
+   "r20_b": -6.31
+  },
+  {
+   "date": "2025-08-05",
+   "kind": "approval",
+   "timing": "late",
+   "relation": "direct",
+   "ticker": "DNN",
+   "title": "Saskatchewan grants provincial environmental assessment approval for Denison's Wheeler River (Phoenix ISR)",
+   "weak_link": false,
+   "source": "https://denisonmines.com/news/denison-receives-provincial-environmental-assessme-122827/",
+   "day": "2025-08-05",
+   "pre20": 17.68,
+   "r0": 5.16,
+   "pre20_x": 15.99,
+   "r0_x": 5.67,
+   "pre20_b": 0.85,
+   "r0_b": 2.21,
+   "r5": -3.57,
+   "r5_x": -5.92,
+   "r5_b": -1.69,
+   "r20": 4.91,
+   "r20_x": 2.4,
+   "r20_b": 8.37
+  },
+  {
+   "date": "2025-08-05",
+   "kind": "approval",
+   "timing": "late",
+   "relation": "readthrough",
+   "ticker": "NXE",
+   "title": "Saskatchewan grants provincial environmental assessment approval for Denison's Wheeler River (Phoenix ISR)",
+   "weak_link": false,
+   "source": "https://denisonmines.com/news/denison-receives-provincial-environmental-assessme-122827/",
+   "day": "2025-08-05",
+   "pre20": -0.59,
+   "r0": 2.66,
+   "pre20_x": -2.28,
+   "r0_x": 3.17,
+   "pre20_b": -17.41,
+   "r0_b": -0.29,
+   "r5": -0.29,
+   "r5_x": -2.63,
+   "r5_b": 1.6,
+   "r20": 13.4,
+   "r20_x": 10.89,
+   "r20_b": 16.86
+  },
+  {
+   "date": "2025-09-30",
+   "kind": "approval",
+   "timing": "unknown",
+   "relation": "direct",
+   "ticker": "CEG",
+   "title": "NRC restores Peach Bottom's 80-year licence end dates (2053/2054) after the new environmental review",
+   "weak_link": false,
+   "source": "https://www.govinfo.gov/content/pkg/FR-2025-12-31/html/2025-24101.htm",
+   "day": "2025-09-30",
+   "pre20": 8.53,
+   "r0": -1.55,
+   "pre20_x": 5.65,
+   "r0_x": -1.93,
+   "pre20_b": -11.15,
+   "r0_b": 0.02,
+   "r5": 8.84,
+   "r5_x": 8.4,
+   "r5_b": -0.91,
+   "r20": 16.98,
+   "r20_x": 13.85,
+   "r20_b": 3.61
+  },
+  {
+   "date": "2025-12-16",
+   "kind": "approval",
+   "timing": "unknown",
+   "relation": "direct",
+   "ticker": "CEG",
+   "title": "NRC renews Clinton (initial, to 2047) and Dresden (subsequent, to 2049/2051) licences (Constellation release)",
+   "weak_link": false,
+   "source": "https://www.constellationenergy.com/newsroom/2025/12/nrc-renews-operating-licenses-for-clinton-and-dresden.html",
+   "day": "2025-12-16",
+   "pre20": 5.5,
+   "r0": 2.38,
+   "pre20_x": 4.19,
+   "r0_x": 2.65,
+   "pre20_b": 7.57,
+   "r0_b": 1.36,
+   "r5": -1.17,
+   "r5_x": -2.51,
+   "r5_b": -2.81,
+   "r20": -6.68,
+   "r20_x": -8.65,
+   "r20_b": -23.19
   }
  ],
  "skipped": [
   {
    "date": "2026-11-10",
    "title": "NexGen: Rook I shaft sinking now July 2027 (was Q1 2027)",
+   "why": "public date not confirmed yet"
+  },
+  {
+   "date": "2022-02-24",
+   "title": "NRC Commission cuts Peach Bottom (and Turkey Point) 80-year licences back to 60 years pending a new environmental review (CLI-22-04)",
+   "ticker": "CEG",
+   "why": "not listed or no prices then"
+  },
+  {
+   "date": "2025-04-10",
+   "title": "FERC denies rehearing of its Susquehanna ISA rejection",
    "why": "public date not confirmed yet"
   }
  ]
