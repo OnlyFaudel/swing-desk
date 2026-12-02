@@ -148,10 +148,10 @@ keyed._eia_result(st3, True)
 keyed._eia_result(st3, False, RuntimeError("EIA error: {'code': 'API_KEY_INVALID'}"))
 assert keyed.eia_alert(st3)[0] == "eia_key"
 keyed._eia_result(st3, True)
-for i in range(3):
+for i in range(11):
     keyed._eia_result(st3, False, urllib.error.URLError("Max retries exceeded"))
-    assert keyed.eia_alert(st3) is None, "a few network blips don't alert"
+    assert keyed.eia_alert(st3) is None, "network trouble under 12 hours doesn't alert (no answer is not a refused key)"
 keyed._eia_result(st3, False, urllib.error.URLError(f"Max retries exceeded with url: /v2/x?api_key={FAKE_EIA}"))
 a = keyed.eia_alert(st3)
-assert a and a[0] == "eia_down" and FAKE_EIA not in json.dumps(st3) and FAKE_EIA not in a[2]
+assert a and a[0] == "eia_down" and "nothing to swap" in a[2] and FAKE_EIA not in json.dumps(st3) and FAKE_EIA not in a[2]
 print("T26 OK")

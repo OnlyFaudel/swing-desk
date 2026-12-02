@@ -65,8 +65,8 @@ def _eia_result(st, ok, e=None):
 
 
 def eia_alert(st):
-    """(key, title, text) when the EIA key needs Faudel: refused or over its limit at once; no answer for 4+ checks in
-    a row (about 4 hours) as well. None while it works."""
+    """(key, title, text) when the EIA key needs Faudel: refused or over its limit at once. No answer at all is not the key
+    (EIA never got to check it), so that alerts only after 12+ hourly checks in a row, saying so. None while it works."""
     k = st.get("eia_key") or {}
     if not k.get("fails") or not os.environ.get("EIA_API_KEY"):
         return None
@@ -76,9 +76,10 @@ def eia_alert(st):
     if k.get("kind") == "limit":
         return ("eia_limit", "EIA key hit its limit", f"EIA says the key is over its request limit since {k.get('since')}. "
                 f"It usually resets within an hour; if this alert comes back, someone else may be using the key. {swap}")
-    if k.get("fails", 0) >= 4:
-        return ("eia_down", "EIA not answering", f"{k['fails']} EIA checks in a row failed since {k.get('since')} ({k.get('error')}). "
-                f"If EIA's site is up, the key may be the problem. {swap}")
+    if k.get("fails", 0) >= 12:
+        return ("eia_down", "EIA not answering", f"EIA hasn't answered {k['fails']} hourly checks in a row since {k.get('since')} "
+                f"({str(k.get('error'))[:120]}). With no answer at all, EIA never got to check the key, so there's nothing to swap: "
+                "grid data and gas/oil prices pause until EIA is back. A refused key or a hit limit alerts at once.")
     return None
 
 
