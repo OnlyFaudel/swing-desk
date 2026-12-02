@@ -1,271 +1,271 @@
 {
- "built": "2026-12-02 04:15",
+ "built": "2026-12-02 08:16",
  "method": "Events: research/licensing/events.json (each dated, sourced, with the company named and the listed stocks in the same line of business). Prices: official daily closes (data/daily, Alpaca bars), never Yahoo. For each event and stock: the 20 trading days before (did it run up into the date?), the reaction day, and the 5 and 20 days after the reaction day, each minus SPY over the same days and minus our sector basket (equal weight of every stock in the event file), because 2026's 54% sector slide would otherwise make every 20-day number look bad. Events whose public date isn't confirmed are left out until it is. Grouped by kind, by direct vs read-through, and by timing (approvals that came early vs the rest). Context for the team and the Jackpot desk, not a trading rule: no trials are logged.",
- "line": "Licensing history 2022-26 (medians vs the S&P, then vs our sector basket; official prices): approvals for the company itself (19 events) -1.9% on the day after +3.1% in the 20 days before, -2.2% over the next 20 (+0.5% vs the sector); read-through names (32 stock-events) -0.4% on the day, -1.5% over 20 (-0.3% vs the sector); early approvals (3 events) +1.5% on the day, -18.2% over 20 (-12.5% vs the sector); delays (4) -0.2% on the day, -6.6% over 20 (-7.4% vs the sector); denials: 6 stock-events, too few to read. Small samples: context, not a rule.",
+ "line": "Licensing history 2022-26 (medians vs the S&P, then vs our sector basket; official prices): approvals for the company itself (23 events) -0.8% on the day after +4.2% in the 20 days before, -3.3% over the next 20 (-1.9% vs the sector); read-through names (34 stock-events) +0.0% on the day, -2.6% over 20 (-0.2% vs the sector); early approvals (4 events) +2.6% on the day, -16.3% over 20 (-7.1% vs the sector); delays (5) -1.1% on the day, -6.6% over 20 (-7.4% vs the sector); denials: 6 stock-events, too few to read. Small samples: context, not a rule.",
  "groups": [
   {
    "name": "Approvals, the company itself",
-   "pairs": 19,
-   "events": 19,
+   "pairs": 23,
+   "events": 23,
    "pre20_x": {
-    "n": 19,
-    "mean": 7.42,
-    "median": 3.1,
-    "up_share": 0.68
+    "n": 23,
+    "mean": 8.11,
+    "median": 4.18,
+    "up_share": 0.7
    },
    "r0_x": {
-    "n": 19,
-    "mean": -0.09,
-    "median": -1.93,
-    "up_share": 0.42
+    "n": 23,
+    "mean": 0.92,
+    "median": -0.77,
+    "up_share": 0.48
    },
    "r5_x": {
-    "n": 19,
-    "mean": 1.38,
-    "median": 0.22,
-    "up_share": 0.53
+    "n": 23,
+    "mean": 0.04,
+    "median": -0.09,
+    "up_share": 0.48
    },
    "r20_x": {
-    "n": 19,
-    "mean": 0.33,
-    "median": -2.16,
-    "up_share": 0.42
+    "n": 23,
+    "mean": -2.38,
+    "median": -3.29,
+    "up_share": 0.39
    },
    "pre20_b": {
-    "n": 19,
-    "mean": 8.01,
+    "n": 23,
+    "mean": 8.16,
     "median": 4.2,
     "up_share": 0.74
    },
    "r0_b": {
-    "n": 19,
-    "mean": -0.22,
-    "median": 0.03,
-    "up_share": 0.58
+    "n": 23,
+    "mean": 0.38,
+    "median": 0.38,
+    "up_share": 0.61
    },
    "r5_b": {
-    "n": 19,
-    "mean": 0.13,
-    "median": -0.75,
-    "up_share": 0.42
+    "n": 23,
+    "mean": -0.49,
+    "median": -0.91,
+    "up_share": 0.39
    },
    "r20_b": {
-    "n": 19,
-    "mean": -0.78,
-    "median": 0.48,
-    "up_share": 0.53
+    "n": 23,
+    "mean": -2.1,
+    "median": -1.94,
+    "up_share": 0.48
    }
   },
   {
    "name": "Approvals, read-through names",
-   "pairs": 32,
-   "events": 16,
+   "pairs": 34,
+   "events": 17,
    "pre20_x": {
-    "n": 32,
-    "mean": 3.27,
-    "median": -4.24,
-    "up_share": 0.41
+    "n": 34,
+    "mean": 3.76,
+    "median": -3.1,
+    "up_share": 0.44
    },
    "r0_x": {
-    "n": 32,
-    "mean": 0.3,
-    "median": -0.39,
-    "up_share": 0.47
+    "n": 34,
+    "mean": 1.43,
+    "median": 0.01,
+    "up_share": 0.5
    },
    "r5_x": {
-    "n": 32,
-    "mean": 0.99,
-    "median": 0.34,
-    "up_share": 0.59
+    "n": 34,
+    "mean": 0.32,
+    "median": 0.16,
+    "up_share": 0.56
    },
    "r20_x": {
-    "n": 28,
-    "mean": -0.31,
-    "median": -1.48,
-    "up_share": 0.46
+    "n": 30,
+    "mean": -1.21,
+    "median": -2.65,
+    "up_share": 0.43
    },
    "pre20_b": {
-    "n": 32,
-    "mean": 3.11,
-    "median": -1.73,
+    "n": 34,
+    "mean": 3.33,
+    "median": -1.48,
     "up_share": 0.44
    },
    "r0_b": {
-    "n": 32,
-    "mean": -0.31,
-    "median": -0.72,
-    "up_share": 0.41
+    "n": 34,
+    "mean": 0.45,
+    "median": -0.38,
+    "up_share": 0.44
    },
    "r5_b": {
-    "n": 32,
-    "mean": 0.38,
+    "n": 34,
+    "mean": 0.36,
     "median": -0.11,
     "up_share": 0.5
    },
    "r20_b": {
-    "n": 28,
-    "mean": 0.41,
-    "median": -0.29,
-    "up_share": 0.43
+    "n": 30,
+    "mean": 0.5,
+    "median": -0.17,
+    "up_share": 0.47
    }
   },
   {
    "name": "Approvals that came early (all names)",
-   "pairs": 13,
-   "events": 3,
+   "pairs": 16,
+   "events": 4,
    "pre20_x": {
-    "n": 13,
-    "mean": -12.9,
-    "median": -14.37,
-    "up_share": 0.15
-   },
-   "r0_x": {
-    "n": 13,
-    "mean": 2.95,
-    "median": 1.52,
-    "up_share": 0.69
-   },
-   "r5_x": {
-    "n": 13,
-    "mean": -4.23,
-    "median": -0.06,
-    "up_share": 0.46
-   },
-   "r20_x": {
-    "n": 9,
-    "mean": -14.87,
-    "median": -18.25,
-    "up_share": 0.11
-   },
-   "pre20_b": {
-    "n": 13,
-    "mean": -6.2,
-    "median": -7.94,
+    "n": 16,
+    "mean": -6.72,
+    "median": -10.72,
     "up_share": 0.31
    },
+   "r0_x": {
+    "n": 16,
+    "mean": 5.76,
+    "median": 2.6,
+    "up_share": 0.75
+   },
+   "r5_x": {
+    "n": 16,
+    "mean": -5.59,
+    "median": -4.01,
+    "up_share": 0.38
+   },
+   "r20_x": {
+    "n": 12,
+    "mean": -15.2,
+    "median": -16.33,
+    "up_share": 0.08
+   },
+   "pre20_b": {
+    "n": 16,
+    "mean": -2.19,
+    "median": -4.69,
+    "up_share": 0.38
+   },
    "r0_b": {
-    "n": 13,
-    "mean": 0.73,
-    "median": -0.09,
-    "up_share": 0.46
+    "n": 16,
+    "mean": 2.67,
+    "median": 1.19,
+    "up_share": 0.56
    },
    "r5_b": {
-    "n": 13,
-    "mean": -2.21,
-    "median": -2.9,
-    "up_share": 0.23
+    "n": 16,
+    "mean": -2.0,
+    "median": -2.83,
+    "up_share": 0.25
    },
    "r20_b": {
-    "n": 9,
-    "mean": -7.56,
-    "median": -12.52,
-    "up_share": 0.22
+    "n": 12,
+    "mean": -5.82,
+    "median": -7.07,
+    "up_share": 0.33
    }
   },
   {
    "name": "Approvals on time or with no schedule (all names)",
-   "pairs": 38,
-   "events": 21,
+   "pairs": 41,
+   "events": 24,
    "pre20_x": {
-    "n": 38,
-    "mean": 10.88,
-    "median": 2.2,
+    "n": 41,
+    "mean": 10.29,
+    "median": 2.47,
     "up_share": 0.63
    },
    "r0_x": {
-    "n": 38,
-    "mean": -0.8,
-    "median": -2.02,
-    "up_share": 0.37
+    "n": 41,
+    "mean": -0.55,
+    "median": -1.86,
+    "up_share": 0.39
    },
    "r5_x": {
-    "n": 38,
-    "mean": 2.97,
-    "median": 1.13,
-    "up_share": 0.61
+    "n": 41,
+    "mean": 2.47,
+    "median": 0.4,
+    "up_share": 0.59
    },
    "r20_x": {
-    "n": 38,
-    "mean": 3.46,
-    "median": 0.49,
-    "up_share": 0.53
+    "n": 41,
+    "mean": 2.23,
+    "median": 0.19,
+    "up_share": 0.51
    },
    "pre20_b": {
-    "n": 38,
-    "mean": 8.75,
-    "median": 4.04,
+    "n": 41,
+    "mean": 8.19,
+    "median": 3.87,
     "up_share": 0.63
    },
    "r0_b": {
-    "n": 38,
-    "mean": -0.62,
-    "median": -0.51,
-    "up_share": 0.47
+    "n": 41,
+    "mean": -0.46,
+    "median": -0.29,
+    "up_share": 0.49
    },
    "r5_b": {
-    "n": 38,
-    "mean": 1.14,
-    "median": 0.93,
-    "up_share": 0.55
+    "n": 41,
+    "mean": 0.8,
+    "median": 0.88,
+    "up_share": 0.54
    },
    "r20_b": {
-    "n": 38,
-    "mean": 1.7,
-    "median": 0.32,
-    "up_share": 0.53
+    "n": 41,
+    "mean": 0.89,
+    "median": 0.16,
+    "up_share": 0.51
    }
   },
   {
    "name": "Delays and slips (all names)",
-   "pairs": 7,
-   "events": 4,
+   "pairs": 9,
+   "events": 5,
    "pre20_x": {
-    "n": 7,
-    "mean": 2.58,
-    "median": -11.86,
-    "up_share": 0.29
+    "n": 9,
+    "mean": 1.37,
+    "median": -7.15,
+    "up_share": 0.22
    },
    "r0_x": {
-    "n": 7,
-    "mean": -1.7,
-    "median": -0.17,
-    "up_share": 0.43
+    "n": 9,
+    "mean": -2.12,
+    "median": -1.1,
+    "up_share": 0.33
    },
    "r5_x": {
-    "n": 7,
-    "mean": -5.02,
-    "median": -2.63,
-    "up_share": 0.43
+    "n": 9,
+    "mean": -3.69,
+    "median": -2.55,
+    "up_share": 0.44
    },
    "r20_x": {
-    "n": 5,
-    "mean": -6.74,
+    "n": 7,
+    "mean": -6.21,
     "median": -6.62,
-    "up_share": 0.2
+    "up_share": 0.29
    },
    "pre20_b": {
-    "n": 7,
-    "mean": 6.92,
-    "median": -0.55,
-    "up_share": 0.43
+    "n": 9,
+    "mean": 3.56,
+    "median": -3.66,
+    "up_share": 0.33
    },
    "r0_b": {
-    "n": 7,
-    "mean": -0.18,
-    "median": -0.13,
-    "up_share": 0.43
+    "n": 9,
+    "mean": -0.75,
+    "median": -0.98,
+    "up_share": 0.33
    },
    "r5_b": {
-    "n": 7,
-    "mean": -3.61,
+    "n": 9,
+    "mean": -3.35,
     "median": -2.9,
-    "up_share": 0.0
+    "up_share": 0.11
    },
    "r20_b": {
-    "n": 5,
-    "mean": -14.08,
+    "n": 7,
+    "mean": -9.59,
     "median": -7.44,
-    "up_share": 0.0
+    "up_share": 0.14
    }
   },
   {
@@ -375,42 +375,42 @@
    ]
   },
   "CCJ": {
-   "pairs": 3,
+   "pairs": 4,
    "pre20_x": {
-    "n": 3,
-    "mean": -3.28,
-    "median": -8.27,
-    "up_share": 0.33
+    "n": 4,
+    "mean": -3.44,
+    "median": -6.1,
+    "up_share": 0.25
    },
    "r0_x": {
-    "n": 3,
-    "mean": -1.49,
-    "median": -1.1,
-    "up_share": 0.33
+    "n": 4,
+    "mean": -0.48,
+    "median": -0.07,
+    "up_share": 0.5
    },
    "r5_x": {
-    "n": 3,
-    "mean": -0.23,
-    "median": 0.22,
-    "up_share": 0.67
+    "n": 4,
+    "mean": 0.67,
+    "median": 1.79,
+    "up_share": 0.75
    },
    "r20_x": {
-    "n": 2,
-    "mean": 9.09,
-    "median": 9.09,
-    "up_share": 0.5
+    "n": 3,
+    "mean": 7.95,
+    "median": 5.68,
+    "up_share": 0.67
    },
    "r0_b": {
-    "n": 3,
-    "mean": -0.87,
-    "median": -0.13,
-    "up_share": 0.33
+    "n": 4,
+    "mean": -0.3,
+    "median": 0.56,
+    "up_share": 0.5
    },
    "r20_b": {
-    "n": 2,
-    "mean": 8.76,
-    "median": 8.76,
-    "up_share": 0.5
+    "n": 3,
+    "mean": 9.37,
+    "median": 10.59,
+    "up_share": 0.67
    },
    "events": [
     {
@@ -442,46 +442,56 @@
      "r5_x": -9.44,
      "r20_x": null,
      "r20_b": null
+    },
+    {
+     "date": "2023-10-25",
+     "kind": "approval",
+     "relation": "direct",
+     "title": "CNSC renews Cameco's McArthur River and Key Lake licences for 20 years (to Oct 2043) and Rabbit Lake for 15",
+     "r0_x": 2.57,
+     "r5_x": 3.36,
+     "r20_x": 5.68,
+     "r20_b": 10.59
     }
    ]
   },
   "CEG": {
-   "pairs": 8,
+   "pairs": 9,
    "pre20_x": {
-    "n": 8,
-    "mean": -1.36,
-    "median": 1.4,
-    "up_share": 0.5
+    "n": 9,
+    "mean": -1.47,
+    "median": -1.4,
+    "up_share": 0.44
    },
    "r0_x": {
-    "n": 8,
-    "mean": -2.29,
-    "median": -1.9,
-    "up_share": 0.38
+    "n": 9,
+    "mean": -2.5,
+    "median": -1.93,
+    "up_share": 0.33
    },
    "r5_x": {
-    "n": 8,
-    "mean": 1.43,
-    "median": 1.87,
-    "up_share": 0.62
+    "n": 9,
+    "mean": 0.99,
+    "median": 1.65,
+    "up_share": 0.56
    },
    "r20_x": {
-    "n": 8,
-    "mean": 0.04,
-    "median": 0.63,
-    "up_share": 0.5
+    "n": 9,
+    "mean": -2.78,
+    "median": -1.93,
+    "up_share": 0.44
    },
    "r0_b": {
-    "n": 8,
-    "mean": -1.55,
-    "median": -0.86,
-    "up_share": 0.38
+    "n": 9,
+    "mean": -1.75,
+    "median": -0.98,
+    "up_share": 0.33
    },
    "r20_b": {
-    "n": 8,
-    "mean": -5.59,
-    "median": -0.75,
-    "up_share": 0.5
+    "n": 9,
+    "mean": -7.06,
+    "median": -1.54,
+    "up_share": 0.44
    },
    "events": [
     {
@@ -563,6 +573,16 @@
      "r5_x": -2.51,
      "r20_x": -8.65,
      "r20_b": -23.19
+    },
+    {
+     "date": "2026-01-07",
+     "kind": "delay",
+     "relation": "readthrough",
+     "title": "Palisades restart slips again: Holtec now aims for February or March 2026 (was October, then December 2025)",
+     "r0_x": -4.18,
+     "r5_x": -2.55,
+     "r20_x": -25.31,
+     "r20_b": -18.81
     }
    ]
   },
@@ -840,42 +860,42 @@
    ]
   },
   "NEE": {
-   "pairs": 5,
+   "pairs": 6,
    "pre20_x": {
-    "n": 5,
-    "mean": -3.66,
-    "median": -4.55,
-    "up_share": 0.2
+    "n": 6,
+    "mean": -3.61,
+    "median": -3.97,
+    "up_share": 0.17
    },
    "r0_x": {
-    "n": 5,
-    "mean": -0.56,
-    "median": -0.88,
-    "up_share": 0.2
+    "n": 6,
+    "mean": -0.96,
+    "median": -1.58,
+    "up_share": 0.17
    },
    "r5_x": {
-    "n": 5,
-    "mean": -2.74,
-    "median": -2.63,
-    "up_share": 0.4
+    "n": 6,
+    "mean": -1.54,
+    "median": -1.11,
+    "up_share": 0.5
    },
    "r20_x": {
-    "n": 5,
-    "mean": 0.0,
-    "median": 1.14,
-    "up_share": 0.6
+    "n": 6,
+    "mean": 2.6,
+    "median": 2.19,
+    "up_share": 0.67
    },
    "r0_b": {
-    "n": 5,
-    "mean": -1.25,
-    "median": -1.11,
-    "up_share": 0.4
+    "n": 6,
+    "mean": -1.4,
+    "median": -1.63,
+    "up_share": 0.33
    },
    "r20_b": {
-    "n": 5,
-    "mean": -3.69,
-    "median": -2.68,
-    "up_share": 0.4
+    "n": 6,
+    "mean": 0.6,
+    "median": 3.43,
+    "up_share": 0.5
    },
    "events": [
     {
@@ -927,46 +947,56 @@
      "r5_x": 2.64,
      "r20_x": 5.69,
      "r20_b": -2.68
+    },
+    {
+     "date": "2026-01-07",
+     "kind": "delay",
+     "relation": "readthrough",
+     "title": "Palisades restart slips again: Holtec now aims for February or March 2026 (was October, then December 2025)",
+     "r0_x": -2.98,
+     "r5_x": 4.49,
+     "r20_x": 15.57,
+     "r20_b": 22.06
     }
    ]
   },
   "NNE": {
-   "pairs": 8,
+   "pairs": 9,
    "pre20_x": {
-    "n": 8,
-    "mean": 9.06,
-    "median": -2.71,
-    "up_share": 0.38
+    "n": 9,
+    "mean": 8.44,
+    "median": -1.48,
+    "up_share": 0.44
    },
    "r0_x": {
-    "n": 8,
-    "mean": -2.1,
-    "median": -2.96,
-    "up_share": 0.25
+    "n": 9,
+    "mean": 1.05,
+    "median": -2.9,
+    "up_share": 0.33
    },
    "r5_x": {
-    "n": 8,
-    "mean": 0.84,
-    "median": -1.19,
-    "up_share": 0.38
+    "n": 9,
+    "mean": -0.15,
+    "median": -1.3,
+    "up_share": 0.33
    },
    "r20_x": {
-    "n": 7,
-    "mean": -6.01,
-    "median": -2.16,
-    "up_share": 0.43
-   },
-   "r0_b": {
     "n": 8,
-    "mean": -1.94,
-    "median": -1.42,
+    "mean": -6.91,
+    "median": -7.67,
     "up_share": 0.38
    },
+   "r0_b": {
+    "n": 9,
+    "mean": 0.44,
+    "median": -0.09,
+    "up_share": 0.44
+   },
    "r20_b": {
-    "n": 7,
-    "mean": -5.88,
-    "median": -4.9,
-    "up_share": 0.14
+    "n": 8,
+    "mean": -4.85,
+    "median": -4.63,
+    "up_share": 0.25
    },
    "events": [
     {
@@ -1048,6 +1078,16 @@
      "r5_x": 14.25,
      "r20_x": 6.21,
      "r20_b": 14.57
+    },
+    {
+     "date": "2026-05-06",
+     "kind": "approval",
+     "relation": "readthrough",
+     "title": "NRC approves Oklo's Principal Design Criteria topical report for the Aurora powerhouse in Idaho ('in less than half the traditional review timeline')",
+     "r0_x": 26.28,
+     "r5_x": -8.1,
+     "r20_x": -13.18,
+     "r20_b": 2.42
     }
    ]
   },
@@ -1143,42 +1183,42 @@
    ]
   },
   "OKLO": {
-   "pairs": 6,
+   "pairs": 7,
    "pre20_x": {
-    "n": 6,
-    "mean": 10.14,
-    "median": -9.46,
-    "up_share": 0.33
+    "n": 7,
+    "mean": 13.97,
+    "median": -7.06,
+    "up_share": 0.43
    },
    "r0_x": {
-    "n": 6,
-    "mean": 0.76,
-    "median": -0.78,
-    "up_share": 0.5
+    "n": 7,
+    "mean": 2.8,
+    "median": 0.18,
+    "up_share": 0.57
    },
    "r5_x": {
-    "n": 6,
-    "mean": 1.81,
-    "median": -0.6,
-    "up_share": 0.5
+    "n": 7,
+    "mean": -0.4,
+    "median": -3.12,
+    "up_share": 0.43
    },
    "r20_x": {
-    "n": 5,
-    "mean": 1.87,
-    "median": 0.19,
-    "up_share": 0.6
+    "n": 6,
+    "mean": -1.95,
+    "median": -10.42,
+    "up_share": 0.5
    },
    "r0_b": {
-    "n": 6,
-    "mean": 0.38,
-    "median": -0.95,
-    "up_share": 0.33
+    "n": 7,
+    "mean": 1.5,
+    "median": -0.46,
+    "up_share": 0.43
    },
    "r20_b": {
-    "n": 5,
-    "mean": -0.73,
-    "median": -10.95,
-    "up_share": 0.4
+    "n": 6,
+    "mean": -1.52,
+    "median": -8.2,
+    "up_share": 0.33
    },
    "events": [
     {
@@ -1240,46 +1280,56 @@
      "r5_x": 3.36,
      "r20_x": 0.79,
      "r20_b": 9.15
+    },
+    {
+     "date": "2026-05-06",
+     "kind": "approval",
+     "relation": "direct",
+     "title": "NRC approves Oklo's Principal Design Criteria topical report for the Aurora powerhouse in Idaho ('in less than half the traditional review timeline')",
+     "r0_x": 15.05,
+     "r5_x": -13.67,
+     "r20_x": -21.04,
+     "r20_b": -5.45
     }
    ]
   },
   "SMR": {
-   "pairs": 8,
+   "pairs": 10,
    "pre20_x": {
-    "n": 8,
-    "mean": 17.87,
-    "median": 3.06,
-    "up_share": 0.62
+    "n": 10,
+    "mean": 17.1,
+    "median": 6.38,
+    "up_share": 0.7
    },
    "r0_x": {
-    "n": 8,
-    "mean": -2.15,
-    "median": -1.17,
-    "up_share": 0.25
+    "n": 10,
+    "mean": -0.55,
+    "median": -0.7,
+    "up_share": 0.3
    },
    "r5_x": {
-    "n": 8,
-    "mean": 2.15,
-    "median": 0.7,
-    "up_share": 0.62
+    "n": 10,
+    "mean": -0.16,
+    "median": -0.67,
+    "up_share": 0.5
    },
    "r20_x": {
-    "n": 7,
-    "mean": -5.7,
-    "median": -13.82,
-    "up_share": 0.29
+    "n": 9,
+    "mean": -8.08,
+    "median": -14.41,
+    "up_share": 0.22
    },
    "r0_b": {
-    "n": 8,
-    "mean": -2.4,
-    "median": -1.84,
-    "up_share": 0.25
+    "n": 10,
+    "mean": -1.39,
+    "median": -1.16,
+    "up_share": 0.3
    },
    "r20_b": {
-    "n": 7,
-    "mean": -7.34,
+    "n": 9,
+    "mean": -8.3,
     "median": -8.7,
-    "up_share": 0.29
+    "up_share": 0.33
    },
    "events": [
     {
@@ -1361,6 +1411,26 @@
      "r5_x": 7.6,
      "r20_x": -25.4,
      "r20_b": -17.04
+    },
+    {
+     "date": "2023-08-01",
+     "kind": "approval",
+     "relation": "direct",
+     "title": "NRC dockets NuScale's US460 (77 MWe) standard design approval application with a 24-month review (final SER by Jul 31 2025)",
+     "r0_x": -0.77,
+     "r5_x": -6.17,
+     "r20_x": -18.4,
+     "r20_b": -24.49
+    },
+    {
+     "date": "2026-05-06",
+     "kind": "approval",
+     "relation": "readthrough",
+     "title": "NRC approves Oklo's Principal Design Criteria topical report for the Aurora powerhouse in Idaho ('in less than half the traditional review timeline')",
+     "r0_x": 12.51,
+     "r5_x": -12.69,
+     "r20_x": -14.41,
+     "r20_b": 1.18
     }
    ]
   },
@@ -1416,41 +1486,41 @@
    ]
   },
   "UUUU": {
-   "pairs": 1,
+   "pairs": 2,
    "pre20_x": {
-    "n": 1,
-    "mean": 82.84,
-    "median": 82.84,
+    "n": 2,
+    "mean": 43.51,
+    "median": 43.51,
     "up_share": 1.0
    },
    "r0_x": {
-    "n": 1,
-    "mean": -10.05,
-    "median": -10.05,
-    "up_share": 0.0
+    "n": 2,
+    "mean": -1.96,
+    "median": -1.96,
+    "up_share": 0.5
    },
    "r5_x": {
-    "n": 1,
-    "mean": -18.9,
-    "median": -18.9,
+    "n": 2,
+    "mean": -13.81,
+    "median": -13.81,
     "up_share": 0.0
    },
    "r20_x": {
-    "n": 1,
-    "mean": -13.15,
-    "median": -13.15,
+    "n": 2,
+    "mean": -20.2,
+    "median": -20.2,
     "up_share": 0.0
    },
    "r0_b": {
-    "n": 1,
-    "mean": -6.32,
-    "median": -6.32,
-    "up_share": 0.0
+    "n": 2,
+    "mean": -1.39,
+    "median": -1.39,
+    "up_share": 0.5
    },
    "r20_b": {
-    "n": 1,
-    "mean": -7.44,
-    "median": -7.44,
+    "n": 2,
+    "mean": -10.81,
+    "median": -10.81,
     "up_share": 0.0
    },
    "events": [
@@ -1463,6 +1533,16 @@
      "r5_x": -18.9,
      "r20_x": -13.15,
      "r20_b": -7.44
+    },
+    {
+     "date": "2024-11-29",
+     "kind": "approval",
+     "relation": "direct",
+     "title": "Madagascar's Council of Ministers lifts the 2019 suspension of Energy Fuels' Toliara project",
+     "r0_x": 6.14,
+     "r5_x": -8.72,
+     "r20_x": -27.24,
+     "r20_b": -14.19
     }
    ]
   },
@@ -2992,6 +3072,190 @@
    "r20": -6.68,
    "r20_x": -8.65,
    "r20_b": -23.19
+  },
+  {
+   "date": "2023-08-01",
+   "kind": "approval",
+   "timing": "late",
+   "relation": "direct",
+   "ticker": "SMR",
+   "title": "NRC dockets NuScale's US460 (77 MWe) standard design approval application with a 24-month review (final SER by Jul 31 2025)",
+   "weak_link": false,
+   "source": "https://www.nuscalepower.com/press-releases/2023/u.s.-nuclear-regulatory-commission-accepts-nuscale-powers-standard-design-approval-application",
+   "day": "2023-08-01",
+   "pre20": 11.47,
+   "r0": -1.06,
+   "pre20_x": 8.2,
+   "r0_x": -0.77,
+   "pre20_b": 6.67,
+   "r0_b": -0.33,
+   "r5": -7.87,
+   "r5_x": -6.17,
+   "r5_b": -9.93,
+   "r20": -20.0,
+   "r20_x": -18.4,
+   "r20_b": -24.49
+  },
+  {
+   "date": "2023-10-25",
+   "kind": "approval",
+   "timing": "on_time",
+   "relation": "direct",
+   "ticker": "CCJ",
+   "title": "CNSC renews Cameco's McArthur River and Key Lake licences for 20 years (to Oct 2043) and Rabbit Lake for 15",
+   "weak_link": false,
+   "source": "https://www.canada.ca/en/nuclear-safety-commission/news/2023/10/commission-renews-cameco-corporations-licences-for-the-key-lake-operation-mcarthur-river-operation-and-rabbit-lake-operation.html",
+   "day": "2023-10-25",
+   "pre20": -4.46,
+   "r0": 1.13,
+   "pre20_x": -3.93,
+   "r0_x": 2.57,
+   "pre20_b": 0.68,
+   "r0_b": 1.44,
+   "r5": 4.59,
+   "r5_x": 3.36,
+   "r5_b": 3.8,
+   "r20": 14.65,
+   "r20_x": 5.68,
+   "r20_b": 10.59
+  },
+  {
+   "date": "2024-11-29",
+   "kind": "approval",
+   "timing": "unscheduled",
+   "relation": "direct",
+   "ticker": "UUUU",
+   "title": "Madagascar's Council of Ministers lifts the 2019 suspension of Energy Fuels' Toliara project",
+   "weak_link": false,
+   "source": "https://investors.energyfuels.com/2024-11-28-Madagascar-Government-Lifts-Suspension-on-Energy-Fuels-Toliara-Critical-Minerals-Project",
+   "day": "2024-11-29",
+   "pre20": 7.42,
+   "r0": 6.76,
+   "pre20_x": 4.18,
+   "r0_x": 6.14,
+   "pre20_b": -4.01,
+   "r0_b": 3.54,
+   "r5": -7.85,
+   "r5_x": -8.72,
+   "r5_b": -4.39,
+   "r20": -29.61,
+   "r20_x": -27.24,
+   "r20_b": -14.19
+  },
+  {
+   "date": "2026-01-07",
+   "kind": "delay",
+   "timing": "late",
+   "relation": "readthrough",
+   "ticker": "CEG",
+   "title": "Palisades restart slips again: Holtec now aims for February or March 2026 (was October, then December 2025)",
+   "weak_link": false,
+   "source": "https://www.eenews.net/articles/michigan-nuclear-plant-operator-delays-restart/",
+   "day": "2026-01-07",
+   "pre20": -1.46,
+   "r0": -4.5,
+   "pre20_x": -2.35,
+   "r0_x": -4.18,
+   "pre20_b": -7.68,
+   "r0_b": -3.34,
+   "r5": -2.44,
+   "r5_x": -2.55,
+   "r5_b": -5.96,
+   "r20": -27.04,
+   "r20_x": -25.31,
+   "r20_b": -18.81
+  },
+  {
+   "date": "2026-01-07",
+   "kind": "delay",
+   "timing": "late",
+   "relation": "readthrough",
+   "ticker": "NEE",
+   "title": "Palisades restart slips again: Holtec now aims for February or March 2026 (was October, then December 2025)",
+   "weak_link": false,
+   "source": "https://www.eenews.net/articles/michigan-nuclear-plant-operator-delays-restart/",
+   "day": "2026-01-07",
+   "pre20": -2.5,
+   "r0": -3.31,
+   "pre20_x": -3.39,
+   "r0_x": -2.98,
+   "pre20_b": -8.72,
+   "r0_b": -2.15,
+   "r5": 4.61,
+   "r5_x": 4.49,
+   "r5_b": 1.08,
+   "r20": 13.83,
+   "r20_x": 15.57,
+   "r20_b": 22.06
+  },
+  {
+   "date": "2026-05-06",
+   "kind": "approval",
+   "timing": "early",
+   "relation": "direct",
+   "ticker": "OKLO",
+   "title": "NRC approves Oklo's Principal Design Criteria topical report for the Aurora powerhouse in Idaho ('in less than half the traditional review timeline')",
+   "weak_link": false,
+   "source": "https://oklo.com/newsroom/news-details/2026/Oklos-NRC-Principal-Design-Criteria-Topical-Report-Approved-for-Aurora-Powerhouse-in-Idaho/default.aspx",
+   "day": "2026-05-06",
+   "pre20": 46.77,
+   "r0": 16.44,
+   "pre20_x": 36.98,
+   "r0_x": 15.05,
+   "pre20_b": 32.1,
+   "r0_b": 8.2,
+   "r5": -12.51,
+   "r5_x": -13.67,
+   "r5_b": -3.26,
+   "r20": -17.87,
+   "r20_x": -21.04,
+   "r20_b": -5.45
+  },
+  {
+   "date": "2026-05-06",
+   "kind": "approval",
+   "timing": "early",
+   "relation": "readthrough",
+   "ticker": "SMR",
+   "title": "NRC approves Oklo's Principal Design Criteria topical report for the Aurora powerhouse in Idaho ('in less than half the traditional review timeline')",
+   "weak_link": false,
+   "source": "https://oklo.com/newsroom/news-details/2026/Oklos-NRC-Principal-Design-Criteria-Topical-Report-Approved-for-Aurora-Powerhouse-in-Idaho/default.aspx",
+   "day": "2026-05-06",
+   "pre20": 29.59,
+   "r0": 13.9,
+   "pre20_x": 19.79,
+   "r0_x": 12.51,
+   "pre20_b": 14.91,
+   "r0_b": 5.67,
+   "r5": -11.54,
+   "r5_x": -12.69,
+   "r5_b": -2.29,
+   "r20": -11.24,
+   "r20_x": -14.41,
+   "r20_b": 1.18
+  },
+  {
+   "date": "2026-05-06",
+   "kind": "approval",
+   "timing": "early",
+   "relation": "readthrough",
+   "ticker": "NNE",
+   "title": "NRC approves Oklo's Principal Design Criteria topical report for the Aurora powerhouse in Idaho ('in less than half the traditional review timeline')",
+   "weak_link": false,
+   "source": "https://oklo.com/newsroom/news-details/2026/Oklos-NRC-Principal-Design-Criteria-Topical-Report-Approved-for-Aurora-Powerhouse-in-Idaho/default.aspx",
+   "day": "2026-05-06",
+   "pre20": 13.23,
+   "r0": 27.67,
+   "pre20_x": 3.44,
+   "r0_x": 26.28,
+   "pre20_b": -1.45,
+   "r0_b": 19.43,
+   "r5": -6.95,
+   "r5_x": -8.1,
+   "r5_b": 2.3,
+   "r20": -10.01,
+   "r20_x": -13.18,
+   "r20_b": 2.42
   }
  ],
  "skipped": [
@@ -3009,6 +3273,16 @@
   {
    "date": "2025-04-10",
    "title": "FERC denies rehearing of its Susquehanna ISA rejection",
+   "why": "public date not confirmed yet"
+  },
+  {
+   "date": "2023-03-17",
+   "title": "NRC will not docket NuScale's US460 design-approval application until it answers a Request for Supplemental Information on density wave oscillations ('tendered but not docketed')",
+   "why": "public date not confirmed yet"
+  },
+  {
+   "date": "2026-09-21",
+   "title": "Palisades fuel-loading incident (a tilted fuel assembly, Aug 30) becomes public; restart progress halted until it is resolved",
    "why": "public date not confirmed yet"
   }
  ]
