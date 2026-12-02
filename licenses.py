@@ -362,6 +362,123 @@ def news_moves(text):
     return out
 
 
+# A licence, permit or approval reported as issued. Read from the headline only (summaries mix in background), and never
+# when the headline is about an application, a hearing, a schedule, a draft or something that will or may happen.
+CLAIMS = os.path.join(ROOT, "memory", "licensing_claims.json")
+DONE_WORDS = re.compile(r"\b(licen[cs]es|licen[cs]ed|issues|issued|grants|granted|approves?|approved|authori[sz]es|authori[sz]ed|"
+                        r"renews|renewed|wins|won|secures|secured|receives|received|gets|got|clears|cleared|green[- ]?light(s|ed)?|"
+                        r"green[- ]?lit)\b", re.I)
+DONE_OBJ = re.compile(r"licen[cs]|permit|approv|authori[sz]|record of decision|go-ahead|green[- ]?li", re.I)
+NOT_YET = re.compile(r"\b(applications?|appl(y|ies|ied)|accept(s|ed|ance)?|docket(s|ed)?|hearings?|schedul(e|es|ed)|scoping|drafts?|"
+                     r"comments?|propos(e|es|ed|al)|seeks?|seeking|plans?|expect(s|ed)?|could|would|might|may|nears?|nearing|closer|"
+                     r"path|on track|submit(s|ted)?|filings?|fil(e|es|ed)|will|to (approve|licen[cs]e|grant|issue|authori[sz]e)|"
+                     r"consider(s|ing)?|weigh(s|ing)?|exemptions?|deny|denie[sd]|reject(s|ed)?|delay(s|ed)?|sues?|lawsuit|challenge[sd]?)\b", re.I)
+OFFICIAL = ("nrc.gov", "cnsc-ccsn.gc.ca", "canada.ca", "energy.gov", "federalregister.gov", "govinfo.gov", "sec.gov", "regulations.gov",
+            "performance.gov")
+TARGET_WORDS = ("construction permit", "early site permit", "operating licen", "combined licen", "restart", "renew",
+                "record of decision", "design certification", "design approval", "limited work authori")
+NEWS_NEED = 2  # different headlines before the news alone marks a milestone done (one is enough from an official site)
+
+
+def _bare(title):
+    """A headline without its ' - Outlet' tail, normalised: the same wire story on two sites counts once."""
+    return _norm(re.sub(r"\s+[-–—|]\s+[^-–—|]{2,60}$", "", title or ""))
+
+
+def _ts_day(ts):
+    try:
+        from zoneinfo import ZoneInfo
+        return dt.datetime.fromtimestamp(float(ts), ZoneInfo("America/New_York")).date() if ts else None
+    except (TypeError, ValueError, OSError, OverflowError):
+        return None
+
+
+def _target(title, ms):
+    """The open milestone a 'licence issued' headline is about: its words match the milestone's (construction permit,
+    restart, renewal...), and between equals the decision the others lead to (checkpoint_for) wins."""
+    t = title.lower()
+    tw = set(re.findall(r"[a-z]{6,}", t))
+    open_ = [m for m in ms if m.get("status") != "done"]
+    ends = {m.get("checkpoint_for") for m in ms}
+
+    def score(m):
+        w = (m.get("what") or "").lower()
+        s = sum(3 for k in TARGET_WORDS if k in t and k in w)
+        s += 2 if re.search(r"licen[cs]", t) and re.search(r"licen[cs]|decision", w) else 0
+        s += 2 if "permit" in t and "permit" in w else 0
+        s += 1 if re.search(r"approv|authori", t) and re.search(r"approv|decision|licen|authori|permit|restart", w) else 0
+        return s + min(2, len(tw & (set(re.findall(r"[a-z]{6,}", w)) - {"nuclear", "decision", "reactor", "approves", "issues"})))
+    best = max(open_, key=lambda m: (score(m), m["id"] in ends), default=None)
+    return best if best and score(best) >= 2 else None  # 'approval' alone is too vague (Holtec's Palisades vs its SMR site)
+
+
+def _chain(mid, ms):
+    """Every milestone that leads to `mid` (checkpoint_for, followed back): done when the decision itself is done."""
+    out, todo = [], [mid]
+    while todo:
+        cur = todo.pop()
+        for m in ms:
+            if m.get("checkpoint_for") == cur and m["id"] != mid and m["id"] not in out:
+                out.append(m["id"])
+                todo.append(m["id"])
+    return out
+
+
+def news_done(title, text="", link=None, today=None, ts=None, need=NEWS_NEED):
+    """A headline saying a tracked project's licence or permit was issued. One headline is a claim; a second, different
+    headline (or one from an official site) marks the milestone and the checkpoints that lead to it done, dated the day
+    of the first headline, and logs it. Returns the changes in track()'s shape (by="news") for posting.
+    Missed on Dec 1 2026: the GLE Paducah licence was in the news all day and the calendar still showed it pending."""
+    today = today or dt.date.today()
+    if not title or not DONE_WORDS.search(title) or not DONE_OBJ.search(title) or NOT_YET.search(title) or SLIP.search(title):
+        return []
+    projs = projects_in(title)
+    if not projs:
+        allp = projects_in(text)
+        projs = allp if len(allp) == 1 else {}  # a roundup naming several projects is not a claim about one
+    if not projs:
+        return []
+    from urllib.parse import urlparse
+    host = (urlparse(link).netloc.lower() if link else "").split(":")[0]
+    official = any(host == d or host.endswith("." + d) for d in OFFICIAL)
+    day = str(min(_ts_day(ts) or today, today))
+    ms_all = milestones()
+    claims = dict(_load_json(CLAIMS, {}))
+    out = []
+    for proj in projs:
+        tgt = _target(title, [m for m in ms_all if m["project"] == proj])
+        if not tgt:
+            continue
+        c = dict(claims.get(tgt["id"]) or {"titles": [], "links": [], "first": day})
+        if c.get("confirmed"):
+            continue
+        b = _bare(title)
+        if b not in c["titles"]:
+            c["titles"], c["links"] = c["titles"] + [b], c["links"] + [link or ""]
+        c["first"], c["last"] = min(c.get("first") or day, day), str(today)
+        c["official"] = bool(c.get("official") or official)
+        claims[tgt["id"]] = c
+        if len(c["titles"]) < need and not c["official"]:
+            continue
+        c["confirmed"] = str(today)
+        src = next((x for x in c["links"] if x), None) or (tgt.get("source") or {}).get("url")
+        for mid in [tgt["id"]] + _chain(tgt["id"], ms_all):
+            m = next(x for x in ms_all if x["id"] == mid)
+            if m.get("status") == "done":
+                continue
+            tk = (m.get("tickers") or []) + [t for t in (m.get("readthrough") or []) if t not in (m.get("tickers") or [])]
+            ch = {"type": "done", "milestone": mid, "project": m["project"], "what": m.get("what"), "row": f"news: {title}"[:200],
+                  "before": m.get("date"), "after": c["first"], "days": _days(m.get("date"), c["first"]), "url": src,
+                  "tickers": tk, "by": "news", "headlines": len(c["titles"]), "official": c["official"], "baseline": False}
+            set_live(mid, status="done", done_on=c["first"], seen=str(today), source=src)
+            log({"seen": str(today), **{k: ch.get(k) for k in ("type", "milestone", "project", "what", "row", "before", "after", "days",
+                                                               "url", "tickers", "by", "headlines")}})
+            out.append(ch)
+    cut = str(today - dt.timedelta(days=45))
+    _save(CLAIMS, {k: v for k, v in claims.items() if (v.get("last") or "") >= cut or v.get("confirmed")})
+    return out
+
+
 def calendar_line(text):
     """For a licensing headline: the tracked project's next official date and how often such dates moved."""
     lines = []
@@ -667,8 +784,15 @@ def change_text(c):
         return f"DATE MOVED{way}: {who} was {c.get('before')}, the official page now says {c.get('after')}.{tk} Source: {c['url']}"
     if c["type"] == "done":
         d = _days(c.get("before"), c.get("after")) if c.get("before") else None
-        when = "" if d is None else (" on schedule" if abs(d) <= ON_TIME_DAYS else f", {abs(d)} days {'early' if d < 0 else 'late'}")
-        return f"DONE{when}: {who} on {c.get('after')} (the date on file was {c.get('before')}).{tk} Source: {c['url']}"
+        when = "" if d is None else (" on schedule" if abs(d) <= ON_TIME_DAYS else
+                                     (f", {abs(d)} days {'early' if d < 0 else 'late'}" if abs(d) < 60 else
+                                      f", {abs(d) / 30.4:.0f} months {'early' if d < 0 else 'late'}"))
+        was = f"the date on file was {c['before']}" if c.get("before") else "no date was on file"
+        how = ""
+        if c.get("by") == "news":
+            how = (" Per an official site." if c.get("official") else f" Per {c.get('headlines', 2)} different headlines;") + \
+                  ("" if c.get("official") else " no official page has shown it yet.")
+        return f"DONE{when}: {who} on {c.get('after')} ({was}).{how}{tk} Source: {c['url']}"
     if c["type"] == "new_row":
         return f"New schedule line on the official page for {c.get('project')}: {c.get('row')} {c.get('after')}{' (' + c['flag'] + ')' if c.get('flag') else ''}. Source: {c['url']}"
     return f"Schedule page changed for {c.get('project')}: {c.get('row')} now {c.get('after')}. Source: {c['url']}"
