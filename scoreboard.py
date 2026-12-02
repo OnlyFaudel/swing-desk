@@ -256,6 +256,14 @@ def _econ_lines():
         return [f"Econometrics unreadable ({type(e).__name__})."]
 
 
+def _event_lines():
+    try:
+        import events
+        return events.score_lines()
+    except Exception as e:
+        return [f"Event grades unreadable ({type(e).__name__})."]
+
+
 def _twin_lines(st):
     try:
         import twin
@@ -283,6 +291,7 @@ def saturday(st, cfg, now, post=None, notify=None, docs=None):
         {"title": "The aggressive twin vs our careful book", "paragraphs": _twin_lines(st)},
         {"title": "What moved our stocks, and what leads what", "paragraphs": _econ_lines()},
         {"title": "The world brief: did the team's common sense hold up?", "paragraphs": _world_lines()},
+        {"title": "Event cards: did the team's odds hold up?", "paragraphs": _event_lines()},
         {"title": "How each agent developed", "paragraphs": ["Agent notebooks, weekly grades and version history start the week of "
                                                              "Dec 7; the first development report is Saturday, Dec 12."]},
     ]

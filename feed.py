@@ -56,6 +56,7 @@ PEOPLE = {
     "improver":  ("Improver", "tests the team's own improvement ideas every night and ships the ones that pass", 6),
     "twin":      ("Aggressive Twin", "a second paper book at the bot's own best size, no caps, scored against ours", 6),
     "conditions": ("Conditions Desk", "what market we're in, and which setups press or back off in it", 6),
+    "events":    ("Event Desk", "the official calendar: exact times, a tested card and graded odds for every event", 6),
     "sweep":     ("Radar sweep", "searches the web for news the feeds missed (off until it pays)", 6),
     "system":    ("System", "plumbing and errors", 8),
 }
