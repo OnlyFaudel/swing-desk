@@ -2723,6 +2723,25 @@
    ],
    "expires": "2027-12-31",
    "source": "research/investor_days.json ; research/round118_investor_days.py ; https://www.sec.gov/Archives/edgar/data/0001065059/000162828026075756/centrusenergytohostinves.htm ; https://www.stocktitan.net/news/LEU/centrus-energy-to-host-investor-day-on-december-7-xo6zipaykszi.html ; https://www.nuscalepower.com/press-releases/2023/nuscale-power-to-host-analyst-day-on-october-6-2023 ; data/daily (official Alpaca daily prices)"
+  },
+  {
+   "topic": "VIX relief days (VIX falls 8%+ in a day from 18+) as a buy signal for nuclear names 3%+ below their 20-day average: independent check of Pattern Lab's 'weak' result (Night Shift round 119, 2026-12-02)",
+   "answer": "WHY: Pattern Lab (hunter:regime, ledger 2026-12-01) tested 'VIX down 8%+ today, VIX >= 18, stock >= 3% below its 20-day average -> beats the S&P over 5 sessions' on the nuclear 10 (Yahoo 2008-26): +0.93% per signal day, t 1.39, both eras positive (2008-18 +1.21 t 1.27; 2019-26 +0.97 t 0.93), verdict weak. Both-eras-positive made it worth an independent check. TEST research/round119_vix_relief.py (+ .json): official daily prices (data/daily, 2016-26, so halves 2016-20 / 2021-26), entry at the next close after the signal (as the lab; same-close entry shown too), 0.2% round trip, stock minus SPY, one trade per stock per window, averaged per signal day before the t-stat; 135 signal days in 2016-26 (latest Nov 23 and Nov 27 2026). RESULTS, nuclear 10, next-close entry: 5 sessions +0.94% (t 1.04; 2016-20 +0.75, 2021-26 +1.03), 10 sessions +2.50% (t 1.92; +2.33 / +2.60), 20 sessions +4.52% (t 2.11, but 2016-20 only +0.93 t 0.35), 1-3 sessions ~0 (-0.06 to +0.33). Same-close entry (needs the VIX close before 4 PM, not how the desk trades): 10 sessions +3.89% t 3.25. ATTRIBUTION: (1) Placebo = the same dip (3%+ below the 20-day) in a nervous market (VIX >= 18) on days VIX did NOT drop 8%: nuclear 10-session +1.57% (t 2.67, 255 days). Beta-adjusted (stock minus its trailing-250-day beta x SPY), relief minus placebo is +0.81% at 10 sessions (t 0.57) with next-close entry and +2.21% (t 1.62) with same-close entry; at 5 sessions +0.34% (t 0.34). So most of the 'edge' is high-beta nuclear names bouncing with the market plus ordinary dip-buying in 2021-26, not the VIX drop. (2) Whole market (~660 stocks): 5 sessions +0.15% (t 0.52), 10 sessions +0.36% (t 0.99; 2021-26 -0.07), beta-adjusted +0.19% (t 0.56): the stated mechanism (volatility-targeting funds buying back risk) should lift beaten-down stocks everywhere and does not. (3) Related list (74 power/AI/grid/gas/defense/miner names): 10 sessions +1.40% (t 2.98), beta-adjusted +1.17% (t 2.57, both halves +1.1/+1.2) vs placebo +0.08%, difference +1.08% (t 2.10) next-close but only +0.69% (t 1.06) same-close: the timing flips relative to the nuclear result, a noise signature. (4) Neighbours (VIX drop 5/8/12%, floor 15/18/22, dip 3/6%), nuclear 5 sessions: best t 1.62, 2016-20 negative in 10 of 18. (5) Overlap with the live fear-fading rule (VIX > 30, down 2 days): 21 of 135 relief days have VIX > 30, only 5 coincide with a fear-fade day; dropping VIX > 30 days leaves 10 sessions +2.26% (t 1.66). ~57 variants tried (trials_inbox family vix_relief), so the multiple-testing bar is ~t 2.8; nothing tradeable clears it, and the house bar for a live rule (t >= 3.7, both halves) is far off. Whole-account simulator not run (no rule passed the per-trade test). One reworded variant queued for the lab's 2008-18 era as an out-of-sample check: related universe, 10 sessions (pattern queue ns-20261202-1).",
+   "verdict": "No edge: after a VIX relief day our dipped nuclear names beat the S&P only about as much as any nervous-market dip does (relief minus placebo +0.8% over 10 sessions, t 0.6) and the market-wide version is flat, so don't add a VIX-relief buy rule or size up on VIX drops.",
+   "status": "rejected",
+   "tickers": [
+    "CCJ",
+    "NXE",
+    "UEC",
+    "DNN",
+    "UUUU",
+    "LEU",
+    "BWXT",
+    "CEG",
+    "VST",
+    "TLN"
+   ],
+   "expires": "2027-12-31"
   }
  ],
  "format": "Each fact: topic, answer (full evidence), verdict (one line), status (live | practice | rejected | context | event | ops), tickers, roles, optional expires (YYYY-MM-DD). factbook.py sends each agent the full answer only for the few facts relevant to what it is looking at, one line for the rest, and the rejected ideas as a do-not-propose list."

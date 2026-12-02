@@ -306,3 +306,23 @@ One entry per run: time, what was picked up (and from which log), what was found
 - Still open: Salem 1 restart vs the ~Dec 22 2020-length mark (past it = multi-month repair, watch PSEG/CEG Feb results); the 7
   basket-gate code-audit / practice-book items are Engineer work (no trade list); Dec 4 Russell final lists (UUUU/LEU/SMR);
   year_end_wide decision before Dec 18; score PJM rule ~Dec 23; re-score Nov 25-30 calls after Dec 7; DGS3MO missing from data/daily.
+
+## 2026-12-02 ~06:40 UTC (run 1 of the night, Pattern Lab independent check)
+- Owner questions: none open (20 research_queue items, none "from": "owner"). Radar: all 2026 blind spots now have a found cause
+  (LEU/VST Nov 6, BWXT group Nov 4, CEG Nov 9, CCJ Oct 30). Queue is mostly Engineer code-audit items (basket gate) and
+  Thanksgiving-retire items already settled by round 104.
+- Picked: Pattern Lab ledger 2026-12-01 "VIX relief" (hunter:regime): VIX -8%+ from 18+, stock 3%+ below its 20-day average,
+  beats the S&P over 5 sessions; lab +0.93%/day t 1.39 with BOTH eras positive (the only recent lab result not flipped/too rare).
+- Did: research/round119_vix_relief.py (+ .json), official daily 2016-26, next-close entry, 0.2% cost, vs SPY, clustered by day;
+  horizons 1-20, same-close entry, related list and whole market, nervous-market placebo (same dip, VIX >= 18, no relief day),
+  beta-adjusted yardstick, 18 threshold neighbours, overlap with the live fear-fade rule. 57 variants (trials_inbox, family vix_relief).
+- Found: nuclear 10 next-close 5 sessions +0.94% (t 1.0), 10 sessions +2.50% (t 1.9, both halves ~+2.4); but the placebo dip in a
+  nervous market earns +1.57% (t 2.7) and beta-adjusted relief minus placebo is +0.8% (t 0.6). Whole market flat (+0.36%, t 1.0;
+  2021-26 negative), so the vol-target buy-back story doesn't show. Related list +1.2% beta-adjusted (t 2.6, both halves) is the only
+  survivor, and its entry-lag behaviour flips vs nuclear (noise signature). Same-close entry looks better (t 3.25) but isn't how we trade.
+- Verdict: REJECTED desk fact (no VIX-relief buy rule, no sizing up on VIX drops). Simulator not run (nothing passed). Queued
+  ns-20261202-1 (related universe, 10 sessions) so the lab's 2008-18 era gives an out-of-sample read; expect it to fail.
+- Still open: lab result for ns-20261202-1; Dec 4 Russell final lists (UUUU/LEU/SMR); Dec 3 Texas PUC Comanche Peak vote and the
+  Dec 2 permitting-bill reaction (Creator); year_end_wide decision before Dec 18; score PJM rule ~Dec 23; re-score Nov 25-30 calls
+  after Dec 7; DGS3MO missing from data/daily; Questioner's TLN Nov 17 Form 4 10b5-1 item (bot's cleanup regex says it was answered
+  overnight, but the Dec 1 copy is still queued with no fact pointing at it).
