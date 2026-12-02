@@ -2999,6 +2999,37 @@
     "questioner"
    ],
    "expires": "2027-11-17"
+  },
+  {
+   "topic": "Foreign reactor-vendor decisions (a government picks or drops Westinghouse or NuScale) as a trade in CCJ, BWXT and SMR: headline size and what follows (Explorer round 128, 2026-12-02)",
+   "answer": "Exposure: Cameco owns 49% of Westinghouse (announced 2022-10-11, closed 2023-11-07); BWXT makes AP1000 components (Westinghouse Canada qualification contracts Nov 25 2026); SMR = NuScale. Test research/round128_reactor_orders.py, official Alpaca daily, stock minus URA, headline window close d-1 -> close d+1, drift close d+1 -> d+20 with 0.2% cost. Events: Poland picks Westinghouse AP1000 2022-10-28; Czechs pick KHNP over EDF 2024-07-17 (Westinghouse already out, appealed Aug 26 2024); Westinghouse-KHNP global IP settlement 2025-01-16; US-Slovakia intergovernmental agreement for a Westinghouse unit 2026-01-16 (contract 'could be signed in 2027'); Poland PEJ letter of intent for long-lead items 2026-11-19; NuScale: US backs Romania's Doicesti at the G7 2023-05-22, Doicesti FID (6 x 77 MWe) 2026-02-13; plus the DOMESTIC US $80B Westinghouse partnership 2025-10-28 for scale. Results: CCJ on foreign Westinghouse wins +1.4% vs URA over 2 days (n 4: +1.0, +2.6, +0.1, +1.9), about one ordinary day's wiggle (CCJ's median 2-day |move vs URA| 2022-26 is 1.0%); the Czech loss -2.9% (CCJ -9.7% raw, mostly the sector). Then nothing to buy: CCJ 20 sessions after foreign wins -2.9% vs URA (n 3, t -0.9). BWXT: headline +0.3% (n 4), drift -2.3% (n 3). The only big CCJ headline was domestic: the US $80B deal +23.2% raw, +12.2% vs URA in 2 days, then +5.0% more over 20 sessions (one event). NuScale's two Romania wins popped +11.2% and +2.8% vs URA, then lost -16.0% and -14.6% vs URA over the next 20 sessions (n 2). All events are 2022-26, so the house two-era test cannot be run; 6 variants (trials_inbox exp-20261202-reactor-orders). Simulator not run (no rule).",
+   "verdict": "Foreign reactor orders barely move CCJ (about +1% vs the sector, inside normal noise) and give nothing to buy afterwards; NuScale's foreign wins pop and then fade, so do not chase any of them; only US-government-scale Westinghouse deals have moved CCJ.",
+   "status": "rejected",
+   "tickers": [
+    "CCJ",
+    "BWXT",
+    "SMR",
+    "URA"
+   ]
+  },
+  {
+   "topic": "Foreign reactor orders still pending that touch Westinghouse (CCJ 49%, BWXT parts) and NuScale (SMR): what is decided, what is next and when (Dec 2026 - 2027)",
+   "answer": "DONE (no longer a catalyst): Sweden's Videberg Kraft (Vattenfall) picked Rolls-Royce SMR over GE Vernova Hitachi's BWRX-300 on Jun 15 2026 (3 x 470 MWe at Ringhals; WNN); UK picked Rolls-Royce SMR Jun 10 2025 (FID ~2029); Czechia's Dukovany went to KHNP (Jul 17 2024); Romania's Doicesti (6 NuScale modules, $6-7B) took its FID Feb 13 2026, but PM Bolojan said money comes only 'once a funding formula will be found' and a ~15-month pre-EPC phase follows, so the EPC/financing close is a 2027 item. PENDING, WESTINGHOUSE: Poland plant 1 (3 AP1000, Westinghouse-Bechtel): Nov 19 2026 letter of intent for more long-lead items; the main EPC contract ($52B per ENR Nov 20 2026) is now expected in 2027, construction 2028, units 2036-38; PEJ wants 'maximum progress in the negotiations by the end of the year'; construction-licence review up to 24 months from Mar 31 2026. Poland plant 2: technology and financing partner to be chosen in 2027 (Westinghouse vs EDF vs AtkinsRealis CANDU; KHNP out), site 2028 (deputy minister Wrochna, Jun 12 2026). Slovakia: US-Slovakia IGA signed Jan 16 2026; PM Fico says a Westinghouse contract 'could be signed in 2027'. Slovenia JEK2: Westinghouse vs EDF, both found suitable, KHNP out; FID 'later in the decade' (Jansa government, Jul 2026). Netherlands: EDF and Westinghouse doing FEED studies for 12-18 months; 'no decision will be made regarding a technology supplier' at this stage (WNN Aug 26 2026), so none before 2028. India: Westinghouse in talks with NPCIL for six AP1000 at Kovvada, aims for 18 by 2047 (Sep 10 2026), no selection. Canada: OPG Wesleyville (up to 10 GW) and Bruce C keep AP1000, EPR, CANDU Monark and BWRX-300 open; no selection date. Japan's $550B US package: Westinghouse in a second round of deals (Mar 17 2026), no date. South Africa: minister Ramokgopa to publish the Section 34 determination for 5,200 MW of nuclear 'before June 2027' (Nov 11 2026), the statutory trigger for procurement; vendor not named. Reaction guide (round 128): foreign wins have moved CCJ only ~+1% vs URA and nothing after; a Westinghouse LOSS (Czech-style) cost ~-3% vs URA; NuScale foreign wins popped then faded 15% in 20 sessions.",
+   "verdict": "No foreign reactor decision with a firm date lands before 2027; Poland's EPC contract and second-plant pick and Slovakia's contract are 2027 items for CCJ/BWXT, Romania's financing close is the next NuScale item, and none of them is a reason to trade on the headline.",
+   "status": "event",
+   "tickers": [
+    "CCJ",
+    "BWXT",
+    "SMR"
+   ],
+   "roles": [
+    "researcher",
+    "strategist",
+    "scout",
+    "radar",
+    "questioner"
+   ],
+   "expires": "2027-06-30"
   }
  ],
  "format": "Each fact: topic, answer (full evidence), verdict (one line), status (live | practice | rejected | context | event | ops), tickers, roles, optional expires (YYYY-MM-DD). factbook.py sends each agent the full answer only for the few facts relevant to what it is looking at, one line for the rest, and the rejected ideas as a do-not-propose list."
