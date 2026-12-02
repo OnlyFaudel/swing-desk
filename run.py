@@ -34,6 +34,8 @@ import scoreboard  # the honest scoreboard (account vs just holding the S&P, whe
 import changelog  # every improvement tried, shipped, failed or rolled back; a short post every evening (Dec 1)
 import twin  # the aggressive twin: every trade at the rule's own size, no caps, scored against our book weekly (Dec 1)
 import preopen  # the evening post before each trading day: conditions, press or back off, what we improve next (Dec 1)
+import econ  # Saturdays: each stock's moves split by factor, what leads what, broken relationships (Dec 1)
+import worldbrief  # the weekly world brief's expectations, graded as they come due (Dec 1)
 import gate, signals, feed, shadow, options_rec, inbox, research_lab, desk_memory, collector, reactors, archive, discovery, dossier, jobs, peers, world, uprice, congress, price_events, people, notes, plant, optspec, sput, catalysts, redteam, earnings, weekly, weather, shocks, licenses, deals, radarlog, watchdog, recent, judgment, afterhours, market, news, intel, account, learning, ops, memory, patient, broker as brk, dashboard, darwin, teambook, pattern_lab, social, radar, ratekeeper, vault, ledger, bigdata, egress, hunt, failures, conditions, bench, playbook, sector_map, nonnews, datagaps, evolution, holders13f, players, mechanics
 from agents import Desk, Budget, MOCK
 
@@ -5875,6 +5877,14 @@ def main():
                             lambda key, title, body: notify_once(st, key, title, body))
             except Exception as e:
                 print("misses", type(e).__name__, secrets_guard.scrub(str(e))[:160])
+            try:  # the world brief's expectations: price claims graded by code as they come due (worldbrief.py, Dec 1)
+                worldbrief.tick(st, now)
+            except Exception as e:
+                print("world grades", type(e).__name__, secrets_guard.scrub(str(e))[:120])
+            try:  # Saturdays 6 AM, before the report: factor split, leads and breaks on official prices (econ.py, Dec 1)
+                econ.tick(st, now, lambda txt: feed.post("researcher", txt, [], kind="learn", title="What moved our stocks"))
+            except Exception as e:
+                print("econ", type(e).__name__, secrets_guard.scrub(str(e))[:160])
             try:  # the Saturday report: the honest scoreboard first, computed by code (scoreboard.py, Dec 1)
                 scoreboard.saturday(st, CFG, now, lambda txt, tk: feed.post("auditor", txt, tk, kind="learn", title="Saturday report"),
                                     lambda title, body: notify(title, body, tags="bar_chart", who="auditor"))
