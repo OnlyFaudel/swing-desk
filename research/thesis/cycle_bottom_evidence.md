@@ -364,3 +364,8 @@ contracting totals for 2026 (UxC/Cameco, ~Jan-Feb 2027), SPUT's discount closing
   years". Cameco (Q3 call Oct 30): utilities still "continuing to purchase below replacement requirements". Supports the
   "contracting is behind, the gap is the catalyst" leg; the Nov-Dec months (historically 26-30M lb in a month) decide 2026.
   https://unbiasedheadlines.com/article/uranium-hits-all-time-high-of-96-a-pound-while-cameco-and-nuclear-stocks-keep-falling
+- **November 2026 month-end indicators (Hunter, 2026-12-02 13:15 ET):** Cameco's average of UxC and TradeTech for
+  2026-11-30 is **term US$98.50/lb** (up from $98.00, a new high for the series since 1996) and **spot US$89.78/lb** (down
+  from $91.55). Read from the bot's own copy of Cameco's page (uprice.py -> memory/intel/uranium_price.json, updated
+  2026-12-02 07:06 ET); row added to `uranium_prices.csv`. So the commodity kept firming in November while the stocks did
+  not: term is still rising, spot drifted ~2% lower. https://www.cameco.com/invest/markets/uranium-price
