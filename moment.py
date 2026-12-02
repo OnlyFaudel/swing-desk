@@ -154,9 +154,9 @@ def adjust(st, setup, today, cfg=None):
             adj, why = 1, (f"press: in deep drawdowns its bets average {ev['mean_deep_pct']:+.1f}% vs {ev['mean_other_pct']:+.1f}% "
                            f"(t {ev['t_diff']} vs bar {ev['bar']}, {ev['n_deep']} bets, {len(ev['years'])} years)")
         else:
-            why = (f"normal: deep-drawdown bets {ev['mean_deep_pct'] if ev['mean_deep_pct'] is not None else '-'}% vs "
-                   f"{ev['mean_other_pct'] if ev['mean_other_pct'] is not None else '-'}% otherwise, t {ev['t_diff']} under the bar {ev['bar']} "
-                   f"({ev['n_deep']} bets)")
+            pct = lambda x: "-" if x is None else f"{x:+.1f}%"
+            why = (f"normal: deep-drawdown bets average {pct(ev['mean_deep_pct'])} vs {pct(ev['mean_other_pct'])} otherwise, "
+                   f"t {ev['t_diff']} under the bar {ev['bar']} ({ev['n_deep']} bets)")
     M.setdefault("setups", {})[setup] = {"adj": adj, "why": why, "evidence": ev}
     return adj, why
 

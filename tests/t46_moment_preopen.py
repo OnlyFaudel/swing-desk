@@ -79,7 +79,7 @@ check(adj == -1 and why.startswith("back off") and "-4.2%" in why, f"losing live
 
 # the post
 mv = {"deep": True, "miners_vs_2y_high_pct": -59.5, "miners_off_60d_low_pct": 21.0, "term": {"month": "2026-10", "usd": 98.0, "record": True},
-      "setups": {"sharp_drop": {"action": "normal", "name": "Sharp drop", "why": "normal: deep-drawdown bets 4.67% vs 1.14% otherwise, t 1.57 under the bar 2.92 (34 bets)"},
+      "setups": {"sharp_drop": {"action": "normal", "name": "Sharp drop", "why": "normal: deep-drawdown bets average +4.7% vs +1.1% otherwise, t 1.57 under the bar 2.92 (34 bets)"},
                  "panic_rebound": {"action": "back off", "name": "Panic rebound", "why": "back off: its last 6 live bets in deep drawdowns average -2.0%"}}}
 tiers = [{"setup": "ai_power", "name": "AI power day", "tier_name": "Best"}, {"setup": "sharp_drop", "name": "Sharp drop", "tier_name": "New"},
          {"setup": "panic_rebound", "name": "Panic rebound", "tier_name": "New"}]
@@ -87,7 +87,7 @@ txt = preopen.build({}, today, tiers, mv, "uranium rising, nervous market, S&P u
 print(txt)
 check(txt.startswith("Before the open, Thu Dec 3.") and "a record" in txt and "-60% from their 2-year high" in txt, "conditions first")
 check("Back off: Panic rebound" in txt and "Sizes: Best (AI power day); New (Sharp drop, Panic rebound)" in txt, "back off and sizes")
-check("Improving next: Test a 2-close exit" in txt, "what the team improves next")
+check("Improving next: Test a 2-close exit for rebounds: UUUU sold 15% early." in txt, "what the team improves next")
 mv2 = dict(mv, setups={"sharp_drop": mv["setups"]["sharp_drop"]})
 txt2 = preopen.build({}, today, tiers, mv2, "calm", [])
 check("Press or back off: none yet" in txt2 and "Closest: Sharp drop" in txt2, "nothing proven: says so, and the closest")

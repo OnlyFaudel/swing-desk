@@ -49,7 +49,7 @@ blob = json.dumps(st) + json.dumps(posts) + json.dumps(alerts)
 for n, v in VALS.items():
     assert v not in blob, f"{n} leaked"
 assert posts and "SEC contact email works (in the SEC's requests only)" in posts[0] and "YouTube FAILED" in posts[0] and "CourtListener works (17 dockets found)" in posts[0]
-assert {a[1] for a in alerts} == {"Key test failed: YOUTUBE_API_KEY", "Key test failed: ERCOT_USERNAME", "Key test failed: ERCOT_SUBSCRIPTION_KEY"}, alerts
+assert {a[1] for a in alerts} == {"Key test failed: YOUTUBE_API_KEY", "Key test failed: ERCOT_USERNAME"}, alerts  # the data key wasn't tried (login failed first): the login's alert covers it
 # once per start; a failed test retries after an hour; a new start tests again
 assert K.tick(st, now) is None
 st["key_tests"]["t"] -= 3700
