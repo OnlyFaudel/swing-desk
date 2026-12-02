@@ -2928,6 +2928,25 @@
     "TLN",
     "PEG"
    ]
+  },
+  {
+   "topic": "Official whole-account simulator without DGS3MO: what parking cash at 0% below the S&P 200-day did to the results, and a stand-in (Night Shift round 125, 2026-12-02)",
+   "answer": "Since Dec 1 every official simulator run (research/round64_data_official.py -> round64_darwin_sweep.py) parked cash at 0% on days the S&P was below its 200-day, because data/daily still has no DGS3MO or DGS10 (neither the FRED nor the Treasury yield-curve fetch had landed them by the Dec 1 18:02 refresh; the builder writes ^IRX = 0). Stand-in from data already saved: BIL (1-3 month T-bill ETF) dividend-adjusted daily ret = what parked cash earns in T-bills, net of its 0.1356% fee: 2017 +0.69%, 2018 +1.74%, 2019 +2.03%, 2020 +0.40%, 2022 +1.38%, 2023 +4.94%, 2024 +5.20%, 2025 +4.14%, 2026 to Dec 1 +3.35%; independent check SGOV (from Jul 2020) within 0.2 pt every year. SPY was below its 200-day on 12.3% of days in 2016-20 and 18.9% in 2021-26; BIL earned +0.74% (2016-20) and +2.60% (2021-26) in total on those days. Test research/round125_tbill_parking.py (+ .json), live settings (WIDE=1 RES=0.1 SLOTSWAP=sharp GMIN=0.06 psize 0.75), 2016-10-17 to 2026-12-01, 0.2% costs. Live account: 36.9%/yr (29.4 / 43.0) with 0% parking -> 37.2%/yr (29.6 / 43.3) with BIL, 37.2% (29.6 / 43.4) with SGOV; worst drop -32.9% unchanged; 2019-26 40.0 -> 40.3. What each rule adds (live minus leave-one-out, cagr / 2016-20 / 2021-26) moves by 0.1-0.2 pt at most: sharp drop +7.3 (5.7 / 8.3), panic +4.4 (0.1 / 7.6), AI power +3.2 (3.0 / 3.3), comeback +2.9 (2.5 / 3.3), fear fade +1.3 (0.8 / 1.7), year-end +0.4 (-0.1 / 0.7), Thanksgiving -0.1 (0.0 / -0.1). Round 123's best group-crash add-on (URA 20%): 36.6% vs 37.2% with BIL (36.3 vs 36.9 before), still lower. Side result, not re-opened: the sharp-drop second buy (SADD=1, 45% cap; switched off Nov 29 on the Yahoo 2008-18 half) on official data is 39.7%/yr with BIL (29.5 / 48.0) vs live 37.2% (29.6 / 43.3), but its worst drop is -36.2% vs -32.9%, and the half that sank it (2008-18, incl. 2008) has no official data, so the switch-off stands until that half has a source. 1 variant (the second buy re-run; the parking runs re-score existing rules).",
+   "verdict": "The missing T-bill rate cost the official simulator only ~0.3 pt a year (36.9% -> 37.2%, worst drop unchanged) and changes no rule's verdict; use 37.2%/yr (29.6 / 43.3) as the official live baseline, and BIL's adjusted return as the parking rate until DGS3MO lands.",
+   "status": "ops",
+   "tickers": [
+    "SPY",
+    "SSO",
+    "BIL",
+    "SGOV"
+   ],
+   "roles": [
+    "researcher",
+    "strategist",
+    "engineer",
+    "risk"
+   ],
+   "expires": "2027-03-31"
   }
  ],
  "format": "Each fact: topic, answer (full evidence), verdict (one line), status (live | practice | rejected | context | event | ops), tickers, roles, optional expires (YYYY-MM-DD). factbook.py sends each agent the full answer only for the few facts relevant to what it is looking at, one line for the rest, and the rejected ideas as a do-not-propose list."
