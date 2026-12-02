@@ -1,5 +1,5 @@
 {
-"built": "2026-12-01 16:13",
+"built": "2026-12-02 16:12",
 "about": "The players: who the big money in our sector is, what forces their hand, and whether they turn out right (Faudel,\nNov 29 2026: \"I want the bot to understand how the big money in our sector thinks and decides... Grade the people too...\nWe follow more of the ones who are right and early, and the rest go to the bench.\" Plan, approved 9:27 PM:\nhttps://claude.ai/artifact/14NDJAzhfmwyaj2LAQZuxw).",
 "how_graded": "Grading, the same idea as our own agents: an analyst's rating or price-target change is a call on the stock against\nits group. It is right when the stock then beats its group (or lags it, for a bearish call) over 3 months, and over 6\nmonths. Measured from the close of the action day: the first-day jump is not credited, since nobody could trade it.\n\"After a run\" = the stock had already moved 10+ points the same way vs its group in the 20 days before (chasing).\nNeutral starts (Hold, Equal-Weight) and unchanged targets are logged but not graded. A grade is final once its 6 months\nare up, and is never recomputed (so grades from Yahoo's long history survive the move to Alpaca's, which starts in 2016).",
 "follow_bench_rule": "Follow / bench (players with 10+ graded calls). The luck check is the bot's own (pattern_lab's hurdle, discovery's\nhalves): with many players graded, a few look great by chance, so a record counts as skill only when its hit rate beats\nluck by z >= max(2, sqrt(2 ln N)), N = every player of that kind ever graded (68 banks -> 2.9), AND it holds in both\nits older and newer half. Every record shows how sure it is: how often luck alone does this well, and how many of the\nN would by chance. Follow = right 60%+ with a 2+ point average edge AND past the luck check (its items go to the front\nof the news queue). Bench = right half the time or less, or no average edge (its rating headlines stop reaching the\nagents unless we hold the stock or have a buy waiting; still logged and graded; back only by being right on new\ncalls). In between, including good records luck could explain -> watch. Under 10 -> new.",
@@ -1916,6 +1916,26 @@
 "status": "new"
 }
 },
+"copy": {
+"bets": 2,
+"moves": 4,
+"avg_vs_spy_3m_pct": -16.71,
+"median_vs_spy_3m_pct": -16.71,
+"beat_spy_pct": 0,
+"t": null,
+"risk_sd_pct": 13.85,
+"worst_bet_pct": -26.51,
+"best_bet_pct": -6.92,
+"halves_pct": [
+-26.51,
+-6.92
+],
+"from": "2026-02-17",
+"to": "2026-05-15",
+"after_cuts_vs_spy_3m_pct": -22.53,
+"cuts": 7,
+"verdict": "too few bets (2 of 8)"
+},
 "p_luck": 0.9453,
 "z": -1.6,
 "hurdle_z": 3.22,
@@ -2070,6 +2090,26 @@
 "status": "new"
 }
 },
+"copy": {
+"bets": 3,
+"moves": 6,
+"avg_vs_spy_3m_pct": -20.72,
+"median_vs_spy_3m_pct": -22.32,
+"beat_spy_pct": 0,
+"t": -11.69,
+"risk_sd_pct": 3.07,
+"worst_bet_pct": -22.67,
+"best_bet_pct": -17.18,
+"halves_pct": [
+-22.32,
+-19.93
+],
+"from": "2026-02-17",
+"to": "2026-08-14",
+"after_cuts_vs_spy_3m_pct": -11.45,
+"cuts": 5,
+"verdict": "too few bets (3 of 8)"
+},
 "p_luck": 0.9941,
 "z": -2.52,
 "hurdle_z": 3.22,
@@ -2191,6 +2231,26 @@
 "halves_agree": null,
 "status": "new"
 }
+},
+"copy": {
+"bets": 3,
+"moves": 5,
+"avg_vs_spy_3m_pct": -21.82,
+"median_vs_spy_3m_pct": -26.11,
+"beat_spy_pct": 0,
+"t": -4.96,
+"risk_sd_pct": 7.61,
+"worst_bet_pct": -26.32,
+"best_bet_pct": -13.03,
+"halves_pct": [
+-26.11,
+-19.68
+],
+"from": "2026-02-17",
+"to": "2026-08-14",
+"after_cuts_vs_spy_3m_pct": -23.06,
+"cuts": 5,
+"verdict": "too few bets (3 of 8)"
 },
 "p_luck": 0.623,
 "z": -0.31,
@@ -2330,6 +2390,26 @@
 "status": "new"
 }
 },
+"copy": {
+"bets": 3,
+"moves": 4,
+"avg_vs_spy_3m_pct": -29.31,
+"median_vs_spy_3m_pct": -26.98,
+"beat_spy_pct": 0,
+"t": -2.2,
+"risk_sd_pct": 23.12,
+"worst_bet_pct": -53.51,
+"best_bet_pct": -7.45,
+"halves_pct": [
+-26.98,
+-30.48
+],
+"from": "2026-02-17",
+"to": "2026-08-14",
+"after_cuts_vs_spy_3m_pct": -25.08,
+"cuts": 8,
+"verdict": "too few bets (3 of 8)"
+},
 "p_luck": 0.7256,
 "z": -0.6,
 "hurdle_z": 3.22,
@@ -2452,6 +2532,23 @@
 "status": "new"
 }
 },
+"copy": {
+"bets": 1,
+"moves": 1,
+"avg_vs_spy_3m_pct": -43.32,
+"median_vs_spy_3m_pct": -43.32,
+"beat_spy_pct": 0,
+"t": null,
+"risk_sd_pct": null,
+"worst_bet_pct": -43.32,
+"best_bet_pct": -43.32,
+"halves_pct": null,
+"from": "2026-08-13",
+"to": "2026-08-13",
+"after_cuts_vs_spy_3m_pct": -14.02,
+"cuts": 9,
+"verdict": "too few bets (1 of 8)"
+},
 "p_luck": 0.6367,
 "z": -0.35,
 "hurdle_z": 3.22,
@@ -2571,6 +2668,26 @@
 "status": "new"
 }
 },
+"copy": {
+"bets": 3,
+"moves": 7,
+"avg_vs_spy_3m_pct": -22.42,
+"median_vs_spy_3m_pct": -22.3,
+"beat_spy_pct": 0,
+"t": -3.77,
+"risk_sd_pct": 10.29,
+"worst_bet_pct": -32.77,
+"best_bet_pct": -12.19,
+"halves_pct": [
+-22.3,
+-22.48
+],
+"from": "2026-02-12",
+"to": "2026-08-13",
+"after_cuts_vs_spy_3m_pct": -25.54,
+"cuts": 4,
+"verdict": "too few bets (3 of 8)"
+},
 "p_luck": 0.2744,
 "z": 0.6,
 "hurdle_z": 3.22,
@@ -2673,6 +2790,26 @@
 "halves_agree": null,
 "status": "new"
 }
+},
+"copy": {
+"bets": 2,
+"moves": 4,
+"avg_vs_spy_3m_pct": -22.87,
+"median_vs_spy_3m_pct": -22.87,
+"beat_spy_pct": 0,
+"t": null,
+"risk_sd_pct": 8.13,
+"worst_bet_pct": -28.62,
+"best_bet_pct": -17.11,
+"halves_pct": [
+-28.62,
+-17.11
+],
+"from": "2026-02-17",
+"to": "2026-05-15",
+"after_cuts_vs_spy_3m_pct": -29.84,
+"cuts": 5,
+"verdict": "too few bets (2 of 8)"
 },
 "p_luck": 0.8555,
 "z": -1.06,
@@ -9818,6 +9955,75 @@
 "analysts": [],
 "follow": "new"
 },
+"firm:nuclear": {
+"id": "firm:nuclear",
+"name": "NUCLEAR",
+"kind": "reporter",
+"role": "Trade news service of the World Nuclear Association; no bylines on articles (staff copy)",
+"news": [
+"NUCLEAR"
+],
+"symbols": [],
+"tickers": [
+"CCJ",
+"NXE",
+"UEC",
+"DNN",
+"UUUU",
+"LEU",
+"BWXT",
+"CEG",
+"VST",
+"TLN",
+"OKLO",
+"SMR",
+"NNE"
+],
+"graded": true,
+"makes_money_from": "funded by the World Nuclear Association (industry members)",
+"forced_moves": "none; publishes on UK mornings, e.g. 'Centrus, Oklo deal secures fuel for Ohio reactor deployment' at 10:41 on Nov 13 2026 (a day after the company news)",
+"record": {
+"n": 0,
+"status": "new",
+"calls_logged": 1,
+"by_kind": {
+"rating change": {
+"n": 0,
+"status": "new"
+}
+},
+"by_stock": {
+"CEG": {
+"n": 0,
+"status": "new"
+}
+},
+"covers": [
+"CEG"
+],
+"analysts": []
+},
+"status": "confirmed",
+"source": "analyst actions on file",
+"analysts": [],
+"publishes": [
+{
+"where": "Site RSS",
+"url": "https://world-nuclear-news.org/?rss=feed",
+"rss": "https://world-nuclear-news.org/?rss=feed"
+},
+{
+"where": "X",
+"url": "https://x.com/W_Nuclear_News",
+"rss": null
+}
+],
+"note": "WNN has no named reporters to follow, so the outlet itself is the player. It is already our second-biggest intel outlet (54 items since Nov 17). It is usually a day behind company releases, so it confirms news rather than breaking it.",
+"sources": [
+"https://www.world-nuclear-news.org/articles/centrus-oklo-deal-secures-fuel-for-ohio-reactor-deployment"
+],
+"follow": "new"
+},
 "hunter:alps-advisors-inc-sub-adviser-to-sprott-": {
 "id": "hunter:alps-advisors-inc-sub-adviser-to-sprott-",
 "name": "ALPS Advisors, Inc. (sub-adviser to Sprott's US uranium ETFs)",
@@ -9863,54 +10069,6 @@
 "note": "graded once its calls are logged (claims log; 13F adds and cuts)"
 },
 "follow": "new"
-},
-"hunter:range-nuclear-renaissance-index-etf-nukz": {
-"id": "hunter:range-nuclear-renaissance-index-etf-nukz",
-"name": "Range Nuclear Renaissance Index ETF (NUKZ)",
-"news": [
-"Range Nuclear Renaissance Index ETF (NUKZ)"
-],
-"symbols": [],
-"graded": false,
-"source": "Hunter",
-"kind": "ETF",
-"role": "Nuclear ETF in the Exchange Traded Concepts Trust (adviser Exchange Traded Concepts, LLC; no sub-adviser; PMs Andrew Serowik, Todd Alberico, Gabriel Tan, Brian Cooper since 2023 inception; fee 0.85%), tracking the VettaFi Nuclear Renaissance Index (formerly the Range Nuclear Renaissance Index; calculated by Indxx); 52 companies, Cameco the top weight (8.6%) at Oct 30 2026",
-"tickers": [
-"CCJ",
-"NXE",
-"UEC",
-"DNN",
-"UUUU",
-"LEU",
-"BWXT",
-"CEG",
-"VST",
-"TLN",
-"OKLO",
-"SMR",
-"NNE"
-],
-"makes_money_from": "a fee on the ETF's assets",
-"forced_moves": "index reconstituted and rebalanced semi-annually 'at the end of March and September' (summary prospectus, Mar 30 2026); the VettaFi factsheet says the 3rd Friday of March and September. Treat the 3rd Friday as the effective date until a VettaFi rebalance notice settles it; new names are only added at rebalances, deletions can happen any time",
-"publishes": [
-{
-"where": "VettaFi index page and monthly factsheet",
-"url": "https://www.vettafi.com/indexing/index/nukzx",
-"rss": null
-},
-{
-"where": "Factsheet PDF",
-"url": "https://index-docs.vettafi.com/Factsheets/NUKZX%20Factsheet.pdf",
-"rss": null
-}
-],
-"note": "Adviser confirmed from the SEC 497K summary prospectus dated Mar 30 2026 (CIK 1452937, Exchange Traded Concepts Trust). The 13F filer for its holdings would be Exchange Traded Concepts, LLC, so a 13F line under that name mixes NUKZ with the trust's other ETFs. Index composition in the prospectus is as of Mar 3 2026.",
-"status": "confirmed",
-"sources": [
-"https://www.vettafi.com/indexing/index/nukzx",
-"https://index-docs.vettafi.com/Factsheets/NUKZX%20Factsheet.pdf",
-"https://www.sec.gov/Archives/edgar/data/1452937/000121390026036350/ea0282657-07_497k.htm"
-]
 },
 "hunter:guy-keller": {
 "id": "hunter:guy-keller",
@@ -10174,58 +10332,6 @@
 },
 "follow": "new"
 },
-"hunter:world-nuclear-news": {
-"id": "hunter:world-nuclear-news",
-"name": "World Nuclear News",
-"news": [
-"World Nuclear News"
-],
-"symbols": [],
-"graded": true,
-"source": "Hunter",
-"kind": "reporter",
-"role": "Trade news service of the World Nuclear Association; no bylines on articles (staff copy)",
-"tickers": [
-"CCJ",
-"NXE",
-"UEC",
-"DNN",
-"UUUU",
-"LEU",
-"BWXT",
-"CEG",
-"VST",
-"TLN",
-"OKLO",
-"SMR",
-"NNE"
-],
-"makes_money_from": "funded by the World Nuclear Association (industry members)",
-"forced_moves": "none; publishes on UK mornings, e.g. 'Centrus, Oklo deal secures fuel for Ohio reactor deployment' at 10:41 on Nov 13 2026 (a day after the company news)",
-"publishes": [
-{
-"where": "Site RSS",
-"url": "https://world-nuclear-news.org/?rss=feed",
-"rss": "https://world-nuclear-news.org/?rss=feed"
-},
-{
-"where": "X",
-"url": "https://x.com/W_Nuclear_News",
-"rss": null
-}
-],
-"note": "WNN has no named reporters to follow, so the outlet itself is the player. It is already our second-biggest intel outlet (54 items since Nov 17). It is usually a day behind company releases, so it confirms news rather than breaking it.",
-"status": "confirmed",
-"sources": [
-"https://www.world-nuclear-news.org/articles/centrus-oklo-deal-secures-fuel-for-ohio-reactor-deployment"
-],
-"record": {
-"n": 0,
-"status": "new",
-"note": "graded once its calls are logged (claims log; 13F adds and cuts)"
-},
-"follow": "new"
-},
 "hunter:kavya-balaraman": {
 "id": "hunter:kavya-balaraman",
 "name": "Kavya Balaraman",
@@ -10297,6 +10403,76 @@
 "note": "graded once its calls are logged (claims log; 13F adds and cuts)"
 },
 "follow": "new"
+},
+"hunter:scott-melbye": {
+"id": "hunter:scott-melbye",
+"name": "Scott Melbye",
+"news": [
+"Scott Melbye"
+],
+"symbols": [],
+"graded": true,
+"source": "Hunter",
+"kind": "insider",
+"role": "Executive Vice President of Uranium Energy Corp and CEO of Uranium Royalty Corp; long-time uranium marketer, frequent conference speaker",
+"tickers": [
+"UEC"
+],
+"makes_money_from": "salary and UEC/URC stock (he buys UEC shares in the open market)",
+"forced_moves": "none fixed; speaks at the New Orleans Investment Conference (early Nov) and similar events",
+"publishes": [
+{
+"where": "Kitco News interviews",
+"url": "https://www.kitco.com/news/video/2026-11-04/uranium-stocks-fell-with-ai-but-uranium-doesn-t-need-ai-scott-melbye",
+"rss": null
+}
+],
+"note": "Public corporate role confirmed by Kitco (Nov 4 2026). His claims are talking his own book (UEC, URC).",
+"status": "confirmed",
+"sources": [
+"https://www.kitco.com/news/video/2026-11-04/uranium-stocks-fell-with-ai-but-uranium-doesn-t-need-ai-scott-melbye",
+"https://www.kitco.com/news/article/2026-03-06/exploration-reality-melbye-sees-epic-multi-year-uranium-cycle-us-decouples"
+],
+"record": {
+"n": 0,
+"status": "new",
+"note": "graded once its calls are logged (claims log; 13F adds and cuts)"
+},
+"follow": "new"
+},
+"hunter:kazakhstan-agency-for-atomic-energy-chai": {
+"id": "hunter:kazakhstan-agency-for-atomic-energy-chai",
+"name": "Kazakhstan Agency for Atomic Energy (chair Almassadam Satkaliyev)",
+"news": [
+"Kazakhstan Agency for Atomic Energy (chair Almassadam Satkaliyev)"
+],
+"symbols": [],
+"graded": false,
+"source": "Hunter",
+"kind": "regulator",
+"role": "Kazakhstan's state nuclear agency: nuclear power plants, uranium policy and the planned strategic uranium reserve",
+"tickers": [
+"CCJ",
+"NXE",
+"DNN",
+"UEC",
+"UUUU"
+],
+"makes_money_from": "state budget",
+"forced_moves": "government deadline: strategic uranium reserve set up by end-2027 (target at least 150,000 t by 2050)",
+"publishes": [
+{
+"where": "statements reported by Kazakh press (Kursiv, Kazakhstan Today, Times of Central Asia)",
+"url": "https://kz.kursiv.media/en/2026-11-16/engk-yeri-kazakhstan-to-mothball-uranium-deposits-for-future-nuclear-plants/",
+"rss": null
+}
+],
+"note": "Public institution; chair named in Kursiv (Nov 16 2026) and Times of Central Asia (Nov 4 2026). Its reserve plan decides how many Kazakh pounds reach the market after 2027.",
+"status": "confirmed",
+"sources": [
+"https://kz.kursiv.media/en/2026-11-16/engk-yeri-kazakhstan-to-mothball-uranium-deposits-for-future-nuclear-plants/",
+"https://timesca.com/kazakhstan-uranium-reserve-planned-2027/"
+]
 }
 }
 }
