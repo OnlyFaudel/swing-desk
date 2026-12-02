@@ -1,0 +1,38 @@
+{
+ "about": "Researchers append what they tried, tested, shipped or benched here (never edit old items; the VM's own entries are in memory/changelog.json). Fields: id (unique), at (YYYY-MM-DD HH:MM New York), by, kind (tried | passed | shipped | failed | benched | fixed | next), what (one plain line), why (the test: numbers, t vs the luck bar, trials), family, commit (when shipped), for (request or queue id). The bot posts everything new each evening at 9 PM.",
+ "items": [
+  {
+   "id": "chat-20261201-1",
+   "at": "2026-12-01 19:24",
+   "by": "chat session",
+   "kind": "fixed",
+   "what": "Licence news now closes calendar milestones",
+   "why": "Missed today: GLE Paducah's licence (issued Nov 30, two months early) was in the news all day while the calendar showed it pending. Two different 'licence issued' headlines, or one official site, now mark the milestone and its checkpoints done. GLE is marked done and added to the track record (fuel facilities: 1 early, 1 late).",
+   "for": "misses 2026-12-01"
+  },
+  {
+   "id": "chat-20261201-2",
+   "at": "2026-12-01 19:37",
+   "by": "chat session",
+   "kind": "shipped",
+   "what": "Tests live in the repo; new code that breaks is rolled back by the bot",
+   "why": "22 tests run on a clean copy with a fake network before every code push (tests/run.sh). A new version that exits at start 3 times in 30 minutes, or whose first 3 cycles fail, goes back to the last version that ran clean, with one alert."
+  },
+  {
+   "id": "chat-20261201-3",
+   "at": "2026-12-01 19:45",
+   "by": "chat session",
+   "kind": "shipped",
+   "what": "Daily changelog (9 PM) and a week-by-week improvements table in the Saturday report",
+   "why": "Researchers log tried/passed/shipped/failed in research/changelog_inbox.json; the bot logs new code versions and rollbacks itself."
+  },
+  {
+   "id": "chat-20261201-4",
+   "at": "2026-12-01 19:45",
+   "by": "chat session",
+   "kind": "shipped",
+   "what": "Aggressive twin paper book started",
+   "why": "Same trades at each rule's own size, no caps, its own cash; trades our book can't take it runs alone. Scored against our book every Saturday, bad weeks included."
+  }
+ ]
+}
