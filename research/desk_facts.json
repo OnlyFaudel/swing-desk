@@ -3219,6 +3219,22 @@
     "researcher",
     "engineer"
    ]
+  },
+  {
+   "topic": "The evening Research Lab erases the whole research queue, owner and Radar questions included (Night Shift round 134, 2026-12-03)",
+   "answer": "CODE (research_lab.py on main @ff244d1, read 2026-12-03): research_lab.session() ends with st[\"research_queue\"] = [] whenever it tested at least one idea. That drops EVERY queued item, whoever queued it: owner questions (run.py ~line 4057 and the 'vague answer' path ~4082, both \"from\": \"owner\" with his words in \"asked\"), Radar questions (radar.py handle(), \"from\": \"radar\"), Questioner items, Instant-review and Mistakes-review fixes, Red-team ideas. Only the LAST 5 queue items are shown to the Research Lead, labelled \"owner_questions\" whoever asked them, and the lab can only test one feature of the Patient Levels practice trades, so almost none of them can actually be answered there. The proper removal path already exists: announce_answers() in run.py drops an item once a desk fact carries its text in \"answers_question\". EVIDENCE (state.json history on main, 960 commits since Nov 20): the queue went to 0 at every lab session: Nov 23 16:08 ET (1 item), Nov 24 16:07 (11), Nov 27 16:08 (4), Dec 2 16:13 (17 -> 0, commit e1379f0 -> e9d48cb, the minute the notebook got its Dec 2 entry). The Dec 2 wipe removed 16 items with no linked answer: 9 basket-gate items (Questioner + Instant review; substantively covered by facts 85, 86, 114, 115, 139, 140 but never linked, so they would have stayed), the Questioner's EIA-key re-test (not done anywhere), the broker-side fill-history check of the Thanksgiving/panic exits (partly covered by fact 139's replay), two 'record the gate state on every call/buy' Engineer items, the half-size replay of the practice trades (partly covered by facts 12 and 24), and the PJM capacity-auction event study (covered by facts 15 and 112). No owner question has been lost yet: the owner tag was added Nov 29 and none has been queued since (scan of every state.json commit). REPRO (research/round134_queue_wipe.py + .json, real research_lab.session() on a scratch copy of the repo with the real 9,919 practice trades and a stubbed AI desk): queue [owner, radar, questioner] before -> [] after one session with one tested idea; all three were passed to the Research Lead as 'owner_questions'. CONSEQUENCE: an owner question asked on a lab day after the last daytime research run (Creator every 4 h, Explorer 3x a day) is erased at ~16:10 ET before the Night Shift (1-6 AM) or the Hunter (hunt.py reads radar/team items from the same queue) can see it, and Faudel never gets the answer the bot promised him ('queued a test with the research team'). Every 'owner questions: none open (research_queue empty)' line written after a lab session is therefore unreliable. ENGINEER FIX (code, not done here; .py changes are not the Night Shift's): replace the wipe with st[\"research_queue\"] = [x for x in st.get(\"research_queue\", []) if x.get(\"from\") in (\"owner\", \"radar\", \"team\") or x.get(\"date\", \"\") >= <today minus 14 days>] (keep owner/radar/team items until answered; age out the rest), pass owner items first and rename the payload key to 'queued_questions'; add a test that runs session() with an owner item and asserts it survives. Until then, researchers checking for open owner questions should also read the feed for 'queued a test with the research team' since the last lab session.",
+   "verdict": "The Research Lab's st[\"research_queue\"] = [] erases every queued question (17 on Dec 2 at 16:13 ET, four wipes since Nov 23), so an owner or Radar question asked in the afternoon of a lab day never reaches the Night Shift; Engineer: keep owner/radar/team items until a desk fact answers them.",
+   "status": "ops",
+   "tickers": [],
+   "roles": [
+    "engineer",
+    "researcher",
+    "questioner",
+    "pm",
+    "chief"
+   ],
+   "expires": "2027-02-28",
+   "source": "research_lab.py (session, end of function); run.py announce_answers() and owner-question queueing; radar.py handle(); hunt.py; state.json history e1379f0 -> e9d48cb (Dec 2 16:06 -> 16:13 ET); research/round134_queue_wipe.py"
   }
  ],
  "format": "Each fact: topic, answer (full evidence), verdict (one line), status (live | practice | rejected | context | event | ops), tickers, roles, optional expires (YYYY-MM-DD). factbook.py sends each agent the full answer only for the few facts relevant to what it is looking at, one line for the rest, and the rejected ideas as a do-not-propose list."
