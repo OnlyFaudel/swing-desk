@@ -789,5 +789,17 @@
    "https://www.nvidia.com/en-us/about-nvidia/legal-info/",
    "https://investor.atmeta.com/Legal-Notices/default.aspx"
   ]
+ },
+ {
+  "for": "thin_card-insider_sale_no_plan",
+  "need": "Cameco (CCJ) insider sales with an official first-public time (SEDI has no feed; the bot has 0 Cameco insider rows)",
+  "source": "SEC EDGAR Form 144 notices filed under Cameco's issuer CIK 1009001 (insiders selling on the NYSE through Solium Financial, the company's option/LTI broker)",
+  "url": "https://www.sec.gov/Archives/edgar/data/1009001/000158838625000003/0001588386-25-000003-index.htm",
+  "cost": "free",
+  "how": "EDGAR (official, no key; SEC fair-access rules: a User-Agent with contact, under 10 requests a second)",
+  "terms_ok": true,
+  "plug_in": "VM job, daily after 9 PM ET: list Cameco's filings of form type 144 and 144/A (the EDGAR submissions JSON for CIK 0001009001, or EDGAR full-text search with forms=144 and the issuer CIK; the VM should check which one lists the 144s, since they are filed by the insiders' own CIKs, e.g. Gitzel 0001588386, Shockey 0001979747, Mooney 0002083938, Girard 0002030590, van Leeuwen-Atkins 0002073886). From each filing's primary_doc.xml read: seller name and relationship, shares to be sold, aggregate market value (US$), approximate sale date, how acquired (option exercise / LTI vesting) and the 'sold in the past 3 months' box; take the acceptance time from the index page. Event = insider_sale_no_plan for CCJ on the first session at or after the acceptance (after 16:00 ET = next session). Covers only sales routed through the NYSE; TSX-only sales still need SEDI. NexGen and Denison: no Form 144 found, so this does not help them.",
+  "status": "proposed",
+  "found_at": "2026-12-02 21:20"
  }
 ]
