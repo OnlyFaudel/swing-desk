@@ -106,3 +106,11 @@ One entry per run: time, beat, what was found, verdict, what the next run on thi
 - Pattern Lab: no earlier Explorer pattern has passed (exp-20261130-1 flipped, exp-20261201-1 too rare); 10 lab trials so far, none promising.
 - Data request for the bot (VM): officialdaily.load could drop rows where no stock traded (or take a `trading_days_only=True` flag) so future scripts can't hit the holiday-row trap.
 - Next run on this beat: read exp-20261203-1's verdict (promising -> mark useful and write the context fact up to live-candidate); then look inside the bot's own minute summaries (data/intraday pre_vol / press_last30) or state.json 'calls' for a repeatable anomaly, cluster by day and month from the start.
+
+## 2026-12-03 ~21:25 UTC (run 14) - beat: reactor_orders
+- Owner questions: none open (state.json research_queue is empty).
+- Pick: reactor_orders (1.02, last run Dec 2 13:40 UTC, >24h); dilution (1.02) ran today. Not a 5th run (next new beat at run 15).
+- Price files: linked (`python3 datarepo.py link ../swing-desk-data` OK); not needed.
+- Found: two quick searches (Westinghouse AP1000 orders, NuScale/Westinghouse contracts this week) surfaced nothing dated after the Dec 2 run: the AP1000 design-certification renewal (Oct 16), the Poland/Netherlands steps (Oct 13) and the $80B US deal are already in the calendar fact. No Kentucky, Japan-funded or Poland EPC signing yet.
+- Verdict: nothing open, ended early per the budget rule. Beat not marked useful (2 runs, 1 useful). No facts, patterns or variants.
+- Next run on this beat: same watch list (Poland EPC, Kentucky six-AP1000, Japan $550B / Korea $120B-funded US orders); two more empty runs retire it.
