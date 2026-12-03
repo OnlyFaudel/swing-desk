@@ -428,3 +428,22 @@ Rotation: 1 insiders/holders -> 2 government/regulators -> 3 people -> 4 idea la
   to be proposed). VST: S&P investment grade Dec 2 2025; S&P+Fitch IG release Mar 17 2026.
 - Next run: thread 5 (data scout) or, if prices are linked again, thread 4 with a fresh idea. Still to record: Dec 3 Texas PUC
   Comanche Peak vote (VST), Dec 3 permitting-bill signing-day move, LEU Dec 7 investor day (out-of-sample for round118), Dec 11 CR.
+
+## 2026-12-03 ~06:00 UTC, thread 5 (data scout: daily wholesale power prices)
+- Owner questions: none open (research_queue empty).
+- price files: not linked, the scheduled task's GitHub access covers only OnlyFaudel/swing-desk (clone of swing-desk-data asks for
+  credentials). No stock test run, 0 variants.
+- Gap closed on the source side: econ.py and round 85 said no wholesale power history is collected. EIA's wholesale page
+  republishes ICE next-day on-peak power (2014-26 yearly Excel files, no key, downloadable from the cloud). PJM West, Mass Hub,
+  Mid-C, Palo Verde, SP15 are complete; ERCOT North died Nov 7 2019 (Texas needs ERCOT's own np4-190-cd DAM prices via the
+  bot's existing ERCOT key, or NP4-180-ER history); gas hubs stop after 2017; ~9-day lag (biweekly posting). Raw ICE rows kept
+  off the repo.
+- Found: PJM West on-peak 2026 avg $94.5/MWh (2025 60.7, 2024 42.4, 2022 86.8): highest in the record, and above Mass Hub
+  (73.9) for the first full year since at least 2014; Sep-Nov 2026 PJM $83-94 vs Mass $43-51. Context fact for CEG/TLN/VST + ops
+  fact with data requests.
+- Built research/round136_power_prices.py (download/build/summary run here on real EIA data; selftest ok; the 24-variant stock
+  test of PJM power jumps and the PJM-over-New-England premium waits for the VM).
+- Data requests for the VM: run round136 download+test and commit the JSON; add a daily ERCOT DAM hub-price pull (np4-190-cd,
+  HB_NORTH/HB_HOUSTON) in keyed.py and backfill from NP4-180-ER; then swap econ.py's gas stand-in for real power prices.
+- Next run: thread 1 (insiders) - check for new Form 4 buys and the Dec 1-3 Form 4/144s; still record Dec 3 PUC Comanche Peak
+  vote (VST), Dec 3 signing-day move, LEU Dec 7 investor day, Dec 11 CR. If round136 JSON lands, read it first.
