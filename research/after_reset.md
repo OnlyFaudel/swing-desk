@@ -1,0 +1,73 @@
+# Queued for after Monday's reset (Dec 7, 7:00 PM ET)
+
+Faudel, Dec 3 2026: his weekly Claude limit was at 59% on Thursday, resetting Monday 7:00 PM ET. Until then only the
+before-reset items run (research cuts, price-repo links, the queue wipe, the live gate reading, earnings dates, the
+price-free public state). These wait, in his words, in this order:
+
+## 7. VIX same-day close
+VIX: the delay is our file's, not the market's. The islands decide in the evening and buy at the next open, and the VIX
+close is public that afternoon. Our December price file still had no VIX for Wednesday after midnight, because Cboe's
+history file updates late (islandrun.py's comment blames FRED, but the reader uses Cboe's file). Get the same-day close
+in the evening run from an official Cboe source, then re-test the Fear Relief Buyer with same-day VIX, still buying at
+the next open. If it clears both halves and the luck bar, it's our first island with skill; if not, it stays in fog.
+Same rule for every outside series (VIX, Treasury yields, EIA gas and oil, filings, news): record when each one is
+really available, and make history tests and live rules use exactly that.
+
+## 8. The move off Yahoo
+The move off Yahoo is stuck. memory/sidebyside.json shows 3 trading days, 0 clean, and the same 3 failures every day:
+intraday bars (the free official feed is 15+ minutes behind, so it always misses the latest bars), last_price (0
+comparisons, so it can never pass) and options (4 to 16 of 48 agree). As built it never reaches 5 clean days, so live
+trading stays on Yahoo. And after a switch, the panic-day rule would size on yesterday's VIX from Cboe's file instead of
+today's. Fix the comparisons so each source is judged on what it can actually have at that moment, decide by test which
+calls move, and tell me the date.
+
+## 9. Missing data
+The saved November and December price files have no Treasury-yield rows at all (DGS10, DGS3MO), though officialdaily
+says they should, and EIA gas and oil stop at Nov 24. Find out why and backfill.
+
+## 10. History rewrite and new species
+Yes to one history rewrite, after the state-file fix: scan the whole public history for anything with prices and remove
+it all at once, backup first, VM re-sync like last time. (The price detector is pricepublic.find; its first scan of the
+current tree flagged docs/index.html and state.json, both fixed going forward on Dec 3.) Yes to breeding new species
+inside the Improver's and Hunter's runs, within the research budget. Breed mostly around new information (insider
+filings, event cards, power prices, fund flows) rather than new settings on the same price features, and track which
+kind of breeding produces islands that pass.
+
+## 11. Islands vs buy-and-hold
+Show every island's history next to just holding the same stocks over the same years. 2021-26 was a huge run for
+nuclear stocks, so +189% only counts as skill if it beat holding them.
+
+## 12. The AI islands as the Darwin loop (Dec 3, replaces any earlier AI-islands message)
+Goal: the AI islands are the Darwin part of the lab. They're born, compete, die and get replaced, and the Kraken follows
+the ones that prove themselves into Patient Levels. Make that loop real:
+
+1. Fixed AI slots: 8 AI islands at a time: the 5 now, a UUUU day trader, a Student and one spare slot, each with its own
+   $5,000 lab slice. A birth only fills an empty slot, so the API cost stays flat. I approve raising the AI islands'
+   budget from $10 to $16 a month ($2 a slot); price the day trader's extra decisions and tell me if it needs more.
+   - UUUU day trader: day-trades UUUU and the few stocks that move most with it (pick them by test), lab only, flat by
+     the close, after real costs. It makes the most trades, so it's our fastest test of whether an AI can learn.
+   - Student: reads the main book's closed trades, every island's signals and records, and the Kraken's grades, and tries
+     to beat the main book on the same setups. It only counts if it beats the Full-Size Twin on the same days.
+2. Death: an island is benched when it crashes (a drawdown limit on its slice, set by test), when its proof clears the
+   luck bar the wrong way, or when its own child beats it on the same days. Benched islands keep their full logs for the
+   others to learn from.
+3. Birth: an empty slot gets a child of any island, alive or dead. The child reads its parent's full trade log and
+   lessons and picks one change: the same idea with a fix (later entry, tighter stop, fewer trades), or the inverse of a
+   parent that was reliably wrong. Inverse children can short in the lab if Alpaca's paper account allows it; in the main
+   book a short signal becomes a skip. Only invert a parent whose losses came from direction, not trading costs.
+4. Proof: every AI island ever born counts as a trial, so the luck bar rises as we breed more. A child replaces its parent
+   only by beating it on the same days. The Kraken follows an AI island only after 30 live signals and a proof over the bar.
+5. Names: an island names itself after its first 10 trades, from what it actually did, "of" its parent. Remove the
+   "Headline Trader" example from the naming instruction.
+6. Page: follow the updated mockup: https://claude.ai/artifact/U5tMYkPSTHBQN8QcFRX4cy (project/Main.dc.html). AI islands
+   on the left of the map with bigger cards showing their generation and last move, code islands as small chips on the
+   right, and an "AI generations" section in place of the family trees: one row per slot showing each generation, how it
+   ended (crashed, luck faded, beaten by its child) and what its child changed. Its sample view is made-up numbers; build
+   only the real view.
+7. Two things from today's first AI buys: Momentum bought UUUU while its own reason says "the desk's data shows no edge
+   that justifies chasing it", so check that every buy matches its reason. And the AI reasons quote raw prices ("entry at
+   7.60"), so strip prices before any reason reaches the public page.
+
+Be honest about the record they learn from: 15 of our 17 closed trades were green, but 10 were the Thanksgiving trade,
+which comes once a year, 6 were buys after sharp drops that bounced, and only 1 came from the agents. Anything that
+learns from that has to prove itself on new trades.
