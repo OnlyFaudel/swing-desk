@@ -34,4 +34,17 @@ rel = os.path.relpath(jackpot.QUOTES, os.path.dirname(os.path.abspath(jackpot.__
 assert any(rel == d or rel.startswith(d + os.sep) for d in datarepo.DIRS), f"quotes saved outside the private folders: {rel}"
 ignored = [l.strip() for l in open(".gitignore") if l.strip().startswith("/data/")]
 assert any(rel == l[1:] or rel.startswith(l[1:] + "/") for l in ignored), f".gitignore doesn't cover {rel}"
+
+# 4) the in-browser Lab's hourly prices (from the Monday ranking run) stay private too, never docs/ (the public page)
+import inspect, dashboard
+src = inspect.getsource(dashboard.write_lab)
+assert '"docs"' not in src and '"intraday"' in src, "write_lab must default to the private data folder"
+assert "/docs/lab.json" in [l.strip() for l in open(".gitignore")], ".gitignore must keep docs/lab.json out of the public repo"
+d = tempfile.mkdtemp()
+dashboard.ROOT = d
+import pandas as pd
+idx = pd.date_range("2026-01-02 09:30", periods=450, freq="h")
+h = pd.DataFrame({"Open": 1.0, "High": 1.0, "Low": 1.0, "Close": 1.0}, index=idx)
+dashboard.write_lab({"CCJ": h})
+assert os.path.exists(os.path.join(d, "data", "intraday", "lab_hourly.json")) and not os.path.exists(os.path.join(d, "docs", "lab.json"))
 print("ALL OK")
