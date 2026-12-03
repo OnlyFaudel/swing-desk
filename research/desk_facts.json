@@ -3327,6 +3327,37 @@
     "CEG"
    ],
    "expires": "2027-03-31"
+  },
+  {
+   "topic": "Is the basket gate closed right now? Since Nov 30 the agents keep saying 'the basket is below its 10-day average' while the bot's own reading has it ABOVE (Night Shift round 137, 2026-12-03)",
+   "answer": "CHECKED AGAINST THE BOT'S OWN GATE READING (state.json sync, the hourly basket/average series arm() uses; research/round137_gate_premise.py + .json). The basket was last below its 70-hour (10-day) average on the Nov 27 half-day close (-1.69%). From the Nov 30 9:30 bar it has been ABOVE on all 21 hourly bars since: +1.2% (first bar) to +7.9%, Dec 1 close +6.3% (fact 140: +6.35%), Dec 2 close +7.42% (sync 15:57, pulse_up true). The code acted on that: it armed CEG 237.77 (Nov 30 12:40), BWXT 116.58 and DNN 1.88 (Dec 1), all still armed (CEG/BWXT valid to Dec 4-7). THE AGENTS DID NOT SEE IT: 38 chat messages from Nov 30 10:30 to Dec 2 20:06 said the basket was below its 10-day average or that the gate blocks buys (Questioner 14, Review 9, Risk 6, Level 3, Investigator 2, PM 2, Engineer 1, Macro 1), and 85 Level Analyst SKIP decisions gave it as a reason (Nov 30 77, Dec 1 6, Dec 2 2). Those 85 are wrong by construction: run.py's Patient Levels scan logs 'PAUSED' and never asks the Level Analyst when sync.pulse_up is False (7 such entries before 10:30 on Nov 30), so the analyst is only ever asked while the gate is OPEN. On Dec 2 Risk advised cancelling the CEG and BWXT buys on this premise (not acted on). COST SO FAR: about nothing. Using the bot's hourly closes (a floor on how low prices went, not the true lows), none of the skipped entries traded through except possibly a DNN $2.00 level skipped on Nov 30 (hourly close low $1.97 = its stop; target $2.08 not reached); the rally kept every other entry 1-9% away. Most skips also had a valid second reason (price far below the 200-day, fact 24). WHY IT HAPPENS (code, read-only): every agent call gets LIVE_ORDERS_RIGHT_NOW and the last 6 'desk lessons', but no field with the current gate reading (only the huddle context carries sector_pulse; the Questioner's pack has none). Five of the six lessons (Dec 1-2) say a Thanksgiving or panic buy that 'skipped the basket gate' is a process failure, so agents assume the gate is shut and that it applies to every rule. Both are wrong: the gate guards Patient Levels only, by design and by test (facts 85/86/115/139: gating every rule cut the account 36.2% -> 29.2% a year on official prices). The Questioner re-asked the resting-order question 4 times on Dec 2 although fact 140 answered it that morning; its 'already_asked_and_answered' list only holds its own past questions. 0 trading variants tested (an audit of the bot's own records), nothing to trials_inbox. ENGINEER TO-DO: Code, not done here: (1) agents.py, next to LIVE_ORDERS_RIGHT_NOW, add to every payload BASKET_GATE_NOW = basket vs its 10-day average from st['sync'] (basket_vs_avg_pct, pulse_up, time) plus 'applies to Patient Levels only'; (2) retire or rewrite the Dec 1-2 lessons that call Thanksgiving/panic buys gate failures (they contradict facts 85/115/139 and are injected into every agent); (3) Level Analyst: reject or re-ask a SKIP whose reason is a closed gate (impossible on that code path); (4) give the Questioner's already_asked_and_answered the desk facts whose answers_question matches, so answered questions stop recurring.",
+   "verdict": "The basket gate has been OPEN since the Nov 30 open (Dec 2 close +7.4% above the average), so 'the gate blocks buys' was false in 38 messages and 85 level skips since then; read the gate from the bot's sync reading, never from the lessons, and remember it only ever applies to Patient Levels.",
+   "status": "ops",
+   "tickers": [
+    "CEG",
+    "BWXT",
+    "DNN",
+    "CCJ",
+    "NXE",
+    "UEC",
+    "UUUU",
+    "LEU",
+    "VST",
+    "TLN"
+   ],
+   "roles": [
+    "level",
+    "questioner",
+    "risk",
+    "review",
+    "pm",
+    "engineer",
+    "investigator",
+    "macro",
+    "chief"
+   ],
+   "expires": "2026-12-31",
+   "source": "state.json sync/setup_log/chats/lessons at the Dec 3 04:17 ET desk commit (ebbebc9); run.py Patient Levels scan (PAUSED path) and agents.py payload builder; research/round137_gate_premise.py"
   }
  ],
  "format": "Each fact: topic, answer (full evidence), verdict (one line), status (live | practice | rejected | context | event | ops), tickers, roles, optional expires (YYYY-MM-DD). factbook.py sends each agent the full answer only for the few facts relevant to what it is looking at, one line for the rest, and the rejected ideas as a do-not-propose list."
