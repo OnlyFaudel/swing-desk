@@ -41,6 +41,15 @@ def slim(state):
                        "follow": {src: sorted(f, key=lambda a: -(f[a]["eng"] + 5 * f[a]["posts"]))[:5] for src, f in (so.get("follow") or {}).items()}}
     gp = state.get("galapagos") or {}  # the Galápagos page: its view only (percentages and trades, no price series)
     s["galapagos"] = gp.get("view") or {"islands": [], "gates": gp.get("gates") or {}}
+    try:  # no raw prices on the public page (Dec 3): percentages, our own positions' marks and the benchmark's value
+        import pricepublic
+        for k in pricepublic.PRIVATE_KEYS:
+            s.pop(k, None)
+        s.update(pricepublic.view(state))
+    except Exception as e:
+        for k in ("last_prices", "spark"):
+            s.pop(k, None)
+        print("price view", type(e).__name__, str(e)[:120])
     s.pop("news_radar", None)
     s.pop("news_latency", None)  # summarised in news_radar.speed
     try:  # the news radar: blind spots, learned searches and how well the team reads news (st["radar"] is the options radar)

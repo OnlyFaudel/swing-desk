@@ -546,8 +546,12 @@ const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&g
 const usd=x=>x==null||isNaN(x)?"—":(x<0?"−":"")+"$"+Math.abs(x).toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2});
 const pct=(x,d=2)=>{if(x==null||isNaN(x))return"—";const r=+x.toFixed(d);return(r>=0?"+":"−")+Math.abs(r).toFixed(d)+"%"};
 const cls=x=>x>=0?"pos":"neg";
-const B=S.book||{cash:C.capital_cap,lots:{},trades:[],equity:[]}, P=S.last_prices||{}, start=C.capital_cap;
+const B=S.book||{cash:C.capital_cap,lots:{},trades:[],equity:[]}, P=S.marks||{}, PV=S.px_view||{}, start=C.capital_cap;
 const lot=(t,k)=>((B.lots[t]||{})[k])||{qty:0,cost:0};
+// where a stock is now: our held position's mark, or a stock with an order or a setup placed by its distance to the buy
+// price (the page carries percentages, never raw prices: Dec 3)
+function nowPx(t){if(P[t]!=null) return P[t]; const a=(S.armed||{})[t]||(S.candidates||{})[t], v=(PV[t]||{}).vs_entry_pct;
+  return a&&a.entry&&v!=null?a.entry*(1+v/100):null;}
 const eqNow=B.cash+Object.keys(B.lots).reduce((a,t)=>a+["core","trade","panic","auto","park"].reduce((b,k)=>b+lot(t,k).qty*(P[t]??(lot(t,k).cost/(lot(t,k).qty||1))),0),0);
 const lineup=S.active||C.always_include;
 
@@ -578,7 +582,7 @@ function stockState(t){
 
 /* ---------- What's happening (plain English, built from the bot's own state) */
 (function(){
-  const spy=S.benchmark&&S.benchmark.shares?Object.entries(S.benchmark.shares).reduce((a,[t,s])=>a+s*(P[t]||0),0):null;
+  const spy=S.benchmark&&S.benchmark.shares?(S.benchmark_now??null):null;
   const st=lineupT.map(t=>[t,stockState(t)]), nHeld=st.filter(x=>x[1].k==="held").length, nArm=st.filter(x=>x[1].k==="armed").length;
   const brk=(S.broker||"sim");
   const mode=brk==="sim"?"This is a simulated account: real prices, no money involved yet.":brk.toUpperCase().includes("LIVE")?"This is real money.":"This is Alpaca paper trading: real prices, practice money.";
@@ -586,7 +590,7 @@ function stockState(t){
             :`The bot is waiting. None of the stocks is at a safe place to buy yet, so it's holding cash.`;
   const chg=(eqNow/start-1)*100;
   let h=`<p class="lead">${lead}</p><p>The account is at <b>${money(eqNow)}</b>, ${Math.abs(chg)<0.005?"flat":(chg>0?"up ":"down ")+Math.abs(chg).toFixed(2)+"%"} since it started on ${esc(S.created||"day one")}${spy?`. Putting the same $${start.toLocaleString()} in the S&amp;P 500 instead would be at ${money(spy)}`:""}. ${mode}</p>`;
-  h+=`<h2>The stocks</h2><ul>`+st.map(([t,z])=>`<li><b>${esc(t)}</b> (${esc(ROLE[t]||"")}), ${money(P[t])}. ${esc(z.long)}</li>`).join("")+`</ul>`;
+  h+=`<h2>The stocks</h2><ul>`+st.map(([t,z])=>`<li><b>${esc(t)}</b> (${esc(ROLE[t]||"")}), ${(PV[t]||{}).day_pct!=null?pct(PV[t].day_pct)+" today":"—"}. ${esc(z.long)}</li>`).join("")+`</ul>`;
   const nc=S.nowcast||{}, g=lineupT.filter(t=>nc[t]&&nc[t].expected_gap_pct!=null);
   if(g.length) h+=`<h2>This morning</h2><p>Markets in Asia closed before New York opened. Based on them, the bot expected these opens: ${g.map(t=>`${t} ${nc[t].expected_gap_pct>0?"+":""}${nc[t].expected_gap_pct}%`).join(", ")}. That's background only: by 9:30 everyone has priced it in, so it never triggers a trade.</p>`;
   const tr=B.trades||[], wins=tr.filter(x=>(x.pnl??x.ret??0)>0).length, pnl=tr.reduce((a,x)=>a+(x.pnl||0),0);
@@ -733,13 +737,11 @@ function stockState(t){
   /* ----- nuclear board */
   (function board(){
     const el=$("board"); if(!el) return;
-    const SP=S.spark||{}, td=ymd(new Date());
-    const rows=lineupT.map(t=>{const s=(SP[t]||[]), cl=s.map(x=>x[1]); const last=s.length?s[s.length-1]:null;
-      const prev=last?(last[0]===td?(s[s.length-2]||[])[1]:last[1]):null, now=P[t]??(last&&last[1]);
-      const ch=prev&&now?(now/prev-1)*100:null; const ser=cl.concat(now&&last&&last[0]!==td?[now]:[]);
+    const rows=lineupT.map(t=>{const v=PV[t]||{}, ser=(v.spark_pct||[]).map(x=>x[1]), ch=v.day_pct??null,
+      now=ser.length?ser[ser.length-1]:null;
       let sv=""; if(ser.length>2){const lo=Math.min(...ser),hi=Math.max(...ser),W=66,H=22; const up=ser[ser.length-1]>=ser[0];
         sv=`<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" aria-hidden="true"><polyline fill="none" stroke="${up?"#8CC6A0":"#E3877E"}" stroke-width="1.4" points="${ser.map((v,i)=>(i*(W-2)/(ser.length-1)+1).toFixed(1)+","+(H-2-(v-lo)/((hi-lo)||1)*(H-4)).toFixed(1)).join(" ")}"/></svg>`;}
-      return `<button class="wl" data-file="${esc(t)}"><b>${esc(t)}</b>${sv||"<span></span>"}<span class="px">${now!=null?money(now):"—"}</span><span class="ch ${ch>=0?"pos":"neg"}">${ch!=null?(ch>=0?"+":"")+ch.toFixed(2)+"%":""}</span></button>`;}).join("");
+      return `<button class="wl" data-file="${esc(t)}"><b>${esc(t)}</b>${sv||"<span></span>"}<span class="px">${now!=null?pct(now,1)+" 30d":"—"}</span><span class="ch ${ch>=0?"pos":"neg"}">${ch!=null?(ch>=0?"+":"")+ch.toFixed(2)+"%":""}</span></button>`;}).join("");
     const up=(S.uranium_price||{}), sp=up.spot||{}, lt=up.long_term||{}, sv_=S.sput_view;
     const uran=`<div class="kv"><span>Spot uranium (${esc(sp.month||"")})</span><b>${sp.usd_per_lb!=null?"$"+sp.usd_per_lb+"/lb":"—"} <small class="${(sp["1m_change_pct"]||0)>=0?"pos":"neg"}">${sp["1m_change_pct"]!=null?(sp["1m_change_pct"]>=0?"+":"")+sp["1m_change_pct"]+"%":""}</small></b></div>
       <div class="kv"><span>Long-term contract price</span><b>${lt.usd_per_lb!=null?"$"+lt.usd_per_lb+"/lb":"—"}</b></div>
@@ -791,8 +793,9 @@ function stockState(t){
   function hc(o){HC.push(o);return HC.length-1;}
   const KN={trade:"support-level trade",core:"long-term hold",panic:"panic-day rebound",auto:"discovery trade",park:"idle cash parked (S&P fund or T-bills)",armed:"waiting buy order",closed:"closed trade"};
   function spark(t,lines){
-    const raw=((S.spark||{})[t]||[]), s=raw.map(x=>x[1]); if(s.length<3) return "";
-    if(P[t]&&raw.length&&raw[raw.length-1][0]!==ymd(new Date())) s.push(P[t]);
+    const s=((PV[t]||{}).spark_pct||[]).map(x=>x[1]); if(s.length<3) return "";
+    const np=nowPx(t), base=np!=null?np/(1+s[s.length-1]/100):null;
+    lines=base?lines.map(l=>({...l,v:l.v!=null?(l.v/base-1)*100:null})):[];
     const W=300,H=86,all=s.concat(lines.map(l=>l.v).filter(v=>v)),lo=Math.min(...all),hi=Math.max(...all),pad=(hi-lo)*.12||1;
     const X=i=>4+i*(W-8)/(s.length-1), Y=v=>H-6-((v-(lo-pad))/((hi+pad)-(lo-pad)))*(H-12);
     const up=s[s.length-1]>=s[0], c=up?"#8CC6A0":"#E3877E";
@@ -812,7 +815,7 @@ function stockState(t){
         if(L.why) rows.push(["Why",esc(L.why)]); lines=[{v:avg,c:"#CDB16A",n:"bought"},{v:L.target,c:"#8CC6A0",n:"target"},{v:L.stop,c:"#E3877E",n:"stop"}];}
       if(o.k!=="park"){const cpct=avg<10?0.3:0.1, rc=L.cost*cpct/100; rows.push(["Real-world",`about ${usd-rc>=0?"+":"−"}$${Math.abs(usd-rc).toFixed(2)} after the round-trip spread and slippage a real account would pay (~$${rc.toFixed(2)})`]);}
       if(L.opened){const o0=new Date(L.opened+"T12:00"),d=Math.max(0,Math.floor((Date.now()-o0)/864e5)); rows.push(["Held",`since ${o0.toLocaleDateString(undefined,{month:"short",day:"numeric"})} (${d} day${d===1?"":"s"})`]);}
-    } else if(o.a){const a=o.a; rows.push(["Order",`Buy ${money(a.dollars)} at ${money(a.entry)}`],["Now",money(P[t])],["Valid until",esc(a.valid_until||"")]); if(a.stop||a.target) rows.push(["If filled",`stop ${money(a.stop)}, target ${money(a.target)}`]); lines=[{v:a.entry,c:"#CDB16A",n:"buy"},{v:a.stop,c:"#E3877E",n:"stop"},{v:a.target,c:"#8CC6A0",n:"target"}];}
+    } else if(o.a){const a=o.a; rows.push(["Order",`Buy ${money(a.dollars)} at ${money(a.entry)}`],["Now",(PV[t]||{}).vs_entry_pct!=null?pct(PV[t].vs_entry_pct)+" from the buy price":"—"],["Valid until",esc(a.valid_until||"")]); if(a.stop||a.target) rows.push(["If filled",`stop ${money(a.stop)}, target ${money(a.target)}`]); lines=[{v:a.entry,c:"#CDB16A",n:"buy"},{v:a.stop,c:"#E3877E",n:"stop"},{v:a.target,c:"#8CC6A0",n:"target"}];}
     else if(o.x){const x=o.x; pl=`<b class="${x.pnl>=0?"pos":"neg"}">${x.pnl>=0?"+":"−"}$${Math.abs(x.pnl).toFixed(2)} (${x.ret>=0?"+":""}${x.ret}%)</b>`;
       rows.push(["In",`${money(x.entry)}, ${esc(String(x.entry_time||"").slice(5,16))}`],["Out",`${money(x.exit)}, ${esc(String(x.exit_time||"").slice(5,16))}`],["Size",money(x.dollars)],["Why in",esc(x.why_in||"")],["Why out",esc(x.why_out||"")]);
       if(x.realistic_pnl!=null) rows.push(["Real-world",`${x.realistic_pnl>=0?"+":"−"}$${Math.abs(x.realistic_pnl).toFixed(2)} after the spread and slippage a real account would pay ($${(+x.realistic_cost).toFixed(2)})`]);
@@ -1062,7 +1065,7 @@ function stockState(t){
 
 /* header */
 $("eq").innerHTML=usd(eqNow); $("eq").className=cls(eqNow-start);
-const spyNow=S.benchmark&&S.benchmark.shares?Object.entries(S.benchmark.shares).reduce((a,[t,s])=>a+s*(P[t]||0),0):null;
+const spyNow=S.benchmark&&S.benchmark.shares?(S.benchmark_now??null):null;
 $("eqsub").innerHTML=`${pct((eqNow/start-1)*100)} since ${esc(S.created||"start")}${spyNow?` · S&amp;P: ${pct((spyNow/start-1)*100)}`:""} · ${esc((S.broker||"sim").replace("alpaca-","Alpaca "))}`;
 $("sub").textContent=`CCJ mines it, LEU enriches it, CEG burns it. Updated ${S.last_cycle||"—"}.`;
 
@@ -1081,21 +1084,21 @@ $("weekbar").style.width=Math.max(2,Math.min(100,Math.abs(wk)/C.weekly_goal_pct*
 
 /* ladders */
 function ladder(t){
-  const price=P[t], a=(S.armed||{})[t]||(S.candidates||{})[t], L=lot(t,"trade"), isHeld=L.qty>1e-6;
+  const a=(S.armed||{})[t]||(S.candidates||{})[t], L=lot(t,"trade"), isHeld=L.qty>1e-6, price=isHeld?P[t]:nowPx(t);
   const lv=isHeld?{zone:L.zone,entry:L.entry,stop:L.stop,target:L.target}:a;
   let marks=[["now",price]]; if(lv){marks.push(["buy",lv.entry],["stop",lv.stop],["tgt",lv.target]);}
+  if(!lv&&!isHeld) return `<div class="ladder quiet"><div class="row" style="justify-content:space-between"><h3>${t}</h3><span class="tag">waiting for a level</span></div><div class="st">${(PV[t]||{}).day_pct!=null?pct(PV[t].day_pct)+" today":"—"} · no support with enough room to the next resistance yet. The bot re-checks every 30 minutes.</div></div>`;
   const vals=marks.map(m=>m[1]).filter(v=>v!=null); if(!vals.length) return "";
-  if(!lv&&!isHeld) return `<div class="ladder quiet"><div class="row" style="justify-content:space-between"><h3>${t}</h3><span class="tag">waiting for a level</span></div><div class="st">${usd(price)} · no support with enough room to the next resistance yet. The bot re-checks every 30 minutes.</div></div>`;
-  let hi=Math.max(...vals), lo=Math.min(...vals); const padv=(hi-lo)*0.12||price*0.02; hi+=padv; lo-=padv;
+  let hi=Math.max(...vals), lo=Math.min(...vals); const padv=(hi-lo)*0.12||(price||vals[0])*0.02; hi+=padv; lo-=padv;
   const y=v=>((hi-v)/(hi-lo)*100).toFixed(2)+"%";
   const lab={now:"now",buy:isHeld?"in at":"buy",stop:"stop",tgt:"target"};
   let html=`<div class="ladder"><div class="row" style="justify-content:space-between"><h3>${t}</h3>${isHeld?'<span class="tag held">in trade</span>':armed.includes(t)?'<span class="tag armed">order resting</span>':a?'<span class="tag">watching</span>':'<span class="tag">no level</span>'}</div>`;
-  const dist=lv&&!isHeld?(price/lv.entry-1)*100:null, pl=isHeld?(price/L.entry-1)*100:null;
-  html+=`<div class="st">${isHeld?`<span class="${cls(pl)}">${pct(pl)}</span> since buying · ${usd(L.qty*price)}`:lv?`${dist.toFixed(1)}% above the buy · ${lv.reward_risk?lv.reward_risk+"× reward/risk":""}${a&&a.valid_until?" · valid to "+a.valid_until.slice(5):""}`:"No clean support with enough room to the next resistance."}</div>`;
+  const dist=lv&&!isHeld?((PV[t]||{}).vs_entry_pct??null):null, pl=isHeld?(price/L.entry-1)*100:null;
+  html+=`<div class="st">${isHeld?`<span class="${cls(pl)}">${pct(pl)}</span> since buying · ${usd(L.qty*price)}`:lv?`${dist!=null?dist.toFixed(1)+"% above the buy":"distance to the buy not known yet"} · ${lv.reward_risk?lv.reward_risk+"× reward/risk":""}${a&&a.valid_until?" · valid to "+a.valid_until.slice(5):""}`:"No clean support with enough room to the next resistance."}</div>`;
   html+=`<div class="rail">`;
   if(lv&&lv.zone) html+=`<div class="zone" style="top:${y(lv.zone)};height:${((lv.entry-lv.zone)/(hi-lo)*100).toFixed(2)}%"></div>`;
-  if(lv&&!isHeld){const top=Math.min(price,lv.entry),bot=Math.max(price,lv.entry); html+=`<div class="gap" style="top:${y(bot>top?Math.max(price,lv.entry):price)};height:${(Math.abs(price-lv.entry)/(hi-lo)*100).toFixed(2)}%"></div>`;}
-  marks.forEach(([k,v])=>{if(v!=null)html+=`<div class="mark ${k}" style="top:${y(v)}"><span>${v>=1000?v.toFixed(0):v.toFixed(2)}</span><i></i></div>`;});
+  if(lv&&!isHeld&&price!=null){const top=Math.min(price,lv.entry),bot=Math.max(price,lv.entry); html+=`<div class="gap" style="top:${y(bot>top?Math.max(price,lv.entry):price)};height:${(Math.abs(price-lv.entry)/(hi-lo)*100).toFixed(2)}%"></div>`;}
+  marks.forEach(([k,v])=>{if(v!=null)html+=`<div class="mark ${k}" style="top:${y(v)}"><span>${k==="now"&&!isHeld?pct((PV[t]||{}).vs_entry_pct,1):v>=1000?v.toFixed(0):v.toFixed(2)}</span><i></i></div>`;});
   marks.forEach(([k,v])=>{if(v!=null&&k!=="now")html+=`<div class="mark" style="top:${y(v)}"><em style="position:absolute;right:4px;top:-15px;font-style:normal;font-size:10.5px;color:var(--ink2)">${lab[k]}</em></div>`;});
   return html+`</div></div>`;
 }
