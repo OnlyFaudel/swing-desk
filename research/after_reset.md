@@ -76,3 +76,26 @@ Note (Dec 3, 2:52 PM: Faudel re-sent this same AI-islands message; it is the one
 reasons ("entry at 7.60", "Denison sits at 2.05") are in the public repo today, in memory/galapagos/ai_signals.jsonl
 and ai_books.json; the Dec 3 price check (pricepublic.find) looks for price keys, bars and tables, not prices written
 in sentences, so stripping them is part of item 12.7.
+
+## 13-18. From Faudel, Dec 3 4:23 PM (after the reset)
+13. **The goal, forever, as a ratchet:** more green days and a bigger lead over the S&P 500 every month than the month
+    before; no finish line. At each month's end record the best numbers so far: share of green days and green weeks,
+    return vs the S&P over rolling 1-, 3-, 6- and 12-month windows (in %), and worst drop. The next generation's target is
+    to beat those records; when one does, the records move up. Losing to the S&P on a given day is normal; the rolling
+    windows and the luck bar are what count. Show it on the Galápagos page for every island, the Kraken's picks and the
+    main book: return vs the S&P today, this month and since it started, the share of weeks it beat the S&P, and the
+    current records and who's chasing them. Same table in the Saturday report.
+14. **More green days the way the best funds get them:** many islands with different styles that lose on different days,
+    combined by the Kraken. Track how often the islands lose on the same days, and breed toward styles that win when the
+    others lose.
+15. **Find more Thanksgivings:** that setup went 9 for 10 this year, +4.2% a trade on average. Hunt for other calendar and
+    event setups like it (other holidays, index rebalances, earnings seasons, licensing dates) and test them the same way.
+16. **Every trading day counts:** every island trades every session, in shadow or in the lab, so no learning day is wasted.
+17. **Keep the honest checks** (luck bar, after costs, both halves of history for code rules). They're what make a record real.
+18. **Low priority:** write the team's notes in Markdown with [[links]] between related notes, so Faudel can open the repo
+    in Obsidian and browse the team's brain as a graph.
+
+Done on Dec 3 instead of waiting (Faudel, 4:23 PM): the prices in the AI islands' reasons are stripped where they're
+written and on the page, and the price check now catches prices written into sentences (pricepublic.sentence_prices);
+the old copies go in the one history rewrite.
+

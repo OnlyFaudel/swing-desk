@@ -19,6 +19,7 @@ import json
 import os
 
 import islands
+import pricepublic
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 STYLES = {
@@ -129,9 +130,11 @@ def decide(st, desk, sid, r, key, book, px, now, cfg, reg, live, broker=None):
         r["name"] = islands._name(reg, o["nick"], [], ["ai_lab"])
         r["nick"] = o["nick"].strip()
         r["family"] = r["nick"]
-    res = {"island": sid, "buys": 0, "sells": 0, "mode": "live" if live else "shadow", "say": str(o.get("say") or "")[:200]}
+    res = {"island": sid, "buys": 0, "sells": 0, "mode": "live" if live else "shadow",
+           "say": pricepublic.strip_prices(str(o.get("say") or "")[:200])}  # no prices in the islands' words (Dec 3)
     day = str(now.date())
-    sells = {str(s.get("t")).upper(): str(s.get("why") or "")[:160] for s in o.get("sells") or [] if isinstance(s, dict)}
+    sells = {str(s.get("t")).upper(): pricepublic.strip_prices(str(s.get("why") or "")[:160])
+             for s in o.get("sells") or [] if isinstance(s, dict)}
     for t, p in list(book["pos"].items()):  # its own sells, and anything held past its plan
         held = len([d for d in _sessions(p["opened"], day)]) - 1
         if held >= int(p.get("hold") or MAX_HOLD) and t not in sells:
@@ -163,7 +166,7 @@ def decide(st, desk, sid, r, key, book, px, now, cfg, reg, live, broker=None):
         except (TypeError, ValueError):
             continue
         usd = islands.equity(book) * pct / 100
-        why = str(b.get("why") or "")[:200]
+        why = pricepublic.strip_prices(str(b.get("why") or "")[:200])
         sig_id = f"{sid}:{t}:{now.strftime('%Y-%m-%d %H:%M')}"
         if live and broker is not None:
             try:
