@@ -53,6 +53,14 @@ def check(now=None, fetch=True, state=None, outgoing=None):
     if outgoing is None:
         r = git("log", "FETCH_HEAD..HEAD", "--name-only", "--format=")
         outgoing = sorted({l.strip() for l in r.stdout.splitlines() if l.strip()})
+    try:  # no raw prices in the public repo (Faudel, Dec 3): any outgoing file that has them stops the push
+        import pricepublic
+        bad = pricepublic.outgoing(ROOT, "FETCH_HEAD")
+    except Exception as e:
+        return False, [f"Stop: the price check couldn't run ({type(e).__name__}); fix it before pushing."]
+    if bad:
+        return False, ["Stop: raw prices in " + "; ".join(f"{h['path']} ({', '.join(h['why'])})" for h in bad[:6])
+                       + ". Keep price data in the private repo (the data/ links) or show percentages."]
     code = [p for p in outgoing if restarts_bot(p)]
     if not code:
         return True, [f"Go: nothing in this push restarts the bot ({len(outgoing)} file(s), research/notes/data only)."]
