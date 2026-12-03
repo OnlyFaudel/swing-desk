@@ -51,7 +51,7 @@
   "materiality_to_convene_desk": 7,
   "desk_cooldown_minutes": 120,
   "budget_daily_usd": null,
-  "budget_monthly_usd": 17,
+  "budget_monthly_usd": 25,
   "poll_seconds": 120,
   "notify": {
     "trades": true,
@@ -663,7 +663,7 @@
     "gap_bank_note": "Sell a panic-rebound stock right after the open when it opens 5%+ above yesterday's close; buy it back near the close unless the trade ends today. Research 2026-11-23: 2008-18 +0.8%->+3.2%/trade, 2019-26 unchanged. 0 turns it off."
   },
   "budget_total_usd": 29.5,
-  "_budget_note": "budget_total_usd = all prepaid Claude credit ($5 + $5 added Nov 23 2026 + $20 added Nov 29 2026 = $30) minus a 50-cent safety margin; monthly cap $17 (the money rule, approved Nov 29). When a cap is reached the agents go quiet and the rules keep trading. Raise both when credit is added.",
+  "_budget_note": "budget_total_usd = all prepaid Claude credit ($5 + $5 added Nov 23 2026 + $20 added Nov 29 2026 = $30) minus a 50-cent safety margin; monthly cap $25 (the money rule: $17 approved Nov 29, raised to $25 on Dec 2; the AI islands' $10 is separate, config galapagos). When a cap is reached the agents go quiet and the rules keep trading. Faudel adds credit when the 80% credit alert comes (Dec 2); raise budget_total_usd when he does.",
   "auto_trade": {
     "enabled": true,
     "size_pct": 10,
@@ -992,23 +992,23 @@
   },
   "research_budget": {
     "approved": true,
-    "approved_on": "2026-11-29",
-    "approved_note": "Faudel typed 'approve $17' on Sun Nov 29 2026, 6:29 PM ET, and added $20 of credit.",
-    "monthly_usd": 17,
+    "approved_on": "2026-12-02",
+    "approved_note": "Faudel typed 'approve $25' on Wed Dec 2 2026, 6:52 PM ET (team $19, news reading $4, radar $2), after the Dec 2 spend cuts: 'I'd rather pay more than have it go quiet.' No credit added: 'Use the credit we have for now, and I'll add more when you alert me at 80%.' Before: 'approve $17' on Sun Nov 29 2026, 6:29 PM ET, with $20 of credit.",
+    "monthly_usd": 25,
     "caps": {
-      "team": 11.0,
+      "team": 19.0,
       "news_reading": 4.0,
       "radar": 2.0,
       "sweep": 0.0
     },
     "floors": {
-      "team": 8.0,
+      "team": 14.0,
       "news_reading": 2.5,
       "radar": 0.5,
       "sweep": 0.0
     },
     "ceilings": {
-      "team": 13.0,
+      "team": 21.0,
       "news_reading": 6.0,
       "radar": 4.0,
       "sweep": 6.0

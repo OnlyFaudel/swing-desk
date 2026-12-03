@@ -316,14 +316,16 @@ def agent_versions(st, today=None, min_n=15, margin=0.01):
             continue
         role, ver = it["spec"]["role"], it["spec"]["version"]
         since = it["benched"]
-        live = [c for c in calls if c.get("role") == role and c.get("date", "") >= since and c.get("brier") is not None]
-        cand = [c for c in calls if c.get("role") == f"{role}@{ver}" and c.get("brier") is not None]
-        it["score"] = {"live": {"n": len(live), "brier": round(sum(c["brier"] for c in live) / len(live), 4) if live else None},
-                       "candidate": {"n": len(cand), "brier": round(sum(c["brier"] for c in cand) / len(cand), 4) if cand else None}}
+        import grading  # bets, not calls: one agent's calls on the same day, group and direction count once (Dec 2 audit)
+        live = grading.bets([c for c in calls if c.get("role") == role and c.get("date", "") >= since])
+        cand = grading.bets([c for c in calls if c.get("role") == f"{role}@{ver}"])
+        it["score"] = {"live": {"n": len(live), "brier": round(sum(b["brier"] for b in live) / len(live), 4) if live else None},
+                       "candidate": {"n": len(cand), "brier": round(sum(b["brier"] for b in cand) / len(cand), 4) if cand else None},
+                       "counts": "bets"}
         if len(live) >= min_n and len(cand) >= min_n:
             lb, cb = it["score"]["live"]["brier"], it["score"]["candidate"]["brier"]
             passed = cb < lb - margin
-            _attempt(d, it, passed, f"candidate {cb:.3f} vs live {lb:.3f} probability score on {len(cand)}/{len(live)} new calls", today)
+            _attempt(d, it, passed, f"candidate {cb:.3f} vs live {lb:.3f} probability score on {len(cand)}/{len(live)} new bets", today)
             if passed:
                 for other in d["items"].values():  # the old live version goes to the bench
                     if other["kind"] == "agent_version" and other.get("status") == "live" and other["spec"].get("role") == role:

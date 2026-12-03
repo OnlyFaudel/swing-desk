@@ -136,24 +136,31 @@ HOUSE = ("You work on a small, long-only paper trading desk ($1,000-scale accoun
          "so the desk remembers it for months. Reply with JSON only, no prose outside JSON.")
 
 
-def weight(t, min_n=10):
-    """An agent's say in team decisions from its probability score: x1 until 10 graded calls, then x0.25-x2."""
+def weight(t, min_n=10, min_days=5):
+    """An agent's say in team decisions from its probability score: x1 until 10 graded bets on at least 5 different days,
+    then x0.25-x2. A bet is one agent's calls on the same day, group and direction (grading.py, Dec 2: a herd of calls on
+    one falling group is one piece of evidence, not ten)."""
     n = (t or {}).get("brier_n", 0)
-    if n < min_n:
+    if n < min_n or (t or {}).get("days", 0) < min_days:
         return 1.0
     skill = 1 - (t["brier_sum"] / n) / 0.25  # 0 = coin flip, +1 = perfect, negative = worse than saying 50%
     return round(max(0.25, min(2.0, 1 + 2 * skill)), 2)
 
 
 def record_line(t):
-    """'right 7 of 12 (2 lucky); probability score +0.08 over 10 graded, say x1.16' for prompts and posts."""
+    """'right 7 of 12 forecasts (5 separate bets), 9 leans not counted; probability score +0.08 over 10 bets on 6 days,
+    say x1.16' for prompts and posts."""
     t = t or {}
-    s = f"right {t.get('right', 0)} of {t.get('calls', 0)} calls"
+    s = f"right {t.get('right', 0)} of {t.get('forecasts', t.get('calls', 0))} forecasts"
+    if t.get("bets"):
+        s += f" ({t['bets']} separate bets)"
+    if t.get("leans"):
+        s += f", plus {t['leans']} leans at 55% or less (not counted as right or wrong)"
     if t.get("lucky"):
         s += f" ({t['lucky']} right only because the group moved)"
     if t.get("brier_n"):
         sk = 1 - (t["brier_sum"] / t["brier_n"]) / 0.25
-        s += f"; probability score {sk:+.2f} over {t['brier_n']} graded, say x{weight(t):.2f}"
+        s += f"; probability score {sk:+.2f} over {t['brier_n']} bets on {t.get('days', '?')} days, say x{weight(t):.2f}"
     return s
 
 
