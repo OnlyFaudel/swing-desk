@@ -258,3 +258,35 @@ had no veto-session vote (failed May 31, back in 2027); Dec 3 Texas PUC vote, JB
   (4) regulations.gov API: list BIS-2025-0025 commenters with 'uranium' in the title (Cameco, utilities, NEI positions).
 - Next run: thread 4 (ownership and boards). First check: BAAJA signed Dec 3 (record the time), Dec 3 Texas PUC 59399 vote (VST),
   Dec 7 JBIC/NEXI and LEU investor day, Dec 11 CR length and Energy-Water anomalies, Dec 15 PJM auction, Dec 21 EL27-11 filings.
+
+## 2026-12-03 ~10:30 UTC, thread 4 (ownership and boards: insider selling plans and board buybacks)
+First checks: Dec 3 items (BAAJA signing at Interior, Texas PUC 59399 open meeting) had not happened yet at run time (~5 am ET);
+Dec 7 JBIC/NEXI + LEU investor day, Dec 11 CR, Dec 15 PJM auction, Dec 21 EL27-11 filings still ahead.
+- price files: not linked, this task's GitHub access covers only OnlyFaudel/swing-desk (clone of swing-desk-data asks for
+  credentials; no add-repo tool in this session). No price test run, 0 variants.
+- New angle (not covered before): Item 408 'insider trading arrangement' disclosures in the Q3 2026 10-Qs / NNE FY26 10-K, read on
+  sec.gov for OKLO, SMR, NNE, LTBR, ASPI, LEU, BWXT, UUUU, UEC, CEG, VST, TLN. These tell us WHEN pre-set insider selling starts.
+  OKLO: founders Jacob + Caroline DeWitte (trusts) up to 2.5M shares (~1.3%), sales Jan 12 - Dec 31 2027 (adopted Sep 29); CFO
+  Bealmear option exercise/sell-to-cover 233,714 from Feb 1 2027. NNE: chairman Jay Jiang Yu (14.9% via I Financial Ventures)
+  ended his June plan after selling ~474k Sep 1-2, new plan Sep 24 for up to 883,226 (to Jun 30 2027; first sale ~Dec 23); CEO
+  Walker 150k (~Dec 24); director Law 81k (live). LTBR COO + 1 director from ~Dec 28. VST: GC Moore 57.5k (live since Nov 20),
+  Dore 50k from Jan 4. TLN: Berryman sold his whole plan on day one (Nov 17), CAO Wright 45k live from Nov 30. SMR = sell-to-cover
+  only; ASPI CFO terminated hers. None at CEG, LEU, BWXT, UUUU, UEC. CCJ/NXE/DNN are foreign filers (no Item 408).
+- Board buybacks: TLN $1.5B ASR (signed Sep 29, ~3.8M shares delivered Oct 1, settles no later than Q1 2027; ~10% of shares),
+  funded by selling ~$1.5B of already-cleared 2027/28 + 2028/29 PJM capacity revenues (net ~$1.3B; the Dec 15 2029/30 auction is
+  untouched); $1.5B authority left to 2028. VST +$1.5B (~$2.5B left to 2028). CEG bought 3.79M shares in Q3 at $271.62, ~$2.0B left.
+- Verdict: nothing tradeable. Planned insider sales are small vs volume and the Creator's tests found planned sales carry no edge;
+  the use is calendar awareness (founder-sale headlines in OKLO from Jan 12, NNE from ~Dec 23) and knowing TLN's ASR dealer bid
+  ends by Mar 31 2027. Not testable under house rules (Item 408 data starts mid-2023, no 2016-20 half).
+- Written: 2 desk facts (10b5-1 plan calendar = event to 2027-06-30; buybacks/ASR = event to 2027-03-31); map: Oklo, Talen, Vistra
+  board entries updated, 1 new entity (NNE's Yu / I Financial Ventures), 4 upcoming decisions (Dec 23, Jan 4, Jan 12, Mar 31).
+- Access notes: WebSearch with site:sec.gov returns the 10-Q URLs directly; the web-fetch subagent read all 13 filings (Vistra's
+  Item 2/5 only as a tool summary; NNE 10-K partly summarised).
+- DATA REQUESTS FOR THE VM: (1) parse inline-XBRL ecd:TrdArr* tags (TrdArrIndName, TrdArrIndTitle, TrdArrAdoptionDate,
+  TrdArrTerminationDate, TrdArrSecuritiesAggAvailAmt, TrdArrDuration, Rule10b5-1ArrAdoptedFlag) from every 10-Q/10-K of the 85-stock
+  universe since mid-2023 -> research/trading_plans.csv; then test returns from the earliest-sale date (adoption + 90 days) for plans
+  >= 0.5% of shares, 2023-26 only, flagged as one-era; (2) weekly Form 4 watch for NNE (Yu, Walker) from Dec 21 and OKLO (DeWitte
+  trusts) from Jan 12, tagging plan sales so the news reader doesn't score them as fresh negatives; (3) Talen 8-K/Q4 release for
+  the ASR final settlement date and total shares; (4) 10-K Item 9B (Feb-Mar 2027) for plans adopted Oct-Dec 2026.
+- Next run: thread 5 (contracts, grants, courts, jobs, patents). First check: BAAJA signed Dec 3 (time), Texas PUC 59399 vote
+  (VST), Dec 4 S&P quarterly index changes, Dec 7 JBIC/NEXI + LEU investor day, Dec 11 CR, Dec 15 PJM auction.
