@@ -21,6 +21,7 @@ import bootguard  # first: new code that keeps crashing at start, or whose first
 bootguard.boot()
 import secrets_guard  # keys and private values never reach a log, the feed, the saves or the page (Nov 30)
 secrets_guard.install()
+import pricepublic  # raw prices never reach the public repo or the page (Dec 3)
 os.environ["PYTHONPATH"] = os.pathsep.join(  # the bot's own Python jobs load sitecustomize.py, which does the same for them
     [os.path.dirname(os.path.abspath(__file__))] + [x for x in os.environ.get("PYTHONPATH", "").split(os.pathsep) if x])
 
@@ -99,8 +100,8 @@ def notify_once(st, key, title, body):
 
 
 def load_state():
-    if os.path.exists(STATE_PATH):
-        return json.load(open(STATE_PATH))
+    if os.path.exists(STATE_PATH):  # raw prices live in the private repo since Dec 3 (pricepublic.py)
+        return pricepublic.load_private(json.load(open(STATE_PATH)))
     return {"created": str(dt.date.today()), "book": account.new_book(CFG["capital_cap"]), "flags": {},
             "benchmark": {"shares": None, "equity": []}, "pending_meta": {}, "armed": {}, "candidates": {},
             "setup_log": [], "cooldown": {}, "news_feed": [], "reviews": [], "audits": [], "brief": {}, "morning": {},
@@ -111,8 +112,11 @@ def save_state(st):
     feed.flush(st)
     tmp = STATE_PATH + ".tmp"
     import secrets_guard  # the repo and the page are public: no key or private value is ever written (Nov 30 EIA leak)
+    pub, priv = pricepublic.split(st)  # and no raw prices (Dec 3): last_prices and spark go to the private repo
+    pub.update(pricepublic.view(st))   # what the page shows instead: percentages and our own positions' marks
+    pricepublic.save_private(priv)
     with open(tmp, "w") as fh:
-        fh.write(secrets_guard.scrub(json.dumps(st, indent=1, default=str)))
+        fh.write(secrets_guard.scrub(json.dumps(pub, indent=1, default=str)))
     os.replace(tmp, STATE_PATH)
 
 
@@ -4471,12 +4475,43 @@ def money_week(st, today, now):
         print("evolution report", e)
 
 
+def _qkey(x):
+    return re.sub(r"[^a-z0-9 ]", "", str(x or "").lower()).strip()[:60]
+
+
+def restore_research_queue(st, path=None):
+    """Once per restore file: put back the research questions the evening Research Lab wiped (st["research_queue"] = [],
+    Nov 23-Dec 2) that no desk fact has answered (research/research_queue_restore.json, built from the state history)."""
+    import factbook
+    try:
+        d = json.load(open(path or os.path.join(ROOT, "research", "research_queue_restore.json")))
+    except Exception:
+        return 0
+    done = st.setdefault("restored_queues", [])
+    if not d.get("id") or d["id"] in done:
+        return 0
+    answered = {_qkey(f.get("answers_question")) for f in factbook.load() if f.get("answers_question")}
+    q = st.setdefault("research_queue", [])
+    have = {_qkey(x.get("asked") or x.get("q")) for x in q} | {_qkey(x.get("q")) for x in q}
+    n = 0
+    for x in d.get("items") or []:
+        k = _qkey(x.get("asked") or x.get("q"))
+        if k and k not in have and k not in answered and _qkey(x.get("q")) not in answered:
+            q.append(dict(x)); have.add(k); n += 1
+    done.append(d["id"])
+    if n:
+        feed.post("researcher", f"Put back {n} research questions that the evening Research Lab had been wiping since Nov 23 (a bug, now "
+                  "fixed): questions now stay on the queue until a desk fact answers them.", kind="learn")
+    return n
+
+
 def announce_answers(st, today, now):
     """The scheduled research chats answer the owner's open questions as desk facts with "answers_question" (his words).
     When one lands, tell him in the feed and on his phone, and take the question off the research queue."""
     import factbook
+    restore_research_queue(st)
     seen = st.setdefault("answered_q", [])
-    key = lambda x: re.sub(r"[^a-z0-9 ]", "", str(x or "").lower()).strip()[:60]
+    key = _qkey
     for f in factbook.load():
         q = str(f.get("answers_question") or "").strip()
         if not q or q in seen:
@@ -6015,7 +6050,7 @@ def save_guard(st, now):
         return False
     g["checked_at"] = now.strftime("%Y-%m-%d %H:%M")
     if not hits:
-        return True
+        return price_guard(st, now)
     names = sorted({n for h in hits for n in h["names"]})
     paths = sorted({h["path"] for h in hits})
     done = secrets_guard.fix(ROOT, hits, f"desk {now:%F %H:%M} (leak check: hid {', '.join(names)} in {len(paths)} file(s))")
@@ -6028,6 +6063,35 @@ def save_guard(st, now):
                 + ("Hid it and pushed the clean version." if ok_ else
                    "It is still there after the fix, so saves stay blocked until it's gone (ask Claude).")
                 + (f" Kept off GitHub: {', '.join(done['kept_local'][:5])}." if done.get("kept_local") else ""))
+    return ok_ and price_guard(st, now)
+
+
+def price_guard(st, now):
+    """Faudel, Dec 3: "add a price check to the push guard, like the key check, so raw prices can't reach the public repo
+    again." Every outgoing file is checked (pricepublic.find); one with raw prices is taken out of the push and kept on
+    the VM, and Faudel is told. True = safe to push."""
+    g = st.setdefault("price_guard", {"blocked": [], "check_errors": 0})
+    try:
+        hits = pricepublic.outgoing(ROOT)
+        g["check_errors"] = 0
+    except Exception as e:
+        g["check_errors"] = g.get("check_errors", 0) + 1
+        print("price guard: check failed", type(e).__name__, str(e)[:120])
+        if g["check_errors"] >= 3:
+            notify_once(st, "price_check", "Saves paused: price check not running",
+                        f"The check for raw prices in outgoing files failed {g['check_errors']} times in a row "
+                        f"({type(e).__name__}), so nothing is pushed until it works again. The bot keeps trading.")
+        return False
+    g["checked_at"] = now.strftime("%Y-%m-%d %H:%M")
+    if not hits:
+        return True
+    why = sorted({w for h in hits for w in h["why"]})
+    kept = pricepublic.keep_local(ROOT, hits, f"desk {now:%F %H:%M} (price check: kept {len(hits)} file(s) with raw prices on the VM)")
+    ok_ = not pricepublic.outgoing(ROOT)
+    g["blocked"] = (g.get("blocked") or [])[-20:] + [{"at": now.strftime("%Y-%m-%d %H:%M"), "files": kept[:10], "fixed": ok_, "why": why}]
+    notify_once(st, f"price_block:{now:%F}:{','.join(kept[:3])}", "Save blocked: raw prices in a file",
+                f"{', '.join(kept[:5])}{' and more' if len(kept) > 5 else ''} had raw prices ({'; '.join(why)}), so they stay on "
+                "the VM and out of the public repo. " + ("The rest was pushed." if ok_ else "Saves stay blocked until it's fixed (ask Claude)."))
     return ok_
 
 
