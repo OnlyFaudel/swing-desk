@@ -360,10 +360,25 @@ def complete():
 
 
 # ---------------------------------------------------------------- reading (anywhere: no keys, no network)
+_NOTED = []
+
+
+def _missing_note():
+    """The price files live in the private data repo since Dec 2 2026. A copy that hasn't linked them gets empty tables,
+    so say so once, loudly, instead of letting a study run on nothing."""
+    if _NOTED or os.path.isdir(OUT):
+        return
+    _NOTED.append(1)
+    sys.stderr.write("officialdaily: data/daily is missing, so every price table comes back empty. The price files live in "
+                     "the private repo OnlyFaudel/swing-desk-data (Alpaca's terms don't allow sharing them): attach it, "
+                     "clone it next to this repo, then run: python3 datarepo.py link ../swing-desk-data (see CLAUDE.md)\n")
+
+
 def load(tickers=None, start=None, end=None, field="close"):
     """Wide table (dates x tickers) of one field: close, open, high, low, volume, ret, ron, or 'day' (open-to-close
     return, adjusted). start/end: 'YYYY-MM-DD' strings or dates; default all of 2016 on."""
     import pandas as pd
+    _missing_note()
     a = dt.date.fromisoformat(str(start)[:10]) if start else START
     b = dt.date.fromisoformat(str(end)[:10]) if end else dt.date.today()
     frames = []
