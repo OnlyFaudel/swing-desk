@@ -29,8 +29,9 @@ Grades (kept apart from money): Right = the claim came true by the deadline (a w
 passed (a loss); Early = graded Wrong, then the claim came true within 12 months (a loss; when Early keeps happening the
 expiries get longer); Lucky = the bet made money but the claim didn't come true (not a win).
 
-memory/jackpot.json; daily quotes in data/options_jackpot/. Weekly: one new thesis at most (strategist, smart model) and a
-review of the open ones (cheap model), inside the monthly AI cap.
+memory/jackpot.json; daily quotes in data/options/jackpot/ (the private data repo: Alpaca's quotes can't be shared).
+Weekly: one new thesis at most (strategist, smart model) and a review of the open ones (cheap model), inside the monthly
+AI cap.
 """
 import datetime as dt
 import json
@@ -41,7 +42,7 @@ import urllib.parse
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 PATH = os.path.join(ROOT, "memory", "jackpot.json")
-QUOTES = os.path.join(ROOT, "data", "options_jackpot")
+QUOTES = os.path.join(ROOT, "data", "options", "jackpot")  # inside a private folder (datarepo.DIRS), never a public save
 FAMILY = "jackpot_theses"
 LADDER = [("Start", 0.02, 3), ("Step 2", 0.03, 3), ("Step 3", 0.04, 3), ("Cap", 0.05, None)]
 TOTAL_CAP = 0.12

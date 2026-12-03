@@ -47,7 +47,7 @@ def record(tickers, max_days=70, today=None, out=None, name=None, pace=0.0):
     if frames:
         pd.concat(frames).to_csv(path + ".tmp", index=False, compression="gzip")
         os.replace(path + ".tmp", path)
-    return {"path": path, "contracts": stats, "files": len(os.listdir(out)),
+    return {"path": path, "contracts": stats, "files": sum(1 for f in os.listdir(out) if f.endswith(".csv.gz")),
             "mb": round(os.path.getsize(path) / 1e6, 2) if os.path.exists(path) else 0}
 
 
