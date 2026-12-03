@@ -3193,6 +3193,26 @@
    ],
    "source": "https://www.hl.co.uk/shares/shares-search-results/c/cameco-com-npv/director-deals ; https://www.tipranks.com/stocks/ccj/insider-trading ; https://www.stocktitan.net/sec-filings/CCJ/144-cameco-corp-sec-filing-65f74eb9fb97.html ; https://www.sec.gov/Archives/edgar/data/1009001/000197974725000001/0001979747-25-000001-index.htm ; https://simplywall.st/stocks/ca/energy/tsx-dml/denison-mines-shares/ownership ; research/hunt_ccj_form144_sales.py",
    "expires": "2027-03-31"
+  },
+  {
+   "topic": "Credit-rating actions (S&P/Moody's/Fitch upgrades, downgrades, investment-grade crossings) as a signal for our names: is there free, usable history to test it? (Creator idea lab, 2026-12-03, NOT tested)",
+   "answer": "Idea (untested family 'credit_ratings'): rating agencies are decision-makers for the power names (VST, NRG, TLN, CEG, PEG) and the fuel/defense names (CCJ, BWXT); an investment-grade crossing can force or open bond- and index-fund demand, and downgrades can precede equity raises. Data check: (1) SEC Rule 17g-7(b) makes every NRSRO publish its rating history in XBRL (ratings outstanding on or after Jun 15 2012, every later upgrade/downgrade/withdrawal; fields: action date RAD, rating R, action class RAC, issuer CIK/LEI) - but only 12 months after each action for issuer-paid ratings (24 months for others), so it can only build HISTORY, never a live feed (sec.gov rating-history-files publication guide, May 23 2016; SEC OCR page on 17g-7(b)). (2) The files sit on each agency's own site, not on EDGAR; the SEC pages give no URLs, and S&P's US regulatory-disclosures page does not link them. Agency site terms restrict bulk use: Moody's terms (quoted by Joffe & Partnoy, Oxford Business Law Blog, Mar 2 2018) forbid copying, scraping and data mining; agencies steer bulk users to paid feeds (RatingsXPress, Moody's RDS). A third-party compilation (ratingshistory.info, open-source crawler github.com/govwiki/rating_history) existed in 2018; current state and licence not checked. Given Faudel's Dec 2 rule on data terms (Alpaca files moved private), do not build a feed from agency sites without reading their terms first. (3) Hand list from company press releases is legal but small: e.g. VST raised to investment grade by S&P (Bloomberg, Dec 2 2025) and announced IG from S&P and Fitch (Vistra release Mar 17 2026); Fitch had raised VST to BB+ earlier; Moody's upgraded Talen after its senior unsecured notes (2025-26, researchpool listing). For the 2016-20 era our names had few rating crossings (IPPs stayed high-yield, CEG did not exist until Feb 2022, TLN was private/bankrupt), so a hand list cannot reach the house two-era bar. Not tested: this run had no price files (swing-desk-data not attached to the scheduled task). 0 variants.",
+   "verdict": "Credit-rating actions are an untested idea that cannot be tested properly now: the free 17g-7 history lags 12 months, sits on agency sites whose terms forbid bulk use, and a legal hand list is too small for 2016-20, so park it (don't propose it as a rule) unless the VM finds a licence-clean source.",
+   "status": "ops",
+   "tickers": [
+    "VST",
+    "NRG",
+    "TLN",
+    "CEG",
+    "PEG",
+    "CCJ",
+    "BWXT",
+    "LEU"
+   ],
+   "roles": [
+    "researcher",
+    "engineer"
+   ]
   }
  ],
  "format": "Each fact: topic, answer (full evidence), verdict (one line), status (live | practice | rejected | context | event | ops), tickers, roles, optional expires (YYYY-MM-DD). factbook.py sends each agent the full answer only for the few facts relevant to what it is looking at, one line for the rest, and the rejected ideas as a do-not-propose list."
