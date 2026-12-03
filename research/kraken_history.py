@@ -122,6 +122,11 @@ def main():
     res = {"made": dt.datetime.now().strftime("%Y-%m-%d %H:%M"), "verdict": verdict,
            "why": "; ".join(why) if why else "beat every signal and a random filter in both halves after costs, no deeper drop",
            "halves": out, "years": yearly, "signals": len(sigs), "species": len(species), "version": VERSION}
+    if "--vm" in sys.argv:  # the VM's monthly rerun: same version on more data, so not a new trial; written to memory/
+        os.makedirs(os.path.dirname(kraken.VM_HISTORY), exist_ok=True)
+        json.dump(res, open(kraken.VM_HISTORY, "w"), indent=1)
+        print(json.dumps({k: res[k] for k in ("verdict", "why", "signals")}))
+        return res
     os.makedirs(os.path.join(ROOT, "research", "galapagos"), exist_ok=True)
     json.dump(res, open(kraken.HISTORY, "w"), indent=1)
     tb = json.load(open(os.path.join(ROOT, "research", "trials_inbox.json")))

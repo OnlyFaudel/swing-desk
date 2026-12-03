@@ -775,6 +775,11 @@ def galapagos_tick(st, now):
         gp["morning"] = str(today)
         subprocess.Popen(["nice", "-n", "10", sys.executable, "islandrun.py", "morning"], cwd=ROOT, start_new_session=True,
                          stdout=open("/tmp/islandrun.log", "a"), stderr=subprocess.STDOUT)
+    if (now.weekday() == 6 and now.day <= 7 and dt.time(4, 0) <= now.time() <= dt.time(5, 0)
+            and gp.get("kraken_retest") != str(today) and not busy):  # the Kraken's history test, rerun the first Sunday monthly
+        gp["kraken_retest"] = str(today)
+        subprocess.Popen(["nice", "-n", "15", sys.executable, "research/kraken_history.py", "--vm"], cwd=ROOT, start_new_session=True,
+                         stdout=open("/tmp/kraken_history.log", "a"), stderr=subprocess.STDOUT)
     try:
         aiislands.weekly_review(st, DESK.get("d"), now, CFG)
     except Exception as e:
