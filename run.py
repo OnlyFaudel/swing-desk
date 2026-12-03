@@ -4718,9 +4718,9 @@ def questioner(st, desk, prices, now, force=False):
                     feed.post("questioner", f"Worth your attention: {q['question']}\n\n{feed.PEOPLE.get(who, (who,))[0]}: {a.get('say', '')}", [],
                               kind="alert", art={"big": "Something we almost missed", "sub": "The Questioner"})
         del qs[:-300]
-        done = qs[-5:]
-        if done:
-            feed.post("questioner", "Asked the team: " + " | ".join(f"{q['question']} -> {q.get('verdict') or '?'}" for q in done if q["t"] == now.strftime("%Y-%m-%d %H:%M")),
+        new = [q for q in qs[-5:] if q["t"] == now.strftime("%Y-%m-%d %H:%M")]  # this run's questions only
+        if new:  # a run that found nothing new to ask posts nothing (it posted an empty "Asked the team:" on Dec 2)
+            feed.post("questioner", "Asked the team: " + " | ".join(f"{q['question']} -> {q.get('verdict') or '?'}" for q in new),
                       [], kind="learn", art={"big": "The Questioner", "sub": "What nobody had noticed yet, checked"})
     except Exception as e:
         print("questioner", e)

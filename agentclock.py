@@ -161,17 +161,33 @@ def _done(st, key, d):
 _SEEN = {}
 
 
+def _flag_counts(flags):
+    """How many flags each job prefix has (questioner:2026-12-02:10 -> questioner), kept in the state across restarts."""
+    n = {}
+    for k in flags:
+        p = re.sub(r"\d+$", "", str(k).split(":")[0])
+        n[p] = n.get(p, 0) + 1
+    return n
+
+
 def scan(st, now):
     """Call every loop: notes the minute each new job mark appears (a daily flag, a changed 'done' date, a fresh timestamp)."""
     c = st.setdefault("agent_clock", {})
     at = c.setdefault("flag_at", {})
     stamp = now.strftime("%Y-%m-%d %H:%M")
     flags = st.get("flags") or {}
-    if not _SEEN:  # first look after a start: remember what's there, record nothing
+    if not _SEEN:  # first look after a start: remember what's there. A run whose mark landed after the last look before
+        # the restart (a code update right after the Questioner's 8:06 PM run, Dec 2) still counts, at the restart's minute:
+        # the per-prefix flag counts kept in the state show which prefixes grew. Nothing counted before: nothing recorded.
         _SEEN["keys"] = set(flags)
         _SEEN["vals"] = {k: flags.get(k) for k in WATCHED}
         _SEEN["prep"] = (st.get("morning") or {}).get("prepped")
         _SEEN["stamps"] = {f"{r}|{e['stamp']}": _stamp(st, e["stamp"]) for r, a in AGENTS.items() for e in a.get("entries") or [] if e.get("stamp")}
+        was, n_now = c.get("flag_n") or {}, _flag_counts(flags)
+        for p, n in n_now.items():
+            if n > was.get(p, n):
+                at[p] = stamp
+        c["flag_n"] = n_now
         c.setdefault("since", stamp)
         return
     for k in set(flags) - _SEEN["keys"]:
@@ -182,6 +198,7 @@ def scan(st, now):
             if any(e.get("prefix") == p or str(e.get("key", "")).split(":")[0] == p for e in a.get("entries") or []):
                 day.setdefault(role, {"checks": 0, "woke": 0})["checks"] += 1
     _SEEN["keys"] = set(flags)
+    c["flag_n"] = _flag_counts(flags)
     day = c.setdefault("days", {}).setdefault(now.strftime("%Y-%m-%d"), {})
     for role, a in AGENTS.items():  # a periodic look (its timestamp moved) is a check too
         for e in a.get("entries") or []:
