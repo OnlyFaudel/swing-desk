@@ -464,3 +464,21 @@ Rotation: 1 insiders/holders -> 2 government/regulators -> 3 people -> 4 idea la
 - Next run: thread 2 (government) or record first: Dec 3 Texas PUC Comanche Peak vote (VST), Dec 3 permitting-bill signing-day move,
   LEU Dec 7 investor day (out-of-sample for round118), Dec 9 FINRA short interest, Dec 11 CR. Check Cameco's Q4 results (~mid-Feb)
   for ATM sales. If round136 JSON lands, read it first.
+
+## 2026-12-03 ~17:20 UTC, thread 2 (government: FERC and Texas PUC meeting days, tested)
+- Owner questions: none open (research_queue has no "from": "owner" item).
+- price files: LINKED this run (swing-desk-data cloned next to the repo, `datarepo.py link` ok; data through Dec 2). Web: search
+  titles only; page reading (web-fetch) was refused this run, so nothing below quotes a page body.
+- Live items: Texas PUC Comanche Peak vote (item 10 today) and the permitting-bill signing not yet reported in search at ~11:45 ET
+  (Hunter is on the PUC result). New: the consumer advocates' PJM auction complaint is FERC docket EL27-21-000 (PJM answer filed
+  Nov 30, from PJM's filing file names); added to fact 169. FERC's Dec 17 meeting is after the Dec 9-15 window, so a postponement
+  would have to be a notational order.
+- Test research/round139_agency_meeting_days.py (official prices, 113 FERC meetings 2016-26, 111 PUCT meetings 2021-26 from the
+  Hunter's calendar): meeting days are NOT riskier for CEG/VST/TLN/NRG/PEG (abs excess 0.86% vs 0.99% on other Thursdays; 2021-26
+  1.09% vs 1.12%; PUCT 1.54% vs 1.64% for VST+NRG) and no drift before/on/after in either era. REJECTED fact added; fact 73's
+  "treat FERC meeting days as event risk" corrected to "treat the dated orders as event risk". 24 variants (family
+  agency_meeting_days) in trials_inbox. Simulator not run (no candidate).
+- Next run: thread 3 (people). Record first: Dec 3 PUC Comanche Peak result + the 4CP/12-peak transmission-cost rule vote (VST/NRG),
+  signing-day move (Dec 3 prices), LEU Dec 7 investor day (out-of-sample for round118), any FERC order in EL27-21 before Dec 9,
+  Dec 11 CR. With prices linked, the round136 power-price stock test can run here once EIA's files are in $SCR (the download needs
+  page access; otherwise still a VM request).
