@@ -47,6 +47,29 @@ hours[now.strftime("%Y-%m-%d %H")]["lo"] = 120.0
 islands.save("mem.json", {"hours": hours, "first": (now - dt.timedelta(hours=89)).strftime("%Y-%m-%d %H:%M"), "last": now.strftime("%Y-%m-%d %H:%M")})
 room, why = memmeter.room({}, CFG)
 ok(not room and "120 MB" in why, f"no room when the lowest free memory is too low: {why}")
+# Dec 2 fix: the 10-minute samples miss the runner's few seconds, so the runner's own reading of the machine decides
+hours[now.strftime("%Y-%m-%d %H")]["lo"] = 400.0
+islands.save("mem.json", {"hours": hours, "first": (now - dt.timedelta(hours=89)).strftime("%Y-%m-%d %H:%M"), "last": now.strftime("%Y-%m-%d %H:%M")})
+run1 = {"date": "2026-12-03", "mode": "shadow", "ok": True, "errors": []}
+islands.save("runs.json", {"runs": [{**run1, "peak_mb": 130, "avail_min_mb": 190}]})
+room, why = memmeter.room({}, CFG)
+ok(not room and "190 MB while the islands' run" in why, f"lows of 400 MB all day don't hide a 190 MB dip during the run: {why}")
+islands.save("runs.json", {"runs": [{**run1, "peak_mb": 247}]})
+room, why = memmeter.room({}, CFG)
+ok(not room and "adds up to 247 MB, leaving 153 MB" in why, f"an older run without its own reading: its whole peak on top of the low: {why}")
+islands.save("runs.json", {"runs": [{**run1, "peak_mb": 130, "avail_min_mb": 300}]})
+room, why = memmeter.room({}, CFG)
+ok(room and "300 MB while" in why, f"room when the run's own low is fine: {why}")
+ok(0 < memmeter.peak_self_mb() < 2000 and (memmeter.avail_mb() or 1) > 0, "the runner's own peak and the machine's free memory read")
+import subprocess
+big = bytearray(160 * 1048576)  # a parent this size (like the bot) must not show up in its child's own peak
+for i in range(0, len(big), 4096):
+    big[i] = 1
+kid = subprocess.run([sys.executable, "-c", "import memmeter; print(memmeter.peak_self_mb())"], capture_output=True, text=True)
+ok(kid.returncode == 0 and float(kid.stdout.strip()) < 120, f"a started process reads its own peak, not the bot's: {kid.stdout} {kid.stderr[-200:]}")
+del big
+islands.save("runs.json", {"runs": [{**run1, "peak_mb": 130}]})
+hours[now.strftime("%Y-%m-%d %H")]["lo"] = 120.0
 
 # ---- 3) the gates: in order, by their own tests, once, with a note
 hours[now.strftime("%Y-%m-%d %H")]["lo"] = 400.0

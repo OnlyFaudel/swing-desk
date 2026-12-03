@@ -279,6 +279,7 @@ def evening(today=None, cfg=None):
             universe_cache[w] = universe(cfg, w)
         today = today or dt.date.today()
         data, raw = frames(tick, str(today - dt.timedelta(days=460)), str(today))
+        _mem(run)
         if not data or "SPY" not in data:
             run["note"] = "no official prices yet"
             return finish(run, t0)
@@ -296,6 +297,7 @@ def evening(today=None, cfg=None):
             run["skipped"] = True
             return finish(run, t0, record=False)
         F = features_for(data)
+        _mem(run)
         spreads = {}
         try:
             sp = json.load(open(os.path.join(ROOT, "data", "labs", "spreads.json")))
@@ -339,6 +341,7 @@ def evening(today=None, cfg=None):
         try:  # the Kraken: label what's due, refit, and log a take-or-pass on each new signal (shadow until its gate opens)
             import kraken
             kr = kraken.evening(new_sigs, data, raw, F, day, cfg, books)
+            _mem(run)
             run["kraken"] = kr
         except Exception as e:
             run["errors"].append(f"kraken: {islands.err(e)}")
@@ -350,8 +353,20 @@ def evening(today=None, cfg=None):
     return finish(run, t0)
 
 
+def _mem(run):
+    """The machine's free memory at one of the runner's heavy points; the lowest is kept (the gate's true low)."""
+    try:
+        import memmeter
+        a = memmeter.avail_mb()
+        if a is not None:
+            run["avail_min_mb"] = min(run.get("avail_min_mb") or a, a)
+    except Exception:
+        pass
+
+
 def finish(run, t0, record=True):
     import memmeter
+    _mem(run)
     run["seconds"] = round(time.time() - t0, 1)
     run["peak_mb"] = memmeter.peak_self_mb()
     run["at"] = dt.datetime.now().strftime("%Y-%m-%d %H:%M")
