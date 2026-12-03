@@ -106,6 +106,8 @@ def refresh_past(tickers=TICKERS, max_6k=40):
                                                   r["accessionNumber"], r["primaryDocument"]):
                     if f == "8-K" and "2.02" in str(items):
                         days.add(d)
+                    elif f in ("10-Q", "10-K") and d >= cut:  # filers that release results without an 8-K 2.02 (Dec 3:
+                        days.add(d)                           # UUUU and OKLO had none since 2016 and 2025); same-week repeats merge
                     elif f == "6-K" and t in CANADA and d >= cut and acc not in checked and reads < max_6k:
                         try:
                             head = earnings._text(c, acc, prim)[:5000].lower()
@@ -133,28 +135,45 @@ def refresh_past(tickers=TICKERS, max_6k=40):
     return {t: len(v) for t, v in doc["past"].items()}
 
 
+def _weekday(d):
+    """Results come out on business days: a date on a weekend moves to the Monday after."""
+    while d.weekday() >= 5:
+        d += dt.timedelta(days=1)
+    return d
+
+
 def next_date(t, today=None, doc=None):
-    """{"date", "how": "announced" | "estimate", "detail"} or None."""
+    """{"date", "how": "announced" | "estimate", "detail"} or None.
+
+    The company's announced date first. Otherwise an estimate from its own past releases (8-K 2.02s, results 6-Ks and the
+    dates it announced earlier): 52 weeks after the same quarter last year, else about a quarter after the last release.
+    Never a date that moves with today (Dec 3 2026 fix: an "overdue" rule put UUUU's at today + 3 days, so it slid from
+    Dec 4 to Dec 5 to Dec 6, a Sunday, and DNN's at Dec 6). When the last release we know of is over 100 days old, our
+    record is missing newer ones, so there's no estimate (None) until the record is fixed."""
     today = today or dt.date.today()
     doc = doc or _load()
-    ann = [r for r in (doc["announced"].get(t) or []) if r["date"] >= str(today)]
+    ann = [r for r in (doc["announced"].get(t) or []) if r.get("date") and r["date"] >= str(today)]
     if ann:
         r = min(ann, key=lambda r: r["date"])
         return {"date": r["date"], "how": "announced", "detail": r["headline"]}
-    past = sorted(dt.date.fromisoformat(d) for d in (doc["past"].get(t) or []))
+    days = set(doc["past"].get(t) or []) | {r["date"] for r in (doc["announced"].get(t) or [])
+                                             if r.get("date") and r["date"] < str(today)}
+    past = sorted(dt.date.fromisoformat(d) for d in days if re.match(r"\d{4}-\d{2}-\d{2}$", str(d)))
     # one release per ~quarter: drop same-week repeats (an 8-K and a news story of the same results)
     uniq = []
     for d in past:
         if not uniq or (d - uniq[-1]).days > 20:
             uniq.append(d)
-    if uniq and (today - uniq[-1]).days > 100:  # this quarter's results are due and no date is out yet: treat as close
-        return {"date": str(today + dt.timedelta(days=3)), "how": "estimate",
-                "detail": f"overdue: last results {uniq[-1]} ({(today - uniq[-1]).days} days ago), no date announced yet"}
-    cands = [d + dt.timedelta(days=364) for d in uniq if today - dt.timedelta(days=1) <= d + dt.timedelta(days=364) <= today + dt.timedelta(days=200)]
-    if not cands:
+    if not uniq or (today - uniq[-1]).days > 100:
         return None
-    d = min(cands)
-    return {"date": str(d), "how": "estimate", "detail": f"52 weeks after {d - dt.timedelta(days=364)}"}
+    cands = [d + dt.timedelta(days=364) for d in uniq if today <= d + dt.timedelta(days=364) <= today + dt.timedelta(days=200)]
+    if cands:
+        d = min(cands)
+        return {"date": str(_weekday(d)), "how": "estimate", "detail": f"52 weeks after {d - dt.timedelta(days=364)}"}
+    d = uniq[-1] + dt.timedelta(days=91)
+    if d < today:
+        return None
+    return {"date": str(_weekday(d)), "how": "estimate", "detail": f"about a quarter after {uniq[-1]}"}
 
 
 if __name__ == "__main__":
