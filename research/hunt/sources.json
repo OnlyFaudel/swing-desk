@@ -801,5 +801,17 @@
   "plug_in": "VM job, daily after 9 PM ET: list Cameco's filings of form type 144 and 144/A (the EDGAR submissions JSON for CIK 0001009001, or EDGAR full-text search with forms=144 and the issuer CIK; the VM should check which one lists the 144s, since they are filed by the insiders' own CIKs, e.g. Gitzel 0001588386, Shockey 0001979747, Mooney 0002083938, Girard 0002030590, van Leeuwen-Atkins 0002073886). From each filing's primary_doc.xml read: seller name and relationship, shares to be sold, aggregate market value (US$), approximate sale date, how acquired (option exercise / LTI vesting) and the 'sold in the past 3 months' box; take the acceptance time from the index page. Event = insider_sale_no_plan for CCJ on the first session at or after the acceptance (after 16:00 ET = next session). Covers only sales routed through the NYSE; TSX-only sales still need SEDI. NexGen and Denison: no Form 144 found, so this does not help them.",
   "status": "proposed",
   "found_at": "2026-12-02 21:20"
+ },
+ {
+  "for": "req-calendar-history",
+  "need": "Texas PUC (PUCT) open-meeting days with held/cancelled status, Aug 2021 on (the agency_day card's PUCT rows, VST)",
+  "source": "ERCOT's PUCT committee year pages (links under 'View Other Years' on ercot.com/committees/puct)",
+  "url": "https://www.ercot.com/committees/puct",
+  "cost": "free",
+  "how": "public HTML page, one per year: https://www.ercot.com/committees/puct/2022, /2023, /2024, /2025 (links copied from the main page on 2026-12-03); each meeting links to ercot.com/calendar/MMDDYYYY-PUCT-Meeting",
+  "terms_ok": true,
+  "plug_in": "Once a year (and the week before each upcoming meeting): read the year page, take every 'MMDDYYYY-PUCT-Meeting' link as a meeting day, and drop any marked cancelled from calendar.json's PUCT rows (the Hunter's rows for Aug 2021 - Apr 2024 came from search results and were not checked one by one for cancellations). ERCOT has no PUCT pages before Aug 2021; 2016 - Jul 2021 days still need PUCT's own archive.",
+  "status": "proposed",
+  "note": "The Hunter could not read the year pages itself: the fetch asked for an approval (skipped, not retried). A plain HTTP GET from the VM should work."
  }
 ]
