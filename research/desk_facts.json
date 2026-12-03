@@ -3256,6 +3256,49 @@
    ],
    "expires": "2027-01-31",
    "answers_question": "you guys are taking into account the gdp tmr right?"
+  },
+  {
+   "topic": "Daily wholesale power prices (the series econ.py and round 85 said we lack): where to get them free and official, what is dead, and how the bot should wire them (Creator data scout, round 136, 2026-12-03)",
+   "answer": "(1) EIA 'Wholesale Electricity and Natural Gas Market Data' (eia.gov/electricity/wholesale/): ICE next-day on-peak physical power, republished by EIA with ICE's permission; one Excel file per year (2014-2025 'xls/archive/ice_electric-YYYYfinal.xlsx' (.xls for 2014-16), current year 'xls/ice_electric-2026.xlsx', 2001-13 in 'ice_electric-historical.zip'; the script takes the links from the page). Fields: hub, trade date, delivery start/end, high, low, weighted average $/MWh, change, volume MWh, trades, counterparties. No key, and the cloud Creator could download every file on Dec 3 2026 (18,305 hub-days 2014-26 parsed). Coverage checked: PJM West ('PJM WH Real Time Peak', the hub for CEG/TLN and Vistra's PJM fleet) 200-256 trading days every year 2014-26; Mass Hub, Mid-C, Palo Verde, SP15 the same; NP15 ~40-145/yr; Indiana Hub thin (28-64/yr since 2018); ERCOT North is DEAD in this source (last trade Nov 7 2019; 0 days 2020-26), so it cannot serve VST's Texas fleet. EIA says biweekly updates: the Dec 3 file ended at trade date Nov 24 (9 days stale). Gas hub files (TETCO-M3, Algonquin...) stop after 2017. EIA's reuse page covers EIA's own data only and says nothing on the ICE rows, so treat the raw rows like the Alpaca files: private data repo / VM only, aggregates in research JSON and facts. (2) ERCOT for Texas (VST, also NRG/TLN's Texas units): the bot's existing ERCOT Public API login (keyed.py, same token + Ocp-Apim-Subscription-Key; ERCOT's notes say history files reach back 'at least seven years' and monthly archives exist for daily-or-faster products) can read np4-190-cd/dam_stlmnt_pnt_prices (day-ahead settlement point prices; hubs HB_NORTH, HB_HOUSTON, HB_WEST, HB_BUSAVG; deliveryDateFrom/To) and np6-905-cd/spp_node_zone_hub (real-time 15-min). Long history also as public report NP4-180-ER 'Historical DAM Load Zone and Hub Prices' (weekly, zip/xlsx, first run Oct 2011, audience Public). (3) PJM's own Data Miner LMPs need the PJM key and its terms forbid sharing (keyed.py keeps them VM-only); the EIA/ICE PJM West series avoids that for research. Built research/round136_power_prices.py (download/build/summary/test/selftest): selftest passes; download+build+summary ran here on real EIA data; the stock test (PJM West 20-obs jump and PJM-over-Mass-Hub premium, top/bottom 10% of trailing 500 obs, live vs EIA-lag timing, 5/10/20 sessions, power group vs SPY with uranium miners as the check group, eras 2016-20/2021-26; 24 variants) was NOT run: price files are not linked in the scheduled Creator. DATA REQUESTS for the VM/Engineer (after the close, rehearse first): (a) run 'python3 research/round136_power_prices.py download' then 'test' with SCR on the VM disk and commit only research/round136_power_prices.json; (b) add a daily ERCOT DAM hub-price pull (np4-190-cd, HB_NORTH and HB_HOUSTON on-peak average) to keyed.py next to the load pull, saved under data/ (private repo), and backfill from NP4-180-ER; (c) in econ.py, replace the 'power prices: none collected' gas stand-in with PJM West (EIA/ICE) and ERCOT North (ERCOT) once (a)/(b) exist.",
+   "verdict": "Free official daily power prices exist for PJM West (EIA/ICE, 2014-26, no key, ~9-day lag) and for ERCOT (the bot's own ERCOT API key), but EIA's ERCOT North series died in 2019; the test of power-price signals on the power stocks is written and waits for the VM.",
+   "status": "ops",
+   "tickers": [
+    "CEG",
+    "TLN",
+    "VST",
+    "NRG",
+    "PEG"
+   ],
+   "roles": [
+    "engineer",
+    "researcher",
+    "macro",
+    "strategist",
+    "scout"
+   ],
+   "expires": "2027-06-30"
+  },
+  {
+   "topic": "PJM West power prices in 2026 are the highest in the 2014-26 official record and now run far above New England: context for CEG, TLN and VST (Creator data scout, round 136, 2026-12-03)",
+   "answer": "EIA/ICE next-day on-peak weighted average, PJM West hub, yearly average $/MWh: 2016 34.6, 2017 35.0, 2018 41.5, 2019 31.6, 2020 24.9, 2021 45.8, 2022 86.8 (gas-crisis year, Henry Hub averaged about $6.4), 2023 39.2, 2024 42.4, 2025 60.7, 2026 to Nov 24 94.5 (+56% on 2025, more than double 2024, above 2022 although gas is roughly half 2022's price). Monthly 2026: Jan 198.5 (cold snap), Feb 72.6, Mar 57.5, Apr 66.1, May 67.0, Jun 85.3, Jul 142.7, Aug 77.7, Sep 82.7, Oct 93.8, Nov (to 24th) 85.4; even the shoulder months (Sep-Nov) now sit at $83-94 against $53-61 a year earlier. New England (Mass Hub) has always been the pricier hub: in every year 2014-2025 its average was at or above PJM West's (e.g. 2025 78.9 vs 60.7). In 2026 that flipped: Mass Hub 73.9 vs PJM West 94.5, and in Sep-Nov 2026 Mass Hub averaged $43-51 vs PJM West $83-94. The PJM-over-Mass-Hub premium was in the top 10% of its own trailing two-year range on 103 trading days in 2026 (the most in the record; previous high 54 in 2015 and 2022) and stood at the 90th percentile on Nov 24. Mid-C (Pacific Northwest) went the other way (2026 avg 35.3, $10-17 in Mar-Jun on hydro). Reading: PJM-specific tightness (data-center load, retirements, the capacity-market squeeze), not fuel, is lifting PJM energy prices. For the generators this is real but slow money: CEG, TLN and VST hedge most of their next 1-3 years of output, so higher spot prices show up mainly as better prices on new hedges and contracts, and the stocks have not followed (VST and CEG fell in November while PJM West ran $63-154). Whether power-price moves predict these stocks is untested (round 136 test waits for the VM; round 85 showed gas moves did not). Raw ICE rows stay off the public repo; these are aggregates.",
+   "verdict": "PJM West power is at a 13-year high in 2026 (avg $94.5/MWh vs $60.7 in 2025) and, for the first time in the record, far above New England, which supports the PJM generators' contract-pricing story but is not by itself a timing signal.",
+   "status": "context",
+   "tickers": [
+    "CEG",
+    "TLN",
+    "VST",
+    "NRG",
+    "PEG"
+   ],
+   "roles": [
+    "strategist",
+    "researcher",
+    "pm",
+    "macro",
+    "investigator",
+    "questioner"
+   ],
+   "expires": "2027-03-31"
   }
  ],
  "format": "Each fact: topic, answer (full evidence), verdict (one line), status (live | practice | rejected | context | event | ops), tickers, roles, optional expires (YYYY-MM-DD). factbook.py sends each agent the full answer only for the few facts relevant to what it is looking at, one line for the rest, and the rejected ideas as a do-not-propose list."
