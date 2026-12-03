@@ -140,6 +140,16 @@
    "family": "exits",
    "added": "2026-12-03",
    "updated": "2026-12-03"
+  },
+  {
+   "id": "imp-20261203-earn-hist",
+   "what": "Earnings history for DNN (last known results 2026-03-31) and any other Canadian filer whose recent results 6-Ks weren't detected",
+   "why": "Dec 3 fix: earnings_dates.next_date gives no estimate when the last known release is over 100 days old (the old rule made up today + 3 days: UUUU slid Dec 4-5-6, DNN said Dec 6). DNN's Q2 and Q3 2026 results are missing from memory/earnings_dates.json (6-K text regex or the 40-reads cap), so DNN has no date until refresh_past finds them. 10-Q/10-K filing days now count for US filers (UUUU, OKLO).",
+   "source": "chat 2026-12-03",
+   "status": "open",
+   "family": "event_cards",
+   "added": "2026-12-03",
+   "updated": "2026-12-03"
   }
  ]
 }
