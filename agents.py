@@ -168,6 +168,27 @@ class Budget(Exception):
     pass
 
 
+# Claims that the Patient Levels basket gate is shut ("basket gate closed", "pulse is down", "level buys are paused while
+# the basket is below its 10-day average", "pulsehold"). While the bot's own reading says it's open, these never reach
+# an agent: Nov 30-Dec 2, old lessons made 38 agent messages and 85 Level Analyst skips say it was closed (round 137).
+GATE_CLOSED_RX = re.compile(r"(basket|pulse|level buys)[^.;\n]{0,60}(clos|paus|shut|below (its|the) [^.;\n]{0,20}average)"
+                            r"|gate[^.;\n]{0,12}(is |was |still )?(closed|shut)|pulse ?(is )?down|pulsehold", re.I)
+
+
+def live_gate(st):
+    """The basket gate as the bot reads it right now (st["sync"], written by the sync check before every level decision):
+    {"open", "text"}; None before the first reading."""
+    sy = (st or {}).get("sync") or {}
+    if sy.get("pulse_up") is None:
+        return None
+    op = bool(sy["pulse_up"])
+    pct = sy.get("basket_vs_avg_pct")
+    txt = (("OPEN: level buys are allowed" if op else "CLOSED: level buys are paused")
+           + (f"; the basket is {pct:+.2f}% against its average" if isinstance(pct, (int, float)) else "")
+           + (f" (read at {sy['time']} New York)" if sy.get("time") else "") + ".")
+    return {"open": op, "text": txt}
+
+
 class Desk:
     def __init__(self, cfg, state):
         self.cfg, self.state = cfg, state
@@ -357,10 +378,17 @@ class Desk:
                     payload = {**payload, "desk_research_archive": fb}
             except Exception as e:
                 print("factbook", e)
+        gate = live_gate(self.state)
         les = [x["lesson"] for x in self.state.get("lessons", []) if x.get("lesson")][-6:]
+        if gate and gate["open"]:  # an old lesson or message never tells an agent the gate is closed while it's open (Dec 3)
+            les = [x for x in les if not GATE_CLOSED_RX.search(str(x))]
         if les and isinstance(payload, dict):  # what the desk learned from its own mistakes, in every agent's head
             payload = {**payload, "desk_lessons_from_our_mistakes": les}
+        if gate and isinstance(payload, dict):  # the bot's live reading, in every agent's head (Faudel, Dec 3)
+            payload = {**payload, "live_readings": {"patient_levels_basket_gate": gate["text"]}}
         mates = feed.teammates(role)
+        if gate and gate["open"]:
+            mates = [m for m in mates if not GATE_CLOSED_RX.search(str(m))]
         if mates:
             payload = ({**payload, "teammates_said": mates} if isinstance(payload, dict)
                        else f"{payload}\n\nTEAMMATES SAID:\n" + "\n".join(mates))
@@ -377,6 +405,8 @@ class Desk:
             except Exception as e:
                 print("our data", type(e).__name__, str(e)[:120])
         user = payload if isinstance(payload, str) else json.dumps(payload, default=str)
+        if gate and (isinstance(payload, str) or (gate["open"] and GATE_CLOSED_RX.search(user))):
+            user += ("\n\nLIVE READING (the bot's own, overrides anything above): Patient Levels basket gate " + gate["text"])
         if MOCK:
             out = mock_answer(role, user)
             if post:
