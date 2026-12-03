@@ -1091,7 +1091,7 @@ $("orders").innerHTML="<tr><th>Time</th><th>Order</th><th>Price</th><th>Why</th>
 
 /* ---------- lab data ---------- */
 async function labData(){ if(LAB) return LAB; $("labLoading").textContent="Loading 2.8 years of hourly data…";
-  try{ LAB=await (await fetch("lab.json")).json(); $("labLoading").textContent=""; }catch(e){ $("labLoading").textContent="Lab data isn't available yet. It's written by the bot's Monday ranking run."; LAB={}; } return LAB; }
+  try{ LAB=await (await fetch("lab.json")).json(); $("labLoading").textContent=""; }catch(e){ $("labLoading").textContent="The hourly prices behind the charts and the Lab stay private: the data's terms don't allow publishing them."; LAB={}; } return LAB; }
 
 /* ---------- charts tab ---------- */
 let chartReady=false;

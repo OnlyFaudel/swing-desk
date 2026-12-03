@@ -1,4 +1,4 @@
-"""Builds the Control Center (docs/index.html) and the Lab's data file (docs/lab.json)."""
+"""Builds the Control Center (docs/index.html), and the Lab's hourly prices in the private data folder."""
 import json, os
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
@@ -71,14 +71,16 @@ def build(state, cfg, embed_lab=None, out=None, banner=None):
 
 
 def write_lab(hourly, path=None):
-    """Compact hourly OHLC for the in-browser Lab (written by the Monday ranking run)."""
+    """Compact hourly OHLC for the in-browser Lab (written by the Monday ranking run). Raw prices never go on the public
+    page (Dec 2: the data's terms don't allow sharing it), so the file lives in the private data folder data/intraday/
+    (a link into swing-desk-data on the VM, ignored by the public repo)."""
     d = {}
     for t, h in hourly.items():
         if h is None or len(h) < 400:
             continue
         r = lambda s: [round(float(v), 2) for v in s]
         d[t] = {"t": [int(x.timestamp()) for x in h.index], "o": r(h.Open), "h": r(h.High), "l": r(h.Low), "c": r(h.Close)}
-    path = path or os.path.join(ROOT, "docs", "lab.json")
+    path = path or os.path.join(ROOT, "data", "intraday", "lab_hourly.json")
     os.makedirs(os.path.dirname(path), exist_ok=True)
     json.dump(d, open(path, "w"), separators=(",", ":"))
     return d
