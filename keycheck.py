@@ -299,6 +299,8 @@ def _line(name, r):
     label = _label(name)
     if not r["ok"] and r.get("kind") == "network":
         return f"{label} didn't answer ({r['why'][:90]}); the key wasn't refused, retrying hourly"
+    if not r["ok"] and r.get("kind") == "limit":
+        return f"{label} asked us to slow down (its free limit, not the key); paced and retried"
     if r["ok"]:
         extra = {"SEC_CONTACT_EMAIL": " (in the SEC's requests only)", "COURTLISTENER_TOKEN": f" ({r.get('items')} dockets found)",
                  "ERCOT_SUBSCRIPTION_KEY": f" ({r.get('items')} load rows)",
@@ -369,6 +371,8 @@ def tick(st, now, post=None, alert=None, force=False):
         for n, r in bad.items():
             if n == "ERCOT_PASSWORD" or n == "EIA_API_KEY" or r["kind"] == "skipped":
                 continue  # one alert for the ERCOT login; EIA's alerts come from its own hourly calls (keyed.eia_alert)
+            if r["kind"] == "limit":  # "slow down" or a used-up quota is not a key problem (Faudel, Dec 2): ratekeeper.py paces
+                continue           # the service and alerts only when we keep hitting its daily limit
             if r["kind"] == "network":  # no answer is not a refused key: only a long outage is worth a phone alert
                 hours = (time.time() - down.get(n, time.time())) / 3600
                 if hours >= NET_ALERT_H:

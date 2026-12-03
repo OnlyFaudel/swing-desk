@@ -213,6 +213,22 @@
    "why": "All 21 PM calls were 'down' and 0 of 12 graded were right; 19 of 21 gave inaction as the reason or a coin-flip p. Across all agents, inaction-reason calls were right 5 of 52 vs 13 of 71 for other calls, but that's one week (t about 0.4 by day, bar 2), so the rewrite runs beside the live PM and takes over only if its probability score beats the live one on 15+ new bets. Its decisions and orders don't change; only its calls do.",
    "family": "agent_calls",
    "for": "imp-20261202-4"
+  },
+  {
+   "id": "chat-20261202-15",
+   "at": "2026-12-02 20:00",
+   "by": "chat session",
+   "kind": "shipped",
+   "what": "The price files move to the private repo swing-desk-data tonight (after the evening jobs); saves are protected against the public history's rewrite",
+   "why": "Faudel, Dec 2: Alpaca's terms don't allow sharing their data, and the public repo held 10 years of it. The VM copies the folders into its clone of the private repo, checks every file, stops tracking them publicly and reads them through links. A pull can no longer rebase or merge onto a rewritten history; a planned rewrite is resynced without losing the VM's files."
+  },
+  {
+   "id": "chat-20261202-16",
+   "at": "2026-12-02 20:00",
+   "by": "chat session",
+   "kind": "shipped",
+   "what": "A service saying 'slow down' no longer alerts as a failed key",
+   "why": "Faudel, Dec 2: CourtListener's slow-down isn't a key problem. Pacing to each service's free limits follows."
   }
  ]
 }
