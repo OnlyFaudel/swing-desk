@@ -402,3 +402,17 @@ Rotation: 1 insiders/holders -> 2 government/regulators -> 3 people -> 4 idea la
 - Next run: thread 3 (people) or record first: Dec 2 basket reaction to the House pass + the signing date when announced, Dec 3 PUC
   result (VST), LEU Dec 7 investor day (out-of-sample for round118), Dec 11 CR outcome. ACRS direct-final comment deadline Dec 17:
   a significant adverse comment would withdraw it (watch, low impact).
+
+## 2026-12-03 ~01:00 UTC, thread 3 (people: who is buying the power; Dec 2 reaction to the permitting bill)
+- Owner questions: none open (research_queue empty).
+- Recorded the Dec 2 reaction to the House permitting pass (official daily): fuel/reactor basket -0.5% vs SPY -0.0% after a +14.8% five-session
+  run (opened ~1% lower; LEU -3.7%, NNE -5.5%), power +2.2% but on its own news (CEG finished the ~4.4 GW PJM gas sale to LS Power, +3.0%; VST deal
+  +2.4%). Sell-the-news, as round 91 says. Signing Thu Dec 3 afternoon at Interior (already on fact 92 from Decision-makers).
+- People: Dec 2 Vistra/Diamondback/Helix (Selipsky) 486 MW islanded GAS + storage, 15-yr PPA with an unnamed "leading frontier AI lab", $2.3B,
+  power Q4 2027. With Anthropic's $3.4B gas deal (Nov 10) and OpenAI/SB Energy's Piketon gas campus, the frontier labs are buying gas, while the
+  nuclear PPAs all come from MSFT/GOOGL/AMZN/META. CEOs Dominguez ("massive overestimation" of data-center load by utilities) and Burke (ERCOT
+  queues overstated) still report signing. New context fact (who is buying the power); two confounded anecdote days, no test, 0 variants.
+  Calendar fact 62 updated (Vistra deal, CEG sale close, Goldman Sachs energy conference early Jan 2027, UEC date still not out).
+- Next run: thread 4 (idea lab) or record first: Dec 3 Texas PUC Comanche Peak vote (VST), signing-day move, LEU Dec 7 investor day
+  (out-of-sample for round118), VST Dec 2 deal-pop fade check (~Dec 31, fact 95/127 out-of-sample). Idea candidate: none strong from this run;
+  revisit thread 1's insider-buying cluster idea only if new Form 4 buys appear.
