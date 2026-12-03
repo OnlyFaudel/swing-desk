@@ -71,3 +71,8 @@ the ones that prove themselves into Patient Levels. Make that loop real:
 Be honest about the record they learn from: 15 of our 17 closed trades were green, but 10 were the Thanksgiving trade,
 which comes once a year, 6 were buys after sharp drops that bounced, and only 1 came from the agents. Anything that
 learns from that has to prove itself on new trades.
+
+Note (Dec 3, 2:52 PM: Faudel re-sent this same AI-islands message; it is the one above). The price quotes in the AI
+reasons ("entry at 7.60", "Denison sits at 2.05") are in the public repo today, in memory/galapagos/ai_signals.jsonl
+and ai_books.json; the Dec 3 price check (pricepublic.find) looks for price keys, bars and tables, not prices written
+in sentences, so stripping them is part of item 12.7.
