@@ -1722,3 +1722,21 @@ One entry per run, newest at the bottom: time, item id and kind, what was found 
   3. Oracle Q2 FY27 date notice and UEC fiscal Q1 2027 date notice (req-bigtech-transcripts / calendar).
   4. Low priority: PUCT days 2016 - Jul 2021.
 - **Sources:** https://thetexasdispatch.com/public-utility-commission-december-3-2026-transmission-cost-rule/, https://thetexasdispatch.com/puc-approves-silver-basin-data-center-solar-net-metering-amazon-comanche-peak-next/, https://ftp.puc.texas.gov/public/puct-info/agency/om/120326Final2.pdf, https://investor.oracle.com/investor-news/news-details/2026/Oracle-Sets-the-Date-for-its-First-Quarter-Fiscal-Year-2027-Earnings-Announcement/default.aspx, https://ferc.gov/news-events/news/sunshine-notice-november-2026-commission-meeting, https://www.prnewswire.com/news-releases/uranium-energy-corp-provides-date-for-fiscal-2026-first-quarter-results-conference-call-and-webcast-302631135.html
+
+## 2026-12-03 15:15 ET: req-calendar-history (request, priority 3): past and upcoming dates for the calendar cards. Run 7, part-done (Docket 59399 outcome still not confirmed; only an unreadable, undated "defer" headline)
+
+- **price files:** linked (`datarepo.py link` OK), not needed (no prices read).
+- **Why this one:** queue.json has 0 open. Run 6 left this request part-done with one named next step: record the Dec 3 PUCT outcome on Docket 59399 (Vistra Comanche Peak - Amazon 1.2 GW) and the SB 6 transmission-cost rule.
+- **Docket 59399: outcome not confirmed** at ~15:10 ET, 4.5 h after the 09:30 CT start. Seven searches (PUCT interchange filings, Vistra/Amazon, Texas Dispatch, Utility Dive, general news): no order filed in search, no company release, no trade-press story.
+  - One lead: a RuntimeWire headline in search, "Texas regulators defer Amazon's nuclear power case ahead of December 12th deadline". The page returned only a JSON API manifest (no date, no article text; it advertises a paid MCP feed, not used). So it is **not known whether this deferral is from Nov 5 or from today**. Not used as a confirmation; noted in the Dec 3 calendar row.
+  - If the case was deferred today, the only PUCT meeting on ERCOT's calendar after it is **Dec 17, past the Dec 12 statutory deadline** (PURA 39.169); what happens at the deadline is not known from any source read. Not guessed.
+- **SB 6 transmission-cost rule (4CP -> 12-peak for 75 MW+ loads): outcome not public** either (search shows only the July/Aug proposed rules and the Dec 2 preview).
+- **Approval note:** a fetch of four PUCT/ERCOT/AdminMonitor pages (meeting video index, PUCT day calendar, open-meeting minutes page) was refused. Skipped, not retried. AdminMonitor (adminmonitor.com/tx/puct/open_meeting/) carries the meeting video by item; the VM could check it, or the PUCT minutes page once posted.
+- **Other waits re-checked:** Oracle Q2 FY27 date notice: not out. UEC fiscal Q1 2027 date notice: not out (last year's came Dec 3 2025).
+- **Luck check:** no rule variant tested; nothing to the trial inbox.
+- **Still open:**
+  1. **Next run (~19:10 ET):** Docket 59399 outcome (interchange order, Vistra 8-K/release, Texas Dispatch), and the transmission-cost rule outcome. If still nothing tonight, try the PUCT minutes page or the Dec 17 agenda (whether 59399 is relisted).
+  2. **About Dec 10:** FERC December Sunshine notice (Dec 17 row), PJM 2029/30 results day (window closes Dec 15). Then close this request.
+  3. Oracle Q2 FY27 and UEC fiscal Q1 2027 date notices.
+  4. Low priority: PUCT days 2016 - Jul 2021.
+- **Sources:** https://runtimewire.com/article/texas-defers-amazon-comanche-peak-nuclear-hookup-december-deadline (headline only), https://www.ercot.com/calendar/12172026-PUCT-Meeting, https://ftp.puc.texas.gov/public/puct-info/agency/om/120326Final2.pdf, https://thetexasdispatch.com/public-utility-commission-december-3-2026-transmission-cost-rule/, https://thetexasdispatch.com/public-utility-commission-texas-november-5-2026-comanche-peak-amazon-net-metering/, https://investor.oracle.com/investor-news/news-details/2026/Oracle-Sets-the-Date-for-its-First-Quarter-Fiscal-Year-2027-Earnings-Announcement/default.aspx, https://www.prnewswire.com/news-releases/uranium-energy-corp-provides-date-for-fiscal-2026-first-quarter-results-conference-call-and-webcast-302631135.html
