@@ -39,6 +39,8 @@ import worldbrief  # the weekly world brief's expectations, graded as they come 
 import events  # the official event calendar, a tested card for every event, odds registered and graded (Dec 2)
 import factcheck  # house rule: every claim of Faudel's checked against official sources before the team answers (Dec 2)
 import agentclock  # every agent's schedule and last check on its card; a missed schedule alerts Faudel and the Improver (Dec 2)
+import syncguard  # saves that survive a history rewrite: never rebase or merge onto a rewritten history (Dec 2)
+import datarepo  # the price files live in the private repo swing-desk-data (Dec 2)
 import gate, signals, feed, shadow, options_rec, inbox, research_lab, desk_memory, collector, reactors, archive, discovery, dossier, jobs, peers, world, uprice, congress, price_events, people, notes, plant, optspec, sput, catalysts, redteam, earnings, weekly, weather, shocks, licenses, deals, radarlog, watchdog, recent, judgment, afterhours, market, news, intel, account, learning, ops, memory, patient, broker as brk, dashboard, darwin, teambook, pattern_lab, social, radar, ratekeeper, vault, ledger, bigdata, egress, hunt, failures, conditions, bench, playbook, sector_map, nonnews, datagaps, evolution, holders13f, players, mechanics
 from agents import Desk, Budget, MOCK
 
@@ -5929,6 +5931,18 @@ def main():
             secrets_sweep(st)  # once: anything private already in the repo or on the page
     except Exception as e:
         print("secrets sweep", type(e).__name__, str(e)[:120])
+    if os.environ.get("AUTO_GIT") == "1":  # GitHub's history rewritten while we were down? Move onto it before anything else
+        try:
+            sg_ = syncguard.check(st, ROOT, market.now_et(), alert=lambda k, t, b: notify_once(st, k, t, b))
+            if sg_ != "ok":
+                print("history sync at start:", sg_, flush=True)
+            if sg_ == "resynced-code":
+                save_state(st)
+                sys.exit(0)  # the new history brought new code: systemd starts us again on it
+        except SystemExit:
+            raise
+        except Exception as e:
+            print("history sync at start", type(e).__name__, str(e)[:160])
     br = brk.make(CFG, st)
     BROKER["b"] = br
     st["broker"] = br.name
@@ -6021,6 +6035,21 @@ def main():
                 raise
             except Exception as e:
                 print("job guard", type(e).__name__, str(e)[:120])
+            if os.environ.get("AUTO_GIT") == "1":  # the price files move to the private repo at the first safe moment (Dec 2)
+                try:
+                    if not (st.get("data_repo") or {}).get("moved_at"):
+                        mv_ = datarepo.migrate(st, now, CFG, jobguard.running(), weekday and not market.is_holiday(now.date()),
+                                               alert=lambda k, t, b: notify_once(st, k, t, b))
+                        if mv_ == "moved":
+                            print("price files moved to the private repo:", st["data_repo"].get("private_head"), flush=True)
+                            feed.post("engineer", "The price files now live in the private repo swing-desk-data (Alpaca's terms "
+                                      "don't allow sharing their data). The public repo stopped tracking them; the bot reads them "
+                                      "from the private copy.", [], kind="learn")
+                            last_push = 0  # save now, so the untracking reaches GitHub
+                    elif now.hour == 3 and now.minute < 2:
+                        datarepo.tidy(st, now)
+                except Exception as e:
+                    print("data repo", type(e).__name__, secrets_guard.scrub(str(e))[:160])
             try:  # every key tested on a real request after each start; failures alert Faudel (keycheck.py, Dec 1)
                 keycheck.tick(st, now, lambda txt: feed.post("engineer", txt, [], kind="learn"),
                               lambda key, title, body: notify_once(st, key, title, body))
@@ -6151,14 +6180,29 @@ def main():
                         secrets_guard.scrub_files(ROOT)
                     except Exception as ex_:
                         print("secrets guard", ex_)
+                    sg_ = "ok"
+                    try:  # a rewritten history is never rebased or merged into: resync onto it, or stop saving and alert
+                        sg_ = syncguard.check(st, ROOT, now, alert=lambda k, t, b: notify_once(st, k, t, b))
+                        if sg_.startswith("resynced"):
+                            print("history sync:", st["sync"].get("resynced"), flush=True)
+                            feed.post("engineer", "GitHub's history was rewritten as planned (the price files are out of it). The bot "
+                                      "moved onto the new history and kept every file of its own.", [], kind="learn")
+                            if sg_ == "resynced-code":
+                                save_state(st)
+                                sys.exit(0)
+                    except SystemExit:
+                        raise
+                    except Exception as e:
+                        print("history sync", type(e).__name__, str(e)[:160])
+                    blocked_ = sg_ == "blocked"  # GitHub's history changed without a plan: no pull, no push, until a chat session checks
                     before = os.popen(f"git -C {ROOT} rev-parse HEAD").read().strip()
-                    os.system(f"cd {ROOT} && for p in state.json docs orders data memory research/trial_ledger.json research/discoveries.json research/hunt/queue.json; do [ -e \"$p\" ] && git add -A \"$p\"; done; "
+                    os.system("true" if blocked_ else f"cd {ROOT} && for p in state.json docs orders data memory research/trial_ledger.json research/discoveries.json research/hunt/queue.json; do [ -e \"$p\" ] && git add -A \"$p\"; done; "
                               f"git commit -qm 'desk {now:%F %H:%M}' >/dev/null 2>&1; "
                               # a pull that stops halfway (as on Nov 25, 04:42) used to block every later save; clear it and fall back to a merge
                               f"(test -d .git/rebase-merge -o -d .git/rebase-apply) && git rebase --abort >/dev/null 2>&1; "
                               f"git pull -q --rebase --autostash -X theirs >/dev/null 2>&1 || {{ git rebase --abort >/dev/null 2>&1; "
                               f"git pull -q --no-rebase --no-edit -X ours >/dev/null 2>&1; }}")
-                    rc = os.system(f"cd {ROOT} && git push --progress 2>/tmp/desk_push.log") if save_guard(st, now) else 0
+                    rc = os.system(f"cd {ROOT} && git push --progress 2>/tmp/desk_push.log") if (save_guard(st, now) and not blocked_) else 0
                     if rc:  # one failed save is usually a collision with a chat session's push; alert only if it keeps failing
                         st["git_fail_since"] = st.get("git_fail_since") or time.time()
                         if time.time() - st["git_fail_since"] > 900:
@@ -6166,6 +6210,12 @@ def main():
                                         "the VM can push (check the deploy key).")
                     else:
                         st["git_fail_since"] = 0
+                    try:  # the private clone of the price files: its own save (datarepo.py)
+                        if datarepo.save(st, CFG, now) and time.time() - ((st.get("data_repo") or {}).get("fail_since") or time.time()) > 7200:
+                            notify_once(st, "data_repo_save", "Price files aren't saving",
+                                        "The private repo swing-desk-data hasn't accepted the bot's saves for 2+ hours (check its deploy key).")
+                    except Exception as e:
+                        print("data repo save", type(e).__name__, secrets_guard.scrub(str(e))[:120])
                     try:  # what this save sent: git's own count of the pack, plus ~8 KB for the two SSH sessions (pull + push)
                         m_ = re.findall(r"Writing objects: 100% \(\d+/\d+\), ([\d.]+) (bytes|KiB|MiB|GiB)", open("/tmp/desk_push.log").read())
                         n_ = float(m_[-1][0]) * {"bytes": 1, "KiB": 1024, "MiB": 1048576, "GiB": 1073741824}[m_[-1][1]] if m_ else 0
