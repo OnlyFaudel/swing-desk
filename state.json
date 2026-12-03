@@ -1383,7 +1383,8 @@
   "armednote:LEU:2026-12-03": true,
   "gapshadow:2026-12-03": true,
   "calls_regraded": "2026-12-02",
-  "questioner:2026-12-03:5": true
+  "questioner:2026-12-03:5": true,
+  "questioner:2026-12-03:6": true
  },
  "benchmark": {
   "shares": {
@@ -21650,12 +21651,12 @@
  },
  "spend": {
   "day": "2026-12-03",
-  "day_usd": 0.22352,
+  "day_usd": 0.23376,
   "month": "2026-12",
-  "month_usd": 2.56209,
-  "total_usd": 6.85229,
+  "month_usd": 2.57233,
+  "total_usd": 6.86253,
   "by_role": {
-   "macro": 0.43788,
+   "macro": 0.44115,
    "whale": 0.07835,
    "crowd": 0.05705,
    "level": 1.17152,
@@ -21669,7 +21670,7 @@
    "postmortem": 0.02811,
    "researcher": 0.04261,
    "engineer": 0.24974,
-   "questioner": 0.37752,
+   "questioner": 0.38449,
    "radar": 0.20843,
    "hunter": 0.06368,
    "misses": 0.00195,
@@ -21779,8 +21780,8 @@
      0
     ],
     "questioner": [
-     0.09267,
-     26,
+     0.09964,
+     28,
      0
     ],
     "crowd": [
@@ -21789,8 +21790,8 @@
      0
     ],
     "macro": [
-     0.12111,
-     55,
+     0.12438,
+     56,
      0
     ],
     "whale": [
@@ -21867,8 +21868,8 @@
      110
     ],
     "questioner:questioner": [
-     0.02045,
-     6
+     0.02742,
+     8
     ],
     "engineer:event_watch": [
      0.00989,
@@ -21919,8 +21920,8 @@
      2
     ],
     "macro:questioner": [
-     0.00325,
-     1
+     0.00652,
+     2
     ],
     "island_news:decide": [
      0.00646,
@@ -23174,19 +23175,19 @@
  ],
  "broker": "alpaca-paper",
  "last_prices": {
-  "CCJ": 68.05,
+  "CCJ": 68.06,
   "NXE": 7.64,
   "UEC": 6.51,
-  "DNN": 2.05,
+  "DNN": 2.06,
   "UUUU": 6.39,
-  "LEU": 90.43,
-  "BWXT": 131.02,
-  "CEG": 267.11,
-  "VST": 135.51,
-  "TLN": 398.17,
-  "SPY": 739.09
+  "LEU": 90.65,
+  "BWXT": 131.06,
+  "CEG": 267.21,
+  "VST": 135.61,
+  "TLN": 398.84,
+  "SPY": 739.52
  },
- "last_cycle": "2026-12-03 11:59 ET",
+ "last_cycle": "2026-12-03 12:00 ET",
  "ops": {
   "rejects": [
    1795639259.8065941,
@@ -23241,10 +23242,10 @@
   ]
  },
  "brakes": {
-  "equity": 1067.25,
-  "day_pct": 0.42,
-  "week_pct": 2.53,
-  "drawdown_pct": -0.1,
+  "equity": 1067.89,
+  "day_pct": 0.48,
+  "week_pct": 2.59,
+  "drawdown_pct": -0.04,
   "no_new_today": false,
   "no_new_week": false,
   "risk_mult": 1.0,
@@ -31962,6 +31963,10 @@
   [
    "2026-12-03 11:59",
    1067.25
+  ],
+  [
+   "2026-12-03 12:00",
+   1067.89
   ]
  ],
  "nowcast": {
@@ -77089,7 +77094,7 @@
     0.8999
    ]
   },
-  "time": "2026-12-03 11:59"
+  "time": "2026-12-03 12:01"
  },
  "gap_flags": {},
  "inbox_seen": [
@@ -77207,8 +77212,8 @@
   "dd4bc7c4a7ce3e4e",
   "4cc0b403bbeb0ea3",
   "a82f81d0eb01a7ed",
-  "52dee3d37e759da2",
   "8bffd17fe0f4d6bc",
+  "52dee3d37e759da2",
   "2e596a4be6d4e84e",
   "b61833da8b9de7f6",
   "90a1ed725dd05372",
@@ -79051,27 +79056,6 @@
   "reason": "failing: dsr, enough_days"
  },
  "chats": [
-  {
-   "id": "20261123153905762541",
-   "title": "Instant review: LEU touched +10% today but closed below, so we didn't sell",
-   "tickers": [
-    "LEU"
-   ],
-   "kind": "postmortem",
-   "start": "2026-11-23 15:39",
-   "msgs": [
-    {
-     "t": "15:39",
-     "who": "review",
-     "to": "team",
-     "text": "LEU touched our 10% target intraday (high 93.40 vs target 89.48) but the stock closed at 87.50, so the rule's close-based exit didn't trigger. The rule's own history says this pattern usually finishes higher, so one missed exit isn't evidence against it. I don't think this is a bad rule; it's the normal cost of waiting for a close on a volatile name.",
-     "outcome": false,
-     "notes": "lesson: Judge the 'sell near close at +10%' rule on the full sample of panic trades (62 of 153 touched +10% and closed below yet still averaged +10.7%), not on one trade that gave back its gain.\nbad luck or bad rule: luck\nfix: none\nwhy: The rule's historical record shows intraday touches that close below the target still tend to finish strongly, so this outcome sits within expected noise. The LEU fundamentals (down 74% from its 1-year high, insider selling, Vexler's pay vs. weak stock) argue for caution on any new buy, but they don't change the verdict on this exit.\nticker: LEU\ndirection: down\ndays: 5\nfiles read: LEU Snapshot, LEU Leadership and insiders, LEU Deals and contracts"
-    }
-   ],
-   "practice": false,
-   "end": "15:39"
-  },
   {
    "id": "20261123153908769865",
    "title": "Panic trades check-in Nov 23",
@@ -92888,6 +92872,33 @@
    ],
    "practice": false,
    "end": "11:13"
+  },
+  {
+   "id": "20261203120051047624",
+   "title": "The Questioner, Dec 03 12:00",
+   "tickers": [],
+   "kind": "research",
+   "start": "2026-12-03 12:00",
+   "msgs": [
+    {
+     "t": "12:01",
+     "who": "questioner",
+     "to": "risk",
+     "text": "Looking at this snapshot, the most important unanswered point is that the team's rules and the owner's chat disagree about whether a Dec 3 GDP print matters, and nobody has confirmed the one thing that actually changes risk: whether the basket-below-10-day gate blocks the live CEG resting buy at 237.77 and the DNN/UEC/LEU positions. Also, Salem 1 has been out 60 days with no NRC-confirmed return date, which bears directly on CEG's fleet read.",
+     "outcome": false,
+     "notes": "question: The CEG buy limit at 237.77 is still live while the basket sits below its 10-day average, which the desk's own gate says should block new buys. Can someone confirm from the broker order list (not the bot state file) whether that order is blocked from filling, or whether the gate only applies to the rules and not to resting limits?\nwhy it might matter: If the gate doesn't cover resting limits, a fill on a falling basket would break the process the desk has already flagged as a failure mode, and it's a real position-size question.\nask: risk\nkind: unexplained\nquestion: Salem 1 has been offline 60 days with no NRC notice or utility statement giving a return date. Has anyone pulled the NRC event log directly, or are we relying only on the outage tracker for CEG's fleet read?\nwhy it might matter: A 60-day outage on a 25-unit fleet is material to CEG's near-term generation, and the Dr"
+    },
+    {
+     "t": "12:01",
+     "who": "macro",
+     "to": "questioner",
+     "text": "I checked the desk files: there was no US GDP release on Dec 3. The Q3 second estimate came out Nov 25, and BLS confirms the November jobs report on Fri Dec 4 at 8:30 ET. No rule prices a macro print, and the open stops on BWXT, CEG and DNN are not tied to any jobs or GDP date, so the likely answer is that the owner meant the Dec 4 jobs report. I agree with the Questioner's framing that the real open risk is the stops and the gate, not the date itself.",
+     "outcome": false,
+     "notes": "verdict: relevant\naction: watch\nwatch date: 2026-12-04\nwhy: The research archive shows GDP was released Nov 25 and the next US GDP is the late-December third estimate, while BLS's December schedule confirms the jobs report on Dec 4 at 8:30 ET. Jobs and Fed days can move SPY and our names several times more than GDP, so the Dec 4 print is the day to watch the open stops on BWXT, CEG and DNN; the owner's date should be confirmed as Dec 4, not Dec 3.\nfiles read: SECTOR Government and laws, SECTOR Uranium market"
+    }
+   ],
+   "practice": false,
+   "end": "12:01"
   }
  ],
  "feed": [
@@ -111177,6 +111188,19 @@
    ],
    "art": null,
    "thread": null
+  },
+  {
+   "t": "2026-12-03 12:01",
+   "who": "questioner",
+   "kind": "learn",
+   "title": null,
+   "text": "Asked the team: The desk files say the Dec 3 'GDP' is not a real release (the Q3 second estimate came Nov 25), and the owner's question may actually be about the Dec 4 jobs report, which BLS confirms. Which date is the owner asking about, and does any open stop depend on it? -> relevant",
+   "tickers": [],
+   "art": {
+    "big": "The Questioner",
+    "sub": "What nobody had noticed yet, checked"
+   },
+   "thread": null
   }
  ],
  "feed_people": {
@@ -113075,7 +113099,7 @@
   ]
  },
  "intel_view": {
-  "updated": "2026-12-03 11:59",
+  "updated": "2026-12-03 12:01",
   "total": 2100,
   "week": 745,
   "places": {
@@ -116939,7 +116963,7 @@
    "built": "2026-12-03 11:31"
   }
  ],
- "heartbeat": "2026-12-03 11:59",
+ "heartbeat": "2026-12-03 12:00",
  "boss_watch": {
   "BWXT": "2026-12-01",
   "TLN": "2026-12-01",
@@ -117181,10 +117205,10 @@
  "boss_watch_px": {
   "BWXT": 122.66999816894531,
   "TLN": 381.05499267578125,
-  "CEG": 267.1099853515625,
-  "LEU": 90.43499755859375,
-  "VST": 135.50999450683594,
-  "SPY": 739.09
+  "CEG": 267.2099914550781,
+  "LEU": 90.6500015258789,
+  "VST": 135.61000061035156,
+  "SPY": 739.525
  },
  "notes_audit": {
   "scout": {
@@ -117592,14 +117616,14 @@
    "since": "2026-11-23"
   },
   "macro": {
-   "asked": 176,
-   "used": 168,
+   "asked": 177,
+   "used": 169,
    "notes": {
-    "SECTOR Uranium market": 131,
+    "SECTOR Uranium market": 132,
     "BWXT Snapshot": 11,
     "CCJ Snapshot": 8,
     "UUUU Snapshot": 11,
-    "SECTOR Government and laws": 112,
+    "SECTOR Government and laws": 113,
     "TLN Snapshot": 46,
     "2026-11-30: Resting buy at $355.66 expires if not filled; ch": 1,
     "2026-12-01: Watch PJM December capacity auction delay reques": 1,
@@ -117845,8 +117869,8 @@
    "since": "2026-11-23"
   },
   "questioner": {
-   "asked": 109,
-   "used": 102,
+   "asked": 110,
+   "used": 103,
    "notes": {
     "TLN Snapshot": 55,
     "TLN News": 52,
@@ -117859,10 +117883,10 @@
     "CCJ Legal": 3,
     "TLN Legal": 11,
     "SECTOR Market regime": 1,
-    "desk_lessons_from_our_mistakes": 28,
+    "desk_lessons_from_our_mistakes": 29,
     "TLN Ownership and analysts": 4,
     "SECTOR Uranium market": 31,
-    "CEG Snapshot": 34,
+    "CEG Snapshot": 35,
     "uranium_price": 1,
     "PJM capacity auction": 1,
     "PJM auction": 1,
@@ -117896,7 +117920,7 @@
     "SECTOR Halt status": 1,
     "SECTOR Plant outages": 1,
     "CEG Legal": 3,
-    "CEG News": 4,
+    "CEG News": 5,
     "SECTOR Power auction": 1,
     "plant_news_this_week": 1,
     "SECTOR Power plants": 1,
@@ -117914,7 +117938,7 @@
     "CEG Leadership and insiders": 2,
     "desk_research_archive: basket gate test": 1,
     "chief: EIA key test failure": 1,
-    "VST News": 1,
+    "VST News": 2,
     "VST Snapshot": 1,
     "SECTOR Power calendar": 1,
     "CEG Deals and contracts": 1
@@ -118213,7 +118237,7 @@
    ],
    [
     "2026-12-03",
-    68.05
+    68.06
    ]
   ],
   "NXE": [
@@ -118579,7 +118603,7 @@
    ],
    [
     "2026-12-03",
-    2.05
+    2.06
    ]
   ],
   "UUUU": [
@@ -118823,7 +118847,7 @@
    ],
    [
     "2026-12-03",
-    90.43
+    90.65
    ]
   ],
   "BWXT": [
@@ -118945,7 +118969,7 @@
    ],
    [
     "2026-12-03",
-    131.02
+    131.06
    ]
   ],
   "CEG": [
@@ -119067,7 +119091,7 @@
    ],
    [
     "2026-12-03",
-    267.11
+    267.21
    ]
   ],
   "VST": [
@@ -119189,7 +119213,7 @@
    ],
    [
     "2026-12-03",
-    135.51
+    135.61
    ]
   ],
   "TLN": [
@@ -119311,7 +119335,7 @@
    ],
    [
     "2026-12-03",
-    398.17
+    398.84
    ]
   ]
  },
@@ -125157,6 +125181,15 @@
    "answer": "I checked the Sprott discount against the desk files. A 17% discount means the trust is not buying uranium, which removes one support for spot and the miners, but the desk's own test on this is only a small monthly sample (n=11), so I'd treat it as context rather than a signal. It bears on how we read UEC and LEU ideas, since both are miners that lean on spot.",
    "verdict": "relevant",
    "action": "research"
+  },
+  {
+   "t": "2026-12-03 12:00",
+   "question": "The desk files say the Dec 3 'GDP' is not a real release (the Q3 second estimate came Nov 25), and the owner's question may actually be about the Dec 4 jobs report, which BLS confirms. Which date is the owner asking about, and does any open stop depend on it?",
+   "kind": "maybe_irrelevant",
+   "asked": "macro",
+   "answer": "I checked the desk files: there was no US GDP release on Dec 3. The Q3 second estimate came out Nov 25, and BLS confirms the November jobs report on Fri Dec 4 at 8:30 ET. No rule prices a macro print, and the open stops on BWXT, CEG and DNN are not tied to any jobs or GDP date, so the likely answer is that the owner meant the Dec 4 jobs report. I agree with the Questioner's framing that the real open risk is the stops and the gate, not the date itself.",
+   "verdict": "relevant",
+   "action": "watch"
   }
  ],
  "reactor_view": {
@@ -129529,7 +129562,7 @@
   "Plant report:2026-12-03": true
  },
  "watchdog_since": "2026-11-23 16:09",
- "watchdog_last": "2026-12-03 11:59",
+ "watchdog_last": "2026-12-03 12:00",
  "earnings_read": [
   "0001193125-26-439858",
   "0001062993-26-005762",
@@ -136818,33 +136851,33 @@
  "news_pending": [],
  "egress": {
   "month": "2026-12",
-  "bytes": 305827741,
-  "last_tx": 1117492847,
+  "bytes": 306167736,
+  "last_tx": 1117832842,
   "since": "2026-11-29 18:35",
   "parts": {
    "_month": "2026-12",
    "_start_bytes": 0,
    "_since": "2026-12-01 00:01",
    "fetch": [
-    94795099,
-    149186
+    94811011,
+    149213
    ],
    "fetch_new_connections": [
     0,
     1105
    ],
    "ai": [
-    30790660,
-    933
+    31016985,
+    936
    ],
-   "_other_bytes": 110391189,
+   "_other_bytes": 110474251,
    "git": [
-    69850793,
-    302
+    69865489,
+    304
    ]
   },
-  "mb": 305.8,
-  "projected_month_mb": 2545,
+  "mb": 306.2,
+  "projected_month_mb": 2547,
   "split_pct": {
    "fetch": 31,
    "ai": 10,
@@ -138775,7 +138808,7 @@
     "TIINGO_API_KEY"
    ]
   },
-  "checked_at": "2026-12-03 11:48",
+  "checked_at": "2026-12-03 11:59",
   "coverage": {
    "covered": [
     "ALPACA_KEY",
@@ -138798,10 +138831,10 @@
    "not_hideable": []
   },
   "private_check_errors": 0,
-  "private_checked_at": "2026-12-03 11:48"
+  "private_checked_at": "2026-12-03 11:59"
  },
  "jobs_running": {
-  "at": "2026-12-03 11:59",
+  "at": "2026-12-03 12:00",
   "jobs": []
  },
  "putbook_view": {
@@ -139976,10 +140009,10 @@
   },
   "worked": {
    "scout": "2026-12-03 11:56",
-   "questioner": "2026-12-03 10:00",
+   "questioner": "2026-12-03 12:00",
    "risk": "2026-12-03 11:12",
    "engineer": "2026-12-03 10:01",
-   "macro": "2026-12-03 11:12",
+   "macro": "2026-12-03 12:01",
    "pm": "2026-12-03 11:12",
    "whale": "2026-12-03 09:01",
    "crowd": "2026-12-03 09:01",
@@ -140051,7 +140084,7 @@
    },
    "2026-12-03": {
     "scout": {
-     "checks": 237,
+     "checks": 238,
      "woke": 83
     },
     "social": {
@@ -140063,15 +140096,15 @@
      "woke": 0
     },
     "exec": {
-     "checks": 237,
+     "checks": 238,
      "woke": 0
     },
     "watchdog": {
-     "checks": 237,
+     "checks": 238,
      "woke": 0
     },
     "postmortem": {
-     "checks": 237,
+     "checks": 238,
      "woke": 0
     },
     "engineer": {
@@ -140080,11 +140113,11 @@
     },
     "questioner": {
      "checks": 3,
-     "woke": 3
+     "woke": 4
     },
     "macro": {
      "checks": 0,
-     "woke": 10
+     "woke": 11
     },
     "pm": {
      "checks": 0,
@@ -140277,7 +140310,7 @@
    "wakes": null,
    "trigger_only": false,
    "next": null,
-   "checked": "2026-12-03 11:58",
+   "checked": "2026-12-03 11:59",
    "posted": "2026-12-03 11:13",
    "result": "nothing to post",
    "late": null
@@ -140317,7 +140350,7 @@
    "wakes": null,
    "trigger_only": false,
    "next": null,
-   "checked": "2026-12-03 11:58",
+   "checked": "2026-12-03 11:59",
    "posted": "2026-12-03 09:30",
    "result": "nothing to post",
    "late": null
@@ -140367,7 +140400,7 @@
    "wakes": "a new headline about our stocks",
    "trigger_only": false,
    "next": null,
-   "checked": "2026-12-03 11:58",
+   "checked": "2026-12-03 11:59",
    "posted": "2026-12-03 07:06",
    "result": "nothing to post",
    "late": null
@@ -140456,7 +140489,7 @@
    "runs": "every 2 hours, 7 AM-9 PM, every day: asks what nobody noticed; and checks your claims before the team answers",
    "wakes": "your post (fact check)",
    "trigger_only": false,
-   "next": "Thu 1:59 PM (the 2-hourly question)",
+   "next": "Thu 2:00 PM (the 2-hourly question)",
    "checked": "2026-12-03 10:02",
    "posted": "2026-12-03 10:01",
    "result": "nothing to post",
@@ -140547,7 +140580,7 @@
    "wakes": "a closed trade",
    "trigger_only": true,
    "next": null,
-   "checked": "2026-12-03 11:58",
+   "checked": "2026-12-03 11:59",
    "posted": "2026-12-01 15:39",
    "result": "nothing to post",
    "late": null
@@ -140576,7 +140609,7 @@
    "runs": "every 15 minutes, around the clock",
    "wakes": null,
    "trigger_only": false,
-   "next": "Thu 12:14 PM (the 15-minute listen)",
+   "next": "Thu 12:15 PM (the 15-minute listen)",
    "checked": "2026-12-03 11:46",
    "posted": "2026-12-03 11:14",
    "result": "nothing to post",
@@ -140716,7 +140749,7 @@
   ],
   "kept": ".moved/20261202-2030",
   "last_save": {
-   "at": "2026-12-03 11:48",
+   "at": "2026-12-03 11:59",
    "ok": true
   },
   "fail_since": 0
@@ -140881,27 +140914,27 @@
  },
  "galapagos": {
   "sync_t": 1796315619.9859605,
-  "gate_t": 1796316913.4612775,
+  "gate_t": 1796317249.9960804,
   "gates": {
    "phase2": {
     "open": false,
     "since": null,
     "why": null,
-    "checked": "2026-12-03 11:55",
+    "checked": "2026-12-03 12:00",
     "waiting_on": "the memory meter has 0.6 of 3 days measured; 1 of 2 shadow evenings so far"
    },
    "ai": {
     "open": false,
     "since": null,
     "why": null,
-    "checked": "2026-12-03 11:55",
+    "checked": "2026-12-03 12:00",
     "waiting_on": "phase 2 hasn't started yet"
    },
    "kraken": {
     "open": false,
     "since": null,
     "why": null,
-    "checked": "2026-12-03 11:55",
+    "checked": "2026-12-03 12:00",
     "waiting_on": "its history test didn't pass (2016-20: only 0 picks (needs 10); 2021-26: only 0 picks (needs 10)); it keeps logging and is retested monthly"
    }
   },
@@ -141520,7 +141553,7 @@
      "open": false,
      "since": null,
      "why": null,
-     "checked": "2026-12-03 11:55",
+     "checked": "2026-12-03 12:00",
      "waiting_on": "its history test didn't pass (2016-20: only 0 picks (needs 10); 2021-26: only 0 picks (needs 10)); it keeps logging and is retested monthly"
     }
    },
