@@ -4,10 +4,30 @@
   {
    "id": "imp-20261202-4",
    "what": "PM: stop turning 'don't buy' into 'down' calls (0 of 12 right, all 21 calls 'down')",
-   "why": "Faudel, Dec 2: 'If the 16% is real, find the pattern the agents keep getting wrong and have the Improver fix it, the PM first.' The grading is right (re-graded from daily prices: 116 of 121 match). The PM's calls restate inaction (gate closed, no order, 'nothing requires an exit', 'no edge') as 'down' forecasts, after drops, while the group rebounded +9%. Rewrite its call instructions and test on the bench: fewer calls, no gate-driven 'down' calls, its skip/hold decisions unchanged. Keep the rules as they are.",
+   "why": "Faudel, Dec 2: 'If the 16% is real, find the pattern the agents keep getting wrong and have the Improver fix it, the PM first.' The grading is right (re-graded from daily prices: 116 of 121 match). The PM's calls restate inaction (gate closed, no order, 'nothing requires an exit', 'no edge') as 'down' forecasts, after drops, while the group rebounded +9%. Rewrite its call instructions and test on the bench: fewer calls, no gate-driven 'down' calls, its skip/hold decisions unchanged. Keep the rules as they are. | Dec 2 evening: rewrite pm-v2-calls is on the bench (research/hunt/agent_candidates.json): calls only, decisions unchanged. Watch: if it makes under 15 bets in 3 weeks (a stricter PM calls less), grade it on what it declined too.",
    "source": "research/improver/calls_audit_2026-12-02.md",
-   "status": "open",
+   "status": "testing",
    "family": "agent_calls",
+   "added": "2026-12-02",
+   "updated": "2026-12-02"
+  },
+  {
+   "id": "imp-20261202-6",
+   "what": "Event cards: Cleveland Fed inflation nowcast as CPI's and PCE's expected value and surprise split",
+   "why": "Faudel Dec 2 open item, needed before the next CPI card; parser checked in tests/t50_events.py from a copy of the real page",
+   "source": "Faudel 2026-12-02",
+   "status": "open",
+   "family": "event_cards",
+   "added": "2026-12-02",
+   "updated": "2026-12-02"
+  },
+  {
+   "id": "imp-20261202-1",
+   "what": "Wake test: do the trigger-only agents (Radar Scout, Postmortem) wake up often enough?",
+   "why": "Faudel, Dec 2: they looked dead on the agent list (Radar Scout's last post Nov 30, Postmortem's Dec 1) while they were checking and finding nothing. Measure how often each trigger fired (state agent_clock days; the radar's blind-spot log; closed trades, the twin's and the shadow desk's) and what a wider trigger or a scheduled run would have added, graded on outcomes; decide keep / widen / add a schedule, ship it, say why | Dec 2: agent_clock only started 17:45 today (scout 46 checks/6 wakes, postmortem 46/0, radar 6/0); test on the weekend with 4+ days of counts.",
+   "source": "Faudel 2026-12-02",
+   "status": "open",
+   "family": "agent_wakes",
    "added": "2026-12-02",
    "updated": "2026-12-02"
   },
@@ -22,12 +42,22 @@
    "updated": "2026-12-02"
   },
   {
-   "id": "imp-20261202-1",
-   "what": "Wake test: do the trigger-only agents (Radar Scout, Postmortem) wake up often enough?",
-   "why": "Faudel, Dec 2: they looked dead on the agent list (Radar Scout's last post Nov 30, Postmortem's Dec 1) while they were checking and finding nothing. Measure how often each trigger fired (state agent_clock days; the radar's blind-spot log; closed trades, the twin's and the shadow desk's) and what a wider trigger or a scheduled run would have added, graded on outcomes; decide keep / widen / add a schedule, ship it, say why",
+   "id": "imp-20261202-7",
+   "what": "Event cards: past earnings days per ticker from EDGAR 8-Ks and 6-Ks",
+   "why": "Faudel Dec 2 open item: earnings cards need each ticker's past report days to split reactions",
    "source": "Faudel 2026-12-02",
    "status": "open",
-   "family": "agent_wakes",
+   "family": "event_cards",
+   "added": "2026-12-02",
+   "updated": "2026-12-02"
+  },
+  {
+   "id": "imp-20261202-8",
+   "what": "Event cards: EIA Electric Power Monthly release history",
+   "why": "Faudel Dec 2 open item: past release days for the power-names card",
+   "source": "Faudel 2026-12-02",
+   "status": "open",
+   "family": "event_cards",
    "added": "2026-12-02",
    "updated": "2026-12-02"
   },
@@ -64,7 +94,7 @@
   {
    "id": "imp-20261201-2",
    "what": "Grade the Level Analyst's skips",
-   "why": "69 skips captured since Dec 1, graded 8 sessions later; if most were wrong, test loosening the skip rule",
+   "why": "69 skips captured since Dec 1, graded 8 sessions later; if most were wrong, test loosening the skip rule | Dec 2: 77 captured (65 SKIP), 0 graded yet; the first are due this week.",
    "source": "memory/skip_grades.json",
    "status": "open",
    "family": "agent_skips",
