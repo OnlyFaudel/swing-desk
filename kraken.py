@@ -366,11 +366,19 @@ def decide_ai(st, sig, cfg, ai_live_signals):
 
 
 # ---------------------------------------------------------------------------------------------------- its gate and its page
+VM_HISTORY = os.path.join(ROOT, "memory", "galapagos", "kraken_history.json")  # the VM's own monthly rerun
+
+
 def history_verdict(now=None):
-    try:
-        h = json.load(open(HISTORY))
-    except Exception:
-        return None, "its history test hasn't run yet (research/kraken_history.py, in a cloud session)"
+    hs = []
+    for f in (HISTORY, VM_HISTORY):
+        try:
+            hs.append(json.load(open(f)))
+        except Exception:
+            pass
+    if not hs:
+        return None, "its history test hasn't run yet (research/kraken_history.py)"
+    h = max(hs, key=lambda x: x.get("made") or "")  # the newest run, wherever it ran
     made = h.get("made") or ""
     try:
         age = ((now or dt.datetime.now()).date() - dt.date.fromisoformat(made[:10])).days
