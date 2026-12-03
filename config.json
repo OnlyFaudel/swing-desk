@@ -988,7 +988,24 @@
     "ai_islands": ["news", "bottom_fisher", "macro", "options_jackpot", "momentum"],
     "blind": ["bottom_fisher", "momentum"],
     "_blind_note": "Faudel, Dec 2 6:19 PM: 'Keep a few islands from seeing the main team's opinions so they don't all start thinking like it, and keep the variety check in place.' Blind islands see the main book's facts (levels, setups, positions, conditions, cards) but not the agents' reasons, stance or theses (galapagos.main_book_view). At least 2 AI islands stay blind.",
-    "data_first": true
+    "data_first": true,
+    "build": "Faudel, Wed Dec 2 2026, 9:30 PM ET: 'Don't wait on phases to start building. Build everything now: the full Galapagos map, the phase 2 code islands, the AI islands and the Kraken. Run each piece in shadow mode from the day it's built, running and logging but not affecting anything, so bugs show up early. Give every piece an automatic start gate: phase 2 starts itself when the memory meter shows room, the AI islands when phase 2 has run cleanly, and the Kraken's first live pick when its tests pass. When a gate opens, the piece starts on its own and posts a note saying what started and why. Paper only. Real money still waits for me.' Built Dec 2-3: islands.py, islandrun.py, aiislands.py, kraken.py, memmeter.py, labbroker.py.",
+    "slice_usd": 5000,
+    "ai_share_usd": 2.0,
+    "ai_schedule": ["10:05", "11:35", "13:35", "15:20"],
+    "gates": {
+      "phase2": {"min_days_measured": 3, "min_free_mb": 150, "live_extra_mb": 60, "shadow_evenings": 2},
+      "ai": {"clean_sessions": 5, "max_recon_gap_pct": 0.5},
+      "kraken": {"shadow_sessions": 10, "history_max_age_days": 35}
+    },
+    "costs": {
+      "half_spread_pct": 0.10,
+      "half_spread_small_pct": 0.20,
+      "sec_fee_per_million": 20.60,
+      "taf_per_share": 0.000195,
+      "taf_max": 9.79,
+      "_note": "Real costs on every island fill: half the spread each way (measured spreads from spreadlab when we have them, else 0.10% for big names and 0.20% for small ones), plus the SEC's Section 31 fee on sales ($20.60 per million since Apr 4 2026, SEC Fee Rate Advisory for FY2026) and FINRA's Trading Activity Fee ($0.000195 a share, at most $9.79 a trade). FINRA filed to pause the TAF for Oct 1-Dec 31 2026; it's kept on here to stay conservative."
+    }
   },
   "data_repo": {
     "url": "git@github.com:OnlyFaudel/swing-desk-data.git",
@@ -999,13 +1016,17 @@
     "_note": "Faudel, Dec 2 2026, 7:42 PM: 'Move the price files to the private repo tonight after the evening jobs.' datarepo.py moves data/daily, candles5, candles15, intraday, labs, orbsip, options, options_summary and vault into the private repo (its own deploy key), stops tracking them in the public repo and links them from the private clone. Research sessions link a clone with: python3 datarepo.py link ../swing-desk-data"
   },
   "kraken": {
-    "status": "planned: built once the islands trade (logging from the Galapagos' phase 2, Dec 9); no live pick before the history test and two weeks of shadow",
+    "status": "built Dec 2-3 and running in shadow: it logs a take-or-pass on every island signal from the first day. Its first live pick waits for its gate (islands.check_gates -> kraken.ready): the history test passed, 10 sessions in shadow, no errors in its last 3 evenings.",
     "approved": "Faudel, Wed Dec 2 2026, 7:28 PM ET: 'Kraken plan approved with both of your proposals' (plan: https://claude.ai/artifact/2hoDkiRAEfDQBjkABBMPsm). He also said: 'From here on, choices like these are yours to make. Just tell me what you picked and why.'",
     "start_open_trades": 1,
     "start_size_mult": 0.25,
     "ai_island_min_live_signals": 30,
     "ai_island_needs_luck_bar": true,
     "rules_first": true,
+    "take_p": 0.55,
+    "ladder": [0.25, 0.5, 0.75, 1.0],
+    "ladder_bets": [8, 20, 40],
+    "label": {"max_days": 3, "rr": 1.5, "cost_pct": 0.2},
     "_note": "The Kraken is a second model (meta-labeling) that decides which island signals Patient levels takes and how big. Its picks go through Patient levels' own rules and caps; the existing rules keep first claim on cash and slots. Size follows the earned-sizing ladder (earned_sizing.mult) from its own live record."
   },
   "research_budget": {

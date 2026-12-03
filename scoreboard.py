@@ -346,6 +346,43 @@ def _thesis_lines(now, root=None, ret=None, term=None, grades=None):
     return out + [status]
 
 
+def _galapagos_lines(st, now):
+    """The Galápagos, computed by code: the gates, births this week, the islands' records (shadow until phase 2), the AI
+    islands' cost against what they made, crowding, the Kraken, and the lab's trial count and luck bar."""
+    try:
+        import islands
+        v = (st.get("galapagos") or {}).get("view") or {}
+        if not v.get("islands"):
+            return ["The lab's first evening hasn't run yet."]
+        out = []
+        g = v.get("gates") or {}
+        names = {"phase2": "Phase 2 (code islands on the lab account)", "ai": "the AI islands", "kraken": "the Kraken's first live pick"}
+        out.append("Gates: " + "; ".join(f"{names[k]}: " + (f"started {x.get('since')}" if x.get("open") else f"in shadow, waiting on: {x.get('waiting_on') or 'its first check'}")
+                                          for k, x in g.items() if k in names) + ".")
+        wk = str((now.date() - __import__("datetime").timedelta(days=7)))
+        born = [x for x in v["islands"] if (x.get("born") or "") >= wk and x.get("kind") != "founder"]
+        if born:
+            out.append(f"Born this week: {len(born)}: " + ", ".join(x["name"] for x in born[:10]) + ".")
+        live = sorted([x for x in v["islands"] if x.get("trades") and x.get("ret_pct") is not None], key=lambda x: -x["ret_pct"])
+        if live:
+            out.append("Best records after costs: " + "; ".join(f"{x['name']} {x.get('ret_pct'):+.1f}% over {x['trades']} trades"
+                                                          f"{' (fog)' if x.get('fog') else ''}" for x in live[:5] if x.get("ret_pct") is not None) + ".")
+        ai = [x for x in v["islands"] if x.get("kind") == "ai"]
+        if ai:
+            out.append("AI islands, cost against value: " + "; ".join(f"{x['name']}: {x.get('ret_pct') if x.get('ret_pct') is not None else 0:+.1f}%, "
+                                                                     f"AI cost ${x.get('cost_usd') or 0:.2f}" for x in ai) + ".")
+        if v.get("crowding"):
+            out.append("Crowding (counted once): " + "; ".join(f"{t}: {len(ids)} holders" for t, ids in v["crowding"].items()) + ".")
+        k = v.get("kraken") or {}
+        out.append(f"The Kraken: {k.get('labels') or 0} labeled signals (its model needs {k.get('min_labels', 60)}), "
+                   f"{k.get('shadow_sessions') or 0} sessions in shadow, {k.get('live_bets') or 0} live picks. History test: "
+                   f"{(k.get('history') or {}).get('why') or 'not run yet'}.")
+        out.append(f"The lab's trial count: {v.get('trials')}; today's luck bar: {v.get('bar')}.")
+        return out
+    except Exception as e:
+        return [f"Galápagos unreadable ({type(e).__name__})."]
+
+
 def _econ_lines():
     try:
         import econ
@@ -424,6 +461,7 @@ def saturday(st, cfg, now, post=None, notify=None, docs=None):
         {"title": "What moved our stocks, and what leads what", "paragraphs": _econ_lines()},
         {"title": "The world brief: did the team's common sense hold up?", "paragraphs": _world_lines()},
         {"title": "The cycle-bottom thesis: a view, graded like a trade", "paragraphs": _thesis_lines(now)},
+        {"title": "The Galápagos: the lab, its gates and the Kraken", "paragraphs": _galapagos_lines(st, now)},
         {"title": "Event cards: did the team's odds hold up?", "paragraphs": _event_lines()},
         {"title": "Your claims, checked: how often the team corrected you", "paragraphs": _claim_lines(now)},
         {"title": "Our data first: what we had to look up", "paragraphs": _web_lines(st, now)},

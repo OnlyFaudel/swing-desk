@@ -39,6 +39,8 @@ def slim(state):
                                      "posts": sum((p.get(k) or {}).get("posts", 0) for k in ("reddit", "bluesky", "youtube"))}
                                  for t, p in (so.get("pulse") or {}).items()},
                        "follow": {src: sorted(f, key=lambda a: -(f[a]["eng"] + 5 * f[a]["posts"]))[:5] for src, f in (so.get("follow") or {}).items()}}
+    gp = state.get("galapagos") or {}  # the Galápagos page: its view only (percentages and trades, no price series)
+    s["galapagos"] = gp.get("view") or {"islands": [], "gates": gp.get("gates") or {}}
     s.pop("news_radar", None)
     s.pop("news_latency", None)  # summarised in news_radar.speed
     try:  # the news radar: blind spots, learned searches and how well the team reads news (st["radar"] is the options radar)
@@ -55,10 +57,15 @@ def build(state, cfg, embed_lab=None, out=None, banner=None):
     state = slim(state)
     html = open(os.path.join(ROOT, "web", "app.html")).read()
     engine = open(os.path.join(ROOT, "web", "engine.js")).read()
+    try:
+        gp_js = open(os.path.join(ROOT, "web", "galapagos.js")).read()
+    except FileNotFoundError:
+        gp_js = ""
     html = (html.replace("__ENGINE__", engine)
             .replace("__STATE__", json.dumps(state, default=str).replace("</", "<\\/"))
             .replace("__CFG__", json.dumps(cfg))
             .replace("__LAB__", json.dumps(embed_lab, separators=(",", ":")) if embed_lab else "null")
+            .replace("__GALAPAGOS__", gp_js.replace("</", "<\\/"))
             .replace("__BANNER__", f'<div class="verdict warn" style="margin:0 0 14px">{banner}</div>' if banner else ""))
     out = out or os.path.join(ROOT, "docs", "index.html")
     try:  # every post ever kept (up to the state cap), loaded only when the owner scrolls past the newest 200

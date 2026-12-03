@@ -359,6 +359,48 @@ button.act:hover{filter:brightness(1.08)}
 .wl b{font-size:13.5px}.wl .px{font-size:13.5px;text-align:right}.wl .ch{font-size:12.5px;text-align:right}
 .kv{display:flex;justify-content:space-between;gap:10px;font-size:13.5px;padding:6px 0;border-top:1px solid var(--hair)}.kv:first-of-type{border-top:0}
 .kv span{color:var(--ink2)}
+
+/* the Galápagos (web/galapagos.js) */
+body.gp .cols,body.gp .hood{display:none!important}#gpview[hidden]{display:none}
+.bar .wm[role=button]{cursor:pointer;border-bottom:1px dashed var(--hair)}
+.bar .wm[role=button]:hover{border-bottom-color:var(--glow)}
+#gpview .status{font-size:15px}
+.gpgates{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px;margin:0 0 12px}
+.gpgate{background:var(--sheet);border:1px solid var(--hair);border-radius:var(--r2);padding:9px 11px;font-size:13px}
+.gpgate b{display:block;font-size:13.5px}.gpgate span{color:var(--ink2)}
+.gpgate.open{border-color:var(--gain)}.gpgate.open span{color:var(--gain)}
+.gpmapwrap{position:relative;max-width:560px;margin:0 auto 14px;border:1px solid var(--hair);border-radius:var(--r2);overflow:hidden;touch-action:none}
+#gpsvg{display:block;width:100%;height:auto;user-select:none}
+.gparch{fill:var(--ink2);font:600 11px Archivo,system-ui,sans-serif;letter-spacing:.06em}
+.gpland{stroke:#0A1B26;stroke-width:1.5}
+.gpi{cursor:pointer}.gpi:hover .gpland,.gpi:focus .gpland{stroke:var(--glow);stroke-width:2}
+.gpi.bench .gplab{fill:#6B7B84}
+.gpfogc{fill:#C9D6DE;opacity:.42;pointer-events:none}
+.gplab{fill:var(--ink);font:500 9.5px Archivo,system-ui,sans-serif;text-anchor:middle;pointer-events:none}
+.gpborn{fill:var(--amber);font:700 8.5px Archivo,system-ui,sans-serif;text-anchor:middle;letter-spacing:.04em}
+.gpring{fill:none;stroke:var(--loss);stroke-width:1.6}
+.gpflag{fill:var(--glow);stroke:var(--glow);stroke-width:1.2}
+.gpshadow{fill:none;stroke:var(--ink2);stroke-width:1;stroke-dasharray:1.5 1.5}
+.gpboat{fill:none;stroke:var(--ink2);stroke-width:1;stroke-dasharray:3 3;opacity:.7}
+.gparm{fill:none;stroke:#8E7CFF;stroke-width:1;opacity:.22}.gparm.took{opacity:.9;stroke-width:2.2}
+.gpk{cursor:pointer}.gphead{fill:#3E2F7A;stroke:#8E7CFF;stroke-width:1.4}.gpeye{fill:var(--glow)}
+.gptent{fill:none;stroke:#6A57C9;stroke-width:3;stroke-linecap:round}
+.gpwater{fill:#0B2534;opacity:.72}
+.gpzoom{position:absolute;right:8px;top:8px;display:flex;flex-direction:column;gap:4px}
+.gpzoom button{width:30px;height:30px;font:600 17px Archivo,system-ui;background:var(--sheet);color:var(--ink);border:1px solid var(--hair);border-radius:var(--r1);cursor:pointer}
+#gptip{position:absolute;background:var(--sheet2);border:1px solid var(--hair);border-radius:var(--r1);padding:6px 8px;font-size:12.5px;pointer-events:none;max-width:240px}
+.gplist th{cursor:pointer}.gplist .nw{white-space:nowrap}@media (max-width:600px){.gplist .gpmode{display:none}}.gplist tr[data-id]{cursor:pointer}.gplist tr[data-id]:hover{background:var(--sheet2)}
+.gpsheet{position:fixed;left:0;right:0;bottom:0;max-height:78vh;overflow:auto;background:var(--sheet);border-top:1px solid var(--hair);border-radius:14px 14px 0 0;padding:18px 18px 28px;z-index:30;box-shadow:0 -10px 40px rgba(0,0,0,.45)}
+@media (min-width:980px){.gpsheet{left:auto;right:24px;bottom:24px;width:440px;border:1px solid var(--hair);border-radius:var(--r2);max-height:80vh}}
+.gpsheet h3{font-family:"Newsreader",Georgia,serif;font-weight:500;font-size:21px;margin:0 30px 4px 0}
+.gpsheet h4{font-size:13.5px;margin:14px 0 6px}
+.gpclose{position:absolute;right:12px;top:10px;width:30px;height:30px;font-size:20px;background:none;border:1px solid var(--hair);border-radius:99px;color:var(--ink);cursor:pointer}
+.gpkv{display:grid;grid-template-columns:1fr 1fr;gap:8px 14px;margin:10px 0}
+.gpkv div{display:flex;flex-direction:column;border-top:1px solid var(--hair);padding-top:6px}.gpkv span{color:var(--ink2);font-size:12px}.gpkv b{font-size:16px}
+.gptr{list-style:none;padding:0;margin:0;font-size:13px}.gptr li{padding:6px 0;border-top:1px solid var(--hair)}
+.gptree{display:grid;gap:8px;font-size:13px}.gptree div{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.gptree button{font:inherit;font-size:12.5px;background:var(--sheet2);color:var(--ink);border:1px solid var(--hair);border-radius:99px;padding:3px 9px;cursor:pointer}
+@media (prefers-reduced-motion:no-preference){.gpsheet:not([hidden]){animation:gpup .18s ease-out}@keyframes gpup{from{transform:translateY(24px);opacity:0}to{transform:none;opacity:1}}}
 </style></head>
 <body><div class="wrap">
 __BANNER__
@@ -1210,4 +1252,5 @@ $("setForm").innerHTML=FIELDS.map(([p,l,mn,mx,st])=>`<label>${l}<input type="num
 function newCfg(){const c=JSON.parse(JSON.stringify(C));document.querySelectorAll("#setForm input").forEach(i=>{const p=i.dataset.p;setp(c,p,i.type==="number"?+i.value:i.value.split(",").map(s=>s.trim().toUpperCase()).filter(Boolean))});const j=JSON.stringify(c,null,2);$("cfgOut").value=j;$("cfgOut").style.display="block";return j}
 $("dlCfg").onclick=()=>{const j=newCfg();try{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([j],{type:"application/json"}));a.download="config.json";a.click();$("cfgMsg").textContent="Downloaded. If nothing saved, use Copy settings and paste into config.json on GitHub."}catch(e){$("cfgMsg").textContent="Downloads are blocked here. Use Copy settings."}};
 $("cpCfg").onclick=async()=>{const j=newCfg();try{await navigator.clipboard.writeText(j);$("cfgMsg").textContent="Copied. Paste it over config.json in your GitHub repo."}catch(e){$("cfgOut").select();$("cfgMsg").textContent="Select the text below and copy it."}};
-</script></body></html>
+</script>
+<script>__GALAPAGOS__</script></body></html>
