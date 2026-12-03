@@ -30,6 +30,18 @@ for f in "$REPO"/tests/*.py "$REPO"/tests/SUITE; do  # tests not committed yet s
   [ -f "$WORK/tests/$(basename "$f")" ] || cp "$f" "$WORK/tests/"
 done
 cp "$WORK"/tests/*.py "$WORK"/
+# Price files aren't in this repo since Dec 2 2026 (they live in the private data repo; datarepo.py link puts them under
+# data/). The tests that replay real candles (t6, t8) read data/candles5 from June 2026 on: copy those months into the
+# clean copy, never a link, so no test can write into the real files.
+if [ -d "$REPO/data/candles5" ]; then
+  mkdir -p "$WORK/data/candles5"
+  for f in "$REPO"/data/candles5/*.csv.gz; do
+    [ -f "$f" ] || continue
+    b=$(basename "$f"); [[ "$b" < "2026-06" ]] || cp "$f" "$WORK/data/candles5/"
+  done
+else
+  echo "note: price files not linked (no data/candles5), so t6 and t8 can't run. Attach OnlyFaudel/swing-desk-data, clone it next to this repo, then: python3 datarepo.py link ../swing-desk-data (see CLAUDE.md)"
+fi
 [ -f "$WORK/state.json" ] && cp "$WORK/state.json" "$WORK/.state_fixture.json"
 mkdir -p "$WORK/.home"
 cd "$WORK"
