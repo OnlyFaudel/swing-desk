@@ -70,7 +70,7 @@ def _half_done(root):
 def check(st, root=ROOT, now=None, alert=None, push=True):
     """'ok' (nothing unusual), 'offline', 'resynced', 'resynced-code' (new code came with it: restart) or 'blocked'."""
     now = now or dt.datetime.now()
-    sy = st.setdefault("sync", {})
+    sy = st.setdefault("git_sync", {})
     protect(root)
     # --refmap= : don't also try to move origin/main (forward-only, so after a rewrite that update fails the whole fetch)
     rc, _, err = _git(root, "fetch", "-q", "--refmap=", "origin", "+refs/heads/main:refs/remotes/origin-check/main", timeout=180)
@@ -101,7 +101,7 @@ def check(st, root=ROOT, now=None, alert=None, push=True):
 def resync(st, root, new, marker, now=None, push=True):
     """Move onto the rewritten history without losing the VM's files (see the module notes)."""
     now = now or dt.datetime.now()
-    sy = st.setdefault("sync", {})
+    sy = st.setdefault("git_sync", {})
     _half_done(root)
     _, before, _ = _git(root, "rev-parse", "HEAD")
     _, changed, _ = _git(root, "diff", "--name-only", before, new)
