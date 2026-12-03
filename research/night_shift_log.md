@@ -540,3 +540,29 @@ One entry per run: time, what was picked up (and from which log), what was found
   announcement (plus the membership check above); Dec 10 ERCOT reports; round135 on real prices + macro_release_dates.json; EIA-key
   re-test; LEU Dec 7 investor day; year_end_wide decision before Dec 18 (needs prices); PJM auction Dec 9-15; gate fails open;
   queue-wipe fix (Engineer); DGS3MO missing; Sprott daily NAV request; Salem 1 vs ~Dec 22.
+
+## 2026-12-03 ~10:10 UTC (run 5 of the night, the "gate is closed" premise the agents keep repeating)
+- price files: not linked, this scheduled run's GitHub access covers only OnlyFaudel/swing-desk (403 on OnlyFaudel/swing-desk-data;
+  a run cannot add repos). No price test, no simulator. Faudel: recreate the Night Shift task in a chat with BOTH repos attached.
+- Owner questions: none open (research_queue empty; owner_posts' newest is still the Dec 2 GDP question, answered in round 135).
+  Radar: no new spots. Pattern Lab: nothing new since Dec 2. Dated items for today (PUC vote, signing) not due before the open.
+- Picked: the Questioner's most repeated item (4x Dec 2, 14 messages since Nov 30; Risk agreed and advised cancelling the CEG
+  237.77 and BWXT 116.58 buys): "the resting buys are live while the basket sits below its 10-day average". Fact 140 had already
+  answered the code half; the premise itself was never checked.
+- Found (research/round137_gate_premise.py + .json, from the bot's own state.json records): the premise is FALSE. The basket was last
+  below its average on the Nov 27 half-day close (-1.69%); from the Nov 30 9:30 bar it has been above on all 21 hourly bars
+  (+1.2% to +7.9%; Dec 2 close +7.42%, pulse_up true). Since Nov 30 10:30: 38 chat messages and 85 Level Analyst SKIPs said the
+  gate was closed. The SKIPs are wrong by construction: run.py logs PAUSED without asking the Level Analyst when the gate is
+  closed, so the analyst only runs while it's open. Cost so far ~0: at the bot's hourly closes no skipped entry traded through
+  except possibly DNN $2.00 on Nov 30 (hourly low $1.97 = its stop). Cause: agents get LIVE_ORDERS_RIGHT_NOW and 6 lessons (5 call
+  Thanksgiving/panic buys "gate failures", contradicting facts 85/115/139) but no current gate reading (only the huddle has it).
+- Verdict: ops desk fact 168 (expires 2026-12-31): gate OPEN since Nov 30; read it from sync, and it applies to Patient Levels
+  only. 0 trading variants, nothing to trials_inbox. Also fixed the stale TCEQ wording on the Dec 17 influence-map entry (run 3 fixed
+  facts 46/66 but not the map).
+- ENGINEER (code, not done here): add BASKET_GATE_NOW (sync basket_vs_avg_pct, pulse_up, time; "Patient Levels only") next to
+  LIVE_ORDERS_RIGHT_NOW in agents.py; retire the Dec 1-2 "skipped the basket gate" lessons; reject a Level Analyst SKIP that
+  blames a closed gate; feed the Questioner the desk facts that answer its questions.
+- Still open: Dec 3 PUC result + signing-day move (record after the close); Dec 4 Russell final update / S&P quarterly announcement
+  and the UUUU/LEU/SMR membership check; Dec 10 ERCOT reports; round135 on real prices + macro_release_dates.json; EIA-key re-test;
+  LEU Dec 7 investor day; year_end_wide decision before Dec 18 (needs prices); PJM auction Dec 9-15 (results ~Dec 22, ESAI only);
+  gate fails open; queue-wipe fix (Engineer); DGS3MO missing; Sprott daily NAV request; Salem 1 vs ~Dec 22.
