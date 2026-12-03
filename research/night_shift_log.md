@@ -443,3 +443,27 @@ One entry per run: time, what was picked up (and from which log), what was found
   LEU Dec 7 investor day; ns-20261202-1 lab result; year_end_wide decision before Dec 18; PJM rule ~Dec 23; re-score Nov 25-30 calls
   after Dec 7; DGS3MO missing; gate fails open (Engineer); EIA key and second Salem 1 linking Questioner items; the Black Friday exit
   (Yahoo "15 of 22 years") has no official check yet (next use Nov 2027, low priority).
+
+## 2026-12-03 ~06:10 UTC (run 1 of the night, the Research Lab wipes the research queue)
+- price files: not linked, this scheduled run's GitHub access covers only OnlyFaudel/swing-desk (403 on OnlyFaudel/swing-desk-data,
+  no add-repo tool in a scheduled run). No price test, no simulator this run. Faudel: recreate the Night Shift task in a chat with
+  BOTH repos attached (same blocker the Creator and Explorer logged tonight).
+- Owner questions: none open, but see below: "research_queue empty" is not proof. Pattern Lab: ns-20261202-1 and the Dec 2 entries
+  are in the ledger, independent checks need prices. Radar: all 5 blind spots have causes. Dated items (Dec 3 PUC vote, signing,
+  Dec 4 Russell) not due before the open.
+- Picked: why the queue went from 15-17 items (my Dec 2 runs, Creator 20:50 UTC) to 0 by Dec 3 01:00 UTC. Cause: research_lab.py
+  session() ends with st["research_queue"] = [] whenever it tested an idea. state.json history: 17 -> 0 between 16:06 and 16:13 ET
+  Dec 2 (e1379f0 -> e9d48cb, the minute of the notebook entry); same full wipe Nov 23, Nov 24 (11), Nov 27 (4).
+- Did: research/round134_queue_wipe.py (+ .json): the real session() on a scratch copy with the real 9,919 practice trades and a
+  stubbed AI desk; queue [owner, radar, questioner] -> [] after one tested idea; all three shown to the Research Lead as
+  "owner_questions". No owner question lost yet (tag added Nov 29, none queued since; scanned all 960 state.json commits).
+- Lost Dec 2, never linked to an answer: 9 basket-gate items (covered in substance by facts 85/86/114/115/139/140), EIA-key re-test
+  (NOT done anywhere), broker-side fill history of the Thanksgiving/panic exits (partly fact 139), 2 "record gate state on every
+  call/buy" Engineer items, half-size practice replay (partly facts 12/24), PJM auction event study (facts 15/112).
+- Verdict: ops desk fact added (expires 2027-02-28). 0 trading variants tested, nothing to trials_inbox.
+- ENGINEER (code, not done here): in research_lab.session keep items with "from" in (owner, radar, team) until announce_answers()
+  removes them, age the rest out after ~14 days, pass owner items first, rename the payload key to queued_questions, and add a test
+  that an owner item survives a session. Until fixed, check the feed for "queued a test with the research team" after ~16:10 ET.
+- Still open: EIA-key re-test (lost from the queue); Dec 3 PUC Comanche Peak vote (VST) and signing-day move; Dec 4 Russell final
+  lists; LEU Dec 7 investor day; year_end_wide decision before Dec 18 (needs prices); PJM rule ~Dec 23; re-score Nov 25-30 calls
+  after Dec 7; DGS3MO missing; gate fails open; Sprott daily NAV data request; Salem 1 restart vs ~Dec 22.
