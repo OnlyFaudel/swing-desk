@@ -1,0 +1,61 @@
+{
+ "about": "The cycle-bottom thesis in a form the code can check (the write-up: research/thesis/cycle_bottom_thesis.md). The Saturday report (scoreboard._thesis_lines) checks the milestone and the price trigger on official prices, the term-price trigger on Cameco's month-end series (memory/intel/uranium_price.json), and reads the dated tests' grades from research/world/grades.json (the Sunday World Brief grades them after their deadlines). Never edit 'made', 'claim', 'milestone' or 'kill' after the fact: a thesis is graded on what it said.",
+ "id": "cycle-bottom-2026-12",
+ "made": "2026-12-02",
+ "doc": "research/thesis/cycle_bottom_thesis.md",
+ "claim": "Uranium shares are in an equity correction inside a commodity upswing, not at the start of a 2011-2016-style bust: CCJ closes at or above 75% of its Jan 28, 2026 high on some day by June 30, 2027.",
+ "odds": 0.5,
+ "deadline": "2027-06-30",
+ "milestone": {
+  "ticker": "CCJ",
+  "high_date": "2026-01-28",
+  "at_least": 0.75,
+  "what": "a CCJ close at or above 75% of its Jan 28, 2026 close"
+ },
+ "kill": [
+  {
+   "kind": "below_share_of_high",
+   "ticker": "CCJ",
+   "high_date": "2026-01-28",
+   "share": 0.368,
+   "what": "CCJ closes below 36.8% of its Jan 28 high (15% under the Nov 20 low)"
+  },
+  {
+   "kind": "term_below",
+   "usd_lb": 85,
+   "what": "Cameco's month-end uranium term price below $85/lb"
+  },
+  {
+   "kind": "test_wrong",
+   "test": "thesis-2026-12-02-01",
+   "what": "Kazatomprom guides 2027 above 30,000 tU (100% basis)"
+  }
+ ],
+ "tests": [
+  {
+   "id": "thesis-2026-12-02-01",
+   "name": "Kazatomprom's 2027 guidance at or below 30,000 tU"
+  },
+  {
+   "id": "thesis-2026-12-02-02",
+   "name": "2026 term contracting at least 90 Mlb"
+  },
+  {
+   "id": "thesis-2026-12-02-03",
+   "name": "SPUT back at or above its NAV"
+  },
+  {
+   "id": "thesis-2026-12-02-04",
+   "name": "no definitive US AP1000 order"
+  }
+ ],
+ "history_check": {
+  "similar": 13,
+  "paid": 8,
+  "episodes": 24,
+  "episodes_paid": 15,
+  "source": "research/thesis/history_check.json"
+ },
+ "bet": "none: a view at about even odds on dates everyone knows (see the write-up)",
+ "core": "0% until the 2011-2020 core test runs on the VM's Tiingo prices"
+}
