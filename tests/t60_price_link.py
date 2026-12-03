@@ -1,5 +1,5 @@
 # t60: a copy of the repo without the private price files says so (once, loudly) instead of quietly returning empty
-# tables, and says nothing when the files are there.
+# tables, says nothing when the files are there, and the Jackpot desk saves its option quotes in a private folder.
 import io, os, sys, tempfile
 sys.path.insert(0, os.getcwd())
 os.environ["DESK_MOCK"] = "1"
@@ -27,4 +27,11 @@ os.makedirs(od.OUT)
 od._NOTED.clear()
 tables, said = calls(2)
 assert said == "", f"files linked, so nothing to say: {said!r}"
+
+# 3) the Jackpot desk's saved option quotes are Alpaca data too: they go in a private folder, which no public save carries
+import jackpot, datarepo
+rel = os.path.relpath(jackpot.QUOTES, os.path.dirname(os.path.abspath(jackpot.__file__)))
+assert any(rel == d or rel.startswith(d + os.sep) for d in datarepo.DIRS), f"quotes saved outside the private folders: {rel}"
+ignored = [l.strip() for l in open(".gitignore") if l.strip().startswith("/data/")]
+assert any(rel == l[1:] or rel.startswith(l[1:] + "/") for l in ignored), f".gitignore doesn't cover {rel}"
 print("ALL OK")
