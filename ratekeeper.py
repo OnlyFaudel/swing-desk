@@ -23,6 +23,25 @@ PATH = os.path.join(ROOT, ".ratekeeper.json")  # VM-local (gitignored): cooldown
 PUSHBACK = {403, 429, 502, 503, 504}
 GONE = {404, 410}
 MAX_COOL = 3600
+# Published free limits, paced BEFORE asking (Faudel, Dec 2 2026: "Pace CourtListener to its free limits (5 requests a
+# minute, 50 an hour, 125 a day), back off automatically when it says slow down, and only alert me if we keep hitting the
+# daily limit. Do the same for every other service that limits how often we can ask."). A request over a minute, hour or
+# day budget isn't sent: the caller gets Cooling and skips it, as when a site pushes back. "gap" = seconds between two
+# requests (waited, not refused). Days count in UTC, as the services reset theirs. Kept under each published number.
+LIMITS = {
+    "www.courtlistener.com": {"minute": 5, "hour": 50, "day": 125, "src": "CourtListener's free limits (Faudel, Dec 2)"},
+    "api.tiingo.com": {"hour": 50, "day": 1000, "src": "Tiingo free plan: 50 an hour, 1,000 a day"},
+    "api.gdeltproject.org": {"gap": 5.5, "src": "GDELT DOC API: one request every 5 seconds"},
+    "api.eia.gov": {"gap": 0.25, "hour": 8000, "src": "EIA: under about 9,000 an hour, bursts under 5 a second"},
+    "api.ercot.com": {"minute": 28, "src": "ERCOT Public Data API: 30 requests a minute"},
+    "data.sec.gov": {"gap": 0.12, "src": "SEC: at most 10 requests a second"},
+    "efts.sec.gov": {"gap": 0.12, "src": "SEC: at most 10 requests a second"},
+    "www.sec.gov": {"gap": 0.12, "src": "SEC: at most 10 requests a second"},
+    "data.alpaca.markets": {"minute": 180, "src": "Alpaca free market data: 200 a minute"},
+    "paper-api.alpaca.markets": {"minute": 180, "src": "Alpaca trading API: 200 a minute per account"},
+    "www.googleapis.com": {"day": 90, "src": "YouTube Data API: 10,000 units a day (a search costs 100)"},
+}
+DAILY_ALERT = (3, 5)  # the daily budget ran out on 3 of the last 5 days: tell Faudel (once a week)
 _L = threading.Lock()
 _SEM = {}  # at most 3 requests at a time to any one site (the news feeds are read 8 at a time)
 S = {}
@@ -91,8 +110,9 @@ def _count(h, now, bad):
             del h["hours"][k]
 
 
-def report(url, status=None, error=None):
-    """status: HTTP code (200 = fine). error: text when there was no answer at all."""
+def report(url, status=None, error=None, retry_after=None):
+    """status: HTTP code (200 = fine). error: text when there was no answer at all. retry_after: the site's own wait
+    (seconds), honoured when it asks for longer than our back-off."""
     now = time.time()
     with _L:
         h = _h(url)
@@ -115,6 +135,12 @@ def report(url, status=None, error=None):
         elif status in PUSHBACK or error is not None or (status and int(status) >= 500):
             h["fails"] = h.get("fails", 0) + 1
             h["until"] = now + min(MAX_COOL, 120 * 2 ** (h["fails"] - 1))
+            try:
+                ra = float(retry_after) if retry_after not in (None, "") else 0
+            except (TypeError, ValueError):
+                ra = 0
+            if ra:
+                h["until"] = max(h["until"], now + min(ra, 6 * 3600))
         _save()
 
 
@@ -181,18 +207,85 @@ def _get(url, headers, data, timeout):
     return raw
 
 
+def _utc_day(t):
+    return time.strftime("%Y-%m-%d", time.gmtime(t))
+
+
+def room(url, now=None):
+    """None when a request may go now under the site's published limits, else why not ('5 a minute', 'daily limit')."""
+    lim = LIMITS.get(host(url))
+    if not lim:
+        return None
+    now = now or time.time()
+    with _L:
+        h = _h(url)
+        ts = [t for t in h.get("q", []) if now - t < 3600]
+        if lim.get("day") and (h.get("qd") or {}).get(_utc_day(now), 0) >= lim["day"]:
+            return f"daily limit ({lim['day']} a day)"
+        if lim.get("hour") and len(ts) >= lim["hour"]:
+            return f"{lim['hour']} an hour"
+        if lim.get("minute") and sum(1 for t in ts if now - t < 60) >= lim["minute"]:
+            return f"{lim['minute']} a minute"
+    return None
+
+
+def _pace(url):
+    """Count this request against the site's published limits, or refuse it (Cooling). Waits out a 'gap' limit."""
+    lim = LIMITS.get(host(url))
+    if not lim:
+        return
+    now = time.time()
+    why = room(url, now)
+    with _L:
+        h = _h(url)
+        day = _utc_day(now)
+        if why:
+            if why.startswith("daily"):
+                full = h.setdefault("full_days", [])
+                if day not in full:
+                    full.append(day)
+                    del full[:-10]
+                    _save()
+            raise Cooling(f"{host(url)}: {why}")
+        ts = [t for t in h.get("q", []) if now - t < 3600]
+        wait = max(0.0, ts[-1] + lim["gap"] - now) if lim.get("gap") and ts else 0.0
+        ts.append(now + wait)
+        h["q"] = ts[-max(lim.get("hour") or 0, lim.get("minute") or 0, 60):]
+        qd = h.setdefault("qd", {})
+        qd[day] = qd.get(day, 0) + 1
+        for k in sorted(qd)[:-3]:
+            del qd[k]
+    if wait:
+        time.sleep(min(wait, 20))
+
+
+def daily_limit_problems(now=None):
+    """Sites whose daily budget ran out on DAILY_ALERT[0] of the last DAILY_ALERT[1] days (UTC): worth telling Faudel."""
+    now = now or time.time()
+    days = {_utc_day(now - 86400 * i) for i in range(DAILY_ALERT[1])}
+    out = {}
+    with _L:
+        _load()
+        for k, h in S.items():
+            n = len(days & set(h.get("full_days") or []))
+            if n >= DAILY_ALERT[0] and (LIMITS.get(k) or {}).get("day"):
+                out[k] = {"days": n, "of": DAILY_ALERT[1], "limit": LIMITS[k]["day"], "src": LIMITS[k].get("src", "")}
+    return out
+
+
 def fetch(url, headers=None, data=None, timeout=15):
     """A web request with the site's cooldown, a real timeout and a reused connection. Raises Cooling while the site (or
     this page) waits; HTTP errors come back as urllib.error.HTTPError, network trouble as URLError/timeout."""
     if not ok(url):
         raise Cooling(host(url))
+    _pace(url)
     with _L:
         sem = _SEM.setdefault(host(url), threading.BoundedSemaphore(3))
     try:
         with sem:
             raw = _get(url, headers, data, timeout)
     except urllib.error.HTTPError as e:
-        report(url, e.code)
+        report(url, e.code, retry_after=(e.headers or {}).get("Retry-After") if hasattr(e, "headers") else None)
         raise
     except (urllib.error.URLError, socket.timeout, TimeoutError, ConnectionError, OSError) as e:
         report(url, error=type(e).__name__)
@@ -231,7 +324,10 @@ def view():
             n, bad = sum(v[0] for v in hrs), sum(v[1] for v in hrs)
             gone = [_key(u) for u, t in (h.get("gone") or {}).items() if t > now]
             cooling = h.get("until", 0) > now
-            out[k] = {"calls_24h": n, "failed_24h": bad,
+            lim = LIMITS.get(k)
+            paced = ({"today": (h.get("qd") or {}).get(_utc_day(now), 0), "day": lim.get("day"), "hour": lim.get("hour"),
+                      "minute": lim.get("minute"), "limit": lim.get("src", "")} if lim else None)
+            out[k] = {"calls_24h": n, "failed_24h": bad, **({"paced": paced} if paced else {}),
                       "status": "cooling" if cooling else ("some pages gone" if gone else ("ok" if n else "idle")),
                       "cool_min_left": round((h["until"] - now) / 60) if cooling else 0,
                       "last_error": h.get("err", "") if bad else "", "gone": gone[:5], "last_ok": h.get("last_ok", 0)}
