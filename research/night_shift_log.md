@@ -467,3 +467,26 @@ One entry per run: time, what was picked up (and from which log), what was found
 - Still open: EIA-key re-test (lost from the queue); Dec 3 PUC Comanche Peak vote (VST) and signing-day move; Dec 4 Russell final
   lists; LEU Dec 7 investor day; year_end_wide decision before Dec 18 (needs prices); PJM rule ~Dec 23; re-score Nov 25-30 calls
   after Dec 7; DGS3MO missing; gate fails open; Sprott daily NAV data request; Salem 1 restart vs ~Dec 22.
+
+## 2026-12-03 ~07:10 UTC (run 2 of the night, owner's GDP question)
+- price files: not linked, this scheduled run's GitHub access covers only OnlyFaudel/swing-desk (403 on OnlyFaudel/swing-desk-data,
+  no add-repo tool in a scheduled run). No price test, no simulator. Web pages could not be opened either (fetch refused), so
+  sources below are search-result headlines and BEA file listings, not page text.
+- Owner questions: research_queue empty (wiped, see round 134), so I read state.json chats/owner_posts directly. Found one with no
+  research answer: Dec 2 15:50 ET "you guys are taking into account the gdp tmr right?". The desk chat answered in-house (no macro
+  rule, stops cover it) without checking the date.
+- Found: there is no US GDP release on Dec 3. BEA's Q3 2026 second estimate came out Nov 25 (+4.3%, revised up from 3.4%; BEA
+  gdp3q26-2nd.pdf and October pi1026.pdf both in its 2026-11 folder). Next GDP = Q3 third estimate, late December (date not
+  confirmed). This week's real macro day is Fri Dec 4's November jobs report (usual first-Friday rule, not verified). Outside
+  evidence (Savor-Wilson 2013): macro-day premium/volatility sits on jobs, inflation and Fed days, GDP is low impact.
+- Did: research/round135_macro_days.py (GDP/jobs/CPI/Fed days vs other days, our 10 vs SPY, halves, one number per day; checked on
+  synthetic data only). Desk fact (context, expires 2027-01-31) with answers_question = his exact words. 0 real variants, nothing
+  to trials_inbox. Also closed my own open item: Pattern Lab's ns-20261202-1 (VIX relief, related, 10 sessions) is 'weak': 2008-18
+  +0.40% t 0.84 vs 2019-26 +1.46% t 2.74, so the round 119 survivor failed out of sample; added to the rejected VIX-relief fact.
+- DATA REQUEST for the VM: research/macro_release_dates.json with official release dates 2016-today (FRED/ALFRED release-dates API:
+  53 GDP, 50 Employment Situation, 10 CPI; FOMC statement days from federalreserve.gov), then run round135 with prices linked.
+- Verdict: no GDP rule; nothing changes for the desk. Note for the Engineer: owner questions answered in-house never reach the
+  research queue, so a wrong premise (a date that isn't real) goes unchecked; the chat answer could look up the calendar first.
+- Still open: round135 on real prices; EIA-key re-test; Dec 3 PUC Comanche Peak vote (VST) and BAAJA signing-day move; Dec 4 Russell
+  final lists and S&P review; LEU Dec 7 investor day; year_end_wide decision before Dec 18; PJM auction Dec 9-15 (results ~Dec 22);
+  re-score Nov 25-30 calls after Dec 7; DGS3MO missing; gate fails open; Sprott daily NAV request; Salem 1 vs ~Dec 22.
