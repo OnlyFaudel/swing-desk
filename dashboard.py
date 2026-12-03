@@ -1,4 +1,4 @@
-"""Builds the Control Center (docs/index.html), and the Lab's hourly prices in the private data folder."""
+"""Builds the Control Center (docs/index.html) and the Lab's data file (docs/lab.json)."""
 import json, os
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
@@ -39,8 +39,6 @@ def slim(state):
                                      "posts": sum((p.get(k) or {}).get("posts", 0) for k in ("reddit", "bluesky", "youtube"))}
                                  for t, p in (so.get("pulse") or {}).items()},
                        "follow": {src: sorted(f, key=lambda a: -(f[a]["eng"] + 5 * f[a]["posts"]))[:5] for src, f in (so.get("follow") or {}).items()}}
-    gp = state.get("galapagos") or {}  # the Galápagos page: its view only (percentages and trades, no price series)
-    s["galapagos"] = gp.get("view") or {"islands": [], "gates": gp.get("gates") or {}}
     s.pop("news_radar", None)
     s.pop("news_latency", None)  # summarised in news_radar.speed
     try:  # the news radar: blind spots, learned searches and how well the team reads news (st["radar"] is the options radar)
@@ -57,15 +55,10 @@ def build(state, cfg, embed_lab=None, out=None, banner=None):
     state = slim(state)
     html = open(os.path.join(ROOT, "web", "app.html")).read()
     engine = open(os.path.join(ROOT, "web", "engine.js")).read()
-    try:
-        gp_js = open(os.path.join(ROOT, "web", "galapagos.js")).read()
-    except FileNotFoundError:
-        gp_js = ""
     html = (html.replace("__ENGINE__", engine)
             .replace("__STATE__", json.dumps(state, default=str).replace("</", "<\\/"))
             .replace("__CFG__", json.dumps(cfg))
             .replace("__LAB__", json.dumps(embed_lab, separators=(",", ":")) if embed_lab else "null")
-            .replace("__GALAPAGOS__", gp_js.replace("</", "<\\/"))
             .replace("__BANNER__", f'<div class="verdict warn" style="margin:0 0 14px">{banner}</div>' if banner else ""))
     out = out or os.path.join(ROOT, "docs", "index.html")
     try:  # every post ever kept (up to the state cap), loaded only when the owner scrolls past the newest 200
@@ -78,16 +71,14 @@ def build(state, cfg, embed_lab=None, out=None, banner=None):
 
 
 def write_lab(hourly, path=None):
-    """Compact hourly OHLC for the in-browser Lab (written by the Monday ranking run). Raw prices never go on the public
-    page (Dec 2: the data's terms don't allow sharing it), so the file lives in the private data folder data/intraday/
-    (a link into swing-desk-data on the VM, ignored by the public repo)."""
+    """Compact hourly OHLC for the in-browser Lab (written by the Monday ranking run)."""
     d = {}
     for t, h in hourly.items():
         if h is None or len(h) < 400:
             continue
         r = lambda s: [round(float(v), 2) for v in s]
         d[t] = {"t": [int(x.timestamp()) for x in h.index], "o": r(h.Open), "h": r(h.High), "l": r(h.Low), "c": r(h.Close)}
-    path = path or os.path.join(ROOT, "data", "intraday", "lab_hourly.json")
+    path = path or os.path.join(ROOT, "docs", "lab.json")
     os.makedirs(os.path.dirname(path), exist_ok=True)
     json.dump(d, open(path, "w"), separators=(",", ":"))
     return d
