@@ -515,3 +515,28 @@ One entry per run: time, what was picked up (and from which log), what was found
   announcement; Dec 10 ERCOT reports; round135 on real prices + the macro_release_dates.json data request; EIA-key re-test; LEU
   Dec 7 investor day; year_end_wide decision before Dec 18 (needs prices); PJM auction Dec 9-15; gate fails open; queue-wipe fix
   (Engineer); DGS3MO missing; Sprott daily NAV request; Salem 1 vs ~Dec 22.
+
+## 2026-12-03 ~09:10 UTC (run 4 of the night, Russell membership of UUUU/LEU before the Dec 11 recon)
+- price files: not linked, this scheduled run's GitHub access covers only OnlyFaudel/swing-desk (clone of OnlyFaudel/swing-desk-data
+  asks for credentials; no add-repo tool in a scheduled run). No price test, no simulator.
+- Owner questions: none open (research_queue empty; owner_posts' newest is the Dec 2 GDP question, answered in round 135). Radar: no
+  new spots. Pattern Lab: nothing new needing a price-free check. Dated items for today (PUC vote, signing) are not due before the open.
+- Picked: fact 71's open item (Explorer run 11 and my run 3 lists): "UUUU/LEU/SMR moving Russell 1000 -> 2000 on Dec 11 is
+  unconfirmed", which the fact links to possible net index buying at the Dec 11 close.
+- Found: the starting point is wrong or at least unproven. Secondary reports say UUUU and LEU both changed Russell membership in the
+  June 2026 recon: Energy Fuels "removed from multiple Russell indices" (Russell 3000E, Russell 2000 Value, Microcap; Simply Wall St
+  Jul 10) under a Kalkine "Russell 1000 changes" headline (Jul 9); Centrus "index exit" headlines Jul 1 / Jul 8 (Sahm Capital, text
+  not read). Either they moved up into the Russell 1000 in June (Dec 11 drop back possible) or UUUU left the Russell US indexes
+  entirely (no Dec 11 flow). Confirmed: LEU joined the S&P SmallCap 600 in July 2026 (S&P DJI release Jul 2), so it is in the Dec 18
+  S&P rebalance. The named Nov 13 Russell 1000 -> 2000 movers (Almonty, Fervo, Euronet, MSG Rangers, Olin) include none of ours.
+  FTSE Russell (Nov 25): Anthropic joins after the Dec 11 close via IPO fast entry.
+- Access: a first fetch batch (4 pages) worked; a second batch for the FTSE Russell PDFs (June 12/18 and Nov 20 deletions, Nov 20
+  additions, recon summary) was refused, so per the rules I stopped fetching and used search titles.
+- Verdict: fact 71 answer/verdict/source updated: do not count on Dec 11 index buying in UUUU/LEU/SMR; wait for the Dec 4 lists.
+  0 variants tested, nothing to trials_inbox.
+- DATA REQUEST for the VM (or Explorer's Dec 4 run): read FTSE Russell ru3000-deletions-20260612/20260618.pdf, ru1000 membership
+  (or iShares IWB/IWM holdings files) for UUUU, LEU, SMR, OKLO, UEC; then the Dec 4 update and the named Russell 1000 -> 2000 list.
+- Still open: Dec 3 PUC result + signing-day move (record after the close); Dec 4 Russell final update and S&P quarterly
+  announcement (plus the membership check above); Dec 10 ERCOT reports; round135 on real prices + macro_release_dates.json; EIA-key
+  re-test; LEU Dec 7 investor day; year_end_wide decision before Dec 18 (needs prices); PJM auction Dec 9-15; gate fails open;
+  queue-wipe fix (Engineer); DGS3MO missing; Sprott daily NAV request; Salem 1 vs ~Dec 22.
