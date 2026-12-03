@@ -159,3 +159,117 @@ def variety(islands, main_trades=()):
     return {"copies": pairs, "copies_main_book": copies_main, "independent_bets": independent,
             "note": "Islands that trade the same stocks on the same days count as one bet; islands that mostly repeat the "
                     "main book add nothing new to it."}
+
+
+# ------------------------------------------------------------------------------------- names and family trees
+# Faudel, Dec 2 2026: "when a new species is born, let it name itself from what it does and where it came from, and show
+# its family tree, meaning which islands it was bred from and which ones it has bred since. I want to watch lineages form."
+# The rules (picked Dec 2, see the plan doc):
+#   - A name has two parts: what it does, in 1-3 plain words ("Night Dip-Buyer"), then where it came from: "of" its first
+#     parent island ("Quick Rebounder of Night Dip-Buyer") or, for a first generation, its source ("of the Pattern Lab",
+#     "of a Miss", "of the Library", "of the Twin"). The species writes it at birth: an AI island in its first call, a code
+#     island through the Improver or Hunter who bred it. A name never changes, so a lineage stays readable.
+#   - Unique: a taken name gets II, III... No real person's or company's name, no ticker (a species is an idea, not a stock).
+#   - Its family is its first founder's nickname; generation = its oldest parent's + 1 (founders are generation 0).
+#   - parents: up to 2 islands it was bred from (a cross); sources: where else the idea came from (a miss, a player, a
+#     day-trader concept...). children are worked out from everyone else's parents, so the tree can't disagree with itself.
+import re as _re
+
+FOUNDERS = {  # the experiments we already run become generation 0 in phase 1, each named for what it does
+    "shadow_desk": "Practice Trader", "twin": "Full-Size Twin", "pattern_lab": "Pattern Tester", "daytrade": "Day Trader",
+    "jackpot": "Jackpot Hunter", "bench": "Second-Chance Keeper"}
+SOURCES = {"pattern_lab": "the Pattern Lab", "miss": "a Miss", "library": "the Library", "player": "a Player",
+           "concept": "a Day-Trader Concept", "hunter": "the Hunter", "improver": "the Improver", "twin": "the Twin"}
+_ROMAN = ["", " II", " III", " IV", " V", " VI", " VII", " VIII", " IX", " X"]
+
+
+def _banned_words(cfg=None):
+    if cfg is None:
+        try:
+            import json as _j, os as _o
+            cfg = _j.load(open(_o.path.join(_o.path.dirname(_o.path.abspath(__file__)), "config.json")))
+        except Exception:
+            cfg = {}
+    words = set()
+    for k in ("tickers", "watchlist", "context_tickers", "core_tickers"):
+        words |= {str(x).lower() for x in ((cfg or {}).get(k) or []) if isinstance(x, str)}
+    return words | {"cameco", "nexgen", "denison", "centrus", "constellation", "vistra", "talen", "oklo", "nuscale",
+                    "micron", "palantir", "nvidia", "alpaca", "claude", "anthropic"}
+
+
+def nickname_ok(nick, cfg=None):
+    """1-3 plain words about what it does: letters, hyphens and spaces, 3-32 characters, no ticker or company name."""
+    nick = str(nick or "").strip()
+    if not (3 <= len(nick) <= 32) or not _re.fullmatch(r"[A-Za-z][A-Za-z\- ]*[A-Za-z]", nick) or len(nick.split()) > 3:
+        return False
+    words = [w for w in _re.split(r"[ \-]", nick) if w]
+    if any(w.isupper() and 2 <= len(w) <= 5 for w in words):
+        return False  # looks like a ticker
+    return not any(w.lower() in _banned_words(cfg) for w in words)
+
+
+def birth(reg, nick, does, parents=(), sources=(), born_by="", now=None, cfg=None):
+    """Register a newborn species and give it its name. reg = {"species": {id: rec}}. Returns the record."""
+    sp = reg.setdefault("species", {})
+    if not nickname_ok(nick, cfg):
+        raise ValueError(f"not a valid name: {nick!r} (1-3 plain words on what it does, no ticker or company)")
+    parents = [p for p in parents if p in sp][:2]
+    if not parents and not sources:
+        raise ValueError("a species comes from somewhere: give its parent islands or its source")
+    origin = sp[parents[0]]["nick"] if parents else SOURCES.get(sources[0], str(sources[0]))
+    base = f"{nick.strip()} of {origin}"
+    taken = {r["name"] for r in sp.values()}
+    name = next(base + r for r in _ROMAN if base + r not in taken)
+    gen = (max(sp[p]["generation"] for p in parents) + 1) if parents else (0 if born_by == "founder" else 1)
+    family = sp[parents[0]]["family"] if parents else nick.strip()
+    sid = f"g{gen}-{len(sp) + 1:03d}"
+    rec = {"id": sid, "name": name, "nick": nick.strip(), "does": str(does)[:160], "parents": parents,
+           "sources": [SOURCES.get(s, s) for s in sources], "generation": gen, "family": family, "born_by": born_by,
+           "born": (now or __import__("datetime").datetime.now()).strftime("%Y-%m-%d"), "status": "born"}
+    sp[sid] = rec
+    return rec
+
+
+def founders(reg, now=None):
+    """Phase 1: the experiments we already run, as generation 0 (idempotent)."""
+    have = {r.get("founder_of") for r in reg.get("species", {}).values()}
+    for key, nick in FOUNDERS.items():
+        if key not in have:
+            r = birth(reg, nick, f"the existing {key.replace('_', ' ')} experiment", sources=[key if key in SOURCES else "improver"],
+                      born_by="founder", now=now)
+            r["founder_of"] = key
+    return reg
+
+
+def children(reg, sid):
+    return sorted(k for k, r in reg.get("species", {}).items() if sid in r.get("parents", []))
+
+
+def family_tree(reg, sid, depth=4):
+    """Its ancestors (who it was bred from) and descendants (who it has bred since), a few generations each way."""
+    sp = reg.get("species", {})
+
+    def up(x, d):
+        r = sp[x]
+        return {"id": x, "name": r["name"], "status": r.get("status"), "sources": r.get("sources", []),
+                "parents": [up(p, d - 1) for p in r.get("parents", []) if p in sp] if d > 0 else []}
+
+    def down(x, d):
+        return {"id": x, "name": sp[x]["name"], "status": sp[x].get("status"),
+                "children": [down(c, d - 1) for c in children(reg, x)] if d > 0 else []}
+
+    return {"species": sp[sid]["name"], "family": sp[sid]["family"], "generation": sp[sid]["generation"],
+            "bred_from": up(sid, depth)["parents"], "sources": sp[sid].get("sources", []),
+            "bred_since": down(sid, depth)["children"]}
+
+
+def lineages(reg):
+    """Families, biggest first: how many members, generations deep, alive, benched and graduated."""
+    fam = {}
+    for r in reg.get("species", {}).values():
+        f = fam.setdefault(r["family"], {"family": r["family"], "members": 0, "generations": 0, "alive": 0, "benched": 0, "graduated": 0})
+        f["members"] += 1
+        f["generations"] = max(f["generations"], r["generation"] + 1)
+        st_ = r.get("status")
+        f["benched" if st_ == "benched" else "graduated" if st_ == "graduated" else "alive"] += 1
+    return sorted(fam.values(), key=lambda f: (-f["members"], f["family"]))

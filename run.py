@@ -4279,6 +4279,13 @@ def keep_records(st, today, now):
     if time.time() - st.get("source_health_at", 0) >= 300:
         st["source_health_at"] = time.time()
         st["source_health"] = {"at": now.strftime("%Y-%m-%d %H:%M"), "sites": dict(list(ratekeeper.view().items())[:60])}
+        try:  # a free limit we keep running out of (3 of the last 5 days): tell Faudel once a week (ratekeeper.LIMITS, Dec 2)
+            for h_, v_ in ratekeeper.daily_limit_problems().items():
+                notify_once(st, f"daily_limit:{h_}:{now:%G-%V}", f"{h_}: daily limit keeps running out",
+                            f"We used up {h_}'s free daily limit ({v_['limit']} a day) on {v_['days']} of the last {v_['of']} days, so "
+                            "some of its checks waited for the next day. Nothing is broken; it's a sign we ask it too often. " + v_['src'])
+        except Exception as e:
+            print("daily limits", type(e).__name__, str(e)[:120])
     done = vault.roll()
     if done:
         print("vault: compressed", done)
