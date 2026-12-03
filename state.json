@@ -50,7 +50,8 @@
      "opened": "2026-12-03",
      "entry_time": "2026-12-03 09:45",
      "entry": 6.32,
-     "stop_order": "2518ae62-d4ac-4ac3-bac6-84fdf395a2a2"
+     "stop_order": "2518ae62-d4ac-4ac3-bac6-84fdf395a2a2",
+     "fill_quality": "traded through"
     },
     "auto": {
      "qty": 0.0,
@@ -108,7 +109,8 @@
      "opened": "2026-12-03",
      "entry_time": "2026-12-03 09:44",
      "entry": 87.04,
-     "stop_order": "f0e615dc-f82c-4c3c-b112-3986f3b37e6c"
+     "stop_order": "f0e615dc-f82c-4c3c-b112-3986f3b37e6c",
+     "fill_quality": "traded through"
     },
     "panic": {
      "qty": 0.0,
@@ -607,6 +609,12 @@
     1062.72,
     0.0,
     0.0
+   ],
+   [
+    "2026-12-03",
+    1066.78,
+    0.0,
+    129.48
    ]
   ],
   "peak": 1069.1626521164653,
@@ -769,7 +777,7 @@
  },
  "flags": {
   "morning_done": "2026-12-03",
-  "review_done": "2026-12-02",
+  "review_done": "2026-12-03",
   "congress:2026-11-23": true,
   "agent_error:2026-11-23": true,
   "people:2026-W48": true,
@@ -1438,6 +1446,10 @@
    [
     "2026-12-02",
     1032.19
+   ],
+   [
+    "2026-12-03",
+    1032.5
    ]
   ]
  },
@@ -1671,7 +1683,9 @@
    "valid_sessions": 5,
    "decision": "ARM",
    "reason": "",
-   "evaluated": false
+   "evaluated": true,
+   "would_fill": true,
+   "would_ret_pct": -1.59
   },
   {
    "date": "2026-11-20",
@@ -1687,7 +1701,9 @@
    "valid_sessions": 5,
    "decision": "ARM",
    "reason": "",
-   "evaluated": false
+   "evaluated": true,
+   "would_fill": true,
+   "would_ret_pct": -1.6
   },
   {
    "date": "2026-11-23",
@@ -19506,6 +19522,14 @@
    "equity": 1062.72,
    "bh": 1032.19,
    "week_pct": 2.1
+  },
+  {
+   "date": "2026-12-03",
+   "headline": "Up $4 today (+0.38%); +2.49% this week, halfway to the +5% goal",
+   "markdown": "**Account:** $1,066.78 vs $1,000 start (+6.7%). The S&P buy-and-hold would be $1,032.50, so we're ahead. This week: +2.49% vs the +5% goal (not forced). Today: +$4.06 (+0.38%) while the S&P was flat (+0.02%).\n\n**Core vs trading:** the parked SPY ($654) was flat. The gain came from two small new trades.\n\n**Open positions (all opened today, each a quarter-size test bet of about $63):**\n- UEC: bought $6.32, now $6.43 (+1.7%). Stop $6.21, target $6.59, 3-day max hold.\n- LEU: bought $87.04, now $90.92 (+4.5%). Stop $85.65, target $93.40, 3-day max hold.\n- Both are Patient Levels buys at support, and both have stop orders in place.\n\n**Orders:** the DNN buy at $1.88 is still waiting, since the price is about 6% away. No trades closed.\n\n**Decisions:** the rules placed all of today's buys; the agents were off. Watching: CEG (0.4% from its entry, expires Dec 4), NXE (1.2% away), BWXT (2.8% away).\n\n**Honest read:** two entries in one day means it's a small sample, and part of today's gain is luck. Don't read it as proof the rule works yet (1 trade logged, 20 needed).\n\n**A process problem:** since Nov 30, agents repeatedly said the basket was below its 10-day average and the gate was shut. The bot's own reading shows it above, so that claim was wrong. It hasn't cost money so far. The Engineer should add the gate reading to every agent's input.\n\n**Tomorrow:** CEG's order expires Dec 4. Check whether UEC or LEU hits its stop or target.",
+   "equity": 1066.78,
+   "bh": 1032.5,
+   "week_pct": 2.49
   }
  ],
  "audits": [
@@ -21667,24 +21691,24 @@
  },
  "spend": {
   "day": "2026-12-03",
-  "day_usd": 0.45427,
+  "day_usd": 0.50304,
   "month": "2026-12",
-  "month_usd": 2.79283,
-  "total_usd": 7.08303,
+  "month_usd": 2.8416,
+  "total_usd": 7.1318,
   "by_role": {
    "macro": 0.46186,
    "whale": 0.08224,
    "crowd": 0.05914,
    "level": 1.18461,
    "scout": 0.66456,
-   "review": 0.38383,
+   "review": 0.42762,
    "auditor": 0.04723,
    "strategist": 0.18937,
    "pm": 1.33718,
-   "risk": 0.47552,
+   "risk": 0.47705,
    "investigator": 1.13902,
    "postmortem": 0.02811,
-   "researcher": 0.04261,
+   "researcher": 0.04606,
    "engineer": 0.25765,
    "questioner": 0.39488,
    "radar": 0.20843,
@@ -21821,13 +21845,13 @@
      0
     ],
     "review": [
-     0.10018,
-     12,
+     0.14397,
+     13,
      0
     ],
     "risk": [
-     0.10402,
-     50,
+     0.10555,
+     51,
      0
     ],
     "postmortem": [
@@ -21836,8 +21860,8 @@
      0
     ],
     "researcher": [
-     0.00888,
-     4,
+     0.01233,
+     6,
      0
     ],
     "misses": [
@@ -21993,6 +22017,18 @@
     ],
     "pm:daily": [
      0.06699,
+     1
+    ],
+    "researcher:session": [
+     0.00345,
+     2
+    ],
+    "risk:session": [
+     0.00153,
+     1
+    ],
+    "review:reviewer<review": [
+     0.04379,
      1
     ]
    }
@@ -23231,15 +23267,15 @@
   "NXE": 7.65,
   "UEC": 6.43,
   "DNN": 2.05,
-  "UUUU": 6.32,
+  "UUUU": 6.33,
   "LEU": 90.92,
   "BWXT": 131.95,
   "CEG": 263.49,
   "VST": 133.76,
   "TLN": 398.34,
-  "SPY": 739.03
+  "SPY": 739.04
  },
- "last_cycle": "2026-12-03 16:01 ET",
+ "last_cycle": "2026-12-03 16:05 ET",
  "ops": {
   "rejects": [
    1795639259.8065941,
@@ -23294,7 +23330,7 @@
   ]
  },
  "brakes": {
-  "equity": 1066.77,
+  "equity": 1066.78,
   "day_pct": 0.38,
   "week_pct": 2.49,
   "drawdown_pct": -0.22,
@@ -78018,8 +78054,8 @@
   "dd4bc7c4a7ce3e4e",
   "4cc0b403bbeb0ea3",
   "a82f81d0eb01a7ed",
-  "52dee3d37e759da2",
   "8bffd17fe0f4d6bc",
+  "52dee3d37e759da2",
   "f46ae92aeb77baf0",
   "2e596a4be6d4e84e",
   "b61833da8b9de7f6",
@@ -78318,10 +78354,10 @@
   "490db1d69070bee7",
   "adde5ac42f49ca55",
   "fd4e2b9a2f429dd7",
-  "506fb5244687a370",
+  "f9a249c53b35c81c",
   "eb7027544ff02a6e",
   "cae6b03da699a9e2",
-  "f9a249c53b35c81c",
+  "506fb5244687a370",
   "a57032b59ec923e8",
   "1ba32eb74ecded03",
   "2195b61c544fdcb2",
@@ -79546,8 +79582,8 @@
  ],
  "news_slow_at": 1796331617.1590068,
  "officer": {
-  "settled_cash": 409.46,
-  "cash": 409.46,
+  "settled_cash": 283.85,
+  "cash": 283.85,
   "realized_short_term_gains": 63.21,
   "wash_sale_flags": [
    {
@@ -79576,10 +79612,10 @@
    }
   ],
   "brakes": {
-   "equity": 1062.72,
-   "day_pct": -0.03,
-   "week_pct": 2.1,
-   "drawdown_pct": -0.19,
+   "equity": 1066.78,
+   "day_pct": 0.38,
+   "week_pct": 2.49,
+   "drawdown_pct": -0.22,
    "no_new_today": false,
    "no_new_week": false,
    "risk_mult": 1.0,
@@ -79592,12 +79628,12 @@
    "CCJ": "2026-11-25 09:30",
    "NXE": "2026-11-18 11:30",
    "UEC": "2026-11-25 09:30",
-   "DNN": "2026-11-30 15:30",
+   "DNN": "2026-12-03 09:30",
    "UUUU": "2026-11-24 09:30",
    "LEU": "2026-12-01 12:30",
    "BWXT": "2026-11-25 09:30",
    "SMR": "2026-11-25 14:30",
-   "OKLO": "2026-11-30 13:30",
+   "OKLO": "2026-12-02 09:30",
    "CEG": "2026-11-25 13:30",
    "VST": "2026-11-20 10:30",
    "TLN": "2026-11-25 09:30",
@@ -79611,7 +79647,7 @@
    "WPM": "2026-11-25 09:30",
    "SQM": "2026-12-01 09:30",
    "TECK": "2026-11-25 09:30",
-   "NVDA": "2026-11-30 12:30",
+   "NVDA": "2026-12-02 09:30",
    "AMD": "2026-11-25 15:30",
    "AVGO": "2026-11-25 09:30",
    "MU": "2026-11-30 15:30",
@@ -79627,24 +79663,24 @@
    "NRG": "2026-11-25 10:30",
    "PLTR": "2026-11-25 11:30",
    "TSLA": "2026-11-25 09:30",
-   "COIN": "2026-12-01 14:30",
-   "MSTR": "2026-11-24 10:30",
-   "HOOD": "2026-11-23 11:30",
-   "SOFI": "2026-11-25 09:30",
+   "COIN": "2026-12-03 09:30",
+   "MSTR": "2026-12-03 12:30",
+   "HOOD": "2026-12-03 09:30",
+   "SOFI": "2026-12-03 09:30",
    "RKLB": "2026-11-30 10:30",
    "IONQ": "2026-11-23 11:30",
    "APP": "2026-11-27 11:30",
    "SHOP": "2026-11-19 09:30",
    "NOK": "2026-11-25 10:30",
-   "META": "2026-11-30 09:30",
+   "META": "2026-12-03 09:30",
    "AMZN": "2026-12-01 09:30",
    "MSFT": "2026-11-25 09:30",
    "GOOGL": "2026-11-25 10:30",
    "NFLX": "2026-11-19 09:30",
    "GEV": "2026-11-25 09:30"
   },
-  "last_run": "2026-12-02 16:07",
-  "count": 9919
+  "last_run": "2026-12-03 16:05",
+  "count": 9928
  },
  "learn_report": {
   "status": "ok",
@@ -79866,15 +79902,15 @@
  ],
  "strategy_note": "Only one thesis this week, and it is low conviction. The basket is below its 10-day average, so the no-new-buys block stays on. News like Kazatomprom's executive arrests, the Westinghouse deal with BWXT, and the NRC permit is priced in, and recent calls have been correlated, so I'm not adding anything. Other dates to watch: UEC earnings Dec 8, LEU Investor Day Dec 7, and the FOMC meeting Dec 9. I would not chase miners into the UEC print.",
  "gate": {
-  "days": 8,
-  "trials": 2862,
+  "days": 9,
+  "trials": 3621,
   "min_days": 60,
   "passed": false,
-  "dsr": 0.815,
-  "hurdle_sharpe_ann": 1.9,
+  "dsr": 0.837,
+  "hurdle_sharpe_ann": 1.93,
   "sharpe_ann": 7.48,
   "half1_pct": 3.98,
-  "half2_pct": 2.03,
+  "half2_pct": 2.42,
   "maxdd_pct": -2.3,
   "checks": {
    "dsr": false,
@@ -79885,48 +79921,6 @@
   "reason": "failing: dsr, enough_days"
  },
  "chats": [
-  {
-   "id": "20261123173106977958",
-   "title": "VST results, 2026-11-06",
-   "tickers": [
-    "VST"
-   ],
-   "kind": "news",
-   "start": "2026-11-23 17:31",
-   "msgs": [
-    {
-     "t": "17:31",
-     "who": "investigator",
-     "to": "team",
-     "text": "This is a real quarterly results release, not a rumor, and the numbers are strong: Ongoing Operations Adjusted EBITDA rose over 50% year over year to $2.38B, and management raised 2026 guidance and gave 2027 guidance above the current run-rate. But the stock had already been falling into the report, and Vistra's own past deals were no reliable short-term buy signal, so I'd treat this as a fundamentally good report rather than a trading signal. The main caution is that roughly $559M of the $1.14B GAAP net income is an unrealized hedge gain that isn't cash yet.",
-     "outcome": false,
-     "notes": "is results: True\nQ3 2026 GAAP net income $1,140M (vs $652M in Q3 2025); includes $559M unrealized hedge gain expected to settle in future years\nQ3 2026 Ongoing Operations Adjusted EBITDA $2,378M, up >50% from $1,581M\n9M 2026 Ongoing Operations Adjusted EBITDA $5,639M; Retail segment EBITDA down to $939M from $977M for 9 months\nQ3 operating revenues $6,347M vs $4,971M\nNine-month cash from operations $4,330M vs $2,638M\nLiquidity ~$8.9B at Sept 30; pro forma ~$5.4B after Cogentrix purchase, preferred redemption, and debt repayment\n2026 Ongoing Operations Adjusted EBITDA narrowed and raised midpoint to $7.1B-$7.5B; Adjusted FCFbG $4.3B-$4.7B\n2027 initial guidance: Adjusted EBITDA $7.7B-$8.5B; Adjusted FCFbG $4.3B-$5.1B\npromise: Complete remaining share repurchase authorization (~$2.5B) by year-end 2028\ndue: 2028-12-31\npromise: Deliver 2026 Ongoing Operations Adjusted EBITDA of $7.1B-$7.5B\ndu"
-    }
-   ],
-   "practice": false,
-   "end": "17:31"
-  },
-  {
-   "id": "20261123173113181673",
-   "title": "TLN results, 2026-11-03",
-   "tickers": [
-    "TLN"
-   ],
-   "kind": "news",
-   "start": "2026-11-23 17:31",
-   "msgs": [
-    {
-     "t": "17:31",
-     "who": "investigator",
-     "to": "team",
-     "text": "This is a real quarterly results release from Talen, and it is strong: adjusted EBITDA jumped to $669M from $363M a year earlier, the company is buying back $1.5B of stock quickly, and 2027 guidance is above 2026. Our note on the risk side is that the big quarterly gain depends on power prices and a PJM capacity auction, and the stock has already run hard, so this news is largely priced in; I'd treat it as a reason to keep the resting-buy plan in place rather than chase.",
-     "outcome": false,
-     "notes": "is results: True\nQ3 2026 adjusted EBITDA $669M (vs $363M in Q3 2025); adjusted free cash flow $433M (vs $223M)\n9-month adjusted EBITDA $1,516M (vs $653M); 9-month GAAP net income $109M (vs $144M)\nGAAP net income for the quarter $138M, down from $207M, pressured by $183M unrealized derivative loss and higher interest expense\nNet debt-to-adjusted EBITDA target 3.5x; liquidity about $1.6B as of Oct 30 2026 ($220M cash, $1.4B revolver)\nCapacity monetization closed Oct 1 2026: about $1.5B of future PJM capacity cash flows sold, $1.3B net proceeds used for buybacks\nHedged about 80% of Q4 2026 generation, about 70% of 2027, about 35% of 2028\n2026 adjusted EBITDA reaffirmed at $2,050M-$2,200M; adjusted FCF $1,225M-$1,325M\n2027 adjusted EBITDA guided $2,500M-$2,850M; adjusted FCF $1,500M-$1,750M (about 26-27% growth at midpoints)\npromise: Complete the $1.5B accelerated share repurchase (final set"
-    }
-   ],
-   "practice": false,
-   "end": "17:31"
-  },
   {
    "id": "20261123201200390239",
    "title": "The Questioner, Nov 23 20:11",
@@ -93971,6 +93965,92 @@
    ],
    "practice": false,
    "end": "16:01"
+  },
+  {
+   "id": "20261203160512902673",
+   "title": "Research session Thu Dec 03",
+   "tickers": [],
+   "kind": "research",
+   "start": "2026-12-03 16:05",
+   "msgs": [
+    {
+     "t": "16:05",
+     "who": "chief",
+     "to": "researcher",
+     "text": "Research time. 9,928 practice trades on file, average +0.232R. Research Lead, what should we test? Ideas must be checkable on the practice trades.",
+     "outcome": false
+    },
+    {
+     "t": "16:05",
+     "who": "researcher",
+     "to": "chief",
+     "text": "Desk Chief asked for research ideas. The practice book is 9,928 trades at +0.232R average, and the owner's questions mostly point at outage timing and premium/discount data I can't test with these features. The two tests that matter most are the gap-down fill and the stretched-below-average cut, since the tests already run point the same way, and the more specific -8% cut is the one I'd check first.",
+     "outcome": false,
+     "notes": "feature: dist_avg_pct\nop: <\nvalue: -8\nclaim: worse\nwhy: Desk notes say fills 8%+ under the 10-day average earned less in both halves. Testing the pre-set -8% threshold against the book checks whether the falling-knife penalty is real or a few trades.\nfeature: open_fill\nop: ==\nvalue: true\nclaim: worse\nwhy: A gap-down fill into the level often means news is breaking support, and our research says drift after bad news is more reliable, so the level is less likely to hold.\nfeature: hour\nop: <\nvalue: 10\nclaim: worse\nwhy: Early-hour fills are mostly gap-downs into the level, so this tests the timing of entry separately from the gap flag.\nwhy: The owner's outage and premium/discount questions need reactor and trust data the practice book doesn't carry, so I'm leaving those to the Engineer. The ideas above use only stored columns and avoid the already-tested or already-rejected cuts.\nfiles read:"
+    },
+    {
+     "t": "16:05",
+     "who": "shadow",
+     "to": "researcher",
+     "text": "Test: trades where open_fill == true (4652 of 9928). Older half: 0.228R vs 0.386R for the rest. Newer half: 0.082R vs 0.216R. p=0.0005. Verdict: promising.",
+     "outcome": false
+    },
+    {
+     "t": "16:05",
+     "who": "risk",
+     "to": "researcher",
+     "text": "Research Lead's gap-down fill test is real in the sample (p=0.0005, worse in both halves), but it's trial 13 and the newer-half gap shrank, so I'd treat it as a filter to shadow-test, not a rule to trade. I agree with Shadow Desk's 'promising' verdict only in that narrow sense; the live book is still too small to confirm anything, and I'd flag that the practice book's own R-values are the only input here, so this says nothing about our current open positions.",
+     "outcome": false,
+     "notes": "why: Checked the test: 4,652 of 9,928 trades match, both eras point the same way, but 13 ideas have now been tried, so a p of 0.0005 is weaker than it looks after multiple-testing correction. The DNN live limit at $1.88 is a separate open order I can't judge from this data."
+    },
+    {
+     "t": "16:05",
+     "who": "researcher",
+     "to": "risk",
+     "text": "I agree with Risk Manager that the gap-down fill result is a filter to shadow-test, not a trading rule. It's real in both halves of the sample, but it's trial 13 of many and the newer-half gap shrank, and it uses only practice-book R-values, so it says nothing about our live DNN order or current positions.",
+     "outcome": false,
+     "notes": "why: Checked the test numbers in the payload: 4652 matches, p=0.0005, worse in both eras, but trial 13 with the effect roughly halved in the newer half, and no live-position data attached. Also noted the team book and LIVE_ORDERS entries are unrelated to this test.\nkey: open_fill == true (practice book)\nnote: Trades that opened with a gap-down fill into the level averaged lower R than other trades in both eras (older 0.228 vs 0.386, newer 0.082 vs 0.216, p=0.0005). Directionally consistent with the desk's finding that drift after bad news is more reliable, but it is one of 13+ trials and the effect shrank by about 15% in the newer half.\nnext: Shadow-test only: tag open_fill in the practice log going forward, require it to hold out-of-sample on new trades before any rule change, and correct for the number of trials run."
+    }
+   ],
+   "practice": false,
+   "end": "16:05"
+  },
+  {
+   "id": "20261203160520382765",
+   "title": "Daily review Thu Dec 03",
+   "tickers": [
+    "BWXT",
+    "CCJ",
+    "CEG",
+    "DNN",
+    "LEU",
+    "NXE",
+    "TLN",
+    "UEC",
+    "UUUU",
+    "VST"
+   ],
+   "kind": "review",
+   "start": "2026-12-03 16:05",
+   "msgs": [
+    {
+     "t": "16:05",
+     "who": "officer",
+     "to": "team",
+     "text": "Numbers for the reviewer: account $1,066.78 vs $1,000 start, +2.49% this week; the S&P buy-and-hold would be at $1,032.50. 0 trade(s) closed today. Settled cash $283.85.",
+     "outcome": false
+    },
+    {
+     "t": "16:05",
+     "who": "review",
+     "to": "team",
+     "text": "Today's +0.38% came from two small new level buys, UEC and LEU, and it's too few trades to call skill. I also agree with the desk audit: the agents kept saying the basket gate was shut when the bot's own reading shows it open, and that needs fixing.",
+     "outcome": false,
+     "notes": "Up $4 today (+0.38%); +2.49% this week, halfway to the +5% goal\nreview markdown: **Account:** $1,066.78 vs $1,000 start (+6.7%). The S&P buy-and-hold would be $1,032.50, so we're ahead. This week: +2.49% vs the +5% goal (not forced). Today: +$4.06 (+0.38%) while the S&P was flat (+0.02%).\n\n**Core vs trading:** the parked SPY ($654) was flat. The gain came from two small new trades.\n\n**Open positions (all opened today, each a quarter-size test bet of about $63):**\n- UEC: bought $6.32, now $6.43 (+1.7%). Stop $6.21, target $6.59, 3-day max hold.\n- LEU: bought $87.04, now $90.92 (+4.5%). Stop $85.65, target $93.40, 3-day max hold.\n- Both are Patient Levels buys at support, and both have stop orders in place.\n\n**Orders:** the DNN buy at $1.88 is still waiting, since the price is about 6% away. No trades closed.\n\n**Decisions:** the rules placed all of today's buys; the agents were off. Watchi"
+    }
+   ],
+   "practice": false,
+   "end": "16:05"
   }
  ],
  "feed": [
@@ -112449,6 +112529,52 @@
     "sub": "What nobody had noticed yet, checked"
    },
    "thread": null
+  },
+  {
+   "t": "2026-12-03 16:05",
+   "who": "shadow",
+   "kind": "data",
+   "title": null,
+   "text": "9 practice trades closed: 4 wins, 5 losses, -8.37R in total (R = what one trade risks). Best: DNN +1.54R. 9,928 practice trades on record.",
+   "tickers": [],
+   "art": {
+    "big": "9 practice trades",
+    "sub": "4 won, 5 lost, -8.4R. No money involved."
+   },
+   "thread": null
+  },
+  {
+   "t": "2026-12-03 16:05",
+   "who": "researcher",
+   "kind": "learn",
+   "title": null,
+   "text": "Tested: open_fill == true (worse). Verdict: promising. ",
+   "tickers": [],
+   "art": {
+    "big": "Promising: open_fill == true",
+    "sub": "Promising. Watching it, not trading on it."
+   },
+   "thread": null
+  },
+  {
+   "t": "2026-12-03 16:05",
+   "who": "researcher",
+   "kind": "alert",
+   "title": "Research notes",
+   "text": "Tested 1 idea(s). Promising: open_fill == true. Notes are in Team chat.",
+   "tickers": [],
+   "art": null,
+   "thread": null
+  },
+  {
+   "t": "2026-12-03 16:05",
+   "who": "review",
+   "kind": "alert",
+   "title": "Daily review",
+   "text": "Up $4 today (+0.38%); +2.49% this week, halfway to the +5% goal | week +2.49% vs +5% goal | SPY hold $1032.50",
+   "tickers": [],
+   "art": null,
+   "thread": null
   }
  ],
  "feed_people": {
@@ -113140,7 +113266,7 @@
    "materiality": 7,
    "direction_called": "down",
    "r1": 6.32,
-   "r5": null,
+   "r5": 13.87,
    "r20": null
   },
   {
@@ -113152,7 +113278,7 @@
    "materiality": 6,
    "direction_called": "down",
    "r1": 6.32,
-   "r5": null,
+   "r5": 13.87,
    "r20": null
   },
   {
@@ -113164,7 +113290,7 @@
    "materiality": 6,
    "direction_called": "down",
    "r1": 6.32,
-   "r5": null,
+   "r5": 13.87,
    "r20": null
   },
   {
@@ -113176,7 +113302,7 @@
    "materiality": 6,
    "direction_called": "down",
    "r1": 6.32,
-   "r5": null,
+   "r5": 13.87,
    "r20": null
   },
   {
@@ -113188,7 +113314,7 @@
    "materiality": 6,
    "direction_called": "up",
    "r1": 2.16,
-   "r5": null,
+   "r5": 16.64,
    "r20": null
   },
   {
@@ -113200,7 +113326,7 @@
    "materiality": 6,
    "direction_called": "up",
    "r1": 0.32,
-   "r5": null,
+   "r5": 10.99,
    "r20": null
   },
   {
@@ -113212,7 +113338,7 @@
    "materiality": 6,
    "direction_called": "up",
    "r1": 3.3,
-   "r5": null,
+   "r5": 10.63,
    "r20": null
   },
   {
@@ -113224,7 +113350,7 @@
    "materiality": 6,
    "direction_called": "down",
    "r1": 1.23,
-   "r5": null,
+   "r5": 12.0,
    "r20": null
   },
   {
@@ -113236,7 +113362,7 @@
    "materiality": 7,
    "direction_called": "up",
    "r1": 1.84,
-   "r5": null,
+   "r5": 16.27,
    "r20": null
   },
   {
@@ -113248,7 +113374,7 @@
    "materiality": 6,
    "direction_called": "down",
    "r1": 3.25,
-   "r5": null,
+   "r5": 10.58,
    "r20": null
   },
   {
@@ -113260,7 +113386,7 @@
    "materiality": 6,
    "direction_called": "up",
    "r1": 1.84,
-   "r5": null,
+   "r5": 16.27,
    "r20": null
   },
   {
@@ -113272,7 +113398,7 @@
    "materiality": 6,
    "direction_called": "up",
    "r1": 3.25,
-   "r5": null,
+   "r5": 10.58,
    "r20": null
   },
   {
@@ -113775,7 +113901,7 @@
    "price": 253.38,
    "materiality": 6,
    "direction_called": "down",
-   "r1": null,
+   "r1": 3.99,
    "r5": null,
    "r20": null
   },
@@ -113787,7 +113913,7 @@
    "price": 91.7,
    "materiality": 6,
    "direction_called": "up",
-   "r1": null,
+   "r1": -0.85,
    "r5": null,
    "r20": null
   },
@@ -113799,7 +113925,7 @@
    "price": 131.01,
    "materiality": 7,
    "direction_called": "up",
-   "r1": null,
+   "r1": 2.1,
    "r5": null,
    "r20": null
   },
@@ -113811,7 +113937,7 @@
    "price": 131.01,
    "materiality": 6,
    "direction_called": "up",
-   "r1": null,
+   "r1": 2.1,
    "r5": null,
    "r20": null
   },
@@ -113823,7 +113949,7 @@
    "price": 131.01,
    "materiality": 6,
    "direction_called": "up",
-   "r1": null,
+   "r1": 2.1,
    "r5": null,
    "r20": null
   },
@@ -113835,7 +113961,7 @@
    "price": 253.38,
    "materiality": 6,
    "direction_called": "up",
-   "r1": null,
+   "r1": 3.99,
    "r5": null,
    "r20": null
   },
@@ -113847,7 +113973,7 @@
    "price": 131.01,
    "materiality": 6,
    "direction_called": "up",
-   "r1": null,
+   "r1": 2.1,
    "r5": null,
    "r20": null
   },
@@ -113859,7 +113985,7 @@
    "price": 131.01,
    "materiality": 6,
    "direction_called": "up",
-   "r1": null,
+   "r1": 2.1,
    "r5": null,
    "r20": null
   },
@@ -113871,7 +113997,7 @@
    "price": 131.01,
    "materiality": 6,
    "direction_called": "up",
-   "r1": null,
+   "r1": 2.1,
    "r5": null,
    "r20": null
   },
@@ -113883,7 +114009,7 @@
    "price": 134.0,
    "materiality": 6,
    "direction_called": "up",
-   "r1": null,
+   "r1": -0.18,
    "r5": null,
    "r20": null
   },
@@ -113895,7 +114021,7 @@
    "price": 133.56,
    "materiality": 6,
    "direction_called": "up",
-   "r1": null,
+   "r1": 0.15,
    "r5": null,
    "r20": null
   },
@@ -113907,7 +114033,7 @@
    "price": 133.57,
    "materiality": 6,
    "direction_called": "up",
-   "r1": null,
+   "r1": 0.14,
    "r5": null,
    "r20": null
   },
@@ -113919,7 +114045,7 @@
    "price": 134.15,
    "materiality": 7,
    "direction_called": "up",
-   "r1": null,
+   "r1": -0.29,
    "r5": null,
    "r20": null
   },
@@ -113931,7 +114057,7 @@
    "price": 67.54,
    "materiality": 6,
    "direction_called": "up",
-   "r1": null,
+   "r1": 0.78,
    "r5": null,
    "r20": null
   },
@@ -113943,7 +114069,7 @@
    "price": 89.26,
    "materiality": 6,
    "direction_called": "up",
-   "r1": null,
+   "r1": 1.86,
    "r5": null,
    "r20": null
   },
@@ -113955,7 +114081,7 @@
    "price": 261.46,
    "materiality": 7,
    "direction_called": "up",
-   "r1": null,
+   "r1": 0.78,
    "r5": null,
    "r20": null
   },
@@ -113967,7 +114093,7 @@
    "price": 135.02,
    "materiality": 6,
    "direction_called": "up",
-   "r1": null,
+   "r1": -0.93,
    "r5": null,
    "r20": null
   },
@@ -113979,7 +114105,7 @@
    "price": 261.15,
    "materiality": 6,
    "direction_called": "up",
-   "r1": null,
+   "r1": 0.9,
    "r5": null,
    "r20": null
   },
@@ -114328,7 +114454,7 @@
   ]
  },
  "intel_view": {
-  "updated": "2026-12-03 16:01",
+  "updated": "2026-12-03 16:05",
   "total": 2152,
   "week": 758,
   "places": {
@@ -117840,22 +117966,43 @@
    "verdict": "promising",
    "note": "Fills in the first hour often reflect gap-downs into the level (news breaking support), which the open_fill test already touches. Checking whether early-hour fills specifically underperform, separate from the open_fill flag, tests the timing of the entry rather than the gap alone.",
    "next": ""
-  }
- ],
- "research_queue": [
-  {
-   "q": "Questioner: Pull the NRC Event Notification reports and the CEG/Exelon outage notices for Peach Bottom 2 (start 2026-12-03) and Dresden 3 (start 2026-11-29). A planned refuel shows a scheduled end date and a 'planned' or 'refueling' note; an unplanned trip shows an automatic or manual scram and an open-ended return. Check against the 27-day Peach Bottom 2 refuel in Oct-Nov as a comparison.",
-   "date": "2026-12-03"
   },
   {
-   "q": "Questioner: Run the Sprott premium/discount test on official monthly data over a longer history and check whether a widening discount (trust not buying) predicts the miner basket (UEC, LEU, CCJ) over the next 20 sessions, split across 2016-20 and 2021-26, with costs and a SPY benchmark.",
-   "date": "2026-12-03"
-  },
-  {
-   "q": "Questioner: Pull the NRC Event Notification Reports and each unit's licensee status page for Dresden 3, Peach Bottom 2 and Salem 1, and record cause (planned refuelling vs unplanned trip) and any stated return date. Then compare CEG's fleet availability against the outage start dates to see whether the drag has persisted.",
-   "date": "2026-12-03"
+   "t": "2026-12-03 16:05",
+   "key": "open_fill == true",
+   "idea": {
+    "feature": "open_fill",
+    "op": "==",
+    "value": "true",
+    "claim": "worse",
+    "why": "A gap-down fill into the level often means news is breaking support, and our research says drift after bad news is more reliable, so the level is less likely to hold."
+   },
+   "result": {
+    "n_match": 4652,
+    "n_total": 9928,
+    "older": {
+     "n": 2275,
+     "avgR_match": 0.228,
+     "avgR_rest": 0.386,
+     "diff": -0.158
+    },
+    "newer": {
+     "n": 2377,
+     "avgR_match": 0.082,
+     "avgR_rest": 0.216,
+     "diff": -0.134
+    },
+    "t": -3.46,
+    "p": 0.0005,
+    "verdict": "promising",
+    "trial_no": 13
+   },
+   "verdict": "promising",
+   "note": "A gap-down fill into the level often means news is breaking support, and our research says drift after bad news is more reliable, so the level is less likely to hold.",
+   "next": ""
   }
  ],
+ "research_queue": [],
  "research_candidates": [
   {
    "key": "open_fill == True",
@@ -118011,6 +118158,37 @@
     "trial_no": 12
    },
    "found": "2026-12-02"
+  },
+  {
+   "key": "open_fill == true",
+   "idea": {
+    "feature": "open_fill",
+    "op": "==",
+    "value": "true",
+    "claim": "worse",
+    "why": "A gap-down fill into the level often means news is breaking support, and our research says drift after bad news is more reliable, so the level is less likely to hold."
+   },
+   "result": {
+    "n_match": 4652,
+    "n_total": 9928,
+    "older": {
+     "n": 2275,
+     "avgR_match": 0.228,
+     "avgR_rest": 0.386,
+     "diff": -0.158
+    },
+    "newer": {
+     "n": 2377,
+     "avgR_match": 0.082,
+     "avgR_rest": 0.216,
+     "diff": -0.134
+    },
+    "t": -3.46,
+    "p": 0.0005,
+    "verdict": "promising",
+    "trial_no": 13
+   },
+   "found": "2026-12-03"
   }
  ],
  "reactor_retry_at": 1796308210.8674238,
@@ -118161,7 +118339,7 @@
    "built": "2026-12-03 15:42"
   }
  ],
- "heartbeat": "2026-12-03 16:01",
+ "heartbeat": "2026-12-03 16:05",
  "boss_watch": {
   "BWXT": "2026-12-01",
   "TLN": "2026-12-01",
@@ -118170,7 +118348,7 @@
   "VST": "2026-12-07",
   "SPY": "2026-12-09"
  },
- "_pushed_feed": 1505,
+ "_pushed_feed": 1502,
  "people_view": {
   "CCJ": {
    "ceo": "Mr. Timothy S. Gitzel",
@@ -118940,7 +119118,7 @@
    "since": "2026-11-23"
   },
   "risk": {
-   "asked": 180,
+   "asked": 181,
    "used": 172,
    "notes": {
     "BWXT Price behavior": 3,
@@ -119036,7 +119214,7 @@
    "since": "2026-11-23"
   },
   "review": {
-   "asked": 28,
+   "asked": 29,
    "used": 23,
    "notes": {
     "CEG Leadership and insiders": 1,
@@ -119155,8 +119333,8 @@
    "since": "2026-11-23"
   },
   "researcher": {
-   "asked": 18,
-   "used": 18,
+   "asked": 20,
+   "used": 19,
    "notes": {
     "BWXT Deals and contracts": 4,
     "BWXT Snapshot": 10,
@@ -119169,8 +119347,8 @@
     "TLN Deals and contracts": 2,
     "TLN Leadership and insiders": 1,
     "CEG Leadership and insiders": 1,
-    "CEG Snapshot": 7,
-    "SECTOR Uranium market": 8,
+    "CEG Snapshot": 8,
+    "SECTOR Uranium market": 9,
     "already_checked_facts: Patient Levels fills 200-day trend": 1,
     "SECTOR Plants": 1,
     "CEG Ownership and analysts": 1,
@@ -119948,7 +120126,7 @@
    ],
    [
     "2026-12-03",
-    6.32
+    6.33
    ]
   ],
   "LEU": [
@@ -131058,7 +131236,7 @@
   "Plant report:2026-12-03": true
  },
  "watchdog_since": "2026-11-23 16:09",
- "watchdog_last": "2026-12-03 16:01",
+ "watchdog_last": "2026-12-03 16:05",
  "earnings_read": [
   "0001193125-26-439858",
   "0001062993-26-005762",
@@ -131614,6 +131792,28 @@
     "Patient Levels buy above $116.12",
     "Patient Levels buy above $236.82",
     "Patient Levels buy above $1.87"
+   ],
+   "closed_today": []
+  },
+  {
+   "date": "2026-12-03",
+   "equity": 1066.78,
+   "day_usd": 4.06,
+   "day_pct": 0.38,
+   "spy_pct": 0.02,
+   "basket_pct": 1.06,
+   "spy_above_200d": true,
+   "by_position": {
+    "SPY park": 0.16,
+    "UEC trade": 1.06,
+    "LEU trade": 2.8
+   },
+   "rules_acted": [
+    "Patient Levels buy above $6.29",
+    "Patient Levels buy above $86.69",
+    "Patient Levels buy above $1.87",
+    "protective stop $85.65",
+    "protective stop $6.21"
    ],
    "closed_today": []
   }
@@ -138395,16 +138595,16 @@
  "news_pending": [],
  "egress": {
   "month": "2026-12",
-  "bytes": 328723698,
-  "last_tx": 1140388804,
+  "bytes": 328889110,
+  "last_tx": 1140554216,
   "since": "2026-11-29 18:35",
   "parts": {
    "_month": "2026-12",
    "_start_bytes": 0,
    "_since": "2026-12-01 00:01",
    "fetch": [
-    101336009,
-    159583
+    101385319,
+    159666
    ],
    "fetch_new_connections": [
     0,
@@ -138414,13 +138614,13 @@
     34467262,
     1026
    ],
-   "_other_bytes": 122484742,
+   "_other_bytes": 122579481,
    "git": [
-    70435685,
-    362
+    70457048,
+    364
    ]
   },
-  "mb": 328.7,
+  "mb": 328.9,
   "projected_month_mb": 2617,
   "split_pct": {
    "fetch": 31,
@@ -139524,7 +139724,7 @@
   },
   "_t": 1796325050.502844
  },
- "radar_live_at": 1796331230.6629043,
+ "radar_live_at": 1796331843.9488692,
  "overnight_health": {
   "at": "2026-12-03 03:51",
   "priced": [
@@ -140188,7 +140388,10 @@
     "name": "Patient Levels",
     "trades": 1,
     "buy_days": 1,
-    "open_now": [],
+    "open_now": [
+     "UEC",
+     "LEU"
+    ],
     "win_pct": 0,
     "pnl": -0.11,
     "expected_avg_pct": null,
@@ -140355,7 +140558,7 @@
     "TIINGO_API_KEY"
    ]
   },
-  "checked_at": "2026-12-03 15:52",
+  "checked_at": "2026-12-03 16:01",
   "coverage": {
    "covered": [
     "ALPACA_KEY",
@@ -140378,10 +140581,10 @@
    "not_hideable": []
   },
   "private_check_errors": 0,
-  "private_checked_at": "2026-12-03 15:52"
+  "private_checked_at": "2026-12-03 16:01"
  },
  "jobs_running": {
-  "at": "2026-12-03 16:01",
+  "at": "2026-12-03 16:05",
   "jobs": []
  },
  "putbook_view": {
@@ -141519,7 +141722,7 @@
    "radarres": "2026-12-02 17:47",
    "ahdip": "2026-12-02 19:37",
    "officialdaily": "2026-12-02 17:51",
-   "questioner": "2026-12-03 14:02",
+   "questioner": "2026-12-03 16:02",
    "nightwatch": "2026-12-02 19:41",
    "sput": "2026-12-02 18:17",
    "trialbox": "2026-12-02 18:21",
@@ -141572,7 +141775,7 @@
   "worked": {
    "scout": "2026-12-03 16:00",
    "questioner": "2026-12-03 16:01",
-   "risk": "2026-12-03 15:15",
+   "risk": "2026-12-03 16:05",
    "engineer": "2026-12-03 16:01",
    "macro": "2026-12-03 15:15",
    "pm": "2026-12-03 15:15",
@@ -141584,7 +141787,9 @@
    "island_macro": "2026-12-03 15:20",
    "island_options_jackpot": "2026-12-03 15:20",
    "island_momentum": "2026-12-03 15:20",
-   "investigator": "2026-12-03 14:00"
+   "investigator": "2026-12-03 14:00",
+   "researcher": "2026-12-03 16:05",
+   "review": "2026-12-03 16:05"
   },
   "days": {
    "2026-12-02": {
@@ -141647,7 +141852,7 @@
    },
    "2026-12-03": {
     "scout": {
-     "checks": 429,
+     "checks": 432,
      "woke": 110
     },
     "social": {
@@ -141655,19 +141860,19 @@
      "woke": 0
     },
     "radar": {
-     "checks": 121,
+     "checks": 122,
      "woke": 0
     },
     "exec": {
-     "checks": 429,
+     "checks": 432,
      "woke": 0
     },
     "watchdog": {
-     "checks": 429,
+     "checks": 432,
      "woke": 0
     },
     "postmortem": {
-     "checks": 429,
+     "checks": 432,
      "woke": 0
     },
     "engineer": {
@@ -141675,7 +141880,7 @@
      "woke": 10
     },
     "questioner": {
-     "checks": 5,
+     "checks": 6,
      "woke": 6
     },
     "macro": {
@@ -141704,7 +141909,7 @@
     },
     "risk": {
      "checks": 0,
-     "woke": 14
+     "woke": 15
     },
     "level": {
      "checks": 0,
@@ -141737,6 +141942,14 @@
     "optspec": {
      "checks": 1,
      "woke": 0
+    },
+    "researcher": {
+     "checks": 0,
+     "woke": 2
+    },
+    "review": {
+     "checks": 0,
+     "woke": 1
     }
    }
   },
@@ -141759,7 +141972,7 @@
    "weekly": 2,
    "catalysts": 12,
    "weather": 11,
-   "questioner": 80,
+   "questioner": 81,
    "pulsehold": 4,
    "panic": 8,
    "auto": 8,
@@ -141882,7 +142095,7 @@
    "wakes": null,
    "trigger_only": false,
    "next": null,
-   "checked": "2026-12-03 15:59",
+   "checked": "2026-12-03 16:04",
    "posted": "2026-12-03 15:15",
    "result": "nothing to post",
    "late": null
@@ -141922,7 +142135,7 @@
    "wakes": null,
    "trigger_only": false,
    "next": null,
-   "checked": "2026-12-03 15:59",
+   "checked": "2026-12-03 16:04",
    "posted": "2026-12-03 09:30",
    "result": "nothing to post",
    "late": null
@@ -141951,7 +142164,7 @@
    "runs": "trading days after the close: practice trades on 52 stocks, in the evening review",
    "wakes": null,
    "trigger_only": false,
-   "next": "Thu 4:05 PM (the evening review)",
+   "next": "Fri 4:05 PM (the evening review)",
    "checked": "2026-12-02 16:13",
    "posted": "2026-12-02 16:13",
    "result": "posted",
@@ -141972,7 +142185,7 @@
    "wakes": "a new headline about our stocks",
    "trigger_only": false,
    "next": null,
-   "checked": "2026-12-03 16:00",
+   "checked": "2026-12-03 16:04",
    "posted": "2026-12-03 07:06",
    "result": "nothing to post",
    "late": null
@@ -142041,7 +142254,7 @@
    "runs": "trading days after the close; Fridays the mistakes review (5 PM) and the Nuclear Weekly (5:30 PM)",
    "wakes": "a mistake as it happens (instant review)",
    "trigger_only": false,
-   "next": "Thu 4:05 PM (the evening review)",
+   "next": "Fri 4:05 PM (the evening review)",
    "checked": "2026-12-02 16:13",
    "posted": "2026-12-02 16:13",
    "result": "posted",
@@ -142061,9 +142274,9 @@
    "runs": "every 2 hours, 7 AM-9 PM, every day: asks what nobody noticed; and checks your claims before the team answers",
    "wakes": "your post (fact check)",
    "trigger_only": false,
-   "next": "Thu 6:01 PM (the 2-hourly question)",
-   "checked": "2026-12-03 14:02",
-   "posted": "2026-12-03 14:00",
+   "next": "Thu 6:05 PM (the 2-hourly question)",
+   "checked": "2026-12-03 16:02",
+   "posted": "2026-12-03 16:01",
    "result": "nothing to post",
    "late": null
   },
@@ -142082,8 +142295,8 @@
    "wakes": "plant, fuel or licensing news",
    "trigger_only": false,
    "next": "Thu 5:30 PM (the 5:30 PM licensing check)",
-   "checked": "2026-12-03 14:00",
-   "posted": "2026-12-03 14:00",
+   "checked": "2026-12-03 16:01",
+   "posted": "2026-12-03 16:01",
    "result": "posted",
    "late": null
   },
@@ -142152,7 +142365,7 @@
    "wakes": "a closed trade",
    "trigger_only": true,
    "next": null,
-   "checked": "2026-12-03 15:59",
+   "checked": "2026-12-03 16:04",
    "posted": "2026-12-01 15:39",
    "result": "nothing to post",
    "late": null
@@ -142181,7 +142394,7 @@
    "runs": "every 15 minutes, around the clock",
    "wakes": null,
    "trigger_only": false,
-   "next": "Thu 4:16 PM (the 15-minute listen)",
+   "next": "Thu 4:20 PM (the 15-minute listen)",
    "checked": "2026-12-03 15:59",
    "posted": "2026-12-03 14:09",
    "result": "nothing to post",
@@ -142192,7 +142405,7 @@
    "wakes": "a big move nothing in our news explains",
    "trigger_only": true,
    "next": "Thu 4:20 PM (the 4:20 PM sweep)",
-   "checked": "2026-12-03 15:53",
+   "checked": "2026-12-03 16:04",
    "posted": "2026-11-30 16:23",
    "result": "nothing to post",
    "late": null
@@ -142321,7 +142534,7 @@
   ],
   "kept": ".moved/20261202-2030",
   "last_save": {
-   "at": "2026-12-03 15:52",
+   "at": "2026-12-03 16:01",
    "ok": true
   },
   "fail_since": 0
@@ -142486,27 +142699,27 @@
  },
  "galapagos": {
   "sync_t": 1796330180.8533132,
-  "gate_t": 1796331546.1295667,
+  "gate_t": 1796331905.707743,
   "gates": {
    "phase2": {
     "open": false,
     "since": null,
     "why": null,
-    "checked": "2026-12-03 15:59",
+    "checked": "2026-12-03 16:05",
     "waiting_on": "the memory meter has 0.7 of 3 days measured; 1 of 2 shadow evenings so far"
    },
    "ai": {
     "open": false,
     "since": null,
     "why": null,
-    "checked": "2026-12-03 15:59",
+    "checked": "2026-12-03 16:05",
     "waiting_on": "phase 2 hasn't started yet"
    },
    "kraken": {
     "open": false,
     "since": null,
     "why": null,
-    "checked": "2026-12-03 15:59",
+    "checked": "2026-12-03 16:05",
     "waiting_on": "its history test didn't pass (2016-20: only 0 picks (needs 10); 2021-26: only 0 picks (needs 10)); it keeps logging and is retested monthly"
    }
   },
@@ -143151,7 +143364,7 @@
      "open": false,
      "since": null,
      "why": null,
-     "checked": "2026-12-03 15:59",
+     "checked": "2026-12-03 16:05",
      "waiting_on": "its history test didn't pass (2016-20: only 0 picks (needs 10); 2021-26: only 0 picks (needs 10)); it keeps logging and is retested monthly"
     }
    },
