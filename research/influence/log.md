@@ -290,3 +290,10 @@ Dec 7 JBIC/NEXI + LEU investor day, Dec 11 CR, Dec 15 PJM auction, Dec 21 EL27-1
   the ASR final settlement date and total shares; (4) 10-K Item 9B (Feb-Mar 2027) for plans adopted Oct-Dec 2026.
 - Next run: thread 5 (contracts, grants, courts, jobs, patents). First check: BAAJA signed Dec 3 (time), Texas PUC 59399 vote
   (VST), Dec 4 S&P quarterly index changes, Dec 7 JBIC/NEXI + LEU investor day, Dec 11 CR, Dec 15 PJM auction.
+
+## 2026-12-03 16:51 ET, thread 5 (contracts, grants, courts, jobs, patents): nothing new
+- Quick check (3 searches): no new contract award, court filing or lead-plaintiff order since the Dec 1 thread-5 entry; the
+  NuScale ENTRA1 class actions (Truedson Feb 2026, Chang Nov 11 2026, lead-plaintiff deadline Jan 11 2027) are already on file.
+  No published result yet for the Dec 3 Texas PUC 59399 vote or a Dec 3 BAAJA signing. Price files linked; no test, 0 variants.
+- Next run: thread 1 (local and state decisions). First check: Texas PUC 59399 outcome (VST), BAAJA signing, Dec 7 Hazle Township
+  vote + JBIC/NEXI + LEU investor day, Dec 11 CR, Dec 15 PJM auction, CEG-LS Power close by Dec 31.
