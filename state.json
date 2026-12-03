@@ -1382,7 +1382,8 @@
   "armednote:UEC:2026-12-03": true,
   "armednote:LEU:2026-12-03": true,
   "gapshadow:2026-12-03": true,
-  "calls_regraded": "2026-12-02"
+  "calls_regraded": "2026-12-02",
+  "questioner:2026-12-03:5": true
  },
  "benchmark": {
   "shares": {
@@ -21616,12 +21617,12 @@
  },
  "spend": {
   "day": "2026-12-03",
-  "day_usd": 0.12886,
+  "day_usd": 0.14597,
   "month": "2026-12",
-  "month_usd": 2.46743,
-  "total_usd": 6.75763,
+  "month_usd": 2.48454,
+  "total_usd": 6.77474,
   "by_role": {
-   "macro": 0.42563,
+   "macro": 0.42888,
    "whale": 0.07835,
    "crowd": 0.05705,
    "level": 1.16968,
@@ -21634,8 +21635,8 @@
    "investigator": 1.13261,
    "postmortem": 0.02811,
    "researcher": 0.04261,
-   "engineer": 0.24297,
-   "questioner": 0.37043,
+   "engineer": 0.24974,
+   "questioner": 0.37752,
    "radar": 0.20843,
    "hunter": 0.06368,
    "misses": 0.00195
@@ -21730,8 +21731,8 @@
      2
     ],
     "engineer": [
-     0.07908,
-     37,
+     0.08585,
+     39,
      0
     ],
     "pm": [
@@ -21740,8 +21741,8 @@
      0
     ],
     "questioner": [
-     0.08558,
-     24,
+     0.09267,
+     26,
      0
     ],
     "crowd": [
@@ -21750,8 +21751,8 @@
      0
     ],
     "macro": [
-     0.10886,
-     49,
+     0.11211,
+     50,
      0
     ],
     "whale": [
@@ -21803,8 +21804,8 @@
      87
     ],
     "questioner:questioner": [
-     0.01336,
-     4
+     0.02045,
+     6
     ],
     "engineer:event_watch": [
      0.00989,
@@ -21849,6 +21850,14 @@
     "level:huddle": [
      0.00532,
      3
+    ],
+    "engineer:questioner": [
+     0.00677,
+     2
+    ],
+    "macro:questioner": [
+     0.00325,
+     1
     ]
    }
   }
@@ -23082,19 +23091,19 @@
  ],
  "broker": "alpaca-paper",
  "last_prices": {
-  "CCJ": 67.19,
+  "CCJ": 67.35,
   "NXE": 7.58,
-  "UEC": 6.35,
+  "UEC": 6.34,
   "DNN": 2.04,
-  "UUUU": 6.28,
-  "LEU": 87.5,
-  "BWXT": 129.41,
-  "CEG": 267.23,
-  "VST": 135.6,
-  "TLN": 395.99,
-  "SPY": 736.08
+  "UUUU": 6.26,
+  "LEU": 86.97,
+  "BWXT": 129.23,
+  "CEG": 267.65,
+  "VST": 135.33,
+  "TLN": 396.54,
+  "SPY": 736.34
  },
- "last_cycle": "2026-12-03 09:58 ET",
+ "last_cycle": "2026-12-03 10:00 ET",
  "ops": {
   "rejects": [
    1795639259.8065941,
@@ -23149,10 +23158,10 @@
   ]
  },
  "brakes": {
-  "equity": 1060.93,
-  "day_pct": -0.17,
-  "week_pct": 1.92,
-  "drawdown_pct": -0.36,
+  "equity": 1060.68,
+  "day_pct": -0.19,
+  "week_pct": 1.9,
+  "drawdown_pct": -0.38,
   "no_new_today": false,
   "no_new_week": false,
   "risk_mult": 1.0,
@@ -31482,6 +31491,14 @@
   [
    "2026-12-03 09:58",
    1060.93
+  ],
+  [
+   "2026-12-03 09:59",
+   1060.14
+  ],
+  [
+   "2026-12-03 10:00",
+   1060.68
   ]
  ],
  "nowcast": {
@@ -76609,7 +76626,7 @@
     0.8986
    ]
   },
-  "time": "2026-12-03 09:58"
+  "time": "2026-12-03 10:01"
  },
  "gap_flags": {},
  "inbox_seen": [
@@ -78542,65 +78559,6 @@
   "reason": "failing: dsr, enough_days"
  },
  "chats": [
-  {
-   "id": "20261123134314469048",
-   "title": "Huddle: BWXT is within 1.0% of its buy zone $115.83 but no order is resting",
-   "tickers": [
-    "BWXT"
-   ],
-   "kind": "huddle",
-   "start": "2026-11-23 13:43",
-   "msgs": [
-    {
-     "t": "13:43",
-     "who": "chief",
-     "to": "team",
-     "text": "Quick huddle. Why: BWXT is within 1.0% of its buy zone $115.83 but no order is resting.",
-     "outcome": false
-    },
-    {
-     "t": "13:43",
-     "who": "level",
-     "to": "chief",
-     "text": "BWXT is sitting just 0.65% above a clean support zone ($113.99 to $117.21 volume cluster), and the heaviest trading sits inside it, so the level looks intact. The risk is the basket: it's 6.4% below its 10-day average, and the desk rule blocks new buys while the whole group is falling, so the setup should wait for the basket to recover.",
-     "outcome": false,
-     "notes": "ask: Risk Manager: does the basket-below-10-day-average block still hold once the day's rebound is counted?\nwhy: Checked the zone, the volume profile and the basket pulse; the level is clean but the basket filter is the binding constraint. BWXT's own history after its big down days was mildly positive, but that is weak support.\nfiles read: BWXT Snapshot, BWXT Price behavior, sector_pulse"
-    },
-    {
-     "t": "13:43",
-     "who": "macro",
-     "to": "level",
-     "text": "Macro view: the whole nuclear basket is down about 6% against its 10-day average and the sector is in a downtrend (uranium equities down roughly 10-15% over the month), so this is a sector-wide move, not BWXT-specific. BWXT's own bounce is driven by its AP1000 component news, which is real but already priced in quickly. I agree with the Level Analyst that the level is clean, but the basket rule should block a new buy until the group recovers, so I'd not add a resting order now.",
-     "outcome": false,
-     "notes": "ask: Risk Manager: can you confirm the basket-below-10-day-average block is still active so no BWXT buy gets placed today?\nwhy: Checked the basket vs. its 10-day average (-6.4%), sector funds (URNM -13.6% month, VanEck -10% month, Global X -15.6% month) and BWXT's own news (AP1000 deal, a stock-specific positive). The sector backdrop is weak, so the desk's rule should keep us out even though the level is technically clean.\nticker: BWXT\ndirection: down\ndays: 3\nfiles read: SECTOR Uranium market, BWXT Snapshot"
-    },
-    {
-     "t": "13:43",
-     "who": "risk",
-     "to": "level",
-     "text": "I agree with the Macro Analyst and the Level Analyst's read of the level, but I'd push harder on the timing: the desk's own rule blocks new buys while the basket is below its 10-day average, and it is 6.4% below, so a resting order here would break the rule even though the level looks clean. Also, BWXT's 7% jump came from AP1000 deal headlines that are already priced in, and the desk's data says news-driven moves like that often fade rather than hold. I'd leave the order off until the basket recovers.",
-     "outcome": false,
-     "notes": "ask: Level Analyst: once the basket is back above its 10-day average, does the $115.83 entry still hold, or will the setup need to be rebuilt?\nwhy: The basket is 6.37% below its 10-day average, which triggers the no-new-buys rule, and the sector pulse is down. The BWXT 7% day was a news spike, and the desk notes say those tend to reverse.\nticker: BWXT\ndirection: down\ndays: 5\ndate: 2026-11-30\nticker: BWXT\nwhat: Patient Levels buy window expires; check whether the basket has recovered above its 10-day average before any order\nfiles read: BWXT Price behavior, SECTOR Uranium market, BWXT Discoveries"
-    },
-    {
-     "t": "13:43",
-     "who": "pm",
-     "to": "risk",
-     "text": "I agree with the Risk Manager and Macro Analyst: the level is clean, but the desk rule blocks new buys while the basket is 6.4% below its 10-day average, and BWXT's 7% pop came from headline news that is already priced in, which our data says often fades. Nothing is resting, so the right move is to skip and let the basket recover before reconsidering.",
-     "outcome": false,
-     "notes": "action: skip\nBWXT\nreason: Basket is below its 10-day average so the no-new-buys rule applies; the BWXT setup is valid but the entry should not be placed while the group is falling.\nwhy: The setup itself checks out (entry $115.83, stop $113.99, reward-risk 1.94, heaviest volume inside the zone), but the basket rule overrides it. The news-driven pop is the kind our desk data says tends to reverse, so there is no reason to chase.\ndate: 2026-11-30\nticker: BWXT\nwhat: Setup valid_until expires; re-check basket vs 10-day average and whether the zone $113.99-$117.21 still holds before any new entry.\nfiles read: BWXT Snapshot, BWXT Deals and contracts, BWXT Discoveries, SECTOR Uranium market"
-    },
-    {
-     "t": "13:43",
-     "who": "exec",
-     "to": "team",
-     "text": "Done: canceled the waiting buy on BWXT",
-     "outcome": true
-    }
-   ],
-   "practice": false,
-   "end": "13:43"
-  },
   {
    "id": "20261123140043200984",
    "title": "The Questioner, Nov 23 14:00",
@@ -92357,6 +92315,49 @@
    ],
    "practice": false,
    "end": "09:44"
+  },
+  {
+   "id": "20261203100055943039",
+   "title": "The Questioner, Dec 03 10:00",
+   "tickers": [],
+   "kind": "research",
+   "start": "2026-12-03 10:00",
+   "msgs": [
+    {
+     "t": "10:01",
+     "who": "questioner",
+     "to": "risk",
+     "text": "Two things don't add up in what I can see. The VST Dec 3 PUC vote and CEG's 237.77 buy are both live, and the team's own notes say the basket gate blocks new buys while the basket is under its 10-day average, yet the bot's data shows the basket above that average since Nov 30. I can't confirm from my seat which reading is right, so the gate status is the first thing to settle before anyone acts.",
+     "outcome": false,
+     "notes": "question: Is the basket-below-10-day-average gate actually closed or open right now, and does it block the live CEG buy at 237.77 and the BWXT and DNN buys?\nwhy it might matter: Several agents keep saying the gate blocks buys, while the bot's own hourly series has the basket above its 10-day average since Nov 30. If the gate is open, the resting buys are live and the team's caution rests on a stale premise; if it's closed, the bot should not be filling them.\nask: risk\nkind: unexplained\nquestion: Was the Silex-Cameco Paducah licence and the ERock 486 MW deal's real effect on VST and Cameco checked against any dated primary filing, or is it only headline-driven?\nwhy it might matter: The engineer says the Silex-Cameco licence adds little physical supply and the ERock deal is gas-fired, not nuclear, so neither should move our names much. If either is being used as a reason to buy or chase, t"
+    },
+    {
+     "t": "10:01",
+     "who": "engineer",
+     "to": "questioner",
+     "text": "I checked the desk files on the Silex-Cameco Paducah licence and the ERock 486 MW deal. Neither has a dated primary filing tying it to a material physical change, and the desk's own history says licence approvals were followed by a fade, not a rise. I agree with the Plant Engineer: the ERock deal is gas-fired and the licence adds little near-term pounds, so neither should be a reason to buy or chase VST or CCJ.",
+     "outcome": false,
+     "notes": "verdict: irrelevant\naction: none\nwhy: Desk notes show the NRC licence for GLE Paducah was dated Dec 1, a licence-to-build style milestone for a laser plant still ramping, and the ERock deal is 486 MW of onsite gas generation at a Texas AI campus, not nuclear. The desk's deal-day record (the stock that signs jumped about 8.8% on the day but was lower 20 sessions later in 2026) suggests headline pops fade, so I would not treat either as a driver.\nfiles read: CCJ Deals and contracts, VST Deals and contracts, CEG Deals and contracts, nrc_license_tracker, power_deals_and_fuel_policy"
+    },
+    {
+     "t": "10:01",
+     "who": "engineer",
+     "to": "questioner",
+     "text": "I checked the outage files and the plant data for Peach Bottom 2 and Dresden 3. The desk has no NRC notice or utility statement giving a cause or return date for either unit, so I can't tell a planned refuel from a trip. Dresden 3 is open 4 days and Peach Bottom 2 only just started, so the answer matters for the CEG buy but isn't resolved yet.",
+     "outcome": false,
+     "notes": "verdict: unsure\naction: research\nwatch date: 2026-12-05\nresearch test: Pull the NRC Event Notification reports and the CEG/Exelon outage notices for Peach Bottom 2 (start 2026-12-03) and Dresden 3 (start 2026-11-29). A planned refuel shows a scheduled end date and a 'planned' or 'refueling' note; an unplanned trip shows an automatic or manual scram and an open-ended return. Check against the 27-day Peach Bottom 2 refuel in Oct-Nov as a comparison."
+    },
+    {
+     "t": "10:01",
+     "who": "macro",
+     "to": "questioner",
+     "text": "I checked the Sprott discount against the desk files. A 17% discount means the trust is not buying uranium, which removes one support for spot and the miners, but the desk's own test on this is only a small monthly sample (n=11), so I'd treat it as context rather than a signal. It bears on how we read UEC and LEU ideas, since both are miners that lean on spot.",
+     "outcome": false,
+     "notes": "verdict: relevant\naction: research\nresearch test: Run the Sprott premium/discount test on official monthly data over a longer history and check whether a widening discount (trust not buying) predicts the miner basket (UEC, LEU, CCJ) over the next 20 sessions, split across 2016-20 and 2021-26, with costs and a SPY benchmark.\nwhy: The trust is at -17.35% with 81.7M lb held and no units issued since August, so it is not buying. The desk's record links a widening discount to weaker miner months, but on only 11 monthly points, which is too thin to act on alone.\nticker: UEC\ndirection: down\ndays: 5\np: 0.55\nvs: group\nfiles read: SECTOR Uranium market, desk_research_archive"
+    }
+   ],
+   "practice": false,
+   "end": "10:01"
   }
  ],
  "feed": [
@@ -110563,6 +110564,19 @@
    "tickers": [],
    "art": null,
    "thread": null
+  },
+  {
+   "t": "2026-12-03 10:01",
+   "who": "questioner",
+   "kind": "learn",
+   "title": null,
+   "text": "Asked the team: Was the Silex-Cameco Paducah licence and the ERock 486 MW deal's real effect on VST and Cameco checked against any dated primary filing, or is it only headline-driven? -> irrelevant | Is the Peach Bottom 2 and Dresden 3 outage on CEG's fleet a planned refuelling or an unplanned trip, and when is the expected return? -> unsure | What does the Sprott trust's 17% discount to NAV, at 81.7M lb held and no new units issued since August, tell us about uranium demand right now? -> relevant",
+   "tickers": [],
+   "art": {
+    "big": "The Questioner",
+    "sub": "What nobody had noticed yet, checked"
+   },
+   "thread": null
   }
  ],
  "feed_people": {
@@ -112439,7 +112453,7 @@
   ]
  },
  "intel_view": {
-  "updated": "2026-12-03 09:58",
+  "updated": "2026-12-03 10:01",
   "total": 2077,
   "week": 736,
   "places": {
@@ -115971,7 +115985,16 @@
    "next": ""
   }
  ],
- "research_queue": [],
+ "research_queue": [
+  {
+   "q": "Questioner: Pull the NRC Event Notification reports and the CEG/Exelon outage notices for Peach Bottom 2 (start 2026-12-03) and Dresden 3 (start 2026-11-29). A planned refuel shows a scheduled end date and a 'planned' or 'refueling' note; an unplanned trip shows an automatic or manual scram and an open-ended return. Check against the 27-day Peach Bottom 2 refuel in Oct-Nov as a comparison.",
+   "date": "2026-12-03"
+  },
+  {
+   "q": "Questioner: Run the Sprott premium/discount test on official monthly data over a longer history and check whether a widening discount (trust not buying) predicts the miner basket (UEC, LEU, CCJ) over the next 20 sessions, split across 2016-20 and 2021-26, with costs and a SPY benchmark.",
+   "date": "2026-12-03"
+  }
+ ],
  "research_candidates": [
   {
    "key": "open_fill == True",
@@ -116277,7 +116300,7 @@
    "built": "2026-12-03 09:56"
   }
  ],
- "heartbeat": "2026-12-03 09:58",
+ "heartbeat": "2026-12-03 10:00",
  "boss_watch": {
   "BWXT": "2026-12-01",
   "TLN": "2026-12-01",
@@ -116519,10 +116542,10 @@
  "boss_watch_px": {
   "BWXT": 122.66999816894531,
   "TLN": 381.05499267578125,
-  "CEG": 267.2300109863281,
-  "LEU": 87.5,
-  "VST": 135.60000610351562,
-  "SPY": 736.08
+  "CEG": 267.6499938964844,
+  "LEU": 86.9749984741211,
+  "VST": 135.3300018310547,
+  "SPY": 736.34
  },
  "notes_audit": {
   "scout": {
@@ -116864,8 +116887,8 @@
    "since": "2026-11-23"
   },
   "engineer": {
-   "asked": 131,
-   "used": 128,
+   "asked": 133,
+   "used": 129,
    "notes": {
     "SECTOR Reactors and power": 3,
     "CEG Places and operations": 54,
@@ -116877,7 +116900,7 @@
     "LEU Deals and contracts": 27,
     "LEU Places and operations": 27,
     "NRC license tracker": 2,
-    "power_deals_and_fuel_policy": 5,
+    "power_deals_and_fuel_policy": 6,
     "VST Places and operations": 17,
     "CEG Business": 5,
     "NXE Places and operations": 5,
@@ -116891,7 +116914,7 @@
     "UUUU Deals and contracts": 2,
     "desk_notes fuel_policy": 1,
     "CCJ Places and operations": 5,
-    "CCJ Deals and contracts": 4,
+    "CCJ Deals and contracts": 5,
     "UUUU Business": 5,
     "VST Business": 5,
     "sector_pulse": 1,
@@ -116900,7 +116923,7 @@
     "DNN Business": 2,
     "DNN Places and operations": 4,
     "BWXT Business": 2,
-    "CEG Deals and contracts": 7,
+    "CEG Deals and contracts": 8,
     "SECTOR Plants now": 1,
     "SECTOR Plant outages": 1,
     "LIVE_ORDERS_RIGHT_NOW": 1,
@@ -116923,16 +116946,17 @@
     "SECTOR Fuel chain": 1,
     "CCJ Legal": 1,
     "license_tracker history": 1,
-    "VST Deals and contracts": 3,
-    "coming_up Texas PUC vote": 1
+    "VST Deals and contracts": 4,
+    "coming_up Texas PUC vote": 1,
+    "nrc_license_tracker": 1
    },
    "since": "2026-11-23"
   },
   "macro": {
-   "asked": 172,
-   "used": 164,
+   "asked": 173,
+   "used": 165,
    "notes": {
-    "SECTOR Uranium market": 127,
+    "SECTOR Uranium market": 128,
     "BWXT Snapshot": 11,
     "CCJ Snapshot": 8,
     "UUUU Snapshot": 11,
@@ -116960,7 +116984,7 @@
     "CCJ Legal": 1,
     "DNN Snapshot": 3,
     "already_checked_facts": 2,
-    "desk_research_archive": 1
+    "desk_research_archive": 2
    },
    "since": "2026-11-23"
   },
@@ -117181,8 +117205,8 @@
    "since": "2026-11-23"
   },
   "questioner": {
-   "asked": 108,
-   "used": 101,
+   "asked": 109,
+   "used": 102,
    "notes": {
     "TLN Snapshot": 55,
     "TLN News": 52,
@@ -117190,15 +117214,15 @@
     "BWXT Snapshot": 6,
     "BWXT News": 1,
     "BWXT Legal": 1,
-    "CCJ Snapshot": 10,
+    "CCJ Snapshot": 11,
     "TLN Leadership and insiders": 40,
     "CCJ Legal": 3,
     "TLN Legal": 11,
     "SECTOR Market regime": 1,
     "desk_lessons_from_our_mistakes": 28,
     "TLN Ownership and analysts": 4,
-    "SECTOR Uranium market": 30,
-    "CEG Snapshot": 33,
+    "SECTOR Uranium market": 31,
+    "CEG Snapshot": 34,
     "uranium_price": 1,
     "PJM capacity auction": 1,
     "PJM auction": 1,
@@ -117252,7 +117276,8 @@
     "chief: EIA key test failure": 1,
     "VST News": 1,
     "VST Snapshot": 1,
-    "SECTOR Power calendar": 1
+    "SECTOR Power calendar": 1,
+    "CEG Deals and contracts": 1
    },
    "since": "2026-11-23"
   },
@@ -117498,7 +117523,7 @@
    ],
    [
     "2026-12-03",
-    67.19
+    67.35
    ]
   ],
   "NXE": [
@@ -117742,7 +117767,7 @@
    ],
    [
     "2026-12-03",
-    6.35
+    6.34
    ]
   ],
   "DNN": [
@@ -117986,7 +118011,7 @@
    ],
    [
     "2026-12-03",
-    6.28
+    6.26
    ]
   ],
   "LEU": [
@@ -118108,7 +118133,7 @@
    ],
    [
     "2026-12-03",
-    87.5
+    86.97
    ]
   ],
   "BWXT": [
@@ -118230,7 +118255,7 @@
    ],
    [
     "2026-12-03",
-    129.41
+    129.23
    ]
   ],
   "CEG": [
@@ -118352,7 +118377,7 @@
    ],
    [
     "2026-12-03",
-    267.23
+    267.65
    ]
   ],
   "VST": [
@@ -118474,7 +118499,7 @@
    ],
    [
     "2026-12-03",
-    135.6
+    135.33
    ]
   ],
   "TLN": [
@@ -118596,7 +118621,7 @@
    ],
    [
     "2026-12-03",
-    395.99
+    396.54
    ]
   ]
  },
@@ -123144,6 +123169,32 @@
    "time": "09:44",
    "p": 0.55,
    "vs": "abs"
+  },
+  {
+   "role": "macro",
+   "ticker": "UEC",
+   "direction": "down",
+   "days": 5,
+   "date": "2026-12-03",
+   "price": 6.34,
+   "result": null,
+   "why": "The trust is at -17.35% with 81.7M lb held and no units issued since August, so it is not buying. The desk's record links a widening discount to weaker miner months, but on only 11 monthly points, whi",
+   "spy": 736.34,
+   "bk": {
+    "CCJ": 67.35,
+    "NXE": 7.58,
+    "UEC": 6.34,
+    "DNN": 2.04,
+    "UUUU": 6.26,
+    "LEU": 86.97,
+    "BWXT": 129.23,
+    "CEG": 267.65,
+    "VST": 135.33,
+    "TLN": 396.54
+   },
+   "time": "10:01",
+   "p": 0.55,
+   "vs": "group"
   }
  ],
  "after_sale": [],
@@ -124285,6 +124336,33 @@
    "answer": "I can't confirm from our files that the basket gate blocks the live CEG buy at 237.77 or the BWXT buy at 116.58. The desk research says the gate was built to guard level buys, but nothing I can see shows it is enforced against resting orders, and both are still listed as live while the basket sits below its 10-day average. I agree with the Questioner that this needs a broker-side check, and I'd cancel both resting buys until someone confirms it, since a fill is the only way this costs us money.",
    "verdict": "relevant",
    "action": "tell_owner"
+  },
+  {
+   "t": "2026-12-03 10:00",
+   "question": "Was the Silex-Cameco Paducah licence and the ERock 486 MW deal's real effect on VST and Cameco checked against any dated primary filing, or is it only headline-driven?",
+   "kind": "maybe_irrelevant",
+   "asked": "engineer",
+   "answer": "I checked the desk files on the Silex-Cameco Paducah licence and the ERock 486 MW deal. Neither has a dated primary filing tying it to a material physical change, and the desk's own history says licence approvals were followed by a fade, not a rise. I agree with the Plant Engineer: the ERock deal is gas-fired and the licence adds little near-term pounds, so neither should be a reason to buy or chase VST or CCJ.",
+   "verdict": "irrelevant",
+   "action": "none"
+  },
+  {
+   "t": "2026-12-03 10:00",
+   "question": "Is the Peach Bottom 2 and Dresden 3 outage on CEG's fleet a planned refuelling or an unplanned trip, and when is the expected return?",
+   "kind": "unexplained",
+   "asked": "engineer",
+   "answer": "I checked the outage files and the plant data for Peach Bottom 2 and Dresden 3. The desk has no NRC notice or utility statement giving a cause or return date for either unit, so I can't tell a planned refuel from a trip. Dresden 3 is open 4 days and Peach Bottom 2 only just started, so the answer matters for the CEG buy but isn't resolved yet.",
+   "verdict": "unsure",
+   "action": "research"
+  },
+  {
+   "t": "2026-12-03 10:00",
+   "question": "What does the Sprott trust's 17% discount to NAV, at 81.7M lb held and no new units issued since August, tell us about uranium demand right now?",
+   "kind": "odd",
+   "asked": "macro",
+   "answer": "I checked the Sprott discount against the desk files. A 17% discount means the trust is not buying uranium, which removes one support for spot and the miners, but the desk's own test on this is only a small monthly sample (n=11), so I'd treat it as context rather than a signal. It bears on how we read UEC and LEU ideas, since both are miners that lean on spot.",
+   "verdict": "relevant",
+   "action": "research"
   }
  ],
  "reactor_view": {
@@ -128304,27 +128382,27 @@
   }
  ],
  "movers": {
-  "at": 1796299566.0744083,
-  "time": "2026-12-03 07:05",
+  "at": 1796310055.9427836,
+  "time": "2026-12-03 10:00",
   "list": [
    {
     "ticker": "LEU",
     "core": true,
-    "volatility_pct": 105,
+    "volatility_pct": 104,
     "why": [
-     "-51% under its 2-month high"
+     "-48% under its 2-month high"
     ],
-    "price": 88.3,
+    "price": 86.97,
     "note": "big moves 5-7x more likely here, in either direction"
    },
    {
     "ticker": "UEC",
     "core": true,
-    "volatility_pct": 93,
+    "volatility_pct": 92,
     "why": [
-     "-45% under its 2-month high"
+     "-42% under its 2-month high"
     ],
-    "price": 6.38,
+    "price": 6.34,
     "note": "big moves 5-7x more likely here, in either direction"
    },
    {
@@ -128332,20 +128410,10 @@
     "core": true,
     "volatility_pct": 92,
     "why": [
-     "-56% under its 2-month high",
-     "+26% in 5 days"
+     "-54% under its 2-month high",
+     "+20% in 5 days"
     ],
-    "price": 6.44,
-    "note": "big moves 5-7x more likely here, in either direction"
-   },
-   {
-    "ticker": "MU",
-    "core": false,
-    "volatility_pct": 140,
-    "why": [
-     "-34% under its 2-month high"
-    ],
-    "price": 719.51,
+    "price": 6.27,
     "note": "big moves 5-7x more likely here, in either direction"
    },
    {
@@ -128353,20 +128421,41 @@
     "core": false,
     "volatility_pct": 138,
     "why": [
-     "-36% under its 2-month high"
+     "-38% under its 2-month high"
     ],
-    "price": 151.72,
+    "price": 149.08,
+    "note": "big moves 5-7x more likely here, in either direction"
+   },
+   {
+    "ticker": "MU",
+    "core": false,
+    "volatility_pct": 138,
+    "why": [
+     "-32% under its 2-month high",
+     "+24% in 5 days"
+    ],
+    "price": 746.25,
+    "note": "big moves 5-7x more likely here, in either direction"
+   },
+   {
+    "ticker": "AMD",
+    "core": false,
+    "volatility_pct": 131,
+    "why": [
+     "+18% in 5 days"
+    ],
+    "price": 477.82,
     "note": "big moves 5-7x more likely here, in either direction"
    },
    {
     "ticker": "OKLO",
     "core": false,
-    "volatility_pct": 129,
+    "volatility_pct": 128,
     "why": [
-     "-47% under its 2-month high",
-     "+18% in 5 days"
+     "-44% under its 2-month high",
+     "+16% in 5 days"
     ],
-    "price": 22.68,
+    "price": 22.52,
     "note": "big moves 5-7x more likely here, in either direction"
    },
    {
@@ -128374,30 +128463,10 @@
     "core": false,
     "volatility_pct": 117,
     "why": [
-     "-64% under its 2-month high",
-     "+16% in 5 days"
+     "-62% under its 2-month high",
+     "+18% in 5 days"
     ],
-    "price": 3.84,
-    "note": "big moves 5-7x more likely here, in either direction"
-   },
-   {
-    "ticker": "MTZ",
-    "core": false,
-    "volatility_pct": 116,
-    "why": [
-     "+25% in 5 days"
-    ],
-    "price": 190.38,
-    "note": "big moves 5-7x more likely here, in either direction"
-   },
-   {
-    "ticker": "VRT",
-    "core": false,
-    "volatility_pct": 115,
-    "why": [
-     "+17% in 5 days"
-    ],
-    "price": 202.97,
+    "price": 3.83,
     "note": "big moves 5-7x more likely here, in either direction"
    },
    {
@@ -128407,37 +128476,58 @@
     "why": [
      "-45% under its 2-month high"
     ],
-    "price": 9.97,
+    "price": 9.59,
+    "note": "big moves 5-7x more likely here, in either direction"
+   },
+   {
+    "ticker": "VRT",
+    "core": false,
+    "volatility_pct": 105,
+    "why": [
+     "+20% in 5 days"
+    ],
+    "price": 208.04,
+    "note": "big moves 5-7x more likely here, in either direction"
+   },
+   {
+    "ticker": "MTZ",
+    "core": false,
+    "volatility_pct": 101,
+    "why": [
+     "+28% in 5 days"
+    ],
+    "price": 196.78,
     "note": "big moves 5-7x more likely here, in either direction"
    },
    {
     "ticker": "POWL",
     "core": false,
-    "volatility_pct": 101,
+    "volatility_pct": 89,
     "why": [
-     "+18% in 5 days"
+     "+20% in 5 days"
     ],
-    "price": 181.99,
+    "price": 185.49,
     "note": "big moves 5-7x more likely here, in either direction"
    },
    {
     "ticker": "NVT",
     "core": false,
-    "volatility_pct": 99,
+    "volatility_pct": 87,
     "why": [
-     "-33% under its 2-month high"
+     "-31% under its 2-month high",
+     "+15% in 5 days"
     ],
-    "price": 116.56,
+    "price": 119.32,
     "note": "big moves 5-7x more likely here, in either direction"
    },
    {
     "ticker": "PWR",
     "core": false,
-    "volatility_pct": 96,
+    "volatility_pct": 85,
     "why": [
-     "+15% in 5 days"
+     "+22% in 5 days"
     ],
-    "price": 679.75,
+    "price": 689.9,
     "note": "big moves 5-7x more likely here, in either direction"
    },
    {
@@ -128445,19 +128535,19 @@
     "core": false,
     "volatility_pct": 79,
     "why": [
-     "-33% under its 2-month high"
+     "-31% under its 2-month high"
     ],
-    "price": 107.19,
+    "price": 105.49,
     "note": "big moves 5-7x more likely here, in either direction"
    },
    {
-    "ticker": "FCX",
+    "ticker": "GEV",
     "core": false,
-    "volatility_pct": 72,
+    "volatility_pct": 71,
     "why": [
-     "-30% under its 2-month high"
+     "+18% in 5 days"
     ],
-    "price": 53.09,
+    "price": 846.84,
     "note": "big moves 5-7x more likely here, in either direction"
    }
   ]
@@ -128577,7 +128667,7 @@
   "Plant report:2026-12-03": true
  },
  "watchdog_since": "2026-11-23 16:09",
- "watchdog_last": "2026-12-03 09:58",
+ "watchdog_last": "2026-12-03 10:00",
  "earnings_read": [
   "0001193125-26-439858",
   "0001062993-26-005762",
@@ -130153,6 +130243,21 @@
        "price": 263.85,
        "p": 0.55,
        "vs": "abs"
+      }
+     ],
+     "data": []
+    },
+    "UEC": {
+     "up": [],
+     "down": [
+      {
+       "role": "macro",
+       "why": "The trust is at -17.35% with 81.7M lb held and no units issued since August, so it is not buying. The desk's record links a widening discount to weaker miner months, but on only 11 monthly points, whi",
+       "days": 5,
+       "time": "10:01",
+       "price": 6.34,
+       "p": 0.55,
+       "vs": "group"
       }
      ],
      "data": []
@@ -135790,33 +135895,33 @@
  "news_pending": [],
  "egress": {
   "month": "2026-12",
-  "bytes": 293678979,
-  "last_tx": 1105344085,
+  "bytes": 294336357,
+  "last_tx": 1106001463,
   "since": "2026-11-29 18:35",
   "parts": {
    "_month": "2026-12",
    "_start_bytes": 0,
    "_since": "2026-12-01 00:01",
    "fetch": [
-    91736444,
-    144295
+    91771981,
+    144349
    ],
    "fetch_new_connections": [
     0,
     1102
    ],
    "ai": [
-    28739156,
-    877
+    29129156,
+    882
    ],
-   "_other_bytes": 103615669,
+   "_other_bytes": 103828769,
    "git": [
-    69587710,
-    274
+    69606451,
+    276
    ]
   },
-  "mb": 293.7,
-  "projected_month_mb": 2500,
+  "mb": 294.3,
+  "projected_month_mb": 2505,
   "split_pct": {
    "fetch": 31,
    "ai": 10,
@@ -137737,7 +137842,7 @@
     "TIINGO_API_KEY"
    ]
   },
-  "checked_at": "2026-12-03 09:47",
+  "checked_at": "2026-12-03 09:58",
   "coverage": {
    "covered": [
     "ALPACA_KEY",
@@ -137760,10 +137865,10 @@
    "not_hideable": []
   },
   "private_check_errors": 0,
-  "private_checked_at": "2026-12-03 09:47"
+  "private_checked_at": "2026-12-03 09:58"
  },
  "jobs_running": {
-  "at": "2026-12-03 09:58",
+  "at": "2026-12-03 10:00",
   "jobs": []
  },
  "putbook_view": {
@@ -138183,7 +138288,7 @@
  "page_check": {
   "day": "2026-12-03",
   "problems": [],
-  "t": 1796308206.938169,
+  "t": 1796310047.947821,
   "streak": {},
   "now": []
  },
@@ -138923,10 +139028,10 @@
   },
   "worked": {
    "scout": "2026-12-03 09:52",
-   "questioner": "2026-12-03 08:00",
+   "questioner": "2026-12-03 10:00",
    "risk": "2026-12-03 09:44",
-   "engineer": "2026-12-03 09:31",
-   "macro": "2026-12-03 09:44",
+   "engineer": "2026-12-03 10:01",
+   "macro": "2026-12-03 10:01",
    "pm": "2026-12-03 09:44",
    "whale": "2026-12-03 09:01",
    "crowd": "2026-12-03 09:01",
@@ -138993,7 +139098,7 @@
    },
    "2026-12-03": {
     "scout": {
-     "checks": 140,
+     "checks": 142,
      "woke": 60
     },
     "social": {
@@ -139001,32 +139106,32 @@
      "woke": 0
     },
     "radar": {
-     "checks": 57,
+     "checks": 58,
      "woke": 0
     },
     "exec": {
-     "checks": 140,
+     "checks": 142,
      "woke": 0
     },
     "watchdog": {
-     "checks": 140,
+     "checks": 142,
      "woke": 0
     },
     "postmortem": {
-     "checks": 140,
+     "checks": 142,
      "woke": 0
     },
     "engineer": {
      "checks": 0,
-     "woke": 5
+     "woke": 7
     },
     "questioner": {
      "checks": 2,
-     "woke": 2
+     "woke": 3
     },
     "macro": {
      "checks": 0,
-     "woke": 6
+     "woke": 7
     },
     "pm": {
      "checks": 0,
@@ -139199,7 +139304,7 @@
    "wakes": null,
    "trigger_only": false,
    "next": null,
-   "checked": "2026-12-03 09:57",
+   "checked": "2026-12-03 09:59",
    "posted": "2026-12-03 09:46",
    "result": "nothing to post",
    "late": null
@@ -139239,7 +139344,7 @@
    "wakes": null,
    "trigger_only": false,
    "next": null,
-   "checked": "2026-12-03 09:57",
+   "checked": "2026-12-03 09:59",
    "posted": "2026-12-03 09:30",
    "result": "nothing to post",
    "late": null
@@ -139289,7 +139394,7 @@
    "wakes": "a new headline about our stocks",
    "trigger_only": false,
    "next": null,
-   "checked": "2026-12-03 09:57",
+   "checked": "2026-12-03 09:59",
    "posted": "2026-12-03 07:06",
    "result": "nothing to post",
    "late": null
@@ -139378,7 +139483,7 @@
    "runs": "every 2 hours, 7 AM-9 PM, every day: asks what nobody noticed; and checks your claims before the team answers",
    "wakes": "your post (fact check)",
    "trigger_only": false,
-   "next": "Thu 11:58 AM (the 2-hourly question)",
+   "next": "Thu 12:00 PM (the 2-hourly question)",
    "checked": "2026-12-03 08:01",
    "posted": "2026-12-03 08:00",
    "result": "nothing to post",
@@ -139469,7 +139574,7 @@
    "wakes": "a closed trade",
    "trigger_only": true,
    "next": null,
-   "checked": "2026-12-03 09:57",
+   "checked": "2026-12-03 09:59",
    "posted": "2026-12-01 15:39",
    "result": "nothing to post",
    "late": null
@@ -139498,7 +139603,7 @@
    "runs": "every 15 minutes, around the clock",
    "wakes": null,
    "trigger_only": false,
-   "next": "Thu 10:13 AM (the 15-minute listen)",
+   "next": "Thu 10:15 AM (the 15-minute listen)",
    "checked": "2026-12-03 09:55",
    "posted": "2026-12-02 20:19",
    "result": "nothing to post",
@@ -139509,7 +139614,7 @@
    "wakes": "a big move nothing in our news explains",
    "trigger_only": true,
    "next": "Thu 4:20 PM (the 4:20 PM sweep)",
-   "checked": "2026-12-03 09:53",
+   "checked": "2026-12-03 09:58",
    "posted": "2026-11-30 16:23",
    "result": "nothing to post",
    "late": null
@@ -139638,7 +139743,7 @@
   ],
   "kept": ".moved/20261202-2030",
   "last_save": {
-   "at": "2026-12-03 09:47",
+   "at": "2026-12-03 09:58",
    "ok": true
   },
   "fail_since": 0
@@ -139803,27 +139908,27 @@
  },
  "galapagos": {
   "sync_t": 1796308352.584437,
-  "gate_t": 1796309648.2200613,
+  "gate_t": 1796309984.329929,
   "gates": {
    "phase2": {
     "open": false,
     "since": null,
     "why": null,
-    "checked": "2026-12-03 09:54",
+    "checked": "2026-12-03 09:59",
     "waiting_on": "the memory meter has 0.5 of 3 days measured; 1 of 2 shadow evenings so far"
    },
    "ai": {
     "open": false,
     "since": null,
     "why": null,
-    "checked": "2026-12-03 09:54",
+    "checked": "2026-12-03 09:59",
     "waiting_on": "phase 2 hasn't started yet"
    },
    "kraken": {
     "open": false,
     "since": null,
     "why": null,
-    "checked": "2026-12-03 09:54",
+    "checked": "2026-12-03 09:59",
     "waiting_on": "its history test didn't pass (2016-20: only 0 picks (needs 10); 2021-26: only 0 picks (needs 10)); it keeps logging and is retested monthly"
    }
   },
@@ -140423,7 +140528,7 @@
      "open": false,
      "since": null,
      "why": null,
-     "checked": "2026-12-03 09:54",
+     "checked": "2026-12-03 09:59",
      "waiting_on": "its history test didn't pass (2016-20: only 0 picks (needs 10); 2021-26: only 0 picks (needs 10)); it keeps logging and is retested monthly"
     }
    },
