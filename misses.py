@@ -603,6 +603,17 @@ def _eval_daily(items, today, load=None):
     return n
 
 
+FALSE_GATE_FROM = "2026-11-29"  # from Nov 29 the code pauses level buys itself while the basket gate is shut and asks no
+# agent (decision "PAUSED"), so an agent's skip that blames a closed gate was made while the gate was open: a skip on a
+# false premise (Night Shift round 137: 85 of them Nov 30-Dec 2, from old lessons). Re-graded as process misses.
+
+
+def false_gate_premise(x):
+    import agents
+    return (x.get("decision") not in ("ARM", "PAUSED") and str(x.get("date") or "") >= FALSE_GATE_FROM
+            and bool(agents.GATE_CLOSED_RX.search(str(x.get("reason") or ""))))
+
+
 def grade_skips(st, today, load=None):
     """Were the skips right? Every setup decision is kept in memory/skip_grades.json, one per stock, day and entry (the
     hourly repeats of one setup are one bet), so the record isn't limited by the state's 500-line log. Each is graded 8
@@ -623,6 +634,9 @@ def grade_skips(st, today, load=None):
                          "fill": bool(s.get("would_fill")) if s.get("evaluated") else None,
                          "ret": s.get("would_ret_pct") if s.get("evaluated") else None,
                          "graded": bool(s.get("evaluated")), "reason": str(s.get("reason") or "")[:100]}
+    for x in d["items"].values():
+        if false_gate_premise(x):
+            x["premise"] = "false: the gate was open"
     try:
         _eval_daily(list(d["items"].values()), today, load)
     except Exception as e:
@@ -631,8 +645,9 @@ def grade_skips(st, today, load=None):
     json.dump(d, open(SKIPS + ".tmp", "w"), indent=0)
     os.replace(SKIPS + ".tmp", SKIPS)
     groups = {"Level Analyst (SKIP)": lambda x: x["decision"] not in ("ARM", "PAUSED"),
+              "Level Analyst skips on a false premise (gate was open)": lambda x: str(x.get("premise", "")).startswith("false"),
               "basket rule (PAUSED)": lambda x: x["decision"] == "PAUSED", "taken (ARM)": lambda x: x["decision"] == "ARM"}
-    n_trials = 2  # two deciders graded: the agent and the rule
+    n_trials = 2  # two deciders graded: the agent and the rule (the false-premise group is a slice of the agent's skips)
     bar = round(max(2.0, (2 * math.log(n_trials)) ** 0.5), 2)
     out = {"at": str(today), "bar": bar, "family": "agent_skips", "decisions": len(d["items"]), "groups": {}}
     for name, keep in groups.items():
@@ -654,6 +669,11 @@ def grade_skips(st, today, load=None):
         else:
             g["verdict"] = f"too few graded days ({g['days']} of 20)" if name != "taken (ARM)" else ""
         out["groups"][name] = g
+    fp = [x for x in d["items"].values() if str(x.get("premise", "")).startswith("false")]
+    out["false_premise"] = {"skips": len(fp), "would_fill": sum(1 for x in fp if x.get("fill")),
+                            "waiting": sum(1 for x in fp if not x.get("graded")), "by_day": {}}
+    for x in fp:
+        out["false_premise"]["by_day"][x["date"]] = out["false_premise"]["by_day"].get(x["date"], 0) + 1
     st["skip_grades"] = out
     return out
 
