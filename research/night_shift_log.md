@@ -566,3 +566,35 @@ One entry per run: time, what was picked up (and from which log), what was found
   and the UUUU/LEU/SMR membership check; Dec 10 ERCOT reports; round135 on real prices + macro_release_dates.json; EIA-key re-test;
   LEU Dec 7 investor day; year_end_wide decision before Dec 18 (needs prices); PJM auction Dec 9-15 (results ~Dec 22, ESAI only);
   gate fails open; queue-wipe fix (Engineer); DGS3MO missing; Sprott daily NAV request; Salem 1 vs ~Dec 22.
+
+## 2026-12-03 ~11:10 UTC (run 6 of the night, a pending FERC complaint to postpone the Dec 9-15 PJM auction)
+- price files: not linked, this scheduled run's GitHub access covers only OnlyFaudel/swing-desk (403 on OnlyFaudel/swing-desk-data;
+  a run cannot add repos). No price test, no simulator. Faudel: recreate the Night Shift task in a chat with BOTH repos attached.
+- Owner questions: none open (research_queue empty; owner_posts' newest is still the Dec 2 GDP question, answered in round 135).
+  Radar: no new spots. Pattern Lab: nothing new since Dec 2. Today's PUC vote and signing not due before the open.
+- Picked: facts 1/15's PJM 2029/30 auction dates (in every "still open" list; results date rested on ESAI only). It is the
+  biggest dated event this month for CEG/VST/TLN/NRG.
+- Found something new, not on the desk: (1) Nov 18 consumer advocates asked the PJM Board to delay the auction; (2) Nov 25 the Board
+  refused (primary PDF: "only an order from FERC would allow" a delay; "opens ... December 9"; same cap as the last three
+  auctions; PJM "is considering delaying the May 2030/2031 BRA"); (3) Nov 27 eight offices (OH OCC, DE, WV, MD OPC, PA OCA, IL CUB,
+  NJ Rate Counsel, IL AG) filed a FERC complaint to postpone it until data-center load is out of the forecast, keep the collar,
+  shorten the answer period, ruling asked by ~Dec 8 (one secondary report); (4) PJM answered ~Nov 30. No docket number, FERC
+  notice or order found by Dec 3 06:00 ET. Close Dec 15 and results Dec 22 still from ESAI (Sep 1, citing PJM's schedule). Cap
+  ~$337.83 / floor ~$181.91 per MW-day is one analyst's calculation, not PJM's. The bot's news reader called the Nov 30 headlines
+  DOWN for CEG at $239.64; CEG was +5.7% next day and $261.15 by Dec 2: market not pricing a delay.
+- Access: first fetch batch (6 pages) and second (7 pages, RTO Insider and energynews.pro failed) worked; a third batch (the
+  complaint PDF at opc.maryland.gov, PJM's 20261127 EL27 filing, Maryland Matters Dec 2) was refused, so per the rules I stopped
+  fetching and used search titles.
+- Verdict: event desk fact 169 (expires 2026-12-31): the auction most likely runs; keep fact 15's plan; a FERC postponement before
+  Dec 9 would be an untested one-day risk for the power names and would cancel the ~Dec 23 auction-day plans, not a buy. Facts 1
+  and 15 updated; map: Dec 8 (requested ruling) and Dec 22 (results) added, PJM entity updated, new entity for the joint
+  advocates. 0 variants tested, nothing to trials_inbox. The desk holds no power stock (SPY park only); resting CEG buy $237.77 is
+  ~9% under the last price, so nothing to cancel because of this.
+- DATA REQUEST for the VM (or Decision-Makers' morning run): check FERC eLibrary for the joint consumer-advocate complaint docket
+  (EL27-?, filed 2026-11-27), any notice of shortened answer period and any order before Dec 9; read PJM's RPM schedule XLS for the
+  official 2029/30 close and results-posting dates.
+- Still open: FERC action on the complaint (by Dec 8-9); Dec 3 PUC result + signing-day move (record after the close); Dec 4 Russell
+  final update / S&P quarterly announcement and the UUUU/LEU/SMR membership check; Dec 10 ERCOT reports; round135 on real prices +
+  macro_release_dates.json; EIA-key re-test; LEU Dec 7 investor day; year_end_wide decision before Dec 18 (needs prices); FERC Dec
+  meeting date (third-Thursday Dec 17 vs a fourth-Thursday footnote, not confirmed); gate fails open; queue-wipe fix (Engineer);
+  DGS3MO missing; Sprott daily NAV request; Salem 1 vs ~Dec 22.
