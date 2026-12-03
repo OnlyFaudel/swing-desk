@@ -179,7 +179,9 @@ FOUNDERS = {  # the experiments we already run become generation 0 in phase 1, e
     "shadow_desk": "Practice Trader", "twin": "Full-Size Twin", "pattern_lab": "Pattern Tester", "daytrade": "Day Trader",
     "jackpot": "Jackpot Hunter", "bench": "Second-Chance Keeper"}
 SOURCES = {"pattern_lab": "the Pattern Lab", "miss": "a Miss", "library": "the Library", "player": "a Player",
-           "concept": "a Day-Trader Concept", "hunter": "the Hunter", "improver": "the Improver", "twin": "the Twin"}
+           "concept": "a Day-Trader Concept", "hunter": "the Hunter", "improver": "the Improver", "twin": "the Twin",
+           "shadow_desk": "the Shadow Desk", "daytrade": "the Day-Trading Desk", "jackpot": "the Jackpot Desk",
+           "bench": "the Bench", "ai_lab": "the AI Lab", "research": "Our Research"}
 _ROMAN = ["", " II", " III", " IV", " V", " VI", " VII", " VIII", " IX", " X"]
 
 

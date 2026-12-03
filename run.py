@@ -735,6 +735,141 @@ def events_tick(st, now):
     return events.evening(st, now, post, is_holiday=market.is_holiday, held_groups=held_groups(st), force=True)
 
 
+def galapagos_tick(st, now):
+    """The Galápagos (islands.py, Dec 2 2026: "Build everything now ... in shadow mode ... with an automatic start gate"):
+    the memory meter every 10 minutes, the registry hourly, the three start gates every 5 minutes (each opening posts a
+    note and alerts Faudel), the code islands' evening run (islandrun.py, a low-priority process, from 7:15 PM on trading
+    days once the official prices are in, never beside a data job), the live morning orders at 9:35 once phase 2's gate
+    is open, the AI islands' Saturday review, and the page's view every 10 minutes. Paper only."""
+    import islands, memmeter, aiislands
+    gp = st.setdefault("galapagos", {})
+    today = now.date()
+    trading = now.weekday() < 5 and not market.is_holiday(today)
+    memmeter.sample(now)
+    if time.time() - gp.get("sync_t", 0) >= 3600:
+        reg = islands.sync(islands.load("registry.json", {"species": {}}), CFG, now)
+        islands.save("registry.json", reg)
+        gp["sync_t"] = time.time()
+    if time.time() - gp.get("gate_t", 0) >= 300:
+        gp["gate_t"] = time.time()
+
+        def note(txt):
+            feed.post("galapagos", txt, [], kind="learn", title="Galápagos")
+            notify("Galápagos: a gate opened", txt, tags="desert_island", who="galapagos")
+        opened = islands.check_gates(st, now, CFG, note)
+        if "ai" in opened:  # AI islands are judged from their first live day only
+            ab = islands.load("ai_books.json", {"books": {}})
+            ab.setdefault("live_since", {}).update({sid: str(today) for sid in ab.get("books", {}) if sid.startswith("a-")})
+            islands.save("ai_books.json", ab)
+    busy = [j for j in jobguard.running() if any(k in str(j.get("job")) for k in ("officialdaily", "candles", "intraday", "islandrun"))]
+    bk_day = islands.load("books.json", {}).get("day")
+    tries = gp.get("run_tries") if (gp.get("run_tries") or {}).get("day") == str(today) else {"day": str(today), "n": 0}
+    if (trading and dt.time(19, 15) <= now.time() <= dt.time(23, 30) and bk_day != str(today) and not busy
+            and time.time() - gp.get("run_try", 0) >= 1800 and tries["n"] < 4):
+        tries["n"] += 1
+        gp["run_try"], gp["run_tries"] = time.time(), tries
+        subprocess.Popen(["nice", "-n", "15", sys.executable, "islandrun.py", "evening"], cwd=ROOT, start_new_session=True,
+                         stdout=open("/tmp/islandrun.log", "a"), stderr=subprocess.STDOUT)
+    if (trading and islands.is_open(st, "phase2") and dt.time(9, 35) <= now.time() <= dt.time(10, 30)
+            and gp.get("morning") != str(today)):
+        gp["morning"] = str(today)
+        subprocess.Popen(["nice", "-n", "10", sys.executable, "islandrun.py", "morning"], cwd=ROOT, start_new_session=True,
+                         stdout=open("/tmp/islandrun.log", "a"), stderr=subprocess.STDOUT)
+    try:
+        aiislands.weekly_review(st, DESK.get("d"), now, CFG)
+    except Exception as e:
+        print("ai islands review", type(e).__name__, secrets_guard.scrub(str(e))[:120])
+    if time.time() - gp.get("view_t", 0) >= 600:
+        gp["view_t"] = time.time()
+        gp["view"] = islands.page_view(st, CFG, now)
+
+
+def galapagos_market(st, desk, ex, prices, now, is_open):
+    """Market hours: the AI islands decide at their scheduled times (shadow until their gate opens), and once the Kraken's
+    gate is open its pending picks go to Patient levels through the main book's own rules and caps (rules first, one open
+    Kraken trade to start, sized by its ladder). Paper only."""
+    import islands, aiislands, kraken
+    if not is_open:
+        return None
+    broker = None
+    if islands.is_open(st, "ai"):
+        try:
+            import labbroker
+            broker = labbroker.LabBroker(st)
+        except Exception as e:
+            print("lab broker", type(e).__name__, secrets_guard.scrub(str(e))[:120])
+            return None  # live AI islands never fall back to shadow fills silently: they wait for the broker
+    have = dict(st.get("last_prices") or {})
+    have.update({t: v for t, v in (prices or {}).items() if v})
+    aiislands.tick(st, desk, now, have, CFG, market.market_open(), broker=broker)
+    if islands.is_open(st, "kraken"):
+        kraken_execute(st, ex, have, now)
+
+
+def kraken_execute(st, ex, prices, now):
+    """The Kraken's live picks (its gate is open): each through Patient levels' guards (no entry close to earnings, the
+    pop guard, the cash the rules leave free) at its ladder's size, with Patient levels' exits (a stop one ATR below, a
+    target 1.5 ATRs above, out after 3 sessions). Closed Kraken trades go back into its record."""
+    import islands, kraken
+    q = islands.load("kraken_picks.json", {"picks": []})
+    today = now.date()
+    book = st["book"]
+    for tr in book.get("trades") or []:  # results back to the Kraken's record
+        pid = tr.get("kraken_id")
+        if pid:
+            for p in q["picks"]:
+                if p["id"] == pid and p.get("status") == "bought":
+                    p.update(status="closed", ret_pct=tr.get("ret"), closed=str(tr.get("exit_time"))[:10])
+    kc = CFG.get("kraken") or {}
+    step, mult = kraken.ladder_from_log(CFG)
+    open_k = sum(1 for p in q["picks"] if p.get("status") == "bought")
+    room = int(kc.get("start_open_trades", 1)) + step - open_k
+    eq = account.equity(book, prices)
+    for p in q["picks"]:
+        if p.get("status") != "pending":
+            continue
+        t = p["t"]
+        if p.get("made", "") < str(today - dt.timedelta(days=4)):
+            p.update(status="expired", why_not="not taken within 2 sessions")
+            continue
+        why_not = None
+        if room <= 0:
+            why_not = "its open-trade limit is used"
+        elif not prices.get(t):
+            why_not = "no live price"
+        else:
+            try:
+                d = market.trading_days_until(market.next_earnings(t))
+                if d is not None and 0 <= d <= CFG["no_entry_days_before_earnings"]:
+                    why_not = f"{t} reports earnings in {d} trading day(s)"
+            except Exception:
+                pass
+            why_not = why_not or pop_guard(st, t, prices.get(t), today)
+        if why_not:
+            if room <= 0:
+                continue  # waits for a free slot (or expires)
+            p.update(status="skipped", why_not=why_not)
+            continue
+        size_pct = float((CFG.get("earned_sizing") or {}).get("idea_pct", 20)) * float(p.get("size") or 0)
+        dollars = min(eq * size_pct / 100 * dd_mult(st), spendable(st, today))
+        if dollars < 5:
+            p.update(status="skipped", why_not="no cash left after the rules' own trades")
+            continue
+        px = prices[t]
+        a = float(p.get("atr_pct") or 3.0)
+        meta = {"setup": "kraken", "by": "kraken", "kraken_id": p["id"], "sized": True, "days": 3,
+                "exit_on": sessions_after(str(today), 3), "stop": round(px * (1 - a / 100), 2),
+                "target": round(px * (1 + 1.5 * a / 100), 2), "why": f"Kraken pick: {'; '.join(p.get('why') or [])[:180]}"}
+        if ex.buy_market(t, dollars, px, "au", meta, "Kraken pick"):
+            p.update(status="bought", dollars=round(dollars, 2), at=now.strftime("%Y-%m-%d %H:%M"))
+            room -= 1
+            feed.post("galapagos", f"Kraken pick for Patient levels: ${dollars:.0f} of {t} at about ${px:.2f} "
+                      f"({mult:g} of a normal size, its ladder step). Why: {'; '.join(p.get('why') or [])[:220]}. Stop "
+                      f"-{a:.1f}%, target +{1.5 * a:.1f}%, out after 3 sessions.", [t], kind="trade",
+                      art={"big": f"Kraken takes {t}", "sub": "an island's signal, through Patient levels' rules"})
+    islands.save("kraken_picks.json", q)
+
+
 def twin_tick(st, now):
     """The aggressive twin's evening (twin.py): resting solo buys, solo exits, parking, and both books marked, on official
     daily bars once today's bar is out (from 6:30 PM, retried every 30 minutes up to 4 times)."""
@@ -5754,6 +5889,7 @@ def cycle(st, desk, br, ex, force=()):
     _safe(st, "radar_sweep", radar_sweep, st, desk, today, now)
     _safe(st, "nuclear_weekly", nuclear_weekly, st, desk, prices, today, now)
     _safe(st, "red_team", red_team, st, desk, prices, today, now)
+    _safe(st, "galapagos_market", galapagos_market, st, desk, ex, prices, now, is_open)  # AI islands; the Kraken's live picks
     if is_open:
         if (st["flags"].get("morning_done") != str(today) and now.time() >= dt.time(9, 31)) or "morning" in force:
             if now.time() >= dt.time(9, 31) and market.market_open():  # a forced test meeting before the open must not use up the real one
@@ -6094,6 +6230,10 @@ def main():
                 twin_tick(st, now)
             except Exception as e:
                 print("twin tick", type(e).__name__, secrets_guard.scrub(str(e))[:120])
+            try:  # the Galápagos: memory meter, registry, start gates, the islands' evening run, the page (islands.py, Dec 2)
+                galapagos_tick(st, now)
+            except Exception as e:
+                print("galapagos tick", type(e).__name__, secrets_guard.scrub(str(e))[:160])
             try:  # every agent's schedule and last check on its card; a missed schedule alerts Faudel and the Improver (agentclock.py)
                 agentclock.tick(st, now, market.is_holiday, lambda title, body: notify(title, body, tags="alarm_clock", who="watchdog"),
                                 lambda what, why, ref: events.improver_request(what, why, ref, today=now.date()),
