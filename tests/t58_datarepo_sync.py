@@ -95,7 +95,7 @@ check(r.returncode != 0 and json.load(open(os.path.join(vm, "state.json")))["n"]
 r = subprocess.run(["git", "-C", vm, "pull", "-q", "--no-rebase", "--no-edit", "-X", "ours"], capture_output=True, text=True)
 check(r.returncode != 0 and not git(vm, "log", "--oneline", "-1", "--merges")[1], "the merge fallback fails too: nothing merged")
 res = syncguard.check(st, vm, wed.replace(hour=23), alert=al)
-check(res == "resynced-code", f"a planned rewrite is resynced ({res}, {st.get('sync')})")
+check(res == "resynced-code", f"a planned rewrite is resynced ({res}, {st.get('git_sync')})")
 _, head, _ = git(vm, "rev-parse", "HEAD")
 check(git(vm, "rev-parse", "HEAD^")[1] == root_c, "the VM's save sits on the new history")
 check(json.loads(git(vm, "show", "HEAD:state.json")[1])["n"] == 2, "the VM's newest state is kept")
