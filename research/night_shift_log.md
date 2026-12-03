@@ -490,3 +490,28 @@ One entry per run: time, what was picked up (and from which log), what was found
 - Still open: round135 on real prices; EIA-key re-test; Dec 3 PUC Comanche Peak vote (VST) and BAAJA signing-day move; Dec 4 Russell
   final lists and S&P review; LEU Dec 7 investor day; year_end_wide decision before Dec 18; PJM auction Dec 9-15 (results ~Dec 22);
   re-score Nov 25-30 calls after Dec 7; DGS3MO missing; gate fails open; Sprott daily NAV request; Salem 1 vs ~Dec 22.
+
+## 2026-12-03 ~08:10 UTC (run 3 of the night, pre-open check of the Dec 3-17 dated decisions; a stale Texas fact fixed)
+- price files: not linked, this scheduled run's GitHub access covers only OnlyFaudel/swing-desk (403 on OnlyFaudel/swing-desk-data,
+  no add-repo tool in a scheduled run). No price test, no simulator. Web fetch worked this run (via the fetch helper).
+- Owner questions: none open (research_queue empty; owner_posts' newest is the Dec 2 GDP question, answered in round 135).
+  Radar: the three "cause not found" spots (LEU/VST Nov 6, BWXT group Nov 4, CCJ Oct 30) are duplicates of entries marked found.
+  Pattern Lab: nothing new since Dec 2; no reworded pattern queued (VIX relief already tried twice, the rest flipped; a third
+  variant would be data-snooping).
+- Picked: the dated decisions in desk facts 45/46/92/163 (Creator, Explorer and my own "still open" lists), checked before today's
+  open because VST has a resting order and two event days are today/this month.
+- Found: (1) STALE FACT FIXED: fact 46 said Dec 17 was "the earliest point the TCEQ permit pause could lift". Wrong: the governor's
+  office told TCEQ on Nov 13 that ERCOT's community-impact information was gathered, and TCEQ issued a data-center air permit on
+  Nov 16 (Gibson Dunn update Nov 18, page modified Nov 30; explainx Nov 19, Public Citizen disputes). What is still paused is ERCOT
+  ENERGIZING new large loads. Dec 10 (target) ERCOT Batch Zero + community-impact reports and Dec 17 PUC meeting re-confirmed (ERCOT
+  PUCT calendar: Dec 3, Dec 17, Jan 14, Jan 29, Feb 18, Feb 25). Fact 66 got the same correction. (2) Comanche Peak vote (fact 45):
+  still Dec 3 per ERCOT's calendar; the PUC's own agenda pages would not load, so item 10 on 120326Final2.pdf is not re-checked.
+  (3) BAAJA signing (fact 92): White House official, Dec 2: Thursday Dec 3 at Interior, no time given. (4) Macro week (fact 163):
+  BLS confirms jobs report Fri Dec 4 8:30 ET, CPI Thu Dec 10, PPI Tue Dec 15; FOMC Dec 8-9, statement Wed Dec 9 2:00 pm ET (Fed
+  calendar). So Fed (Dec 9), CPI (Dec 10) and the Russell close (Dec 11) fall on back-to-back days next week.
+- Verdict: no rule changes; facts 45/46/66/92/163 corrected or confirmed. 0 variants tested, nothing to trials_inbox. Hinojosa
+  has said nothing (found) on sparing already-approved projects like Comanche Peak-Amazon; that is still the upside case for Jan 19.
+- Still open: Dec 3 PUC result + signing-day move (record after the close); Dec 4 Russell final update and S&P quarterly
+  announcement; Dec 10 ERCOT reports; round135 on real prices + the macro_release_dates.json data request; EIA-key re-test; LEU
+  Dec 7 investor day; year_end_wide decision before Dec 18 (needs prices); PJM auction Dec 9-15; gate fails open; queue-wipe fix
+  (Engineer); DGS3MO missing; Sprott daily NAV request; Salem 1 vs ~Dec 22.
