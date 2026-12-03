@@ -795,7 +795,7 @@ def galapagos_tick(st, now):
         print("ai islands review", type(e).__name__, secrets_guard.scrub(str(e))[:120])
     if time.time() - gp.get("view_t", 0) >= 600:
         gp["view_t"] = time.time()
-        gp["view"] = islands.page_view(st, CFG, now)
+        gp["view"] = pricepublic.strip_all(islands.page_view(st, CFG, now))  # no prices in the islands' words (Dec 3)
 
 
 def galapagos_market(st, desk, ex, prices, now, is_open):
@@ -6083,6 +6083,13 @@ def price_guard(st, now):
                         f"({type(e).__name__}), so nothing is pushed until it works again. The bot keeps trading.")
         return False
     g["checked_at"] = now.strftime("%Y-%m-%d %H:%M")
+    prose = [h for h in hits if h["path"].startswith(pricepublic.NO_PROSE_PRICES)
+             and all(w.startswith("prices written into") for w in h["why"])]
+    if prose:  # the islands' words: take the prices out where they are and push the clean version (no alert needed)
+        fixed = pricepublic.strip_files(ROOT, sorted({h["path"] for h in prose}))
+        pricepublic.refold(ROOT, f"desk {now:%F %H:%M} (price check: took the prices out of {len(fixed)} islands file(s))")
+        g["cleaned"] = (g.get("cleaned") or [])[-20:] + [{"at": now.strftime("%Y-%m-%d %H:%M"), "files": fixed[:10]}]
+        hits = pricepublic.outgoing(ROOT)
     if not hits:
         return True
     why = sorted({w for h in hits for w in h["why"]})

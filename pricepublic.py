@@ -27,6 +27,84 @@ BAR_RX = {k: re.compile(rb'"' + k + rb'"\s*:\s*-?\d') for k in (b"open", b"high"
 CSV_HEAD = re.compile(r"\b(open|o)\b.{0,40}\b(high|h)\b.{0,40}\b(low|l)\b.{0,40}\b(close|c)\b", re.I)
 
 
+# Prices written into sentences ("entry at 7.60", "Denison sits at 2.05", "$71.50", "NXE 7.60"): Faudel, Dec 3 4:23 PM.
+_CUE = (r"at|near|around|above|below|under|over|from|to|entry|entries|stop|stops|target|targets|limit|level|levels|"
+        r"support|resistance|price|priced|close|closed|closing|open|opened|high|low|sits|sitting|trades|traded|trading|hit|"
+        r"hits|reclaim|reclaims|reclaimed|broke|breaks|buy|bought|sell|sold|filled|fill|bid|ask|last|@")
+_SENT = re.compile(r"(?P<dollar>\$\s?\d[\d,]*(?:\.\d+)?)"
+                   r"|(?P<cue>\b(?:" + _CUE + r"))\s+(?:of\s+|is\s+|was\s+|about\s+|roughly\s+)?(?P<num>\d{1,5}(?:,\d{3})*(?:\.\d{1,4})?)"
+                   r"|(?P<tick>\b(?!VIX|ATR|RSI|EPS|GDP|CPI|PCE|FOMC)[A-Z]{2,5})\s+(?P<tnum>\d{1,5}\.\d{2})(?![\d.])", re.I)
+_NOT_PRICE_AFTER = re.compile(r"\s*(?:%|x\b|×|-?day|-?week|-?month|-?session|ATR|R\b|percent|pts?\b|points?\b|sessions?|days?|"
+                              r"bars?|min\b|mins?\b|minutes?|hours?|h\b|weeks?|months?|years?|shares?|times|k\b|m\b|bn\b|"
+                              r"million|billion|mb\b|am\b|pm\b|ET\b|[:/])", re.I)
+_NOT_PRICE_BEFORE = re.compile(r"(?:rsi|vix|z|t|t-stat|bar|score|percentile|rank|ratio|volume|vol|atr|sharpe|brier|odds|n|"
+                               r"trades|signals|r)\s*(?:of|is|was|at|above|below|under|over|near|to|from)?\s*$", re.I)
+
+
+def _is_price(m, text):
+    if m.group("dollar"):
+        return True
+    num = m.group("num") or m.group("tnum")
+    end = m.end()
+    if _NOT_PRICE_AFTER.match(text, end):
+        return False
+    if m.group("tnum"):
+        return m.group("tick").isupper()
+    before = text[max(0, m.start() - 24):m.start("cue")]
+    if _NOT_PRICE_BEFORE.search(before):
+        return False
+    if "." not in num:
+        v = int(num.replace(",", ""))
+        if 1900 <= v <= 2100 or v < 10:  # years, and small counts ("above 2", "at 3")
+            return False
+    return True
+
+
+def sentence_prices(text):
+    """The prices written into a sentence: ["entry at 7.60", ...] ([] if none)."""
+    text = str(text or "")
+    return [m.group(0) for m in _SENT.finditer(text) if _is_price(m, text)]
+
+
+def strip_prices(text):
+    """The same sentence with each price taken out ("entry at 7.60" -> "entry at [price]"); percentages, counts, years,
+    times and readings like RSI or VIX stay."""
+    text = str(text or "")
+
+    def sub(m):
+        if not _is_price(m, text):
+            return m.group(0)
+        if m.group("dollar"):
+            return "[price]"
+        num = "num" if m.group("num") else "tnum"
+        return m.group(0)[:m.start(num) - m.start()] + "[price]"
+    return _SENT.sub(sub, text)
+
+
+def strip_all(obj):
+    """strip_prices on every string in a JSON value (for the islands' files)."""
+    if isinstance(obj, str):
+        return strip_prices(obj)
+    if isinstance(obj, list):
+        return [strip_all(x) for x in obj]
+    if isinstance(obj, dict):
+        return {k: strip_all(v) for k, v in obj.items()}
+    return obj
+
+
+# Files whose text must carry no prices at all, not even in sentences (the islands' reasons and records). Elsewhere our
+# own trades and orders are quoted with their prices (allowed: "percentages and trades only"), so sentences are counted,
+# not blocked (see sentence_count).
+NO_PROSE_PRICES = ("memory/galapagos/",)
+
+
+def sentence_count(blob):
+    try:
+        return len(sentence_prices(blob.decode("utf-8", "replace")))
+    except Exception:
+        return 0
+
+
 def split(st):
     """(public, private) for save_state."""
     pub = {k: v for k, v in st.items() if k not in PRIVATE_KEYS}
@@ -108,6 +186,10 @@ def find(path, blob):
         why.append("raw last prices or price history (last_prices/spark)")
     if all(len(r.findall(blob[:20 * 1048576])) >= 10 for r in BAR_RX.values()):
         why.append("price bars (open, high, low, close)")
+    if any(path.startswith(d) for d in NO_PROSE_PRICES):
+        found = sentence_prices(blob.decode("utf-8", "replace"))
+        if found:
+            why.append(f"prices written into the islands' text ({found[0]!r}" + (f" and {len(found) - 1} more)" if len(found) > 1 else ")"))
     if path.endswith((".csv", ".csv.gz")):
         head = blob[:400].decode("utf-8", "replace").splitlines()[:1]
         if head and CSV_HEAD.search(head[0]):
@@ -155,3 +237,37 @@ def keep_local(root, hits, message, upstream="origin/main", saved=None):
             _git(root, "add", "-A", "--", p)
     _git(root, "commit", "-qm", message)
     return kept
+
+
+def strip_files(root, paths):
+    """Take the prices out of the text in these JSON / JSONL files where they are (the islands' files). The paths changed."""
+    changed = []
+    for rel in paths:
+        f = os.path.join(root, rel)
+        try:
+            txt = open(f).read()
+        except Exception:
+            continue
+        try:
+            if rel.endswith(".jsonl"):
+                out = "".join(json.dumps(strip_all(json.loads(ln))) + "\n" for ln in txt.splitlines() if ln.strip())
+            else:
+                out = json.dumps(strip_all(json.loads(txt)), indent=1 if "\n " in txt else None)
+        except Exception:
+            out = strip_prices(txt)
+        if out != txt:
+            with open(f + ".tmp", "w") as fh:
+                fh.write(out)
+            os.replace(f + ".tmp", f)
+            changed.append(rel)
+    return changed
+
+
+def refold(root, message, upstream="origin/main", saved=None):
+    """Fold the unpushed commits into one with the files as they are on disk now."""
+    import secrets_guard
+    _git(root, "reset", "-q", "--soft", upstream)
+    for p in saved or secrets_guard.SAVED:
+        if os.path.exists(os.path.join(root, p)):
+            _git(root, "add", "-A", "--", p)
+    _git(root, "commit", "-qm", message)

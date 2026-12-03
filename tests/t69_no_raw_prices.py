@@ -85,6 +85,28 @@ check("memory/leak.json" not in files and "memory/notes.json" in files, f"the fi
 check(os.path.exists(os.path.join(R, "memory", "leak.json")) and alerts and alerts[0][0] == "Save blocked: raw prices in a file",
       "kept on disk, and Faudel is told")
 
+# 6) prices written into sentences (Faudel, Dec 3 4:23 PM: "entry at 7.60", "sits at 2.05")
+text = ("Bought NXE 3% above a patient-level entry at 7.60; Denison sits at 2.05; CCJ $71.50; RSI below 30, VIX at 18.4, "
+        "t 2.35 vs bar 2.20, 3 sessions, 2016 to 2026 at 10:05, stop 6.90, UUUU 9.85")
+found = P.sentence_prices(text)
+check(found == ["at 7.60", "at 2.05", "$71.50", "stop 6.90", "UUUU 9.85"], f"finds the prices written into sentences: {found}")
+clean = P.strip_prices(text)
+check(not any(x in clean for x in ("7.60", "2.05", "71.50", "6.90", "9.85")) and all(x in clean for x in (
+      "RSI below 30", "VIX at 18.4", "t 2.35 vs bar 2.20", "3%", "3 sessions", "2016 to 2026", "at 10:05")),
+      f"takes them out and keeps percentages, readings, counts, years and times: {clean}")
+check(P.find("memory/galapagos/ai_signals.jsonl", b'{"why": "entry at 7.60"}\n'), "flags prices in the islands' text")
+check(not P.find("memory/feed.json", b'{"text": "Bought 2 CCJ at $70.12"}'), "our own trades quoted elsewhere are fine")
+import aiislands
+src = open("aiislands.py").read()
+check(src.count("pricepublic.strip_prices(") >= 3, "the AI islands' reasons and words are stripped where they're written")
+os.makedirs(os.path.join(R, "memory", "galapagos"), exist_ok=True)
+open(os.path.join(R, "memory", "galapagos", "ai_signals.jsonl"), "w").write(json.dumps({"why": "Denison sits at 2.05 with a level"}) + "\n")
+g("add", "-A"); g("commit", "-qm", "desk save 2")
+alerts.clear()
+check(run.price_guard(st2, dt.datetime(2026, 12, 3, 22, 0)) is True and not alerts, "the save cleans the islands' file and goes on")
+pushed = g("show", "HEAD:memory/galapagos/ai_signals.jsonl").stdout
+check("2.05" not in pushed and "[price]" in pushed, f"the clean version is what goes out: {pushed.strip()}")
+
 # 5) pushcheck stops a push that carries prices
 import pushcheck
 pushcheck.ROOT = R
