@@ -447,3 +447,20 @@ Rotation: 1 insiders/holders -> 2 government/regulators -> 3 people -> 4 idea la
   HB_NORTH/HB_HOUSTON) in keyed.py and backfill from NP4-180-ER; then swap econ.py's gas stand-in for real power prices.
 - Next run: thread 1 (insiders) - check for new Form 4 buys and the Dec 1-3 Form 4/144s; still record Dec 3 PUC Comanche Peak
   vote (VST), Dec 3 signing-day move, LEU Dec 7 investor day, Dec 11 CR. If round136 JSON lands, read it first.
+
+## 2026-12-03 ~12:50 UTC, thread 1 (insiders and big holders: Dec 1-3 filings, Cameco's own share sales)
+- Owner questions: none open (research_queue empty).
+- price files: not linked, the scheduled task's GitHub access covers only OnlyFaudel/swing-desk (clone of swing-desk-data asks for
+  credentials). No test, 0 variants (no trials_inbox entry).
+- Insider BUYS: none new. Last open-market buys in our US names remain VST CEO Burke (Aug 24-Sep 1), CEG director Crandall (Aug 11),
+  UUUU CEO Bhappu/chair Hansen (Jul 7-8); no new 13D in our names found by search. Cluster idea stays rejected (fact 41).
+- Sells: TLN officers kept selling into the highs: Lebsack ~$5.6M discretionary Nov 30-Dec 1, CAO Wright ~$5.7M under his plan;
+  discretionary total since Nov 11 ~$8.8M, no CEO/director sale (fact 0 updated). OKLO founders: correction to the 10b5-1 calendar
+  fact: they already sell ~80k shares on the first trading day of each month (Nov 2, Dec 1) under the old plan, before the new 2.5M
+  plan starts Jan 12; the two founders' Form 4s report the same trust sales (don't double-count).
+- New: Cameco renewed and DOUBLED its ATM to US$1B (Nov 5 2026, to Dec 5 2029, TD/CIBC/Scotia) under a new US$3B shelf (F-10
+  333-299849). ~3.4% of shares at ~$67; the 2024 US$500M program looks unused (share count flat at 435.5M Feb-Jul 2026). Ready
+  route for Westinghouse AP1000 equity; context fact (expires 2027-03-31).
+- Next run: thread 2 (government) or record first: Dec 3 Texas PUC Comanche Peak vote (VST), Dec 3 permitting-bill signing-day move,
+  LEU Dec 7 investor day (out-of-sample for round118), Dec 9 FINRA short interest, Dec 11 CR. Check Cameco's Q4 results (~mid-Feb)
+  for ATM sales. If round136 JSON lands, read it first.
