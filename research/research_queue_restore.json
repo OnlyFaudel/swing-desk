@@ -1,0 +1,98 @@
+{
+ "id": "restore-2026-12-03",
+ "about": "Research questions the evening Research Lab wiped (st['research_queue'] = [], Nov 23-Dec 2; Night Shift round 134) that no desk fact has answered. The bot re-queues them once (run.py restore_research_queue). Left out: the Berryman/10b5-1 sale and the PJM 2029/30 auction-delay items, which the bot marked answered overnight on Nov 29-30 (run.py clear_answered).",
+ "items": [
+  {
+   "q": "Questioner: Redraw the BWXT support zone using only price action after the 2026-11-23 AP1000 headline, then check whether the 20-day fade pattern from past contract pops (median -2.8%) holds before any resting buy is considered.",
+   "date": "2026-11-23"
+  },
+  {
+   "q": "Questioner: Pull the PJM board or FERC docket for the delay request and confirm the decision status and date. If it is still pending, treat the TLN support zone as event risk, not a clean technical level, and do not rest new buys on it until the decision is public.",
+   "date": "2026-11-24"
+  },
+  {
+   "q": "Questioner: Track the nuclear basket's 10-day average and the reactor fleet running percent weekly through December; if the price keeps falling while fleet running stays above ~88%, treat it as positioning and extend the hold window assumptions for Patient Levels setups. Also check whether NVIDIA's sharp drop (AI scare days) keeps lining up with power-name weakness.",
+   "date": "2026-11-25"
+  },
+  {
+   "q": "Questioner: Pull the broker's order history and current SPY position for the last hour, confirm the three rejected sales show status rejected with zero filled quantity, and confirm no open orders exist, before setting ops_resume true.",
+   "date": "2026-11-27"
+  },
+  {
+   "q": "Instant review fix (wrong_calls): Track scout calls with a required 'why' field and review hit rate over at least 50 calls before changing any rule.",
+   "date": "2026-11-27"
+  },
+  {
+   "q": "Questioner: Pull Salem 1's planned refueling end date from the owner's outage schedule or NRC event reports; if the return is past plan by more than ~2 weeks, flag CEG as a risk to its earnings guidance and re-check the outage count.",
+   "date": "2026-11-27"
+  },
+  {
+   "q": "Questioner: Engineer to show the code path: confirm the basket-vs-10-day-average check runs before order submission for every strategy, including seasonal rules (Thanksgiving run-up, panic_rebound). Then run a test: feed the bot a seasonal signal on a day the basket is below its 10-day average and confirm it places zero orders.",
+   "date": "2026-11-28"
+  },
+  {
+   "q": "Questioner: Replay the 9,844 practice-book level trades (2024-2026) with a rule that halves size on open-price fills and on fills while the basket is below its 10-day average; compare the full-size and half-size return and worst drawdown over both halves, and check whether it still helps when the basket gate is enforced in code.",
+   "date": "2026-11-28"
+  },
+  {
+   "q": "Questioner: Pull the NRC event notifications and any license/Technical Specification extension requests for Salem 1 since Oct 4 2026, and compare the actual return date against the originally planned end date. Check whether the fleet running rate for CEG recovers toward 100% by Nov 30.",
+   "date": "2026-11-28"
+  },
+  {
+   "q": "Questioner: Engineer: produce a code-path audit listing every order entry point (patient_level, panic_rebound, sharp_drop, thanksgiving, comeback, fear, AI-day, year-end) and whether each calls the basket-10-day check before placing an order. Then run a unit test that feeds each path a basket-below-average state and asserts whether an order is produced, so we know which rules are gated and which are intentionally exempt.",
+   "date": "2026-11-30"
+  },
+  {
+   "q": "Instant review fix (sold_too_early): Confirm in code that every calendar/seasonal rule (Thanksgiving run-up included) checks the basket-below-10-day-average gate before it can open a trade, then retest the Thanksgiving rule with the gate enforced to see whether it still earns anything on its own.",
+   "date": "2026-11-30"
+  },
+  {
+   "q": "Instant review fix (sold_too_early): Add an automated pre-trade check that blocks any new buy (including seasonal and panic_rebound setups) unless the nuclear basket is at or above its 10-day average, and log every blocked attempt so we can test whether the gate helps over 2008-2026 (research already shows the full gate costs return, so test the exact version before adopting it).",
+   "date": "2026-11-30"
+  },
+  {
+   "q": "Questioner: Read the entry-decision code and list each path (level, panic_rebound, thanksgiving, sharp_drop, comeback, fear, ai_day, year_end) with whether the basket-below-10-day-average check runs before it. Then replay the past Thanksgiving and panic-rebound trades and confirm a gate skip writes a blocked-trade record instead of opening a position. Also check the desk research result that the gate on every rule cut return and deepened the worst drop, so the fix is about consistency, not necessarily a stricter rule.",
+   "date": "2026-11-30"
+  },
+  {
+   "q": "Instant review fix (wrong_calls): Before any call is logged, record whether it was made with the basket gate open or closed, and grade basket-driven calls separately from stock-specific ones to see whether the down-call hit rate is real.",
+   "date": "2026-12-01"
+  },
+  {
+   "q": "Instant review fix (sold_too_early): Enforce the gate in the entry check for the Thanksgiving rule, and retire or re-test the Thanksgiving run-up as a live rule: the archive shows it adds 0.0-0.1 pt a year on official prices with or without the gate.",
+   "date": "2026-12-01"
+  },
+  {
+   "q": "Instant review fix (sold_too_early): Add a required 'gate checked: yes/no, basket state at entry' field to every setup entry log; then test whether the Thanksgiving rule's exit timing matters (the rule has no edge over ordinary weeks in the archive, so it may simply be retired).",
+   "date": "2026-12-01"
+  },
+  {
+   "q": "Instant review fix (sold_too_early): Make the basket-below-10-day-average gate a logged required check before any seasonal or holiday setup opens; then retest whether the Thanksgiving run-up earns anything beyond parking once the gate is applied to a sample large enough to judge (the desk's round 104 result says it adds nothing to the account either way, so retiring it is the likely answer).",
+   "date": "2026-12-01"
+  },
+  {
+   "q": "Instant review fix (sold_too_early): Hard-enforce the basket-below-10-day-average gate in the holiday_trades() code path (or formally retire the Thanksgiving rule, per round 104), and log any manual early exit as an override that gets reviewed.",
+   "date": "2026-12-01"
+  },
+  {
+   "q": "Instant review fix (sold_too_early): Confirm from the trade log whether the basket gate was checked before the entry; if it wasn't, add a required gate-check field to the holiday_trades() entry log. Given round 104 showed the Thanksgiving rule adds nothing even with the gate, consider retiring it rather than tuning it.",
+   "date": "2026-12-01"
+  },
+  {
+   "q": "Questioner: Re-run the EIA API key test with the exact endpoint the bot uses, confirm it returns rows, and until it does, tag any EIA-derived plant-load or price figure in the desk notes as stale and not current; the plant outage data (Salem 1, Dresden 3) and NRC tracker in the payload are dated Nov 30 and stand on their own.",
+   "date": "2026-12-01"
+  },
+  {
+   "q": "Questioner: Pull the broker's own order and fill history (not the bot's state file) for every Thanksgiving-run-up and panic_rebound exit from the last two weeks, and compare each exit time and price against the basket-vs-10-day-average value at that moment. Record which exits were outside the rule and which were inside it, then correct any review note that disagrees.",
+   "date": "2026-12-01"
+  },
+  {
+   "q": "Instant review fix (wrong_calls): Require every down call and every buy to record the basket-gate state and a pre-set exit; review in 30 days whether bearish calls made while the basket was rising beat a coin flip (the archive already shows they do not in rising-basket regimes).",
+   "date": "2026-12-02"
+  },
+  {
+   "q": "Questioner: Event study on the PJM capacity auction results days (2016-2026): for CEG, VST and TLN, measure the day-0 move and the 5- and 20-session returns vs the S&P, split by whether the auction cleared at the cap. Count every auction and every variant tried, and require the result to hold in both halves before any sizing rule is written.",
+   "date": "2026-12-02"
+  }
+ ]
+}

@@ -145,7 +145,9 @@ def session(st, desk, max_ideas=10):
             nb.append({"t": feed._now().strftime("%Y-%m-%d %H:%M"), "key": k, "idea": h, "result": r, "verdict": r["verdict"],
                        "note": nn.get("note") or h.get("why", ""), "next": nn.get("next", "")})
     del nb[:-300]
-    st["research_queue"] = []
+    # The queue is NOT emptied here: owner, Radar and team questions stay until a desk fact answers them (run.py
+    # announce_answers takes them off). Until Dec 3 this line was st["research_queue"] = [], which wiped every queued
+    # question each evening (Night Shift round 134: 17 on Dec 2, four wipes since Nov 23).
     for h, r in results:
         good = r["verdict"] == "promising"
         feed.post("researcher", f"Tested: {_key(h)} ({h.get('claim')}). Verdict: {r['verdict']}. "
