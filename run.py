@@ -6184,7 +6184,7 @@ def main():
                     try:  # a rewritten history is never rebased or merged into: resync onto it, or stop saving and alert
                         sg_ = syncguard.check(st, ROOT, now, alert=lambda k, t, b: notify_once(st, k, t, b))
                         if sg_.startswith("resynced"):
-                            print("history sync:", st["sync"].get("resynced"), flush=True)
+                            print("history sync:", st["git_sync"].get("resynced"), flush=True)
                             feed.post("engineer", "GitHub's history was rewritten as planned (the price files are out of it). The bot "
                                       "moved onto the new history and kept every file of its own.", [], kind="learn")
                             if sg_ == "resynced-code":
