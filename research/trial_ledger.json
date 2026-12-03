@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-02",
+ "updated": "2026-12-03",
  "note": "Every rule variant ever backtested counts as a trial. Add to it whenever research tests something new.",
  "strategies": {
   "patient_levels": {
@@ -824,12 +824,39 @@
    "trials": 111,
    "verdict": "111 event tests (direction, size, surprise) per kind and group",
    "source": "events.py"
+  },
+  "agent_calls": {
+   "trials": 1,
+   "verdict": "2026-12-02 19:25 improver: Inaction-reason calls (gate closed, no order/holding, nothing requires an exit, no edge) vs other calls, all agents, 123 graded calls Nov 23-27, clustered by day -> descriptive only: 5/52 right (10%) vs 13/71 (18%); by day the gap averages +3 points (4 days, t about 0.4, far under the bar 2): not proven by counts, the case is that a decision isn't a forecast. PM rewrite pm-v2-calls goes to the bench, which decides by probability score on new bets",
+   "source": "imp-20261202-4"
+  },
+  "galapagos_species": {
+   "trials": 8,
+   "verdict": "2026-12-02 21:52 chat: round 131: the Gal\u00e1pagos' first 8 code species (one definition each, no parameter search), history-tested on official prices 2016-20 and 2021-26 -> 8 born, 0 turned away as copies; they trade in shadow until phase 2's gate opens",
+   "source": "galapagos phase 2"
+  },
+  "kraken": {
+   "trials": 1,
+   "verdict": "2026-12-02 21:55 chat: the Kraken v1's history test on the code species' signals 2016-2026, walk-forward by year -> fail: 2016-20: only 0 picks (needs 10); 2021-26: only 0 picks (needs 10)",
+   "source": "kraken gate"
+  },
+  "anomaly_scan": {
+   "trials": 46,
+   "verdict": "2026-12-03 08:30 explorer: round 138: 8 unusual-day types on Pattern Lab features rebuilt from official daily prices (nuclear 10 + 74 related, 2016-20 vs 2021-26, next-close entry, vs SPY, 0.2% cost), then thresholds/horizons/universe for gap-up-fade (14) and volume dry-up after a crash (12) plus controls -> rejected: no rule; gap-up 4% then fade 4% bought back over 5 sessions (nuclear 2021-26 +3.1%, t 2.1, 2016-20 n 5) queued as exp-20261203-1; volume dry-up after a crash is COVID-2020-driven (month-clustered t 0.25/0.14)",
+   "source": "exp-20261203-1"
+  },
+  "agency_meeting_days": {
+   "trials": 24,
+   "verdict": "2026-12-03 12:20 creator: round 139: FERC monthly open-meeting days (113, 2016-26) and Texas PUC open-meeting days (111, 2021-26) for the power stocks: 1-day and 2-day absolute excess vs other Thursdays, and pre5/day0/post5 long and short net of 0.2%, power/texas/uranium-check groups, 2016-20 vs 2021-26 -> rejected: meeting days are not riskier (FERC 0.86% vs 0.99% abs excess on other Thursdays) and no window passes (best: Texas PUC pre5 +0.97% net t 2.1, 2021-26 only, ~+0.3% of it is the trend baseline)",
+   "source": "creator-thread-2"
   }
  },
  "inbox_applied": [
   "chat-2026-11-30-round86",
   "chat-2026-12-01-daytrade-concepts",
   "chat-2026-12-01-round114",
+  "chat-2026-12-02-kraken-history-v1",
+  "chat-2026-12-02-round131-galapagos-births",
   "chat-20261201-moment",
   "creator-2026-12-01-round100",
   "creator-2026-12-01-round109",
@@ -838,6 +865,7 @@
   "creator-2026-12-01-round99",
   "creator-2026-12-02-round129",
   "creator-2026-12-02-round131",
+  "creator-2026-12-03-round139-agency-meeting-days",
   "creator-20261202-etf-flow",
   "creator-20261202-investor-days",
   "decisionmakers-2026-12-01-round107-contract-awards",
@@ -848,9 +876,11 @@
   "explorer-2026-12-01-round110",
   "explorer-2026-12-01-round115",
   "explorer-2026-12-02-round132",
+  "explorer-2026-12-03-round138-anomaly-scan",
   "hunter-2026-12-01-fuel-upgrades",
   "hunter-2026-12-01-miner-miss-drift",
   "hunter-2026-12-01-round100-second-sector",
+  "improver-2026-12-02-pmcalls",
   "nightshift-2026-12-01-round102",
   "nightshift-2026-12-01-round104",
   "nightshift-2026-12-01-round105",
