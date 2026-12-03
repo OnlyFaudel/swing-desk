@@ -133,16 +133,24 @@ def verify(src_root, dst_root, dirs=DIRS):
     return bad
 
 
-def commit_push(c, msg, env=None):
-    """Commit and push the private clone. (rc, bytes sent)."""
+def commit_push(c, msg, env=None, guard=None):
+    """Commit and push the private clone. (rc, bytes sent). guard(path) runs between the commit and the push: False
+    blocks the push (rc 3; the commit waits in the clone for the next save)."""
     path = c["path"]
     env = env or _env(c)
+    try:  # private values hidden in every changed text file first, as in the public saves
+        import secrets_guard
+        secrets_guard.scrub_files(path, paths=("data",))
+    except Exception as e:
+        print("secrets guard (private repo): scrub failed", type(e).__name__, _scrub(e)[:120])
     _git(path, "add", "-A", "--", "data")
     if _git(path, "diff", "--cached", "--quiet")[0] != 0:
         rc, _, err = _git(path, "-c", "user.name=swing-desk VM", "-c", "user.email=OnlyFaudel@users.noreply.github.com",
                           "commit", "-qm", msg)
         if rc:
             return rc, 0
+    if guard is not None and not guard(path):
+        return 3, 0
     rc, _, err = _git(path, "push", "--progress", "origin", "HEAD:main", env=env)
     sent = 0
     try:
@@ -153,6 +161,46 @@ def commit_push(c, msg, env=None):
     except Exception:
         pass
     return rc, sent
+
+
+def leak_guard(st, now, alert=None):
+    """Faudel, Nov 30: "Before every save or push, check every outgoing file for the actual value of every key and private
+    setting in the VM's env file. If any value shows up anywhere, block the push, fix it, and alert me." The private repo's
+    pushes get the same check as the public saves (run.py save_guard): returns guard(path) for commit_push."""
+    def guard(path):
+        import secrets_guard
+        g = st.setdefault("secrets_guard", {"blocked": [], "check_errors": 0})
+        try:
+            hits = secrets_guard.outgoing(path)
+            g["private_check_errors"] = 0
+        except Exception as e:  # a check that can't run blocks the push too (alert after three in a row)
+            g["private_check_errors"] = g.get("private_check_errors", 0) + 1
+            print("secrets guard (private repo): check failed", type(e).__name__, _scrub(e)[:120])
+            if alert and g["private_check_errors"] >= 3:
+                alert("secrets_check_private", "Price-file saves paused: leak check not running",
+                      f"The check for keys in the private repo's outgoing files failed {g['private_check_errors']} times in "
+                      f"a row ({type(e).__name__}), so nothing goes to swing-desk-data until it works again. Trading goes on.")
+            return False
+        g["private_checked_at"] = now.strftime("%Y-%m-%d %H:%M")
+        if not hits:
+            return True
+        names = sorted({n for h in hits for n in h["names"]})
+        paths = sorted({h["path"] for h in hits})
+        done = secrets_guard.fix(path, hits, f"data {now:%Y-%m-%d %H:%M} (leak check: hid {', '.join(names)} in "
+                                             f"{len(paths)} file(s))")
+        ok_ = not secrets_guard.outgoing(path)
+        g["blocked"] = (g.get("blocked") or [])[-20:] + [{"at": now.strftime("%Y-%m-%d %H:%M"), "repo": "swing-desk-data",
+                                                         "settings": names, "files": paths[:10], "fixed": ok_,
+                                                         "kept_on_vm": done.get("kept_local")}]
+        if alert:
+            alert(f"secrets_block_private:{now:%H}:{','.join(names)}", "Save blocked: private value in a file",
+                  f"{', '.join(names)} showed up in {', '.join(paths[:5])}{' and more' if len(paths) > 5 else ''} (the "
+                  "private repo's save). " + ("Hid it and pushed the clean version." if ok_ else
+                                              "It is still there after the fix, so these saves stay blocked until it's gone "
+                                              "(ask Claude).")
+                  + (f" Kept off GitHub: {', '.join(done['kept_local'][:5])}." if done.get("kept_local") else ""))
+        return ok_
+    return guard
 
 
 def _ignored(root, d):
@@ -201,7 +249,7 @@ def migrate(st, now, cfg, jobs=(), trading_day=True, alert=None, root=ROOT):
         except Exception as e:
             return fail("clone", e)
     copied = copy_in(root, path)  # 2. the VM's files into it, and pushed
-    rc, sent = commit_push(c, f"VM price files as of {now:%Y-%m-%d %H:%M}", env)
+    rc, sent = commit_push(c, f"VM price files as of {now:%Y-%m-%d %H:%M}", env, guard=leak_guard(st, now, alert))
     if rc:
         return fail("push to the private repo", "git push failed")
     try:
@@ -250,7 +298,7 @@ def migrate(st, now, cfg, jobs=(), trading_day=True, alert=None, root=ROOT):
             lock.release()
     late = copy_in(os.path.join(root, ".moved", stamp), path)  # a file written during the swap still makes it
     if late:
-        commit_push(c, f"VM price files written during the move ({late})", env)
+        commit_push(c, f"VM price files written during the move ({late})", env, guard=leak_guard(st, now, alert))
     _, head, _ = _git(path, "rev-parse", "HEAD")
     dr.update(moved_at=now.strftime("%Y-%m-%d %H:%M"), dirs=list(DIRS), private_head=head[:10], copied=copied + late,
               untracked=tracked, kept=f".moved/{stamp}")
@@ -258,8 +306,9 @@ def migrate(st, now, cfg, jobs=(), trading_day=True, alert=None, root=ROOT):
     return "moved"
 
 
-def save(st, cfg, now=None):
-    """With every GitHub save: push what changed in the private clone (after the move)."""
+def save(st, cfg, now=None, alert=None):
+    """With every GitHub save: push what changed in the private clone (after the move), through the same leak check as
+    the public saves."""
     dr = st.get("data_repo") or {}
     if not dr.get("moved_at"):
         return None
@@ -267,7 +316,7 @@ def save(st, cfg, now=None):
     if not os.path.isdir(os.path.join(c["path"], ".git")):
         return None
     now = now or dt.datetime.now()
-    rc, sent = commit_push(c, f"data {now:%Y-%m-%d %H:%M}")
+    rc, sent = commit_push(c, f"data {now:%Y-%m-%d %H:%M}", guard=leak_guard(st, now, alert))
     try:
         import egress
         egress.add("git", sent + (8000 if sent else 0))

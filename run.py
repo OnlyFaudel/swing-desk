@@ -6368,7 +6368,7 @@ def main():
                     else:
                         st["git_fail_since"] = 0
                     try:  # the private clone of the price files: its own save (datarepo.py)
-                        if datarepo.save(st, CFG, now) and time.time() - ((st.get("data_repo") or {}).get("fail_since") or time.time()) > 7200:
+                        if datarepo.save(st, CFG, now, alert=lambda k, t, b: notify_once(st, k, t, b)) and time.time() - ((st.get("data_repo") or {}).get("fail_since") or time.time()) > 7200:
                             notify_once(st, "data_repo_save", "Price files aren't saving",
                                         "The private repo swing-desk-data hasn't accepted the bot's saves for 2+ hours (check its deploy key).")
                     except Exception as e:
