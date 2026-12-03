@@ -46,6 +46,24 @@ def _get(url, headers, data=None, timeout=25):
         return 0, f"{type(e).__name__}: {e}"
 
 
+def _paced_get(url, headers, timeout=25):
+    """A key test inside the service's free limits (ratekeeper.LIMITS): counted with the bot's own requests, and not sent
+    while the budget for now is used up or the site asked us to wait: (None, 'paced: ...'), nothing failed."""
+    import ratekeeper
+    if not ratekeeper.ok(url):
+        return None, "paced: the site asked us to wait"
+    try:
+        ratekeeper._pace(url)
+    except ratekeeper.Cooling as e:
+        return None, f"paced: {e}"
+    status, body = _get(url, headers, timeout=timeout)
+    try:
+        ratekeeper.report(url, status or None, error=None if status else "no answer")
+    except Exception:
+        pass
+    return status, body
+
+
 def _clean(text, n=400):
     import secrets_guard
     return secrets_guard.scrub(str(text or ""))[:n]
@@ -111,7 +129,10 @@ def courtlistener():
     if not tok:
         return None
     url = "https://www.courtlistener.com/api/rest/v4/search/?" + urllib.parse.urlencode({"q": '"Cameco"', "type": "r"})
-    status, body = _get(url, {"User-Agent": UA_PLAIN, "Authorization": f"Token {tok}", "Accept": "application/json"})
+    status, body = _paced_get(url, {"User-Agent": UA_PLAIN, "Authorization": f"Token {tok}", "Accept": "application/json"})
+    if status is None:
+        return _res(False, "federal dockets naming Cameco (CourtListener search)", None, None,
+                    f"not tried: {body} (its free limit, not the key)", kind="limit")
     n = None
     try:
         d = json.loads(body)
@@ -182,8 +203,11 @@ def tiingo():
     k = (os.environ.get("TIINGO_API_KEY") or "").strip()
     if not k:
         return None
-    status, body = _get("https://api.tiingo.com/tiingo/daily/spy",
+    status, body = _paced_get("https://api.tiingo.com/tiingo/daily/spy",
                         {"User-Agent": UA_PLAIN, "Accept": "application/json", "Authorization": f"Token {k}"})
+    if status is None:
+        return _res(False, "SPY's listing details from Tiingo", None, None, f"not tried: {body} (its free limit, not the key)",
+                    kind="limit")
     try:
         d = json.loads(body)
     except Exception:
@@ -319,9 +343,11 @@ def kind_of(name, r, st=None):
         return None
     if name == "EIA_API_KEY":
         return ((st or {}).get("eia_key") or {}).get("kind") or "network"
+    k = str(r.get("kind") or "")
+    if k == "limit":
+        return "limit"  # paced (its free limit) or told to slow down: never a key problem
     if str(r.get("why") or "").startswith("not tried"):
         return "skipped"  # e.g. ERCOT's data key when the login failed first: the login's alert covers it
-    k = str(r.get("kind") or "")
     if k in ("limit", "refused"):
         return "limit" if k == "limit" else "key"
     reason = str(r.get("reason") or "")

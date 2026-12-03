@@ -229,6 +229,14 @@
    "kind": "shipped",
    "what": "A service saying 'slow down' no longer alerts as a failed key",
    "why": "Faudel, Dec 2: CourtListener's slow-down isn't a key problem. Pacing to each service's free limits follows."
+  },
+  {
+   "id": "chat-20261202-17",
+   "at": "2026-12-02 20:15",
+   "by": "chat session",
+   "kind": "shipped",
+   "what": "Every service with a published free limit is paced under it before we ask: CourtListener 5 a minute, 50 an hour, 125 a day; Tiingo; GDELT (one every 5 seconds); EIA; ERCOT (30 a minute); the SEC (10 a second); Alpaca (200 a minute); YouTube",
+   "why": "Faudel, Dec 2: CourtListener's 'slow down' alerted as a failed key. It was asked 312 times a day (13 names every hour) against a 125 limit; now 2 names every 30 minutes, 96 a day. A slow-down backs off by itself (Retry-After honoured) and is never a key alert; only a daily limit used up on 3 of the last 5 days alerts, once a week."
   }
  ]
 }
