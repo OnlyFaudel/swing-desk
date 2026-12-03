@@ -87,6 +87,51 @@
    "what": "new code running: 10 changes",
    "why": "47421d3f Agent clock: a run just before a restart still counts; the Questioner posts nothing when it has nothing new | 95fe2e6a Jackpot desk: save its option quotes in the private data repo, not a public folder | 767fa017 officialdaily: say once, loudly, when the price files aren't linked instead of returning empty tables quietly | 01109c5d Galapagos: species name themselves (what they do + where they came from) and keep family trees | 942c4b37 Pace every service under its published free limit; alert only on a daily limit we keep hitting | 83af6db4 History guard: its own state key (st['sync'] is the sector-sync signal, rebuilt every refresh) | 8808781a Price files to the private repo; saves safe from the history rewrite; slow-down isn't a failed key | 0134be58 Config: the Kraken plan, approved Dec 2 (one open trade at the smallest tier; AI islands after 30 live signals",
    "commit": "6967ffa1dd4a"
+  },
+  {
+   "at": "2026-12-02 22:18",
+   "by": "bot",
+   "kind": "shipped",
+   "what": "new code running: 4 changes",
+   "why": "5bb97987 Kraken: its history test reruns on the VM the first Sunday of each month (4 AM), so its gate keeps up with new | 6a558248 The Gal\u00e1pagos, all of it, in shadow with automatic start gates: the map, code islands, AI islands and the Krak | 3f1cf9d2 Public page: stop publishing the hourly price file (docs/lab.json); it moves to the private data folder | e0d10cbf Saturday report: the cycle-bottom thesis section, graded like a trade",
+   "commit": "0a001fc9dea0"
+  },
+  {
+   "at": "2026-12-02 22:18",
+   "by": "bot",
+   "kind": "shipped",
+   "what": "new code running: 4 changes",
+   "why": "5bb97987 Kraken: its history test reruns on the VM the first Sunday of each month (4 AM), so its gate keeps up with new | 6a558248 The Gal\u00e1pagos, all of it, in shadow with automatic start gates: the map, code islands, AI islands and the Krak | 3f1cf9d2 Public page: stop publishing the hourly price file (docs/lab.json); it moves to the private data folder | e0d10cbf Saturday report: the cycle-bottom thesis section, graded like a trade",
+   "commit": "0a001fc9dea0"
+  },
+  {
+   "at": "2026-12-02 22:19",
+   "by": "bot",
+   "kind": "shipped",
+   "what": "new code running: 4 changes",
+   "why": "5bb97987 Kraken: its history test reruns on the VM the first Sunday of each month (4 AM), so its gate keeps up with new | 6a558248 The Gal\u00e1pagos, all of it, in shadow with automatic start gates: the map, code islands, AI islands and the Krak | 3f1cf9d2 Public page: stop publishing the hourly price file (docs/lab.json); it moves to the private data folder | e0d10cbf Saturday report: the cycle-bottom thesis section, graded like a trade",
+   "commit": "0a001fc9dea0"
+  },
+  {
+   "at": "2026-12-02 22:19",
+   "kind": "rolled_back",
+   "what": "code 0a001fc9 rolled back to 6967ffa1",
+   "why": "it exited at start 3 times in 2 minutes",
+   "files": [
+    "account.py",
+    "aiislands.py",
+    "config.json",
+    "dashboard.py",
+    "galapagos.py",
+    "islandrun.py",
+    "islands.py",
+    "kraken.py",
+    "labbroker.py",
+    "memmeter.py",
+    "run.py",
+    "scoreboard.py"
+   ],
+   "error": "ile \"/home/desk/swing-desk/run.py\", line 6241, in main\n    print(\"galapagos tick\", type(e).__name__, secrets_guard.scrub(str(e))[:160])\n                                              ^^^^^^^^^^^^^\nUnboundLocalError: cannot access local variable 'secrets_guard' where it is not associated with a value\n"
   }
  ]
 }
