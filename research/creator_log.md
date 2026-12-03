@@ -416,3 +416,15 @@ Rotation: 1 insiders/holders -> 2 government/regulators -> 3 people -> 4 idea la
 - Next run: thread 4 (idea lab) or record first: Dec 3 Texas PUC Comanche Peak vote (VST), signing-day move, LEU Dec 7 investor day
   (out-of-sample for round118), VST Dec 2 deal-pop fade check (~Dec 31, fact 95/127 out-of-sample). Idea candidate: none strong from this run;
   revisit thread 1's insider-buying cluster idea only if new Form 4 buys appear.
+
+## 2026-12-03 ~04:50 UTC, thread 4 (idea lab: blocked, no price files)
+- Owner questions: none open (research_queue empty).
+- price files: not linked, the scheduled task's GitHub access covers only OnlyFaudel/swing-desk (403 on OnlyFaudel/swing-desk-data; a
+  run cannot add repos). Since the Dec 2 20:35 ET move, no scheduled Creator run can test anything on prices until Faudel recreates
+  the task in a chat with BOTH repos attached. No test run, no simulator, 0 variants.
+- Idea checked instead (untested family credit_ratings): rating-agency actions (IG crossings for VST/NRG/TLN/CEG, CCJ/BWXT). Free
+  SEC 17g-7(b) XBRL rating histories exist (since Jun 2012) but lag 12 months, live on agency sites whose terms (Moody's) forbid
+  scraping/data mining, and a hand list from company releases is too small for 2016-20. Parked as an ops fact (not rejected, not
+  to be proposed). VST: S&P investment grade Dec 2 2025; S&P+Fitch IG release Mar 17 2026.
+- Next run: thread 5 (data scout) or, if prices are linked again, thread 4 with a fresh idea. Still to record: Dec 3 Texas PUC
+  Comanche Peak vote (VST), Dec 3 permitting-bill signing-day move, LEU Dec 7 investor day (out-of-sample for round118), Dec 11 CR.
