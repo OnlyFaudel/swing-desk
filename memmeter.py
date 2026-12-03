@@ -3,10 +3,13 @@ and what the islands' own evening run takes. Phase 2 (the code islands trading t
 only when the meter shows room (Faudel, Dec 2 2026: "phase 2 starts itself when the memory meter shows room").
 
 Every 10 minutes: the machine's available memory (/proc/meminfo MemAvailable), swap in use, and the bot's own size
-(VmRSS). The islands' runner (islandrun.py) records its own peak (ru_maxrss) after each evening. Kept in
+(VmRSS). The islands' runner (islandrun.py) records its own peak (VmHWM) after each evening. Kept in
 memory/galapagos/mem.json for 7 days (hourly lows and highs). Room means: at least 3 days measured, the islands' runner
-measured in shadow (so its memory is already inside the lows), and the lowest free memory over those days still at
-least min_free_mb plus what going live adds (the lab broker's library and its orders, live_extra_mb).
+measured in shadow, and the lowest free memory still at least min_free_mb plus what going live adds (the lab broker's
+library and its orders, live_extra_mb). The 10-minute samples almost never land inside the runner's few seconds, so the
+runner records the machine's free memory itself at its heaviest points (avail_min_mb); runs from before that field count
+their whole peak on top of the lowest sample. (Dec 2: the first VM run's peak read 247 MB, which was the bot's own size
+carried into the new process by ru_maxrss; the runner itself peaks near 133 MB, now read from its own VmHWM.)
 """
 import datetime as dt
 import os
@@ -27,6 +30,12 @@ def _meminfo():
     return out
 
 
+def avail_mb():
+    """The machine's available memory right now (MB), or None."""
+    v = _meminfo().get("MemAvailable")
+    return round(v, 1) if v else None
+
+
 def _rss_mb():
     try:
         with open("/proc/self/status") as fh:
@@ -39,7 +48,16 @@ def _rss_mb():
 
 
 def peak_self_mb():
-    """This process's peak memory (for the islands' runner to record about itself)."""
+    """This process's peak memory (for the islands' runner to record about itself): VmHWM, the high-water mark of its own
+    memory since it started. Not ru_maxrss: in a process the bot starts, Linux carries the bot's own size over into it
+    (the first VM run reported 247 MB, the bot's size; the runner itself peaks near 133 MB)."""
+    try:
+        with open("/proc/self/status") as fh:
+            for line in fh:
+                if line.startswith("VmHWM:"):
+                    return round(int(line.split()[1]) / 1024.0, 1)
+    except Exception:
+        pass
     return round(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024.0, 1)
 
 
@@ -89,12 +107,21 @@ def room(st, cfg, now=None):
     runs = [r for r in islands.runner_history() if r.get("peak_mb")]
     if not runs:
         return False, "the islands' evening run hasn't been measured yet"
-    peak = max(r["peak_mb"] for r in runs[-5:])
-    if low < need_free:
-        return False, (f"the lowest free memory over {need_days:.0f} days is {low:.0f} MB, under the {need_free:.0f} MB phase 2 "
-                       f"needs (the islands' run peaks at {peak:.0f} MB); a bigger computer is Faudel's call")
-    return True, (f"memory meter: lowest free {low:.0f} MB over {need_days:.0f} days, with the islands' run (peak {peak:.0f} MB) "
-                  f"already inside it; phase 2 needs {need_free:.0f} MB")
+    recent = runs[-5:]
+    peak = max(r["peak_mb"] for r in recent)
+    seen = [r["avail_min_mb"] for r in recent if r.get("avail_min_mb")]
+    if len(seen) == len(recent):  # the runner measured the machine at its heaviest points: the true low includes it
+        during = min(seen)
+        left = min(low, during)
+        how = (f"the lowest free memory is {low:.0f} MB over {need_days:.0f} days and {during:.0f} MB while the islands' "
+               f"run was at its heaviest (peak {peak:.0f} MB)")
+    else:  # older runs: count the runner's whole peak on top of the lowest sample (they almost never overlap)
+        left = low - peak
+        how = (f"the lowest free memory over {need_days:.0f} days is {low:.0f} MB and the islands' run adds up to "
+               f"{peak:.0f} MB, leaving {left:.0f} MB")
+    if left < need_free:
+        return False, f"{how}, under the {need_free:.0f} MB phase 2 needs; a bigger computer is Faudel's call"
+    return True, f"memory meter: {how}; phase 2 needs {need_free:.0f} MB"
 
 
 def view(st, cfg):
@@ -106,4 +133,5 @@ def view(st, cfg):
     ok, why = room(st, cfg)
     return {"now": d.get("now"), "since": d.get("first"), "low_mb": lows[0][1] if lows else None,
             "low_at": lows[0][0] if lows else None, "runner_peak_mb": max((r["peak_mb"] for r in runs[-5:]), default=None),
+            "runner_low_mb": min((r["avail_min_mb"] for r in runs[-5:] if r.get("avail_min_mb")), default=None),
             "room": ok, "why": why}
