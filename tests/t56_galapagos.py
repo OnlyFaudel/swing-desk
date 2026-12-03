@@ -88,5 +88,34 @@ except agents.Budget as e:
     check(False, str(e))
 check(ledger.islands_usd(s2["spend"], month) == 10.0, "islands spend reported on its own")
 
+# names and family trees (Dec 2): a species names itself from what it does and where it came from
+reg = {}
+G.founders(reg)
+names = sorted(r["name"] for r in reg["species"].values())
+check(len(names) == 6 and "Pattern Tester of the Pattern Lab" in names, f"the founders, generation 0 ({names[:3]})")
+f_pl = next(k for k, r in reg["species"].items() if r.get("founder_of") == "pattern_lab")
+f_tw = next(k for k, r in reg["species"].items() if r.get("founder_of") == "twin")
+a = G.birth(reg, "Night Dip-Buyer", "buys our stocks after a drop of 6%+ that comes after 3 PM", parents=[f_pl], born_by="improver")
+check(a["name"] == "Night Dip-Buyer of Pattern Tester" and a["generation"] == 1 and a["family"] == "Pattern Tester",
+      f"named from what it does and its parent ({a['name']}, gen {a['generation']})")
+b = G.birth(reg, "Quick Rebounder", "sells the dip-buyer's trades at the first green close", parents=[a["id"], f_tw], born_by="hunter")
+check(b["name"] == "Quick Rebounder of Night Dip-Buyer" and b["generation"] == 2, "a cross of two islands, generation 2")
+c = G.birth(reg, "Night Dip-Buyer", "a second species with the same idea", parents=[f_pl], born_by="improver")
+check(c["name"] == "Night Dip-Buyer of Pattern Tester II", "a taken name gets II")
+m = G.birth(reg, "Gap Fader", "fades opening gaps after a miss", sources=["miss"], born_by="hunter")
+check(m["name"] == "Gap Fader of a Miss" and m["generation"] == 1 and m["family"] == "Gap Fader", "born from a miss: its own family")
+for bad in ("CCJ Hunter", "Cameco Lover", "x", "Buys 3 stocks", "One Two Three Four"):
+    try:
+        G.birth(reg, bad, "?", sources=["miss"]); check(False, f"{bad!r} should be refused")
+    except ValueError:
+        check(True, f"refused name: {bad!r}")
+t = G.family_tree(reg, a["id"])
+check([x["name"] for x in t["bred_from"]] == ["Pattern Tester of the Pattern Lab"] and [x["name"] for x in t["bred_since"]] == [b["name"]],
+      "its tree: bred from Pattern Tester, has bred Quick Rebounder")
+t2 = G.family_tree(reg, b["id"])
+check(len(t2["bred_from"]) == 2 and t2["bred_from"][0]["parents"][0]["name"].startswith("Pattern Tester"), "grandparents too")
+fams = G.lineages(reg)
+check(fams[0]["family"] == "Pattern Tester" and fams[0]["members"] == 4 and fams[0]["generations"] == 3, f"lineages ({fams[0]})")
+
 print("ALL OK" if ok else "SOME FAILED")
 sys.exit(0 if ok else 1)

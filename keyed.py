@@ -349,15 +349,24 @@ COURT_NAMES = {"Cameco": ["CCJ"], "NexGen Energy": ["NXE"], "Uranium Energy Corp
                "Vistra": ["VST"], "Talen Energy": ["TLN"], "Oklo": ["OKLO"], "NuScale": ["SMR"], "Nano Nuclear": ["NNE"]}
 
 
-def courtlistener(every_minutes=60):
-    """New federal dockets (RECAP) filed in the last 14 days that name our companies; news-shaped items. [] without a token."""
+COURT_PER_RUN = 2  # names asked per run; with a run every 30 minutes that's 96 a day, under the free 125 (and 4 an hour)
+
+
+def courtlistener(every_minutes=30):
+    """New federal dockets (RECAP) filed in the last 14 days that name our companies; news-shaped items. [] without a token.
+    Paced to CourtListener's free limits (Dec 2: 5 a minute, 50 an hour, 125 a day; ratekeeper.LIMITS): it used to ask
+    for all 13 names every hour (312 a day, 13 a minute), so most were told to slow down. Now 2 names a run, in turn,
+    every 30 minutes: each company is checked about every 3 hours."""
     tok = os.environ.get("COURTLISTENER_TOKEN")
     if not tok or time.time() - _TOK.get("court_at", 0) < every_minutes * 60:
         return []
     _TOK["court_at"] = time.time()
     out = []
     since = str(dt.date.today() - dt.timedelta(days=14))
-    for name, tks in COURT_NAMES.items():
+    names = list(COURT_NAMES.items())
+    i0 = _TOK.get("court_i", 0) % len(names)
+    _TOK["court_i"] = i0 + COURT_PER_RUN
+    for name, tks in (names + names)[i0:i0 + COURT_PER_RUN]:
         try:
             raw = ratekeeper.fetch("https://www.courtlistener.com/api/rest/v4/search/?" + urllib.parse.urlencode(
                 {"q": f'"{name}"', "type": "r", "order_by": "dateFiled desc", "filed_after": since}),
@@ -374,11 +383,11 @@ def courtlistener(every_minutes=60):
                             "link": ("https://www.courtlistener.com" + url) if url.startswith("/") else url, "ts": ts,
                             "outlet": "CourtListener", "place": f"Courts: {name}", "base": tks})
         except ratekeeper.Cooling:
+            _TOK["court_i"] = i0  # not asked: the same names go first next run
             break
         except Exception as e:
             import secrets_guard
             print("courtlistener", name, type(e).__name__, secrets_guard.scrub(str(e))[:80])
-        time.sleep(1)
     seen, uniq = set(), []
     for x in out:  # one docket can name several of our companies
         if x["link"] not in seen:
