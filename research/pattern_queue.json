@@ -73,6 +73,27 @@
    "claim": "beats",
    "why": "Out-of-sample check, not a fresh idea: on official 2016-26 data the related list beat SPY by +1.4% over 10 sessions after VIX relief days (beta-adjusted +1.2%, t 2.6, both halves; +1.1% more than ordinary nervous-market dips, t 2.1) while the nuclear 10 and the whole market showed nothing beyond beta. Best of ~57 variants (round 119), so only the lab's 2008-18 era can confirm it.",
    "by": "night_shift"
+  },
+  {
+   "id": "exp-20261203-1",
+   "name": "gap-up fade bought back: nuclear stock gaps up 4%+ and closes 4%+ below its open",
+   "conditions": [
+    {
+     "f": "gap",
+     "op": ">=",
+     "v": 4
+    },
+    {
+     "f": "intraday",
+     "op": "<=",
+     "v": -4
+    }
+   ],
+   "horizon": 5,
+   "universe": "nuclear",
+   "claim": "beats",
+   "why": "Our names earn their returns overnight and lose in the day session (overnight_vs_day). A news gap that day-session sellers fully fade (profit-taking, gap faders, intraday shorts) leaves the news unpriced, and the stock tends to drift back over the next week. Explorer round 138 on official 2016-26 data: +3.1% vs SPY over 5 sessions in 2021-26 (54 days, t 2.1, clustered by month 2.0, every year positive) but only 5 days in 2016-20 (+8.0%); the claim direction was chosen AFTER seeing the data (first tested as 'lags') and 46 variants were looked at, so the lab's 2008-18 era is the real test; 2- and 10-session versions were weaker.",
+   "by": "explorer"
   }
  ]
 }

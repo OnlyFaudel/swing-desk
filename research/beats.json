@@ -67,9 +67,11 @@
   },
   "anomaly_hunter": {
    "status": "active",
-   "runs": 0,
+   "runs": 1,
    "useful": 0,
-   "focus": "look at the bot's own data (state.json, data/social, data/intraday, data/pattern_lab/ledger.json, the feed) for anything unusual, and turn it into 1-3 patterns queued for the Pattern Lab"
+   "focus": "look at the bot's own data (state.json, data/social, data/intraday, data/pattern_lab/ledger.json, the feed) for anything unusual, and turn it into 1-3 patterns queued for the Pattern Lab",
+   "last_run": "2026-12-03",
+   "note": "Run 1 (Dec 3): 8 unusual-day types on lab features rebuilt from official daily prices (round138_anomaly_scan.py, 46 variants): no rule (rejected fact); gap-up 4%+ then faded 4%+ is bought back over 5 sessions in the nuclear names 2021-26 (+3.1%, t 2.1, n 5 before 2021), queued exp-20261203-1; volume dry-up after a crash is COVID-driven. Found a data trap: macro series add 78 holiday rows to officialdaily.load that blank rolling features (ops fact updated). Not useful yet (lab verdict pending). Next: read exp-20261203-1's lab verdict (useful if promising); then mine the bot's own minute summaries (data/intraday press_*/pre-market volume) or the team's calls list for a repeatable anomaly."
   },
   "new_listings": {
    "status": "trial",
