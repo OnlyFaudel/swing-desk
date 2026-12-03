@@ -138,11 +138,18 @@ def value(state, cfg, days=30, today=None):
         r = v["roles"].setdefault(role, {"n": 0, "usd": 0.0})
         r["n"] += 1
         r["usd"] = round(r["usd"] + pct / 100 * stake, 2)
+    import grading
+    bets = {}
     for c in state.get("calls", []):  # agents' up/down calls, scored when their days are up
         if c.get("result") is None or c.get("date", "") < cut or c.get("move_pct") is None or c.get("bench"):
             continue  # bench (shadow) calls are paper: they never count as a part's value
+        if grading.is_lean(c):
+            continue  # 55% or less: a lean, not a forecast, so it carries no stake (Dec 2 audit)
         mv = c.get("excess_pct") if c.get("excess_pct") is not None else c["move_pct"]  # vs the S&P when we have it
-        add(part(c["role"], cfg), c["role"], mv if c["direction"] == "up" else -mv)
+        b = bets.setdefault(grading.bet_key(c), [part(c["role"], cfg), c["role"], []])
+        b[2].append(mv if c["direction"] == "up" else -mv)
+    for p_, role, mvs in bets.values():  # one stake per bet: an agent's calls on the same day, group and direction
+        add(p_, role, sum(mvs) / len(mvs))
     for c in ((state.get("news_radar") or {}).get("calls") or []):  # material news calls, checked 3 sessions later vs the S&P
         if c.get("result") is None:
             continue
@@ -255,8 +262,9 @@ def alerts(state, cfg, notify):
     if credit and tot >= credit * pct / 100 and led.get("alert_credit") != credit:
         led["alert_credit"] = credit
         notify("Prepaid AI credit at {:.0f}%".format(tot / credit * 100),
-               f"${tot:.2f} of the ${credit:.2f} prepaid credit is used. When it runs out the agents stop until credit is added "
-               "and budget_total_usd is raised.")
+               f"${tot:.2f} of the ${credit:.2f} prepaid credit is used, about ${max(0.0, credit - tot):.2f} left. This is the alert "
+               "you asked for (Dec 2): add credit in the Claude Console, then tell me in chat how much you added so I raise the "
+               "bot's credit limit (budget_total_usd). When it runs out the agents stop and the rules keep trading.")
 
 
 def weekly_post(rep):

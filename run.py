@@ -1779,66 +1779,60 @@ def spy_close_on(st, day):
 
 
 def score_calls(st, prices, today):
-    """Every agent prediction ("CCJ up within 5 days") is checked when its time is up; the tally is each agent's track record."""
-    tr = st.setdefault("track", {})
+    """Every agent prediction ("CCJ up within 5 days") is graded at the official close of its last session, the session
+    after (grading.py: the Dec 2 audit's fixes); the tally is each agent's track record, rebuilt from the graded calls."""
+    import grading
     wrong = []
-    scored_now = False
+    due = []
     for c in st.get("calls", []):
-        if c.get("result") is not None or c["ticker"] not in prices:
+        if c.get("result") is not None and st["flags"].get("calls_regraded") == "2026-12-02":
             continue
-        if sessions_after(c["date"], c["days"]) > str(today):
+        end = sessions_after(c["date"], c["days"])
+        if end >= str(today):  # its last session isn't over yet (graded the next session, with that day's official close)
             continue
-        move = prices[c["ticker"]] / c["price"] - 1
-        c["move_pct"] = round(move * 100, 2)
-        c["result"] = "right" if (move > 0) == (c["direction"] == "up") and abs(move) > 0.002 else "wrong"
-        try:
-            if not c.get("spy"):  # calls made before Nov 29 didn't save the S&P: use its close that day from the benchmark record
-                c["spy"] = spy_close_on(st, c["date"])
-            teambook.score_move(c, prices)
-        except Exception as e:
-            print("call vs S&P", e)
-        try:  # graded expectations (Nov 29, #3): did the claim come true, the probability score, and right-for-the-wrong-reason
-            bk = c.get("bk") or {}
-            grp = next((tks for tks in discovery.GROUPS.values() if c["ticker"] in tks), list(bk))
-            mates = [g for g in grp if g != c["ticker"] and g in bk and g in prices and bk.get(g)]
-            gmove = sum(prices[g] / bk[g] - 1 for g in mates) / len(mates) if mates else None
-            c["group_move_pct"] = round(gmove * 100, 2) if gmove is not None else None
-            up = c["direction"] == "up"
-            vs = c.get("vs") or "abs"
-            if vs == "group" and gmove is not None:
-                hit = (move - gmove > 0) == up
-            elif vs == "spy" and c.get("excess_pct") is not None:
-                hit = (c["excess_pct"] > 0) == up
-            else:
-                hit = c["result"] == "right"
-            c["claim_true"] = bool(hit)
-            if c.get("p"):
-                c["brier"] = round((c["p"] - (1.0 if hit else 0.0)) ** 2, 4)
-            if c["result"] == "right" and vs == "abs" and gmove is not None and (move - gmove > 0) != up:
-                c["lucky"] = True  # the stock went the called way only because its whole group did
-        except Exception as e:
-            print("call grading", e)
-        c.pop("bk", None)
-        t = tr.setdefault(c["role"], {"calls": 0, "right": 0, "last": []})
-        t["calls"] += 1
-        t["right"] += c["result"] == "right"
-        if c.get("brier") is not None:
-            t["brier_n"] = t.get("brier_n", 0) + 1
-            t["brier_sum"] = round(t.get("brier_sum", 0.0) + c["brier"], 4)
-        if c.get("lucky"):
-            t["lucky"] = t.get("lucky", 0) + 1
-        try:  # an agent that keeps missing gets its instructions rewritten (by the Hunter), tested on the bench first
-            if "@" not in c["role"] and t.get("brier_n", 0) >= 20 and 1 - t["brier_sum"] / t["brier_n"] / 0.25 < -0.05:
-                misses = [x for x in st.get("calls", []) if x.get("role") == c["role"] and x.get("claim_true") is False][-12:]
-                hunt.add("agent_rewrite", f"{c['role']}|{today:%Y-%m}", f"The {c['role']} agent's calls score worse than a coin flip: rewrite its instructions",
-                         {"role": c["role"], "record": {k: t.get(k) for k in ("calls", "right", "brier_n", "brier_sum", "lucky")},
-                          "misses": [{k: x.get(k) for k in ("date", "ticker", "direction", "days", "p", "vs", "move_pct", "group_move_pct", "why")} for x in misses]},
-                         priority=4)
-        except Exception as e:
-            print("rewrite queue", e)
-        t["last"] = (t["last"] + [f"{c['ticker']} {c['direction']} {c['days']}d: {c['move_pct']:+.1f}% ({c['result']})"])[-8:]
-        if c["result"] == "wrong":
-            wrong.append(c)
+        due.append((c, end))
+    if due:
+        tick = {"SPY"} | {c["ticker"] for c, _ in due} | {g for c, _ in due for g in grading.members(c["ticker"])}
+        closes = grading.official_closes(tick, min(e for _, e in due), str(today))
+        roles = set()
+        for c, end in due:
+            old = c.get("result")
+            px = closes.get((c["ticker"], end))
+            mates = {g: closes.get((g, end)) for g in grading.members(c["ticker"]) if g != c["ticker"]}
+            spy = closes.get(("SPY", end))
+            if px is None:
+                if old is not None:  # an earlier grade with no official close to check it against: leave it
+                    continue
+                if sessions_after(end, grading.LATE_SESSIONS) > str(today) or c["ticker"] not in prices:
+                    continue  # wait for the official close
+                px, mates, spy = prices[c["ticker"]], {g: prices.get(g) for g in mates}, prices.get("SPY")
+                c["graded_with"] = "live price (no official close for its last day)"
+            try:
+                if not c.get("spy"):  # calls made before Nov 29 didn't save the S&P: its close that day from the benchmark record
+                    c["spy"] = spy_close_on(st, c["date"])
+                grading.grade(c, px, mates, spy)
+                c["graded_on"] = end
+            except Exception as e:
+                print("call grading", type(e).__name__, e)
+                continue
+            if old is not None and old != c["result"]:
+                c["regraded"] = f"was {old} (graded at the open of its last day, or on the absolute move)"
+            roles.add(c["role"])
+            if old is None and c["result"] == "wrong":
+                wrong.append(c)
+        st["flags"]["calls_regraded"] = "2026-12-02"
+        st["track"] = grading.track(st.get("calls", []))
+        for role in roles:  # an agent that keeps missing gets its instructions rewritten (by the Hunter), tested on the bench first
+            t = st["track"].get(role) or {}
+            try:
+                if "@" not in role and grading.needs_rewrite(t):
+                    misses = [x for x in st.get("calls", []) if x.get("role") == role and x.get("claim_true") is False][-12:]
+                    hunt.add("agent_rewrite", f"{role}|{today:%Y-%m}", f"The {role} agent's calls score worse than a coin flip: rewrite its instructions",
+                             {"role": role, "record": {k: t.get(k) for k in ("calls", "right", "forecasts", "leans", "bets", "days", "brier_n", "brier_sum", "lucky")},
+                              "misses": [{k: x.get(k) for k in ("date", "ticker", "direction", "days", "p", "vs", "move_pct", "group_move_pct", "why")} for x in misses]},
+                             priority=4)
+            except Exception as e:
+                print("rewrite queue", e)
     try:  # the team book: score the team's picks, then re-rank the team (one record, one pot of money, shared by everyone)
         done = teambook.score_picks(st, prices, today, lambda d, n: sessions_after(d, n) <= str(today))
         for p in done:
