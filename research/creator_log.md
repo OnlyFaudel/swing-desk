@@ -510,3 +510,21 @@ Rotation: 1 insiders/holders -> 2 government/regulators -> 3 people -> 4 idea la
 - Next run: thread 5 (data scout). Record first: LEU Dec 7 investor day (out-of-sample for round118), PUC Comanche Peak + 4CP rule
   result, Dec 9 FINRA short interest, Dec 11 CR. Untested Hunter cards left for a later thread 4: acquisition (39 dated events:
   acquirer after the announcement) and index_addition/index_change (28). round136 power-price stock test still needs EIA's files.
+
+## 2026-12-04 ~16:45 UTC, thread 5 (data scout: EIA quarterly U.S. uranium production; Census data-center spending checked)
+- Owner questions: none open (research_queue has no "from": "owner" item).
+- price files: LINKED (data through Dec 3). Web: two searches, four pages read through the fetch helper.
+- New feed: EIA Domestic Uranium Production Report (quarterly, ~7 weeks after quarter end, free xlsx tables 1-2, facility level; the
+  bot has no EIA uranium route). Q3 2026 (out Nov 20): 243,673 lb U3O8, -78% from Q2's 1,087,504. Cause: UUUU stopped White Mesa in
+  June after reaching guidance (next campaign December, ~1M lb), so the count rebounds in the Feb/May 2027 reports. EIA is reposting
+  the report: 17,352 lb of UEC's was counted twice (Skillings, Dec 1; corrected Q3 226,321 lb). Release day Nov 20: miners -5% to
+  -10% but URA -6.6%, SPY -3.6% and all bounced Nov 23: market sell-off, no reaction to the report. Context fact added (expires
+  2027-02-28); feed-inventory fact got items 11-12. No trade rule, 0 variants (no trials_inbox entry).
+- Census construction spending (C30): press release has only a private "Office" line, no data-center line; the time-series file
+  privsatime.xlsx was not opened from here.
+- DATA REQUESTS: (a) VM: open census.gov/construction/c30/xlsx/privsatime.xlsx and report whether it has a "Data center" row and from
+  which month; (b) Engineer, after the close, low priority: a quarterly read of EIA's qupd_tbl1/tbl2.xlsx into the miners' dossiers.
+- Next run: thread 1 (insiders/holders): Form 4s Dec 1-7, any 13D/13G. Record first: LEU Dec 7 investor day (out-of-sample for
+  round118), PUC Comanche Peak + 4CP rule result, Dec 9 FINRA short interest, Dec 11 CR. Data-scout ideas not yet looked at: Nasdaq
+  trade-halt RSS (LULD halts in OKLO/SMR/NNE), White House presidential-actions feed (executive orders before the Federal Register),
+  Department of War daily contract announcements (BWXT). Untested Hunter cards for thread 4: acquisition (39), index changes (28).
