@@ -1450,7 +1450,8 @@
   "questioner:2026-12-04:4": true,
   "ev:87962870ee48": true,
   "ev:746f0050167c": true,
-  "reactors:2026-12-04": true
+  "reactors:2026-12-04": true,
+  "plantrep:2026-12-04": true
  },
  "benchmark": {
   "shares": {
@@ -21733,10 +21734,10 @@
  },
  "spend": {
   "day": "2026-12-04",
-  "day_usd": 0.06922,
+  "day_usd": 0.07142,
   "month": "2026-12",
-  "month_usd": 2.98813,
-  "total_usd": 7.27833,
+  "month_usd": 2.99033,
+  "total_usd": 7.28053,
   "by_role": {
    "macro": 0.47495,
    "whale": 0.08224,
@@ -21751,7 +21752,7 @@
    "investigator": 1.13902,
    "postmortem": 0.02811,
    "researcher": 0.04606,
-   "engineer": 0.2695,
+   "engineer": 0.2717,
    "questioner": 0.41544,
    "radar": 0.20843,
    "hunter": 0.08659,
@@ -21852,8 +21853,8 @@
      2
     ],
     "engineer": [
-     0.10561,
-     47,
+     0.10781,
+     48,
      0
     ],
     "pm": [
@@ -21978,8 +21979,8 @@
      2
     ],
     "engineer:intel_tick": [
-     0.00205,
-     1
+     0.00425,
+     2
     ],
     "macro:huddle": [
      0.03931,
@@ -23320,7 +23321,7 @@
   "19be7f56-6d3e-4d2c-a41d-8cbe5100f1f5"
  ],
  "broker": "alpaca-paper",
- "last_cycle": "2026-12-04 08:34 ET",
+ "last_cycle": "2026-12-04 08:36 ET",
  "ops": {
   "rejects": [
    1795639259.8065941,
@@ -23375,10 +23376,10 @@
   ]
  },
  "brakes": {
-  "equity": 1064.61,
-  "day_pct": -0.2,
-  "week_pct": 2.28,
-  "drawdown_pct": -0.43,
+  "equity": 1066.77,
+  "day_pct": 0.0,
+  "week_pct": 2.49,
+  "drawdown_pct": -0.22,
   "no_new_today": false,
   "no_new_week": false,
   "risk_mult": 1.0,
@@ -77788,8 +77789,8 @@
  ],
  "seen_news": [
   "05752eb0e8aadb3e",
-  "be6baa9f5ada18b6",
   "7b1c646907330fcb",
+  "be6baa9f5ada18b6",
   "0ec3c23071785cfd",
   "1aa12ca77288cd1a",
   "b70448c3aadc640e",
@@ -79873,33 +79874,6 @@
   "reason": "failing: dsr, enough_days"
  },
  "chats": [
-  {
-   "id": "20261123210902997155",
-   "title": "The Questioner, Nov 23 21:09",
-   "tickers": [],
-   "kind": "research",
-   "start": "2026-11-23 21:09",
-   "msgs": [
-    {
-     "t": "21:09",
-     "who": "macro",
-     "to": "questioner",
-     "text": "I checked the desk files and the headline set, and I can't find anyone who has confirmed whether the PJM December 2029/30 capacity-auction delay request has been decided. The only mention is a headline that the consumer advocates and the market monitor requested the delay, which is a request, not a ruling. Since Talen's main earnings driver depends on that outcome, I think it matters for TLN and we should track it rather than assume it.",
-     "outcome": false,
-     "notes": "verdict: relevant\naction: watch\nwatch date: 2026-11-30\nwhy: The desk files and headline set only show a request by consumer advocates and the market monitor to delay the auction; I found no decision. The TLN resting buy expires Nov 30, which is the same window in which the outcome should become clearer.\ndate: 2026-11-30\nticker: TLN\nwhat: Confirm whether the PJM December 2029/30 capacity-auction delay request has been decided; it is Talen's main earnings driver. Also decide the fate of the $355.66 resting buy.\nfiles read: TLN Snapshot, CEG Legal, SECTOR Government and laws"
-    },
-    {
-     "t": "21:09",
-     "who": "investigator",
-     "to": "questioner",
-     "text": "I checked the desk's files on TLN's COO Brad Berryman sale. The filing shows a Nov 17 sale of about 56,091 shares worth roughly $19.8M, but the files don't record whether it was a 10b5-1 planned sale or an open-market sale, and I can't confirm it from what we have. Insider sales are a weak signal either way, and this one doesn't change the TLN resting-buy decision, which turns on the no-new-buys rule and the unresolved PJM auction question.",
-     "outcome": false,
-     "notes": "verdict: unsure\naction: research\nwatch date: 2026-11-30\nresearch test: Pull the Form 4 for the Nov 17 sale and check the footnotes for a 10b5-1 plan reference and plan adoption date. If the footnote is missing or ambiguous, treat it as unknown rather than planned or open-market, and record the answer before the next TLN insider read.\nwhy: The desk's insider data shows the $19.8M sale and the 12-month net insider selling of about $23.4M, but no plan-type flag. Without the filing footnote I can't tell planned from open-market, so the verdict stays unsure.\nfiles read: TLN Leadership and insiders, TLN Filings and company events"
-    }
-   ],
-   "practice": false,
-   "end": "21:09"
-  },
   {
    "id": "20261123212035034783",
    "title": "The Questioner, Nov 23 21:20",
@@ -93972,24 +93946,34 @@
    ],
    "practice": false,
    "end": "08:00"
+  },
+  {
+   "id": "20261204083604519743",
+   "title": "Plant report Dec 04",
+   "tickers": [
+    "CCJ",
+    "CEG",
+    "LEU",
+    "TLN",
+    "VST"
+   ],
+   "kind": "research",
+   "start": "2026-12-04 08:36",
+   "msgs": [
+    {
+     "t": "08:36",
+     "who": "engineer",
+     "to": "team",
+     "text": "Morning plant read: Salem 1 has been down for 61 days, a refuel-length outage that is routine and already in the price, and Dresden 3 and Peach Bottom 2 are back-to-back short outages under a week, so the fleet is 91% running and nothing here is a surprise for CEG. Mainly a nothing-new day for VST and TLN, both at 100% running. Grid demand is soft versus forecast, so no winter price spike is visible yet.",
+     "outcome": false,
+     "notes": "why: Checked plants_now and recent outages: Salem 1 started Oct 4 (61 days, refuel-type), Dresden 3 down since Nov 29 (5 days), Peach Bottom 2 since Dec 3 (1 day). VST and TLN at 100% running; PJM and ERCOT demand below forecast, no price spike signal.\ndate: 2026-12-05\nticker: CEG\nwhat: Check NRC event log for Dresden 3 and Peach Bottom 2 cause and return dates\nfiles read: CEG Places and operations, VST Places and operations"
+    }
+   ],
+   "practice": false,
+   "end": "08:36"
   }
  ],
  "feed": [
-  {
-   "t": "2026-11-23 09:32",
-   "who": "chief",
-   "kind": "alert",
-   "title": null,
-   "text": "Hawk alert: LEU moved +2.0% in 1 min. Checking every news channel for a reason right now.",
-   "tickers": [
-    "LEU"
-   ],
-   "art": {
-    "big": "LEU moved +2.0% in 1 min",
-    "sub": "Live price alert. The team is checking the news."
-   },
-   "thread": null
-  },
   {
    "t": "2026-11-23 09:34",
    "who": "chief",
@@ -112785,6 +112769,23 @@
    ],
    "art": null,
    "thread": null
+  },
+  {
+   "t": "2026-12-04 08:36",
+   "who": "engineer",
+   "kind": "data",
+   "title": null,
+   "text": "Morning plant read: Salem 1 has been down for 61 days, a refuel-length outage that is routine and already in the price, and Dresden 3 and Peach Bottom 2 are back-to-back short outages under a week, so the fleet is 91% running and nothing here is a surprise for CEG. Mainly a nothing-new day for VST and TLN, both at 100% running. Grid demand is soft versus forecast, so no winter price spike is visible yet.",
+   "tickers": [
+    "CEG",
+    "TLN",
+    "VST"
+   ],
+   "art": {
+    "big": "Plant report",
+    "sub": "Reactors, mines and fuel, Dec 04"
+   },
+   "thread": null
   }
  ],
  "feed_people": {
@@ -114792,7 +114793,7 @@
   ]
  },
  "intel_view": {
-  "updated": "2026-12-04 08:34",
+  "updated": "2026-12-04 08:36",
   "total": 2325,
   "week": 706,
   "places": {
@@ -115626,8 +115627,8 @@
   "b6bd97b3b3412412",
   "6440b434127ac802",
   "4b39c24f972eb033",
-  "4d1201d16c499929",
   "7a136d05280ce9fe",
+  "4d1201d16c499929",
   "65144e58fd5c26e9",
   "ca60f421faef01e2",
   "ceaa902cb56a6a7c",
@@ -118873,7 +118874,7 @@
    "built": "2026-12-04 08:18"
   }
  ],
- "heartbeat": "2026-12-04 08:34",
+ "heartbeat": "2026-12-04 08:36",
  "boss_watch": {
   "BWXT": "2026-12-01",
   "TLN": "2026-12-01",
@@ -119463,11 +119464,11 @@
    "since": "2026-11-23"
   },
   "engineer": {
-   "asked": 140,
-   "used": 136,
+   "asked": 141,
+   "used": 137,
    "notes": {
     "SECTOR Reactors and power": 3,
-    "CEG Places and operations": 56,
+    "CEG Places and operations": 57,
     "UEC Deals and contracts": 1,
     "UEC Places and operations": 15,
     "license_tracker": 10,
@@ -119477,7 +119478,7 @@
     "LEU Places and operations": 28,
     "NRC license tracker": 3,
     "power_deals_and_fuel_policy": 7,
-    "VST Places and operations": 18,
+    "VST Places and operations": 19,
     "CEG Business": 6,
     "NXE Places and operations": 5,
     "plants_now: fleet status and open outages": 1,
@@ -130774,7 +130775,7 @@
   "Plant report:2026-12-03": true
  },
  "watchdog_since": "2026-11-23 16:09",
- "watchdog_last": "2026-12-04 08:34",
+ "watchdog_last": "2026-12-04 08:36",
  "earnings_read": [
   "0001193125-26-439858",
   "0001062993-26-005762",
@@ -138033,33 +138034,33 @@
  "news_pending": [],
  "egress": {
   "month": "2026-12",
-  "bytes": 376431301,
-  "last_tx": 1188096407,
+  "bytes": 376564393,
+  "last_tx": 1188229499,
   "since": "2026-11-29 18:35",
   "parts": {
    "_month": "2026-12",
    "_start_bytes": 0,
    "_since": "2026-12-01 00:01",
    "fetch": [
-    128342737,
-    202403
+    128359317,
+    202432
    ],
    "fetch_new_connections": [
     0,
     1320
    ],
    "ai": [
-    37376924,
-    1154
+    37426838,
+    1155
    ],
-   "_other_bytes": 138408260,
+   "_other_bytes": 138448012,
    "git": [
-    72303380,
-    442
+    72330226,
+    444
    ]
   },
-  "mb": 376.4,
-  "projected_month_mb": 2546,
+  "mb": 376.6,
+  "projected_month_mb": 2547,
   "split_pct": {
    "fetch": 34,
    "ai": 10,
@@ -139122,7 +139123,7 @@
   "last": "2026-11-30 04:00",
   "feed": "sip"
  },
- "hunt_at": 1796390405.950043,
+ "hunt_at": 1796391368.4256244,
  "hunt": {
   "open": 0,
   "closed_now": 0,
@@ -139130,7 +139131,7 @@
    "at": "2026-12-04 07:16",
    "item": "thin_card-earnings",
    "trouble": "",
-   "hours_since": 1.1,
+   "hours_since": 1.3,
    "siblings_failed": [],
    "research_minutes_today": 32
   },
@@ -140108,7 +140109,7 @@
     "TIINGO_API_KEY"
    ]
   },
-  "checked_at": "2026-12-04 08:23",
+  "checked_at": "2026-12-04 08:34",
   "coverage": {
    "covered": [
     "ALPACA_KEY",
@@ -140131,10 +140132,10 @@
    "not_hideable": []
   },
   "private_check_errors": 0,
-  "private_checked_at": "2026-12-04 08:23"
+  "private_checked_at": "2026-12-04 08:34"
  },
  "jobs_running": {
-  "at": "2026-12-04 08:34",
+  "at": "2026-12-04 08:36",
   "jobs": []
  },
  "putbook_view": {
@@ -141331,7 +141332,7 @@
    "scout": "2026-12-04 08:27",
    "questioner": "2026-12-04 08:00",
    "risk": "2026-12-04 07:07",
-   "engineer": "2026-12-04 08:15",
+   "engineer": "2026-12-04 08:36",
    "macro": "2026-12-04 07:07",
    "pm": "2026-12-04 07:07",
    "whale": "2026-12-03 14:00",
@@ -141555,23 +141556,23 @@
    },
    "2026-12-04": {
     "radar": {
-     "checks": 48,
+     "checks": 49,
      "woke": 0
     },
     "scout": {
-     "checks": 72,
+     "checks": 73,
      "woke": 49
     },
     "exec": {
-     "checks": 72,
+     "checks": 73,
      "woke": 0
     },
     "watchdog": {
-     "checks": 72,
+     "checks": 73,
      "woke": 0
     },
     "postmortem": {
-     "checks": 72,
+     "checks": 73,
      "woke": 0
     },
     "social": {
@@ -141580,7 +141581,7 @@
     },
     "engineer": {
      "checks": 0,
-     "woke": 4
+     "woke": 5
     },
     "questioner": {
      "checks": 2,
@@ -141753,7 +141754,7 @@
    "wakes": null,
    "trigger_only": false,
    "next": null,
-   "checked": "2026-12-04 08:32",
+   "checked": "2026-12-04 08:34",
    "posted": "2026-12-03 15:15",
    "result": "nothing to post",
    "late": null
@@ -141793,7 +141794,7 @@
    "wakes": null,
    "trigger_only": false,
    "next": null,
-   "checked": "2026-12-04 08:32",
+   "checked": "2026-12-04 08:34",
    "posted": "2026-12-03 17:30",
    "result": "nothing to post",
    "late": null
@@ -141843,7 +141844,7 @@
    "wakes": "a new headline about our stocks",
    "trigger_only": false,
    "next": null,
-   "checked": "2026-12-04 08:32",
+   "checked": "2026-12-04 08:34",
    "posted": "2026-12-04 07:07",
    "result": "nothing to post",
    "late": null
@@ -141932,7 +141933,7 @@
    "runs": "every 2 hours, 7 AM-9 PM, every day: asks what nobody noticed; and checks your claims before the team answers",
    "wakes": "your post (fact check)",
    "trigger_only": false,
-   "next": "Fri 10:34 AM (the 2-hourly question)",
+   "next": "Fri 10:36 AM (the 2-hourly question)",
    "checked": "2026-12-04 08:03",
    "posted": "2026-12-04 08:00",
    "result": "nothing to post",
@@ -142023,7 +142024,7 @@
    "wakes": "a closed trade",
    "trigger_only": true,
    "next": null,
-   "checked": "2026-12-04 08:32",
+   "checked": "2026-12-04 08:34",
    "posted": "2026-12-01 15:39",
    "result": "nothing to post",
    "late": null
@@ -142052,7 +142053,7 @@
    "runs": "every 15 minutes, around the clock",
    "wakes": null,
    "trigger_only": false,
-   "next": "Fri 8:49 AM (the 15-minute listen)",
+   "next": "Fri 8:51 AM (the 15-minute listen)",
    "checked": "2026-12-04 08:32",
    "posted": "2026-12-03 14:09",
    "result": "nothing to post",
@@ -142063,7 +142064,7 @@
    "wakes": "a big move nothing in our news explains",
    "trigger_only": true,
    "next": "Fri 4:20 PM (the 4:20 PM sweep)",
-   "checked": "2026-12-04 08:24",
+   "checked": "2026-12-04 08:34",
    "posted": "2026-11-30 16:23",
    "result": "nothing to post",
    "late": null
@@ -142247,7 +142248,7 @@
   ],
   "kept": ".moved/20261202-2030",
   "last_save": {
-   "at": "2026-12-04 08:23",
+   "at": "2026-12-04 08:34",
    "ok": true
   },
   "fail_since": 0
@@ -142442,7 +142443,7 @@
    "day": "2026-12-03",
    "n": 1
   },
-  "view_t": 1796390737.826942,
+  "view_t": 1796391363.5926077,
   "view": {
    "islands": [
     {
@@ -143639,7 +143640,7 @@
      "open": false,
      "since": null,
      "why": null,
-     "checked": "2026-12-04 08:22",
+     "checked": "2026-12-04 08:34",
      "waiting_on": "its history test didn't pass (2016-20: only 0 picks (needs 10); 2021-26: only 0 picks (needs 10)); it keeps logging and is retested monthly"
     }
    },
@@ -143751,10 +143752,10 @@
    ],
    "mem": {
     "now": {
-     "avail": 414.2,
+     "avail": 392.6,
      "total": 953.5,
      "swap": 155.4,
-     "rss": 264.7
+     "rss": 272.9
     },
     "since": "2026-12-02 22:18",
     "low_mb": 248.1,
@@ -143937,21 +143938,21 @@
      "open": false,
      "since": null,
      "why": null,
-     "checked": "2026-12-04 08:22",
+     "checked": "2026-12-04 08:34",
      "waiting_on": "the memory meter has 1.4 of 3 days measured; 2 clean shadow evenings in a row"
     },
     "ai": {
      "open": false,
      "since": null,
      "why": null,
-     "checked": "2026-12-04 08:22",
+     "checked": "2026-12-04 08:34",
      "waiting_on": "phase 2 hasn't started yet"
     },
     "kraken": {
      "open": false,
      "since": null,
      "why": null,
-     "checked": "2026-12-04 08:22",
+     "checked": "2026-12-04 08:34",
      "waiting_on": "its history test didn't pass (2016-20: only 0 picks (needs 10); 2021-26: only 0 picks (needs 10)); it keeps logging and is retested monthly"
     }
    },
@@ -143966,7 +143967,7 @@
      "to": "c-005"
     }
    ],
-   "updated": "2026-12-04 08:25"
+   "updated": "2026-12-04 08:36"
   },
   "ai_slots": {
    "a-news": "2026-12-03 15:20",
@@ -144005,7 +144006,7 @@
  "price_guard": {
   "blocked": [],
   "check_errors": 0,
-  "checked_at": "2026-12-04 08:23",
+  "checked_at": "2026-12-04 08:34",
   "cleaned": [
    {
     "at": "2026-12-03 21:58",
@@ -145334,8 +145335,8 @@
  },
  "marks": {
   "LEU": 90.92,
-  "SPY": 736.58,
+  "SPY": 739.03,
   "UEC": 6.43
  },
- "benchmark_now": 1029.06
+ "benchmark_now": 1032.48
 }
