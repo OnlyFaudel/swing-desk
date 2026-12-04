@@ -813,5 +813,18 @@
   "plug_in": "Once a year (and the week before each upcoming meeting): read the year page, take every 'MMDDYYYY-PUCT-Meeting' link as a meeting day, and drop any marked cancelled from calendar.json's PUCT rows (the Hunter's rows for Aug 2021 - Apr 2024 came from search results and were not checked one by one for cancellations). ERCOT has no PUCT pages before Aug 2021; 2016 - Jul 2021 days still need PUCT's own archive.",
   "status": "proposed",
   "note": "The Hunter could not read the year pages itself: the fetch asked for an approval (skipped, not retried). A plain HTTP GET from the VM should work."
+ },
+ {
+  "for": "req-calendar-history",
+  "need": "Same-day outcome of Texas PUC open-meeting items (now: Docket 59399, Vistra Comanche Peak - Amazon 1.2 GW; Project 58000, the SB 6 transmission-cost rule). Three Hunter runs on Dec 3 found no readable report up to 8.5 hours after the meeting.",
+  "source": "PUCT Interchange filings list per control number (orders and commissioner memos are filed there); backup: the PUCT open-meeting minutes and AdminMonitor's item-by-item meeting video",
+  "url": "https://interchange.puc.texas.gov/Search/Filings?ControlNumber=59399",
+  "cost": "free",
+  "how": "public HTML page; the Hunter's fetches of PUCT pages ask for an approval, so this needs the VM's plain GET",
+  "terms_ok": false,
+  "terms_note": "State public-records site, but its terms and robots file were NOT read by the Hunter; false until someone reads them.",
+  "plug_in": "On each PUCT meeting day and the two days after: GET the filings list for the control numbers on the agenda we track (59399, 58000), and report any item filed on or after the meeting date whose description contains Order, Memorandum or Notice of Approval, with its item number and filed time. Until an order appears, the outcome is 'not known', never a guess.",
+  "status": "proposed",
+  "found_at": "2026-12-03 19:13"
  }
 ]
