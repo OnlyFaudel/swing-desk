@@ -1709,27 +1709,32 @@
    "created": "2026-12-03",
    "valid_until": "2026-12-09",
    "reason": "rules (agents off)"
+  },
+  "CCJ": {
+   "setup": "patient_level",
+   "zone": 66.75,
+   "entry": 67.02,
+   "stop": 65.95,
+   "target": 68.81,
+   "reward_risk": 1.68,
+   "dist_to_entry_pct": 1.57,
+   "max_days": 3,
+   "valid_sessions": 5,
+   "volume": {
+    "value_low": 59.58,
+    "value_high": 75.13,
+    "heaviest_price": 67.83,
+    "position": "inside value",
+    "node": "thick",
+    "node_ratio": 1.82,
+    "skip": "False"
+   },
+   "created": "2026-12-04",
+   "valid_until": "2026-12-10",
+   "reason": "rules (agents off)"
   }
  },
  "setup_log": [
-  {
-   "date": "2026-11-20",
-   "ticker": "CEG",
-   "setup": "patient_level",
-   "zone": 247.0,
-   "entry": 247.99,
-   "stop": 244.04,
-   "target": 256.79,
-   "reward_risk": 2.23,
-   "dist_to_entry_pct": 1.61,
-   "max_days": 3,
-   "valid_sessions": 5,
-   "decision": "ARM",
-   "reason": "",
-   "evaluated": true,
-   "would_fill": true,
-   "would_ret_pct": -1.59
-  },
   {
    "date": "2026-11-20",
    "ticker": "TLN",
@@ -14290,6 +14295,32 @@
    "decision": "ARM",
    "reason": "rules (agents off)",
    "evaluated": false
+  },
+  {
+   "date": "2026-12-04",
+   "time": "09:01",
+   "ticker": "CCJ",
+   "setup": "patient_level",
+   "zone": 66.75,
+   "entry": 67.02,
+   "stop": 65.95,
+   "target": 68.81,
+   "reward_risk": 1.68,
+   "dist_to_entry_pct": 1.57,
+   "max_days": 3,
+   "valid_sessions": 5,
+   "volume": {
+    "value_low": 59.58,
+    "value_high": 75.13,
+    "heaviest_price": 67.83,
+    "position": "inside value",
+    "node": "thick",
+    "node_ratio": 1.82,
+    "skip": "False"
+   },
+   "decision": "ARM",
+   "reason": "rules (agents off)",
+   "evaluated": false
   }
  ],
  "cooldown": {
@@ -14300,19 +14331,6 @@
   "CEG": 1796239171.576583
  },
  "news_feed": [
-  {
-   "ticker": "CCJ",
-   "source": "Google News: uranium price",
-   "title": "Heavy Trading Activity in Uranium Royalty (NASDAQ:UROY) Stock: First Quarter Fiscal 2027 Results, Uranium Sales and Sweetwater Transaction - kalkine.com",
-   "link": "https://news.google.com/rss/articles/CBMi-AFBVV95cUxNNVV4ZUdXemlZZFo3N1EydkxobXVMcUkxZDQtQmJCNXlwZzg1bnVYRzdTWjRGZ2hkc2JaV1BzMkRsVG9TTXM3ZTlZUjNoUl9MMXF4TFZuMzhacG1Bb00zckpTYkx0UVM4Ulh3MTlIQ2ZITjVWMnJ1Qmg2aTNmV3hUczREV3JiYUljZGxvajNyOFptNVlzdThNSURIVi1oOXJHeEJDOE9zLTlqNGx6Y2hOUmtORlZ2TmQ3eFA0TThLQTZ4cFh0VzFYZFRtV1RnUkgwcXVHYzJRNTBMYlJSN0duM1RDWHJLenk4c1VzSTNvSnpYOGZhZFZnSw?oc=5",
-   "ts": 1796156400,
-   "seen": 1796200996,
-   "materiality": 2,
-   "novelty": "stale",
-   "direction": "neutral",
-   "event_type": "other",
-   "why": "Headline is about UROY, a different uranium royalty company, and reads as a trading recap."
-  },
   {
    "ticker": "CEG",
    "source": "Local intel: NewsBreak: Local News & Alerts (Truth Social: power and nuclear)",
@@ -19499,6 +19517,19 @@
    "direction": "neutral",
    "event_type": "war_geopolitics",
    "why": "Opinion piece on Russian nuclear rhetoric; rehash with no company-specific news."
+  },
+  {
+   "ticker": "CCJ",
+   "source": "Google News",
+   "title": "Uranium price guide to spot, term and seven listed issuers - Mugglehead Investment Magazine",
+   "link": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE5yNGNGOHN6bUgtMXMtUEF2T3oxYlpJMl9zRS1zSm9WZlBuNjhzaHYzUnctNGFPbENQczRpem9JWHdnak5UYlB4ZWo5aVJjUQ?oc=5",
+   "ts": 1796392328,
+   "seen": 1796392766,
+   "materiality": 1,
+   "novelty": "stale",
+   "direction": "neutral",
+   "event_type": "other",
+   "why": "Generic explainer on uranium price levels; no new company-specific information."
   }
  ],
  "reviews": [
@@ -20125,20 +20156,20 @@
   }
  ],
  "brief": {
-  "built": "2026-12-03 09:01",
+  "built": "2026-12-04 09:00",
   "tickers": {
    "CCJ": {
-    "price": 67.20999908447266,
+    "price": 68.06999969482422,
     "options": {
-     "put_wall": 60.0,
-     "put_wall_oi": 6686,
+     "put_wall": 65.0,
+     "put_wall_oi": 9950,
      "call_wall": 85.0,
-     "call_wall_oi": 20073,
-     "put_call_oi": 0.32,
-     "put_call_volume": 0.87,
-     "net_dealer_gamma_musd_per_1pct": 0.03,
-     "biggest_gamma_strike": 70.0,
-     "implied_move_pct_next_expiry": 2.7,
+     "call_wall_oi": 19998,
+     "put_call_oi": 0.49,
+     "put_call_volume": 0.76,
+     "net_dealer_gamma_musd_per_1pct": -0.01,
+     "biggest_gamma_strike": 65.0,
+     "implied_move_pct_next_expiry": 2.1,
      "atm_iv_pct": 6.3,
      "put_skew_pts": 6.2,
      "unusual": [],
@@ -20162,18 +20193,18 @@
     "fundamentals": {
      "shortPercentOfFloat": null,
      "shortRatio": 2.37,
-     "beta": 1.126,
+     "beta": 1.171,
      "recommendationMean": 1.52381,
      "recommendationKey": "buy",
-     "targetMeanPrice": 113.51949,
-     "targetLowPrice": 82.1038,
-     "targetHighPrice": 168.7967,
+     "targetMeanPrice": 114.13113,
+     "targetLowPrice": 82.54617,
+     "targetHighPrice": 169.70618,
      "numberOfAnalystOpinions": 9,
-     "heldPercentInstitutions": 0.68815005,
+     "heldPercentInstitutions": 0.68831,
      "heldPercentInsiders": 0.0014200001,
      "fiftyTwoWeekHigh": 135.24,
      "fiftyTwoWeekLow": 56.75,
-     "marketCap": 29276528640
+     "marketCap": 29646731264
     },
     "insiders": {
      "open_market_buys": 0,
@@ -20186,25 +20217,25 @@
      "note": "Open-market insider BUYS (especially several insiders) are the meaningful signal; planned sales mostly aren't."
     },
     "reddit": {
-     "rank": 464,
+     "rank": 460,
      "mentions_24h": 1,
-     "mentions_prev_24h": null,
-     "upvotes": 2
+     "mentions_prev_24h": 1,
+     "upvotes": 1
     },
     "reddit_note": "Retail herding spikes tend to reverse over 5-20 days: a buzz surge is a don't-chase flag."
    },
    "NXE": {
-    "price": 7.659999847412109,
+    "price": 7.651199817657471,
     "options": {
      "put_wall": 6.0,
      "put_wall_oi": 6024,
      "call_wall": 15.0,
      "call_wall_oi": 19814,
      "put_call_oi": 0.13,
-     "put_call_volume": 0.5,
-     "net_dealer_gamma_musd_per_1pct": 0.01,
+     "put_call_volume": 0.38,
+     "net_dealer_gamma_musd_per_1pct": 0.0,
      "biggest_gamma_strike": 10.0,
-     "implied_move_pct_next_expiry": 2.6,
+     "implied_move_pct_next_expiry": 2.4,
      "atm_iv_pct": 6.3,
      "put_skew_pts": 6.2,
      "unusual": [],
@@ -20224,18 +20255,18 @@
     "fundamentals": {
      "shortPercentOfFloat": null,
      "shortRatio": 9.22,
-     "beta": 1.659,
+     "beta": 1.675,
      "recommendationMean": 1.5625,
      "recommendationKey": "buy",
-     "targetMeanPrice": 15.388091,
-     "targetLowPrice": 11.941857,
-     "targetHighPrice": 18.834326,
+     "targetMeanPrice": 15.470891,
+     "targetLowPrice": 12.006114,
+     "targetHighPrice": 18.935669,
      "numberOfAnalystOpinions": 2,
      "heldPercentInstitutions": 0.54398,
      "heldPercentInsiders": 0.07749,
      "fiftyTwoWeekHigh": 13.96,
      "fiftyTwoWeekLow": 6.38,
-     "marketCap": 5277226496
+     "marketCap": 5263465984
     },
     "insiders": {
      "open_market_buys": 0,
@@ -20247,28 +20278,23 @@
      "window_days": 90,
      "note": "Open-market insider BUYS (especially several insiders) are the meaningful signal; planned sales mostly aren't."
     },
-    "reddit": {
-     "rank": 645,
-     "mentions_24h": 1,
-     "mentions_prev_24h": 1,
-     "upvotes": 1
-    },
+    "reddit": null,
     "reddit_note": "Retail herding spikes tend to reverse over 5-20 days: a buzz surge is a don't-chase flag."
    },
    "UEC": {
-    "price": 6.369999885559082,
+    "price": 6.427000045776367,
     "options": {
      "put_wall": 6.0,
-     "put_wall_oi": 1872,
+     "put_wall_oi": 1895,
      "call_wall": 7.5,
-     "call_wall_oi": 3418,
-     "put_call_oi": 0.37,
-     "put_call_volume": 0.19,
-     "net_dealer_gamma_musd_per_1pct": 0.01,
-     "biggest_gamma_strike": 6.5,
-     "implied_move_pct_next_expiry": 5.2,
-     "atm_iv_pct": 6.3,
-     "put_skew_pts": 18.7,
+     "call_wall_oi": 3504,
+     "put_call_oi": 0.38,
+     "put_call_volume": 0.34,
+     "net_dealer_gamma_musd_per_1pct": -0.0,
+     "biggest_gamma_strike": 6.0,
+     "implied_move_pct_next_expiry": 2.6,
+     "atm_iv_pct": 12.5,
+     "put_skew_pts": 12.5,
      "unusual": [],
      "expiries_used": [
       "2026-12-04",
@@ -20290,7 +20316,7 @@
     "fundamentals": {
      "shortPercentOfFloat": 0.1706,
      "shortRatio": 6.78,
-     "beta": 1.371,
+     "beta": 1.429,
      "recommendationMean": 1.72727,
      "recommendationKey": "buy",
      "targetMeanPrice": 15.66364,
@@ -20301,7 +20327,7 @@
      "heldPercentInsiders": 0.01816,
      "fiftyTwoWeekHigh": 20.34,
      "fiftyTwoWeekLow": 5.16,
-     "marketCap": 3161830144
+     "marketCap": 3191565312
     },
     "insiders": {
      "open_market_buys": 0,
@@ -20314,10 +20340,10 @@
      "note": "Open-market insider BUYS (especially several insiders) are the meaningful signal; planned sales mostly aren't."
     },
     "reddit": {
-     "rank": 182,
-     "mentions_24h": 2,
-     "mentions_prev_24h": 1,
-     "upvotes": 3
+     "rank": 636,
+     "mentions_24h": 1,
+     "mentions_prev_24h": 2,
+     "upvotes": 1
     },
     "reddit_note": "Retail herding spikes tend to reverse over 5-20 days: a buzz surge is a don't-chase flag."
    },
@@ -20325,7 +20351,7 @@
     "price": 2.049999952316284,
     "options": {
      "put_wall": 2.0,
-     "put_wall_oi": 1533,
+     "put_wall_oi": 1535,
      "call_wall": 2.5,
      "call_wall_oi": 10572,
      "put_call_oi": 0.15,
@@ -20333,8 +20359,8 @@
      "net_dealer_gamma_musd_per_1pct": -0.01,
      "biggest_gamma_strike": 2.0,
      "implied_move_pct_next_expiry": 3.4,
-     "atm_iv_pct": 6.3,
-     "put_skew_pts": 43.7,
+     "atm_iv_pct": 12.5,
+     "put_skew_pts": 37.5,
      "unusual": [],
      "expiries_used": [
       "2026-12-04",
@@ -20356,12 +20382,12 @@
     "fundamentals": {
      "shortPercentOfFloat": null,
      "shortRatio": 3.31,
-     "beta": 1.777,
+     "beta": 1.789,
      "recommendationMean": 1.375,
      "recommendationKey": "strong_buy",
-     "targetMeanPrice": 4.242002,
-     "targetLowPrice": 3.463977,
-     "targetHighPrice": 5.63553,
+     "targetMeanPrice": 4.2649164,
+     "targetLowPrice": 3.4826887,
+     "targetHighPrice": 5.6659718,
      "numberOfAnalystOpinions": 3,
      "heldPercentInstitutions": 0.64147,
      "heldPercentInsiders": 0.00317,
@@ -20380,27 +20406,27 @@
      "note": "Open-market insider BUYS (especially several insiders) are the meaningful signal; planned sales mostly aren't."
     },
     "reddit": {
-     "rank": 393,
+     "rank": 408,
      "mentions_24h": 1,
      "mentions_prev_24h": 1,
-     "upvotes": 12
+     "upvotes": 1
     },
     "reddit_note": "Retail herding spikes tend to reverse over 5-20 days: a buzz surge is a don't-chase flag."
    },
    "UUUU": {
-    "price": 6.440000057220459,
+    "price": 6.329999923706055,
     "options": {
      "put_wall": 6.0,
-     "put_wall_oi": 6350,
+     "put_wall_oi": 7796,
      "call_wall": 7.0,
-     "call_wall_oi": 13249,
-     "put_call_oi": 0.38,
-     "put_call_volume": 0.29,
-     "net_dealer_gamma_musd_per_1pct": 0.05,
-     "biggest_gamma_strike": 6.5,
-     "implied_move_pct_next_expiry": 2.6,
-     "atm_iv_pct": 12.5,
-     "put_skew_pts": 12.5,
+     "call_wall_oi": 13178,
+     "put_call_oi": 0.39,
+     "put_call_volume": 2.49,
+     "net_dealer_gamma_musd_per_1pct": -0.01,
+     "biggest_gamma_strike": 6.0,
+     "implied_move_pct_next_expiry": 4.6,
+     "atm_iv_pct": 6.3,
+     "put_skew_pts": 18.7,
      "unusual": [],
      "expiries_used": [
       "2026-12-04",
@@ -20422,7 +20448,7 @@
     "fundamentals": {
      "shortPercentOfFloat": 0.22680001,
      "shortRatio": 6.18,
-     "beta": 1.93,
+     "beta": 1.994,
      "recommendationMean": 1.14286,
      "recommendationKey": "strong_buy",
      "targetMeanPrice": 18.875,
@@ -20433,7 +20459,7 @@
      "heldPercentInsiders": 0.01166,
      "fiftyTwoWeekHigh": 27.9,
      "fiftyTwoWeekLow": 4.73,
-     "marketCap": 1705491968
+     "marketCap": 1681657344
     },
     "insiders": {
      "open_market_buys": 0,
@@ -20449,17 +20475,17 @@
     "reddit_note": "Retail herding spikes tend to reverse over 5-20 days: a buzz surge is a don't-chase flag."
    },
    "LEU": {
-    "price": 88.30999755859375,
+    "price": 90.91999816894531,
     "options": {
      "put_wall": 75.0,
-     "put_wall_oi": 885,
+     "put_wall_oi": 809,
      "call_wall": 100.0,
-     "call_wall_oi": 1084,
+     "call_wall_oi": 1132,
      "put_call_oi": 0.16,
-     "put_call_volume": 0.16,
-     "net_dealer_gamma_musd_per_1pct": -0.0,
-     "biggest_gamma_strike": 85.0,
-     "implied_move_pct_next_expiry": 5.1,
+     "put_call_volume": 0.3,
+     "net_dealer_gamma_musd_per_1pct": 0.01,
+     "biggest_gamma_strike": 290.0,
+     "implied_move_pct_next_expiry": 5.7,
      "atm_iv_pct": 6.3,
      "put_skew_pts": 6.2,
      "unusual": [],
@@ -20479,10 +20505,10 @@
     "fundamentals": {
      "shortPercentOfFloat": 0.28260002,
      "shortRatio": 5.94,
-     "beta": 1.407,
+     "beta": 1.45,
      "recommendationMean": 1.71429,
      "recommendationKey": "buy",
-     "targetMeanPrice": 177.9,
+     "targetMeanPrice": 172.5,
      "targetLowPrice": 100.0,
      "targetHighPrice": 300.0,
      "numberOfAnalystOpinions": 20,
@@ -20490,7 +20516,7 @@
      "heldPercentInsiders": 0.01056,
      "fiftyTwoWeekHigh": 345.6,
      "fiftyTwoWeekLow": 75.91,
-     "marketCap": 1820609152
+     "marketCap": 1875454208
     },
     "insiders": {
      "open_market_buys": 0,
@@ -20506,17 +20532,17 @@
     "reddit_note": "Retail herding spikes tend to reverse over 5-20 days: a buzz surge is a don't-chase flag."
    },
    "BWXT": {
-    "price": 126.7300033569336,
+    "price": 131.94000244140625,
     "options": {
      "put_wall": 115.0,
-     "put_wall_oi": 420,
-     "call_wall": 140.0,
-     "call_wall_oi": 582,
-     "put_call_oi": 0.27,
-     "put_call_volume": 1.0,
+     "put_wall_oi": 545,
+     "call_wall": 160.0,
+     "call_wall_oi": 485,
+     "put_call_oi": 0.38,
+     "put_call_volume": 1.1,
      "net_dealer_gamma_musd_per_1pct": 0.01,
      "biggest_gamma_strike": 280.0,
-     "implied_move_pct_next_expiry": 1.8,
+     "implied_move_pct_next_expiry": 1.5,
      "atm_iv_pct": 6.3,
      "put_skew_pts": 6.2,
      "unusual": [],
@@ -20536,7 +20562,7 @@
     "fundamentals": {
      "shortPercentOfFloat": 0.0496,
      "shortRatio": 2.91,
-     "beta": 0.725,
+     "beta": 0.751,
      "recommendationMean": 1.61111,
      "recommendationKey": "buy",
      "targetMeanPrice": 196.69438,
@@ -20547,7 +20573,7 @@
      "heldPercentInsiders": 0.0035899999,
      "fiftyTwoWeekHigh": 241.82,
      "fiftyTwoWeekLow": 108.17,
-     "marketCap": 11607996416
+     "marketCap": 12091778048
     },
     "insiders": {
      "open_market_buys": 0,
@@ -20563,17 +20589,17 @@
     "reddit_note": "Retail herding spikes tend to reverse over 5-20 days: a buzz surge is a don't-chase flag."
    },
    "CEG": {
-    "price": 261.1499938964844,
+    "price": 263.489990234375,
     "options": {
      "put_wall": 200.0,
-     "put_wall_oi": 5026,
-     "call_wall": 300.0,
-     "call_wall_oi": 2002,
-     "put_call_oi": 1.28,
-     "put_call_volume": 1.94,
-     "net_dealer_gamma_musd_per_1pct": -0.02,
-     "biggest_gamma_strike": 250.0,
-     "implied_move_pct_next_expiry": 1.6,
+     "put_wall_oi": 5019,
+     "call_wall": 290.0,
+     "call_wall_oi": 2170,
+     "put_call_oi": 1.3,
+     "put_call_volume": 1.34,
+     "net_dealer_gamma_musd_per_1pct": 0.02,
+     "biggest_gamma_strike": 580.0,
+     "implied_move_pct_next_expiry": 1.1,
      "atm_iv_pct": 6.3,
      "put_skew_pts": 6.2,
      "unusual": [],
@@ -20597,7 +20623,7 @@
     "fundamentals": {
      "shortPercentOfFloat": 0.038,
      "shortRatio": 3.15,
-     "beta": 1.127,
+     "beta": 1.154,
      "recommendationMean": 1.72,
      "recommendationKey": "buy",
      "targetMeanPrice": 337.8626,
@@ -20608,7 +20634,7 @@
      "heldPercentInsiders": 0.00347,
      "fiftyTwoWeekHigh": 380.78,
      "fiftyTwoWeekLow": 228.63,
-     "marketCap": 91819048960
+     "marketCap": 92648841216
     },
     "insiders": {
      "open_market_buys": 0,
@@ -20624,17 +20650,17 @@
     "reddit_note": "Retail herding spikes tend to reverse over 5-20 days: a buzz surge is a don't-chase flag."
    },
    "VST": {
-    "price": 134.16000366210938,
+    "price": 133.72999572753906,
     "options": {
      "put_wall": 95.0,
      "put_wall_oi": 9235,
      "call_wall": 165.0,
-     "call_wall_oi": 7917,
+     "call_wall_oi": 7912,
      "put_call_oi": 0.78,
-     "put_call_volume": 0.75,
-     "net_dealer_gamma_musd_per_1pct": 0.09,
-     "biggest_gamma_strike": 138.0,
-     "implied_move_pct_next_expiry": 1.9,
+     "put_call_volume": 1.27,
+     "net_dealer_gamma_musd_per_1pct": 0.06,
+     "biggest_gamma_strike": 145.0,
+     "implied_move_pct_next_expiry": 1.6,
      "atm_iv_pct": 6.3,
      "put_skew_pts": 6.2,
      "unusual": [],
@@ -20658,10 +20684,10 @@
     "fundamentals": {
      "shortPercentOfFloat": 0.031600002,
      "shortRatio": 1.36,
-     "beta": 1.375,
+     "beta": 1.399,
      "recommendationMean": 1.36,
      "recommendationKey": "strong_buy",
-     "targetMeanPrice": 197.4,
+     "targetMeanPrice": 197.13913,
      "targetLowPrice": 106.0,
      "targetHighPrice": 270.0,
      "numberOfAnalystOpinions": 23,
@@ -20669,7 +20695,7 @@
      "heldPercentInsiders": 0.00765,
      "fiftyTwoWeekHigh": 182.56,
      "fiftyTwoWeekLow": 110.89,
-     "marketCap": 45526405120
+     "marketCap": 45383856128
     },
     "insiders": {
      "open_market_buys": 0,
@@ -20682,25 +20708,25 @@
      "note": "Open-market insider BUYS (especially several insiders) are the meaningful signal; planned sales mostly aren't."
     },
     "reddit": {
-     "rank": 349,
+     "rank": 372,
      "mentions_24h": 1,
      "mentions_prev_24h": 1,
-     "upvotes": 6
+     "upvotes": 1
     },
     "reddit_note": "Retail herding spikes tend to reverse over 5-20 days: a buzz surge is a don't-chase flag."
    },
    "TLN": {
-    "price": 385.94000244140625,
+    "price": 398.3399963378906,
     "options": {
      "put_wall": 310.0,
      "put_wall_oi": 3796,
      "call_wall": 430.0,
-     "call_wall_oi": 4646,
-     "put_call_oi": 2.1,
-     "put_call_volume": 0.36,
-     "net_dealer_gamma_musd_per_1pct": -0.14,
-     "biggest_gamma_strike": 370.0,
-     "implied_move_pct_next_expiry": 1.9,
+     "call_wall_oi": 4410,
+     "put_call_oi": 2.52,
+     "put_call_volume": 2.39,
+     "net_dealer_gamma_musd_per_1pct": -0.06,
+     "biggest_gamma_strike": 430.0,
+     "implied_move_pct_next_expiry": 1.7,
      "atm_iv_pct": 6.3,
      "put_skew_pts": 6.2,
      "unusual": [],
@@ -20724,7 +20750,7 @@
     "fundamentals": {
      "shortPercentOfFloat": 0.124,
      "shortRatio": 4.3,
-     "beta": 1.579,
+     "beta": 1.493,
      "recommendationMean": 1.5,
      "recommendationKey": "strong_buy",
      "targetMeanPrice": 452.65,
@@ -20735,7 +20761,7 @@
      "heldPercentInsiders": 0.0130900005,
      "fiftyTwoWeekHigh": 449.841,
      "fiftyTwoWeekLow": 279.77,
-     "marketCap": 16783043584
+     "marketCap": 17326860288
     },
     "insiders": {
      "open_market_buys": 0,
@@ -20754,139 +20780,141 @@
   "market": {
    "peers": {
     "9503.T": {
-     "last": 2761.5,
-     "date": "2026-12-03",
-     "chg_pct": 2.26,
-     "chg_5d_pct": 7.74
+     "last": 2734.0,
+     "date": "2026-12-04",
+     "chg_pct": -1.0,
+     "chg_5d_pct": 5.28
     },
     "BTC-USD": {
-     "last": 52533.33,
-     "date": "2026-12-03",
-     "chg_pct": -10.76,
-     "chg_5d_pct": -11.44
+     "last": 51804.62,
+     "date": "2026-12-04",
+     "chg_pct": -1.81,
+     "chg_5d_pct": -13.6
     },
     "BWXT": {
-     "last": 126.69,
-     "date": "2026-12-02",
-     "chg_pct": 2.92,
-     "chg_5d_pct": 11.98
+     "last": 131.97,
+     "date": "2026-12-03",
+     "chg_pct": 4.17,
+     "chg_5d_pct": 16.22
     },
     "ES=F": {
-     "last": 7355.0,
-     "date": "2026-12-03",
-     "chg_pct": -0.81,
-     "chg_5d_pct": 2.21
+     "last": 7385.75,
+     "date": "2026-12-04",
+     "chg_pct": -0.4,
+     "chg_5d_pct": 1.06
     },
     "ETH-USD": {
-     "last": 1549.23,
-     "date": "2026-12-03",
-     "chg_pct": -5.82,
-     "chg_5d_pct": -5.88
+     "last": 1575.72,
+     "date": "2026-12-04",
+     "chg_pct": -2.19,
+     "chg_5d_pct": -4.77
     },
     "KAP.L": {
-     "last": 55.9,
-     "date": "2026-12-02",
-     "chg_pct": 2.76,
-     "chg_5d_pct": 12.25
+     "last": 56.3,
+     "date": "2026-12-03",
+     "chg_pct": 0.72,
+     "chg_5d_pct": 4.65
     },
     "SPY": {
-     "last": 738.86,
-     "date": "2026-12-02",
-     "chg_pct": -0.03,
-     "chg_5d_pct": 2.79
+     "last": 739.18,
+     "date": "2026-12-03",
+     "chg_pct": 0.04,
+     "chg_5d_pct": 3.14
     },
     "SRUUF": {
-     "last": 18.28,
-     "date": "2026-12-02",
-     "chg_pct": 1.13,
-     "chg_5d_pct": 1.7
+     "last": 18.25,
+     "date": "2026-12-03",
+     "chg_pct": -0.19,
+     "chg_5d_pct": 3.04
     },
     "TLN": {
-     "last": 385.77,
-     "date": "2026-12-02",
-     "chg_pct": 1.16,
-     "chg_5d_pct": 10.96
+     "last": 398.27,
+     "date": "2026-12-03",
+     "chg_pct": 3.24,
+     "chg_5d_pct": 13.27
     },
     "URNM": {
-     "last": 38.66,
-     "date": "2026-12-02",
-     "chg_pct": 1.52,
-     "chg_5d_pct": 10.24
+     "last": 38.91,
+     "date": "2026-12-03",
+     "chg_pct": 0.65,
+     "chg_5d_pct": 10.29
     },
     "VST": {
-     "last": 134.14,
-     "date": "2026-12-02",
-     "chg_pct": 2.39,
-     "chg_5d_pct": 11.12
+     "last": 133.72,
+     "date": "2026-12-03",
+     "chg_pct": -0.31,
+     "chg_5d_pct": 10.22
     },
     "XLU": {
-     "last": 44.5,
-     "date": "2026-12-02",
-     "chg_pct": 1.39,
-     "chg_5d_pct": 2.53
+     "last": 44.65,
+     "date": "2026-12-03",
+     "chg_pct": 0.34,
+     "chg_5d_pct": 2.38
     },
     "^N225": {
-     "last": 61609.9,
-     "date": "2026-12-03",
-     "chg_pct": 1.61,
-     "chg_5d_pct": 7.15
+     "last": 59944.73,
+     "date": "2026-12-04",
+     "chg_pct": -2.7,
+     "chg_5d_pct": 2.1
     },
     "^VIX": {
-     "last": 20.67,
-     "date": "2026-12-03",
-     "chg_pct": 12.46,
-     "chg_5d_pct": -22.87
+     "last": 19.12,
+     "date": "2026-12-04",
+     "chg_pct": 3.58,
+     "chg_5d_pct": -19.7
     },
     "^VIX3M": {
-     "last": 20.25,
-     "date": "2026-12-02",
-     "chg_pct": -2.55,
-     "chg_5d_pct": -20.49
+     "last": 20.31,
+     "date": "2026-12-03",
+     "chg_pct": 0.3,
+     "chg_5d_pct": -22.75
     }
    },
    "regime": {
-    "spy": 738.86,
-    "spy_200d": 731.88,
+    "spy": 739.18,
+    "spy_200d": 732.18,
     "market_healthy": true,
-    "spy_vs_200d_pct": 0.95,
-    "vix": 20.67,
-    "vix3m": 20.25,
-    "vix_backwardation": true
+    "spy_vs_200d_pct": 0.96,
+    "vix": 19.12,
+    "vix3m": 20.31,
+    "vix_backwardation": false
    },
    "leads": {
     "CCJ": {
-     "KAP.L": 2.76,
-     "URNM": 1.52,
-     "SRUUF": 1.13,
-     "^N225": 1.61
+     "KAP.L": 0.72,
+     "URNM": 0.65,
+     "SRUUF": -0.19,
+     "^N225": -2.7
     },
     "NXE": {},
     "UEC": {},
     "DNN": {},
     "UUUU": {},
     "LEU": {
-     "SRUUF": 1.13,
-     "BWXT": 2.92,
-     "URNM": 1.52
+     "SRUUF": -0.19,
+     "BWXT": 4.17,
+     "URNM": 0.65
     },
     "BWXT": {},
     "CEG": {
-     "VST": 2.39,
-     "TLN": 1.16,
-     "XLU": 1.39,
-     "9503.T": 2.26
+     "VST": -0.31,
+     "TLN": 3.24,
+     "XLU": 0.34,
+     "9503.T": -1.0
     },
     "VST": {},
     "TLN": {}
    },
    "crypto_weekend": {
-    "btc_since_friday_pct": -12.25,
+    "btc_since_friday_pct": 0.0,
     "note": "Weekend bitcoin moves hint at Monday's opening gap for the trio; the gap tends to partly fade after the open."
    }
   },
   "calendar": {
    "market_open_today": true,
-   "holidays_next_3w": [],
+   "holidays_next_3w": [
+    "2026-12-25"
+   ],
    "half_days_next_3w": [
     "2026-12-24"
    ],
@@ -20911,152 +20939,141 @@
     "TLN": "2027-02-25"
    }
   },
-  "seconds": 19.2
+  "seconds": 17.6
  },
  "morning": {
-  "date": "2026-12-03",
+  "date": "2026-12-04",
   "prepped": true,
-  "nc_line": " | Asia says open: CCJ +0.9%, NXE +0.9%, UEC +1.2%, DNN +0.9%, UUUU +1.2%, LEU +1.5%, BWXT +0.8%, CEG +0.9%, VST +1.0%, TLN +1.1%",
+  "nc_line": " | Asia says open: CCJ -1.0%, NXE -1.0%, UEC -1.4%, DNN -1.1%, UUUU -1.0%, LEU -1.5%, BWXT -0.8%, CEG -0.8%, VST -1.2%, TLN -1.1%",
   "overnight": {
-   "since": "Wed Dec 02 16:00 ET",
+   "since": "Thu Dec 03 16:00 ET",
    "stories": [
     {
      "ticker": "VST",
-     "title": "ERock Signs Deal With JV of Vistra, Diamondback, Helix Digital to Deliver Power to AI Data Center in Texas - www.marketscreener.com",
+     "title": "Vistra, Diamondback and Helix plan USD 2.3 billion power project for AI data centre in Texas - PropNewsTime",
      "source": "Google News",
      "materiality": 6,
      "direction": "up",
-     "why": "New ERock JV power supply deal for a Texas AI data center; company-specific but JV-level, size unclear.",
-     "published": "Thu 08:41",
+     "why": "Multi-billion power project for AI data centre is demand-relevant, but partner-led and possibly rehashing Dec 2 West Texas gas plan",
+     "published": "Fri 08:00",
      "reached_us_after_min": 5
     },
     {
-     "ticker": "VST",
-     "title": "Vistra, Diamondback, and KKR's Helix plan $2.3B Texas AI power complex - Dealroom",
-     "source": "Google News: Vistra",
+     "ticker": "UEC",
+     "title": "Uranium Energy Corp (UEC) Stock News Today - TradingKey",
+     "source": "Google News: \"Uranium Energy Corp\"",
      "materiality": 6,
      "direction": "up",
-     "why": "New $2.3B Texas AI power complex plan; source is an aggregator, unverified",
-     "published": "Thu 00:47",
-     "reached_us_after_min": 11
+     "why": "Two new US utility supply deals are real demand, though uranium-price impact unclear",
+     "published": "Thu 22:48",
+     "reached_us_after_min": 510
     },
     {
-     "ticker": "UUUU",
-     "title": "Energy Fuels to Launch Major Uranium Processing Campaign, Pausing Rare Earths Production Temporarily - Shanghai Metals Market",
-     "source": "Google News: \"Energy Fuels\" uranium",
+     "ticker": "VST",
+     "title": "Diamondback, Vistra partner to generate power for Midland data center - newswest9.com",
+     "source": "Google News",
      "materiality": 6,
-     "direction": "neutral",
-     "why": "Operational news: uranium processing campaign with rare earths paused; output mix shifts, impact on earnings is unclear.",
-     "published": "Wed 21:14",
-     "reached_us_after_min": 365
+     "direction": "up",
+     "why": "New on-site gas power deal for a Texas AI campus; relevant demand signal, details unclear",
+     "published": "Thu 16:33",
+     "reached_us_after_min": 4
     }
    ],
    "pre_market_blind_spots": [],
    "sources_down": {
-    "api.gdeltproject.org": "cooling (URLError)",
-    "api.eia.gov": "cooling (URLError)"
+    "api.gdeltproject.org": "cooling (HTTP 429)"
    }
   },
   "macro": {
-   "_raw": "{\"say\": \"I'm the macro seat. S&P sits 0.95% above its 200-day, so the market regime is healthy and parking/panic rules are live, but VIX jumped 12% to 20.7 with backwardation, which argues for normal sizing, not elevated. Bitcoin's -12% weekend hints at a soft Monday-type gap for the risk basket that tends to partly fade, so I'd treat the nowcast gaps as context, not signals. Uranium spot sits about 18% below its 12-month-ago level and the Sprott trust is at a 17% discount, so the miners' sector-liquidation case is unproven per the archive; I'm not making a directional call.\", \"to\": \"team\", \"watch\": [{\"date\": \"2026-12-03\", \"ticker\": \"VST\", \"what\": \"Texas PUCT open meeting vote on Docket 59399 (Vistra Comanche Peak / Amazon 1.2 GW net-metering arrangement); outcome moves VST and CEG sentiment\"}, {\"date\": \"2026-12-09\", \"ticker\": \"CEG\", \"what\": \"PJM 2029/30 capacity auction bidding window opens (closes Dec 15, results ~Dec 22); power-name volatility window\"}, {\"date\": \"2026-12-08\", \"ticker\": \"UEC\", \"what\": \"UEC earnings, typically a 4-5% move either way on the day\"}], \"risk_level\": \"normal\", \"market_note\": \"S&P 0.95% above its 200-day, so the market is healthy and parking/panic rules are active. VIX +12.5% to 20.67 with VIX backwardation (spot above 3-month) argues against loosening size. Bitcoin -10.8% on the day and -12% since Friday is a risk-off tell; the crypto-weekend pattern hints at a Monday gap that partly fades. FOMC Dec 9, monthly opex Dec 18. Asia closed higher (Nikk",
-   "say": "I'm the macro seat. S&P sits 0.95% above its 200-day, so the market regime is healthy and parking/panic rules are live, but VIX jumped 12% to 20.7 with backwardation, which argues for normal sizing, not elevated. Bitcoin's -12% weekend hints at a soft Monday-type gap for the risk basket that tends to partly fade, so I'd treat the nowcast gaps as context, not signals. Uranium spot sits about 18% below its 12-month-ago level and the Sprott trust is at a 17% discount, so the miners' sector-liquidation case is unproven per the archive; I'm not making a directional call.",
+   "_raw": "{\"say\":\"Macro is healthy: S&P is 0.96% above its 200-day, VIX 19.1 and not in backwardation, so no fear-fade or panic-size regime and no parking trigger. Asia is down (Nikkei -2.7%), which points to a soft open that tends to be priced in at 9:30, so I'd treat it as context, not a trade. Risk is normal with a PJM capacity auction and FOMC ahead, but the Texas PUC Comanche Peak vote on Dec 3 is already past, so there's no decision to wait for today. Nothing here changes the rules; I have no directional call with specific edge.\",\"to\":\"team\",\"risk_level\":\"normal\",\"market_note\":\"S&P 739 is 0.96% above its 200-day (market healthy, no parking). VIX 19.1, up 3.6% today but 20% lower over 5 days, term structure in contango (no backwardation). Nikkei -2.7% and Asia's close points to a gap-down open for our names (CCJ/UEC -1.0 to -1.4%), which the desk research says is usually priced in within minutes of the open. Basket is +7.7% above its 10-day average, so Patient Levels buys are open but the stocks are far above their levels. Upcoming: FOMC Dec 9, PJM 2029/30 auction bidding opens Dec 9 (results ~Dec 22), UEC earnings Dec 8, monthly opex Dec 18. Uranium spot $89.8 (down 1.9% in Nov), long-term $98.5 (near record), supporting the miners' fundamental backdrop but not an immediate catalyst.\",\"tickers\":{\"CCJ\":{\"note\":\"Peers soft (Nikkei -2.7%, Kazatomprom +0.7%, URNM +0.65%). Long-term uranium price at a record ($98.5) is supportive; no CCJ-specific catalyst in the window.\",\"event_risk\":",
+   "say": "Macro is healthy: S&P is 0.96% above its 200-day, VIX 19.1 and not in backwardation, so no fear-fade or panic-size regime and no parking trigger. Asia is down (Nikkei -2.7%), which points to a soft open that tends to be priced in at 9:30, so I'd treat it as context, not a trade. Risk is normal with a PJM capacity auction and FOMC ahead, but the Texas PUC Comanche Peak vote on Dec 3 is already past, so there's no decision to wait for today. Nothing here changes the rules; I have no directional call with specific edge.",
    "to": "team",
-   "market_note": "S&P 0.95% above its 200-day, so the market is healthy and parking/panic rules are active. VIX +12.5% to 20.67 with VIX backwardation (spot above 3-month) argues against loosening size. Bitcoin -10.8% on the day and -12% since Friday is a risk-off tell; the crypto-weekend pattern hints at a Monday gap that partly fades. FOMC Dec 9, monthly opex Dec 18. Asia closed higher (Nikkei +1.6%), so the opens are priced in, not a trade.",
+   "market_note": "S&P 739 is 0.96% above its 200-day (market healthy, no parking). VIX 19.1, up 3.6% today but 20% lower over 5 days, term structure in contango (no backwardation). Nikkei -2.7% and Asia's close points to a gap-down open for our names (CCJ/UEC -1.0 to -1.4%), which the desk research says is usually priced in within minutes of the open. Basket is +7.7% above its 10-day average, so Patient Levels buys are open but the stocks are far above their levels. Upcoming: FOMC Dec 9, PJM 2029/30 auction bidding opens Dec 9 (results ~Dec 22), UEC earnings Dec 8, monthly opex Dec 18. Uranium spot $89.8 (down 1.9% in Nov), long-term $98.5 (near record), supporting the miners' fundamental backdrop but not an immediate catalyst.",
    "risk_level": "normal",
-   "_cost": 0.0047
+   "_cost": 0.0048
   },
   "whale": {
-   "say": "Whale read: options and insider flow don't give a clean directional signal for CCJ. Put skew is modestly elevated and short volume spiked on Dec 2 (z 3.9), but the archive says short-volume spikes are weak evidence and skew is only mildly bearish over months. Shorts are ~2 days to cover, and insiders made no open-market buys or sells. I'm not making a call here.",
-   "to": "Desk Chief",
+   "say": "The data shows no strong whale signal for CCJ: put/call OI is 0.49, no unusual options flow, zero insider open-market buys, and implied move is small at 2.1%. The one outlier is FINRA short volume at 0.638 (z 3.9), but that metric is noisy and weak, so I won't act on it. Price is holding above the 65 put wall, and gamma is only slightly negative, so I'd expect normal-to-slightly-bigger swings, not a directional view.",
+   "to": "team",
    "watch": [],
-   "why": "Checked options walls, skew, short volume (z 3.9 on 0.638 vs a 0.339 average), and insider activity (none in 90 days). Short-volume spikes and skew are weak evidence per the archive, and the 13.4% weekly rally already happened, so I see no whale-driven edge.",
+   "why": "Checked CCJ options OI and volume, FINRA short volume z-score, and insider trades (none in 90 days). Desk notes show analyst consensus is buy with a 113 target and no recent rating changes, which doesn't conflict with a neutral whale read.",
    "tickers": {
     "CCJ": {
      "bias": "neutral",
      "conviction": "low",
      "watch_levels": [
-      60.0,
-      70.0,
+      65.0,
       85.0
      ],
      "swing_expectation": "normal",
-     "notes": "Put wall at $60 (6.7k OI) and call wall at $85 (20k OI), with the biggest gamma strike at $70. Dealer gamma is about flat, so expect normal swings. Put skew is 6.2 points, not the steep 18.7 seen Nov 20, so the bearish tilt has faded. The short-volume spike is one day's off-exchange reading, not short interest, so it counts for little. Insiders made no open-market buys or sells. Governance flags shareholder rights (9/10), which is noted but not actionable for a 1-2 week view."
+     "notes": "No insider buying; put/call OI 0.49 is not extreme; short volume spike (z 3.9) is weak evidence. Watch 65 put wall (largest put OI and gamma strike) and 85 call wall. No signal beyond normal positioning."
     }
    },
    "_cost": 0.0026,
    "_notes_used": [
     "CCJ Options and big money",
     "CCJ Ownership and analysts",
-    "CCJ Leadership and insiders",
-    "CCJ Snapshot"
+    "CCJ Leadership and insiders"
    ],
-   "files_read": "CCJ Options and big money, CCJ Ownership and analysts, CCJ Leadership and insiders, CCJ Snapshot"
+   "files_read": "CCJ Options and big money, CCJ Ownership and analysts, CCJ Leadership and insiders"
   },
   "crowd": {
    "tickers": {
     "CCJ": {
-     "chase_risk": "med",
-     "note": "StockTwits bullish 13/15 but only 30 messages and Reddit at rank 464 (1 mention); the buzz is modestly above normal for VST and near-normal for CCJ, not a crowd extreme."
+     "chase_risk": "low",
+     "note": "StockTwits bullish 14/0 but mention volume is flat (1.0x normal, Reddit rank ~460). No real news driving it; chatter is not crowded, so no don't-chase flag."
     },
     "NXE": {
-     "chase_risk": "med",
-     "note": "Bullish 16/16 on StockTwits with few messages; short ratio 9.2 days is notable, but the crowd is small and promotional."
+     "chase_risk": "low",
+     "note": "Bullish 16/0 on StockTwits at 1.0x normal, no spike. Analyst mean target ~15.5 vs price 7.66 is a lagging number and not a reason to chase."
     },
     "UEC": {
      "chase_risk": "med",
-     "note": "Bullish 26/26 on StockTwits, Reddit rank 183 with 2 mentions; heavy one-sided chatter, short interest 17% of float, and the crowd is more bullish than the analyst mean implies."
+     "note": "Bullish 24/0 on StockTwits, pulse 0.8x normal, Reddit rank ~636. Chatter is one-sided and leaning bullish; the 'opportunity' framing after a 40% drop is retail narrative, so treat as mild crowding."
     },
     "DNN": {
      "chase_risk": "low",
-     "note": "Chatter is small and mixed in tone (one poster talks of a dip to $1.90), with no sign of a crowd spike."
+     "note": "Bullish 10/0, pulse 0.9x normal, Reddit rank ~408. Quiet; no crowding."
     },
     "UUUU": {
      "chase_risk": "med",
-     "note": "Bullish 16/16, up 25% on the week, but still down 55% over the quarter; the rally is fresh and the stock is below its 50-day average, so this is more recovery bounce than euphoria."
+     "note": "Bullish 16/0, pulse 0.8x normal. Posts bundle UUUU with rare-earth names (MP, USAR, CRML), which is a sector-theme crowd, not a uranium-specific one."
     },
     "LEU": {
-     "chase_risk": "low",
-     "note": "Mixed chatter with bearish posts; one poster doubled a position while another calls the tape algo-driven. Not a crowd extreme."
+     "chase_risk": "med",
+     "note": "Bullish 12/1, pulse 1.1x normal. One poster says they doubled up and calls it a bargain, which is individual conviction, not a crowd signal. Short interest is high (~28% of float), which cuts both ways."
     },
     "BWXT": {
      "chase_risk": "low",
-     "note": "Bullish 10/10 but a small crowd, buzz at 1.0x normal, and analysts' mean target sits well above the price."
+     "note": "Bullish 10/0, pulse 1.0x normal. Quiet, nothing to chase."
     },
     "CEG": {
-     "chase_risk": "low",
-     "note": "Buzz at 1.2x normal with 12 bullish and no bearish posts, but the most-discussed item is a regulatory approval, which is real news rather than hype."
+     "chase_risk": "med",
+     "note": "Bullish 10/0 on StockTwits, but the recent posts are bearish-leaning commentary on AI power contracts (interconnection queues, lenders questioning contracts). Pulse 1.4x normal, the only one in the group above 1.2x. A buzz spike with mixed sentiment, not a clean chase signal."
     },
     "VST": {
      "chase_risk": "med",
-     "note": "Buzz is 2.5x normal, the highest in the group, driven by the Texas AI power deal headlines. Real news is behind it, but spikes like this have tended to fade over 1-4 weeks, so don't chase the open."
+     "note": "Bullish 4/1, pulse 0.9x normal, Reddit rank ~372. Few bullish posts and one 'will rip' retail call; mentions are flat, so no crowding, but the sentiment is thin and mixed."
     },
     "TLN": {
-     "chase_risk": "low",
-     "note": "Bullish 12/12 with buzz at normal levels; a 4% drop earlier today was noted, and the crowd is not stretched."
+     "chase_risk": "med",
+     "note": "Bullish 12/0, pulse 1.0x normal. Posts cite a Morgan Stanley Buy with a $512 PT, which is a lagging analyst number; the StockTwits 'show me $405' post reads as a retail target, not a signal."
     }
    },
-   "say": "The crowd is loud on uranium names (UEC and NXE are almost all bullish) but the volume of messages is small, so the signal is weak. The VST spike at 2.5x normal is backed by a real AI power deal, but spikes like that tend to fade, so I'd avoid chasing the open. Nothing here changes a call on its own.",
-   "to": "team",
-   "why": "I checked each stock's buzz against its own normal and against the real headlines behind it. Only VST's spike is clearly above normal, and it has a real news source, so I flagged it as med risk rather than a reason to trade.",
-   "watch": [
-    {
-     "date": "2026-12-07",
-     "ticker": "LEU",
-     "what": "Investor update (per StockTwits chatter; unconfirmed, verify before acting)"
-    },
-    {
-     "date": "2026-12-09",
-     "ticker": "VST",
-     "what": "PJM capacity auction bidding window opens; affects power generators' revenue outlook"
-    }
-   ],
-   "_cost": 0.0032,
+   "say": "Crowd is mostly quiet: no ticker is at a buzz spike (pulse at or below about 1.4x normal), so I don't see a don't-chase flag on the miners or fuel names. CEG is the one to watch because its chatter is elevated and turning skeptical on AI-power contracts, and that tone matches the power-names selloff in the desk notes.",
+   "to": "Desk Chief",
+   "why": "I compared each name's chatter to its own normal rate and read who was posting, not just the bullish counts. Analyst targets are lagging numbers, so I treated them as context only.",
+   "call": null,
+   "_cost": 0.0033,
    "_notes_used": [
-    "SECTOR Uranium market",
-    "VST News",
-    "CEG News"
+    "social_listener",
+    "CEG Crowd",
+    "VST Crowd",
+    "NXE Crowd",
+    "CEG News",
+    "VST News"
    ],
-   "files_read": "SECTOR Uranium market, VST News, CEG News"
+   "files_read": "social_listener, CEG Crowd, VST Crowd, NXE Crowd, CEG News, VST News"
   }
  },
  "orders_log": [
@@ -21734,16 +21751,16 @@
  },
  "spend": {
   "day": "2026-12-04",
-  "day_usd": 0.07259,
+  "day_usd": 0.08388,
   "month": "2026-12",
-  "month_usd": 2.9915,
-  "total_usd": 7.2817,
+  "month_usd": 3.00279,
+  "total_usd": 7.29299,
   "by_role": {
-   "macro": 0.47495,
-   "whale": 0.08224,
-   "crowd": 0.05914,
+   "macro": 0.47978,
+   "whale": 0.08484,
+   "crowd": 0.0624,
    "level": 1.18796,
-   "scout": 0.72317,
+   "scout": 0.72377,
    "review": 0.42762,
    "auditor": 0.04723,
    "strategist": 0.18937,
@@ -21843,8 +21860,8 @@
    },
    "2026-12": {
     "scout": [
-     0.32348,
-     566,
+     0.32408,
+     567,
      0
     ],
     "investigator": [
@@ -21868,18 +21885,18 @@
      0
     ],
     "crowd": [
-     0.02429,
-     16,
+     0.02755,
+     18,
      0
     ],
     "macro": [
-     0.15818,
-     71,
+     0.16301,
+     73,
      0
     ],
     "whale": [
-     0.03011,
-     13,
+     0.03271,
+     14,
      0
     ],
     "level": [
@@ -21947,8 +21964,8 @@
   "month_by_site": {
    "2026-12": {
     "scout:scout<handle_news": [
-     0.13661,
-     240
+     0.13721,
+     241
     ],
     "questioner:questioner": [
      0.05837,
@@ -21967,16 +21984,16 @@
      4
     ],
     "macro:macro<morning_prep": [
-     0.00474,
-     2
+     0.00957,
+     4
     ],
     "whale:whale_watcher<morning_prep": [
-     0.00262,
-     1
+     0.00522,
+     2
     ],
     "crowd:crowd<morning_prep": [
-     0.00324,
-     2
+     0.0065,
+     4
     ],
     "engineer:intel_tick": [
      0.00425,
@@ -23321,7 +23338,7 @@
   "19be7f56-6d3e-4d2c-a41d-8cbe5100f1f5"
  ],
  "broker": "alpaca-paper",
- "last_cycle": "2026-12-04 08:57 ET",
+ "last_cycle": "2026-12-04 09:00 ET",
  "ops": {
   "rejects": [
    1795639259.8065941,
@@ -23376,10 +23393,10 @@
   ]
  },
  "brakes": {
-  "equity": 1066.77,
-  "day_pct": 0.0,
-  "week_pct": 2.49,
-  "drawdown_pct": -0.22,
+  "equity": 1064.26,
+  "day_pct": -0.24,
+  "week_pct": 2.24,
+  "drawdown_pct": -0.46,
   "no_new_today": false,
   "no_new_week": false,
   "risk_mult": 1.0,
@@ -74316,7 +74333,7 @@
    }
   },
   "fomc": {
-   "fetched": "2026-12-03",
+   "fetched": "2026-12-04",
    "dates": [
     "2021-01-27",
     "2021-03-17",
@@ -75859,10 +75876,92 @@
     "short_z": 0.01,
     "reddit": null
    }
+  },
+  "2026-12-04": {
+   "CCJ": {
+    "skew": 6.2,
+    "gex": -0.01,
+    "iv": 6.3,
+    "pc_oi": 0.49,
+    "short_z": 3.89,
+    "reddit": 1
+   },
+   "NXE": {
+    "skew": 6.2,
+    "gex": 0.0,
+    "iv": 6.3,
+    "pc_oi": 0.13,
+    "short_z": 0.02,
+    "reddit": null
+   },
+   "UEC": {
+    "skew": 12.5,
+    "gex": -0.0,
+    "iv": 12.5,
+    "pc_oi": 0.38,
+    "short_z": -0.92,
+    "reddit": 1
+   },
+   "DNN": {
+    "skew": 37.5,
+    "gex": -0.01,
+    "iv": 12.5,
+    "pc_oi": 0.15,
+    "short_z": 1.64,
+    "reddit": 1
+   },
+   "UUUU": {
+    "skew": 18.7,
+    "gex": -0.01,
+    "iv": 6.3,
+    "pc_oi": 0.39,
+    "short_z": -1.13,
+    "reddit": null
+   },
+   "LEU": {
+    "skew": 6.2,
+    "gex": 0.01,
+    "iv": 6.3,
+    "pc_oi": 0.16,
+    "short_z": 0.98,
+    "reddit": null
+   },
+   "BWXT": {
+    "skew": 6.2,
+    "gex": 0.01,
+    "iv": 6.3,
+    "pc_oi": 0.38,
+    "short_z": 2.46,
+    "reddit": null
+   },
+   "CEG": {
+    "skew": 6.2,
+    "gex": 0.02,
+    "iv": 6.3,
+    "pc_oi": 1.3,
+    "short_z": 0.45,
+    "reddit": null
+   },
+   "VST": {
+    "skew": 6.2,
+    "gex": 0.06,
+    "iv": 6.3,
+    "pc_oi": 0.78,
+    "short_z": 1.05,
+    "reddit": 1
+   },
+   "TLN": {
+    "skew": 6.2,
+    "gex": -0.06,
+    "iv": 6.3,
+    "pc_oi": 2.52,
+    "short_z": 0.01,
+    "reddit": null
+   }
   }
  },
  "radar": {
-  "date": "2026-12-03",
+  "date": "2026-12-04",
   "results": {
    "UEC": {
     "ticker": "UEC",
@@ -75870,7 +75969,7 @@
     "expiry": "2026-12-11",
     "strike": 6.5,
     "implied_move_pct": 0.0,
-    "history_expected_move_pct": 9.2,
+    "history_expected_move_pct": 8.3,
     "cheapness_ratio": null,
     "looks_cheap": false,
     "straddle_cost_usd": 0,
@@ -75884,13 +75983,13 @@
  "stocktwits": {
   "CCJ": {
    "messages": 30,
-   "bullish": 13,
-   "bearish": 2,
+   "bullish": 14,
+   "bearish": 0,
    "latest": [
     "$CCJ Rising baseload demand and energy security support nuclear generation and uranium markets. Learn more: https://axlfi.com/themes/long/75",
-    "$CCJ I think this trend will go on. LETS GO CAMECO BULLS",
-    "@judgeyoung2 @EBE_day @simon58 @itsphd @ZY786 @galaxylenses @TraderRapp @zuby34 @Jeremymartin007 @ribbey @Godreal1I $CCJ $UUUU France large ",
-    "$LEU $BWXT $CEG $CCJ It's a law now as soon as Trump signs it. Very bullish https://www.breitbart.com/news/house-passes-trump-backed-baaja-e",
+    "https://www.cnbc.com/video/2026/12/03/final-trade-ccj-rsp-hack-nem.html?__source=iosappshare%7Ccom.stocktwits.StockTwits.STShareExtension $C",
+    "$CCJ Sleeping green rocket",
+    "$CCJ Breaking news, I am handing it them now. $SPY",
     "$CCJ Rising baseload demand and energy security support nuclear generation and uranium markets. Learn more: https://axlfi.com/themes/long/75"
    ]
   },
@@ -75908,26 +76007,26 @@
   },
   "UEC": {
    "messages": 30,
-   "bullish": 26,
+   "bullish": 24,
    "bearish": 0,
    "latest": [
-    "$UEC Liquidity is dropping towards a critical threshold which, when breached, has historically signaled a US recession. The FED has to start",
-    "$UEC Time for another re test. Once it beaks loose its gone!",
-    "@Nakedshortingspoofer I\u2019m thinking one more average down and if it drops 10% or more switch over to $UEC I liked URG more for a strong rally",
-    "A royalty portfolio\u2019s potential depends on the rights attached to each interest and the progress of the underlying projects. Through Royal U",
-    "$UEC \ud83d\udc47\ud83d\udc47\ud83d\udc47\ud83d\udc47\ud83d\udc47\ud83d\udd25"
+    "$UEC The long term price of uranium just hit an all time high of $98,50 lb (up 14,50% YTD), yet many U stocks have been massacred by + 40%..",
+    "$UEC Open AI bitcoin and nvda all dragging market down. Nothing has changed here fundamentally. Probably adding a bunch.",
+    "$UEC Damn. I thought this would bust out by now.",
+    "$UEC 6.54 close",
+    "$UEC Just need to close above yesterday. It is that simple."
    ]
   },
   "DNN": {
    "messages": 30,
-   "bullish": 9,
+   "bullish": 10,
    "bearish": 0,
    "latest": [
+    "$DNN $LEU $URA https://www.reuters.com/business/energy/france-making-plans-eight-new-nuclear-reactors-says-macron-2026-12-03/",
+    "$CCTG $RIOT $DNN $EOSE $VALE what happens is ..you loose your three followers and have to go back to insta for attention l.",
+    "$CCTG $RIOT $DNN $EOSE $VALE",
     "$DNN any advice on where good support is on $DNN. I am looking for a nice buy and hold point to enter",
-    "$DNN Up we go. It was hard down there. Lets keep the momentum going back to $3",
-    "$DNN up we go and down we troll",
-    "$SES $ASPI $DNN $CURLF $QQQ",
-    "$DNN sufficient for today, will drop to 1.90, then we buy again"
+    "$DNN Up we go. It was hard down there. Lets keep the momentum going back to $3"
    ]
   },
   "UUUU": {
@@ -75935,23 +76034,23 @@
    "bullish": 16,
    "bearish": 0,
    "latest": [
-    "$ARRNF $USAR $ALOY $UUUU $CRML American Rare Earths | 2026 AGM Chairman\u2019s Address and CEO Letter to Shareholders https://app.sharelinktechno",
-    "@judgeyoung2 @EBE_day @simon58 @itsphd @ZY786 @galaxylenses @TraderRapp @zuby34 @Jeremymartin007 @ribbey @Godreal1I $CCJ $UUUU France large ",
-    "$CRML $ARRNF $UUUU $TMC Looks like we timed this one right. Let's hope the run continues. I believe it will. These SP's are still far too de",
-    "$UUUU - \"Energy Fuels achieved verified heavy rare earth milestones (99.9% Gadolinium purity and Terbium validation), a concrete operational",
-    "$UUUU"
+    "$UUUU @ghogan1010 I think you make an excellent point. If the U.S. government is truly serious about securing domestic supplies of uranium, ",
+    "$UUUU The recent U.S.-China leadership discussions highlight just how critical rare earth supply chains have become. While rare earths were ",
+    "$UURAF $MP $UUUU $USAR $ALOY https://x.com/realpnavarro/status/2128535409055453695?a=p3b1zYRbulabghG3UrY&s=46",
+    "$UURAF $UUUU $USAR $CRML $MP Also folks that are interested in Ucore but don\u2019t currently hold positions.",
+    "$UUUU Back to 4's"
    ]
   },
   "LEU": {
    "messages": 30,
-   "bullish": 11,
-   "bearish": 2,
+   "bullish": 12,
+   "bearish": 1,
    "latest": [
-    "$LEU Investor day is coming",
-    "$LEU so Kimberly Powell just skates?",
-    "$LEU wgat the wctual fuck. this is trash",
-    "$LEU investors be like",
-    "$LEU agree it's frustrating that this is just moving with the tides of the algos and indexes"
+    "$LEU Good article: https://sponsored.bloomberg.com/article/how-america-can-power-the-next-era-of-growth",
+    "$LEU good entry here",
+    "$DNN $LEU $URA https://www.reuters.com/business/energy/france-making-plans-eight-new-nuclear-reactors-says-macron-2026-12-03/",
+    "$LEU $SMR$OKLO how\u2019re nuclear stocks not rallying because of today\u2019s signing of the #BAAJA bill?",
+    "$LEU Free ride until 100$ where the first resistance is"
    ]
   },
   "BWXT": {
@@ -75959,23 +76058,23 @@
    "bullish": 10,
    "bearish": 0,
    "latest": [
+    "$BWXT",
     "$LEU $BWXT $CEG $CCJ It's a law now as soon as Trump signs it. Very bullish https://www.breitbart.com/news/house-passes-trump-backed-baaja-e",
     "$BWXT Latest company news, Dec 1: BWX Technologies completed the sale of its medical business, BWXT Medical plus Kinectrics' stable medical ",
     "@AnyOnesGuess $BWXT great company. I believe it\u2019s a good buy right now.",
-    "Wall St is expecting 1.31 EPS for $BWXT Q4 [Reporting 03/01 AMC] http://www.estimize.com/intro/bwxt?chart=historical&metric_name=eps&utm_co",
-    "When you rank Nuclear and Uranium stocks on deep value, $UUUU comes out on top This looks for the lowest valuation across several measures a"
+    "Wall St is expecting 1.31 EPS for $BWXT Q4 [Reporting 03/01 AMC] http://www.estimize.com/intro/bwxt?chart=historical&metric_name=eps&utm_co"
    ]
   },
   "CEG": {
    "messages": 30,
-   "bullish": 12,
+   "bullish": 10,
    "bearish": 0,
    "latest": [
-    "$CEG The Nuclear Regulatory Commission (NRC) issued a finding of no significant environmental impact for renewing the operating license of N",
-    "$CEG selloff broadening reaches the power names too. seems when hall demand gets questioned, generation priced for endless ai load gets repr",
-    "$BE $VRT $GEV $CEG $VST Thanksgiving week we issued this strong buy on the power behind AI. Bloom Energy is up nearly 50% since and the othe",
-    "The most recent Sustained Momentum signal on $CEG triggered on 2026-12-02. The expected return for the selected horizon is +33.51% with a hi",
-    "$CEG who gets blamed when power bills climb. seems nuclear deals signed for ai halls still leave households paying grid costs while tenants "
+    "$CEG interconnection queues are not revenue. seems power promised to halls that are not built yet gets priced like load that already pays, a",
+    "$CEG credit markets repricing the power side of ai. seems lenders now ask which contracts actually cover the debt, not which press release p",
+    "$CEG selloff broadening reaches the power names. seems when hall timelines slip, the utilities and generators priced on that load get sold w",
+    "$CEG who is the end customer for all this power. seems utilities signed for data center load from tenants still losing money on compute, and",
+    "$CEG power deals priced like every data hall gets built on time. seems utilities signed for demand that exists in press releases first, and "
    ]
   },
   "VST": {
@@ -75983,11 +76082,11 @@
    "bullish": 4,
    "bearish": 1,
    "latest": [
+    "$VST power stocks got an ai multiple for selling electricity to models that lose money. seems electrons are real, the margins paying for the",
+    "$VST I think you fuckers stole NRGs contract. VST will rip and NRG is crashing",
+    "$VST 150$ by eow",
     "$VST who gets blamed when power prices ease. seems boards will call it weather, while holders who paid for endless ai load own the plants, t",
-    "$BE $VRT $GEV $CEG $VST Thanksgiving week we issued this strong buy on the power behind AI. Bloom Energy is up nearly 50% since and the othe",
-    "$VST When is it going to be our turn",
-    "$FANG $VST",
-    "$VST $FANG Data center partnership:"
+    "$BE $VRT $GEV $CEG $VST Thanksgiving week we issued this strong buy on the power behind AI. Bloom Energy is up nearly 50% since and the othe"
    ]
   },
   "TLN": {
@@ -76004,7 +76103,7 @@
   }
  },
  "last_scan": {
-  "CCJ": 1796328841.158839,
+  "CCJ": 1796392875.0221534,
   "NXE": 1796313972.1818511,
   "UEC": 1796306506.7252817,
   "DNN": 1796137569.2609549,
@@ -76016,7 +76115,7 @@
   "TLN": 1796306506.791445
  },
  "setup_status": {
-  "CCJ": "a level at $58.44 but it sits below where most shares traded over the last 20 sessions; levels like that averaged nothing in 9,877 practice trades, so it sits out",
+  "CCJ": "setup found",
   "NXE": "setup found",
   "UEC": "setup found",
   "DNN": "setup found",
@@ -77789,8 +77888,8 @@
  ],
  "seen_news": [
   "05752eb0e8aadb3e",
-  "7b1c646907330fcb",
   "be6baa9f5ada18b6",
+  "7b1c646907330fcb",
   "0ec3c23071785cfd",
   "1aa12ca77288cd1a",
   "b70448c3aadc640e",
@@ -77973,6 +78072,7 @@
   "5b01b61297fa5566",
   "ded2399aa31088a8",
   "148ae4e0e417a969",
+  "17254aef3c0ab418",
   "585a660947e7c442",
   "fb144153659d773f",
   "6cf8bf9315d170e6",
@@ -79534,7 +79634,7 @@
   "d7a4322b710f8594",
   "75200584c12556c4"
  ],
- "news_slow_at": 1796392500.1438134,
+ "news_slow_at": 1796392875.3019245,
  "officer": {
   "settled_cash": 283.85,
   "cash": 283.85,
@@ -79875,33 +79975,6 @@
   "reason": "failing: dsr, enough_days"
  },
  "chats": [
-  {
-   "id": "20261123212035034783",
-   "title": "The Questioner, Nov 23 21:20",
-   "tickers": [],
-   "kind": "research",
-   "start": "2026-11-23 21:20",
-   "msgs": [
-    {
-     "t": "21:20",
-     "who": "macro",
-     "to": "questioner",
-     "text": "I checked the desk's notes and the news and found no confirmation that the PJM December 2029/30 capacity-auction delay request has been decided. Nothing in the files or headlines answers it, and it is Talen's main earnings driver, so the 9.6% jump is more likely a sentiment bounce than a fundamental change. I agree with the Risk Manager that someone needs to own the TLN resting buy rather than let it sit.",
-     "outcome": false,
-     "notes": "verdict: relevant\naction: watch\nwatch date: 2026-11-30\nwhy: The desk's files list the PJM delay request as undecided, and the only mention is a headline saying the request was filed, not a ruling. Talen's own earnings depend on that outcome, so it matters directly to our TLN order.\nticker: TLN\ndirection: down\ndays: 5\nfiles read: TLN Snapshot, SECTOR Government and laws, coming_up: PJM December capacity auction delay"
-    },
-    {
-     "t": "21:20",
-     "who": "investigator",
-     "to": "questioner",
-     "text": "The COO's $19.8M sale was an open-market sale, not a planned 10b5-1 sale, so it counts as a meaningful insider signal on TLN. That's bearish for the insider picture and makes me want to avoid adding TLN right now, especially since the basket is still below its 10-day average.",
-     "outcome": false,
-     "notes": "verdict: relevant\naction: watch\nwatch date: 2026-12-01\nresearch test: Track whether TLN's open-market insider sales (like Berryman's Nov 17 sale) are followed by underperformance over the next 20 days versus the basket, using the desk's insider history.\nwhy: The desk's insider data shows a single sale of 56,091 shares worth $19.8M by COO Brad Berryman on Nov 17, recorded as an open-market sale at $345-365, with no 10b5-1 plan flag. Our research says open-market insider sales are meaningful, so this matters for TLN's resting buy.\nticker: TLN\ndirection: down\ndays: 5\nfiles read: TLN Leadership and insiders, TLN Snapshot"
-    }
-   ],
-   "practice": false,
-   "end": "21:20"
-  },
   {
    "id": "20261123213113141835",
    "title": "The Questioner, Nov 23 21:31",
@@ -93972,30 +94045,10 @@
    ],
    "practice": false,
    "end": "08:36"
-  }
- ],
- "feed": [
-  {
-   "t": "2026-11-23 09:34",
-   "who": "chief",
-   "kind": "alert",
-   "title": null,
-   "text": "Hawk alert: TLN moved -1.6% in 4 min. Checking every news channel for a reason right now.",
-   "tickers": [
-    "TLN"
-   ],
-   "art": {
-    "big": "TLN moved -1.6% in 4 min",
-    "sub": "Live price alert. The team is checking the news."
-   },
-   "thread": null
   },
   {
-   "t": "2026-11-23 09:35",
-   "who": "nowcast",
-   "kind": "data",
-   "title": null,
-   "text": "No fresh Asia close yet.",
+   "id": "20261204090029196567",
+   "title": "Morning meeting Fri Dec 04",
    "tickers": [
     "BWXT",
     "CCJ",
@@ -94008,9 +94061,74 @@
     "UUUU",
     "VST"
    ],
-   "art": null,
-   "thread": "20261123093542192684"
-  },
+   "kind": "morning",
+   "start": "2026-12-04 09:00",
+   "msgs": [
+    {
+     "t": "09:00",
+     "who": "chief",
+     "to": "team",
+     "text": "Morning, team. The bell is at 9:30; let's be ready before it. Lineup CCJ, NXE, UEC, DNN, UUUU, LEU, BWXT, CEG, VST, TLN. Account $1,064.26, +2.24% this week. Open trades: UEC, LEU. Nowcast first, then macro, whales and the crowd; the Level Analyst picks the buys. Orders go in once the open prints.",
+     "outcome": false
+    },
+    {
+     "t": "09:00",
+     "who": "chief",
+     "to": "team",
+     "text": "While we were closed (since Thu Dec 03 16:00 ET): VST 6/10 Vistra, Diamondback and Helix plan USD 2.3 billion power project for AI data centre in Tex (Fri 08:00, reached us in 5 min); UEC 6/10 Uranium Energy Corp (UEC) Stock News Today - TradingKey (Thu 22:48, reached us in 510 min); VST 6/10 Diamondback, Vistra partner to generate power for Midland data center - newswest9.com (Thu 16:33, reached us in 4 min). Sources down right now: api.gdeltproject.org.",
+     "outcome": false
+    },
+    {
+     "t": "09:00",
+     "who": "nowcast",
+     "to": "team",
+     "text": "Asia's close points to these opens: CCJ -1.0%, NXE -1.0%, UEC -1.4%, DNN -1.1%, UUUU -1.0%, LEU -1.5%, BWXT -0.8%, CEG -0.8%, VST -1.2%, TLN -1.1%. That's priced in at 9:30, so treat it as context, not a trade.",
+     "outcome": false
+    },
+    {
+     "t": "09:00",
+     "who": "chief",
+     "to": "team",
+     "text": "Days this week when rules force big money to trade: 2026-12-09: ORCL results (estimated from last year's date; the company announces the day) [estimate]. No reliable pattern for our stocks in 483 past dates: don't trade on the date alone. | 2026-12-09: PJM capacity auction (Base Residual Auction) for delivery year 2029/2030: bidding window opens [Hunter, sourced]. Held up in the past: NXE into the day -1.8 pts vs normal (t -3.0, 165 dates). | 2026-12-11: Russell US indexes first December semi-annual reconstitution final after the close (markets open Dec 14 with the new ind [Hunter, sourced]. No reliable pattern for our stocks in 111 past dates: don't trade on | 2026-12-11: Russell reconstitution effective after the close: URG and EU deleted from the Russell 3000/Microcap, UROY added to the R [Hunter, sourced]. No reliable pattern for our stocks in 111 past dates: don't trade on",
+     "outcome": false
+    },
+    {
+     "t": "09:01",
+     "who": "macro",
+     "to": "team",
+     "text": "Macro is healthy: S&P is 0.96% above its 200-day, VIX 19.1 and not in backwardation, so no fear-fade or panic-size regime and no parking trigger. Asia is down (Nikkei -2.7%), which points to a soft open that tends to be priced in at 9:30, so I'd treat it as context, not a trade. Risk is normal with a PJM capacity auction and FOMC ahead, but the Texas PUC Comanche Peak vote on Dec 3 is already past, so there's no decision to wait for today. Nothing here changes the rules; I have no directional call with specific edge.",
+     "outcome": false,
+     "notes": "S&P 739 is 0.96% above its 200-day (market healthy, no parking). VIX 19.1, up 3.6% today but 20% lower over 5 days, term structure in contango (no backwardation). Nikkei -2.7% and Asia's close points to a gap-down open for our names (CCJ/UEC -1.0 to -1.4%), which the desk research says is usually priced in within minutes of the open. Basket is +7.7% above its 10-day average, so Patient Levels buys are open but the stocks are far above their levels. Upcoming: FOMC Dec 9, PJM 2029/30 auction bidding opens Dec 9 (results ~Dec 22), UEC earnings Dec 8, monthly opex Dec 18. Uranium spot $89.8 (down 1.9% in Nov), long-term $98.5 (near record), supporting the miners' fundamental backdrop but not an immediate catalyst.\nrisk level: normal"
+    },
+    {
+     "t": "09:01",
+     "who": "whale",
+     "to": "team",
+     "text": "The data shows no strong whale signal for CCJ: put/call OI is 0.49, no unusual options flow, zero insider open-market buys, and implied move is small at 2.1%. The one outlier is FINRA short volume at 0.638 (z 3.9), but that metric is noisy and weak, so I won't act on it. Price is holding above the 65 put wall, and gamma is only slightly negative, so I'd expect normal-to-slightly-bigger swings, not a directional view.",
+     "outcome": false,
+     "notes": "why: Checked CCJ options OI and volume, FINRA short volume z-score, and insider trades (none in 90 days). Desk notes show analyst consensus is buy with a 113 target and no recent rating changes, which doesn't conflict with a neutral whale read.\nCCJ: bias: neutral; conviction: low; swing expectation: normal; notes: No insider buying; put/call OI 0.49 is not extreme; short volume spike (z 3.9) is weak evidence. Watch 65 put wall (largest put OI and gamma strike) and 85 call wall. No signal beyond normal positioning.\nfiles read: CCJ Options and big money, CCJ Ownership and analysts, CCJ Leadership and insiders"
+    },
+    {
+     "t": "09:01",
+     "who": "crowd",
+     "to": "chief",
+     "text": "Crowd is mostly quiet: no ticker is at a buzz spike (pulse at or below about 1.4x normal), so I don't see a don't-chase flag on the miners or fuel names. CEG is the one to watch because its chatter is elevated and turning skeptical on AI-power contracts, and that tone matches the power-names selloff in the desk notes.",
+     "outcome": false,
+     "notes": "CCJ: chase risk: low; note: StockTwits bullish 14/0 but mention volume is flat (1.0x normal, Reddit rank ~460). No real news driving it; chatter is not crowded, so no don't-chase flag.\nNXE: chase risk: low; note: Bullish 16/0 on StockTwits at 1.0x normal, no spike. Analyst mean target ~15.5 vs price 7.66 is a lagging number and not a reason to chase.\nUEC: chase risk: med; note: Bullish 24/0 on StockTwits, pulse 0.8x normal, Reddit rank ~636. Chatter is one-sided and leaning bullish; the 'opportunity' framing after a 40% drop is retail narrative, so treat as mild crowding.\nDNN: chase risk: low; note: Bullish 10/0, pulse 0.9x normal, Reddit rank ~408. Quiet; no crowding.\nUUUU: chase risk: med; note: Bullish 16/0, pulse 0.8x normal. Posts bundle UUUU with rare-earth names (MP, USAR, CRML), which is a sector-theme crowd, not a uranium-specific one.\nLEU: chase risk: med; note: Bullish 12/1, p"
+    },
+    {
+     "t": "09:01",
+     "who": "chief",
+     "to": "team",
+     "text": "Ready for the bell. Buys to place at 9:31 if the open is still above support: CEG $237.77, BWXT $116.58, DNN $1.88, UUUU $4.92, VST $115.97, TLN $330.5, NXE $7.6, CCJ $67.02.",
+     "outcome": false
+    }
+   ],
+   "practice": false,
+   "end": "09:01"
+  }
+ ],
+ "feed": [
   {
    "t": "2026-11-23 09:36",
    "who": "exec",
@@ -112787,6 +112905,51 @@
     "sub": "Reactors, mines and fuel, Dec 04"
    },
    "thread": null
+  },
+  {
+   "t": "2026-12-04 09:00",
+   "who": "nowcast",
+   "kind": "data",
+   "title": null,
+   "text": "Asia's close points to these opens: CCJ -1.0%, NXE -1.0%, UEC -1.4%, DNN -1.1%, UUUU -1.0%, LEU -1.5%, BWXT -0.8%, CEG -0.8%, VST -1.2%, TLN -1.1%. Information only: the open prices this in, so it never places a trade.",
+   "tickers": [
+    "BWXT",
+    "CCJ",
+    "CEG",
+    "DNN",
+    "LEU",
+    "NXE",
+    "TLN",
+    "UEC",
+    "UUUU",
+    "VST"
+   ],
+   "art": {
+    "big": "Asia says: CCJ -1.0%, NXE -1.0%, UEC -1.4%, DNN -1.1%, UUUU -1.0%, LEU -1.5%, BWXT -0.8%, CEG -0.8%, VST -1.2%, TLN -1.1%",
+    "sub": "Expected opening moves. Background only."
+   },
+   "thread": "20261204090029196567"
+  },
+  {
+   "t": "2026-12-04 09:01",
+   "who": "chief",
+   "kind": "alert",
+   "title": "Morning meeting done",
+   "text": "Ready before the bell | risk normal | buys planned: CEG $237.77, BWXT $116.58, DNN $1.88, UUUU $4.92, VST $115.97, TLN $330.5, NXE $7.6, CCJ $67.02 | Asia says open: CCJ -1.0%, NXE -1.0%, UEC -1.4%, DNN -1.1%, UUUU -1.0%, LEU -1.5%, BWXT -0.8%, CEG -0.8%, VST -1.2%, TLN -1.1%",
+   "tickers": [
+    "BWXT",
+    "CCJ",
+    "CEG",
+    "DNN",
+    "LEU",
+    "NXE",
+    "TLN",
+    "UEC",
+    "UUUU",
+    "VST"
+   ],
+   "art": null,
+   "thread": null
   }
  ],
  "feed_people": {
@@ -114794,7 +114957,7 @@
   ]
  },
  "intel_view": {
-  "updated": "2026-12-04 08:57",
+  "updated": "2026-12-04 09:01",
   "total": 2331,
   "week": 709,
   "places": {
@@ -115626,8 +115789,8 @@
   "b6bd97b3b3412412",
   "6440b434127ac802",
   "4b39c24f972eb033",
-  "7a136d05280ce9fe",
   "4d1201d16c499929",
+  "7a136d05280ce9fe",
   "65144e58fd5c26e9",
   "ca60f421faef01e2",
   "ceaa902cb56a6a7c",
@@ -118875,7 +119038,7 @@
    "built": "2026-12-04 08:49"
   }
  ],
- "heartbeat": "2026-12-04 08:57",
+ "heartbeat": "2026-12-04 09:00",
  "boss_watch": {
   "BWXT": "2026-12-01",
   "TLN": "2026-12-01",
@@ -119125,15 +119288,15 @@
  },
  "notes_audit": {
   "scout": {
-   "asked": 1304,
-   "used": 1245,
+   "asked": 1305,
+   "used": 1246,
    "notes": {
     "TLN Deals and contracts": 48,
-    "CCJ Deals and contracts": 202,
+    "CCJ Deals and contracts": 203,
     "BWXT Deals and contracts": 123,
     "SECTOR Government and laws": 482,
     "UUUU Deals and contracts": 95,
-    "SECTOR Countries": 386,
+    "SECTOR Countries": 387,
     "CEG Deals and contracts": 213,
     "NXE Legal": 52,
     "NXE Deals and contracts": 37,
@@ -119534,7 +119697,7 @@
    "since": "2026-11-23"
   },
   "macro": {
-   "asked": 187,
+   "asked": 188,
    "used": 179,
    "notes": {
     "SECTOR Uranium market": 139,
@@ -119571,8 +119734,8 @@
    "since": "2026-11-23"
   },
   "whale": {
-   "asked": 23,
-   "used": 22,
+   "asked": 24,
+   "used": 23,
    "notes": {
     "TLN Legal": 1,
     "SECTOR Uranium market": 4,
@@ -119582,9 +119745,9 @@
     "UUUU Options and big money": 3,
     "TLN Leadership and insiders": 1,
     "TLN Snapshot": 2,
-    "CCJ Ownership and analysts": 8,
-    "CCJ Leadership and insiders": 7,
-    "CCJ Options and big money": 6,
+    "CCJ Ownership and analysts": 9,
+    "CCJ Leadership and insiders": 8,
+    "CCJ Options and big money": 7,
     "NXE Snapshot": 1,
     "NXE Ownership and analysts": 4,
     "NXE Leadership and insiders": 4,
@@ -119628,8 +119791,8 @@
    "since": "2026-11-23"
   },
   "crowd": {
-   "asked": 22,
-   "used": 18,
+   "asked": 23,
+   "used": 19,
    "notes": {
     "TLN Legal": 1,
     "TLN Catalysts": 1,
@@ -119638,7 +119801,7 @@
     "CCJ Snapshot": 3,
     "UUUU Snapshot": 1,
     "CCJ Crowd": 7,
-    "NXE Crowd": 2,
+    "NXE Crowd": 3,
     "UUUU Crowd": 4,
     "desk_lessons_from_our_mistakes": 1,
     "UEC Crowd": 1,
@@ -119647,14 +119810,14 @@
     "CEG Snapshot": 2,
     "VST Snapshot": 1,
     "TLN Snapshot": 1,
-    "CEG Crowd": 5,
+    "CEG Crowd": 6,
     "UUUU News": 3,
     "BWXT Crowd": 2,
     "BWXT News": 1,
-    "social_listener": 1,
-    "VST Crowd": 3,
-    "CEG News": 4,
-    "VST News": 3,
+    "social_listener": 2,
+    "VST Crowd": 4,
+    "CEG News": 5,
+    "VST News": 4,
     "chatter_spikes_now": 1
    },
    "since": "2026-11-23"
@@ -130776,7 +130939,7 @@
   "Plant report:2026-12-03": true
  },
  "watchdog_since": "2026-11-23 16:09",
- "watchdog_last": "2026-12-04 08:57",
+ "watchdog_last": "2026-12-04 09:00",
  "earnings_read": [
   "0001193125-26-439858",
   "0001062993-26-005762",
@@ -138035,33 +138198,33 @@
  "news_pending": [],
  "egress": {
   "month": "2026-12",
-  "bytes": 377665249,
-  "last_tx": 1189330355,
+  "bytes": 378192945,
+  "last_tx": 1189858051,
   "since": "2026-11-29 18:35",
   "parts": {
    "_month": "2026-12",
    "_start_bytes": 0,
    "_since": "2026-12-01 00:01",
    "fetch": [
-    128949064,
-    203392
+    129094913,
+    203567
    ],
    "fetch_new_connections": [
     0,
-    1320
+    1327
    ],
    "ai": [
-    37451468,
-    1157
+    37671297,
+    1163
    ],
-   "_other_bytes": 138901816,
+   "_other_bytes": 139045779,
    "git": [
-    72362901,
-    448
+    72380956,
+    450
    ]
   },
-  "mb": 377.7,
-  "projected_month_mb": 2546,
+  "mb": 378.2,
+  "projected_month_mb": 2548,
   "split_pct": {
    "fetch": 34,
    "ai": 10,
@@ -139499,9 +139662,10 @@
  },
  "git_fail_since": 0,
  "calendar_week": [
-  "2026-12-03: Texas PUCT open meeting: vote on Docket 59399, Vistra Comanche Peak - Amazon 1.2 GW net metering arrangement (agenda ite [Hunter, sourced]. Held up in the past: NXE into the day -1.8 pts vs normal (t -3.0, 165 dates).",
   "2026-12-09: ORCL results (estimated from last year's date; the company announces the day) [estimate]. No reliable pattern for our stocks in 483 past dates: don't trade on the date alone.",
-  "2026-12-09: PJM capacity auction (Base Residual Auction) for delivery year 2029/2030: bidding window opens [Hunter, sourced]. Held up in the past: NXE into the day -1.8 pts vs normal (t -3.0, 165 dates)."
+  "2026-12-09: PJM capacity auction (Base Residual Auction) for delivery year 2029/2030: bidding window opens [Hunter, sourced]. Held up in the past: NXE into the day -1.8 pts vs normal (t -3.0, 165 dates).",
+  "2026-12-11: Russell US indexes first December semi-annual reconstitution final after the close (markets open Dec 14 with the new ind [Hunter, sourced]. No reliable pattern for our stocks in 111 past dates: don't trade on the date alone.",
+  "2026-12-11: Russell reconstitution effective after the close: URG and EU deleted from the Russell 3000/Microcap, UROY added to the R [Hunter, sourced]. No reliable pattern for our stocks in 111 past dates: don't trade on the date alone."
  ],
  "team_seat": {
   "tier": 0,
@@ -140110,7 +140274,7 @@
     "TIINGO_API_KEY"
    ]
   },
-  "checked_at": "2026-12-04 08:46",
+  "checked_at": "2026-12-04 08:57",
   "coverage": {
    "covered": [
     "ALPACA_KEY",
@@ -140133,10 +140297,10 @@
    "not_hideable": []
   },
   "private_check_errors": 0,
-  "private_checked_at": "2026-12-04 08:46"
+  "private_checked_at": "2026-12-04 08:57"
  },
  "jobs_running": {
-  "at": "2026-12-04 08:57",
+  "at": "2026-12-04 09:00",
   "jobs": []
  },
  "putbook_view": {
@@ -141330,14 +141494,14 @@
    "misses|the 4:30 PM misses review|2026-12-03": 1796337043.9395144
   },
   "worked": {
-   "scout": "2026-12-04 08:49",
+   "scout": "2026-12-04 08:59",
    "questioner": "2026-12-04 08:00",
    "risk": "2026-12-04 07:07",
    "engineer": "2026-12-04 08:36",
-   "macro": "2026-12-04 07:07",
+   "macro": "2026-12-04 09:00",
    "pm": "2026-12-04 07:07",
-   "whale": "2026-12-03 14:00",
-   "crowd": "2026-12-03 14:01",
+   "whale": "2026-12-04 09:01",
+   "crowd": "2026-12-04 09:01",
    "level": "2026-12-04 08:00",
    "island_news": "2026-12-03 15:20",
    "island_bottom_fisher": "2026-12-03 15:20",
@@ -141561,19 +141725,19 @@
      "woke": 0
     },
     "scout": {
-     "checks": 91,
-     "woke": 51
+     "checks": 94,
+     "woke": 52
     },
     "exec": {
-     "checks": 91,
+     "checks": 94,
      "woke": 0
     },
     "watchdog": {
-     "checks": 91,
+     "checks": 94,
      "woke": 0
     },
     "postmortem": {
-     "checks": 91,
+     "checks": 94,
      "woke": 0
     },
     "social": {
@@ -141594,7 +141758,7 @@
     },
     "macro": {
      "checks": 0,
-     "woke": 1
+     "woke": 2
     },
     "pm": {
      "checks": 0,
@@ -141609,6 +141773,14 @@
      "woke": 0
     },
     "level": {
+     "checks": 0,
+     "woke": 1
+    },
+    "whale": {
+     "checks": 0,
+     "woke": 1
+    },
+    "crowd": {
      "checks": 0,
      "woke": 1
     }
@@ -141744,7 +141916,7 @@
    "runs": "trading days: the 7 AM check-in, the 9:00 meeting and the lineup; a huddle when the market moves",
    "wakes": "a big market move (huddle) or your post",
    "trigger_only": false,
-   "next": "Fri 9:00 AM (the 9:00 meeting)",
+   "next": "Mon 7:00 AM (the 7 AM check-in)",
    "checked": "2026-12-04 07:08",
    "posted": "2026-12-04 07:07",
    "result": "nothing to post",
@@ -141755,7 +141927,7 @@
    "wakes": null,
    "trigger_only": false,
    "next": null,
-   "checked": "2026-12-04 08:56",
+   "checked": "2026-12-04 08:59",
    "posted": "2026-12-03 15:15",
    "result": "nothing to post",
    "late": null
@@ -141795,7 +141967,7 @@
    "wakes": null,
    "trigger_only": false,
    "next": null,
-   "checked": "2026-12-04 08:56",
+   "checked": "2026-12-04 08:59",
    "posted": "2026-12-03 17:30",
    "result": "nothing to post",
    "late": null
@@ -141845,7 +142017,7 @@
    "wakes": "a new headline about our stocks",
    "trigger_only": false,
    "next": null,
-   "checked": "2026-12-04 08:56",
+   "checked": "2026-12-04 08:59",
    "posted": "2026-12-04 07:07",
    "result": "nothing to post",
    "late": null
@@ -141884,7 +142056,7 @@
    "runs": "trading days at the 9:00 meeting",
    "wakes": null,
    "trigger_only": false,
-   "next": "Fri 9:00 AM (the 9:00 meeting)",
+   "next": "Mon 9:00 AM (the 9:00 meeting)",
    "checked": null,
    "posted": null,
    "result": null,
@@ -141924,7 +142096,7 @@
    "runs": "trading days at the 7 AM check-in and the 9:00 meeting",
    "wakes": null,
    "trigger_only": false,
-   "next": "Fri 9:00 AM (the 9:00 meeting)",
+   "next": "Mon 9:00 AM (the 9:00 meeting)",
    "checked": "2026-12-04 07:07",
    "posted": "2026-12-04 07:07",
    "result": "posted",
@@ -141934,7 +142106,7 @@
    "runs": "every 2 hours, 7 AM-9 PM, every day: asks what nobody noticed; and checks your claims before the team answers",
    "wakes": "your post (fact check)",
    "trigger_only": false,
-   "next": "Fri 10:57 AM (the 2-hourly question)",
+   "next": "Fri 11:00 AM (the 2-hourly question)",
    "checked": "2026-12-04 08:03",
    "posted": "2026-12-04 08:00",
    "result": "nothing to post",
@@ -141964,7 +142136,7 @@
    "runs": "trading days at the 9:00 meeting: options flow, short volume, insiders",
    "wakes": null,
    "trigger_only": false,
-   "next": "Fri 9:00 AM (the 9:00 meeting)",
+   "next": "Mon 9:00 AM (the 9:00 meeting)",
    "checked": "2026-12-03 14:01",
    "posted": "2026-12-03 14:01",
    "result": "posted",
@@ -141974,7 +142146,7 @@
    "runs": "trading days at the 9:00 meeting: what retail and analysts say",
    "wakes": null,
    "trigger_only": false,
-   "next": "Fri 9:00 AM (the 9:00 meeting)",
+   "next": "Mon 9:00 AM (the 9:00 meeting)",
    "checked": "2026-12-03 14:01",
    "posted": "2026-12-03 14:01",
    "result": "posted",
@@ -142025,7 +142197,7 @@
    "wakes": "a closed trade",
    "trigger_only": true,
    "next": null,
-   "checked": "2026-12-04 08:56",
+   "checked": "2026-12-04 08:59",
    "posted": "2026-12-01 15:39",
    "result": "nothing to post",
    "late": null
@@ -142054,7 +142226,7 @@
    "runs": "every 15 minutes, around the clock",
    "wakes": null,
    "trigger_only": false,
-   "next": "Fri 9:12 AM (the 15-minute listen)",
+   "next": "Fri 9:15 AM (the 15-minute listen)",
    "checked": "2026-12-04 08:48",
    "posted": "2026-12-03 14:09",
    "result": "nothing to post",
@@ -142249,7 +142421,7 @@
   ],
   "kept": ".moved/20261202-2030",
   "last_save": {
-   "at": "2026-12-04 08:46",
+   "at": "2026-12-04 08:57",
    "ok": true
   },
   "fail_since": 0
@@ -144007,7 +144179,7 @@
  "price_guard": {
   "blocked": [],
   "check_errors": 0,
-  "checked_at": "2026-12-04 08:46",
+  "checked_at": "2026-12-04 08:57",
   "cleaned": [
    {
     "at": "2026-12-03 21:58",
@@ -144293,7 +144465,8 @@
      -13.53
     ]
    ],
-   "day_pct": 0.0
+   "day_pct": 0.0,
+   "vs_entry_pct": 1.57
   },
   "CEG": {
    "spark_pct": [
@@ -145336,8 +145509,8 @@
  },
  "marks": {
   "LEU": 90.92,
-  "SPY": 739.03,
+  "SPY": 736.19,
   "UEC": 6.43
  },
- "benchmark_now": 1032.48
+ "benchmark_now": 1028.51
 }
