@@ -3449,6 +3449,25 @@
     "NNE"
    ],
    "source": "research/round140_gapfade_check.py, research/round140_gapfade_check.json; data/pattern_lab/ledger.json (exp-20261203-1); research/round138_anomaly_scan.py"
+  },
+  {
+   "topic": "Buying (or avoiding) a stock after a 5%+ stake disclosure (Schedule 13D/13G: index funds crossing 5%, new big holders, holders cutting), tested 2016-2026 on official prices (Creator round 141, 2026-12-04)",
+   "answer": "TEST (Creator round 141, research/round141_stake_disclosures.py + .json, official daily prices through Dec 3 2026). Events: the Hunter's 34 dated stake disclosures in our names Mar 2016 - Aug 2026 (research/hunt/events.json, card stake_disclosed: DNN 6, VST 6, LEU 4, TLN 4, NXE 4, UEC 3, CCJ 3, CEG 2, BWXT 1, UUUU 1), 31 separate entry days (9 in 2016-20, 22 in 2021-26). Split by what the filing says, set before looking at returns: 12 passive index/ETF managers crossing 5% (Vanguard, BlackRock, State Street, Global X, VanEck), 16 other holders reporting a new or larger stake (QIA in VST, Beutel Goodman in CCJ/DNN, Li Ka Shing in NXE, MMCAP in DNN, Rubric's first 22% in TLN, ECP and Capital in CEG, Barclays/L1 in NXE, Bawabeh's 13D in LEU, Ananym's activist pitch on BWXT), 6 holders cutting (Rubric x3 in TLN, Bawabeh in LEU, Barclays in NXE, QIA in VST). No look-ahead: a filing counts from the first close after it was public; rows with only a signature date enter one session later. Stock's next 5/20/60 sessions minus SPY and minus the other 12 core names, 0.2% cost, events on the same day averaged. RESULT, all filings: vs SPY -1.1% (t -0.8) at 5 sessions, -1.0% (t -0.4) at 20, -1.4% (t -0.3) at 60; vs our other names -1.9% (t -1.4), -1.1% (t -0.4), -0.6% (t -0.2). By era at 20 sessions vs SPY: 2016-20 -1.7% (t -0.3, 9 days), 2021-26 -0.7% (t -0.2, 22 days). Index funds crossing 5%: -0.3% vs SPY at 20 sessions (t -0.1), -3.5% vs peers (t -0.8); the one nominal lean is -2.8% vs peers in the first 5 sessions (t -1.8, 12 days; 2021-26 -3.6%, t -2.0, 10 days), which is the stock cooling after the run that pushed the fund over 5%, not a signal, and it is gone by 60 sessions (+2.6%). Other holders, new or larger stake: -2.5% vs SPY at 20 (t -0.7), +0.7% vs peers (t 0.2). Holders cutting (6, all 2021-26): +1.9% vs SPY at 5 and 20 sessions (t 0.6 and 0.2): a big holder reporting a smaller stake was NOT followed by weakness (TLN kept rising through Rubric's three cuts). Entering at the listed date's close instead changes nothing (20 sessions vs SPY -2.2%, t -0.9). Best |t| of 30 variants is 1.8; none reaches the house hurdle (|t| 3 overall, t 1.5 same sign in both eras). LIMITS: 34 events, only 9 before 2021 and only two with intent (Bawabeh/LEU 13D, Ananym/BWXT), so this says 'no evidence', not 'proven zero'; there has been no true activist 13D campaign in our names since 2016 to test. Whole-account simulator not run (no candidate). 30 variants logged to trials_inbox (new family stake_disclosures).",
+   "verdict": "A 13D/13G stake disclosure in our names (an index fund crossing 5%, a new big holder, or a holder cutting) has not predicted the stock in either era, so don't buy, sell or avoid a name because of one; read these filings for who owns the stock, not as a trade.",
+   "status": "rejected",
+   "tickers": [
+    "CCJ",
+    "NXE",
+    "UEC",
+    "DNN",
+    "UUUU",
+    "LEU",
+    "BWXT",
+    "CEG",
+    "VST",
+    "TLN"
+   ],
+   "source": "research/round141_stake_disclosures.py; research/round141_stake_disclosures.json; research/hunt/events.json"
   }
  ],
  "format": "Each fact: topic, answer (full evidence), verdict (one line), status (live | practice | rejected | context | event | ops), tickers, roles, optional expires (YYYY-MM-DD). factbook.py sends each agent the full answer only for the few facts relevant to what it is looking at, one line for the rest, and the rejected ideas as a do-not-propose list."

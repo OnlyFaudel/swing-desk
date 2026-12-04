@@ -495,3 +495,18 @@ Rotation: 1 insiders/holders -> 2 government/regulators -> 3 people -> 4 idea la
 - Next run: thread 4 (idea lab; prices are linked). Record first: LEU Dec 7 investor day (out-of-sample for round118: what Vexler says
   on HALEU funding now that DOE stopped paying and Oklo prepays), PUC Comanche Peak + 4CP rule result, Dec 9 FINRA short interest,
   Dec 11 CR. The round136 power-price stock test can run with prices linked if EIA's files can be downloaded (else VM request).
+
+## 2026-12-04 ~08:55 UTC, thread 4 (idea lab: 5% stake disclosures, tested)
+- Owner questions: none open (research_queue has no "from": "owner" item).
+- price files: LINKED (data through Dec 3). No web search this run (the test used the Hunter's dated filings).
+- Idea from thread 1: does a 13D/13G stake disclosure predict the stock? The playbook has a card for it and the Hunter dated 34
+  filings 2016-26, but nobody had measured the days after. research/round141_stake_disclosures.py (+ .json): next 5/20/60 sessions vs
+  SPY and vs the other core names, 0.2% cost, entry one session later when EDGAR's acceptance time is unknown, clustered by day.
+- Result: nothing. All filings -1.0% vs SPY at 20 sessions (t -0.4; 2016-20 -1.7%, 2021-26 -0.7%). Index funds crossing 5%: -2.8% vs
+  peers in the first 5 sessions (t -1.8, cooling after the run-up), gone by 60. New/larger non-index holders: -2.5% vs SPY (t -0.7).
+  Holders cutting (Rubric/TLN x3, Bawabeh, Barclays, QIA): +1.9% (t 0.2), so no weakness after a big holder sells down.
+  Limits: 34 events, 9 before 2021, no true activist 13D campaign in our names. REJECTED fact added. 30 variants (new family
+  stake_disclosures) in trials_inbox. Simulator not run (no candidate).
+- Next run: thread 5 (data scout). Record first: LEU Dec 7 investor day (out-of-sample for round118), PUC Comanche Peak + 4CP rule
+  result, Dec 9 FINRA short interest, Dec 11 CR. Untested Hunter cards left for a later thread 4: acquisition (39 dated events:
+  acquirer after the announcement) and index_addition/index_change (28). round136 power-price stock test still needs EIA's files.
