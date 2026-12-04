@@ -624,3 +624,9 @@ One entry per run: time, what was picked up (and from which log), what was found
   Bottom 2 / Dresden 3 outage notices (queue, Dec 3); Salem 1 vs ~Dec 22; DGS3MO missing; the older in-house queue items on the gate code path
   and the PJM auction-day study, which facts 112/140/168 look to cover but which stay queued because no fact carries their text in
   answers_question (not checked one by one; a later run or the Engineer should decide whether to link them).
+
+## 2026-12-04 ~08:10 UTC (run 2 of the night)
+- nothing open. Price files linked. No owner or radar question (research_queue: the same 26 in-house items, newest Dec 3; radar
+  inbox empty, all 9 spots have a cause); no research log, lab result, pattern-queue item or dated decision changed since my 01:09
+  ET entry. Faudel's 02:38 ET "Send everything" intel post went to the in-house team and had no reply or queue item yet: the next
+  run should read what the team queues from it. Run 1's still-open list stands unchanged.
