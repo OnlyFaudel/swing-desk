@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-03",
+ "updated": "2026-12-04",
  "note": "Every rule variant ever backtested counts as a trial. Add to it whenever research tests something new.",
  "strategies": {
   "patient_levels": {
@@ -841,14 +841,34 @@
    "source": "kraken gate"
   },
   "anomaly_scan": {
-   "trials": 46,
-   "verdict": "2026-12-03 08:30 explorer: round 138: 8 unusual-day types on Pattern Lab features rebuilt from official daily prices (nuclear 10 + 74 related, 2016-20 vs 2021-26, next-close entry, vs SPY, 0.2% cost), then thresholds/horizons/universe for gap-up-fade (14) and volume dry-up after a crash (12) plus controls -> rejected: no rule; gap-up 4% then fade 4% bought back over 5 sessions (nuclear 2021-26 +3.1%, t 2.1, 2016-20 n 5) queued as exp-20261203-1; volume dry-up after a crash is COVID-2020-driven (month-clustered t 0.25/0.14)",
+   "trials": 83,
+   "verdict": "2026-12-04 01:12 night_shift: round 140: independent check of the lab's promising exp-20261203-1 (nuclear gap up 4%+ then day-session fall 4%+, 5 sessions): 4 benchmarks, 7 horizons x 2 benchmarks, 3 entries, 5 placebos x 2 benchmarks, 6 other-stock groups; official prices 2016-26 -> not confirmed: +3.1% vs SPY (54 days, t 2.1) in 2021-26 reproduces, but +1.6% (t 1.25) vs the other nuclear names, only at 5 sessions, +0.3% if bought at the signal close, LEU-heavy, nothing in 1,181 cases in other stocks",
    "source": "exp-20261203-1"
   },
   "agency_meeting_days": {
    "trials": 24,
    "verdict": "2026-12-03 12:20 creator: round 139: FERC monthly open-meeting days (113, 2016-26) and Texas PUC open-meeting days (111, 2021-26) for the power stocks: 1-day and 2-day absolute excess vs other Thursdays, and pre5/day0/post5 long and short net of 0.2%, power/texas/uranium-check groups, 2016-20 vs 2021-26 -> rejected: meeting days are not riskier (FERC 0.86% vs 0.99% abs excess on other Thursdays) and no window passes (best: Texas PUC pre5 +0.97% net t 2.1, 2021-26 only, ~+0.3% of it is the trend baseline)",
    "source": "creator-thread-2"
+  },
+  "stake_disclosures": {
+   "trials": 30,
+   "verdict": "2026-12-04 03:43 creator: round 141: 34 dated 13D/13G stake disclosures in 10 of our names 2016-26 (Hunter's stake_disclosed card); 4 groups (all, index/ETF crossing 5%, other holder new/larger, holder cutting) x 5/20/60 sessions x vs SPY / vs the other core names, plus same-day entry for all (6); official prices, 0.2% cost, clustered by day, eras 2016-20 / 2021-26 -> rejected: all filings -1.0% vs SPY at 20 sessions (t -0.4), both eras flat-to-negative; best |t| 1.8 (index crossings -2.8% vs peers in 5 sessions); holders cutting were not followed by weakness; none near the hurdle, simulator not run",
+   "source": "creator thread 4"
+  },
+  "acquirer_drift": {
+   "trials": 44,
+   "verdict": "2026-12-04 05:08 night_shift: round 142: 39 dated acquisition announcements in 10 of our names 2016-26 (Hunter's acquisition card); acquirer's next 5/20/60 sessions vs SPY / vs the other core names for 7 groups (all, power, fuel, $1B+, small, share-paid, cash) = 42, plus the announcement-day move for all x 2 benchmarks; official prices, 0.2% cost, clustered by day, eras 2016-20 / 2021-26 -> rejected: all deals +1.0% vs SPY at 20 sessions (t 0.4), eras +5.3% / -0.3%; best overall |t| 1.8 ($1B+ deals -6.8% vs peers at 20 sessions, flat vs SPY); share-paid deals flip sign between eras; none near the hurdle, simulator not run",
+   "source": "creator log 2026-12-04 (untested Hunter card: acquisition)"
+  },
+  "funding_window": {
+   "trials": 12,
+   "verdict": "2026-12-04 08:23 explorer: round 143: 19 dated share sales / convertibles / share-sale program launches in our names 2016-26 (Hunter's share_offering card + 3 program launches); buy at the day-0 close or one session later x hold 5/20/40 sessions x vs SPY or URA; official prices, 0.2% cost, month-clustered, eras 2016-20 / 2021-26 -> rejected: deal day -4.7% vs SPY (not tradeable); afterwards vs URA from day+1: 0.0% / -0.4% / -1.9% at 5/20/40 sessions (t -0.8 at best); vs SPY the 20-session result flips between eras (-9.6% / +1.0%); no dip bounce; best of 12 = -4.2% at 40 sessions vs URA from the day-0 close (t -2.1), not robust to a one-session delay; simulator not run",
+   "source": "explorer dilution beat, run 2 (round 78 follow-up)"
+  },
+  "macro_regime": {
+   "trials": 32,
+   "verdict": "2026-12-04 16:25 explorer: round 144: 5 backdrop states from official fund prices (IEF, HYG-IEF, UUP, XLU-SPY 20-session moves, HYG vs its 200-day) x 2 sides x 2 outcomes (basket next 20 sessions vs SPY; 10-session rebound after a 15% 5-session drop) = 20, plus 20 Fed hike days x 3 groups x 4 windows = 12; official prices, month-clustered, eras 2016-20 / 2021-26 -> rejected: every backdrop cell flips or vanishes between eras (dollar-up +7.4% then -0.3%); sharp drops during credit stress rebound worse in both (-4.0% / -2.6%) but t -0.2 in 2021-26; hike days: +0.3% day 0, -0.4% next 5, +3.8% next 20 vs SPY (t 1.5, about the basket's normal); simulator not run",
+   "source": "explorer credit_macro beat, run 1"
   }
  },
  "inbox_applied": [
@@ -866,6 +886,7 @@
   "creator-2026-12-02-round129",
   "creator-2026-12-02-round131",
   "creator-2026-12-03-round139-agency-meeting-days",
+  "creator-2026-12-04-round141-stake-disclosures",
   "creator-20261202-etf-flow",
   "creator-20261202-investor-days",
   "decisionmakers-2026-12-01-round107-contract-awards",
@@ -877,16 +898,20 @@
   "explorer-2026-12-01-round115",
   "explorer-2026-12-02-round132",
   "explorer-2026-12-03-round138-anomaly-scan",
+  "explorer-2026-12-04-round143-offering-events",
+  "explorer-2026-12-04-round144-credit-macro",
   "hunter-2026-12-01-fuel-upgrades",
   "hunter-2026-12-01-miner-miss-drift",
   "hunter-2026-12-01-round100-second-sector",
   "improver-2026-12-02-pmcalls",
+  "night-shift-2026-12-04-round142-acquirer-drift",
   "nightshift-2026-12-01-round102",
   "nightshift-2026-12-01-round104",
   "nightshift-2026-12-01-round105",
   "nightshift-2026-12-01-round106",
   "nightshift-2026-12-01-round106-wide",
   "nightshift-2026-12-01-round108-index-flow-closes",
+  "nightshift-2026-12-04-round140-gapfade-check",
   "nightshift-20261202-group-crash",
   "nightshift-20261202-tbill-parking",
   "nightshift-20261202-uranium-momentum",
