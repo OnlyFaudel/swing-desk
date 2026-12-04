@@ -1,12 +1,36 @@
 {
  "created": "2026-11-20",
  "book": {
-  "cash": 283.850834367954,
+  "cash": 290.764784207954,
   "lots": {
    "CCJ": {
     "trade": {
-     "qty": 0.0,
-     "cost": 0.0
+     "qty": 0.816168,
+     "cost": 54.699579359999994,
+     "setup": "patient_level",
+     "sized": true,
+     "sizing": {
+      "tier": "New",
+      "bets": 0,
+      "t": null,
+      "bar": 2.61,
+      "rule_usd": 218.8,
+      "usd": 54.7,
+      "cuts": [
+       "New: \u00bc of the tested size"
+      ]
+     },
+     "twin_usd": 218.8,
+     "stop": 65.95,
+     "target": 68.81,
+     "zone": 66.75,
+     "max_days": 3,
+     "by": "agents",
+     "why": "support $66.75 (R:R 1.68). rules (agents off)",
+     "opened": "2026-12-04",
+     "entry_time": "2026-12-04 10:05",
+     "entry": 67.02,
+     "stop_order": "d92a0be7-e765-43b8-a44b-0e9f0cb0b7c9"
     },
     "auto": {
      "qty": 0.0,
@@ -25,33 +49,8 @@
    },
    "UEC": {
     "trade": {
-     "qty": 9.937666,
-     "cost": 62.806049120000004,
-     "setup": "patient_level",
-     "sized": true,
-     "sizing": {
-      "tier": "New",
-      "bets": 0,
-      "t": null,
-      "bar": 2.61,
-      "rule_usd": 251.22,
-      "usd": 62.81,
-      "cuts": [
-       "New: \u00bc of the tested size"
-      ]
-     },
-     "twin_usd": 251.22,
-     "stop": 6.21,
-     "target": 6.59,
-     "zone": 6.29,
-     "max_days": 3,
-     "by": "agents",
-     "why": "support $6.29 (R:R 2.73). rules (agents off)",
-     "opened": "2026-12-03",
-     "entry_time": "2026-12-03 09:45",
-     "entry": 6.32,
-     "stop_order": "52a65d76-5515-4439-b011-8e870458e532",
-     "fill_quality": "traded through"
+     "qty": 0.0,
+     "cost": 0.0
     },
     "auto": {
      "qty": 0.0,
@@ -559,6 +558,28 @@
     "signal_px": null,
     "realistic_cost": 0.1,
     "realistic_pnl": 13.86
+   },
+   {
+    "ticker": "UEC",
+    "setup": "patient_level",
+    "by": "agents",
+    "entry_time": "2026-12-03 09:45",
+    "entry": 6.32,
+    "exit_time": "2026-12-04 10:05",
+    "exit": 6.2,
+    "dollars": 62.81,
+    "pnl": -1.19,
+    "ret": -1.9,
+    "why_in": "support $6.29 (R:R 2.73). rules (agents off)",
+    "why_out": "stop loss hit",
+    "risk_pct": 1.74,
+    "stop": 6.21,
+    "target": 6.59,
+    "zone": 6.29,
+    "entry_fill": "traded through",
+    "signal_px": null,
+    "realistic_cost": 0.19,
+    "realistic_pnl": -1.38
    }
   ],
   "equity": [
@@ -618,7 +639,12 @@
    ]
   ],
   "peak": 1069.1626521164653,
-  "unsettled": [],
+  "unsettled": [
+   [
+    61.6135292,
+    "2026-12-07"
+   ]
+  ],
   "weeks": [
    {
     "week": "2026-W47",
@@ -661,6 +687,12 @@
     "ticker": "CEG",
     "date": "2026-11-27",
     "loss": -0.48,
+    "note": "Loss likely disallowed now and added to the cost basis of shares you still hold (not lost, deferred)."
+   },
+   {
+    "ticker": "UEC",
+    "date": "2026-12-04",
+    "loss": -1.19,
     "note": "Loss likely disallowed now and added to the cost basis of shares you still hold (not lost, deferred)."
    }
   ],
@@ -769,11 +801,16 @@
     "UEC",
     "2026-12-03",
     "trade"
+   ],
+   [
+    "CCJ",
+    "2026-12-04",
+    "trade"
    ]
   ],
-  "realized_st": 63.21,
+  "realized_st": 62.02,
   "core_w": {},
-  "realistic_costs": 1.77
+  "realistic_costs": 1.96
  },
  "flags": {
   "morning_done": "2026-12-04",
@@ -1499,58 +1536,8 @@
    ]
   ]
  },
- "pending_meta": {
-  "desk-pl-b50a7196ea": {
-   "setup": "patient_level",
-   "sized": true,
-   "sizing": {
-    "tier": "New",
-    "bets": 0,
-    "t": null,
-    "bar": 2.61,
-    "rule_usd": 218.8,
-    "usd": 54.7,
-    "cuts": [
-     "New: \u00bc of the tested size"
-    ]
-   },
-   "twin_usd": 218.8,
-   "stop": 65.95,
-   "target": 68.81,
-   "zone": 66.75,
-   "max_days": 3,
-   "by": "agents",
-   "why": "support $66.75 (R:R 1.68). rules (agents off)"
-  }
- },
- "armed": {
-  "CCJ": {
-   "setup": "patient_level",
-   "zone": 66.75,
-   "entry": 67.02,
-   "stop": 65.95,
-   "target": 68.81,
-   "reward_risk": 1.68,
-   "dist_to_entry_pct": 1.57,
-   "max_days": 3,
-   "valid_sessions": 5,
-   "volume": {
-    "value_low": 59.58,
-    "value_high": 75.13,
-    "heaviest_price": 67.83,
-    "position": "inside value",
-    "node": "thick",
-    "node_ratio": 1.82,
-    "skip": "False"
-   },
-   "created": "2026-12-04",
-   "valid_until": "2026-12-10",
-   "reason": "rules (agents off)",
-   "qty": 0.816168,
-   "dollars": 54.7,
-   "order_id": "ae1cee9a-e69d-417a-bf61-d68475c4db09"
-  }
- },
+ "pending_meta": {},
+ "armed": {},
  "candidates": {
   "CEG": {
    "setup": "patient_level",
@@ -1690,23 +1677,23 @@
    "valid_until": "2026-12-09",
    "reason": "rules (agents off)"
   },
-  "CCJ": {
+  "UEC": {
    "setup": "patient_level",
-   "zone": 66.75,
-   "entry": 67.02,
-   "stop": 65.95,
-   "target": 68.81,
-   "reward_risk": 1.68,
-   "dist_to_entry_pct": 1.57,
+   "zone": 6.29,
+   "entry": 6.32,
+   "stop": 6.21,
+   "target": 6.58,
+   "reward_risk": 2.63,
+   "dist_to_entry_pct": 1.77,
    "max_days": 3,
    "valid_sessions": 5,
    "volume": {
-    "value_low": 59.58,
-    "value_high": 75.13,
-    "heaviest_price": 67.83,
+    "value_low": 5.55,
+    "value_high": 7.22,
+    "heaviest_price": 6.42,
     "position": "inside value",
-    "node": "thick",
-    "node_ratio": 1.82,
+    "node": "normal",
+    "node_ratio": 1.43,
     "skip": "False"
    },
    "created": "2026-12-04",
@@ -1715,24 +1702,6 @@
   }
  },
  "setup_log": [
-  {
-   "date": "2026-11-20",
-   "ticker": "TLN",
-   "setup": "patient_level",
-   "zone": 344.7,
-   "entry": 346.08,
-   "stop": 340.56,
-   "target": 364.4,
-   "reward_risk": 3.32,
-   "dist_to_entry_pct": 2.76,
-   "max_days": 3,
-   "valid_sessions": 5,
-   "decision": "ARM",
-   "reason": "",
-   "evaluated": true,
-   "would_fill": true,
-   "would_ret_pct": -1.6
-  },
   {
    "date": "2026-11-23",
    "ticker": "TLN",
@@ -14301,6 +14270,32 @@
    "decision": "ARM",
    "reason": "rules (agents off)",
    "evaluated": false
+  },
+  {
+   "date": "2026-12-04",
+   "time": "10:05",
+   "ticker": "UEC",
+   "setup": "patient_level",
+   "zone": 6.29,
+   "entry": 6.32,
+   "stop": 6.21,
+   "target": 6.58,
+   "reward_risk": 2.63,
+   "dist_to_entry_pct": 1.77,
+   "max_days": 3,
+   "valid_sessions": 5,
+   "volume": {
+    "value_low": 5.55,
+    "value_high": 7.22,
+    "heaviest_price": 6.42,
+    "position": "inside value",
+    "node": "normal",
+    "node_ratio": 1.43,
+    "skip": "False"
+   },
+   "decision": "ARM",
+   "reason": "rules (agents off)",
+   "evaluated": false
   }
  ],
  "cooldown": {
@@ -21626,6 +21621,16 @@
    "price": 67.02,
    "status": "pending_new",
    "note": "Patient Levels buy above $66.75"
+  },
+  {
+   "time": "2026-12-04 10:05",
+   "symbol": "CCJ",
+   "side": "sell",
+   "kind": "stop",
+   "qty": 0.816168,
+   "price": 65.95,
+   "status": "new",
+   "note": "protective stop $65.95"
   }
  ],
  "active": [
@@ -21761,12 +21766,12 @@
  },
  "spend": {
   "day": "2026-12-04",
-  "day_usd": 0.16534,
+  "day_usd": 0.19757,
   "month": "2026-12",
-  "month_usd": 3.08425,
-  "total_usd": 7.37445,
+  "month_usd": 3.11648,
+  "total_usd": 7.40668,
   "by_role": {
-   "macro": 0.50061,
+   "macro": 0.5048,
    "whale": 0.08484,
    "crowd": 0.0624,
    "level": 1.18981,
@@ -21774,21 +21779,21 @@
    "review": 0.42975,
    "auditor": 0.04723,
    "strategist": 0.18937,
-   "pm": 1.36849,
-   "risk": 0.51176,
+   "pm": 1.37306,
+   "risk": 0.5163,
    "investigator": 1.13902,
-   "postmortem": 0.02811,
+   "postmortem": 0.03162,
    "researcher": 0.04606,
    "engineer": 0.2717,
    "questioner": 0.41874,
    "radar": 0.20843,
    "hunter": 0.08659,
    "misses": 0.00256,
-   "island_news": 0.01267,
-   "island_bottom_fisher": 0.01215,
-   "island_macro": 0.01217,
-   "island_options_jackpot": 0.01219,
-   "island_momentum": 0.012
+   "island_news": 0.0161,
+   "island_bottom_fisher": 0.0152,
+   "island_macro": 0.01515,
+   "island_options_jackpot": 0.01516,
+   "island_momentum": 0.01499
   },
   "month_by_role": {
    "2026-11": {
@@ -21885,8 +21890,8 @@
      0
     ],
     "pm": [
-     0.68916,
-     77,
+     0.69373,
+     79,
      0
     ],
     "questioner": [
@@ -21900,8 +21905,8 @@
      0
     ],
     "macro": [
-     0.18384,
-     84,
+     0.18803,
+     86,
      0
     ],
     "whale": [
@@ -21920,13 +21925,13 @@
      0
     ],
     "risk": [
-     0.14026,
-     66,
+     0.1448,
+     68,
      0
     ],
     "postmortem": [
-     0.00326,
-     2,
+     0.00677,
+     4,
      0
     ],
     "researcher": [
@@ -21945,28 +21950,28 @@
      0
     ],
     "island_news": [
-     0.01267,
-     4,
+     0.0161,
+     5,
      0
     ],
     "island_bottom_fisher": [
-     0.01215,
-     4,
+     0.0152,
+     5,
      0
     ],
     "island_macro": [
-     0.01217,
-     4,
+     0.01515,
+     5,
      0
     ],
     "island_options_jackpot": [
-     0.01219,
-     4,
+     0.01516,
+     5,
      0
     ],
     "island_momentum": [
-     0.012,
-     4,
+     0.01499,
+     5,
      0
     ]
    }
@@ -22010,16 +22015,16 @@
      2
     ],
     "macro:huddle": [
-     0.06014,
-     32
+     0.06433,
+     34
     ],
     "risk:huddle": [
-     0.06619,
-     33
+     0.07073,
+     35
     ],
     "pm:huddle": [
-     0.0732,
-     36
+     0.07777,
+     38
     ],
     "level:huddle": [
      0.01818,
@@ -22034,24 +22039,24 @@
      4
     ],
     "island_news:decide": [
-     0.01267,
-     4
+     0.0161,
+     5
     ],
     "island_bottom_fisher:decide": [
-     0.01215,
-     4
+     0.0152,
+     5
     ],
     "island_macro:decide": [
-     0.01217,
-     4
+     0.01515,
+     5
     ],
     "island_options_jackpot:decide": [
-     0.01219,
-     4
+     0.01516,
+     5
     ],
     "island_momentum:decide": [
-     0.012,
-     4
+     0.01499,
+     5
     ],
     "macro:team_debate": [
      0.00573,
@@ -22120,6 +22125,10 @@
     "review:instant_review": [
      0.00213,
      1
+    ],
+    "postmortem:postmortem<postmortem": [
+     0.00351,
+     2
     ]
    }
   }
@@ -23323,6 +23332,7 @@
   "1e65793a-c6f7-4962-a6c7-f3ad7d7fc232",
   "112967c1-6103-4cfd-8f66-7bd64dd80755",
   "4bd68647-916b-421e-bf0a-4adadaa84736",
+  "52a65d76-5515-4439-b011-8e870458e532",
   "4bcbba9f-3f4b-41cb-8111-e5ee0c534bd1",
   "3633f6dd-490a-45d0-972c-942d61021cea",
   "d14648a4-11ba-4eaa-ac7a-d54991dd73d5",
@@ -23330,6 +23340,7 @@
   "4d9f95e1-6b62-4225-8256-f57a6f35d48f",
   "511293ba-a9a6-418d-a9d5-19f9c326bf14",
   "a4b6688a-48cc-4b25-abf6-9fc538e33134",
+  "ae1cee9a-e69d-417a-bf61-d68475c4db09",
   "c3f6e7fc-53ce-4608-a034-26e39d4682b5",
   "4953f2fd-a7cf-4aa1-819b-3a19040f2a9f",
   "2eafdfbd-ba4d-4263-b2e6-2fbceac277fe",
@@ -23352,7 +23363,7 @@
   "c20cd4c7-9056-4cda-ae92-7bd75bc3966f"
  ],
  "broker": "alpaca-paper",
- "last_cycle": "2026-12-04 10:00 ET",
+ "last_cycle": "2026-12-04 10:05 ET",
  "ops": {
   "rejects": [
    1795639259.8065941,
@@ -23362,7 +23373,8 @@
   "orders": [
    1796394927.167126,
    1796394927.2099984,
-   1796394928.0808332
+   1796394928.0808332,
+   1796396702.8288364
   ],
   "halted": false,
   "reason": "",
@@ -23405,10 +23417,10 @@
   ]
  },
  "brakes": {
-  "equity": 1055.52,
-  "day_pct": -1.05,
-  "week_pct": 1.41,
-  "drawdown_pct": -1.28,
+  "equity": 1054.29,
+  "day_pct": -1.17,
+  "week_pct": 1.29,
+  "drawdown_pct": -1.39,
   "no_new_today": false,
   "no_new_week": false,
   "risk_mult": 1.0,
@@ -32962,6 +32974,22 @@
   [
    "2026-12-04 10:00",
    1055.52
+  ],
+  [
+   "2026-12-04 10:02",
+   1055.21
+  ],
+  [
+   "2026-12-04 10:03",
+   1055.13
+  ],
+  [
+   "2026-12-04 10:04",
+   1054.56
+  ],
+  [
+   "2026-12-04 10:05",
+   1054.29
   ]
  ],
  "nowcast": {
@@ -76196,7 +76224,7 @@
  },
  "last_scan": {
   "CCJ": 1796392875.0221534,
-  "UEC": 1796306506.7252817,
+  "UEC": 1796396724.6666028,
   "DNN": 1796137569.2609549,
   "UUUU": 1796306506.7463498,
   "LEU": 1796306506.7715852,
@@ -77963,7 +77991,7 @@
     0.9567
    ]
   },
-  "time": "2026-12-04 10:01"
+  "time": "2026-12-04 10:05"
  },
  "gap_flags": {},
  "inbox_seen": [
@@ -79733,7 +79761,7 @@
   "d7a4322b710f8594",
   "75200584c12556c4"
  ],
- "news_slow_at": 1796396258.6471474,
+ "news_slow_at": 1796396614.2374582,
  "officer": {
   "settled_cash": 283.85,
   "cash": 283.85,
@@ -80074,141 +80102,6 @@
   "reason": "failing: dsr, enough_days"
  },
  "chats": [
-  {
-   "id": "20261124094250381853",
-   "title": "Huddle: fast move: UUUU moved -1.7% in 8 min",
-   "tickers": [
-    "BWXT",
-    "UUUU"
-   ],
-   "kind": "huddle",
-   "start": "2026-11-24 09:42",
-   "msgs": [
-    {
-     "t": "09:42",
-     "who": "chief",
-     "to": "team",
-     "text": "Quick huddle. Why: fast move: UUUU moved -1.7% in 8 min; BWXT (you asked us to watch it) moved -1.3% since we last looked.",
-     "outcome": false
-    },
-    {
-     "t": "09:42",
-     "who": "investigator",
-     "to": "chief",
-     "text": "Checking the news on the fast UUUU drop and BWXT: nothing new in the recent headlines explains a sudden move, and the basket is already well below its 10-day average, so the desk's rule blocks new buys anyway. Most of this is ordinary noise with no fresh catalyst I can find.",
-     "outcome": false,
-     "notes": "why: Scanned the recent headlines and plant news; none tie to an 8-minute UUUU move or a -1.3% BWXT move, and the basket is -8.3% vs its 10-day average, which blocks entries under the desk rule. Uranium spot is up 14% over 12 months, so the sector backdrop is not a reason to act on this intraday move.\nfiles read: SECTOR Uranium market, BWXT Legal, CEG What history says"
-    },
-    {
-     "t": "09:42",
-     "who": "engineer",
-     "to": "team",
-     "text": "I checked the plants: the US fleet is 89% running and our owners (CEG, VST, TLN) have only one notable outage, Salem 1 at CEG, which is a normal refueling-season outage. Nothing physical explains the UUUU dip or BWXT's move, so I agree with the News Investigator that this is noise and no plant-level reason to act.",
-     "outcome": false,
-     "notes": "date: 2026-11-30\nticker: TLN\nwhat: PJM December capacity auction delay decision; check whether TLN support at $354.24 holds before the $355.66 resting buy is considered.\ndate: 2026-11-30\nticker: BWXT\nwhat: Resting buy window at $115.83 expires; re-check the $113.99-$117.21 zone and whether the basket is back above its 10-day average.\nwhy: I checked the plant status for our owners and the fleet is 89% running, with only Salem 1 down (a normal refueling outage). None of the physical facts explain the small moves in UUUU or BWXT, and the basket being below its 10-day average blocks new buys anyway.\nfiles read: plants_now: fleet status and open outages, desk_notes: CEG Places and operations, desk_notes: UUUU Places and operations"
-    },
-    {
-     "t": "09:43",
-     "who": "macro",
-     "to": "team",
-     "text": "Agree with Plant Engineer and News Investigator: this looks like sector noise, not a market-wide breakdown. The whole nuclear basket is down about 8% versus its 10-day average, and that's exactly the condition that blocks new buys, so there is nothing to do here. Nothing in the sector pulse or headlines points to a macro shift that would change that.",
-     "outcome": false,
-     "notes": "why: Checked the sector pulse (basket -8.3% vs 10-day average, pulse not up), the nowcast (Asia signals flat to slightly negative, expected gaps under 0.3%), and the sector notes showing uranium spot up 14% year over year. The -1.7% UUUU move and -1.3% BWXT move are too small to signal a macro event, and the basket filter already prevents entries.\ndate: 2026-11-27\nticker: CEG\nwhat: Black Friday half-day session; desk notes show power-trio weakness the Monday after in most years, so treat as a sentiment check, not a trade signal\nfiles read: SECTOR Uranium market, SECTOR Government and laws"
-    },
-    {
-     "t": "09:43",
-     "who": "risk",
-     "to": "team",
-     "text": "I agree with the team: the basket is about 8% below its 10-day average, which blocks new buys, and the recent headlines don't explain the UUUU and BWXT moves. I'd still flag that the level Patient Levels has for BWXT and UUUU sits below where most shares traded lately, so even if the rule reopens, those levels look weak. Nothing here justifies acting.",
-     "outcome": false,
-     "notes": "why: The basket rule alone blocks any buy, and the two levels are below recent trading, which our own practice trades showed averages nothing. Plant data and headlines show no new risk to explain the moves.\nfiles read: SECTOR Uranium market"
-    },
-    {
-     "t": "09:43",
-     "who": "pm",
-     "to": "risk",
-     "text": "I agree with the team: the basket is about 8% below its 10-day average, which blocks new buys, and nothing in the headlines or plant data explains the UUUU and BWXT moves. Both levels also sit below where most shares traded recently, so there is no setup worth waiting for. I'm not acting on anything; default is none.",
-     "outcome": false,
-     "notes": "action: none\nreason: The desk's rule blocks new buys while the basket is below its 10-day average, the two small moves (UUUU -1.7%, BWXT -1.3%) have no fresh catalyst, and I have no open trade with bad news to exit.\ndate: 2026-11-30\nticker: BWXT\nwhat: Patient Levels setup valid_until expires; re-check basket vs 10-day average and whether the $113.99-$117.21 zone still holds before any new entry.\nfiles read: SECTOR Uranium market, CEG Snapshot, BWXT Snapshot"
-    },
-    {
-     "t": "09:43",
-     "who": "exec",
-     "to": "team",
-     "text": "No action. Everything stays as it is.",
-     "outcome": true
-    }
-   ],
-   "practice": false,
-   "end": "09:43"
-  },
-  {
-   "id": "20261124094443351558",
-   "title": "Huddle: fast move: UEC moved -1.6% in 9 min",
-   "tickers": [
-    "UEC"
-   ],
-   "kind": "huddle",
-   "start": "2026-11-24 09:44",
-   "msgs": [
-    {
-     "t": "09:44",
-     "who": "chief",
-     "to": "team",
-     "text": "Quick huddle. Why: fast move: UEC moved -1.6% in 9 min.",
-     "outcome": false
-    },
-    {
-     "t": "09:44",
-     "who": "investigator",
-     "to": "chief",
-     "text": "Nothing new to add here: UEC's move is a sector-wide wobble, and the Wyoming mine cyber-breach headlines are the only fresh news and they're about a rival operator, not a fact that changes UEC's value. The basket is down about 8% against its 10-day average, so no new buys anyway.",
-     "outcome": false,
-     "notes": "why: Checked the recent headlines (a Wyoming mine breach affecting a peer, a UEC refining-project press release) and the desk notes; the breach is an unconfirmed operational story and the 9-minute drop is in line with the nowcast's small negative Asia read. Basket is below its 10-day average, so the no-new-buys rule applies.\nticker: UEC\ndirection: down\ndays: 3\nfiles read: SECTOR Uranium market, UEC Snapshot"
-    },
-    {
-     "t": "09:44",
-     "who": "engineer",
-     "to": "investigator",
-     "text": "Nothing physical changes for UEC here. Its -1.6% move looks like the sector-wide wobble, and the Wyoming breach headlines hit a rival, not UEC's mines. The plant side is quiet: CEG's Salem 1 outage is a normal refueling-season event and the uranium price is firm, so I agree with News Investigator that there's nothing for us to act on.",
-     "outcome": false,
-     "notes": "why: I checked the plant outage list, power and fuel policy notes, and the uranium spot price, and none of them point to a UEC-specific problem. The basket is also below its 10-day average, so no new buys are allowed regardless.\nfiles read: SECTOR Uranium market, CEG Places and operations, UEC Places and operations"
-    },
-    {
-     "t": "09:44",
-     "who": "macro",
-     "to": "team",
-     "text": "This is a sector-wide wobble, not a UEC-specific story: the whole basket is about 8% below its 10-day average and the sector ETFs are down, while UEC's own move is within normal noise. Teammates are right that the Wyoming breach hit a rival and there's no buy setup anyway, so I agree with sitting out.",
-     "outcome": false,
-     "notes": "why: I checked the basket versus its 10-day average, the sector ETF moves, and the Sprott premium/uranium price notes against UEC's -1.6% move, and nothing points to a company-specific change. The basket being in a falling state means no new buys regardless.\nfiles read: SECTOR Uranium market, SECTOR Government and laws"
-    },
-    {
-     "t": "09:44",
-     "who": "risk",
-     "to": "team",
-     "text": "I agree with the team that there's nothing to act on: UEC's level at $5.29 is one that historically averaged nothing, and the basket is about 8% below its 10-day average, which blocks any new buy anyway. The one thing I'd flag is that UEC is down 28% against its 50-day average with insiders having sold, not bought, in the last year, so I'd rather not look for a bounce here at all.",
-     "outcome": false,
-     "notes": "why: The basket filter already blocks new buys, and UEC's trend and insider record argue against forcing a setup. I checked the snapshot and insider notes before agreeing to sit out.\nfiles read: UEC Snapshot, UEC Leadership and insiders"
-    },
-    {
-     "t": "09:44",
-     "who": "pm",
-     "to": "team",
-     "text": "I agree with the team: nothing here needs action. UEC's move is a sector-wide wobble, the Wyoming breach hit a rival, and the basket is about 8% below its 10-day average, so no new buys. I'm not exiting anything since we hold no UEC position, and there's no waiting buy to cancel.",
-     "outcome": false,
-     "notes": "action: none\nreason: No open UEC position or waiting buy exists, the basket is weak so no new entries are allowed, and the -1.6% move is noise with no company-specific bad news.\nwhy: I checked the stock states (no holdings, no resting orders), the sector pulse (basket -8.3% vs average, blocking buys), and the headlines (the breach affects a rival, not UEC). Nothing requires a skip or an exit.\nfiles read: UEC Snapshot, SECTOR Uranium market"
-    },
-    {
-     "t": "09:44",
-     "who": "exec",
-     "to": "team",
-     "text": "No action. Everything stays as it is.",
-     "outcome": true
-    }
-   ],
-   "practice": false,
-   "end": "09:44"
-  },
   {
    "id": "20261124094606761154",
    "title": "Huddle: BWXT (you asked us to watch it) moved +1.1% since we last looked",
@@ -94175,54 +94068,97 @@
    ],
    "practice": false,
    "end": "10:01"
+  },
+  {
+   "id": "20261204100518874833",
+   "title": "Postmortem UEC: -1.19 on the trade",
+   "tickers": [
+    "UEC"
+   ],
+   "kind": "postmortem",
+   "start": "2026-12-04 10:05",
+   "msgs": [
+    {
+     "t": "10:05",
+     "who": "exec",
+     "to": "team",
+     "text": "Closing note on UEC: bought $6.32, sold $6.2, result $-1.19. Why did it go this way?",
+     "outcome": false
+    },
+    {
+     "t": "10:05",
+     "who": "postmortem",
+     "to": "exec",
+     "text": "Agree with the Execution Trader that the fill was clean and the loss followed the stop exactly, so this is about the setup, not the entry. The problem was that UEC was in a deep downtrend, 17% below its 50-day average, and the $6.29 level was broken on the open, which Patient Levels does not forecast well. I'd grade it as a valid rule trade that lost, with a lesson to watch level buys in names this far under their averages.",
+     "outcome": false,
+     "notes": "verdict: bad_setup\ndecision quality: ok\nwhat happened: UEC was bought at $6.32 under its $6.29 support level and stopped out at $6.20, a small loss of about $1.19 (roughly -1.9%), with the realistic-cost version closer to -$1.38. The stop was hit the next morning after the stock traded through the level.\nlesson: A Patient Level buy only 2% above support on a stock 17% under its 50-day average and 68% under its 1-year high, with earnings due the next week, is a thin edge that should be sized down or skipped when the level is not clearly holding.\nwhy: I checked the entry against the stop and the support level, which was traded through rather than bounced from. The UEC notes show earnings on Dec 8-10, a stock far below its 50-day average, and no fresh catalyst to offset the weak trend.\ndate: 2026-12-10\nticker: UEC\nwhat: UEC Q1 fiscal 2027 results before the open, call at 11 a.m. ET.\nfiles r"
+    }
+   ],
+   "practice": false,
+   "end": "10:05"
+  },
+  {
+   "id": "20261204100524768849",
+   "title": "Huddle: a trade opened or closed since the last huddle",
+   "tickers": [
+    "BWXT",
+    "CCJ",
+    "CEG",
+    "DNN",
+    "LEU",
+    "NXE",
+    "TLN",
+    "UEC",
+    "UUUU",
+    "VST"
+   ],
+   "kind": "huddle",
+   "start": "2026-12-04 10:05",
+   "msgs": [
+    {
+     "t": "10:05",
+     "who": "chief",
+     "to": "team",
+     "text": "Quick huddle. Why: a trade opened or closed since the last huddle.",
+     "outcome": false
+    },
+    {
+     "t": "10:05",
+     "who": "macro",
+     "to": "chief",
+     "text": "Macro check: the S&P is about 5% above its 200-day area and the VIX sits near 20 after falling sharply, so this is not a market panic and the fear-fade and panic-size rules do not apply. The basket is up 5.6% against its 10-day average, so level buys are allowed. The sector backdrop (spot uranium near $90, term price near $98) is firm, which argues against a sector-wide selloff, but the desk's own note says a sector-only liquidation has no tested edge, so I have no macro reason to add size.",
+     "outcome": false,
+     "notes": "why: Checked the regime: the S&P is above its 200-day, the VIX fell about 29% over the month, and the basket gate is open. Nothing in the macro data says to override the level rules.\nfiles read: SECTOR Uranium market, SECTOR Government and laws"
+    },
+    {
+     "t": "10:05",
+     "who": "risk",
+     "to": "macro",
+     "text": "The only live position is CCJ, bought at support near $67 with a stop at $65.95 and a target near $68.81, and at 10:05 it sits around $67, so the setup is still intact. The Macro Analyst's point that this is no market panic is right, so the panic and fear rules stay off, and I see nothing in the data that argues for adding size on top of a level buy. Our pending buys in UEC, DNN and UUUU are all thin edges that the basket gate allows; I would hold them to their 3-day clocks and not chase.",
+     "outcome": false,
+     "notes": "why: I checked the open CCJ stop and target against the live price, and the basket gate reading is open, so the rule-based entries are allowed. Nothing in the desk notes or headlines gives a specific downside catalyst for CCJ before its next session, so I have no grounds to block the existing position.\nticker: CCJ\ndirection: up\ndays: 3\np: 0.55\nvs: group\nfiles read: CCJ Legal, SECTOR Uranium market, DESK Lessons from our mistakes"
+    },
+    {
+     "t": "10:05",
+     "who": "pm",
+     "to": "risk",
+     "text": "The one live position is CCJ, a support-level buy with a stop at 65.95 and target near 68.81, and it is still intact near 67. Nothing has broken: the market is not in panic, so no rule calls for an exit or extra size. I agree with Risk Manager that we hold to the 3-day clock rather than chase the pending UEC, DNN and UUUU buys.",
+     "outcome": false,
+     "notes": "action: none\nreason: CCJ still sits above its stop with a valid level thesis and the basket gate is open, so there is no clear bad news to justify an exit. Pending buys are rule-managed and I cannot buy, so nothing to skip either.\nwhy: The live position is inside its stop-and-target band and no fresh negative news is in the headlines. Macro and Risk both agree that this is not a market panic, so no exit trigger fires.\nfiles read: CCJ Legal, SECTOR Uranium market"
+    },
+    {
+     "t": "10:05",
+     "who": "exec",
+     "to": "team",
+     "text": "No action. Everything stays as it is.",
+     "outcome": true
+    }
+   ],
+   "practice": false,
+   "end": "10:05"
   }
  ],
  "feed": [
-  {
-   "t": "2026-11-23 09:42",
-   "who": "chief",
-   "kind": "alert",
-   "title": null,
-   "text": "Hawk alert: DNN moved -1.9% in 9 min. Checking every news channel for a reason right now.",
-   "tickers": [
-    "DNN"
-   ],
-   "art": {
-    "big": "DNN moved -1.9% in 9 min",
-    "sub": "Live price alert. The team is checking the news."
-   },
-   "thread": null
-  },
-  {
-   "t": "2026-11-23 09:42",
-   "who": "chief",
-   "kind": "alert",
-   "title": null,
-   "text": "Hawk alert: LEU moved -1.5% in 2 min. Checking every news channel for a reason right now.",
-   "tickers": [
-    "LEU"
-   ],
-   "art": {
-    "big": "LEU moved -1.5% in 2 min",
-    "sub": "Live price alert. The team is checking the news."
-   },
-   "thread": null
-  },
-  {
-   "t": "2026-11-23 09:43",
-   "who": "chief",
-   "kind": "alert",
-   "title": null,
-   "text": "Hawk alert: UUUU moved -1.5% in 3 min. Checking every news channel for a reason right now.",
-   "tickers": [
-    "UUUU"
-   ],
-   "art": {
-    "big": "UUUU moved -1.5% in 3 min",
-    "sub": "Live price alert. The team is checking the news."
-   },
-   "thread": null
-  },
   {
    "t": "2026-11-23 09:50",
    "who": "chief",
@@ -112997,6 +112933,42 @@
    ],
    "art": null,
    "thread": null
+  },
+  {
+   "t": "2026-12-04 10:05",
+   "who": "exec",
+   "kind": "alert",
+   "title": "BOUGHT CCJ at support",
+   "text": "0.8162 sh @ $67.02 = $54.70 | stop $65.95 | target $68.81 | support $66.75 (R:R 1.68). rules (agents off)",
+   "tickers": [
+    "CCJ"
+   ],
+   "art": null,
+   "thread": null
+  },
+  {
+   "t": "2026-12-04 10:05",
+   "who": "exec",
+   "kind": "alert",
+   "title": "SOLD UEC -1.9%",
+   "text": "P&L -$1.19 | stop loss hit",
+   "tickers": [
+    "UEC"
+   ],
+   "art": null,
+   "thread": null
+  },
+  {
+   "t": "2026-12-04 10:05",
+   "who": "chief",
+   "kind": "alert",
+   "title": "Why UEC lost: bad_setup",
+   "text": "UEC was bought at $6.32 under its $6.29 support level and stopped out at $6.20, a small loss of about $1.19 (roughly -1.9%), with the realistic-cost version closer to -$1.38. The s Lesson: A Patient Level buy only 2% above support on a stock 17% under its 50-day average and 68% under its 1-year high, with earnings due the next week, is a thin edge that should be sized down or skipped when the level is not clearly holding.",
+   "tickers": [
+    "UEC"
+   ],
+   "art": null,
+   "thread": null
   }
  ],
  "feed_people": {
@@ -113278,7 +113250,7 @@
    "text": "Send everything: here is the intel collector's last 7 days. Read all of it, tell me what matters for our stocks, save anything with a date as a reminder, and send anything worth testing to the Research Lab."
   }
  ],
- "huddle_trade_count": 19,
+ "huddle_trade_count": 20,
  "huddle_seen": {
   "midday check-in": 1796319056.6527603,
   "LEU (you asked us to watch it) moved +1.4% since we last looked": 1796311135.5064468,
@@ -113291,9 +113263,10 @@
   "LEU (you asked us to watch it) moved -2.3% since we last looked": 1796395126.358829,
   "LEU (you asked us to watch it) moved +3.5% since we last looked": 1796395601.0864227,
   "LEU (you asked us to watch it) moved -3.2% since we last looked": 1796395687.8748882,
-  "LEU (you asked us to watch it) moved +1.1% since we last looked": 1796395982.0705068
+  "LEU (you asked us to watch it) moved +1.1% since we last looked": 1796395982.0705068,
+  "a trade opened or closed since the last huddle": 1796396724.7665555
  },
- "huddle_last": 1796396467.097079,
+ "huddle_last": 1796396724.7665682,
  "huddle_log": [
   "2026-11-27",
   "2026-11-27",
@@ -113303,7 +113276,6 @@
   "2026-11-27",
   "2026-11-27",
   "2026-11-27",
-  "2026-11-27",
   "2026-11-30",
   "2026-11-30",
   "2026-11-30",
@@ -113339,6 +113311,7 @@
   "2026-12-03",
   "2026-12-03",
   "2026-12-03",
+  "2026-12-04",
   "2026-12-04",
   "2026-12-04",
   "2026-12-04",
@@ -114856,6 +114829,17 @@
    "decision_quality": "ok",
    "what_happened": "The AMD sharp-drop rebound rule bought at $410.07 after an 18.5% five-session fall and sold at $466.71 for +13.8%, a gain of about $14 on a $101 position. The rule's own exit was the +10% target, so the sale matched the playbook, but it was sold on the close of day 5 rather than the 10-session hold.",
    "lesson": "For sharp_drop rebounds, log whether the exit was the +10% target or the time stop, so later reviews can tell apart a rule-driven exit from a discretionary one."
+  },
+  {
+   "date": "2026-12-04",
+   "ticker": "UEC",
+   "setup": "patient_level",
+   "pnl": -1.19,
+   "ret": -1.9,
+   "verdict": "bad_setup",
+   "decision_quality": "ok",
+   "what_happened": "UEC was bought at $6.32 under its $6.29 support level and stopped out at $6.20, a small loss of about $1.19 (roughly -1.9%), with the realistic-cost version closer to -$1.38. The stop was hit the next morning after the stock traded through the level.",
+   "lesson": "A Patient Level buy only 2% above support on a stock 17% under its 50-day average and 68% under its 1-year high, with earnings due the next week, is a thin edge that should be sized down or skipped when the level is not clearly holding."
   }
  ],
  "intel_at": 1796395846.572382,
@@ -114977,7 +114961,7 @@
   ]
  },
  "intel_view": {
-  "updated": "2026-12-04 10:01",
+  "updated": "2026-12-04 10:05",
   "total": 2338,
   "week": 710,
   "places": {
@@ -119037,7 +119021,7 @@
    "built": "2026-12-04 09:51"
   }
  ],
- "heartbeat": "2026-12-04 10:00",
+ "heartbeat": "2026-12-04 10:05",
  "boss_watch": {
   "BWXT": "2026-12-01",
   "TLN": "2026-12-01",
@@ -119046,7 +119030,7 @@
   "VST": "2026-12-07",
   "SPY": "2026-12-09"
  },
- "_pushed_feed": 1526,
+ "_pushed_feed": 1521,
  "people_view": {
   "CCJ": {
    "ceo": "Mr. Timothy S. Gitzel",
@@ -119280,10 +119264,10 @@
  "boss_watch_px": {
   "BWXT": 122.66999816894531,
   "TLN": 381.05499267578125,
-  "CEG": 252.81680297851562,
-  "LEU": 86.0,
-  "VST": 129.1300048828125,
-  "SPY": 732.2
+  "CEG": 252.46499633789062,
+  "LEU": 85.8550033569336,
+  "VST": 129.0850067138672,
+  "SPY": 731.19
  },
  "notes_audit": {
   "scout": {
@@ -119557,14 +119541,14 @@
    "since": "2026-11-23"
   },
   "pm": {
-   "asked": 155,
-   "used": 148,
+   "asked": 156,
+   "used": 149,
    "notes": {
     "BWXT Deals and contracts": 5,
     "BWXT Snapshot": 15,
     "BWXT Leadership and insiders": 2,
     "TLN Snapshot": 10,
-    "SECTOR Uranium market": 98,
+    "SECTOR Uranium market": 99,
     "BWXT Discoveries": 2,
     "UEC Snapshot": 16,
     "UEC Leadership and insiders": 1,
@@ -119624,7 +119608,7 @@
     "BWXT Legal": 1,
     "LEU Leadership and insiders": 1,
     "SECTOR Macro calendar": 1,
-    "CCJ Legal": 1
+    "CCJ Legal": 2
    },
    "since": "2026-11-23"
   },
@@ -119698,14 +119682,14 @@
    "since": "2026-11-23"
   },
   "macro": {
-   "asked": 194,
-   "used": 185,
+   "asked": 195,
+   "used": 186,
    "notes": {
-    "SECTOR Uranium market": 145,
+    "SECTOR Uranium market": 146,
     "BWXT Snapshot": 11,
     "CCJ Snapshot": 8,
     "UUUU Snapshot": 11,
-    "SECTOR Government and laws": 128,
+    "SECTOR Government and laws": 129,
     "TLN Snapshot": 46,
     "2026-11-30: Resting buy at $355.66 expires if not filled; ch": 1,
     "2026-12-01: Watch PJM December capacity auction delay reques": 1,
@@ -119824,13 +119808,13 @@
    "since": "2026-11-23"
   },
   "risk": {
-   "asked": 190,
-   "used": 181,
+   "asked": 191,
+   "used": 182,
    "notes": {
     "BWXT Price behavior": 3,
     "CCJ Snapshot": 6,
     "BWXT Snapshot": 7,
-    "SECTOR Uranium market": 80,
+    "SECTOR Uranium market": 81,
     "TLN Snapshot": 44,
     "TLN Legal": 7,
     "BWXT Legal": 3,
@@ -119911,12 +119895,13 @@
     "Q3 management guidance archive (LEU)": 1,
     "Coming up / Dec 7 Investor Day": 1,
     "VST Price behavior": 2,
-    "CCJ Legal": 1,
+    "CCJ Legal": 2,
     "CCJ Leadership and insiders": 1,
     "Q3 management statements (LEU)": 1,
     "DNN Price behavior": 1,
     "LEU Price behavior": 1,
-    "SECTOR Macro dates": 1
+    "SECTOR Macro dates": 1,
+    "DESK Lessons from our mistakes": 1
    },
    "since": "2026-11-23"
   },
@@ -120091,8 +120076,8 @@
    "since": "2026-11-23"
   },
   "postmortem": {
-   "asked": 15,
-   "used": 13,
+   "asked": 16,
+   "used": 14,
    "notes": {
     "TLN Snapshot": 2,
     "TLN Our trades": 1,
@@ -120112,12 +120097,13 @@
     "DNN Snapshot": 1,
     "DNN Our trades": 1,
     "market_brief": 1,
-    "UEC Snapshot": 1,
-    "UEC Our trades": 1,
+    "UEC Snapshot": 2,
+    "UEC Our trades": 2,
     "NXE Our trades": 1,
     "NXE Snapshot": 1,
     "LEU Snapshot": 1,
-    "LEU Our trades": 1
+    "LEU Our trades": 1,
+    "UEC What history says": 1
    },
    "since": "2026-11-27"
   },
@@ -120164,33 +120150,33 @@
    "since": "2026-12-01"
   },
   "island_news": {
-   "asked": 4,
-   "used": 4,
+   "asked": 5,
+   "used": 5,
    "notes": {
-    "VST Snapshot": 3,
-    "VST Deals and contracts": 1,
-    "UUUU Snapshot": 3,
-    "SECTOR Uranium market": 3,
+    "VST Snapshot": 4,
+    "VST Deals and contracts": 2,
+    "UUUU Snapshot": 4,
+    "SECTOR Uranium market": 4,
     "NXE Snapshot": 1
    },
    "since": "2026-12-03"
   },
   "island_bottom_fisher": {
-   "asked": 4,
-   "used": 4,
+   "asked": 5,
+   "used": 5,
    "notes": {
     "SECTOR Uranium market": 3,
-    "VST Snapshot": 2,
+    "VST Snapshot": 3,
     "UUUU Snapshot": 1,
     "BWXT Sprott buying": 1,
     "VST Ownership and analysts": 1,
-    "VST Deals and contracts": 1,
-    "VST Leadership and insiders": 1
+    "VST Deals and contracts": 2,
+    "VST Leadership and insiders": 2
    },
    "since": "2026-12-03"
   },
   "island_macro": {
-   "asked": 4,
+   "asked": 5,
    "used": 2,
    "notes": {
     "Events: claims, EIA gas, jobs, bill auctions": 1,
@@ -120200,30 +120186,31 @@
    "since": "2026-12-03"
   },
   "island_options_jackpot": {
-   "asked": 4,
-   "used": 4,
+   "asked": 5,
+   "used": 5,
    "notes": {
-    "VST Deals and contracts": 2,
-    "VST Snapshot": 2,
+    "VST Deals and contracts": 3,
+    "VST Snapshot": 3,
     "SECTOR Power auction timing": 1,
     "events_coming verdicts": 1,
     "SECTOR Uranium market": 1,
-    "UUUU Snapshot": 1
+    "UUUU Snapshot": 2,
+    "VST Leadership and insiders": 1
    },
    "since": "2026-12-03"
   },
   "island_momentum": {
-   "asked": 4,
-   "used": 4,
+   "asked": 5,
+   "used": 5,
    "notes": {
     "VST Snapshot": 1,
-    "UUUU Snapshot": 4,
+    "UUUU Snapshot": 5,
     "VST Legal": 1,
     "VST Deals and contracts": 1,
     "SECTOR Uranium market": 1,
-    "UUUU Ownership and analysts": 2,
-    "UUUU Legal": 1,
-    "UUUU Discoveries": 2
+    "UUUU Ownership and analysts": 3,
+    "UUUU Legal": 2,
+    "UUUU Discoveries": 3
    },
    "since": "2026-12-03"
   }
@@ -125468,9 +125455,96 @@
    "time": "09:46",
    "p": 0.55,
    "vs": "group"
+  },
+  {
+   "role": "island_news",
+   "ticker": "VST",
+   "direction": "down",
+   "days": 10,
+   "date": "2026-12-04",
+   "price": 129.09,
+   "result": null,
+   "why": "I checked the vault: four local data-center moratorium headlines and a Saudi nuclear-deal Senate fight, none tied to a dated earnings or contract event in our names. The desk notes show the power name",
+   "spy": 731.19,
+   "bk": {
+    "CCJ": 67.1,
+    "NXE": 7.45,
+    "UEC": 6.23,
+    "DNN": 2.0,
+    "UUUU": 6.09,
+    "LEU": 85.86,
+    "BWXT": 130.61,
+    "CEG": 252.46,
+    "VST": 129.09,
+    "TLN": 381.2
+   },
+   "time": "10:05",
+   "p": 0.55,
+   "vs": "group"
+  },
+  {
+   "role": "island_bottom_fisher",
+   "ticker": "CCJ",
+   "direction": "up",
+   "days": 5,
+   "date": "2026-12-04",
+   "price": 67.1,
+   "result": null,
+   "why": "Checked insider and price history for VST and CCJ's level; the Sprott-buying card is positive for CCJ but the edge is small.",
+   "spy": 731.19,
+   "bk": {
+    "CCJ": 67.1,
+    "NXE": 7.45,
+    "UEC": 6.23,
+    "DNN": 2.0,
+    "UUUU": 6.09,
+    "LEU": 85.86,
+    "BWXT": 130.61,
+    "CEG": 252.46,
+    "VST": 129.09,
+    "TLN": 381.2
+   },
+   "time": "10:05",
+   "p": 0.56,
+   "vs": "group"
+  },
+  {
+   "role": "risk",
+   "ticker": "CCJ",
+   "direction": "up",
+   "days": 3,
+   "date": "2026-12-04",
+   "price": 67.1,
+   "result": null,
+   "why": "I checked the open CCJ stop and target against the live price, and the basket gate reading is open, so the rule-based entries are allowed. Nothing in the desk notes or headlines gives a specific downs",
+   "spy": 731.19,
+   "bk": {
+    "CCJ": 67.1,
+    "NXE": 7.45,
+    "UEC": 6.23,
+    "DNN": 2.0,
+    "UUUU": 6.09,
+    "LEU": 85.86,
+    "BWXT": 130.61,
+    "CEG": 252.46,
+    "VST": 129.09,
+    "TLN": 381.2
+   },
+   "time": "10:05",
+   "p": 0.55,
+   "vs": "group"
   }
  ],
- "after_sale": [],
+ "after_sale": [
+  {
+   "ticker": "UEC",
+   "exit": 6.2,
+   "date": "2026-12-04",
+   "pnl": -1.19,
+   "why_out": "stop loss hit",
+   "setup": "patient_level"
+  }
+ ],
  "cancels": [],
  "catalysts": [
   {
@@ -130819,6 +130893,13 @@
    "lesson": "Our down calls were 90%-style and mostly wrong: default-bearish calls on miners after a selloff ignored that the 5-day window after a 10%+ drop rose 52% of the time, so bearish calls need specific evidence, not just a closed gate or a deep downtrend.",
    "cause": "decision",
    "fix": "Test on history: require a down call to carry a named catalyst (dated headline, filing, or price break) and check whether down calls made only from 'basket below average / stock below 200-day' beat a coin flip over 2016-2026; if not, retire that as a stand-alone reason for down calls."
+  },
+  {
+   "date": "2026-12-04",
+   "kind": "closed_trade",
+   "title": "UEC trade -1.19",
+   "lesson": "A Patient Level buy only 2% above support on a stock 17% under its 50-day average and 68% under its 1-year high, with earnings due the next week, is a thin edge that should be sized down or skipped when the level is not clearly holding.",
+   "cause": "bad_setup"
   }
  ],
  "shadow": [
@@ -131199,7 +131280,7 @@
   "Plant report:2026-12-03": true
  },
  "watchdog_since": "2026-11-23 16:09",
- "watchdog_last": "2026-12-04 10:00",
+ "watchdog_last": "2026-12-04 10:05",
  "earnings_read": [
   "0001193125-26-439858",
   "0001062993-26-005762",
@@ -132820,6 +132901,45 @@
        "time": "08:00",
        "price": 263.49,
        "p": 0.52,
+       "vs": "group"
+      }
+     ],
+     "down": [],
+     "data": []
+    },
+    "VST": {
+     "up": [],
+     "down": [
+      {
+       "role": "island_news",
+       "why": "I checked the vault: four local data-center moratorium headlines and a Saudi nuclear-deal Senate fight, none tied to a dated earnings or contract event in our names. The desk notes show the power name",
+       "days": 10,
+       "time": "10:05",
+       "price": 129.09,
+       "p": 0.55,
+       "vs": "group"
+      }
+     ],
+     "data": []
+    },
+    "CCJ": {
+     "up": [
+      {
+       "role": "island_bottom_fisher",
+       "why": "Checked insider and price history for VST and CCJ's level; the Sprott-buying card is positive for CCJ but the edge is small.",
+       "days": 5,
+       "time": "10:05",
+       "price": 67.1,
+       "p": 0.56,
+       "vs": "group"
+      },
+      {
+       "role": "risk",
+       "why": "I checked the open CCJ stop and target against the live price, and the basket gate reading is open, so the rule-based entries are allowed. Nothing in the desk notes or headlines gives a specific downs",
+       "days": 3,
+       "time": "10:05",
+       "price": 67.1,
+       "p": 0.55,
        "vs": "group"
       }
      ],
@@ -138486,33 +138606,33 @@
  "news_pending": [],
  "egress": {
   "month": "2026-12",
-  "bytes": 385366802,
-  "last_tx": 1197031908,
+  "bytes": 386516772,
+  "last_tx": 1198181878,
   "since": "2026-11-29 18:35",
   "parts": {
    "_month": "2026-12",
    "_start_bytes": 0,
    "_since": "2026-12-01 00:01",
    "fetch": [
-    130622539,
-    206042
+    130738252,
+    206235
    ],
    "fetch_new_connections": [
     0,
     1328
    ],
    "ai": [
-    39537251,
-    1208
+    40229661,
+    1221
    ],
-   "_other_bytes": 142585737,
+   "_other_bytes": 142899774,
    "git": [
-    72621275,
-    468
+    72649085,
+    470
    ]
   },
-  "mb": 385.4,
-  "projected_month_mb": 2573,
+  "mb": 386.5,
+  "projected_month_mb": 2579,
   "split_pct": {
    "fetch": 34,
    "ai": 10,
@@ -140563,7 +140683,7 @@
     "TIINGO_API_KEY"
    ]
   },
-  "checked_at": "2026-12-04 09:53",
+  "checked_at": "2026-12-04 10:00",
   "coverage": {
    "covered": [
     "ALPACA_KEY",
@@ -140586,10 +140706,10 @@
    "not_hideable": []
   },
   "private_check_errors": 0,
-  "private_checked_at": "2026-12-04 09:53"
+  "private_checked_at": "2026-12-04 10:00"
  },
  "jobs_running": {
-  "at": "2026-12-04 10:00",
+  "at": "2026-12-04 10:05",
   "jobs": []
  },
  "putbook_view": {
@@ -141267,8 +141387,13 @@
   "since": "2026-12-01",
   "start": 1063.01,
   "careful_start": 1063.01,
-  "cash": 306.97937846525843,
-  "unsettled": [],
+  "cash": 334.62937846525847,
+  "unsettled": [
+   [
+    246.45,
+    "2026-12-07"
+   ]
+  ],
   "lots": {
    "LEU|trade": {
     "t": "LEU",
@@ -141278,13 +141403,13 @@
     "setup": "patient_level",
     "opened": "2026-12-03"
    },
-   "UEC|trade": {
-    "t": "UEC",
+   "CCJ|trade": {
+    "t": "CCJ",
     "kind": "trade",
-    "qty": 39.75,
-    "cost": 251.22,
+    "qty": 3.264697,
+    "cost": 218.8,
     "setup": "patient_level",
-    "opened": "2026-12-03"
+    "opened": "2026-12-04"
    }
   },
   "solo": {
@@ -141409,7 +141534,22 @@
     "valid_until": "2026-12-07"
    }
   },
-  "trades": [],
+  "trades": [
+   {
+    "t": "UEC",
+    "setup": "patient_level",
+    "kind": "trade",
+    "opened": "2026-12-03",
+    "closed": "2026-12-04",
+    "entry": 6.32,
+    "exit": 6.2,
+    "usd": 251.22,
+    "pnl": -4.77,
+    "ret": -1.9,
+    "how": "stop",
+    "solo": false
+   }
+  ],
   "marks": [
    {
     "d": "2026-12-01",
@@ -141733,7 +141873,7 @@
    "radarres": "2026-12-03 17:46",
    "ahdip": "2026-12-03 19:32",
    "officialdaily": "2026-12-03 17:53",
-   "questioner": "2026-12-04 08:03",
+   "questioner": "2026-12-04 10:02",
    "nightwatch": "2026-12-03 19:42",
    "sput": "2026-12-03 18:16",
    "trialbox": "2026-12-03 18:24",
@@ -141805,23 +141945,24 @@
   "worked": {
    "scout": "2026-12-04 09:57",
    "questioner": "2026-12-04 10:01",
-   "risk": "2026-12-04 10:01",
+   "risk": "2026-12-04 10:05",
    "engineer": "2026-12-04 08:36",
-   "macro": "2026-12-04 10:01",
-   "pm": "2026-12-04 10:01",
+   "macro": "2026-12-04 10:05",
+   "pm": "2026-12-04 10:05",
    "whale": "2026-12-04 09:01",
    "crowd": "2026-12-04 09:01",
    "level": "2026-12-04 09:37",
-   "island_news": "2026-12-03 15:20",
-   "island_bottom_fisher": "2026-12-03 15:20",
-   "island_macro": "2026-12-03 15:20",
-   "island_options_jackpot": "2026-12-03 15:20",
-   "island_momentum": "2026-12-03 15:20",
+   "island_news": "2026-12-04 10:05",
+   "island_bottom_fisher": "2026-12-04 10:05",
+   "island_macro": "2026-12-04 10:05",
+   "island_options_jackpot": "2026-12-04 10:05",
+   "island_momentum": "2026-12-04 10:05",
    "investigator": "2026-12-03 14:00",
    "researcher": "2026-12-03 16:05",
    "review": "2026-12-04 09:35",
    "misses": "2026-12-03 16:30",
-   "hunter": "2026-12-03 17:05"
+   "hunter": "2026-12-03 17:05",
+   "postmortem": "2026-12-04 10:05"
   },
   "days": {
    "2026-12-02": {
@@ -142030,24 +142171,24 @@
    },
    "2026-12-04": {
     "radar": {
-     "checks": 58,
+     "checks": 59,
      "woke": 0
     },
     "scout": {
-     "checks": 142,
+     "checks": 146,
      "woke": 59
     },
     "exec": {
-     "checks": 142,
+     "checks": 146,
      "woke": 0
     },
     "watchdog": {
-     "checks": 142,
+     "checks": 146,
      "woke": 0
     },
     "postmortem": {
-     "checks": 142,
-     "woke": 0
+     "checks": 146,
+     "woke": 1
     },
     "social": {
      "checks": 38,
@@ -142058,20 +142199,20 @@
      "woke": 5
     },
     "questioner": {
-     "checks": 2,
+     "checks": 3,
      "woke": 3
     },
     "risk": {
      "checks": 0,
-     "woke": 7
+     "woke": 8
     },
     "macro": {
      "checks": 0,
-     "woke": 8
+     "woke": 9
     },
     "pm": {
      "checks": 0,
-     "woke": 7
+     "woke": 8
     },
     "chief": {
      "checks": 1,
@@ -142096,6 +142237,26 @@
     "review": {
      "checks": 0,
      "woke": 1
+    },
+    "island_news": {
+     "checks": 0,
+     "woke": 1
+    },
+    "island_bottom_fisher": {
+     "checks": 0,
+     "woke": 1
+    },
+    "island_macro": {
+     "checks": 0,
+     "woke": 1
+    },
+    "island_options_jackpot": {
+     "checks": 0,
+     "woke": 1
+    },
+    "island_momentum": {
+     "checks": 0,
+     "woke": 1
     }
    }
   },
@@ -142110,7 +142271,7 @@
    "earnread_backfill": 1,
    "ev": 33,
    "catalysts": 12,
-   "questioner": 81,
+   "questioner": 82,
    "premarket": 8,
    "uprice": 11,
    "congress": 11,
@@ -142230,8 +142391,8 @@
    "wakes": "a big market move (huddle) or your post",
    "trigger_only": false,
    "next": "Mon 7:00 AM (the 7 AM check-in)",
-   "checked": "2026-12-04 09:53",
-   "posted": "2026-12-04 09:53",
+   "checked": "2026-12-04 10:01",
+   "posted": "2026-12-04 10:01",
    "result": "posted",
    "late": null
   },
@@ -142240,8 +142401,8 @@
    "wakes": null,
    "trigger_only": false,
    "next": null,
-   "checked": "2026-12-04 09:59",
-   "posted": "2026-12-04 09:53",
+   "checked": "2026-12-04 10:04",
+   "posted": "2026-12-04 10:01",
    "result": "nothing to post",
    "late": null
   },
@@ -142280,7 +142441,7 @@
    "wakes": null,
    "trigger_only": false,
    "next": null,
-   "checked": "2026-12-04 09:59",
+   "checked": "2026-12-04 10:04",
    "posted": "2026-12-03 17:30",
    "result": "nothing to post",
    "late": null
@@ -142330,7 +142491,7 @@
    "wakes": "a new headline about our stocks",
    "trigger_only": false,
    "next": null,
-   "checked": "2026-12-04 09:59",
+   "checked": "2026-12-04 10:04",
    "posted": "2026-12-04 07:07",
    "result": "nothing to post",
    "late": null
@@ -142380,8 +142541,8 @@
    "wakes": "material news or your post",
    "trigger_only": false,
    "next": "Fri 2:00 PM (the 2 PM team session)",
-   "checked": "2026-12-04 09:53",
-   "posted": "2026-12-04 09:53",
+   "checked": "2026-12-04 10:01",
+   "posted": "2026-12-04 10:01",
    "result": "posted",
    "late": null
   },
@@ -142410,8 +142571,8 @@
    "wakes": null,
    "trigger_only": false,
    "next": "Mon 9:00 AM (the 9:00 meeting)",
-   "checked": "2026-12-04 09:53",
-   "posted": "2026-12-04 09:53",
+   "checked": "2026-12-04 10:01",
+   "posted": "2026-12-04 10:01",
    "result": "posted",
    "late": null
   },
@@ -142419,9 +142580,9 @@
    "runs": "every 2 hours, 7 AM-9 PM, every day: asks what nobody noticed; and checks your claims before the team answers",
    "wakes": "your post (fact check)",
    "trigger_only": false,
-   "next": "Fri 12:00 PM (the 2-hourly question)",
-   "checked": "2026-12-04 08:03",
-   "posted": "2026-12-04 08:00",
+   "next": "Fri 12:05 PM (the 2-hourly question)",
+   "checked": "2026-12-04 10:02",
+   "posted": "2026-12-04 10:01",
    "result": "nothing to post",
    "late": null
   },
@@ -142470,8 +142631,8 @@
    "wakes": "every buy before it's placed",
    "trigger_only": false,
    "next": "Sun 5:00 PM (the Sunday red team)",
-   "checked": "2026-12-04 09:53",
-   "posted": "2026-12-04 09:53",
+   "checked": "2026-12-04 10:01",
+   "posted": "2026-12-04 10:01",
    "result": "posted",
    "late": null
   },
@@ -142510,7 +142671,7 @@
    "wakes": "a closed trade",
    "trigger_only": true,
    "next": null,
-   "checked": "2026-12-04 09:59",
+   "checked": "2026-12-04 10:04",
    "posted": "2026-12-01 15:39",
    "result": "nothing to post",
    "late": null
@@ -142539,7 +142700,7 @@
    "runs": "every 15 minutes, around the clock",
    "wakes": null,
    "trigger_only": false,
-   "next": "Fri 10:15 AM (the 15-minute listen)",
+   "next": "Fri 10:20 AM (the 15-minute listen)",
    "checked": "2026-12-04 09:50",
    "posted": "2026-12-04 09:50",
    "result": "posted",
@@ -142550,7 +142711,7 @@
    "wakes": "a big move nothing in our news explains",
    "trigger_only": true,
    "next": "Fri 4:20 PM (the 4:20 PM sweep)",
-   "checked": "2026-12-04 09:55",
+   "checked": "2026-12-04 10:01",
    "posted": "2026-11-30 16:23",
    "result": "nothing to post",
    "late": null
@@ -142734,7 +142895,7 @@
   ],
   "kept": ".moved/20261202-2030",
   "last_save": {
-   "at": "2026-12-04 09:53",
+   "at": "2026-12-04 10:00",
    "ok": true
   },
   "fail_since": 0
@@ -142900,27 +143061,27 @@
  },
  "galapagos": {
   "sync_t": 1796395769.3426223,
-  "gate_t": 1796396328.7345815,
+  "gate_t": 1796396684.3464453,
   "gates": {
    "phase2": {
     "open": false,
     "since": null,
     "why": null,
-    "checked": "2026-12-04 09:58",
+    "checked": "2026-12-04 10:04",
     "waiting_on": "the memory meter has 1.5 of 3 days measured; 2 clean shadow evenings in a row"
    },
    "ai": {
     "open": false,
     "since": null,
     "why": null,
-    "checked": "2026-12-04 09:58",
+    "checked": "2026-12-04 10:04",
     "waiting_on": "phase 2 hasn't started yet"
    },
    "kraken": {
     "open": false,
     "since": null,
     "why": null,
-    "checked": "2026-12-04 09:58",
+    "checked": "2026-12-04 10:04",
     "waiting_on": "its history test didn't pass (2016-20: only 0 picks (needs 10); 2021-26: only 0 picks (needs 10)); it keeps logging and is retested monthly"
    }
   },
@@ -144456,21 +144617,65 @@
    "updated": "2026-12-04 10:00"
   },
   "ai_slots": {
-   "a-news": "2026-12-03 15:20",
-   "a-bottom_fisher": "2026-12-03 15:20",
-   "a-macro": "2026-12-03 15:20",
-   "a-options_jackpot": "2026-12-03 15:20",
-   "a-momentum": "2026-12-03 15:20"
+   "a-news": "2026-12-04 10:05",
+   "a-bottom_fisher": "2026-12-04 10:05",
+   "a-macro": "2026-12-04 10:05",
+   "a-options_jackpot": "2026-12-04 10:05",
+   "a-momentum": "2026-12-04 10:05"
   },
   "ai_last": {
-   "slot": "2026-12-03 15:20",
-   "results": [],
+   "slot": "2026-12-04 10:05",
+   "results": [
+    {
+     "island": "a-news",
+     "buys": 0,
+     "sells": 0,
+     "mode": "shadow",
+     "say": "Nothing clears my bar today. The live news on data-center moratoriums (Hazelwood, Tulsa, McDonald, Newnan) is local and already in our feed, and the Trump-Saudi nuclear deal story is political noise w"
+    },
+    {
+     "island": "a-bottom_fisher",
+     "buys": 1,
+     "sells": 1,
+     "mode": "shadow",
+     "say": "Vistra's insider selling ([price]M net sold in 12 months, the sale at [price]) and the 25% drop from its high mean its story is broken for me, so I'm out. CCJ is a small, solid add on a modest pullback; I'm"
+    },
+    {
+     "island": "a-macro",
+     "buys": 0,
+     "sells": 0,
+     "mode": "shadow",
+     "say": "Nothing in our names is clearly worth buying in the island's paper book today. The jobs report at 08:30 has no edge in the data (the best test is under the bar), CEG and VST are sitting on fresh patie"
+    },
+    {
+     "island": "a-options_jackpot",
+     "buys": 0,
+     "sells": 0,
+     "mode": "shadow",
+     "say": "Nothing in our names clears my bar today: the jobs report and the other dated catalysts (CPI, GDP revision, the PJM auction) show no reliable edge, and the uranium and power names have no specific, ch"
+    },
+    {
+     "island": "a-momentum",
+     "buys": 0,
+     "sells": 0,
+     "mode": "shadow",
+     "say": "I'm adding a small UUUU position for momentum, since it's riding heavy volume and Sprott buying, but I'm keeping it at 10% because the desk data doesn't prove chasing works here. I'm not joining the t"
+    }
+   ],
    "mode": "shadow"
   }
  },
  "web_gate": {
   "days": {
    "2026-12-03": {
+    "asked": 1,
+    "ours": 1,
+    "web": 0,
+    "searches": 0,
+    "gaps": 0,
+    "hunter": 0
+   },
+   "2026-12-04": {
     "asked": 1,
     "ours": 1,
     "web": 0,
@@ -144492,7 +144697,7 @@
  "price_guard": {
   "blocked": [],
   "check_errors": 0,
-  "checked_at": "2026-12-04 09:53",
+  "checked_at": "2026-12-04 10:00",
   "cleaned": [
    {
     "at": "2026-12-03 21:58",
@@ -144641,11 +144846,11 @@
     ],
     [
      "2026-12-04",
-     3.35
+     2.92
     ]
    ],
-   "day_pct": -0.62,
-   "vs_entry_pct": 12.5
+   "day_pct": -1.03,
+   "vs_entry_pct": 12.03
   },
   "CCJ": {
    "spark_pct": [
@@ -144767,11 +144972,10 @@
     ],
     [
      "2026-12-04",
-     -14.39
+     -14.4
     ]
    ],
-   "day_pct": -1.41,
-   "vs_entry_pct": 0.13
+   "day_pct": -1.43
   },
   "CEG": {
    "spark_pct": [
@@ -144893,11 +145097,11 @@
     ],
     [
      "2026-12-04",
-     -0.09
+     -0.24
     ]
    ],
-   "day_pct": -4.05,
-   "vs_entry_pct": 6.33
+   "day_pct": -4.19,
+   "vs_entry_pct": 6.18
   },
   "DNN": {
    "spark_pct": [
@@ -145145,10 +145349,10 @@
     ],
     [
      "2026-12-04",
-     -16.06
+     -16.19
     ]
    ],
-   "day_pct": -5.45
+   "day_pct": -5.61
   },
   "NXE": {
    "spark_pct": [
@@ -145270,10 +145474,10 @@
     ],
     [
      "2026-12-04",
-     -8.34
+     -8.59
     ]
    ],
-   "day_pct": -2.35
+   "day_pct": -2.61
   },
   "TLN": {
    "spark_pct": [
@@ -145395,11 +145599,11 @@
     ],
     [
      "2026-12-04",
-     16.53
+     16.25
     ]
    ],
-   "day_pct": -4.06,
-   "vs_entry_pct": 15.62
+   "day_pct": -4.29,
+   "vs_entry_pct": 15.34
   },
   "UEC": {
    "spark_pct": [
@@ -145521,10 +145725,11 @@
     ],
     [
      "2026-12-04",
-     -14.83
+     -15.24
     ]
    ],
-   "day_pct": -2.8
+   "day_pct": -3.26,
+   "vs_entry_pct": -1.42
   },
   "UUUU": {
    "spark_pct": [
@@ -145772,17 +145977,17 @@
     ],
     [
      "2026-12-04",
-     -7.87
+     -7.9
     ]
    ],
-   "day_pct": -3.43,
-   "vs_entry_pct": 11.35
+   "day_pct": -3.46,
+   "vs_entry_pct": 11.31
   }
  },
  "marks": {
-  "LEU": 86.0,
-  "SPY": 732.2,
-  "UEC": 6.26
+  "CCJ": 67.1,
+  "LEU": 85.86,
+  "SPY": 731.19
  },
- "benchmark_now": 1022.94
+ "benchmark_now": 1021.53
 }
