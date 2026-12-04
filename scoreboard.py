@@ -378,6 +378,24 @@ def _galapagos_lines(st, now):
                    f"{k.get('shadow_sessions') or 0} sessions in shadow, {k.get('live_bets') or 0} live picks. History test: "
                    f"{(k.get('history') or {}).get('why') or 'not run yet'}.")
         out.append(f"The lab's trial count: {v.get('trials')}; today's luck bar: {v.get('bar')}.")
+        try:  # against the S&P 500: the same table as the page (vsmarket.py)
+            f = lambda x, u="": "n/a" if x is None else f"{x:+.2f}{u}"
+            rows = [r for r in (v.get("vs") or {}).get("rows") or [] if r.get("ret_pct") is not None]
+            rows += [{"name": i["name"].split(" of ")[0] if i["kind"] != "ai" else f"{str(i.get('slot')).replace('_', ' ')} AI", **i["vs"]}
+                     for i in v["islands"] if i.get("vs")]
+            if rows:
+                out.append("Against the S&P 500 (lead in percentage points; today, this month, since it started; weeks it beat the S&P):")
+                for r in rows[:1] + sorted(rows[1:], key=lambda r: -(r.get("vs_since") or 0))[:12]:
+                    out.append(f"  {r['name']}: return {f(r.get('ret_pct'), '%')}; {f(r.get('vs_today'))}, {f(r.get('vs_month'))}, "
+                               f"{f(r.get('vs_since'))}; {str(r['weeks_beat']) + ' of ' + str(r['weeks']) if r.get('weeks') else 'no full week yet'}")
+            rec = (v.get("vs") or {}).get("records") or {}
+            held = [r for r in rec.get("rows") or [] if r.get("record")]
+            if held:
+                out.append("Records to beat: " + "; ".join(f"{r['label']} {r['record']['value']} ({r['record']['holder']}, {r['record']['set']})" for r in held) + ".")
+            elif rec.get("first_set"):
+                out.append(f"Records to beat: the first ones are set on {rec['first_set']}, at the month's end.")
+        except Exception as e:
+            out.append(f"S&P comparison unreadable ({type(e).__name__}).")
         return out
     except Exception as e:
         return [f"Galápagos unreadable ({type(e).__name__})."]

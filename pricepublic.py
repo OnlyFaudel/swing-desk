@@ -33,16 +33,17 @@ _CUE = (r"at|near|around|above|below|under|over|from|to|entry|entries|stop|stops
         r"hits|reclaim|reclaims|reclaimed|broke|breaks|buy|bought|sell|sold|filled|fill|bid|ask|last|@")
 _SENT = re.compile(r"(?P<dollar>\$\s?\d[\d,]*(?:\.\d+)?)"
                    r"|(?P<cue>\b(?:" + _CUE + r"))\s+(?:of\s+|is\s+|was\s+|about\s+|roughly\s+)?(?P<num>\d{1,5}(?:,\d{3})*(?:\.\d{1,4})?)"
-                   r"|(?P<tick>\b(?!VIX|ATR|RSI|EPS|GDP|CPI|PCE|FOMC)[A-Z]{2,5})\s+(?P<tnum>\d{1,5}\.\d{2})(?![\d.])", re.I)
+                   r"|(?P<pnum>\d{1,5}\.\d{2})(?=\s+(?:stop|target|entry|level|support|resistance|limit)\b)"
+                   r"|(?P<tick>\b(?-i:(?!VIX|ATR|RSI|EPS|GDP|CPI|PCE|FOMC)[A-Z]{2,5}))\s+(?P<tnum>\d{1,5}\.\d{2})(?![\d.])", re.I)
 _NOT_PRICE_AFTER = re.compile(r"\s*(?:%|x\b|×|-?day|-?week|-?month|-?session|ATR|R\b|percent|pts?\b|points?\b|sessions?|days?|"
                               r"bars?|min\b|mins?\b|minutes?|hours?|h\b|weeks?|months?|years?|shares?|times|k\b|m\b|bn\b|"
-                              r"million|billion|mb\b|am\b|pm\b|ET\b|[:/])", re.I)
-_NOT_PRICE_BEFORE = re.compile(r"(?:rsi|vix|z|t|t-stat|bar|score|percentile|rank|ratio|volume|vol|atr|sharpe|brier|odds|n|"
+                              r"million|billion|mb\b|am\b|pm\b|ET\b|[:/]|\s+or\s+(?:higher|lower|more|less|above|below)\b)", re.I)
+_NOT_PRICE_BEFORE = re.compile(r"\b(?:rsi|vix|z|t|t-stat|bar|score|percentile|rank|ratio|volume|vol|atr|sharpe|brier|odds|n|"
                                r"trades|signals|r)\s*(?:of|is|was|at|above|below|under|over|near|to|from)?\s*$", re.I)
 
 
 def _is_price(m, text):
-    if m.group("dollar"):
+    if m.group("dollar") or m.group("pnum"):
         return True
     num = m.group("num") or m.group("tnum")
     end = m.end()
@@ -74,7 +75,7 @@ def strip_prices(text):
     def sub(m):
         if not _is_price(m, text):
             return m.group(0)
-        if m.group("dollar"):
+        if m.group("dollar") or m.group("pnum"):
             return "[price]"
         num = "num" if m.group("num") else "tnum"
         return m.group(0)[:m.start(num) - m.start()] + "[price]"
