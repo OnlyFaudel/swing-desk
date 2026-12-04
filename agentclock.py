@@ -151,9 +151,15 @@ def _days_ok(spec, d, is_holiday):
     return d.weekday() in spec
 
 
+def _misses_done(st, d):
+    """The misses review ran on day d: misses.tick's own done mark (st["misses"]["day"]) or the card's date. Until Dec 3
+    this read misses_view["day"], a key nothing writes, so a review that ran still alerted as missed."""
+    return (st.get("misses") or {}).get("day") == d or (st.get("misses_view") or {}).get("date") == d
+
+
 def _done(st, key, d):
     if key == "@misses":
-        return (st.get("misses_view") or {}).get("day") == d
+        return _misses_done(st, d)
     import watchdog
     return watchdog._done(st, key, d)
 
@@ -217,7 +223,7 @@ def scan(st, now):
     if prep and prep != _SEEN.get("prep"):
         at["morning_prep"] = stamp
     _SEEN["prep"] = prep
-    if (st.get("misses_view") or {}).get("day") == str(now.date()) and not str(at.get("misses", "")).startswith(str(now.date())):
+    if _misses_done(st, str(now.date())) and not str(at.get("misses", "")).startswith(str(now.date())):
         at["misses"] = stamp
     days = c.get("days") or {}
     for k in sorted(days)[:-60]:
