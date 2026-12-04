@@ -49,9 +49,11 @@
   },
   "credit_macro": {
    "status": "active",
-   "runs": 0,
+   "runs": 1,
    "useful": 0,
-   "focus": "high-yield spreads, 10-year yields, the dollar and utility-sector flows (FRED and Treasury official data): the regime our rebound rules depend on"
+   "focus": "high-yield spreads, 10-year yields, the dollar and utility-sector flows (FRED and Treasury official data): the regime our rebound rules depend on",
+   "last_run": "2026-12-04",
+   "note": "Run 1 (Dec 4): backdrop states from official fund prices (yields via IEF, credit via HYG-IEF, dollar via UUP, utilities via XLU-SPY, HYG vs 200-day) vs the basket's next 20 sessions and sharp-drop rebounds, plus 20 Fed hike days (round144_credit_macro_regime.py, 32 variants): nothing holds in both halves (rejected fact); sharp drops during credit stress rebound worse in both eras but not significantly since 2021. Filed the Fed backdrop as an event (hike cycle, 25bp hike fully priced for Dec 9, 10-year ~4.9%); the date itself was already on file, so not counted useful. Next: read the Dec 9 decision and Dec 10 CPI reaction in our names; redo credit with the real spread once the VM saves FRED series (DGS2, DGS10, DGS3MO, BAMLH0A0HYM2); else runs 2-4 decide retirement."
   },
   "datacenter_buildout": {
    "status": "active",
