@@ -1,4 +1,20 @@
 {
  "about": "Event-card queue items the Improver finished (key from memory/improver_requests.json, done date, how); the bot stops re-queuing them.",
- "items": []
+ "items": [
+  {
+   "key": "agent missed its schedule: The Questioner|questioner",
+   "done": "2026-12-03",
+   "how": "false alarm, already fixed Dec 2 by a chat session: the 8:06 PM run's mark landed just before a restart and the clock never saw it (tests/t61_clock_restart.py). Dec 3: 7 checks, no alert."
+  },
+  {
+   "key": "missed job: Plant report|2026-12-03",
+   "done": "2026-12-03",
+   "how": "false alarm: the NRC page failed at 8:30, the retry an hour later worked, the report posted at 9:31; the 9:30 deadline sat on the retry. Deadline now 9:45 (commit 8291b53, tests/t67_plant_deadline.py)."
+  },
+  {
+   "key": "agent missed its schedule: Misses Review|misses",
+   "done": "2026-12-03",
+   "how": "false alarm: the review ran and posted at 4:30 PM; the clock read a key nothing writes. Fixed (commit 1879f0d, tests/t66_clock_misses.py)."
+  }
+ ]
 }

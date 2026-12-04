@@ -12,24 +12,34 @@
    "updated": "2026-12-02"
   },
   {
-   "id": "imp-20261202-6",
-   "what": "Event cards: Cleveland Fed inflation nowcast as CPI's and PCE's expected value and surprise split",
-   "why": "Faudel Dec 2 open item, needed before the next CPI card; parser checked in tests/t50_events.py from a copy of the real page",
-   "source": "Faudel 2026-12-02",
+   "id": "imp-20261203-1",
+   "what": "CPI and PCE cards: check the nowcast reader against the live page, then build the surprise split",
+   "why": "Dec 3: the reader shipped from the page as read through the web reader (the cloud run can't download raw HTML). First: memory/events.json health 'Cleveland Fed inflation nowcast' after the 8:15 PM run; if it's down, fix the parser from what the VM saw. Then the split: the page shows only open months. Data request for the bot (needs a direct call from the VM): save the raw page to research/events/pages/ once, and find the official history behind the page's chart (nowcast per release since 2016) so past CPI and PCE days can be split by actual minus nowcast. Proves it: 20+ past releases per measure with a nowcast on file; test in family event_cards against the luck bar.",
+   "source": "Faudel Dec 2 (event cards) and tonight's run",
    "status": "open",
    "family": "event_cards",
-   "added": "2026-12-02",
-   "updated": "2026-12-02"
+   "added": "2026-12-03",
+   "updated": "2026-12-03"
   },
   {
    "id": "imp-20261202-1",
    "what": "Wake test: do the trigger-only agents (Radar Scout, Postmortem) wake up often enough?",
-   "why": "Faudel, Dec 2: they looked dead on the agent list (Radar Scout's last post Nov 30, Postmortem's Dec 1) while they were checking and finding nothing. Measure how often each trigger fired (state agent_clock days; the radar's blind-spot log; closed trades, the twin's and the shadow desk's) and what a wider trigger or a scheduled run would have added, graded on outcomes; decide keep / widen / add a schedule, ship it, say why | Dec 2: agent_clock only started 17:45 today (scout 46 checks/6 wakes, postmortem 46/0, radar 6/0); test on the weekend with 4+ days of counts.",
+   "why": "Faudel, Dec 2: they looked dead on the agent list (Radar Scout's last post Nov 30, Postmortem's Dec 1) while they were checking and finding nothing. Measure how often each trigger fired (state agent_clock days; the radar's blind-spot log; closed trades, the twin's and the shadow desk's) and what a wider trigger or a scheduled run would have added, graded on outcomes; decide keep / widen / add a schedule, ship it, say why | Dec 2: agent_clock only started 17:45 today (scout 46 checks/6 wakes, postmortem 46/0, radar 6/0); test on the weekend with 4+ days of counts. | Dec 3: 2 days of counts (Postmortem 647 checks, 0 wakes, no trade closed since Dec 1; Radar Scout 172 checks, 0 wakes). Test on the weekend with 4+ days.",
    "source": "Faudel 2026-12-02",
    "status": "open",
    "family": "agent_wakes",
    "added": "2026-12-02",
-   "updated": "2026-12-02"
+   "updated": "2026-12-03"
+  },
+  {
+   "id": "imp-20261202-6",
+   "what": "Event cards: Cleveland Fed inflation nowcast as CPI's and PCE's expected value and surprise split",
+   "why": "Faudel Dec 2 open item, needed before the next CPI card; parser checked in tests/t50_events.py from a copy of the real page | Dec 3: shipped as the expected value (commit fbdbe81); the surprise split is imp-20261203-1.",
+   "source": "Faudel 2026-12-02",
+   "status": "shipped",
+   "family": "event_cards",
+   "added": "2026-12-02",
+   "updated": "2026-12-03"
   },
   {
    "id": "imp-20261202-5",
@@ -64,12 +74,12 @@
   {
    "id": "imp-20261202-2",
    "what": "Missed schedules: find and fix every agent or job that missed its run",
-   "why": "memory/improver_requests.json items 'agent missed its schedule' and 'missed job' (agentclock.py, watchdog.py); fix with a test or log why skipping was right",
+   "why": "memory/improver_requests.json items 'agent missed its schedule' and 'missed job' (agentclock.py, watchdog.py); fix with a test or log why skipping was right | Dec 3: 3 items, all false alarms: Questioner (fixed Dec 2, t61), Misses Review (clock read the wrong key, fixed, t66), Plant report (deadline on the retry, now 9:45, t67).",
    "source": "Faudel 2026-12-02",
    "status": "open",
    "family": null,
    "added": "2026-12-02",
-   "updated": "2026-12-02"
+   "updated": "2026-12-03"
   },
   {
    "id": "imp-20261202-3",
@@ -94,12 +104,12 @@
   {
    "id": "imp-20261201-2",
    "what": "Grade the Level Analyst's skips",
-   "why": "69 skips captured since Dec 1, graded 8 sessions later; if most were wrong, test loosening the skip rule | Dec 2: 77 captured (65 SKIP), 0 graded yet; the first are due this week.",
+   "why": "69 skips captured since Dec 1, graded 8 sessions later; if most were wrong, test loosening the skip rule | Dec 2: 77 captured (65 SKIP), 0 graded yet; the first are due this week. | Dec 3: 83 captured, still 0 graded; the Nov 20 ones were due today (8 sessions). If none are graded by Dec 4's review, find why in misses.py.",
    "source": "memory/skip_grades.json",
    "status": "open",
    "family": "agent_skips",
    "added": "2026-12-01",
-   "updated": "2026-12-01"
+   "updated": "2026-12-03"
   },
   {
    "id": "imp-20261201-3",
@@ -120,6 +130,16 @@
    "family": "moment_conditions",
    "added": "2026-12-01",
    "updated": "2026-12-01"
+  },
+  {
+   "id": "imp-20261203-2",
+   "what": "Early sales after the Thanksgiving exit: re-test only if a second day adds to them",
+   "why": "Dec 3: 5 early sales on the misses review (UUUU +16.1% and +13.4%, BWXT +13.9%, TLN +12.0%, CEG +11.5% since sold), all sold the same day (Nov 27), so by day it's one case. 30 trailing and split exits failed on Dec 1 (no re-test inside 30 days without new data). New data would be early sales from a second exit day; then the test is exits by setup, 2016-20 and 2021-26, through the account simulator.",
+   "source": "misses review Dec 3",
+   "status": "benched",
+   "family": "exits",
+   "added": "2026-12-03",
+   "updated": "2026-12-03"
   }
  ]
 }

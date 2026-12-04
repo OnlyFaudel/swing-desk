@@ -237,6 +237,37 @@
    "kind": "shipped",
    "what": "Every service with a published free limit is paced under it before we ask: CourtListener 5 a minute, 50 an hour, 125 a day; Tiingo; GDELT (one every 5 seconds); EIA; ERCOT (30 a minute); the SEC (10 a second); Alpaca (200 a minute); YouTube",
    "why": "Faudel, Dec 2: CourtListener's 'slow down' alerted as a failed key. It was asked 312 times a day (13 names every hour) against a 125 limit; now 2 names every 30 minutes, 96 a day. A slow-down backs off by itself (Retry-After honoured) and is never a key alert; only a daily limit used up on 3 of the last 5 days alerts, once a week."
+  },
+  {
+   "id": "improver-20261203-1",
+   "at": "2026-12-03 19:18",
+   "by": "improver",
+   "kind": "fixed",
+   "what": "The Misses Review no longer alerts as 'missed its schedule' after it ran",
+   "why": "Dec 3: it ran and posted at 4:30 PM, and at 5:30 PM the agent clock alerted that it had missed. The clock read a key nothing writes (misses_view 'day'; the review marks itself done under misses 'day'), so the alert would have gone out every trading day. Test t66_clock_misses fails before and passes after; a review that really didn't run still alerts. Suite 46 of 46.",
+   "commit": "1879f0d",
+   "for": "imp-20261202-2"
+  },
+  {
+   "id": "improver-20261203-2",
+   "at": "2026-12-03 19:18",
+   "by": "improver",
+   "kind": "fixed",
+   "what": "The Plant report's deadline moves from 9:30 to 9:45 AM, so one retry of the NRC page no longer alerts as a missed job",
+   "why": "Dec 3: the NRC page failed at 8:30, the reactor watch retried an hour later as designed (9:30:10), and the 9:30:00 deadline alerted seconds before the report posted at 9:31. On the 7 weekdays before it posted 8:35 to 8:38. 9:45 fits the one retry; a second failed try still alerts and retries. Test t67_plant_deadline reads the try time and the wait from the code, so they can't drift apart. Suite 46 of 46.",
+   "commit": "8291b53",
+   "for": "imp-20261202-2"
+  },
+  {
+   "id": "improver-20261203-3",
+   "at": "2026-12-03 19:18",
+   "by": "improver",
+   "kind": "shipped",
+   "what": "CPI and PCE cards now show the Cleveland Fed's inflation nowcast as the expected value; a CPI card is requested for tonight",
+   "why": "Faudel's open item, needed before the Dec 10 CPI card. As read Dec 3: November CPI -0.06% on the month (3.73% on the year), core +0.21%. Every evening's reading is kept, because the page has no history and the surprise split needs nowcast against actual. No surprise split yet, and the card says so. 12 new checks in t50_events; the cloud run can't download the raw page, so tonight's 8:15 PM run is the first check against it (a failure shows as a source down, and the card falls back to past days). No trade or size change, no new trials.",
+   "family": "event_cards",
+   "commit": "fbdbe81",
+   "for": "imp-20261202-6"
   }
  ]
 }
