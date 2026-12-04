@@ -445,6 +445,96 @@
    "bar": 3.07,
    "note": null
   },
+  "cpi-2026-12-10t08-30": {
+   "id": "cpi-2026-12-10t08-30",
+   "event": "CPI inflation (BLS)",
+   "kind": "cpi",
+   "when": "2026-12-10T08:30",
+   "source": "FRED release calendar (BLS dates)",
+   "expected": "Cleveland Fed nowcast (free and official) for November: CPI -0.06% on the month (3.73% on the year), core +0.21%, as of 12-03; no surprise split yet (the desk's record of nowcast vs actual starts Dec 3)",
+   "reactions": {
+    "uranium miners": {
+     "n": 135,
+     "mean_pct": 0.07,
+     "up_pct": 51,
+     "typical_event_pct": 1.59,
+     "typical_other_pct": 1.85,
+     "big_pct": 27,
+     "t_direction": 0.25,
+     "t_size": -1.06,
+     "t_2016_20": 0.1,
+     "t_2021_26": 0.25,
+     "first": "2016-01-20",
+     "last": "2026-11-10"
+    },
+    "power producers": {
+     "n": 135,
+     "mean_pct": 0.26,
+     "up_pct": 55,
+     "typical_event_pct": 0.65,
+     "typical_other_pct": 0.66,
+     "big_pct": 39,
+     "t_direction": 1.54,
+     "t_size": 0.07,
+     "t_2016_20": -0.26,
+     "t_2021_26": 1.84,
+     "first": "2016-01-20",
+     "last": "2026-11-10"
+    },
+    "S&P 500": {
+     "n": 135,
+     "mean_pct": 0.05,
+     "up_pct": 58,
+     "typical_event_pct": 0.52,
+     "typical_other_pct": 0.49,
+     "big_pct": 38,
+     "t_direction": 0.48,
+     "t_size": 0.4,
+     "t_2016_20": -0.09,
+     "t_2021_26": 0.63,
+     "first": "2016-01-20",
+     "last": "2026-11-10"
+    }
+   },
+   "options": {
+    "uranium miners": {
+     "day_move_pct": 4.5,
+     "names": [
+      "CCJ",
+      "UEC",
+      "DNN",
+      "UUUU",
+      "NXE"
+     ],
+     "expiry": "2026-12-11",
+     "premium_pts": 2.2,
+     "quotes": "2026-12-03"
+    },
+    "power producers": {
+     "day_move_pct": 3.1,
+     "names": [
+      "VST",
+      "CEG",
+      "TLN"
+     ],
+     "expiry": "2026-12-11",
+     "premium_pts": -0.2,
+     "quotes": "2026-12-03"
+    }
+   },
+   "verdict": {
+    "call": "nothing",
+    "why": "The test says so: strongest is power producers (mean 0.26% on 135 past releases, t 1.54; size t 0.07), all under the bar 3.09"
+   },
+   "expectation": {
+    "p_up": 0.51,
+    "p_big": 0.27,
+    "n": 135,
+    "basis": "135 past releases (2016-01-20 to 2026-11-10)"
+   },
+   "bar": 3.09,
+   "note": null
+  },
   "gdp-2026-12-23t08-30": {
    "id": "gdp-2026-12-23t08-30",
    "event": "GDP, third estimate for Q3 2026 (BEA)",
