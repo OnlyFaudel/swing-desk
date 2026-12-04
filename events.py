@@ -30,6 +30,10 @@ OUT = os.path.join(ROOT, "memory", "events.json")
 CARDS = os.path.join(ROOT, "memory", "event_cards.json")
 EXPECT = os.path.join(ROOT, "memory", "event_expectations.json")
 GDPNOW_CACHE = os.path.join(ROOT, "memory", "gdpnow_track.json")
+NOWCAST_LOG = os.path.join(ROOT, "memory", "cleveland_nowcast.json")  # each day's reading, kept: the surprise split needs them
+# The Cleveland Fed's inflation nowcast: CPI, core CPI, PCE and core PCE for the months not yet released, updated each
+# business day. The page shows only the open months, no history, so the desk keeps its own record from Dec 3 2026.
+NOWCAST_PAGE = "https://www.clevelandfed.org/indicators-and-data/inflation-nowcasting"
 
 BEA_ICS = "https://www.bea.gov/news/schedule/ics/online-calendar-subscription.ics"
 BEA_PAGE = "https://www.bea.gov/news/schedule"
@@ -401,6 +405,80 @@ def gdpnow_latest(fetch=_get):
     if not len(ce):
         return None
     return str(pd.Timestamp(ce.iloc[-1]["Date"]).date()), round(float(ce.iloc[-1]["GDP*"]), 2)
+
+
+def parse_inflation_nowcast(text, today):
+    """{"mom": {"2026-11": {"cpi", "core_cpi", "pce", "core_pce", "updated"}}, "yoy": {...}} from the Cleveland Fed's page.
+    Works on the page's HTML tables and on the same tables as text with | between cells. A blank cell (the page: "the
+    actual data ... have already been released") is None. Raises ValueError when no month row is found."""
+    import html as _html
+    t = re.sub(r"(?is)<(script|style)\b.*?</\1>", " ", text or "")
+    if re.search(r"(?i)</t[dh]\s*>", t):  # HTML: a row usually runs over several lines, so only tags end a line
+        t = re.sub(r"\s+", " ", t)
+    t = re.sub(r"(?i)</t[dh]\s*>", "|", t)
+    t = re.sub(r"(?i)</(tr|h[1-6]|p|caption|div|table)\s*>|<br\s*/?>", "\n", t)
+    t = _html.unescape(re.sub(r"<[^>]+>", " ", t)).replace("\u2212", "-").replace("\xa0", " ")
+    out, sec = {"mom": {}, "yoy": {}}, None
+    num = lambda c: float(c) if re.fullmatch(r"-?\d+(\.\d+)?", c) else None
+    for ln in t.split("\n"):
+        low = ln.lower()
+        if "percent change" in low:  # a table's title (on its own line, or run into the header row)
+            sec = "mom" if "month-over-month" in low else "yoy" if "year-over-year" in low else None
+            continue
+        cells = [c.strip() for c in ln.split("|")]
+        while cells and not cells[0]:
+            cells.pop(0)
+        m = re.fullmatch(r"([A-Za-z]+) (\d{4})", cells[0]) if cells else None
+        if not (sec and m and m.group(1).lower() in MONTHS and len(cells) >= 6):
+            continue
+        up = re.fullmatch(r"(\d{1,2})/(\d{1,2})", cells[5])
+        if not up or any(c and num(c) is None for c in cells[1:5]):
+            continue
+        d = dt.date(today.year, int(up.group(1)), int(up.group(2)))
+        if d > today + dt.timedelta(days=2):  # a December reading seen in January
+            d = d.replace(year=today.year - 1)
+        vals = [num(c) for c in cells[1:5]]
+        if any(v is not None and abs(v) > 25 for v in vals):
+            continue
+        out[sec][f"{m.group(2)}-{MONTHS[m.group(1).lower()]:02d}"] = dict(zip(("cpi", "core_cpi", "pce", "core_pce"), vals), updated=str(d))
+    if not out["mom"]:
+        raise ValueError("no month rows in the Cleveland Fed nowcast page")
+    return out
+
+
+def inflation_nowcast(today, fetch=_get, path=None):
+    """Today's reading of the nowcast (read once a day, every reading kept in memory/cleveland_nowcast.json)."""
+    path = path or NOWCAST_LOG
+    try:
+        log = json.load(open(path))
+    except Exception:
+        log = {"about": "The Cleveland Fed's inflation nowcast as read each evening (percent; null = already released). "
+                        "Kept because the page has no history: nowcast vs actual is the surprise split for CPI and PCE cards.",
+               "source": NOWCAST_PAGE, "days": {}}
+    if str(today) not in log["days"]:
+        log["days"][str(today)] = parse_inflation_nowcast(fetch(NOWCAST_PAGE), today)
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        json.dump(log, open(path + ".tmp", "w"), indent=1)
+        os.replace(path + ".tmp", path)
+    return log["days"][str(today)]
+
+
+def nowcast_expected(kind, when, nc):
+    """The 'Expected' line of a CPI or PCE card from the nowcast, or None when it has no open number for that release.
+    A release covers the month before its date."""
+    d = dt.date.fromisoformat(when[:10]).replace(day=1) - dt.timedelta(days=1)
+    key, name = f"{d.year}-{d.month:02d}", d.strftime("%B")
+    mom, yoy = ((nc or {}).get("mom") or {}).get(key) or {}, ((nc or {}).get("yoy") or {}).get(key) or {}
+    a, b = ("cpi", "core_cpi") if kind == "cpi" else ("pce", "core_pce")
+    if mom.get(a) is None:
+        return None
+    lab = kind.upper()
+    line = f"Cleveland Fed nowcast (free and official) for {name}: {lab} {mom[a]:+.2f}% on the month"
+    if yoy.get(a) is not None:
+        line += f" ({yoy[a]:.2f}% on the year)"
+    if mom.get(b) is not None:
+        line += f", core {mom[b]:+.2f}%"
+    return line + f", as of {mom['updated'][5:]}; no surprise split yet (the desk's record of nowcast vs actual starts Dec 3)"
 
 
 def _seed(path=None):
@@ -798,8 +876,9 @@ def _line(g, r):
             if r.get("n", 0) >= 3 else f"{SHORT.get(g, g)}: too few days")
 
 
-def make_cards(cal, hist, track, R, today, events_, held_groups=(), latest_gdp=None, gdp_now=None, seed=None):
-    """Cards for these events. latest_gdp: GDPNow (date, %); gdp_now: BEA's latest estimate (quarter, %, updated)."""
+def make_cards(cal, hist, track, R, today, events_, held_groups=(), latest_gdp=None, gdp_now=None, seed=None, nowcast=None):
+    """Cards for these events. latest_gdp: GDPNow (date, %); gdp_now: BEA's latest estimate (quarter, %, updated);
+    nowcast: the Cleveland Fed's inflation nowcast as read today (inflation_nowcast)."""
     n = trials([e["kind"] for e in (cal.get("events") or []) + (cal.get("past") or [])])
     bar = bar_for(n)
     out = []
@@ -820,8 +899,9 @@ def make_cards(cal, hist, track, R, today, events_, held_groups=(), latest_gdp=N
                     extra["note"] = ("For scale, first estimates of a new quarter: "
                                      + "; ".join(_line(g, r) for g, r in ctx.items()) + ".")
         elif e["kind"] in ("cpi", "pce"):
-            extra["expected"] = ("the Cleveland Fed's inflation nowcast is the free official estimate; it isn't wired in yet (queued with the "
-                                 "Improver), so the card shows past days without the surprise split")
+            extra["expected"] = nowcast_expected(e["kind"], e["when"], nowcast) or (
+                "the Cleveland Fed's inflation nowcast is the free official estimate, and it has no open number for this "
+                "release tonight (not read, or already released), so the card shows past days without the surprise split")
         elif e["kind"] in ("jobs", "claims", "jolts", "auction_long", "auction_bill"):
             extra["expected"] = "no free official estimate exists for this number, so the card shows the size and direction of past days only"
         out.append(card(e, rx, bar, extra, held_groups, implied(dt.date.fromisoformat(e["when"][:10]), today)))
@@ -852,7 +932,12 @@ def _load_ctx(today, fetch=_get, load_returns=None):
     if load_returns is None:
         import officialdaily as od
         load_returns = lambda: od.load(sorted({t for g in GROUPS.values() for t in g}), "2016-01-01", str(today), "ret")
-    return {"track": track, "latest": latest, "gdp_now": gnow, "hist": hist, "R": load_returns(), "gdpnow_error": err}
+    try:
+        nc, nc_err = inflation_nowcast(today, fetch), None
+    except Exception as e:
+        nc, nc_err = None, f"{type(e).__name__}: {str(e)[:100]}"
+    return {"track": track, "latest": latest, "gdp_now": gnow, "hist": hist, "R": load_returns(), "gdpnow_error": err,
+            "nowcast": nc, "nowcast_error": nc_err}
 
 
 def _save_cards(cards_):
@@ -912,7 +997,8 @@ def card_for(kind, today, post=None, fetch=_get, held_groups=(), load_returns=No
         return None, f"no {kind} event on the official calendar in the next 60 days"
     e = nxt[0]
     ctx = ctx or _load_ctx(today, fetch, load_returns)
-    cards_, n, bar = make_cards(cal, ctx["hist"], ctx["track"], ctx["R"], today, [e], held_groups, ctx["latest"], ctx["gdp_now"])
+    cards_, n, bar = make_cards(cal, ctx["hist"], ctx["track"], ctx["R"], today, [e], held_groups, ctx["latest"], ctx["gdp_now"],
+                                nowcast=ctx.get("nowcast"))
     c = cards_[0]
     _save_cards([c])
     _queue_from(c, today)
@@ -971,6 +1057,8 @@ def evening(st, now, post, fetch=_get, is_holiday=None, held_groups=(), load_ret
     ctx = _load_ctx(today, fetch, load_returns)
     if ctx["gdpnow_error"]:
         cal["health"]["GDPNow (Atlanta Fed)"] = {"ok": False, "n": 0, "error": ctx["gdpnow_error"]}
+    cal["health"]["Cleveland Fed inflation nowcast"] = ({"ok": False, "n": 0, "error": ctx["nowcast_error"]} if ctx.get("nowcast_error")
+                                                        else {"ok": True, "n": len((ctx.get("nowcast") or {}).get("mom") or {})})
     grade(ctx["R"], today)
     posted = set(st.setdefault("event_cards_posted", []))
     due = [e for e in cal["events"] if str(today) < e["when"][:10] <= str(today + dt.timedelta(days=3)) and e["id"] not in posted]
@@ -984,7 +1072,7 @@ def evening(st, now, post, fetch=_get, is_holiday=None, held_groups=(), load_ret
                  "so there's nothing to card; checked again every evening.", None)
         st["event_requests_done"] = (st.get("event_requests_done") or []) + [rq["id"]]
     cards_, n, bar = make_cards(cal, ctx["hist"], ctx["track"], ctx["R"], today, due + [e for e, _ in asked], held_groups,
-                                ctx["latest"], ctx["gdp_now"])
+                                ctx["latest"], ctx["gdp_now"], nowcast=ctx.get("nowcast"))
     allc = _save_cards(cards_)
     nxt_day = next_session(today, is_holiday)
     register([c for c in allc.values() if c["when"][:10] == str(nxt_day)])

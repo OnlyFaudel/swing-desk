@@ -21,7 +21,7 @@ def check(cond, what):
 
 
 d0 = tempfile.mkdtemp()
-for k in ("OUT", "CARDS", "EXPECT", "GDPNOW_CACHE", "HISTORY", "VM_REQUESTS", "IMPROVER_REQ", "REQUESTS", "SEED"):
+for k in ("OUT", "CARDS", "EXPECT", "GDPNOW_CACHE", "HISTORY", "VM_REQUESTS", "IMPROVER_REQ", "REQUESTS", "SEED", "NOWCAST_LOG"):
     setattr(E, k, os.path.join(d0, k.lower() + ".json"))
 
 # ---------------------------------------------------------------- the sources, from copies of their real pages
@@ -197,6 +197,92 @@ check(tl and all(l.startswith(("08:30", "10:30", "11:30")) for l in tl), f"the 8
 import preopen
 txt = preopen.build({}, today, [], {"setups": {}}, "calm", [], tl)
 check("Events (official times" in txt and "08:30 Weekly jobless claims" in txt, "the pre-open post lists tomorrow's events with the odds")
+
+# ---------------------------------------------------------------- the Cleveland Fed's inflation nowcast (Dec 3)
+# The three tables as the page showed them on Dec 3 2026 (read through the web reader: the same rows, with | between
+# cells). The cloud run can't download the raw page, so the HTML form below carries the same rows in plain table markup;
+# the parser treats both alike. The first evening run on the VM is the check against the raw page (source health).
+NC_ROWS = {"Inflation, month-over-month percent change": [("December 2026", "0.42", "0.24", "0.37", "0.28", "12/03"),
+                                                          ("November 2026", "-0.06", "0.21", "0.10", "0.27", "12/03")],
+           "Inflation, year-over-year percent change": [("December 2026", "3.87", "2.91", "3.80", "3.34", "12/03"),
+                                                        ("November 2026", "3.73", "2.87", "3.75", "3.38", "12/03")],
+           "Quarterly annualized percent change": [("2026:Q4", "4.12", "3.40", "3.89", "3.54", "12/03")]}
+NC_NOTE = ("Note: If the cell is blank, it implies that the actual data corresponding to the month for that inflation measure "
+           "have already been released.")
+NC_HEAD = ("Month", "CPI", "Core CPI", "PCE", "Core PCE", "Updated")
+
+
+def nc_text(rows=NC_ROWS):
+    out = ["# Inflation Nowcasting", ""]
+    for title, rr in rows.items():
+        out += [f"## {title}", "", "| " + " | ".join(NC_HEAD) + " |", "| --- " * 6 + "|"] + ["| " + " | ".join(r) + " |" for r in rr]
+        out += [f"| {NC_NOTE} |", ""]
+    return "\n".join(out)
+
+
+def nc_html(rows=NC_ROWS):
+    # rows over several lines, cells with inner tags, one title as a heading and the others as captions
+    out = ["<html><head><script>var x = '<td>January 2020</td>';</script></head><body><h1>Inflation Nowcasting</h1>"]
+    for title, rr in rows.items():
+        if "Quarterly" in title:
+            out.append(f"<h2>{title}</h2>\n<table class=\"table\">")
+        else:
+            out.append(f"<table class=\"table\">\n  <caption><strong>{title}</strong>\n  </caption>")
+        out.append("<thead>\n<tr>\n" + "".join(f"  <th scope=\"col\">{h}</th>\n" for h in NC_HEAD) + "</tr>\n</thead><tbody>")
+        for r in rr:
+            out.append("<tr>\n" + "".join(f"    <td>\n      {c}\n    </td>\n" if k % 2 else f"    <td><span>{c}</span></td>\n"
+                                          for k, c in enumerate(r)) + "</tr>")
+        out.append(f"<tr><td colspan=\"6\">{NC_NOTE}</td></tr></tbody></table>")
+    return "\n".join(out) + "</body></html>"
+
+
+D3 = dt.date(2026, 12, 3)
+want_nov = {"cpi": -0.06, "core_cpi": 0.21, "pce": 0.10, "core_pce": 0.27, "updated": "2026-12-03"}
+for name, page in (("text", nc_text()), ("HTML", nc_html())):
+    nc = E.parse_inflation_nowcast(page, D3)
+    check(nc["mom"] == {"2026-12": {"cpi": 0.42, "core_cpi": 0.24, "pce": 0.37, "core_pce": 0.28, "updated": "2026-12-03"}, "2026-11": want_nov}
+          and nc["yoy"]["2026-11"]["cpi"] == 3.73 and set(nc["yoy"]) == {"2026-11", "2026-12"},
+          f"Cleveland Fed nowcast ({name}): both months, month-over-month and year-over-year apart, the quarterly table left out")
+line = E.nowcast_expected("cpi", "2026-12-10T08:30", nc)
+check(line and line.startswith("Cleveland Fed nowcast (free and official) for November: CPI -0.06% on the month (3.73% on the year), core +0.21%, as of 12-03")
+      and len(line) <= 230, f"the Dec 10 CPI card's expected line ({line})")
+lp = E.nowcast_expected("pce", "2026-12-23T08:30", nc)
+check(lp and "for November: PCE +0.10% on the month (3.75% on the year), core +0.27%" in lp, "the Dec 23 PCE card uses PCE's own columns")
+after = {k: [(r[0], "", "", r[3], r[4], "12/10") if r[0] == "November 2026" else r for r in v] for k, v in NC_ROWS.items()}
+for name, page in (("text", nc_text(after)), ("HTML", nc_html(after))):
+    nca = E.parse_inflation_nowcast(page, dt.date(2026, 12, 10))
+    check(nca["mom"]["2026-11"]["cpi"] is None and nca["mom"]["2026-11"]["pce"] == 0.10 and nca["mom"]["2026-12"]["cpi"] == 0.42,
+          f"a blank cell (already released) stays blank and the columns don't shift ({name})")
+check(E.nowcast_expected("cpi", "2026-12-10T08:30", nca) is None and E.nowcast_expected("cpi", "2027-01-13T08:30", nca).startswith(
+    "Cleveland Fed nowcast (free and official) for December: CPI +0.42%"), "released: no expected line; the next release reads the next month")
+check(E.parse_inflation_nowcast(nc_text(), dt.date(2027, 1, 2))["mom"]["2026-12"]["updated"] == "2026-12-03", "a December reading seen in January keeps its year")
+try:
+    E.parse_inflation_nowcast("<html><body><h2>Inflation, month-over-month percent change</h2><div id='chart'></div></body></html>", D3)
+    check(False, "a page without the rows raises")
+except ValueError:
+    check(True, "a page without the rows raises (so the source shows as down instead of a silent blank)")
+if os.path.exists(E.NOWCAST_LOG):
+    os.remove(E.NOWCAST_LOG)
+PAGES[E.NOWCAST_PAGE] = nc_html()
+got = E.inflation_nowcast(D3, fetch)
+PAGES[E.NOWCAST_PAGE] = "changed later the same day"
+check(got["mom"]["2026-11"] == want_nov and E.inflation_nowcast(D3, fetch) == got and list(json.load(open(E.NOWCAST_LOG))["days"]) == ["2026-12-03"],
+      "read once a day, every day's reading kept (the page has no history, so this file becomes the surprise record)")
+PAGES[E.NOWCAST_PAGE] = nc_html()
+cpi_e = {"id": "cpi-2026-12-10t08-30-cpi", "kind": "cpi", "title": "CPI inflation (BLS)", "when": "2026-12-10T08:30", "source": "FRED release calendar (BLS dates)"}
+cc, _, _ = E.make_cards({"events": [cpi_e], "past": []}, [], [], R, dt.date(2026, 12, 7), [cpi_e], nowcast=got)
+check("CPI -0.06% on the month" in (cc[0].get("expected") or "") and "CPI -0.06% on the month" in E.card_text(cc[0]),
+      "the CPI card shows the nowcast as its expected value")
+cc0, _, _ = E.make_cards({"events": [cpi_e], "past": []}, [], [], R, dt.date(2026, 12, 7), [cpi_e], nowcast=None)
+check("no open number for this release" in cc0[0]["expected"] and "isn't wired in" not in cc0[0]["expected"], "page not read: the card says so")
+st9 = {"flags": {}}
+E.evening(st9, dt.datetime(2026, 12, 3, 20, 16), lambda t_, c: None, fetch, market.is_holiday, load_returns=lambda: R)
+check(st9["events_view"]["sources_down"].get("Cleveland Fed inflation nowcast") is None and "Cleveland Fed inflation nowcast" not in
+      {k for k, v in st9["events_view"]["sources_down"].items()}, "the evening run reads it and reports it healthy")
+del PAGES[E.NOWCAST_PAGE]; os.remove(E.NOWCAST_LOG)
+st8 = {"flags": {}}
+E.evening(st8, dt.datetime(2026, 12, 4, 20, 16), lambda t_, c: None, fetch, market.is_holiday, load_returns=lambda: R)
+check("Cleveland Fed inflation nowcast" in st8["events_view"]["sources_down"], "page down: the source shows as down, the run still finishes")
 
 print("t50 OK" if ok else "t50 FAILED")
 sys.exit(0 if ok else 1)
