@@ -19,11 +19,11 @@
   },
   "dilution": {
    "status": "active",
-   "runs": 1,
+   "runs": 2,
    "useful": 1,
    "focus": "share offerings, at-the-market programs, S-3 shelves, convertibles and lockup expiries for OKLO, NNE, SMR, LTBR, ASPI, UUUU, UEC, DNN, NXE (SEC EDGAR full-text search)",
-   "last_run": "2026-12-03",
-   "note": "Run 1 (Dec 3): no price test (price files not linked: no add-repo tool in this cloud run). Rebuilt the live-overhang fact from Q3 10-Qs and releases: SMR's untouched $750M ATM (Aug 11) = ~45% of shares at $3.88, OKLO ~$0.9B left (~20%), LTBR $91M left, UUUU/DNN converts ($20.34 / $2.92), NXE funded only to Q3 2027 (prepayment talks), LEU $2.24B cash. Useful (actionable sizing fact with dates). Next: once prices are linked, run round78's EDGAR 424B5 event test to house standard (2016-20 vs 2021-26), measure SMR/OKLO returns on days after ATM-usage disclosures; check 10-Ks late Feb 2027 for Q4 ATM use and any NXE prepayment/raise."
+   "last_run": "2026-12-04",
+   "note": "Run 1 (Dec 3): no price test (price files not linked: no add-repo tool in this cloud run). Rebuilt the live-overhang fact from Q3 10-Qs and releases: SMR's untouched $750M ATM (Aug 11) = ~45% of shares at $3.88, OKLO ~$0.9B left (~20%), LTBR $91M left, UUUU/DNN converts ($20.34 / $2.92), NXE funded only to Q3 2027 (prepayment talks), LEU $2.24B cash. Useful (actionable sizing fact with dates). Next: once prices are linked, run round78's EDGAR 424B5 event test to house standard (2016-20 vs 2021-26), measure SMR/OKLO returns on days after ATM-usage disclosures; check 10-Ks late Feb 2027 for Q4 ATM use and any NXE prepayment/raise. Run 2 (Dec 4): two searches, no new raise in our names since Dec 3. Ran the price test the last run left open, on official prices: 19 dated raises 2016-26 (round143_offering_events.py, 12 variants): deal day -4.7% vs SPY, no dip bounce, lag afterwards -0.4% (20 sessions) / -1.9% (40) vs URA, eras flip vs SPY (rejected fact). Not useful. Next: only when the VM has run round78 'download' (full EDGAR 424B5 list, ~100+ events) or a new raise lands; 10-Ks late Feb 2027 for Q4 program use and any NXE raise."
   },
   "power_fuel_markets": {
    "status": "active",
@@ -71,7 +71,7 @@
    "useful": 0,
    "focus": "look at the bot's own data (state.json, data/social, data/intraday, data/pattern_lab/ledger.json, the feed) for anything unusual, and turn it into 1-3 patterns queued for the Pattern Lab",
    "last_run": "2026-12-03",
-   "note": "Run 1 (Dec 3): 8 unusual-day types on lab features rebuilt from official daily prices (round138_anomaly_scan.py, 46 variants): no rule (rejected fact); gap-up 4%+ then faded 4%+ is bought back over 5 sessions in the nuclear names 2021-26 (+3.1%, t 2.1, n 5 before 2021), queued exp-20261203-1; volume dry-up after a crash is COVID-driven. Found a data trap: macro series add 78 holiday rows to officialdaily.load that blank rolling features (ops fact updated). Not useful yet (lab verdict pending). Next: read exp-20261203-1's lab verdict (useful if promising); then mine the bot's own minute summaries (data/intraday press_*/pre-market volume) or the team's calls list for a repeatable anomaly."
+   "note": "Run 1 (Dec 3): 8 unusual-day types on lab features rebuilt from official daily prices (round138_anomaly_scan.py, 46 variants): no rule (rejected fact); gap-up 4%+ then faded 4%+ is bought back over 5 sessions in the nuclear names 2021-26 (+3.1%, t 2.1, n 5 before 2021), queued exp-20261203-1; volume dry-up after a crash is COVID-driven. Found a data trap: macro series add 78 holiday rows to officialdaily.load that blank rolling features (ops fact updated). Not useful yet (lab verdict pending). Next: read exp-20261203-1's lab verdict (useful if promising); then mine the bot's own minute summaries (data/intraday press_*/pre-market volume) or the team's calls list for a repeatable anomaly. Dec 4 follow-up (read during another beat's run, not counted as a run): the Pattern Lab rated exp-20261203-1 promising (79 days, +3.0% over 5 sessions, t 2.5 vs hurdle 2.19), but the independent check (round 140) did not confirm it (rejected fact), so it is not counted as useful."
   },
   "new_listings": {
    "status": "trial",
