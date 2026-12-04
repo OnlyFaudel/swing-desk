@@ -11,7 +11,9 @@ JOBS = [
     ("Pre-market check-in", "premarket:{d}", dt.time(7, 30), range(5), dt.time(9, 20)),
     ("Weather check", "weather:{d}", dt.time(8, 0), range(7), dt.time(20, 0)),
     ("Morning meeting (9:00)", "@morning_prep", dt.time(9, 20), range(5), dt.time(9, 28)),
-    ("Plant report", "plantrep:{d}", dt.time(9, 30), range(5), dt.time(15, 0)),
+    # 9:45, not 9:30: the reactor watch first tries at 8:30 and a failed try waits an hour, so its one retry lands at 9:30
+    # and the report a minute later (Dec 3: alerted at 9:30:00, posted 9:31). A second failed try still alerts.
+    ("Plant report", "plantrep:{d}", dt.time(9, 45), range(5), dt.time(15, 0)),
     ("Orders at the open", "@morning_done", dt.time(9, 50), range(5), dt.time(11, 0)),
     ("Park idle cash in SPY", "park:{d}", dt.time(15, 59), range(5), None),
     ("Close routine", "@close_done", dt.time(15, 59), range(5), None),
