@@ -3550,6 +3550,63 @@
     "scout"
    ],
    "expires": "2027-02-28"
+  },
+  {
+   "topic": "Credit, rates, dollar and utilities backdrop, and Fed rate-hike days, as a sizing or timing rule for our basket and for sharp-drop rebounds (Explorer round 144, 2026-12-04)",
+   "answer": "QUESTION: does the macro backdrop change what our 10 names do next, or how well sharp drops rebound? Official daily prices 2016-26, halves 2016-20 / 2021-26, 32 variants. DGS10/DGS3MO are not in the price files, so regimes come from fund prices, fixed thresholds: yields jumping (IEF down 2%+ in 20 sessions) or dropping; credit stress (HYG lagging IEF by 2%+) or easing; dollar up or down 2%+ (UUP); utilities beating or lagging the S&P by 4%+ (XLU); junk bonds under their 200-day average. Entry one full session after the signal; one number per month for t-stats. BASKET, next 20 sessions minus SPY (all days: +1.9% in 2016-20, +2.2% in 2021-26): yields jumping +9.7% (42 days in 9 months, t 0.7) then +0.5% (t -0.4); credit stress +7.9% (t 1.5) then +1.4% (t -0.9); dollar up +7.4% (t 1.6) then -0.3% (t -2.3); utilities leading +3.8% then +1.0%; junk under its 200-day +7.0% then +2.2%. Every cell flips or shrinks to nothing between the halves. SHARP DROPS (a name down 15%+ in 5 sessions, first in 10; next 10 sessions minus SPY after 0.2% costs; all: 57 events +4.3% in 2016-20, 136 events -0.1% in 2021-26, 51% up in both): the only cell with the same sign in both halves is credit stress, -4.0% (17 events in 9 months, t -2.9 vs all drops, mostly March 2020) and -2.6% (18 events in 5 months, t -0.2); junk under its 200-day -3.1% (n 12) and -0.9% (n 44). Best of 32, not significant in the recent half: a caution for judgment, not a rule. FED HIKE DAYS (20: 8 in 2016-18, 11 in 2022-23, Sep 16 2026; dates typed from the Fed's statement days, to be checked against research/macro_release_dates.json once the VM builds it), basket minus SPY: 5 sessions before +0.3% (2016-18) and -3.0% (2022-26, t -2.0, 4 of 12 up; uranium names -4.1%), all 20: -1.7% (t -1.7); decision day +0.3% (t 0.9, 60% up); next 5 sessions -0.4% (t -0.4); next 20 sessions +3.8% (t 1.5, 60% up; +5.7% / +2.5% by half, against a +2.1% all-days average, so about nothing extra). Power names (CEG VST TLN BWXT) alone: +2.1% after 20 sessions (t 1.8). Sep 16 2026 itself: basket -12.4% vs SPY in the 5 sessions before, -0.2% on the day, -11.4% over the next 20 (uranium -21.4%, power +5.5%). NOW (Dec 3 close): IEF -1.1% in 20 sessions, HYG vs IEF +0.0% (no credit stress), dollar +3.9% (dollar-up state on), XLU ahead of SPY by 6.0% (utilities-lead on), HYG 0.9% under its 200-day (from higher yields, not wider spreads). None of the three states that are on has an era-stable link to our basket. Simulator not run (no rule to add). 32 variants logged in trials_inbox.json (family macro_regime). Sources: research/round144_credit_macro_regime.py and .json (official daily prices to Dec 3 2026). Fed backdrop: MarketWatch via Morningstar, Nov 30 2026 (https://www.morningstar.com/news/marketwatch/2026113055/bond-traders-are-betting-on-more-fed-rate-hikes-beyond-december); InvestmentNews, Nov 6 2026 (https://www.investmentnews.com/fixed-income/october-jobs-report-beats-forecasts-lifting-december-fed-hike-odds/268915); Hedgeweek, Nov 30 2026 (https://hedgeweek.com/news/bond-traders-eye-us-jobs-data-for-clues-on-further-fed-rate-hikes).",
+   "verdict": "Rejected: yields, junk-bond stress, the dollar, utilities leadership and Fed hike days do not predict our basket or its rebounds in both halves of 2016-26 (32 variants); don't resize or skip trades for the Dec 9 Fed decision, and treat 'sharp drops rebound worse while junk bonds are sliding' as a soft caution only.",
+   "status": "rejected",
+   "tickers": [
+    "CCJ",
+    "NXE",
+    "UEC",
+    "DNN",
+    "UUUU",
+    "LEU",
+    "BWXT",
+    "CEG",
+    "VST",
+    "TLN"
+   ],
+   "roles": [
+    "macro",
+    "strategist",
+    "risk",
+    "pm",
+    "researcher"
+   ],
+   "source": "research/round144_credit_macro_regime.py"
+  },
+  {
+   "topic": "Fed backdrop into the Dec 9 2026 decision: a rate-HIKE cycle (hike fully priced), 10-year near 4.9%, and what our names did around past hikes (Explorer, 2026-12-04)",
+   "answer": "WHERE THINGS STAND (press, not re-checked on the Fed's own site this run): the Fed raised rates at its September 2026 meeting and held on Oct 28 at 3.75-4.00% (InvestmentNews, Nov 6: October payrolls +165,000, unemployment 4.1%, CME FedWatch 76.8% for a December hike, 2-year 4.52%, 10-year about 4.87%). By Nov 30 a 25bp hike on Wed Dec 9 was fully priced (Hedgeweek: inflation above forecasts three months running, 10-year 4.94%), and futures modestly favored three hikes through March 2027, to 4.50-4.75% (MarketWatch via Morningstar, Nov 30: inflation 'climbing nearly 4% a year', 2-year 4.74-4.77%, 10-year 4.9%, a tech/AI stock selloff the same day). The November jobs report came out today, Dec 4 8:30 ET; its numbers were not found by search this run. Dates already on file: Fed statement Wed Dec 9 2:00 pm ET, November CPI Thu Dec 10 8:30 am, Russell close Fri Dec 11. WHAT OUR NAMES DID AROUND 20 PAST HIKES (round 144, official prices 2016-26): basket minus S&P +0.3% on the decision day (60% up), -0.4% over the next 5 sessions, +3.8% over the next 20 (about the basket's normal +2.1%); the 5 sessions before a hike were weak in 2022-26 (-3.0%, 4 of 12 up) but not in 2016-18 (+0.3%). No tradeable pattern. Our own price files on Dec 3: dollar +3.9% in 20 sessions, utilities ahead of the S&P by 6.0%, 7-10 year Treasuries -1.1%, junk bonds flat against Treasuries (no credit stress). WHY IT MATTERS FOR US: the unprofitable long-duration names (OKLO, SMR, NNE, LTBR, ASPI) and the names that still need capital (SMR's share-sale program, NXE funded to Q3 2027) are the ones most exposed to higher yields in judgment; the test above found no rule in it. A surprise (no hike, or a larger one) is the scenario with gap risk on Dec 9 after 2:00 pm. Sources: research/round144_credit_macro_regime.py and .json (official daily prices to Dec 3 2026). Fed backdrop: MarketWatch via Morningstar, Nov 30 2026 (https://www.morningstar.com/news/marketwatch/2026113055/bond-traders-are-betting-on-more-fed-rate-hikes-beyond-december); InvestmentNews, Nov 6 2026 (https://www.investmentnews.com/fixed-income/october-jobs-report-beats-forecasts-lifting-december-fed-hike-odds/268915); Hedgeweek, Nov 30 2026 (https://hedgeweek.com/news/bond-traders-eye-us-jobs-data-for-clues-on-further-fed-rate-hikes).",
+   "verdict": "The Fed is hiking (3.75-4.00%, a 25bp hike fully priced for Wed Dec 9 2:00 pm ET, 10-year near 4.9%); past hike days gave our basket no edge either way, so it is a gap-risk date for judgment, not a reason to trade.",
+   "status": "event",
+   "tickers": [
+    "CCJ",
+    "NXE",
+    "UEC",
+    "DNN",
+    "UUUU",
+    "LEU",
+    "BWXT",
+    "CEG",
+    "VST",
+    "TLN",
+    "OKLO",
+    "SMR",
+    "NNE",
+    "LTBR",
+    "ASPI"
+   ],
+   "roles": [
+    "macro",
+    "strategist",
+    "risk",
+    "pm",
+    "questioner"
+   ],
+   "expires": "2026-12-18"
   }
  ],
  "format": "Each fact: topic, answer (full evidence), verdict (one line), status (live | practice | rejected | context | event | ops), tickers, roles, optional expires (YYYY-MM-DD). factbook.py sends each agent the full answer only for the few facts relevant to what it is looking at, one line for the rest, and the rejected ideas as a do-not-propose list."
