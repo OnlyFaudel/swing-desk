@@ -538,7 +538,7 @@ def gate_bars(st, cfg, now, mv, kv):
                 n += 1
             return n
         since = (mv or {}).get("since")
-        days = (now - dt.datetime.strptime(since, "%Y-%m-%d %H:%M")).total_seconds() / 86400 if since else 0
+        days = (now.replace(tzinfo=None) - dt.datetime.strptime(since, "%Y-%m-%d %H:%M")).total_seconds() / 86400 if since else 0  # (the bot's clock carries a time zone)
         p2 = g.get("phase2") or {}
         out["phase2"] = [{"label": "Days of memory readings", "have": round(days, 1), "need": p2.get("min_days_measured", 3)},
                          {"label": "Clean evening runs in a row", "have": streak("shadow"), "need": p2.get("shadow_evenings", 2)}]
