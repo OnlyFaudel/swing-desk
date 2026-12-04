@@ -319,3 +319,17 @@ Dec 7 JBIC/NEXI + LEU investor day, Dec 11 CR, Dec 15 PJM auction, Dec 21 EL27-1
 - Next run: thread 2 (regulators and dockets). First check: Dec 3 PUC results (59399 and Project 58000), BAAJA signing, Dec 7
   Hazle Twp + JBIC/NEXI + LEU investor day, Dec 8 FERC on the advocates' complaint, Dec 10 ERCOT audit reports and OPSB hearing,
   Dec 11 CR, Dec 15 PJM auction.
+
+## 2026-12-04 16:52 ET, thread 2 (regulators and dockets): nothing new
+- Quick check (7 searches, 5 pages): no new decision, docket or filing since the Dec 2 thread-2 entry. FERC had not ruled on the
+  consumer advocates' complaint to postpone PJM's Dec 9-15 capacity auction (EL27-21) as of Fri Dec 4 2:47 pm ET (WTAP); the only
+  new paper is the advocates' Dec 3 reply to PJM's Nov 30 answer, so a stop now needs a notational order on Dec 7 or 8. NRC's 2026
+  release list shows nothing after GLE's Nov 30 license (26-085, already on file). Dec 3 Texas PUC results (59399, Project 58000)
+  still not published anywhere I could read (RTO Insider's tag page served a February copy). NRDC's "FERC rejects PJM's plan"
+  release is the Oct 13 IRAS rejection, already on file. Price files linked; no test, 0 variants.
+- Written: status line on desk fact 169 (PJM auction delay) and on the Dec 8 map decision. Nothing else changed.
+- Access notes: nrc.gov news list and wtap.com read fine; energynews.pro returned a bot check.
+- DATA REQUESTS FOR THE VM (unchanged, still open): FERC eLibrary EL27-21 for any order Dec 7-8; PUCT Interchange 59399 and 58000
+  for filings dated Dec 3-4.
+- Next run: thread 3 (political money and lobbying). First check: FERC on EL27-21 (by Dec 8), Dec 3 Texas PUC results, Dec 7
+  Hazle Twp + JBIC/NEXI + LEU investor day, Dec 10 ERCOT audit reports and OPSB hearing, Dec 11 CR, Dec 15 PJM auction close.
