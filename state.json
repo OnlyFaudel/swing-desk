@@ -1544,7 +1544,11 @@
   "notecheck:2026-12-04": true,
   "radar:2026-12-04": true,
   "nightwatch161:2026-12-04": true,
-  "recent:2026-12-04": true
+  "recent:2026-12-04": true,
+  "mistakes:2026-12-04": true,
+  "putbook_check:2026-12-04": true,
+  "jackpot_eve:2026-12-04": true,
+  "ahdip162:2026-12-04": true
  },
  "benchmark": {
   "shares": {
@@ -20358,7 +20362,7 @@
      "crowd": 0.06464,
      "level": 1.20037,
      "scout": 0.75609,
-     "review": 0.47686,
+     "review": 0.58137,
      "auditor": 0.08872,
      "strategist": 0.3504,
      "pm": 1.45336,
@@ -20370,7 +20374,7 @@
      "questioner": 0.42883,
      "radar": 0.20843,
      "hunter": 0.08659,
-     "misses": 0.00256,
+     "misses": 0.00323,
      "island_news": 0.02513,
      "island_bottom_fisher": 0.02438,
      "island_macro": 0.02426,
@@ -22175,17 +22179,17 @@
  },
  "spend": {
   "day": "2026-12-04",
-  "day_usd": 0.7175,
+  "day_usd": 0.82268,
   "month": "2026-12",
-  "month_usd": 3.63642,
-  "total_usd": 7.92661,
+  "month_usd": 3.7416,
+  "total_usd": 8.03179,
   "by_role": {
    "macro": 0.52246,
    "whale": 0.08883,
    "crowd": 0.06464,
    "level": 1.20037,
    "scout": 0.75609,
-   "review": 0.47686,
+   "review": 0.58137,
    "auditor": 0.08872,
    "strategist": 0.3504,
    "pm": 1.45336,
@@ -22197,7 +22201,7 @@
    "questioner": 0.42883,
    "radar": 0.20843,
    "hunter": 0.08659,
-   "misses": 0.00256,
+   "misses": 0.00323,
    "island_news": 0.02513,
    "island_bottom_fisher": 0.02438,
    "island_macro": 0.02426,
@@ -22329,8 +22333,8 @@
      0
     ],
     "review": [
-     0.19321,
-     15,
+     0.29772,
+     16,
      0
     ],
     "risk": [
@@ -22349,8 +22353,8 @@
      0
     ],
     "misses": [
-     0.00256,
-     4,
+     0.00323,
+     5,
      0
     ],
     "hunter": [
@@ -22526,8 +22530,8 @@
      2
     ],
     "misses:note": [
-     0.00061,
-     1
+     0.00128,
+     2
     ],
     "hunter:pattern_lab_daily": [
      0.02291,
@@ -22567,6 +22571,10 @@
     ],
     "engineer:_convene_news": [
      0.00232,
+     1
+    ],
+    "review:mistakes_review": [
+     0.10451,
      1
     ]
    }
@@ -23874,7 +23882,7 @@
   "c20cd4c7-9056-4cda-ae92-7bd75bc3966f"
  ],
  "broker": "alpaca-paper",
- "last_cycle": "2026-12-04 16:27 ET",
+ "last_cycle": "2026-12-04 16:30 ET",
  "ops": {
   "rejects": [
    1795639259.8065941,
@@ -79660,8 +79668,8 @@
  "seen_news": [
   "05752eb0e8aadb3e",
   "c4272e18d88ca491",
-  "be6baa9f5ada18b6",
   "7b1c646907330fcb",
+  "be6baa9f5ada18b6",
   "0ec3c23071785cfd",
   "1aa12ca77288cd1a",
   "b70448c3aadc640e",
@@ -81887,44 +81895,6 @@
   "reason": "failing: dsr, both_halves_positive, enough_days"
  },
  "chats": [
-  {
-   "id": "20261124153913286455",
-   "title": "Panic trades check-in Nov 24",
-   "tickers": [
-    "LEU",
-    "UUUU",
-    "VST"
-   ],
-   "kind": "huddle",
-   "start": "2026-11-24 15:39",
-   "msgs": [
-    {
-     "t": "15:39",
-     "who": "exec",
-     "to": "team",
-     "text": "Where the panic-day trades stand: UUUU +2.7% (bought $4.94, now $5.08, sells 2026-12-01); LEU +2.6% (bought $81.35, now $83.44, sells 2026-12-01); VST +4.0% (bought $115.39, now $119.96, sells 2026-12-01). Rule: sell at +10% near a close, otherwise on the sell date.",
-     "outcome": false
-    },
-    {
-     "t": "15:39",
-     "who": "macro",
-     "to": "exec",
-     "text": "I'm the Macro Analyst, checking whether the panic-day rebounds are holding or turning into a real crash. The market is down 0.9% today with the VIX fear gauge up 3.9% to 27.65, which is elevated but not a crash signal by itself, and the S&P is still only 8% off its high. Our three panic trades are all green (UUUU +2.7%, LEU +2.6%, VST +4.0%), so the rebound is on track for now, though the sector is still weak with uranium ETFs down 15-20% over the month. I agree with the Execution Trader's status summary; the sell-by date of 2026-12-01 still stands.",
-     "outcome": false,
-     "notes": "why: The panic trades are all up modestly, but the VIX jump and sector-wide weakness mean this is a fragile calm rather than a clear recovery. The uranium spot price being roughly flat year over year means the sector drop is mostly sentiment, not a fundamental collapse.\ndate: 2026-11-27\nticker: CCJ\nwhat: Black Friday half-day session; historically weak Black Friday to Monday period for the power trio and our basket\ndate: 2026-11-30\nticker: VST\nwhat: Panic-trade sell-by window approaching; check VIX and whether the basket is still above its 10-day average\nfiles read: SECTOR Uranium market, SECTOR Government and laws"
-    },
-    {
-     "t": "15:39",
-     "who": "risk",
-     "to": "team",
-     "text": "I'm checking whether any of the three panic-day positions has new risk that the owner should hear about. UUUU, LEU and VST are all green, and the headlines are mostly routine: a price-target cut on LEU, an NRC support contract, and a VST story that looks like old news. The one thing worth flagging is VST's insider selling, which is large and mostly planned sales, so it is not a strong warning on its own. I agree with the Macro Analyst that the rebound is holding for now.",
-     "outcome": false,
-     "notes": "date: 2026-12-01\nticker: VST\nwhat: Scheduled sell date for the VST panic-day trade (rule sells on date or at +10%)\ndate: 2026-12-01\nticker: LEU\nwhat: Scheduled sell date for the LEU panic-day trade (rule sells on date or at +10%)\ndate: 2026-12-01\nticker: UUUU\nwhat: Scheduled sell date for the UUUU panic-day trade (rule sells on date or at +10%)\ndate: 2026-12-07\nticker: LEU\nwhat: Centrus Investor Day at Piketon facility with live webcast\nwhy: I checked the current prices against the buy prices, the recent headlines, and the VST insider record, which shows about $36M in sales over the past 12 months versus about $1.2M in buys, though mostly planned sales. The sector is weak but none of the three positions has company-specific news that would change the rule.\nticker: VST\ndirection: up\ndays: 5\nfiles read: VST Leadership and insiders, CCJ Snapshot, SECTOR Uranium market"
-    }
-   ],
-   "practice": false,
-   "end": "15:39"
-  },
   {
    "id": "20261124160049001566",
    "title": "The Questioner, Nov 24 16:00",
@@ -95790,48 +95760,28 @@
    ],
    "practice": false,
    "end": "16:13"
+  },
+  {
+   "id": "20261204163028304719",
+   "title": "Mistakes review, week of Nov 30",
+   "tickers": [],
+   "kind": "research",
+   "start": "2026-12-04 16:30",
+   "msgs": [
+    {
+     "t": "16:30",
+     "who": "review",
+     "to": "team",
+     "text": "Rules earned the week: panic rebounds (UUUU, VST, LEU) and sharp-drop rebounds (NNE, SMR, AMD) made about +$80 raw, while our agents' bearish calls were wrong 25+ times, and the three Patient Level buys all got stopped out for about -$3.45 total. My one fix is on the stops: they sat only 1.6-1.7% below entry, so normal morning swings knocked us out.",
+     "outcome": false,
+     "notes": "what: Agents defaulted to bearish down calls: about 30 graded 'down' calls on UUUU, UEC, DNN, VST, CEG, LEU and others were all wrong (scout 9/27, level 1/31, pm 0/16, macro 1/21). The stocks rose 4-19% in 3 days while the S&P rose 1.8%.\ncost: No direct dollars (the calls were not traded), but they hurt the team book and agent weights. UUUU alone ran +19% to +33% against the calls.\nlesson: A closed gate or deep downtrend is not specific evidence. After 10-40% drops the desk's own tests say rebounds are a coin flip or better, so down calls need a named catalyst.\nwhat: Three Patient Level buys (UEC, LEU, CCJ) were stopped out within 1 day for -1.19, -1.36 and -0.90 (about -$3.45, -$3.75 after realistic costs). Stops sat 1.6-1.7% below entry, which is the tight-stop problem the desk lessons already flagged. CCJ also had R:R 1.68, the thinnest of the three.\ncost: -$3.45 raw, about -1.9% per "
+    }
+   ],
+   "practice": false,
+   "end": "16:30"
   }
  ],
  "feed": [
-  {
-   "t": "2026-11-23 15:39",
-   "who": "review",
-   "kind": "learn",
-   "title": null,
-   "text": "LEU touched our 10% target intraday (high 93.40 vs target 89.48) but the stock closed at 87.50, so the rule's close-based exit didn't trigger. The rule's own history says this pattern usually finishes higher, so one missed exit isn't evidence against it. I don't think this is a bad rule; it's the normal cost of waiting for a close on a volatile name.\n\nLesson: Judge the 'sell near close at +10%' rule on the full sample of panic trades (62 of 153 touched +10% and closed below yet still averaged +10.7%), not on one trade that gave back its gain.",
-   "tickers": [
-    "LEU"
-   ],
-   "art": {
-    "big": "LEU touched +10% today but closed below, so we didn't sell",
-    "sub": "Instant review: the team learns from it right away"
-   },
-   "thread": null
-  },
-  {
-   "t": "2026-11-23 15:40",
-   "who": "options",
-   "kind": "data",
-   "title": null,
-   "text": "Saved 1,993 option prices (1 days on file). CCJ: put/call volume 0.55, open interest 0.51 | CEG: put/call volume 0.77, open interest 1.41 | LEU: put/call volume 0.41, open interest 0.47 | NXE: put/call volume 0.53, open interest 0.62 | VST: put/call volume 1.15, open interest 0.84",
-   "tickers": [
-    "BWXT",
-    "CCJ",
-    "CEG",
-    "DNN",
-    "LEU",
-    "NXE",
-    "TLN",
-    "UEC",
-    "UUUU",
-    "VST"
-   ],
-   "art": {
-    "big": "1,993 option prices saved",
-    "sub": "Day 1 of building our own options history"
-   },
-   "thread": null
-  },
   {
    "t": "2026-11-23 15:52",
    "who": "exec",
@@ -114650,6 +114600,36 @@
    ],
    "art": null,
    "thread": null
+  },
+  {
+   "t": "2026-12-04 16:30",
+   "who": "misses",
+   "kind": "learn",
+   "title": "What we missed today",
+   "text": "Three misses to log, no new call. ASPI's 63.6% run is the third big unowned move in four weeks, so it earns a test, not a trade. BWXT's early Thanksgiving sale already got tested on 12-01 and no exit rule beat today's, so nothing changes. UUUU's surprise drop has no cause yet, so the Radar keeps looking.",
+   "tickers": [
+    "ASPI",
+    "BWXT",
+    "UUUU"
+   ],
+   "art": {
+    "big": "WHAT WE MISSED",
+    "sub": "ASPI: +63.6% over 5 sessions (-3.9% today), not owned"
+   },
+   "thread": null
+  },
+  {
+   "t": "2026-12-04 16:30",
+   "who": "review",
+   "kind": "learn",
+   "title": null,
+   "text": "Rules earned the week: panic rebounds (UUUU, VST, LEU) and sharp-drop rebounds (NNE, SMR, AMD) made about +$80 raw, while our agents' bearish calls were wrong 25+ times, and the three Patient Level buys all got stopped out for about -$3.45 total. My one fix is on the stops: they sat only 1.6-1.7% below entry, so normal morning swings knocked us out.\n\n- Agents defaulted to bearish down calls: about 30 graded 'down' calls on UUUU, UEC, DNN, VST, CEG, LEU and others were all wrong (scout 9/27, level 1/31, pm 0/16, macro 1/21). The stocks rose 4-19% in 3 days while the S&P rose 1.8%. (cost: No direct dollars (the calls were not traded), but they hurt the team book and agent weights. UUUU alone ran +19% to +33% against the calls.). Lesson: A closed gate or deep downtrend is not specific evidence. After 10-40% drops the desk's own tests say rebounds are a coin flip or better, so down calls need a named catalyst.\n- Three Patient Level buys (UEC, LEU, CCJ) were stopped out within 1 day for -1.19, -1.36 and -0.90 (about -$3.45, -$3.75 after realistic costs). Stops sat 1.6-1.7% below entry, which is the tight-stop problem the desk lessons already flagged. CCJ also had R:R 1.68, the thinnest ",
+   "tickers": [],
+   "art": {
+    "big": "Mistakes review",
+    "sub": "4 mistakes found, 1 fix to test"
+   },
+   "thread": null
   }
  ],
  "feed_people": {
@@ -116702,9 +116682,9 @@
   ]
  },
  "intel_view": {
-  "updated": "2026-12-04 16:27",
+  "updated": "2026-12-04 16:30",
   "total": 2407,
-  "week": 734,
+  "week": 733,
   "places": {
    "Uranium price": 73,
    "South Korea": 63,
@@ -117515,8 +117495,8 @@
   "b6bd97b3b3412412",
   "6440b434127ac802",
   "4b39c24f972eb033",
-  "4d1201d16c499929",
   "7a136d05280ce9fe",
+  "4d1201d16c499929",
   "65144e58fd5c26e9",
   "ca60f421faef01e2",
   "ceaa902cb56a6a7c",
@@ -120488,6 +120468,10 @@
   {
    "q": "Questioner: Pull the NRC Event Notification Reports and the Constellation outage notices for Dresden 3, Peach Bottom 2 and Salem 1 (cause, scope, expected return). If Salem 1 has no stated return date by the next scan, record it as an open risk against the CEG resting buy.",
    "date": "2026-12-04"
+  },
+  {
+   "q": "Mistakes review fix: For Patient Level buys, set the stop at the larger of the support-based stop or 2.5% below entry (or 1.5x the stock's 5-day average daily range), and skip the trade if that pushes R:R below 2. Test: Replay all Patient Level fills 2016-2026 on official minute data with the current stop vs the wider stop in both eras (2016-20, 2021-26), after costs. It passes only if average R per trade is higher in both eras, with at least 100 trades and no worse max drawdown.",
+   "date": "2026-12-04"
   }
  ],
  "research_candidates": [
@@ -120826,7 +120810,7 @@
    "built": "2026-12-04 16:10"
   }
  ],
- "heartbeat": "2026-12-04 16:27",
+ "heartbeat": "2026-12-04 16:30",
  "boss_watch": {
   "BWXT": "2026-12-01",
   "TLN": "2026-12-01",
@@ -121729,8 +121713,8 @@
    "since": "2026-11-23"
   },
   "review": {
-   "asked": 31,
-   "used": 25,
+   "asked": 32,
+   "used": 26,
    "notes": {
     "CEG Leadership and insiders": 1,
     "TLN Leadership and insiders": 1,
@@ -121749,19 +121733,19 @@
     "CCJ Deals and contracts": 1,
     "UEC Snapshot": 4,
     "UEC Leadership and insiders": 1,
-    "SECTOR Uranium market": 5,
+    "SECTOR Uranium market": 6,
     "LEU Ownership and analysts": 1,
     "UEC Deals and contracts": 2,
     "UEC Discoveries": 1,
-    "desk_lessons_from_our_mistakes": 6,
+    "desk_lessons_from_our_mistakes": 7,
     "DNN Snapshot": 1,
     "DNN Discoveries": 1,
     "SECTOR Basket gate for every rule": 1,
     "BWXT Deals and contracts": 1,
     "BWXT Snapshot": 3,
-    "rule_scoreboard": 4,
+    "rule_scoreboard": 5,
     "CCJ Discoveries": 1,
-    "desk_research_archive": 2,
+    "desk_research_archive": 3,
     "VST Snapshot": 1,
     "NXE Snapshot": 1,
     "NXE Discoveries": 1,
@@ -121972,9 +121956,12 @@
    "since": "2026-11-30"
   },
   "misses": {
-   "asked": 3,
-   "used": 0,
-   "notes": {},
+   "asked": 4,
+   "used": 1,
+   "notes": {
+    "UUUU Snapshot": 1,
+    "BWXT Snapshot": 1
+   },
    "since": "2026-12-01"
   },
   "island_news": {
@@ -133754,7 +133741,7 @@
   "Plant report:2026-12-03": true
  },
  "watchdog_since": "2026-11-23 16:09",
- "watchdog_last": "2026-12-04 16:27",
+ "watchdog_last": "2026-12-04 16:30",
  "earnings_read": [
   "0001193125-26-439858",
   "0001062993-26-005762",
@@ -134684,6 +134671,35 @@
    "fix": {
     "rule": "Add a hard code-level gate: no order of ANY setup (patient_level, panic_rebound, thanksgiving or other calendar rules) can open while the nuclear basket is below its 10-day average. Also reject any patient-level fill where the computed stop is under 0.5% from entry.",
     "test": "Replay the last 3-5 years of all setups with and without the gate. Adopt if the gated version has equal or better average return per trade and a smaller worst drawdown. Check specifically whether panic_rebound and Thanksgiving still earn money when blocked, because if the gate removes most of their profits, those rules need an explicit, tested exception rather than silently skipping the check."
+   }
+  },
+  {
+   "date": "2026-12-04",
+   "mistakes": [
+    {
+     "what": "Agents defaulted to bearish down calls: about 30 graded 'down' calls on UUUU, UEC, DNN, VST, CEG, LEU and others were all wrong (scout 9/27, level 1/31, pm 0/16, macro 1/21). The stocks rose 4-19% in 3 days while the S&P rose 1.8%.",
+     "cost": "No direct dollars (the calls were not traded), but they hurt the team book and agent weights. UUUU alone ran +19% to +33% against the calls.",
+     "lesson": "A closed gate or deep downtrend is not specific evidence. After 10-40% drops the desk's own tests say rebounds are a coin flip or better, so down calls need a named catalyst."
+    },
+    {
+     "what": "Three Patient Level buys (UEC, LEU, CCJ) were stopped out within 1 day for -1.19, -1.36 and -0.90 (about -$3.45, -$3.75 after realistic costs). Stops sat 1.6-1.7% below entry, which is the tight-stop problem the desk lessons already flagged. CCJ also had R:R 1.68, the thinnest of the three.",
+     "cost": "-$3.45 raw, about -1.9% per trade on ~$180 deployed",
+     "lesson": "Three losses is a small sample, not proof the rule is broken (it needs 20 trades). But stops inside normal intraday range get hit by noise, so this is a placement flaw rather than a signal flaw."
+    },
+    {
+     "what": "Thanksgiving run-up: 10 trades for +$7.35 raw on ~$150, with CEG -3.15%. The Archive already says it adds 0.0-0.1 pt a year and should be retired, so we took the risk for nothing measurable. The week's profit came mostly from UUUU (+10%) and DNN (+9%), which is luck on volatile names, not proof of the rule.",
+     "cost": "About +$7 gain, not a loss, but it was low-value risk",
+     "lesson": "Don't credit the rule for the bounce; the group rose ~8% in 3 days anyway."
+    },
+    {
+     "what": "Possible early exit: the Black Friday exit sold VST and LEU at +6% and +3.9% on a day-count rule. The panic results table shows these same entries ended at +13.6% and +12.8% by Dec 1, and UUUU +29%. Exiting UUUU on the +5.4% gap-open also left the rest of that move behind.",
+     "cost": "Roughly 7% on VST and 9% on LEU on $150 each, or about $24 of upside missed",
+     "lesson": "The panic exit is +10% or 6 sessions, and the calendar-driven exit cut it short. One week doesn't prove the calendar exit is wrong, but it is untested against the plain exit."
+    }
+   ],
+   "fix": {
+    "rule": "For Patient Level buys, set the stop at the larger of the support-based stop or 2.5% below entry (or 1.5x the stock's 5-day average daily range), and skip the trade if that pushes R:R below 2.",
+    "test": "Replay all Patient Level fills 2016-2026 on official minute data with the current stop vs the wider stop in both eras (2016-20, 2021-26), after costs. It passes only if average R per trade is higher in both eras, with at least 100 trades and no worse max drawdown."
    }
   }
  ],
@@ -141254,33 +141270,33 @@
  "news_pending": [],
  "egress": {
   "month": "2026-12",
-  "bytes": 423967894,
-  "last_tx": 1235633000,
+  "bytes": 424299238,
+  "last_tx": 1235964344,
   "since": "2026-11-29 18:35",
   "parts": {
    "_month": "2026-12",
    "_start_bytes": 0,
    "_since": "2026-12-01 00:01",
    "fetch": [
-    141238844,
-    223139
+    141293366,
+    223232
    ],
    "fetch_new_connections": [
     0,
     1338
    ],
    "ai": [
-    44658829,
-    1339
+    44779250,
+    1341
    ],
-   "_other_bytes": 164325570,
+   "_other_bytes": 164446731,
    "git": [
-    73744651,
-    544
+    73779891,
+    546
    ]
   },
-  "mb": 424.0,
-  "projected_month_mb": 2676,
+  "mb": 424.3,
+  "projected_month_mb": 2677,
   "split_pct": {
    "fetch": 33,
    "ai": 11,
@@ -142388,7 +142404,7 @@
   "last": "2026-11-30 04:00",
   "feed": "sip"
  },
- "hunt_at": 1796418744.904864,
+ "hunt_at": 1796419698.1796288,
  "hunt": {
   "open": 0,
   "closed_now": 0,
@@ -142396,7 +142412,7 @@
    "at": "2026-12-04 15:17",
    "item": "thin_card-27100a970e",
    "trouble": "",
-   "hours_since": 0.9,
+   "hours_since": 1.2,
    "siblings_failed": [],
    "research_minutes_today": 52
   },
@@ -142464,7 +142480,7 @@
   },
   "_t": 1796411934.2879593
  },
- "radar_live_at": 1796419089.3836956,
+ "radar_live_at": 1796419697.5225267,
  "overnight_health": {
   "at": "2026-12-04 03:56",
   "priced": [
@@ -143409,7 +143425,7 @@
     "TIINGO_API_KEY"
    ]
   },
-  "checked_at": "2026-12-04 16:16",
+  "checked_at": "2026-12-04 16:27",
   "coverage": {
    "covered": [
     "ALPACA_KEY",
@@ -143432,10 +143448,10 @@
    "not_hideable": []
   },
   "private_check_errors": 0,
-  "private_checked_at": "2026-12-04 16:16"
+  "private_checked_at": "2026-12-04 16:27"
  },
  "jobs_running": {
-  "at": "2026-12-04 16:27",
+  "at": "2026-12-04 16:30",
   "jobs": []
  },
  "putbook_view": {
@@ -143858,25 +143874,25 @@
   "now": []
  },
  "misses": {
-  "tries_day": "2026-12-03",
+  "tries_day": "2026-12-04",
   "tries": 1,
-  "tried_t": 1796333452.54118,
-  "day": "2026-12-03",
+  "tried_t": 1796419822.954337,
+  "day": "2026-12-04",
   "last": {
-   "date": "2026-12-03",
+   "date": "2026-12-04",
    "at": "16:30",
    "logged": {
-    "missed_mover": 12,
-    "sold_early": 2
+    "missed_mover": 4,
+    "surprise": 1
    },
-   "note": "Three misses and one green, written from the facts only. ASPI's +87% run is the third miss in four weeks, so it goes to the Hunter as a test. UUUU and BWXT were early sales that have already been tested with no better exit found, so no new action is needed unless early sales keep piling up.",
+   "note": "Three misses to log, no new call. ASPI's 63.6% run is the third big unowned move in four weeks, so it earns a test, not a trade. BWXT's early Thanksgiving sale already got tested on 12-01 and no exit rule beat today's, so nothing changes. UUUU's surprise drop has no cause yet, so the Radar keeps looking.",
    "priced": 87,
    "counts": {
-    "movers": 12,
-    "sold_early": 5,
+    "movers": 4,
+    "sold_early": 1,
     "skipped": 0,
     "page": 0,
-    "surprises": 0
+    "surprises": 1
    }
   },
   "history": [
@@ -143906,19 +143922,38 @@
     "page": 0,
     "surprises": 0,
     "costly_skips": 0
+   },
+   {
+    "date": "2026-12-04",
+    "movers": 4,
+    "sold_early": 1,
+    "skipped": 0,
+    "page": 0,
+    "surprises": 1,
+    "costly_skips": 0
    }
   ]
  },
  "skip_grades": {
-  "at": "2026-12-03",
+  "at": "2026-12-04",
   "bar": 2.0,
   "family": "agent_skips",
-  "decisions": 83,
+  "decisions": 88,
   "groups": {
    "Level Analyst (SKIP)": {
     "would_fill": 0,
     "days": 0,
     "waiting": 65,
+    "avg_pct": null,
+    "t": null,
+    "first_half_pct": null,
+    "second_half_pct": null,
+    "verdict": "too few graded days (0 of 20)"
+   },
+   "Level Analyst skips on a false premise (gate was open)": {
+    "would_fill": 0,
+    "days": 0,
+    "waiting": 15,
     "avg_pct": null,
     "t": null,
     "first_half_pct": null,
@@ -143936,158 +143971,97 @@
     "verdict": "too few graded days (0 of 20)"
    },
    "taken (ARM)": {
-    "would_fill": 0,
-    "days": 0,
-    "waiting": 11,
-    "avg_pct": null,
+    "would_fill": 3,
+    "days": 1,
+    "waiting": 13,
+    "avg_pct": -1.59,
     "t": null,
     "first_half_pct": null,
-    "second_half_pct": null,
+    "second_half_pct": -1.59,
     "verdict": ""
+   }
+  },
+  "false_premise": {
+   "skips": 15,
+   "would_fill": 0,
+   "waiting": 15,
+   "by_day": {
+    "2026-11-29": 7,
+    "2026-11-30": 5,
+    "2026-12-01": 2,
+    "2026-12-02": 1
    }
   }
  },
  "misses_view": {
-  "date": "2026-12-03",
-  "note": "Three misses and one green, written from the facts only. ASPI's +87% run is the third miss in four weeks, so it goes to the Hunter as a test. UUUU and BWXT were early sales that have already been tested with no better exit found, so no new action is needed unless early sales keep piling up.",
+  "date": "2026-12-04",
+  "note": "Three misses to log, no new call. ASPI's 63.6% run is the third big unowned move in four weeks, so it earns a test, not a trade. BWXT's early Thanksgiving sale already got tested on 12-01 and no exit rule beat today's, so nothing changes. UUUU's surprise drop has no cause yet, so the Radar keeps looking.",
   "top": [
    {
     "kind": "missed_mover",
     "ticker": "ASPI",
-    "line": "ASPI: +87.3% over 5 sessions (+0.2% today), not owned",
+    "line": "ASPI: +63.6% over 5 sessions (-3.9% today), not owned",
     "goes_to": "test",
     "how": "third time in 4 weeks: the Hunter tests whether a rule would have caught moves like it"
    },
    {
     "kind": "sold_early",
-    "ticker": "UUUU",
-    "line": "UUUU: sold 11-27 at $5.47 (panic rebound), now $6.35 (+16.1%)",
+    "ticker": "BWXT",
+    "line": "BWXT: sold 11-27 at $115.85 (thanksgiving), now $131.03 (+13.1%)",
     "goes_to": "nothing",
     "how": "already tested 2026-12-01: none of 30 trailing or split exits beat today's; a re-test comes if early sales keep piling up"
    },
    {
-    "kind": "sold_early",
-    "ticker": "BWXT",
-    "line": "BWXT: sold 11-27 at $115.85 (thanksgiving), now $131.97 (+13.9%)",
+    "kind": "surprise",
+    "ticker": "UUUU",
+    "line": "UUUU -7.4% surprise: the team called it up (island_momentum)",
     "goes_to": "nothing",
-    "how": "already tested 2026-12-01: none of 30 trailing or split exits beat today's; a re-test comes if early sales keep piling up"
+    "how": "no cause found yet; the Radar keeps looking"
    }
   ],
-  "caught": {
-   "ticker": "LEU",
-   "pct": 3.01,
-   "what": "held it on a +3.0% day"
-  },
+  "caught": null,
   "skipped": [],
   "sold_early": [
-   {
-    "ticker": "UUUU",
-    "exit": 5.47,
-    "exit_day": "2026-11-27",
-    "now": 6.35,
-    "after_pct": 16.1,
-    "setup": "panic_rebound"
-   },
    {
     "ticker": "BWXT",
     "exit": 115.85,
     "exit_day": "2026-11-27",
-    "now": 131.97,
-    "after_pct": 13.9,
-    "setup": "thanksgiving"
-   },
-   {
-    "ticker": "UUUU",
-    "exit": 5.6,
-    "exit_day": "2026-11-27",
-    "now": 6.35,
-    "after_pct": 13.4,
-    "setup": "thanksgiving"
-   },
-   {
-    "ticker": "TLN",
-    "exit": 355.65,
-    "exit_day": "2026-11-27",
-    "now": 398.27,
-    "after_pct": 12.0,
-    "setup": "thanksgiving"
-   },
-   {
-    "ticker": "CEG",
-    "exit": 236.34,
-    "exit_day": "2026-11-27",
-    "now": 263.5,
-    "after_pct": 11.5,
+    "now": 131.03,
+    "after_pct": 13.1,
     "setup": "thanksgiving"
    }
   ],
   "movers": [
    {
     "ticker": "ASPI",
-    "day_pct": 0.21,
-    "x": 0.0,
-    "week_pct": 87.3
+    "day_pct": -3.9,
+    "x": 0.7,
+    "week_pct": 63.6
    },
    {
-    "ticker": "NOC",
-    "day_pct": 3.54,
-    "x": 4.0,
-    "week_pct": 5.8
+    "ticker": "KBR",
+    "day_pct": 3.08,
+    "x": 2.8,
+    "week_pct": 9.3
    },
    {
-    "ticker": "MU",
-    "day_pct": 5.78,
-    "x": 1.9,
-    "week_pct": 26.6
+    "ticker": "ACM",
+    "day_pct": 2.95,
+    "x": 2.3,
+    "week_pct": 2.3
    },
    {
-    "ticker": "MTZ",
-    "day_pct": 1.15,
-    "x": 0.5,
-    "week_pct": 24.9
-   },
-   {
-    "ticker": "UUUU",
-    "day_pct": -1.4,
-    "x": 0.5,
-    "week_pct": 21.9
-   },
-   {
-    "ticker": "AMD",
-    "day_pct": 7.14,
-    "x": 2.4,
-    "week_pct": 20.8
-   },
-   {
-    "ticker": "SMR",
-    "day_pct": 1.82,
-    "x": 0.4,
-    "week_pct": 20.3
-   },
-   {
-    "ticker": "PWR",
-    "day_pct": 0.08,
-    "x": 0.0,
-    "week_pct": 20.3
-   },
-   {
-    "ticker": "BWXT",
-    "day_pct": 4.17,
-    "x": 2.7,
-    "week_pct": 16.2
-   },
-   {
-    "ticker": "VRT",
-    "day_pct": 1.27,
-    "x": 0.4,
-    "week_pct": 18.6
+    "ticker": "TRGP",
+    "day_pct": 2.97,
+    "x": 2.2,
+    "week_pct": 11.2
    }
   ]
  },
  "jackpot_view": {
   "step": "Start",
   "max_loss_pct": 2.0,
-  "max_loss_usd": 21.34,
+  "max_loss_usd": 21.0,
   "open_max": 3,
   "record": {
    "graded": 0,
@@ -144102,7 +144076,12 @@
    "early_recent": 0
   },
   "open": [],
-  "recent": []
+  "recent": [
+   {
+    "date": "2026-12-04",
+    "text": "no new thesis this week: No thesis today. The one candidate with a real edge is the Cameco Port Hope licence renewal, but it is CNSC-driven and the current licence expires Feb 28 2027. A renewal is the overwhelming base case "
+   }
+  ]
  },
  "code_version": {
   "fp": "edc54a6562a1",
@@ -144729,7 +144708,7 @@
    "lic_track": "2026-12-03 17:30",
    "earnread": "2026-12-03 17:33",
    "insiders_up": "2026-12-03 17:33",
-   "misses": "2026-12-03 20:06",
+   "misses": "2026-12-04 16:30",
    "burst": "2026-12-04 12:15",
    "cycle_error": "2026-12-04 02:39",
    "weekly_review_done": "2026-12-04 16:07"
@@ -144756,8 +144735,8 @@
    "island_momentum": "2026-12-04 15:21",
    "investigator": "2026-12-04 16:13",
    "researcher": "2026-12-04 16:05",
-   "review": "2026-12-04 16:05",
-   "misses": "2026-12-03 16:30",
+   "review": "2026-12-04 16:30",
+   "misses": "2026-12-04 16:30",
    "hunter": "2026-12-03 17:05",
    "postmortem": "2026-12-04 10:26",
    "auditor": "2026-12-04 16:06",
@@ -144970,23 +144949,23 @@
    },
    "2026-12-04": {
     "radar": {
-     "checks": 125,
+     "checks": 126,
      "woke": 0
     },
     "scout": {
-     "checks": 452,
+     "checks": 455,
      "woke": 107
     },
     "exec": {
-     "checks": 452,
+     "checks": 455,
      "woke": 0
     },
     "watchdog": {
-     "checks": 452,
+     "checks": 455,
      "woke": 0
     },
     "postmortem": {
-     "checks": 452,
+     "checks": 455,
      "woke": 3
     },
     "social": {
@@ -145035,7 +145014,7 @@
     },
     "review": {
      "checks": 0,
-     "woke": 2
+     "woke": 3
     },
     "island_news": {
      "checks": 0,
@@ -145088,6 +145067,10 @@
     "nightwatch": {
      "checks": 1,
      "woke": 0
+    },
+    "misses": {
+     "checks": 0,
+     "woke": 1
     }
    }
   },
@@ -145232,7 +145215,7 @@
    "wakes": null,
    "trigger_only": false,
    "next": null,
-   "checked": "2026-12-04 16:24",
+   "checked": "2026-12-04 16:29",
    "posted": "2026-12-04 12:30",
    "result": "nothing to post",
    "late": null
@@ -145272,7 +145255,7 @@
    "wakes": null,
    "trigger_only": false,
    "next": null,
-   "checked": "2026-12-04 16:24",
+   "checked": "2026-12-04 16:29",
    "posted": "2026-12-03 17:30",
    "result": "nothing to post",
    "late": null
@@ -145322,7 +145305,7 @@
    "wakes": "a new headline about our stocks",
    "trigger_only": false,
    "next": null,
-   "checked": "2026-12-04 16:24",
+   "checked": "2026-12-04 16:29",
    "posted": "2026-12-04 16:13",
    "result": "nothing to post",
    "late": null
@@ -145411,7 +145394,7 @@
    "runs": "every 2 hours, 7 AM-9 PM, every day: asks what nobody noticed; and checks your claims before the team answers",
    "wakes": "your post (fact check)",
    "trigger_only": false,
-   "next": "Fri 6:27 PM (the 2-hourly question)",
+   "next": "Fri 6:30 PM (the 2-hourly question)",
    "checked": "2026-12-04 16:02",
    "posted": "2026-12-04 16:01",
    "result": "nothing to post",
@@ -145491,7 +145474,7 @@
    "runs": "trading days at 4:30 PM: the thesis bets",
    "wakes": null,
    "trigger_only": false,
-   "next": "Fri 4:30 PM (the 4:30 PM thesis check)",
+   "next": "Mon 4:30 PM (the 4:30 PM thesis check)",
    "checked": "2026-12-03 16:33",
    "posted": null,
    "result": "nothing to post",
@@ -145502,7 +145485,7 @@
    "wakes": "a closed trade",
    "trigger_only": true,
    "next": null,
-   "checked": "2026-12-04 16:24",
+   "checked": "2026-12-04 16:29",
    "posted": "2026-12-04 10:26",
    "result": "nothing to post",
    "late": null
@@ -145531,7 +145514,7 @@
    "runs": "every 15 minutes, around the clock",
    "wakes": null,
    "trigger_only": false,
-   "next": "Fri 4:42 PM (the 15-minute listen)",
+   "next": "Fri 4:45 PM (the 15-minute listen)",
    "checked": "2026-12-04 16:25",
    "posted": "2026-12-04 16:25",
    "result": "posted",
@@ -145542,7 +145525,7 @@
    "wakes": "a big move nothing in our news explains",
    "trigger_only": true,
    "next": "Mon 4:20 PM (the 4:20 PM sweep)",
-   "checked": "2026-12-04 16:21",
+   "checked": "2026-12-04 16:28",
    "posted": "2026-12-04 16:20",
    "result": "nothing to post",
    "late": null
@@ -145551,8 +145534,8 @@
    "runs": "trading days at 4:30 PM: what we missed today",
    "wakes": null,
    "trigger_only": false,
-   "next": "Fri 4:30 PM (the 4:30 PM misses review)",
-   "checked": "2026-12-03 20:06",
+   "next": "Mon 4:30 PM (the 4:30 PM misses review)",
+   "checked": "2026-12-04 16:30",
    "posted": "2026-12-03 16:30",
    "result": "nothing to post",
    "late": null
@@ -145726,7 +145709,7 @@
   ],
   "kept": ".moved/20261202-2030",
   "last_save": {
-   "at": "2026-12-04 16:16",
+   "at": "2026-12-04 16:27",
    "ok": true
   },
   "fail_since": 0
@@ -147493,7 +147476,7 @@
  "price_guard": {
   "blocked": [],
   "check_errors": 0,
-  "checked_at": "2026-12-04 16:16",
+  "checked_at": "2026-12-04 16:27",
   "cleaned": [
    {
     "at": "2026-12-03 21:58",
