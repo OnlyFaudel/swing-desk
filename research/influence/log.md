@@ -297,3 +297,25 @@ Dec 7 JBIC/NEXI + LEU investor day, Dec 11 CR, Dec 15 PJM auction, Dec 21 EL27-1
   No published result yet for the Dec 3 Texas PUC 59399 vote or a Dec 3 BAAJA signing. Price files linked; no test, 0 variants.
 - Next run: thread 1 (local and state decisions). First check: Texas PUC 59399 outcome (VST), BAAJA signing, Dec 7 Hazle Township
   vote + JBIC/NEXI + LEU investor day, Dec 11 CR, Dec 15 PJM auction, CEG-LS Power close by Dec 31.
+
+## 2026-12-04 04:51 ET, thread 1 (local and state decisions): Texas PUC transmission-cost rule (new); Dec 3 outcomes not public yet
+- First checks (6 searches, 3 pages): no published result yet for the Dec 3 Texas PUC vote on 59399 (VST), no report of a Dec 3
+  BAAJA signing, nothing new on Hazle Township before its Dec 7 vote. Price files linked; no test, 0 variants.
+- New (not on file before): Texas PUC Project 58000, the last big SB 6 rule, was on the same Dec 3 agenda. It replaces 4CP
+  (four summer peaks) with 12 monthly 30-minute peaks for sharing ERCOT transmission costs and adds a minimum billing demand for
+  loads of 75 MW and up, billed whether or not the load has energized, for 240 payments (20 years). Proposed Jul 9 2026 (Texas
+  Register Jul 24); SB 6 deadline Dec 31; staff change has utilities refile by Jun 1 2027. "Generators with data centers on site"
+  asked to soften the 20-year floor (not named). Outcome of the vote, final text and treatment of co-located (net-metered) loads:
+  unknown. Sources are two Texas Dispatch previews (Dec 2, Dec 3), the Texas Register notice and ERCOT's copy of the proposal.
+- Verdict: nothing tradeable. It matters for what co-location at Comanche Peak is worth to Amazon (VST) and for how firm Texas
+  data-center load is (VST, NRG), but only once the adopted text is known. One vote day, no price test.
+- Written: 1 desk fact (Project 58000 = event to 2026-12-31); 59399 fact got a status line; map: PUCT entry updated, 2 upcoming
+  decisions (Dec 31 SB 6 deadline, Jun 1 2027 tariff refiling).
+- Access notes: thetexasdispatch.com and texasenergyandpower.com read fine through the web-fetch subagent.
+- DATA REQUESTS FOR THE VM: (1) PUCT Interchange, control numbers 59399 and 58000: list filings dated Dec 3-4 (signed order,
+  adopted rule, memo with commissioner changes) and save the order text; (2) the Dec 3 open-meeting video/minutes page for the
+  votes on items 59399, 59943 and 58000; (3) in the adopted 58000 text, search 'net metering arrangement', 'co-located',
+  'minimum billing demand' and '240' to see how Comanche Peak-Amazon load is billed.
+- Next run: thread 2 (regulators and dockets). First check: Dec 3 PUC results (59399 and Project 58000), BAAJA signing, Dec 7
+  Hazle Twp + JBIC/NEXI + LEU investor day, Dec 8 FERC on the advocates' complaint, Dec 10 ERCOT audit reports and OPSB hearing,
+  Dec 11 CR, Dec 15 PJM auction.
