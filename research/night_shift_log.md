@@ -630,3 +630,26 @@ One entry per run: time, what was picked up (and from which log), what was found
   inbox empty, all 9 spots have a cause); no research log, lab result, pattern-queue item or dated decision changed since my 01:09
   ET entry. Faudel's 02:38 ET "Send everything" intel post went to the in-house team and had no reply or queue item yet: the next
   run should read what the team queues from it. Run 1's still-open list stands unchanged.
+
+## 2026-12-04 ~10:08 UTC (run 3 of the night, the untested 'acquisition' card)
+- price files: LINKED (data through Dec 3). Owner questions: none open (research_queue: the same 26 in-house items; Faudel's
+  Dec 4 "Send everything" post is with the in-house team and queued nothing). Radar inbox empty, all 9 spots have a cause.
+- New since run 2: Hunter acquisitions pass 3 (39 dated events), Creator round 141 (13D/13G rejected) with the note "untested
+  Hunter cards left: acquisition (39 dated events: acquirer after the announcement) and index_change (28)", Decision-Makers on
+  Texas PUC Project 58000 (Dec 3 vote results not public at 04:51 ET, so not re-searched 15 minutes later).
+- Picked: the Creator's untested acquisition card. It is the one new note that is a testable trade idea with the data on hand.
+- Found (research/round142_acquirer_after_deal.py + .json, official prices 2016-26, 44 variants): no drift. All 39 announcements,
+  20 sessions: +1.0% vs SPY (t 0.4, median -3.1%; 2016-20 +5.3% on 9 days, 2021-26 -0.3% on 29), -0.7% vs the other names. 5 and
+  60 sessions the same (t 0.8 / 0.5). $1B+ deals trailed the other nuclear names by 6.8% in 20 sessions (t -1.8, 11 deals) but
+  were flat vs SPY. Share-paid deals flip between eras (+12.4% / -4.0% vs SPY at 20 sessions, 5 deals each). Announcement day
+  (25 timed rows): mean +1.9% vs SPY, median -0.4%; four power-plant deals jumped 11-27%, share-paid and off-strategy deals fell
+  8-13%; none of it carried on. Leave-one-stock-out changes nothing.
+- Verdict: desk fact 177, status rejected ("don't buy, sell or avoid a name because it announced a deal"). Simulator not run
+  (nothing passed). 44 variants to trials_inbox (new family acquirer_drift).
+- For the Creator: acquisition is done; index_change (28 events) is the last untested Hunter card, and tonight's Russell final
+  update / S&P quarterly announcement (after the Dec 4 close) gives it a live case.
+- Still open (unchanged from run 1 unless noted): Texas PUC Dec 3 results for 59399 and Project 58000 (VM data request stands);
+  FERC order in EL27-21 before the Dec 9 auction open; Dec 4 Russell / S&P announcements and the UUUU/LEU/SMR membership check;
+  LEU Dec 7 investor day; Dec 9 FINRA short interest; Dec 10 ERCOT reports; round135 still waits for macro_release_dates.json
+  from the VM (prices are linked, the dates file does not exist); year_end_wide decision before Dec 18 (Faudel / Engineer);
+  Sprott daily NAV file; Peach Bottom 2 / Dresden 3 outage notices; Salem 1 vs ~Dec 22; DGS3MO missing.
