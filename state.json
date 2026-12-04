@@ -1538,7 +1538,10 @@
   "jackpot_trade:2026-12-04": true,
   "options_full:2026-12-04": true,
   "park:2026-12-04": true,
-  "questioner:2026-12-04:8": true
+  "questioner:2026-12-04:8": true,
+  "options_full_rest:2026-12-04": true,
+  "reconcile:2026-12-04": true,
+  "notecheck:2026-12-04": true
  },
  "benchmark": {
   "shares": {
@@ -14430,24 +14433,11 @@
  "cooldown": {
   "CCJ": 1796160575.1670744,
   "BWXT": 1795660900.5294535,
-  "LEU": 1796138985.657082,
+  "LEU": 1796418816.010507,
   "VST": 1796232244.640419,
   "CEG": 1796239171.576583
  },
  "news_feed": [
-  {
-   "ticker": "VST",
-   "source": "Google News: Vistra",
-   "title": "Vistra, Diamondback, and Helix target US$ 2.3 billion investment in West Texas AI campus - W.Media",
-   "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQc2t0dVNPcW9PNWd1cTFuUWtJY0Q5LWp2RmFaeTI5WEJnSURpcTFNUHBpZ1UzS0NYMkN0LVNITEFXTDBLWFZsVnZvYlVjOG1Wa0NUNFZucWdwVnUyWmcyYUgzT2RDOW5Ramh3R1ljRXo4cVVnd19FWkxIcndNcV8tMXM5cXpmMk93SHNUVzFNUFNjLXVaeUFuMjF4RjNDMHNELWlGbg?oc=5",
-   "ts": 1796221920,
-   "seen": 1796222491,
-   "materiality": 4,
-   "novelty": "follow_up",
-   "direction": "up",
-   "event_type": "contract_deal",
-   "why": "Same $2.3B West Texas campus deal as another source; mostly a rehash of the Dec 2 announcement."
-  },
   {
    "ticker": "CEG",
    "source": "Google News: nuclear power data center deal",
@@ -19634,6 +19624,19 @@
    "direction": "neutral",
    "event_type": "other",
    "why": "Generic options-chain page; no new company-specific information in the headline."
+  },
+  {
+   "ticker": "LEU",
+   "source": "Google News: \"uranium enrichment\" United States",
+   "title": "Global Laser Enrichment Gets World-First Operating License in US - Energy Intelligence",
+   "link": "https://news.google.com/rss/articles/CBMickFVX3lxTE40N1Axb3d2OGRKWVJBS3hNUm4wdXhLQVZhS0diaWROazd3WHpfTjBDWnBTZWlrOUlHdDJfYnQzYkRtdVluaVF6QkcxbmJyajdYVFRZalBDUTBjS05jTjdYa2p1MlJaOW1WMmNmVEtnNmR5Zw?oc=5",
+   "ts": 1796411297,
+   "seen": 1796418815,
+   "materiality": 7,
+   "novelty": "new",
+   "direction": "up",
+   "event_type": "policy_tariff",
+   "why": "Laser enrichment licence is a first-of-kind US regulatory step, though it's a competitor's tech threat for LEU."
   }
  ],
  "reviews": [
@@ -20351,16 +20354,16 @@
      "whale": 0.08883,
      "crowd": 0.06464,
      "level": 1.20037,
-     "scout": 0.75549,
+     "scout": 0.75609,
      "review": 0.47686,
      "auditor": 0.08872,
      "strategist": 0.3504,
      "pm": 1.45336,
      "risk": 0.53436,
-     "investigator": 1.14563,
+     "investigator": 1.16478,
      "postmortem": 0.03904,
      "researcher": 0.04984,
-     "engineer": 0.28641,
+     "engineer": 0.28873,
      "questioner": 0.42883,
      "radar": 0.20843,
      "hunter": 0.08659,
@@ -22169,25 +22172,25 @@
  },
  "spend": {
   "day": "2026-12-04",
-  "day_usd": 0.69543,
+  "day_usd": 0.7175,
   "month": "2026-12",
-  "month_usd": 3.61435,
-  "total_usd": 7.90454,
+  "month_usd": 3.63642,
+  "total_usd": 7.92661,
   "by_role": {
    "macro": 0.52246,
    "whale": 0.08883,
    "crowd": 0.06464,
    "level": 1.20037,
-   "scout": 0.75549,
+   "scout": 0.75609,
    "review": 0.47686,
    "auditor": 0.08872,
    "strategist": 0.3504,
    "pm": 1.45336,
    "risk": 0.53436,
-   "investigator": 1.14563,
+   "investigator": 1.16478,
    "postmortem": 0.03904,
    "researcher": 0.04984,
-   "engineer": 0.28641,
+   "engineer": 0.28873,
    "questioner": 0.42883,
    "radar": 0.20843,
    "hunter": 0.08659,
@@ -22278,18 +22281,18 @@
    },
    "2026-12": {
     "scout": [
-     0.3558,
-     621,
+     0.3564,
+     622,
      0
     ],
     "investigator": [
-     0.63011,
-     24,
-     2
+     0.64926,
+     26,
+     3
     ],
     "engineer": [
-     0.12252,
-     54,
+     0.12484,
+     55,
      0
     ],
     "pm": [
@@ -22392,8 +22395,8 @@
   "month_by_site": {
    "2026-12": {
     "scout:scout<handle_news": [
-     0.16893,
-     295
+     0.16953,
+     296
     ],
     "questioner:questioner": [
      0.07177,
@@ -22553,6 +22556,14 @@
     ],
     "strategist:propose": [
      0.07679,
+     1
+    ],
+    "investigator:investigator<_convene_news": [
+     0.01915,
+     2
+    ],
+    "engineer:_convene_news": [
+     0.00232,
      1
     ]
    }
@@ -23740,6 +23751,75 @@
    },
    "result": "no action",
    "time": "2026-12-02 14:19"
+  },
+  {
+   "ticker": "LEU",
+   "trigger": "news",
+   "headline": "Global Laser Enrichment Gets World-First Operating License in US - Energy Intelligence",
+   "card": [
+    "enrichment",
+    "laws_elections"
+   ],
+   "investigator": {
+    "say": "The NRC issued GLE's license on Nov 30, 2026, and the NRC's own release calls it the world's first commercial laser enrichment plant, so the news is real but about 4 days old and LEU is already down 3.7% today. I found no link between GLE and Centrus: GLE is a Cameco 49% and Silex 51% venture, and its one offtake deal is with Cameco. I'd agree with the Risk Manager's doubt: no LEU buy on this headline.",
+    "to": "Risk Manager",
+    "why": "I checked the NRC release (nrc.gov, No. 26-085, dated Nov 30 2026) and GLE's own release, and neither names Centrus or LEU. The enrichment-volume lookup failed (search limit reached), so I cannot quote LEU volumes; the desk should treat the Centrus link as unverified.",
+    "novelty": "priced_in",
+    "direction": "neutral",
+    "durability": "weeks",
+    "confidence": 0.55,
+    "key_risk": "Centrus has no confirmed exposure to GLE's laser plant in these sources, and the NRC notes construction and operation remain subject to license conditions and inspection, so the commercial start is still years away.",
+    "trade_idea": "avoid",
+    "watch": [
+     {
+      "date": "2026-12-07",
+      "ticker": "LEU",
+      "what": "Centrus Investor Day at Piketon; check for DOE HALEU funding language and any targets"
+     }
+    ],
+    "call": {
+     "ticker": "LEU",
+     "direction": "down",
+     "days": 5,
+     "p": 0.55,
+     "vs": "group"
+    },
+    "notes": "Verified primary sources: NRC release 26-085 (Nov 30 2026) and GLE release (Nov 30 2026). GLE is Cameco 49%, Silex 51%, with a long-term offtake to Cameco; no Centrus link found. Centrus volume data still missing.",
+    "_web_for": [
+     "GLE license terms: any link to Centrus or LEU enrichment volumes, and the NRC press release date"
+    ],
+    "_cost": 0.0192,
+    "_notes_used": [
+     "LEU Snapshot",
+     "LEU Deals and contracts",
+     "SECTOR enrichment playbook"
+    ],
+    "files_read": "LEU Snapshot, LEU Deals and contracts, SECTOR enrichment playbook"
+   },
+   "engineer": {
+    "say": "The NRC license for GLE's Paducah laser enrichment plant is real and matters for the long run, but GLE is a Cameco/Silex venture with no link to Centrus, so it is not a catalyst for LEU. I agree with the News Investigator's doubt: no LEU buy on this headline. Laser enrichment could compete with Centrus's centrifuge business over years, which is a reason for caution rather than a buy.",
+    "to": "News Investigator",
+    "real_effect": "GLE's license lets a competing enrichment technology begin building toward commercial operation; it adds future competition for LEU, not near-term sales. The enrichment market price and Centrus's contracts do not change on this news.",
+    "lasts": "years",
+    "routine": false,
+    "why": "The news is four days old per the teammate check, and the desk's fact that GLE's only offtake is with Cameco means no Centrus revenue link. Slightly bearish long-term, but no call is warranted.",
+    "watch": [
+     {
+      "date": "2026-12-07",
+      "ticker": "LEU",
+      "what": "Centrus Investor Day at Piketon: check for any comment on laser enrichment competition and DOE HALEU funding"
+     }
+    ],
+    "_cost": 0.0023,
+    "_notes_used": [
+     "LEU Business",
+     "LEU Deals and contracts",
+     "CCJ Business"
+    ],
+    "files_read": "LEU Business, LEU Deals and contracts, CCJ Business"
+   },
+   "error": "agent error: 'str' object has no attribute 'get'",
+   "time": "2026-12-04 16:13"
   }
  ],
  "alpaca_seen_fills": [
@@ -23791,7 +23871,7 @@
   "c20cd4c7-9056-4cda-ae92-7bd75bc3966f"
  ],
  "broker": "alpaca-paper",
- "last_cycle": "2026-12-04 16:05 ET",
+ "last_cycle": "2026-12-04 16:16 ET",
  "ops": {
   "rejects": [
    1795639259.8065941,
@@ -79614,6 +79694,7 @@
   "4293ed368b339d18",
   "ce3deb0a9015704f",
   "52dd424ac6cf8b66",
+  "142b1d103facd5f9",
   "b2568fcc1780bf22",
   "af409f5adbdc687c",
   "49d5c004e63378d5",
@@ -79730,6 +79811,7 @@
   "ba4354422504e8ad",
   "6af5e94633130ff2",
   "0a34bc1c21a48c7d",
+  "a0ae2375abbab2f5",
   "a3dd031817a4feeb",
   "e12d3a4edb7295a2",
   "017e062ade8f4255",
@@ -81374,7 +81456,7 @@
   "d7a4322b710f8594",
   "75200584c12556c4"
  ],
- "news_slow_at": 1796418138.8851972,
+ "news_slow_at": 1796418807.351123,
  "officer": {
   "settled_cash": 873.12,
   "cash": 1049.98,
@@ -81802,73 +81884,6 @@
   "reason": "failing: dsr, both_halves_positive, enough_days"
  },
  "chats": [
-  {
-   "id": "20261124124015446656",
-   "title": "Huddle: fast move: LEU moved +1.7% in 9 min",
-   "tickers": [
-    "LEU"
-   ],
-   "kind": "huddle",
-   "start": "2026-11-24 12:40",
-   "msgs": [
-    {
-     "t": "12:40",
-     "who": "chief",
-     "to": "team",
-     "text": "Quick huddle. Why: fast move: LEU moved +1.7% in 9 min.",
-     "outcome": false
-    },
-    {
-     "t": "12:40",
-     "who": "investigator",
-     "to": "chief",
-     "text": "LEU's move is a short 9-minute spike, and the desk's own research says public news is priced in within minutes, so speed isn't our edge. Nothing new is in the headlines except the Investor Day date (Dec 7), which is a scheduled event, not a fresh catalyst. I agree with the Desk Chief that there's no setup here to act on.",
-     "outcome": false,
-     "notes": "why: The only LEU news is a scheduled Investor Day and a former energy secretary joining a fireside chat, both already public. The basket is still below its 10-day average, so no new buys regardless.\ndate: 2026-12-07\nticker: LEU\nwhat: Centrus Investor Day in Piketon, Ohio\nfiles read: LEU Snapshot, LEU Legal, CEG Snapshot"
-    },
-    {
-     "t": "12:40",
-     "who": "engineer",
-     "to": "investigator",
-     "text": "I agree with News Investigator: LEU's 9-minute +1.7% spike is noise, since public news is priced in within minutes and nothing new is in the headlines beyond the scheduled Dec 7 Investor Day. From the plant side, nothing physical changes for LEU here either: the enrichment and Russian supply picture is unchanged, and the fleet is 89% running with only planned refueling outages. We sit out.",
-     "outcome": false,
-     "notes": "why: No resting order or waiting buy exists for LEU, and its only level sits below most recent trading so the desk's history says it averages nothing. Outages and fuel supply show no new physical event that would change LEU's supply outlook.\ndate: 2026-12-07\nticker: LEU\nwhat: Centrus Investor Day in Piketon, Ohio (scheduled event, not a fresh catalyst)\ndate: 2028-01-01\nticker: LEU\nwhat: Russian enriched uranium waivers end for US buyers; Centrus supply exposure to Tenex changes after this\nfiles read: LEU Deals and contracts, LEU Places and operations, plants_now, desk_notes fuel_policy"
-    },
-    {
-     "t": "12:40",
-     "who": "macro",
-     "to": "team",
-     "text": "I agree with News Investigator and Plant Engineer: LEU's 9-minute +1.7% spike is noise, and the whole nuclear basket is down with the market (basket 7.9% below its 10-day average, VIX up 3.9%). Macro view: this is a sector-wide risk-off day, not an LEU-specific story, so there's no reason to buy into it.",
-     "outcome": false,
-     "notes": "date: 2026-12-07\nticker: LEU\nwhat: Centrus Investor Day in Piketon, Ohio (scheduled event, not a fresh catalyst)\ndate: 2026-11-30\nticker: TLN\nwhat: Resting buy at $355.66 expires; check PJM December capacity auction delay decision\nwhy: The basket is below its 10-day average and the VIX is up sharply, so market-wide fear is driving this more than anything in LEU. A short spike with no new headline is the kind of move the desk's research says to ignore.\nticker: LEU\ndirection: down\ndays: 3\nfiles read: SECTOR Uranium market, SECTOR Government and laws"
-    },
-    {
-     "t": "12:40",
-     "who": "risk",
-     "to": "team",
-     "text": "I agree with the team: LEU's 9-minute +1.7% spike is noise, and the basket is 7.9% below its 10-day average, so our rule forbids new buys anyway. No setup exists, and I see no concrete reason to argue against sitting out. Nothing I found justifies a call either way.",
-     "outcome": false,
-     "notes": "why: The basket-below-10-day-average rule blocks any new buy, and LEU has no qualifying setup, so the team's decision to sit out stands. I checked the desk notes and headlines and found no new LEU catalyst beyond the scheduled Dec 7 Investor Day.\ndate: 2026-12-07\nticker: LEU\nwhat: Centrus Investor Day in Piketon, Ohio (scheduled event, not yet a catalyst)\nfiles read: SECTOR Uranium market, LEU Snapshot"
-    },
-    {
-     "t": "12:40",
-     "who": "pm",
-     "to": "team",
-     "text": "I agree with the team: LEU's 9-minute +1.7% move is short-lived noise, the Investor Day on Dec 7 is already scheduled and public, and LEU has no setup anyway (the $80.9 level is one the desk's data says doesn't hold up). The whole basket is 7.9% below its 10-day average, so our rule forbids new buys regardless. I have no open positions or waiting orders to cancel or exit, so the right move is to do nothing.",
-     "outcome": false,
-     "notes": "action: none\nreason: No open trades or waiting buys exist for these stocks, so there is nothing to skip or exit, and the basket is below its 10-day average, which blocks new entries. The LEU move is noise and the only dated item is a scheduled investor day.\ndate: 2026-12-07\nticker: LEU\nwhat: Centrus Investor Day in Piketon, Ohio; check for guidance on Russian-supply waivers and enrichment contracts.\nfiles read: SECTOR Uranium market, LEU Snapshot"
-    },
-    {
-     "t": "12:40",
-     "who": "exec",
-     "to": "team",
-     "text": "No action. Everything stays as it is.",
-     "outcome": true
-    }
-   ],
-   "practice": false,
-   "end": "12:40"
-  },
   {
    "id": "20261124153913286455",
    "title": "Panic trades check-in Nov 24",
@@ -95729,39 +95744,52 @@
    ],
    "practice": false,
    "end": "16:06"
+  },
+  {
+   "id": "20261204161336097051",
+   "title": "News on LEU: Global Laser Enrichment Gets World-First Operating License in US - Ene",
+   "tickers": [
+    "LEU"
+   ],
+   "kind": "news",
+   "start": "2026-12-04 16:13",
+   "msgs": [
+    {
+     "t": "16:13",
+     "who": "scout",
+     "to": "team",
+     "text": "Flagging this for the team: \"Global Laser Enrichment Gets World-First Operating License in US - Energy Intelligence\" (Google News: \"uranium enrichment\" United States). We have a buy waiting on LEU.",
+     "outcome": false
+    },
+    {
+     "t": "16:13",
+     "who": "investigator",
+     "to": "risk",
+     "text": "The NRC issued GLE's license on Nov 30, 2026, and the NRC's own release calls it the world's first commercial laser enrichment plant, so the news is real but about 4 days old and LEU is already down 3.7% today. I found no link between GLE and Centrus: GLE is a Cameco 49% and Silex 51% venture, and its one offtake deal is with Cameco. I'd agree with the Risk Manager's doubt: no LEU buy on this headline.",
+     "outcome": false,
+     "notes": "why: I checked the NRC release (nrc.gov, No. 26-085, dated Nov 30 2026) and GLE's own release, and neither names Centrus or LEU. The enrichment-volume lookup failed (search limit reached), so I cannot quote LEU volumes; the desk should treat the Centrus link as unverified.\nnovelty: priced_in\ndirection: neutral\ndurability: weeks\nconfidence: 0.55\nkey risk: Centrus has no confirmed exposure to GLE's laser plant in these sources, and the NRC notes construction and operation remain subject to license conditions and inspection, so the commercial start is still years away.\ntrade idea: avoid\ndate: 2026-12-07\nticker: LEU\nwhat: Centrus Investor Day at Piketon; check for DOE HALEU funding language and any targets\nticker: LEU\ndirection: down\ndays: 5\np: 0.55\nvs: group\nnotes: Verified primary sources: NRC release 26-085 (Nov 30 2026) and GLE release (Nov 30 2026). GLE is Cameco 49%, Silex 51%, with a "
+    },
+    {
+     "t": "16:13",
+     "who": "engineer",
+     "to": "investigator",
+     "text": "The NRC license for GLE's Paducah laser enrichment plant is real and matters for the long run, but GLE is a Cameco/Silex venture with no link to Centrus, so it is not a catalyst for LEU. I agree with the News Investigator's doubt: no LEU buy on this headline. Laser enrichment could compete with Centrus's centrifuge business over years, which is a reason for caution rather than a buy.",
+     "outcome": false,
+     "notes": "real effect: GLE's license lets a competing enrichment technology begin building toward commercial operation; it adds future competition for LEU, not near-term sales. The enrichment market price and Centrus's contracts do not change on this news.\nlasts: years\nroutine: False\nwhy: The news is four days old per the teammate check, and the desk's fact that GLE's only offtake is with Cameco means no Centrus revenue link. Slightly bearish long-term, but no call is warranted.\ndate: 2026-12-07\nticker: LEU\nwhat: Centrus Investor Day at Piketon: check for any comment on laser enrichment competition and DOE HALEU funding\nfiles read: LEU Business, LEU Deals and contracts, CCJ Business"
+    },
+    {
+     "t": "16:13",
+     "who": "system",
+     "to": "team",
+     "text": "The desk hit an error and did nothing: 'str' object has no attribute 'get'",
+     "outcome": false
+    }
+   ],
+   "practice": false,
+   "end": "16:13"
   }
  ],
  "feed": [
-  {
-   "t": "2026-11-23 15:01",
-   "who": "level",
-   "kind": "agent",
-   "title": null,
-   "text": "I'm skipping the BWXT setup. The 7% jump came on contract news, and buying a resting bid right after a big headline pop tends to get filled on the way back down, which is the scenario our notes flag as likely to fail. I agree with the Macro Analyst that the regime is shaky, so I don't want to add risk into a bounce.\n\nWhy: The entry is only 0.17% from the zone, but the stock just spiked on a deal headline and the desk's data says big company-news up days do not reliably hold support afterward. The strong volume node is not enough to override the post-news chase risk.",
-   "tickers": [],
-   "art": null,
-   "thread": null
-  },
-  {
-   "t": "2026-11-23 15:01",
-   "who": "level",
-   "kind": "agent",
-   "title": null,
-   "text": "I'm skipping the CEG setup. The 236.82 zone is not a confirmed support: the stock is down about 10% over the week and trades below its 50-day and 200-day averages, and the regime is shaky. I agree with the Macro Analyst that we should not add buys into a bounce.\n\nWhy: Checked the chart (below 50 and 200-day averages, down 9.8% over 5 days), the market regime note (elevated risk, bounce may fade), and the desk discoveries on falling-knife and gap-down behavior. None support arming a resting buy at this level.",
-   "tickers": [],
-   "art": null,
-   "thread": null
-  },
-  {
-   "t": "2026-11-23 15:01",
-   "who": "level",
-   "kind": "agent",
-   "title": null,
-   "text": "I'm skipping the Vistra setup. The stock is in a downtrend, the desk notes say no confirmed support exists below it, and today's 8% jump looks like a sector bounce that can fade. Buying a resting limit into a shaky bounce with a wide daily range is a poor risk trade for a small account. I agree with the Macro Analyst's caution about not adding risk into this rally.\n\nWhy: The setup is a support-level bounce, but the trend and the desk's own note say no confirmed support is below price, so the zone is unlikely to hold. The only positive evidence is the sector rally, which history says tends to fade.",
-   "tickers": [],
-   "art": null,
-   "thread": null
-  },
   {
    "t": "2026-11-23 15:04",
    "who": "level",
@@ -114581,6 +114609,38 @@
    "tickers": [],
    "art": null,
    "thread": null
+  },
+  {
+   "t": "2026-12-04 16:13",
+   "who": "scout",
+   "kind": "agent",
+   "title": null,
+   "text": "This is a genuinely new regulatory milestone: the first operating licence for laser enrichment in the US. For LEU it's mixed: more domestic enrichment capacity supports the fuel-security story, but laser enrichment could compete with Centrus's centrifuge business over time. I'd score it as meaningful but not a clear buy signal on its own.\n\nWhy: The licence is new and company-specific news with a real policy angle, so materiality is high. The desk's deal history for LEU shows weak follow-through (median -4.65% over 5 days after deals), so I'm not making a directional call on it.",
+   "tickers": [],
+   "art": null,
+   "thread": null
+  },
+  {
+   "t": "2026-12-04 16:13",
+   "who": "scout",
+   "kind": "alert",
+   "title": "News LEU (7/10)",
+   "text": "Global Laser Enrichment Gets World-First Operating License in US - Energy Intelligence - desk reviewing",
+   "tickers": [
+    "LEU"
+   ],
+   "art": null,
+   "thread": null
+  },
+  {
+   "t": "2026-12-04 16:15",
+   "who": "auditor",
+   "kind": "learn",
+   "title": null,
+   "text": "Note check (does each teammate use the stock files?): Scout used them in 96% of 1360 answers (mostly SECTOR Government and laws, SECTOR Countries); Level Analyst used them in 96% of 520 answers (mostly SECTOR Uranium market, VST Snapshot); Macro Analyst used them in 96% of 200 answers (mostly SECTOR Uranium market, SECTOR Government and laws); Risk Manager used them in 95% of 197 answers (mostly SECTOR Uranium market, TLN Snapshot); Portfolio Manager used them in 96% of 160 answers (mostly SECTOR Uranium market, LEU Snapshot); engineer used them in 97% of 146 answers (mostly SECTOR Uranium market, CEG Places and operations); News Investigator used them in 97% of 137 answers (mostly SECTOR Uranium market, TLN Snapshot); questioner used them in 93% of 120 answers (mostly TLN Snapshot, TLN News); Reviewer used them in 81% of 31 answers (mostly LEU Snapshot, desk_lessons_from_our_mistakes); Whale Watcher used them in 96% of 26 answers (mostly CCJ Ownership and analysts, CCJ Leadership and insiders); Crowd Reader used them in 84% of 25 answers (mostly CCJ Crowd, CEG Crowd); Researcher used them in 91% of 22 answers (mostly BWXT Snapshot, SECTOR Uranium market); Postmortem used them in 8",
+   "tickers": [],
+   "art": null,
+   "thread": null
   }
  ],
  "feed_people": {
@@ -116311,6 +116371,18 @@
    "r1": null,
    "r5": null,
    "r20": null
+  },
+  {
+   "ticker": "LEU",
+   "type": "policy_tariff",
+   "title": "Global Laser Enrichment Gets World-First Operating License in US - Energy Intelligence",
+   "date": "2026-12-04",
+   "price": 83.5,
+   "materiality": 7,
+   "direction_called": "up",
+   "r1": null,
+   "r5": null,
+   "r20": null
   }
  ],
  "postmortems": [
@@ -116524,42 +116596,42 @@
    "lesson": "For Patient Level buys, require the stop to sit at least about 1-2% below entry (or a few ATR) so ordinary intraday swings do not trigger it; a stop this tight on a 67-dollar miner is a sizing-and-placement problem, not a signal problem."
   }
  ],
- "intel_at": 1796417602.5261106,
+ "intel_at": 1796418537.7761183,
  "intel_health": {
-  "at": "2026-12-04 15:54",
+  "at": "2026-12-04 16:10",
   "sources": {
    "Cigar Lake": 5,
    "McArthur River / Key Lake": 7,
-   "Athabasca Basin": 16,
+   "Athabasca Basin": 15,
    "Saskatchewan wildfires": 1,
    "Rook I / Arrow": 9,
    "Wheeler River / Phoenix": 6,
    "Port Hope / Blind River": 1,
-   "Westinghouse": 9,
+   "Westinghouse": 8,
    "Kazakhstan": 11,
    "Niger": 14,
-   "Namibia": 49,
+   "Namibia": 48,
    "Russia supply": 11,
    "Piketon": 26,
    "HALEU": 12,
    "Wyoming ISR": 26,
    "South Texas ISR": 0,
    "White Mesa / Utah": 8,
-   "Rare earths (Energy Fuels)": 22,
+   "Rare earths (Energy Fuels)": 21,
    "Lynchburg / Erwin": 0,
-   "Naval reactors": 16,
-   "Crane / Three Mile Island": 3,
+   "Naval reactors": 15,
+   "Crane / Three Mile Island": 2,
    "Susquehanna": 7,
-   "Comanche Peak": 21,
+   "Comanche Peak": 20,
    "PJM grid": 12,
    "ERCOT grid": 28,
    "Data-center nuclear deals": 7,
    "Japan restarts": 3,
    "China new builds": 19,
-   "Truth Social: power and nuclear": 28,
-   "Trump on data centers and power": 48,
-   "Trump on nuclear and uranium": 45,
-   "Congress and laws": 12,
+   "Truth Social: power and nuclear": 27,
+   "Trump on data centers and power": 49,
+   "Trump on nuclear and uranium": 44,
+   "Congress and laws": 27,
    "NRC decisions": 29,
    "Energy Department": 100,
    "White House and executive orders": 52,
@@ -116568,27 +116640,29 @@
    "South Korea": 99,
    "Europe new builds": 54,
    "France and UK": 14,
-   "Middle East": 43,
+   "Middle East": 45,
    "Asia newcomers": 48,
    "Canada SMRs": 6,
-   "Big tech power deals": 38,
+   "Big tech power deals": 39,
    "Iran": 41,
    "North Korea": 99,
    "War zones": 20,
    "AUKUS and navies": 26,
    "Weapons programs": 29,
-   "Stockpiles and reserves": 16,
+   "Stockpiles and reserves": 17,
    "Sprott trust": 8,
-   "Uranium price": 59,
+   "Uranium price": 60,
    "US policy": 1,
    "Lawsuits and investigations": 69,
-   "Workers and jobs": 37,
+   "Workers and jobs": 34,
    "CBC Saskatchewan": 20,
    "World Nuclear News": 50,
    "Federal Register (uranium)": 13,
    "Federal Register (nuclear)": 31,
    "NRC event reports": 0,
-   "Player: Will Wade": 20,
+   "Player: Jeff St. John": 100,
+   "Player: NUCLEAR": 0,
+   "Player: TradeTech": 3,
    "SEC full-text: Cameco": 5,
    "SEC full-text: Cigar Lake": 1,
    "SEC full-text: McArthur River": 1,
@@ -116606,21 +116680,19 @@
    "SEC full-text: BWX Technologies": 3,
    "SEC full-text: Constellation Energy": 8,
    "SEC full-text: Crane Clean Energy Center": 0,
-   "SEC full-text: Vistra": 16,
+   "SEC full-text: Vistra": 14,
    "SEC full-text: Comanche Peak": 0,
    "SEC full-text: Talen Energy": 10,
    "SEC full-text: Susquehanna Steam Electric": 0,
-   "GDELT: data-center power": null,
-   "CourtListener": 0
+   "GDELT: our companies": 0,
+   "CourtListener": 1
   },
-  "failed": [
-   "GDELT: data-center power"
-  ]
+  "failed": []
  },
  "intel_view": {
-  "updated": "2026-12-04 16:05",
-  "total": 2404,
-  "week": 736,
+  "updated": "2026-12-04 16:16",
+  "total": 2405,
+  "week": 735,
   "places": {
    "Uranium price": 73,
    "South Korea": 63,
@@ -116663,40 +116735,40 @@
    }
   ],
   "health": {
-   "at": "2026-12-04 15:54",
+   "at": "2026-12-04 16:10",
    "sources": {
     "Cigar Lake": 5,
     "McArthur River / Key Lake": 7,
-    "Athabasca Basin": 16,
+    "Athabasca Basin": 15,
     "Saskatchewan wildfires": 1,
     "Rook I / Arrow": 9,
     "Wheeler River / Phoenix": 6,
     "Port Hope / Blind River": 1,
-    "Westinghouse": 9,
+    "Westinghouse": 8,
     "Kazakhstan": 11,
     "Niger": 14,
-    "Namibia": 49,
+    "Namibia": 48,
     "Russia supply": 11,
     "Piketon": 26,
     "HALEU": 12,
     "Wyoming ISR": 26,
     "South Texas ISR": 0,
     "White Mesa / Utah": 8,
-    "Rare earths (Energy Fuels)": 22,
+    "Rare earths (Energy Fuels)": 21,
     "Lynchburg / Erwin": 0,
-    "Naval reactors": 16,
-    "Crane / Three Mile Island": 3,
+    "Naval reactors": 15,
+    "Crane / Three Mile Island": 2,
     "Susquehanna": 7,
-    "Comanche Peak": 21,
+    "Comanche Peak": 20,
     "PJM grid": 12,
     "ERCOT grid": 28,
     "Data-center nuclear deals": 7,
     "Japan restarts": 3,
     "China new builds": 19,
-    "Truth Social: power and nuclear": 28,
-    "Trump on data centers and power": 48,
-    "Trump on nuclear and uranium": 45,
-    "Congress and laws": 12,
+    "Truth Social: power and nuclear": 27,
+    "Trump on data centers and power": 49,
+    "Trump on nuclear and uranium": 44,
+    "Congress and laws": 27,
     "NRC decisions": 29,
     "Energy Department": 100,
     "White House and executive orders": 52,
@@ -116705,27 +116777,29 @@
     "South Korea": 99,
     "Europe new builds": 54,
     "France and UK": 14,
-    "Middle East": 43,
+    "Middle East": 45,
     "Asia newcomers": 48,
     "Canada SMRs": 6,
-    "Big tech power deals": 38,
+    "Big tech power deals": 39,
     "Iran": 41,
     "North Korea": 99,
     "War zones": 20,
     "AUKUS and navies": 26,
     "Weapons programs": 29,
-    "Stockpiles and reserves": 16,
+    "Stockpiles and reserves": 17,
     "Sprott trust": 8,
-    "Uranium price": 59,
+    "Uranium price": 60,
     "US policy": 1,
     "Lawsuits and investigations": 69,
-    "Workers and jobs": 37,
+    "Workers and jobs": 34,
     "CBC Saskatchewan": 20,
     "World Nuclear News": 50,
     "Federal Register (uranium)": 13,
     "Federal Register (nuclear)": 31,
     "NRC event reports": 0,
-    "Player: Will Wade": 20,
+    "Player: Jeff St. John": 100,
+    "Player: NUCLEAR": 0,
+    "Player: TradeTech": 3,
     "SEC full-text: Cameco": 5,
     "SEC full-text: Cigar Lake": 1,
     "SEC full-text: McArthur River": 1,
@@ -116743,16 +116817,14 @@
     "SEC full-text: BWX Technologies": 3,
     "SEC full-text: Constellation Energy": 8,
     "SEC full-text: Crane Clean Energy Center": 0,
-    "SEC full-text: Vistra": 16,
+    "SEC full-text: Vistra": 14,
     "SEC full-text: Comanche Peak": 0,
     "SEC full-text: Talen Energy": 10,
     "SEC full-text: Susquehanna Steam Electric": 0,
-    "GDELT: data-center power": null,
-    "CourtListener": 0
+    "GDELT: our companies": 0,
+    "CourtListener": 1
    },
-   "failed": [
-    "GDELT: data-center power"
-   ]
+   "failed": []
   },
   "reactors": {
    "date": "2026-12-04",
@@ -120678,7 +120750,7 @@
    }
   ]
  },
- "dossier_at": 1796416752.639615,
+ "dossier_at": 1796418615.2990577,
  "sector_prices": {
   "_at": 1796413058.5557227,
   "Sprott Physical Uranium Trust (follows the uranium spot price)": {
@@ -120736,10 +120808,10 @@
    "name": "The nuclear sector",
    "price": null,
    "week_pct": null,
-   "built": "2026-12-04 15:39"
+   "built": "2026-12-04 16:10"
   }
  ],
- "heartbeat": "2026-12-04 16:05",
+ "heartbeat": "2026-12-04 16:16",
  "boss_watch": {
   "BWXT": "2026-12-01",
   "TLN": "2026-12-01",
@@ -120748,7 +120820,7 @@
   "VST": "2026-12-07",
   "SPY": "2026-12-09"
  },
- "_pushed_feed": 1530,
+ "_pushed_feed": 1533,
  "people_view": {
   "CCJ": {
    "ceo": "Mr. Timothy S. Gitzel",
@@ -120989,13 +121061,13 @@
  },
  "notes_audit": {
   "scout": {
-   "asked": 1359,
-   "used": 1300,
+   "asked": 1360,
+   "used": 1301,
    "notes": {
     "TLN Deals and contracts": 48,
     "CCJ Deals and contracts": 210,
     "BWXT Deals and contracts": 131,
-    "SECTOR Government and laws": 506,
+    "SECTOR Government and laws": 507,
     "UUUU Deals and contracts": 97,
     "SECTOR Countries": 402,
     "CEG Deals and contracts": 225,
@@ -121003,7 +121075,7 @@
     "NXE Deals and contracts": 38,
     "DNN Deals and contracts": 31,
     "BWXT Legal": 6,
-    "LEU Deals and contracts": 93,
+    "LEU Deals and contracts": 94,
     "UEC Deals and contracts": 37,
     "UUUU Legal": 72,
     "SECTOR Uranium market": 16,
@@ -121178,8 +121250,8 @@
    "since": "2026-11-23"
   },
   "investigator": {
-   "asked": 136,
-   "used": 132,
+   "asked": 137,
+   "used": 133,
    "notes": {
     "BWXT Deals and contracts": 4,
     "BWXT Snapshot": 7,
@@ -121198,11 +121270,11 @@
     "coming_up": 7,
     "NXE Snapshot": 6,
     "NXE Filings and company events": 4,
-    "LEU Snapshot": 20,
+    "LEU Snapshot": 21,
     "LEU Legal": 16,
     "LEU Leadership and insiders": 2,
     "LEU What history says": 7,
-    "LEU Deals and contracts": 6,
+    "LEU Deals and contracts": 7,
     "CEG Snapshot": 5,
     "CEG Deals and contracts": 8,
     "CEG What history says": 5,
@@ -121258,7 +121330,8 @@
     "SECTOR Dated events": 1,
     "NRC license tracker": 1,
     "LEU NRC tracker": 1,
-    "SECTOR Sprott liquidity shock": 1
+    "SECTOR Sprott liquidity shock": 1,
+    "SECTOR enrichment playbook": 1
    },
    "since": "2026-11-23"
   },
@@ -121339,17 +121412,17 @@
    "since": "2026-11-23"
   },
   "engineer": {
-   "asked": 145,
-   "used": 140,
+   "asked": 146,
+   "used": 141,
    "notes": {
     "SECTOR Reactors and power": 3,
     "CEG Places and operations": 58,
     "UEC Deals and contracts": 1,
     "UEC Places and operations": 15,
     "license_tracker": 11,
-    "LEU Business": 19,
+    "LEU Business": 20,
     "plants_now": 15,
-    "LEU Deals and contracts": 28,
+    "LEU Deals and contracts": 29,
     "LEU Places and operations": 28,
     "NRC license tracker": 3,
     "power_deals_and_fuel_policy": 7,
@@ -121392,7 +121465,7 @@
     "desk_research_archive": 3,
     "uranium_price": 1,
     "plants_now fuel_policy": 1,
-    "CCJ Business": 7,
+    "CCJ Business": 8,
     "license_tracker: GLE Paducah laser enrichment plant": 1,
     "BWXT Deals": 1,
     "SECTOR Fuel chain": 1,
@@ -133666,7 +133739,7 @@
   "Plant report:2026-12-03": true
  },
  "watchdog_since": "2026-11-23 16:09",
- "watchdog_last": "2026-12-04 16:05",
+ "watchdog_last": "2026-12-04 16:16",
  "earnings_read": [
   "0001193125-26-439858",
   "0001062993-26-005762",
@@ -134414,7 +134487,7 @@
  },
  "boss_notes": [],
  "reconcile": {
-  "date": "2026-12-03",
+  "date": "2026-12-04",
   "gaps": [],
   "ok": true
  },
@@ -135479,8 +135552,8 @@
    "stocktwits": {
     "doubleyou2": {
      "since": "2026-11-29",
-     "posts": 2255,
-     "eng": 14883,
+     "posts": 2260,
+     "eng": 14916,
      "tickers": [
       "LTBR",
       "NXE"
@@ -135489,8 +135562,8 @@
     },
     "BullseyeGains": {
      "since": "2026-11-29",
-     "posts": 2959,
-     "eng": 8201,
+     "posts": 2963,
+     "eng": 8207,
      "tickers": [
       "SMR",
       "VST",
@@ -135503,8 +135576,8 @@
     },
     "Napalm1": {
      "since": "2026-11-29",
-     "posts": 1353,
-     "eng": 13981,
+     "posts": 1356,
+     "eng": 14012,
      "tickers": [
       "NXE"
      ],
@@ -135512,8 +135585,8 @@
     },
     "GreenEnergy7B": {
      "since": "2026-11-29",
-     "posts": 2030,
-     "eng": 8911,
+     "posts": 2032,
+     "eng": 8920,
      "tickers": [
       "LEU",
       "VST"
@@ -135522,8 +135595,8 @@
     },
     "CryptoOwly": {
      "since": "2026-11-29",
-     "posts": 1775,
-     "eng": 9771,
+     "posts": 1780,
+     "eng": 9789,
      "tickers": [
       "ASPI"
      ],
@@ -135542,8 +135615,8 @@
     },
     "OldManLogan": {
      "since": "2026-11-29",
-     "posts": 1266,
-     "eng": 9868,
+     "posts": 1269,
+     "eng": 9882,
      "tickers": [
       "NXE",
       "UEC",
@@ -135553,8 +135626,8 @@
     },
     "AdamBrennan2": {
      "since": "2026-11-29",
-     "posts": 1829,
-     "eng": 6676,
+     "posts": 1834,
+     "eng": 6693,
      "tickers": [
       "BWXT",
       "CCJ",
@@ -135567,7 +135640,7 @@
     },
     "ElliottwaveForecast": {
      "since": "2026-11-29",
-     "posts": 2993,
+     "posts": 2999,
      "eng": 0,
      "tickers": [
       "CCJ",
@@ -135577,8 +135650,8 @@
     },
     "Comicguy": {
      "since": "2026-11-29",
-     "posts": 1656,
-     "eng": 6135,
+     "posts": 1657,
+     "eng": 6140,
      "tickers": [
       "UEC",
       "UUUU"
@@ -135587,8 +135660,8 @@
     },
     "Independentquest": {
      "since": "2026-11-29",
-     "posts": 926,
-     "eng": 9591,
+     "posts": 928,
+     "eng": 9610,
      "tickers": [
       "DNN",
       "ASPI"
@@ -135597,8 +135670,8 @@
     },
     "shillaxguys": {
      "since": "2026-11-30",
-     "posts": 942,
-     "eng": 9296,
+     "posts": 945,
+     "eng": 9320,
      "tickers": [
       "UUUU"
      ],
@@ -135606,8 +135679,8 @@
     },
     "goinbananas": {
      "since": "2026-11-29",
-     "posts": 1253,
-     "eng": 6658,
+     "posts": 1256,
+     "eng": 6672,
      "tickers": [
       "CCJ",
       "UEC",
@@ -135617,8 +135690,8 @@
     },
     "framus_morrigan": {
      "since": "2026-11-29",
-     "posts": 1533,
-     "eng": 4812,
+     "posts": 1535,
+     "eng": 4817,
      "tickers": [
       "ASPI",
       "LTBR",
@@ -135629,8 +135702,8 @@
     },
     "Renium": {
      "since": "2026-11-29",
-     "posts": 818,
-     "eng": 5188,
+     "posts": 819,
+     "eng": 5197,
      "tickers": [
       "DNN"
      ],
@@ -135638,8 +135711,8 @@
     },
     "Thelonius_Stonk": {
      "since": "2026-11-29",
-     "posts": 903,
-     "eng": 3164,
+     "posts": 905,
+     "eng": 3171,
      "tickers": [
       "BWXT",
       "NXE"
@@ -135648,8 +135721,8 @@
     },
     "Zeroletdown": {
      "since": "2026-11-29",
-     "posts": 902,
-     "eng": 2706,
+     "posts": 904,
+     "eng": 2712,
      "tickers": [
       "TLN"
      ],
@@ -135657,7 +135730,7 @@
     },
     "SuperGreenToday": {
      "since": "2026-11-29",
-     "posts": 1237,
+     "posts": 1239,
      "eng": 643,
      "tickers": [
       "CCJ",
@@ -135671,8 +135744,8 @@
     },
     "topstockalerts": {
      "since": "2026-11-29",
-     "posts": 988,
-     "eng": 1393,
+     "posts": 991,
+     "eng": 1395,
      "tickers": [
       "ASPI",
       "BWXT",
@@ -135683,8 +135756,8 @@
     },
     "cmhuff": {
      "since": "2026-11-29",
-     "posts": 452,
-     "eng": 3164,
+     "posts": 453,
+     "eng": 3171,
      "tickers": [
       "DNN"
      ],
@@ -135692,8 +135765,8 @@
     },
     "ABV55921": {
      "since": "2026-11-29",
-     "posts": 451,
-     "eng": 3157,
+     "posts": 452,
+     "eng": 3164,
      "tickers": [
       "LTBR"
      ],
@@ -135701,8 +135774,8 @@
     },
     "etradebaby": {
      "since": "2026-11-29",
-     "posts": 484,
-     "eng": 2818,
+     "posts": 487,
+     "eng": 2832,
      "tickers": [
       "DNN",
       "LEU"
@@ -135729,8 +135802,8 @@
     },
     "JRTrader0829": {
      "since": "2026-11-29",
-     "posts": 452,
-     "eng": 2260,
+     "posts": 453,
+     "eng": 2265,
      "tickers": [
       "BWXT"
      ],
@@ -135738,8 +135811,8 @@
     },
     "DoinkTheClownExplains": {
      "since": "2026-11-29",
-     "posts": 451,
-     "eng": 2255,
+     "posts": 452,
+     "eng": 2260,
      "tickers": [
       "LTBR"
      ],
@@ -135747,8 +135820,8 @@
     },
     "Madseason12": {
      "since": "2026-11-29",
-     "posts": 451,
-     "eng": 2255,
+     "posts": 452,
+     "eng": 2260,
      "tickers": [
       "LTBR"
      ],
@@ -135856,8 +135929,8 @@
     },
     "Yagangsta": {
      "since": "2026-11-29",
-     "posts": 251,
-     "eng": 1135,
+     "posts": 252,
+     "eng": 1138,
      "tickers": [
       "ASPI"
      ],
@@ -135919,8 +135992,8 @@
     },
     "Srinivas111": {
      "since": "2026-11-29",
-     "posts": 180,
-     "eng": 747,
+     "posts": 181,
+     "eng": 750,
      "tickers": [
       "GEV"
      ],
@@ -136604,7 +136677,6 @@
   },
   "hist": {
    "ASPI": [
-    20.24,
     18.75,
     19.19,
     21.52,
@@ -136802,6 +136874,7 @@
     6.5,
     6.1,
     6.09,
+    5.84,
     5.84,
     5.84
    ],
@@ -137015,7 +137088,6 @@
     0.16,
     0.16,
     0.16,
-    0.16,
     0.15,
     0.15,
     0.15,
@@ -137183,6 +137255,7 @@
     0.15,
     0.15,
     0.15,
+    0.14,
     0.14,
     0.14,
     0.14,
@@ -137243,7 +137316,6 @@
     0.24,
     0.24,
     0.24,
-    0.24,
     0.23,
     0.23,
     0.23,
@@ -137409,7 +137481,8 @@
     0.41,
     0.41,
     0.41,
-    0.41
+    0.41,
+    0.39
    ],
    "DNN": [
     0.1,
@@ -137489,7 +137562,6 @@
     0.1,
     0.1,
     0.1,
-    0.1,
     0.09,
     0.09,
     0.09,
@@ -137555,6 +137627,7 @@
     0.1,
     0.1,
     0.1,
+    0.09,
     0.09,
     0.09,
     0.09,
@@ -137614,7 +137687,6 @@
     0.09
    ],
    "GEV": [
-    0.69,
     0.69,
     0.69,
     0.69,
@@ -137813,11 +137885,11 @@
     1.08,
     1.08,
     1.08,
+    1.08,
     1.08
    ],
    "LEU": [
     0.1,
-    0.1,
     0.11,
     0.11,
     0.11,
@@ -138013,6 +138085,7 @@
     0.12,
     0.12,
     0.12,
+    0.11,
     0.11,
     0.11,
     0.11
@@ -138230,7 +138303,6 @@
     1.23,
     1.23,
     1.23,
-    1.23,
     0.66,
     0.66,
     0.66,
@@ -138417,6 +138489,7 @@
     0.34,
     0.34,
     0.34,
+    0.32,
     0.32,
     0.32,
     0.32
@@ -138625,7 +138698,6 @@
    ],
    "OKLO": [
     0.82,
-    0.82,
     0.8,
     0.8,
     0.99,
@@ -138823,10 +138895,10 @@
     1.06,
     1.12,
     1.35,
-    1.66
+    1.66,
+    1.99
    ],
    "SMR": [
-    0.59,
     0.59,
     0.59,
     0.59,
@@ -139023,6 +139095,7 @@
     0.45,
     0.45,
     0.45,
+    0.44,
     0.44,
     0.44,
     0.44
@@ -139240,7 +139313,6 @@
     0.49,
     0.49,
     0.49,
-    0.49,
     0.47,
     0.47,
     0.47,
@@ -139429,6 +139501,7 @@
     0.62,
     0.62,
     0.62,
+    0.62,
     0.62
    ],
    "UUUU": [
@@ -139439,7 +139512,6 @@
     0.61,
     0.61,
     0.61,
-    0.61,
     0.59,
     0.59,
     0.59,
@@ -139627,6 +139699,7 @@
     0.4,
     0.4,
     0.4,
+    0.39,
     0.39,
     0.39,
     0.39,
@@ -139636,7 +139709,6 @@
    "VST": [
     0.6,
     0.6,
-    0.6,
     0.61,
     0.61,
     0.63,
@@ -139822,6 +139894,7 @@
     0.58,
     0.58,
     0.58,
+    0.56,
     0.56,
     0.56,
     0.56,
@@ -139837,7 +139910,7 @@
    ],
    "SECTOR": []
   },
-  "at": "2026-12-04 15:53",
+  "at": "2026-12-04 16:08",
   "sources": {
    "stocktwits": "ok",
    "reddit": "no key (REDDIT_CLIENT_ID / REDDIT_SECRET)",
@@ -139851,7 +139924,7 @@
      "per_hour": 5.84,
      "bull": 5,
      "bear": 0,
-     "watchers": 6911,
+     "watchers": 6912,
      "top": [
       {
        "who": "FML1489",
@@ -139874,7 +139947,7 @@
      ]
     },
     "reddit_mentions": {
-     "rank": 760,
+     "rank": 759,
      "mentions_24h": 1,
      "prev_24h": 1
     },
@@ -139945,8 +140018,8 @@
    },
    "CEG": {
     "stocktwits": {
-     "per_hour": 0.41,
-     "bull": 10,
+     "per_hour": 0.39,
+     "bull": 9,
      "bear": 1,
      "watchers": 13024,
      "top": [
@@ -139970,7 +140043,7 @@
       }
      ]
     },
-    "vs_normal": 1.3
+    "vs_normal": 1.2
    },
    "DNN": {
     "stocktwits": {
@@ -140000,7 +140073,7 @@
      ]
     },
     "reddit_mentions": {
-     "rank": 417,
+     "rank": 416,
      "mentions_24h": 1,
      "prev_24h": 1
     },
@@ -140125,24 +140198,6 @@
       }
      ]
     },
-    "bluesky": {
-     "posts": 2,
-     "eng": 0,
-     "top": [
-      {
-       "who": "byteseu.bsky.social",
-       "text": "3 Nuclear Energy Stocks to Watch in 2027 https://www.byteseu.com/2568140/ As nuclear energy gears up to become a more prominent energy source, Constellation, Oklo, and Nano Nuclear are all worth watch",
-       "eng": 0,
-       "link": "https://bsky.app/profile/byteseu.bsky.social/post/3n3unjfzhhc2l"
-      },
-      {
-       "who": "byteseu.bsky.social",
-       "text": "3 Nuclear Energy Stocks to Watch in 2027 https://www.byteseu.com/2568140/ As nuclear energy gears up to become a more prominent energy source, Constellation, Oklo, and Nano Nuclear are all worth watch",
-       "eng": 0,
-       "link": "https://bsky.app/profile/byteseu.bsky.social/post/3n3unjfzhhc2l"
-      }
-     ]
-    },
     "vs_normal": 0.7
    },
    "NXE": {
@@ -140176,17 +140231,11 @@
    },
    "OKLO": {
     "stocktwits": {
-     "per_hour": 1.66,
-     "bull": 7,
+     "per_hour": 1.99,
+     "bull": 5,
      "bear": 4,
      "watchers": 40684,
      "top": [
-      {
-       "who": "Traydsman",
-       "text": "$OKLO needs a good #GME style squeeze. Spread the word and hold. IMO - #CAR #KSS #TMDX #CHTR",
-       "likes": 3,
-       "followers": 16
-      },
       {
        "who": "Kaleoinvestor",
        "text": "$OKLO Buying at these levels.",
@@ -140198,22 +140247,28 @@
        "text": "$OKLO $NNE $SMR $XE all getting smashed for the past 14 months. This is a longterm hold. It should have never gone up soo much. It did so it had to fall. Should",
        "likes": 2,
        "followers": 499
+      },
+      {
+       "who": "Pilot_Trader",
+       "text": "$OKLO just became a bag holder.",
+       "likes": 1,
+       "followers": 43
       }
      ]
     },
     "reddit_mentions": {
-     "rank": 807,
+     "rank": 806,
      "mentions_24h": 1,
      "prev_24h": 1
     },
-    "vs_normal": 2.0
+    "vs_normal": 2.4
    },
    "SMR": {
     "stocktwits": {
      "per_hour": 0.44,
      "bull": 9,
      "bear": 1,
-     "watchers": 25410,
+     "watchers": 25409,
      "top": [
       {
        "who": "itsallaboutheoptions",
@@ -140236,7 +140291,7 @@
      ]
     },
     "reddit_mentions": {
-     "rank": 752,
+     "rank": 751,
      "mentions_24h": 1,
      "prev_24h": 1
     },
@@ -140299,7 +140354,7 @@
      ]
     },
     "reddit_mentions": {
-     "rank": 674,
+     "rank": 673,
      "mentions_24h": 1,
      "prev_24h": 1
     },
@@ -140309,7 +140364,7 @@
     "stocktwits": {
      "per_hour": 0.39,
      "bull": 15,
-     "bear": 1,
+     "bear": 2,
      "watchers": 23575,
      "top": [
       {
@@ -140333,7 +140388,7 @@
      ]
     },
     "reddit_mentions": {
-     "rank": 416,
+     "rank": 415,
      "mentions_24h": 1,
      "prev_24h": null
     },
@@ -140367,7 +140422,7 @@
      ]
     },
     "reddit_mentions": {
-     "rank": 368,
+     "rank": 367,
      "mentions_24h": 1,
      "prev_24h": 1
     },
@@ -140375,7 +140430,7 @@
    }
   },
   "saved_at": 1796417592,
-  "last_run": 1796417602.3731751,
+  "last_run": 1796418537.7756078,
   "posted": {
    "2026-12-04": [
     "ASPI StockTwits chatter 6.4x its normal",
@@ -141032,6 +141087,16 @@
     "materiality": 7,
     "event_type": "policy_tariff",
     "result": null
+   },
+   {
+    "ticker": "LEU",
+    "ts": 1796411297,
+    "title": "Global Laser Enrichment Gets World-First Operating License in US - Energy Intelligence",
+    "source": "Google News: \"uranium enrichment\" United States",
+    "direction": "up",
+    "materiality": 7,
+    "event_type": "policy_tariff",
+    "result": null
    }
   ],
   "record": {
@@ -141157,67 +141222,67 @@
  "news_pending": [],
  "egress": {
   "month": "2026-12",
-  "bytes": 421641766,
-  "last_tx": 1233306872,
+  "bytes": 423112059,
+  "last_tx": 1234777165,
   "since": "2026-11-29 18:35",
   "parts": {
    "_month": "2026-12",
    "_start_bytes": 0,
    "_since": "2026-12-01 00:01",
    "fetch": [
-    140606566,
-    222125
+    140928675,
+    222641
    ],
    "fetch_new_connections": [
     0,
     1338
    ],
    "ai": [
-    44104950,
-    1328
+    44658829,
+    1339
    ],
-   "_other_bytes": 163253029,
+   "_other_bytes": 163806555,
    "git": [
-    73677221,
-    540
+    73718000,
+    542
    ]
   },
-  "mb": 421.6,
-  "projected_month_mb": 2670,
+  "mb": 423.1,
+  "projected_month_mb": 2675,
   "split_pct": {
    "fetch": 33,
-   "ai": 10,
+   "ai": 11,
    "git": 17,
    "other": 39
   }
  },
- "source_health_at": 1796418146.8317614,
+ "source_health_at": 1796418827.6654003,
  "source_health": {
-  "at": "2026-12-04 16:02",
+  "at": "2026-12-04 16:13",
   "sites": {
    "news.google.com": {
-    "calls_24h": 23608,
-    "failed_24h": 260,
+    "calls_24h": 23839,
+    "failed_24h": 261,
     "status": "ok",
     "cool_min_left": 0,
     "last_error": "HTTP 429",
     "gone": [],
-    "last_ok": 1796418146
+    "last_ok": 1796418813
    },
    "feeds.finance.yahoo.com": {
-    "calls_24h": 14300,
+    "calls_24h": 14406,
     "failed_24h": 0,
     "status": "ok",
     "cool_min_left": 0,
     "last_error": "",
     "gone": [],
-    "last_ok": 1796418146
+    "last_ok": 1796418813
    },
    "data.sec.gov": {
-    "calls_24h": 11116,
+    "calls_24h": 11196,
     "failed_24h": 0,
     "paced": {
-     "today": 10208,
+     "today": 10288,
      "day": null,
      "hour": null,
      "minute": null,
@@ -141227,13 +141292,13 @@
     "cool_min_left": 0,
     "last_error": "",
     "gone": [],
-    "last_ok": 1796418146
+    "last_ok": 1796418813
    },
    "efts.sec.gov": {
-    "calls_24h": 1848,
+    "calls_24h": 1869,
     "failed_24h": 0,
     "paced": {
-     "today": 1680,
+     "today": 1701,
      "day": null,
      "hour": null,
      "minute": null,
@@ -141243,49 +141308,49 @@
     "cool_min_left": 0,
     "last_error": "",
     "gone": [],
-    "last_ok": 1796417660
+    "last_ok": 1796418591
    },
    "api.stocktwits.com": {
-    "calls_24h": 1418,
+    "calls_24h": 1434,
     "failed_24h": 0,
     "status": "ok",
     "cool_min_left": 0,
     "last_error": "",
     "gone": [],
-    "last_ok": 1796417600
+    "last_ok": 1796418535
    },
    "www.cameco.com": {
-    "calls_24h": 1112,
+    "calls_24h": 1120,
     "failed_24h": 0,
     "status": "ok",
     "cool_min_left": 0,
     "last_error": "",
     "gone": [],
-    "last_ok": 1796418139
-   },
-   "apewisdom.io": {
-    "calls_24h": 1056,
-    "failed_24h": 0,
-    "status": "ok",
-    "cool_min_left": 0,
-    "last_error": "",
-    "gone": [],
-    "last_ok": 1796417592
+    "last_ok": 1796418807
    },
    "api.bsky.app": {
-    "calls_24h": 1056,
+    "calls_24h": 1068,
     "failed_24h": 0,
     "status": "ok",
     "cool_min_left": 0,
     "last_error": "",
     "gone": [],
-    "last_ok": 1796417602
+    "last_ok": 1796418538
+   },
+   "apewisdom.io": {
+    "calls_24h": 1065,
+    "failed_24h": 0,
+    "status": "ok",
+    "cool_min_left": 0,
+    "last_error": "",
+    "gone": [],
+    "last_ok": 1796418528
    },
    "data.alpaca.markets": {
-    "calls_24h": 790,
+    "calls_24h": 798,
     "failed_24h": 1,
     "paced": {
-     "today": 718,
+     "today": 726,
      "day": null,
      "hour": null,
      "minute": 180,
@@ -141295,103 +141360,103 @@
     "cool_min_left": 0,
     "last_error": "URLError",
     "gone": [],
-    "last_ok": 1796417987
+    "last_ok": 1796418808
    },
    "www.federalregister.gov": {
-    "calls_24h": 666,
+    "calls_24h": 672,
     "failed_24h": 1,
     "status": "ok",
     "cool_min_left": 0,
     "last_error": "URLError",
     "gone": [],
-    "last_ok": 1796418139
+    "last_ok": 1796418808
    },
    "www.nrc.gov": {
-    "calls_24h": 340,
+    "calls_24h": 343,
     "failed_24h": 2,
     "status": "ok",
     "cool_min_left": 0,
     "last_error": "URLError",
     "gone": [],
-    "last_ok": 1796418139
+    "last_ok": 1796418808
    },
    "www.world-nuclear-news.org": {
-    "calls_24h": 333,
+    "calls_24h": 336,
     "failed_24h": 0,
     "status": "ok",
     "cool_min_left": 0,
     "last_error": "",
     "gone": [],
-    "last_ok": 1796418140
+    "last_ok": 1796418808
    },
    "www.ans.org": {
-    "calls_24h": 245,
+    "calls_24h": 247,
     "failed_24h": 0,
     "status": "ok",
     "cool_min_left": 0,
     "last_error": "",
     "gone": [],
-    "last_ok": 1796418139
+    "last_ok": 1796418808
    },
    "www.prnewswire.com": {
-    "calls_24h": 245,
+    "calls_24h": 247,
     "failed_24h": 1,
     "status": "ok",
     "cool_min_left": 0,
     "last_error": "URLError",
     "gone": [],
-    "last_ok": 1796418139
+    "last_ok": 1796418807
    },
    "www.utilitydive.com": {
-    "calls_24h": 245,
+    "calls_24h": 247,
     "failed_24h": 0,
     "status": "ok",
     "cool_min_left": 0,
     "last_error": "",
     "gone": [],
-    "last_ok": 1796418139
+    "last_ok": 1796418807
    },
    "www.datacenterdynamics.com": {
-    "calls_24h": 245,
+    "calls_24h": 247,
     "failed_24h": 1,
     "status": "ok",
     "cool_min_left": 0,
     "last_error": "URLError",
     "gone": [],
-    "last_ok": 1796418139
+    "last_ok": 1796418808
    },
    "www.powermag.com": {
-    "calls_24h": 245,
+    "calls_24h": 247,
     "failed_24h": 1,
     "status": "ok",
     "cool_min_left": 0,
     "last_error": "URLError",
     "gone": [],
-    "last_ok": 1796418139
+    "last_ok": 1796418807
    },
    "www.iaea.org": {
-    "calls_24h": 245,
+    "calls_24h": 247,
     "failed_24h": 4,
     "status": "ok",
     "cool_min_left": 0,
     "last_error": "URLError",
     "gone": [],
-    "last_ok": 1796418140
+    "last_ok": 1796418808
    },
    "www.cbc.ca": {
-    "calls_24h": 88,
+    "calls_24h": 89,
     "failed_24h": 0,
     "status": "ok",
     "cool_min_left": 0,
     "last_error": "",
     "gone": [],
-    "last_ok": 1796417642
+    "last_ok": 1796418577
    },
    "www.courtlistener.com": {
-    "calls_24h": 87,
+    "calls_24h": 89,
     "failed_24h": 12,
     "paced": {
-     "today": 85,
+     "today": 87,
      "day": 125,
      "hour": 50,
      "minute": 5,
@@ -141401,7 +141466,7 @@
     "cool_min_left": 0,
     "last_error": "URLError",
     "gone": [],
-    "last_ok": 1796416752
+    "last_ok": 1796418615
    },
    "api.ercot.com": {
     "calls_24h": 47,
@@ -141420,38 +141485,47 @@
     "last_ok": 1796416488
    },
    "api.gdeltproject.org": {
-    "calls_24h": 44,
-    "failed_24h": 36,
+    "calls_24h": 45,
+    "failed_24h": 37,
     "paced": {
-     "today": 42,
+     "today": 43,
      "day": null,
      "hour": null,
      "minute": null,
      "limit": "GDELT DOC API: one request every 5 seconds"
     },
     "status": "cooling",
-    "cool_min_left": 6,
+    "cool_min_left": 56,
     "last_error": "HTTP 429",
     "gone": [],
     "last_ok": 1796398740
    },
    "www.canarymedia.com": {
-    "calls_24h": 44,
+    "calls_24h": 45,
     "failed_24h": 0,
     "status": "ok",
     "cool_min_left": 0,
     "last_error": "",
     "gone": [],
-    "last_ok": 1796415810
+    "last_ok": 1796418579
    },
    "www.uranium.info": {
-    "calls_24h": 44,
+    "calls_24h": 45,
     "failed_24h": 0,
     "status": "ok",
     "cool_min_left": 0,
     "last_error": "",
     "gone": [],
-    "last_ok": 1796415812
+    "last_ok": 1796418580
+   },
+   "world-nuclear-news.org": {
+    "calls_24h": 45,
+    "failed_24h": 0,
+    "status": "ok",
+    "cool_min_left": 0,
+    "last_error": "",
+    "gone": [],
+    "last_ok": 1796418580
    },
    "www.bloomberg.com": {
     "calls_24h": 44,
@@ -141461,15 +141535,6 @@
     "last_error": "",
     "gone": [],
     "last_ok": 1796417644
-   },
-   "world-nuclear-news.org": {
-    "calls_24h": 44,
-    "failed_24h": 0,
-    "status": "ok",
-    "cool_min_left": 0,
-    "last_error": "",
-    "gone": [],
-    "last_ok": 1796415811
    },
    "api.eia.gov": {
     "calls_24h": 41,
@@ -142271,6 +142336,15 @@
    "seen": 1796403962,
    "lag_min": 6,
    "materiality": 6
+  },
+  {
+   "ticker": "LEU",
+   "title": "Global Laser Enrichment Gets World-First Operating License in US - Energy Intelligence",
+   "source": "Google News: \"uranium enrichment\" United States",
+   "published": 1796411297,
+   "seen": 1796418815,
+   "lag_min": 125,
+   "materiality": 7
   }
  ],
  "candles1_backfill": {
@@ -142282,7 +142356,7 @@
   "last": "2026-11-30 04:00",
   "feed": "sip"
  },
- "hunt_at": 1796417795.3258545,
+ "hunt_at": 1796418744.904864,
  "hunt": {
   "open": 0,
   "closed_now": 0,
@@ -142290,7 +142364,7 @@
    "at": "2026-12-04 15:17",
    "item": "thin_card-27100a970e",
    "trouble": "",
-   "hours_since": 0.7,
+   "hours_since": 0.9,
    "siblings_failed": [],
    "research_minutes_today": 52
   },
@@ -142358,7 +142432,7 @@
   },
   "_t": 1796411934.2879593
  },
- "radar_live_at": 1796417795.2814264,
+ "radar_live_at": 1796418463.3844306,
  "overnight_health": {
   "at": "2026-12-04 03:56",
   "priced": [
@@ -142866,16 +142940,18 @@
   }
  },
  "web_search_health": {
-  "ok": 11,
+  "ok": 12,
   "errors": {
-   "max_uses_exceeded": 1
+   "max_uses_exceeded": 2
   },
   "last": {
-   "at": "2026-12-02 15:50",
-   "role": "pm",
+   "at": "2026-12-04 16:13",
+   "role": "investigator",
    "model": "claude-haiku-5-5",
-   "searches_ok": 0,
-   "errors": {},
+   "searches_ok": 1,
+   "errors": {
+    "max_uses_exceeded": 1
+   },
    "tool": "web_search_20250305"
   }
  },
@@ -143252,7 +143328,7 @@
     "TIINGO_API_KEY"
    ]
   },
-  "checked_at": "2026-12-04 16:00",
+  "checked_at": "2026-12-04 16:05",
   "coverage": {
    "covered": [
     "ALPACA_KEY",
@@ -143275,11 +143351,17 @@
    "not_hideable": []
   },
   "private_check_errors": 0,
-  "private_checked_at": "2026-12-04 16:00"
+  "private_checked_at": "2026-12-04 16:05"
  },
  "jobs_running": {
-  "at": "2026-12-04 16:05",
-  "jobs": []
+  "at": "2026-12-04 16:16",
+  "jobs": [
+   {
+    "job": "options_rec.py full rest",
+    "since": "16:11",
+    "minutes": 6
+   }
+  ]
  },
  "putbook_view": {
   "open": 8,
@@ -143696,7 +143778,7 @@
  "page_check": {
   "day": "2026-12-04",
   "problems": [],
-  "t": 1796416820.930086,
+  "t": 1796418678.9854,
   "streak": {},
   "now": []
  },
@@ -144557,10 +144639,10 @@
    "jackpot_trade": "2026-12-04 15:46",
    "options_full": "2026-12-04 15:46",
    "park": "2026-12-04 15:53",
-   "review_done": "2026-12-03 16:06",
-   "options_full_rest": "2026-12-03 16:12",
-   "reconcile": "2026-12-03 16:12",
-   "notecheck": "2026-12-03 16:18",
+   "review_done": "2026-12-04 16:07",
+   "options_full_rest": "2026-12-04 16:12",
+   "reconcile": "2026-12-04 16:12",
+   "notecheck": "2026-12-04 16:16",
    "radar": "2026-12-03 16:22",
    "recent": "2026-12-03 16:22",
    "putbook_check": "2026-12-03 16:33",
@@ -144574,7 +144656,8 @@
    "insiders_up": "2026-12-03 17:33",
    "misses": "2026-12-03 20:06",
    "burst": "2026-12-04 12:15",
-   "cycle_error": "2026-12-04 02:39"
+   "cycle_error": "2026-12-04 02:39",
+   "weekly_review_done": "2026-12-04 16:07"
   },
   "since": "2026-12-02 17:45",
   "alerted": {
@@ -144582,10 +144665,10 @@
    "misses|the 4:30 PM misses review|2026-12-03": 1796337043.9395144
   },
   "worked": {
-   "scout": "2026-12-04 16:01",
+   "scout": "2026-12-04 16:13",
    "questioner": "2026-12-04 16:00",
    "risk": "2026-12-04 16:05",
-   "engineer": "2026-12-04 14:01",
+   "engineer": "2026-12-04 16:13",
    "macro": "2026-12-04 14:01",
    "pm": "2026-12-04 15:00",
    "whale": "2026-12-04 14:01",
@@ -144596,7 +144679,7 @@
    "island_macro": "2026-12-04 15:21",
    "island_options_jackpot": "2026-12-04 15:21",
    "island_momentum": "2026-12-04 15:21",
-   "investigator": "2026-12-04 14:01",
+   "investigator": "2026-12-04 16:13",
    "researcher": "2026-12-04 16:05",
    "review": "2026-12-04 16:05",
    "misses": "2026-12-03 16:30",
@@ -144812,32 +144895,32 @@
    },
    "2026-12-04": {
     "radar": {
-     "checks": 122,
+     "checks": 123,
      "woke": 0
     },
     "scout": {
-     "checks": 436,
-     "woke": 106
+     "checks": 444,
+     "woke": 107
     },
     "exec": {
-     "checks": 436,
+     "checks": 444,
      "woke": 0
     },
     "watchdog": {
-     "checks": 436,
+     "checks": 444,
      "woke": 0
     },
     "postmortem": {
-     "checks": 436,
+     "checks": 444,
      "woke": 3
     },
     "social": {
-     "checks": 61,
+     "checks": 62,
      "woke": 0
     },
     "engineer": {
      "checks": 0,
-     "woke": 9
+     "woke": 10
     },
     "questioner": {
      "checks": 6,
@@ -144901,7 +144984,7 @@
     },
     "investigator": {
      "checks": 0,
-     "woke": 2
+     "woke": 3
     },
     "optspec": {
      "checks": 1,
@@ -144918,6 +145001,14 @@
     "strategist": {
      "checks": 0,
      "woke": 2
+    },
+    "options": {
+     "checks": 1,
+     "woke": 0
+    },
+    "officer": {
+     "checks": 1,
+     "woke": 0
     }
    }
   },
@@ -144952,7 +145043,7 @@
    "tgbuy": 1,
    "optmark": 8,
    "park": 8,
-   "notecheck": 10,
+   "notecheck": 11,
    "recent": 7,
    "intraday_backfill": 1,
    "intraday": 7,
@@ -144960,7 +145051,7 @@
    "radarres": 8,
    "sput": 8,
    "intraday_backfill_t": 1,
-   "reconcile": 7,
+   "reconcile": 8,
    "tidy_v": 1,
    "answered_v": 1,
    "git_push": 3,
@@ -145002,7 +145093,7 @@
    "team_session": 5,
    "options_full": 5,
    "fundamentals_t": 1,
-   "options_full_rest": 4,
+   "options_full_rest": 5,
    "eia_switch_t": 1,
    "sbs_day": 1,
    "pattern_lab": 4,
@@ -145052,8 +145143,8 @@
    "wakes": "a big market move (huddle) or your post",
    "trigger_only": false,
    "next": "Mon 7:00 AM (the 7 AM check-in)",
-   "checked": "2026-12-04 15:53",
-   "posted": "2026-12-04 15:53",
+   "checked": "2026-12-04 16:05",
+   "posted": "2026-12-04 16:05",
    "result": "posted",
    "late": null
   },
@@ -145062,7 +145153,7 @@
    "wakes": null,
    "trigger_only": false,
    "next": null,
-   "checked": "2026-12-04 16:04",
+   "checked": "2026-12-04 16:15",
    "posted": "2026-12-04 12:30",
    "result": "nothing to post",
    "late": null
@@ -145071,9 +145162,9 @@
    "runs": "trading days after the close: books vs the broker (4:10 PM) and the evening review",
    "wakes": null,
    "trigger_only": false,
-   "next": "Fri 4:10 PM (the 4:10 PM books check)",
-   "checked": "2026-12-03 16:12",
-   "posted": "2026-12-03 16:05",
+   "next": "Mon 4:10 PM (the 4:10 PM books check)",
+   "checked": "2026-12-04 16:12",
+   "posted": "2026-12-04 16:05",
    "result": "nothing to post",
    "late": null
   },
@@ -145092,9 +145183,9 @@
    "wakes": null,
    "trigger_only": false,
    "next": "Fri 4:45 PM (the Friday drift check)",
-   "checked": "2026-11-27 16:08",
-   "posted": "2026-11-27 16:08",
-   "result": "posted",
+   "checked": "2026-12-04 16:07",
+   "posted": "2026-12-04 16:05",
+   "result": "nothing to post",
    "late": null
   },
   "watchdog": {
@@ -145102,7 +145193,7 @@
    "wakes": null,
    "trigger_only": false,
    "next": null,
-   "checked": "2026-12-04 16:04",
+   "checked": "2026-12-04 16:15",
    "posted": "2026-12-03 17:30",
    "result": "nothing to post",
    "late": null
@@ -145132,8 +145223,8 @@
    "wakes": null,
    "trigger_only": false,
    "next": "Mon 4:05 PM (the evening review)",
-   "checked": "2026-12-03 16:06",
-   "posted": "2026-12-03 16:05",
+   "checked": "2026-12-04 16:07",
+   "posted": "2026-12-04 16:05",
    "result": "nothing to post",
    "late": null
   },
@@ -145141,10 +145232,10 @@
    "runs": "trading days 3:45-6 PM: saves every option price",
    "wakes": null,
    "trigger_only": false,
-   "next": "Fri 4:10 PM (the after-close option chains)",
-   "checked": "2026-12-04 15:40",
+   "next": "Mon 4:10 PM (the after-close option chains)",
+   "checked": "2026-12-04 16:12",
    "posted": "2026-12-04 15:40",
-   "result": "posted",
+   "result": "nothing to post",
    "late": null
   },
   "scout": {
@@ -145152,8 +145243,8 @@
    "wakes": "a new headline about our stocks",
    "trigger_only": false,
    "next": null,
-   "checked": "2026-12-04 16:04",
-   "posted": "2026-12-04 07:07",
+   "checked": "2026-12-04 16:15",
+   "posted": "2026-12-04 16:13",
    "result": "nothing to post",
    "late": null
   },
@@ -145162,8 +145253,8 @@
    "wakes": "an important headline or a results release",
    "trigger_only": false,
    "next": "Fri 6:00 PM (the 6 PM results reader)",
-   "checked": "2026-12-04 14:01",
-   "posted": "2026-12-04 14:01",
+   "checked": "2026-12-04 16:13",
+   "posted": "2026-12-04 16:13",
    "result": "posted",
    "late": null
   },
@@ -145222,9 +145313,9 @@
    "wakes": "a mistake as it happens (instant review)",
    "trigger_only": false,
    "next": "Fri 5:00 PM (the Friday mistakes review)",
-   "checked": "2026-12-04 09:35",
-   "posted": "2026-12-04 09:35",
-   "result": "posted",
+   "checked": "2026-12-04 16:07",
+   "posted": "2026-12-04 16:06",
+   "result": "nothing to post",
    "late": null
   },
   "macro": {
@@ -145241,7 +145332,7 @@
    "runs": "every 2 hours, 7 AM-9 PM, every day: asks what nobody noticed; and checks your claims before the team answers",
    "wakes": "your post (fact check)",
    "trigger_only": false,
-   "next": "Fri 6:05 PM (the 2-hourly question)",
+   "next": "Fri 6:16 PM (the 2-hourly question)",
    "checked": "2026-12-04 16:02",
    "posted": "2026-12-04 16:01",
    "result": "nothing to post",
@@ -145262,8 +145353,8 @@
    "wakes": "plant, fuel or licensing news",
    "trigger_only": false,
    "next": "Fri 5:30 PM (the 5:30 PM licensing check)",
-   "checked": "2026-12-04 14:01",
-   "posted": "2026-12-04 14:01",
+   "checked": "2026-12-04 16:13",
+   "posted": "2026-12-04 16:13",
    "result": "posted",
    "late": null
   },
@@ -145292,8 +145383,8 @@
    "wakes": "every buy before it's placed",
    "trigger_only": false,
    "next": "Sun 5:00 PM (the Sunday red team)",
-   "checked": "2026-12-04 14:01",
-   "posted": "2026-12-04 14:01",
+   "checked": "2026-12-04 16:05",
+   "posted": "2026-12-04 16:05",
    "result": "posted",
    "late": null
   },
@@ -145302,8 +145393,8 @@
    "wakes": null,
    "trigger_only": false,
    "next": "Sat 9:00 AM (the Saturday report)",
-   "checked": "2026-12-03 16:16",
-   "posted": "2026-12-03 16:16",
+   "checked": "2026-12-04 16:15",
+   "posted": "2026-12-04 16:15",
    "result": "posted",
    "late": null
   },
@@ -145312,9 +145403,9 @@
    "wakes": null,
    "trigger_only": false,
    "next": "Fri 4:45 PM (the Friday weekly review)",
-   "checked": "2026-11-27 16:08",
-   "posted": "2026-11-27 16:08",
-   "result": "posted",
+   "checked": "2026-12-04 16:07",
+   "posted": "2026-12-04 16:06",
+   "result": "nothing to post",
    "late": null
   },
   "jackpot": {
@@ -145332,7 +145423,7 @@
    "wakes": "a closed trade",
    "trigger_only": true,
    "next": null,
-   "checked": "2026-12-04 16:04",
+   "checked": "2026-12-04 16:15",
    "posted": "2026-12-04 10:26",
    "result": "nothing to post",
    "late": null
@@ -145342,8 +145433,8 @@
    "wakes": "a question for the research team",
    "trigger_only": false,
    "next": "Sat 10:00 AM (the Saturday research session)",
-   "checked": "2026-12-03 20:52",
-   "posted": "2026-12-03 20:52",
+   "checked": "2026-12-04 16:05",
+   "posted": "2026-12-04 16:05",
    "result": "posted",
    "late": null
   },
@@ -145361,8 +145452,8 @@
    "runs": "every 15 minutes, around the clock",
    "wakes": null,
    "trigger_only": false,
-   "next": "Fri 4:20 PM (the 15-minute listen)",
-   "checked": "2026-12-04 15:53",
+   "next": "Fri 4:31 PM (the 15-minute listen)",
+   "checked": "2026-12-04 16:08",
    "posted": "2026-12-04 11:24",
    "result": "nothing to post",
    "late": null
@@ -145372,7 +145463,7 @@
    "wakes": "a big move nothing in our news explains",
    "trigger_only": true,
    "next": "Fri 4:20 PM (the 4:20 PM sweep)",
-   "checked": "2026-12-04 15:56",
+   "checked": "2026-12-04 16:07",
    "posted": "2026-11-30 16:23",
    "result": "nothing to post",
    "late": null
@@ -145556,7 +145647,7 @@
   ],
   "kept": ".moved/20261202-2030",
   "last_save": {
-   "at": "2026-12-04 16:00",
+   "at": "2026-12-04 16:05",
    "ok": true
   },
   "fail_since": 0
@@ -145722,27 +145813,27 @@
  },
  "galapagos": {
   "sync_t": 1796417506.7238634,
-  "gate_t": 1796418208.9001207,
+  "gate_t": 1796418888.8283875,
   "gates": {
    "phase2": {
     "open": false,
     "since": null,
     "why": null,
-    "checked": "2026-12-04 16:03",
+    "checked": "2026-12-04 16:14",
     "waiting_on": "the memory meter has 1.7 of 3 days measured; 2 clean shadow evenings in a row"
    },
    "ai": {
     "open": false,
     "since": null,
     "why": null,
-    "checked": "2026-12-04 16:03",
+    "checked": "2026-12-04 16:14",
     "waiting_on": "phase 2 hasn't started yet"
    },
    "kraken": {
     "open": false,
     "since": null,
     "why": null,
-    "checked": "2026-12-04 16:03",
+    "checked": "2026-12-04 16:14",
     "waiting_on": "its history test didn't pass (2016-20: only 0 picks (needs 10); 2021-26: only 0 picks (needs 10)); it keeps logging and is retested monthly"
    }
   },
@@ -145751,7 +145842,7 @@
    "day": "2026-12-03",
    "n": 1
   },
-  "view_t": 1796418335.5063343,
+  "view_t": 1796418952.0889978,
   "view": {
    "islands": [
     {
@@ -145774,9 +145865,9 @@
      "best": null,
      "worst": null,
      "ret_pct": null,
-     "trades": 9928,
-     "avg_pct": 0.172,
-     "t": 5.22,
+     "trades": 9959,
+     "avg_pct": 0.167,
+     "t": 5.09,
      "note": "practice trades on 52 stocks (no money): average per trade after a 0.2% round trip",
      "bar": 2.43,
      "fog": false,
@@ -146604,22 +146695,22 @@
      "costs_usd": 1.0,
      "view_1000": null,
      "vs": {
-      "days": 1,
+      "days": 2,
       "since": "2026-12-03",
-      "day": "2026-12-03",
-      "ret_pct": -0.02,
-      "spx_pct": 0.03,
-      "vs_since": -0.05,
-      "today_pct": -0.02,
-      "vs_today": -0.05,
-      "month_pct": -0.02,
-      "vs_month": -0.05,
+      "day": "2026-12-04",
+      "ret_pct": -0.35,
+      "spx_pct": -1.45,
+      "vs_since": 1.1,
+      "today_pct": -0.33,
+      "vs_today": 1.15,
+      "month_pct": -0.35,
+      "vs_month": 1.1,
       "green_days_pct": 0.0,
       "weeks": 0,
       "weeks_beat": 0,
       "weeks_beat_pct": null,
       "green_weeks_pct": null,
-      "worst_pct": -0.02
+      "worst_pct": -0.35
      },
      "slot": "news",
      "ended": null,
@@ -146686,22 +146777,22 @@
       "skipped": 0
      },
      "vs": {
-      "days": 1,
+      "days": 2,
       "since": "2026-12-03",
-      "day": "2026-12-03",
-      "ret_pct": -0.02,
-      "spx_pct": 0.03,
-      "vs_since": -0.05,
-      "today_pct": -0.02,
-      "vs_today": -0.05,
-      "month_pct": -0.02,
-      "vs_month": -0.05,
+      "day": "2026-12-04",
+      "ret_pct": -1.17,
+      "spx_pct": -1.45,
+      "vs_since": 0.28,
+      "today_pct": -1.15,
+      "vs_today": 0.33,
+      "month_pct": -1.17,
+      "vs_month": 0.28,
       "green_days_pct": 0.0,
       "weeks": 0,
       "weeks_beat": 0,
       "weeks_beat_pct": null,
       "green_weeks_pct": null,
-      "worst_pct": -0.02
+      "worst_pct": -1.17
      },
      "slot": "bottom_fisher",
      "ended": null,
@@ -146743,16 +146834,16 @@
      "costs_usd": 0.0,
      "view_1000": null,
      "vs": {
-      "days": 1,
+      "days": 2,
       "since": "2026-12-03",
-      "day": "2026-12-03",
+      "day": "2026-12-04",
       "ret_pct": 0.0,
-      "spx_pct": 0.03,
-      "vs_since": -0.03,
+      "spx_pct": -1.45,
+      "vs_since": 1.45,
       "today_pct": 0.0,
-      "vs_today": -0.03,
+      "vs_today": 1.48,
       "month_pct": 0.0,
-      "vs_month": -0.03,
+      "vs_month": 1.45,
       "green_days_pct": null,
       "weeks": 0,
       "weeks_beat": 0,
@@ -146796,16 +146887,16 @@
      "costs_usd": 0.0,
      "view_1000": null,
      "vs": {
-      "days": 1,
+      "days": 2,
       "since": "2026-12-03",
-      "day": "2026-12-03",
+      "day": "2026-12-04",
       "ret_pct": 0.0,
-      "spx_pct": 0.03,
-      "vs_since": -0.03,
+      "spx_pct": -1.45,
+      "vs_since": 1.45,
       "today_pct": 0.0,
-      "vs_today": -0.03,
+      "vs_today": 1.48,
       "month_pct": 0.0,
-      "vs_month": -0.03,
+      "vs_month": 1.45,
       "green_days_pct": null,
       "weeks": 0,
       "weeks_beat": 0,
@@ -146874,22 +146965,22 @@
       "skipped": 0
      },
      "vs": {
-      "days": 1,
+      "days": 2,
       "since": "2026-12-03",
-      "day": "2026-12-03",
-      "ret_pct": -0.15,
-      "spx_pct": 0.03,
-      "vs_since": -0.18,
-      "today_pct": -0.15,
-      "vs_today": -0.18,
-      "month_pct": -0.15,
-      "vs_month": -0.18,
+      "day": "2026-12-04",
+      "ret_pct": -0.86,
+      "spx_pct": -1.45,
+      "vs_since": 0.58,
+      "today_pct": -0.71,
+      "vs_today": 0.76,
+      "month_pct": -0.86,
+      "vs_month": 0.58,
       "green_days_pct": 0.0,
       "weeks": 0,
       "weeks_beat": 0,
       "weeks_beat_pct": null,
       "green_weeks_pct": null,
-      "worst_pct": -0.15
+      "worst_pct": -0.86
      },
      "slot": "momentum",
      "ended": null,
@@ -146941,7 +147032,7 @@
      "open": false,
      "since": null,
      "why": null,
-     "checked": "2026-12-04 16:03",
+     "checked": "2026-12-04 16:14",
      "waiting_on": "its history test didn't pass (2016-20: only 0 picks (needs 10); 2021-26: only 0 picks (needs 10)); it keeps logging and is retested monthly"
     }
    },
@@ -147053,10 +147144,10 @@
    ],
    "mem": {
     "now": {
-     "avail": 372.1,
+     "avail": 370.9,
      "total": 953.5,
      "swap": 174.9,
-     "rss": 316.6
+     "rss": 322.7
     },
     "since": "2026-12-02 22:18",
     "low_mb": 248.1,
@@ -147239,21 +147330,21 @@
      "open": false,
      "since": null,
      "why": null,
-     "checked": "2026-12-04 16:03",
+     "checked": "2026-12-04 16:14",
      "waiting_on": "the memory meter has 1.7 of 3 days measured; 2 clean shadow evenings in a row"
     },
     "ai": {
      "open": false,
      "since": null,
      "why": null,
-     "checked": "2026-12-04 16:03",
+     "checked": "2026-12-04 16:14",
      "waiting_on": "phase 2 hasn't started yet"
     },
     "kraken": {
      "open": false,
      "since": null,
      "why": null,
-     "checked": "2026-12-04 16:03",
+     "checked": "2026-12-04 16:14",
      "waiting_on": "its history test didn't pass (2016-20: only 0 picks (needs 10); 2021-26: only 0 picks (needs 10)); it keeps logging and is retested monthly"
     }
    },
@@ -147268,7 +147359,7 @@
      "to": "c-005"
     }
    ],
-   "updated": "2026-12-04 16:05"
+   "updated": "2026-12-04 16:15"
   },
   "ai_slots": {
    "a-news": "2026-12-04 15:20",
@@ -147294,15 +147385,23 @@
     "hunter": 0
    },
    "2026-12-04": {
-    "asked": 2,
+    "asked": 3,
     "ours": 2,
-    "web": 0,
-    "searches": 0,
-    "gaps": 0,
+    "web": 1,
+    "searches": 1,
+    "gaps": 1,
     "hunter": 0
    }
   },
-  "recent": []
+  "recent": [
+   {
+    "at": "2026-12-04 16:13",
+    "role": "investigator",
+    "need": [
+     "GLE license terms: any link to Centrus or LEU enrichment volumes, and the NRC press release date"
+    ]
+   }
+  ]
  },
  "world_view": {
   "written": "2026-12-03",
@@ -147315,7 +147414,7 @@
  "price_guard": {
   "blocked": [],
   "check_errors": 0,
-  "checked_at": "2026-12-04 16:00",
+  "checked_at": "2026-12-04 16:05",
   "cleaned": [
    {
     "at": "2026-12-03 21:58",
@@ -147597,10 +147696,10 @@
     ],
     [
      "2026-12-04",
-     -15.75
+     -15.74
     ]
    ],
-   "day_pct": -2.98
+   "day_pct": -2.97
   },
   "CEG": {
    "spark_pct": [
@@ -147974,11 +148073,11 @@
     ],
     [
      "2026-12-04",
-     -18.5
+     -18.57
     ]
    ],
-   "day_pct": -8.2,
-   "vs_entry_pct": 2.27
+   "day_pct": -8.29,
+   "vs_entry_pct": 2.17
   },
   "NXE": {
    "spark_pct": [
@@ -148100,11 +148199,11 @@
     ],
     [
      "2026-12-04",
-     -9.2
+     -9.08
     ]
    ],
-   "day_pct": -3.27,
-   "vs_entry_pct": 12.63
+   "day_pct": -3.14,
+   "vs_entry_pct": 12.79
   },
   "TLN": {
    "spark_pct": [
@@ -148603,13 +148702,13 @@
     ],
     [
      "2026-12-04",
-     -7.97
+     -7.96
     ]
    ],
-   "day_pct": -3.54,
-   "vs_entry_pct": 11.23
+   "day_pct": -3.53,
+   "vs_entry_pct": 11.24
   }
  },
  "marks": {},
- "benchmark_now": 1017.27
+ "benchmark_now": 1017.3
 }
