@@ -72,6 +72,10 @@ check(last["t"] == "NXE" and last["at"] == "2026-12-03 11:35" and not pricepubli
       f"the AI's last move, prices taken out: {last['why']}")
 check("from 18 or higher" in by["c-001"]["does"], "a code rule's own description keeps its VIX level")
 check({"phase2", "ai", "kraken"} <= set(v["gate_bars"]) and v["gate_bars"]["phase2"][0]["need"] == 3, "gate progress bars")
+import zoneinfo
+aware = dt.datetime(2026, 12, 4, 2, 0, tzinfo=zoneinfo.ZoneInfo("America/New_York"))  # the bot's own clock has a time zone
+gb = islands.gate_bars(st, cfg, aware, {"since": "2026-12-02 22:18"}, {})
+check("error" not in gb and gb["phase2"][0]["have"] == 1.2, f"gate bars with the bot's time-zone clock (Dec 4: they came back empty on the VM): {gb.get('error')}")
 check(not pricepublic.find("state.json", json.dumps({"galapagos": {"view": v}}).encode()), "nothing in the page data trips the price check")
 
 import scoreboard
