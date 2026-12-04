@@ -598,3 +598,29 @@ One entry per run: time, what was picked up (and from which log), what was found
   macro_release_dates.json; EIA-key re-test; LEU Dec 7 investor day; year_end_wide decision before Dec 18 (needs prices); FERC Dec
   meeting date (third-Thursday Dec 17 vs a fourth-Thursday footnote, not confirmed); gate fails open; queue-wipe fix (Engineer);
   DGS3MO missing; Sprott daily NAV request; Salem 1 vs ~Dec 22.
+
+## 2026-12-04 ~06:10 UTC (run 1 of the night, independent check of the lab's "promising" gap-up fade)
+- price files: LINKED (`python3 datarepo.py link ../swing-desk-data` ok; data through Dec 3).
+- Owner questions: none open (research_queue has 26 items, all from the in-house team). Radar: all 9 spots now have a cause; inbox
+  empty. New since my last entry: the Pattern Lab's Dec 3 verdict "promising" on the Explorer's exp-20261203-1 (nuclear stock gaps
+  up 4%+ and closes 4%+ below its open -> beats the S&P over 5 sessions; 79 days, +3.01%, t 2.5 vs hurdle 2.19).
+- Picked: that verdict (ledger + Explorer run 13's "next run" note). A promising lab result is the one thing in the logs that could
+  become a trade, and nobody had checked it independently.
+- Found (research/round140_gapfade_check.py + .json, official prices 2016-26, 37 variants): the base number reproduces (+3.1% vs SPY
+  on 54 days in 2021-26, t 2.1; +8.0% on 5 days in 2016-20). But: vs the other nuclear names it is +1.6% (t 1.25, median +0.2%);
+  it exists only at 5 sessions (1/2/3/7/10 sessions: +0.2/+0.9/+0.9/+1.5/+0.5%); bought at the signal close it is +0.3%; any 4%
+  day-session fall, gap or not, gives +1.3% vs SPY (340 days) and +0.6% vs the group, so the gap adds little beyond the dip bounce
+  the sharp-drop rule already trades; LEU is 20 of 73 trades (+6.9%), without the best 5 days +1.2% (t 1.1); the newer five nuclear
+  names +3.9% but median -2.0%; related names flip between halves (-0.5% / +2.4%); 1,181 signal days in the other ~590 official
+  stocks: -0.2%.
+- Verdict: desk fact 173, status rejected ("not confirmed; do not trade or size on it; look again after 30+ new cases").
+  Simulator not run (nothing passed to put in it). 37 variants to trials_inbox (family anomaly_scan, for exp-20261203-1).
+- For the Explorer: don't mark anomaly_hunter useful on the lab verdict alone; the vs-group benchmark and the full 1-20 session path
+  are cheap to add to the next scan (round140's trades() does both).
+- Still open: FERC order in EL27-21 before the Dec 9 auction open (VM data request stands); Texas PUC Comanche Peak + 4CP result
+  (Hunter); Dec 4 Russell final update / S&P quarterly announcement after the close and the UUUU/LEU/SMR membership check; LEU Dec 7
+  investor day; Dec 9 FINRA short interest; Dec 10 ERCOT reports; round135 on real prices + macro_release_dates.json (prices are
+  linked now, next run can do it); queue item "Sprott premium/discount" (needs the Sprott daily NAV file from the VM); Peach
+  Bottom 2 / Dresden 3 outage notices (queue, Dec 3); Salem 1 vs ~Dec 22; DGS3MO missing; the older in-house queue items on the gate code path
+  and the PJM auction-day study, which facts 112/140/168 look to cover but which stay queued because no fact carries their text in
+  answers_question (not checked one by one; a later run or the Engineer should decide whether to link them).

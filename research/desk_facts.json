@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-03",
+ "updated": "2026-12-04",
  "facts": [
   {
    "topic": "TLN officer selling Nov 11 - Dec 1 2026 (COO Brad Berryman's Nov 17 ~$19.8M planned sale, plus Casulli, Plagens, Lebsack, Wright)",
@@ -3427,6 +3427,28 @@
     "PEG"
    ],
    "source": "research/round139_agency_meeting_days.py; research/hunt/calendar.json"
+  },
+  {
+   "topic": "Independent check of the Pattern Lab's 'promising' gap-up fade pattern (exp-20261203-1: a nuclear stock gaps up 4%+ and closes 4%+ below its open, then beats the S&P over 5 sessions), on official prices 2016-2026 (Night Shift round 140, 2026-12-04)",
+   "answer": "WHY: the lab marked exp-20261203-1 promising on Dec 3 (2008-26: 79 days, +3.01% vs SPY over 5 sessions, t 2.5 against a hurdle of 2.19; 2008-18 +5.04% on 17 days, 2019-26 +2.48% on 61). A promising verdict needs an independent check before anyone trades it. HOW: research/round140_gapfade_check.py + .json, written separately from the Explorer's round 138, official daily prices (data/daily, through Dec 3 2026), signal known at the close, one trade per stock at a time, 0.2% round-trip cost, $3+ and $5M/day, averages per signal day, t over days and over months, 2016-20 and 2021-26 apart (no official data before 2016). 37 variants here, on top of the Explorer's 46. Numbers are avg % per signal day (days). REPRODUCED: nuclear 10, buy the next close, 5 sessions, vs SPY: +8.0% (5) in 2016-20, +3.1% (54, t 2.1, by month 2.0, median +2.1%, won 57%) in 2021-26. Same as round 138, so the lab and the Explorer measured it right. WHAT DOES NOT HOLD: (1) Half of it is the group, not the stock: against the other nuclear names the 2021-26 edge is +1.6% (t 1.25, by month 0.9, median +0.2%, won 50%); beta-adjusted vs SPY +2.4% (t 1.65). (2) Only the 5-session hold works. 2021-26 vs SPY: 1 session +0.2%, 2 +0.9%, 3 +0.9%, 5 +3.1%, 7 +1.5% (median -1.2%), 10 +0.5%, 20 +1.9% (median -0.5%); vs the group 10 and 20 sessions are negative. A real drift builds along the path; this one is a spike at the horizon the claim uses. (3) The entry matters too much: buying the signal day's own close earns +0.3% (t 0.2) in 2021-26; the whole edge needs the stock to fall one more day first (next open +2.6%, t 1.7; next close +3.1%). (4) The gap is not what pays: any day-session fall of 4%+ in our 10, with or without a gap, is followed by +1.8% (62) / +1.3% (340, t 2.5) vs SPY over 5 sessions, but only +0.1% / +0.6% (t 1.6) vs the group; that is the dip bounce the sharp-drop rule already trades, not a new pattern. A gap up of 4%+ that held: -1.1% (97, t -1.0). (5) Other stocks: the 5 newer nuclear names (OKLO, SMR, NNE, LTBR, ASPI) +3.9% on 63 days but median -2.0% and 41% winners (a few huge days); the related list -0.5% (60) in 2016-20 and +2.4% (78, t 2.7) in 2021-26, so it flips between halves; the other ~590 stocks in the official universe -0.5% (421) / 0.0% (760), median -1.1%: no effect outside our sector. (6) Concentrated: LEU 20 of 73 trades at +6.9% (UEC 19 at +1.2%, UUUU 13 at +5.0%); BWXT, CCJ, CEG, VST all negative (3 trades each); without LEU +2.2%. Without the best 3 of 59 days +1.8% (t 1.6), without the best 5 +1.2% (t 1.1); best days Feb 4 2025 +40.6%, Nov 4 2021 +33.4%, Mar 28 2016 +31.0%. By year positive every year with cases (2016, 2020-22, 2024-26; none in 2017-19 or 2023). WHAT HOLDS: the sign is positive in both halves, in the lab's 2008-18 era and in every year, and the median trade vs SPY is +2.1%. So it is not nothing, but 83 variants were looked at across rounds 138 and 140 and the base t of 2.4 (all years) does not clear that. Whole-account simulator not run: nothing passed to put in it. Trials: 37 variants to research/trials_inbox.json (family anomaly_scan).",
+   "verdict": "Not confirmed: the gap-up fade's +3% over 5 sessions is half group drift, exists only at exactly 5 sessions and only if you wait a day to buy, leans on LEU and five big days, and is absent on 1,181 signal days in other stocks, so do not trade or size on it; look again only when 30+ new cases after Dec 2026 exist.",
+   "status": "rejected",
+   "tickers": [
+    "LEU",
+    "UEC",
+    "UUUU",
+    "CCJ",
+    "NXE",
+    "DNN",
+    "BWXT",
+    "CEG",
+    "VST",
+    "TLN",
+    "OKLO",
+    "SMR",
+    "NNE"
+   ],
+   "source": "research/round140_gapfade_check.py, research/round140_gapfade_check.json; data/pattern_lab/ledger.json (exp-20261203-1); research/round138_anomaly_scan.py"
   }
  ],
  "format": "Each fact: topic, answer (full evidence), verdict (one line), status (live | practice | rejected | context | event | ops), tickers, roles, optional expires (YYYY-MM-DD). factbook.py sends each agent the full answer only for the few facts relevant to what it is looking at, one line for the rest, and the rejected ideas as a do-not-propose list."
