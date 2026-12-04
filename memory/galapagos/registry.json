@@ -1,1 +1,848 @@
-{"species": {"f-practice": {"id": "f-practice", "kind": "founder", "name": "Practice Trader of the Shadow Desk", "nick": "Practice Trader", "does": "the existing shadow desk experiment", "parents": [], "sources": ["the Shadow Desk"], "generation": 0, "family": "Practice Trader", "born": "2026-12-02", "status": "alive", "founder_of": "shadow_desk", "mode": "own book"}, "f-twin": {"id": "f-twin", "kind": "founder", "name": "Full-Size Twin of the Twin", "nick": "Full-Size Twin", "does": "the existing twin experiment", "parents": [], "sources": ["the Twin"], "generation": 0, "family": "Full-Size Twin", "born": "2026-12-02", "status": "alive", "founder_of": "twin", "mode": "own book"}, "f-pattern": {"id": "f-pattern", "kind": "founder", "name": "Pattern Tester of the Pattern Lab", "nick": "Pattern Tester", "does": "the existing pattern lab experiment", "parents": [], "sources": ["the Pattern Lab"], "generation": 0, "family": "Pattern Tester", "born": "2026-12-02", "status": "alive", "founder_of": "pattern_lab", "mode": "own book"}, "f-daytrade": {"id": "f-daytrade", "kind": "founder", "name": "Day Trader of the Day-Trading Desk", "nick": "Day Trader", "does": "the existing daytrade experiment", "parents": [], "sources": ["the Day-Trading Desk"], "generation": 0, "family": "Day Trader", "born": "2026-12-02", "status": "alive", "founder_of": "daytrade", "mode": "own book"}, "f-jackpot": {"id": "f-jackpot", "kind": "founder", "name": "Jackpot Hunter of the Jackpot Desk", "nick": "Jackpot Hunter", "does": "the existing jackpot experiment", "parents": [], "sources": ["the Jackpot Desk"], "generation": 0, "family": "Jackpot Hunter", "born": "2026-12-02", "status": "alive", "founder_of": "jackpot", "mode": "own book"}, "f-bench": {"id": "f-bench", "kind": "founder", "name": "Second-Chance Keeper of the Bench", "nick": "Second-Chance Keeper", "does": "the existing bench experiment", "parents": [], "sources": ["the Bench"], "generation": 0, "family": "Second-Chance Keeper", "born": "2026-12-02", "status": "alive", "founder_of": "bench", "mode": "own book"}, "c-001": {"id": "c-001", "kind": "code", "name": "Fear Relief Buyer of Pattern Tester", "nick": "Fear Relief Buyer", "does": "Buys stocks sitting 3%+ under their 20-day average on a day the VIX drops 8%+ from [price] or higher; holds 10 sessions.", "parents": ["f-pattern"], "sources": ["the Pattern Lab"], "generation": 1, "family": "Pattern Tester", "born": "2026-12-02", "status": "alive", "rule": {"size_pct": 20, "max_open": 5, "conditions": [{"f": "vix_chg_1d", "op": "<=", "v": -8.0}, {"f": "vix", "op": ">=", "v": 17.0}, {"f": "dist_20d", "op": "<=", "v": -3.0}], "horizon": 10, "universe": "all", "rank": {"f": "dist_20d", "order": "asc"}}, "why": "The Pattern Lab's 'VIX relief, related names' test (Dec 2, t 2.42 overall but weak in one era): fear fading lifts the names it hit hardest.", "born_by": "chat session, round 131", "history": {"2016-20": {"trades": 120, "ret_pct": -4.49, "per_year_pct": -0.92, "worst_pct": -51.64, "avg_pct": 0.732, "t": 0.44, "won_pct": 60}, "2021-26": {"trades": 211, "ret_pct": 188.58, "per_year_pct": 19.69, "worst_pct": -38.73, "avg_pct": 2.469, "t": 3.17, "won_pct": 60}, "all": {"trades": 331, "t": 2.37, "avg_pct": 1.84, "view_1000": {"ret_pct": 127.9, "worst_pct": -50.65, "taken": 331, "skipped": 0}}, "variants": 0}, "variety": {"max_corr": 0.275, "copies": []}}, "c-002": {"id": "c-002", "kind": "code", "name": "Washout Buyer of Our Research", "nick": "Washout Buyer", "does": "Buys a stock down 12%+ in 5 sessions with its RSI under 28 while the S&P is above its 200-day average; holds 5.", "parents": [], "sources": ["Our Research"], "generation": 1, "family": "Washout Buyer", "born": "2026-12-02", "status": "alive", "rule": {"size_pct": 20, "max_open": 5, "conditions": [{"f": "ret_5d", "op": "<=", "v": -12.0}, {"f": "rsi14", "op": "<=", "v": 28.0}, {"f": "spy_dist_200d", "op": ">=", "v": 0.0}], "horizon": 5, "universe": "all", "rank": {"f": "ret_5d", "order": "asc"}}, "why": "Forced selling in a healthy market tends to snap back within a week.", "born_by": "chat session, round 131", "history": {"2016-20": {"trades": 103, "ret_pct": -6.77, "per_year_pct": -1.39, "worst_pct": -31.83, "avg_pct": -0.18, "t": -0.15, "won_pct": 50}, "2021-26": {"trades": 192, "ret_pct": 127.14, "per_year_pct": 14.93, "worst_pct": -22.19, "avg_pct": 2.219, "t": 2.76, "won_pct": 58}, "all": {"trades": 295, "t": 2.03, "avg_pct": 1.382, "view_1000": {"ret_pct": 113.68, "worst_pct": -30.13, "taken": 291, "skipped": 4}}, "variants": 0}, "variety": {"max_corr": 0.201, "copies": []}}, "c-003": {"id": "c-003", "kind": "code", "name": "Breakout Rider of Our Research", "nick": "Breakout Rider", "does": "Buys a close at a new 52-week high, up 2%+ on 1.5 times normal volume; holds 20 sessions.", "parents": [], "sources": ["Our Research"], "generation": 1, "family": "Breakout Rider", "born": "2026-12-02", "status": "alive", "rule": {"size_pct": 20, "max_open": 5, "conditions": [{"f": "off_high_252d", "op": ">=", "v": -0.5}, {"f": "vol_ratio", "op": ">=", "v": 1.5}, {"f": "ret_1d", "op": ">=", "v": 2.0}], "horizon": 20, "universe": "all", "rank": {"f": "vol_ratio", "order": "desc"}}, "why": "Momentum: new highs on heavy volume tend to keep going for weeks.", "born_by": "chat session, round 131", "history": {"2016-20": {"trades": 187, "ret_pct": -18.47, "per_year_pct": -4.01, "worst_pct": -51.77, "avg_pct": 0.141, "t": 0.18, "won_pct": 57}, "2021-26": {"trades": 278, "ret_pct": 46.34, "per_year_pct": 6.67, "worst_pct": -37.06, "avg_pct": 1.154, "t": 1.23, "won_pct": 51}, "all": {"trades": 465, "t": 1.16, "avg_pct": 0.747, "view_1000": {"ret_pct": 24.53, "worst_pct": -48.65, "taken": 459, "skipped": 6}}, "variants": 0}, "variety": {"max_corr": 0.43, "copies": []}}, "c-004": {"id": "c-004", "kind": "code", "name": "Trend Joiner of Our Research", "nick": "Trend Joiner", "does": "Buys a strong trend (8%+ over its 200-day average, up 4%+ in 20 sessions) when it's back near its 50-day average; holds 10.", "parents": [], "sources": ["Our Research"], "generation": 1, "family": "Trend Joiner", "born": "2026-12-02", "status": "alive", "rule": {"size_pct": 20, "max_open": 5, "conditions": [{"f": "dist_50d", "op": "between", "v": [0.0, 3.0]}, {"f": "dist_200d", "op": ">=", "v": 8.0}, {"f": "ret_20d", "op": ">=", "v": 4.0}], "horizon": 10, "universe": "all", "rank": {"f": "dist_200d", "order": "desc"}}, "why": "Pullbacks to the 50-day line in a strong trend are where trend followers add.", "born_by": "chat session, round 131", "history": {"2016-20": {"trades": 50, "ret_pct": -3.66, "per_year_pct": -0.74, "worst_pct": -35.91, "avg_pct": 1.289, "t": 0.68, "won_pct": 58}, "2021-26": {"trades": 450, "ret_pct": 54.18, "per_year_pct": 7.62, "worst_pct": -32.16, "avg_pct": 0.689, "t": 1.64, "won_pct": 54}, "all": {"trades": 500, "t": 1.78, "avg_pct": 0.749, "view_1000": {"ret_pct": 60.18, "worst_pct": -30.1, "taken": 488, "skipped": 12}}, "variants": 0}, "variety": {"max_corr": 0.43, "copies": []}}, "c-005": {"id": "c-005", "kind": "code", "name": "Gap Reverser of Day Trader", "nick": "Gap Reverser", "does": "Buys a stock that opened 4%+ lower and closed 2%+ above its open; holds 3 sessions.", "parents": ["f-daytrade"], "sources": ["a Day-Trader Concept"], "generation": 1, "family": "Day Trader", "born": "2026-12-02", "status": "alive", "rule": {"size_pct": 20, "max_open": 5, "conditions": [{"f": "gap", "op": "<=", "v": -4.0}, {"f": "intraday", "op": ">=", "v": 2.0}], "horizon": 3, "universe": "all", "rank": {"f": "gap", "order": "asc"}}, "why": "A day-trader concept: buyers who absorb a gap-down often keep pushing for a few days.", "born_by": "chat session, round 131", "history": {"2016-20": {"trades": 137, "ret_pct": -12.29, "per_year_pct": -2.59, "worst_pct": -46.01, "avg_pct": -0.052, "t": -0.04, "won_pct": 39}, "2021-26": {"trades": 270, "ret_pct": -30.4, "per_year_pct": -5.96, "worst_pct": -38.03, "avg_pct": -0.541, "t": -0.99, "won_pct": 48}, "all": {"trades": 407, "t": -0.62, "avg_pct": -0.377, "view_1000": {"ret_pct": -39.34, "worst_pct": -55.7, "taken": 406, "skipped": 1}}, "variants": 0}, "variety": {"max_corr": 0.314, "copies": []}}, "c-006": {"id": "c-006", "kind": "code", "name": "Volume Surge Buyer of Our Research", "nick": "Volume Surge Buyer", "does": "Buys a beaten-down stock (25%+ under its 52-week high) that jumps 4%+ on 3 times normal volume; holds 10.", "parents": [], "sources": ["Our Research"], "generation": 1, "family": "Volume Surge Buyer", "born": "2026-12-02", "status": "alive", "rule": {"size_pct": 20, "max_open": 5, "conditions": [{"f": "vol_ratio", "op": ">=", "v": 3.0}, {"f": "ret_1d", "op": ">=", "v": 4.0}, {"f": "off_high_252d", "op": "<=", "v": -25.0}], "horizon": 10, "universe": "all", "rank": {"f": "vol_ratio", "order": "desc"}}, "why": "A heavy-volume jump off a low is often the first day of a re-rating.", "born_by": "chat session, round 131", "history": {"2016-20": {"trades": 10, "ret_pct": -15.84, "per_year_pct": -3.39, "worst_pct": -24.73, "avg_pct": -7.935, "t": -0.99, "won_pct": 50}, "2021-26": {"trades": 37, "ret_pct": 97.63, "per_year_pct": 12.25, "worst_pct": -14.11, "avg_pct": 10.299, "t": 2.08, "won_pct": 49}, "all": {"trades": 47, "t": 1.47, "avg_pct": 6.419, "view_1000": {"ret_pct": 66.16, "worst_pct": -25.53, "taken": 47, "skipped": 0}}, "variants": 0}, "variety": {"max_corr": 0.136, "copies": []}}, "c-007": {"id": "c-007", "kind": "code", "name": "Utility Dip Buyer of Our Research", "nick": "Utility Dip Buyer", "does": "Buys a utility or power producer down 5%+ in 5 sessions while above its 200-day average; holds 5.", "parents": [], "sources": ["Our Research"], "generation": 1, "family": "Utility Dip Buyer", "born": "2026-12-02", "status": "alive", "rule": {"size_pct": 20, "max_open": 5, "conditions": [{"f": "ret_5d", "op": "<=", "v": -5.0}, {"f": "dist_200d", "op": ">=", "v": 0.0}], "horizon": 5, "tickers": ["DUK", "SO", "D", "NEE", "ETR", "AEP", "XEL", "PEG", "PCG", "AEE", "EVRG", "PNW", "DTE", "WEC", "EXC", "NRG", "PPL", "EIX", "ED", "FE", "CEG", "VST", "TLN"], "rank": {"f": "ret_5d", "order": "asc"}}, "why": "Utilities in an uptrend tend to recover quick dips; a different set of stocks from the rest of the lab.", "born_by": "chat session, round 131", "history": {"2016-20": {"trades": 81, "ret_pct": -13.77, "per_year_pct": -2.92, "worst_pct": -26.61, "avg_pct": -0.703, "t": -0.82, "won_pct": 46}, "2021-26": {"trades": 251, "ret_pct": 9.61, "per_year_pct": 1.57, "worst_pct": -21.5, "avg_pct": 0.183, "t": 0.56, "won_pct": 59}, "all": {"trades": 332, "t": -0.1, "avg_pct": -0.033, "view_1000": {"ret_pct": -6.09, "worst_pct": -29.89, "taken": 330, "skipped": 2}}, "variants": 0}, "variety": {"max_corr": 0.299, "copies": []}}, "c-008": {"id": "c-008", "kind": "code", "name": "Low Bouncer of Our Research", "nick": "Low Bouncer", "does": "Buys a stock within 4% of its 52-week low that rises 3%+ on 1.5 times normal volume; holds 10.", "parents": [], "sources": ["Our Research"], "generation": 1, "family": "Low Bouncer", "born": "2026-12-02", "status": "alive", "rule": {"size_pct": 20, "max_open": 5, "conditions": [{"f": "off_low_252d", "op": "<=", "v": 4.0}, {"f": "ret_1d", "op": ">=", "v": 3.0}, {"f": "vol_ratio", "op": ">=", "v": 1.5}], "horizon": 10, "universe": "all", "rank": {"f": "ret_1d", "order": "desc"}}, "why": "A volume-backed bounce off a yearly low can mark sellers running out.", "born_by": "chat session, round 131", "history": {"2016-20": {"trades": 8, "ret_pct": -6.25, "per_year_pct": -1.28, "worst_pct": -14.96, "avg_pct": -3.595, "t": -0.48, "won_pct": 38}, "2021-26": {"trades": 13, "ret_pct": -0.1, "per_year_pct": -0.02, "worst_pct": -6.22, "avg_pct": -0.019, "t": -0.02, "won_pct": 46}, "all": {"trades": 21, "t": -0.48, "avg_pct": -1.381, "view_1000": {"ret_pct": -6.52, "worst_pct": -15.31, "taken": 21, "skipped": 0}}, "variants": 0}, "variety": {"max_corr": 0.314, "copies": []}}, "a-news": {"id": "a-news", "kind": "ai", "style": "news", "name": "Headline Trader of the AI Lab", "nick": "Headline Trader", "parents": [], "sources": ["the AI Lab"], "generation": 1, "family": "Headline Trader", "born": "2026-12-02", "status": "alive", "blind": false}, "a-bottom_fisher": {"id": "a-bottom_fisher", "kind": "ai", "style": "bottom_fisher", "name": "Headline Trader of the AI Lab II", "nick": "Headline Trader", "parents": [], "sources": ["the AI Lab"], "generation": 1, "family": "Headline Trader", "born": "2026-12-02", "status": "alive", "blind": true}, "a-macro": {"id": "a-macro", "kind": "ai", "style": "macro", "name": "Headline Trader of the AI Lab V", "nick": "Headline Trader", "parents": [], "sources": ["the AI Lab"], "generation": 1, "family": "Headline Trader", "born": "2026-12-02", "status": "alive", "blind": false}, "a-options_jackpot": {"id": "a-options_jackpot", "kind": "ai", "style": "options_jackpot", "name": "Headline Trader of the AI Lab III", "nick": "Headline Trader", "parents": [], "sources": ["the AI Lab"], "generation": 1, "family": "Headline Trader", "born": "2026-12-02", "status": "alive", "blind": false}, "a-momentum": {"id": "a-momentum", "kind": "ai", "style": "momentum", "name": "Headline Trader of the AI Lab IV", "nick": "Headline Trader", "parents": [], "sources": ["the AI Lab"], "generation": 1, "family": "Headline Trader", "born": "2026-12-02", "status": "alive", "blind": true}}, "updated": "2026-12-04 00:41"}
+{
+"species":{
+"f-practice":{
+"id":"f-practice",
+"kind":"founder",
+"name":"Practice Trader of the Shadow Desk",
+"nick":"Practice Trader",
+"does":"the existing shadow desk experiment",
+"parents":[],
+"sources":[
+"the Shadow Desk"
+],
+"generation":0,
+"family":"Practice Trader",
+"born":"2026-12-02",
+"status":"alive",
+"founder_of":"shadow_desk",
+"mode":"own book"
+},
+"f-twin":{
+"id":"f-twin",
+"kind":"founder",
+"name":"Full-Size Twin of the Twin",
+"nick":"Full-Size Twin",
+"does":"the existing twin experiment",
+"parents":[],
+"sources":[
+"the Twin"
+],
+"generation":0,
+"family":"Full-Size Twin",
+"born":"2026-12-02",
+"status":"alive",
+"founder_of":"twin",
+"mode":"own book"
+},
+"f-pattern":{
+"id":"f-pattern",
+"kind":"founder",
+"name":"Pattern Tester of the Pattern Lab",
+"nick":"Pattern Tester",
+"does":"the existing pattern lab experiment",
+"parents":[],
+"sources":[
+"the Pattern Lab"
+],
+"generation":0,
+"family":"Pattern Tester",
+"born":"2026-12-02",
+"status":"alive",
+"founder_of":"pattern_lab",
+"mode":"own book"
+},
+"f-daytrade":{
+"id":"f-daytrade",
+"kind":"founder",
+"name":"Day Trader of the Day-Trading Desk",
+"nick":"Day Trader",
+"does":"the existing daytrade experiment",
+"parents":[],
+"sources":[
+"the Day-Trading Desk"
+],
+"generation":0,
+"family":"Day Trader",
+"born":"2026-12-02",
+"status":"alive",
+"founder_of":"daytrade",
+"mode":"own book"
+},
+"f-jackpot":{
+"id":"f-jackpot",
+"kind":"founder",
+"name":"Jackpot Hunter of the Jackpot Desk",
+"nick":"Jackpot Hunter",
+"does":"the existing jackpot experiment",
+"parents":[],
+"sources":[
+"the Jackpot Desk"
+],
+"generation":0,
+"family":"Jackpot Hunter",
+"born":"2026-12-02",
+"status":"alive",
+"founder_of":"jackpot",
+"mode":"own book"
+},
+"f-bench":{
+"id":"f-bench",
+"kind":"founder",
+"name":"Second-Chance Keeper of the Bench",
+"nick":"Second-Chance Keeper",
+"does":"the existing bench experiment",
+"parents":[],
+"sources":[
+"the Bench"
+],
+"generation":0,
+"family":"Second-Chance Keeper",
+"born":"2026-12-02",
+"status":"alive",
+"founder_of":"bench",
+"mode":"own book"
+},
+"c-001":{
+"id":"c-001",
+"kind":"code",
+"name":"Fear Relief Buyer of Pattern Tester",
+"nick":"Fear Relief Buyer",
+"does":"Buys stocks sitting 3%+ under their 20-day average on a day the VIX drops 8%+ from 17 or higher; holds 10 sessions.",
+"parents":[
+"f-pattern"
+],
+"sources":[
+"the Pattern Lab"
+],
+"generation":1,
+"family":"Pattern Tester",
+"born":"2026-12-02",
+"status":"alive",
+"rule":{
+"size_pct":20,
+"max_open":5,
+"conditions":[
+{
+"f":"vix_chg_1d",
+"op":"<=",
+"v":-8.0
+},
+{
+"f":"vix",
+"op":">=",
+"v":17.0
+},
+{
+"f":"dist_20d",
+"op":"<=",
+"v":-3.0
+}
+],
+"horizon":10,
+"universe":"all",
+"rank":{
+"f":"dist_20d",
+"order":"asc"
+}
+},
+"why":"The Pattern Lab's 'VIX relief, related names' test (Dec 2, t 2.42 overall but weak in one era): fear fading lifts the names it hit hardest.",
+"born_by":"chat session, round 131",
+"history":{
+"2016-20":{
+"trades":120,
+"ret_pct":-4.49,
+"per_year_pct":-0.92,
+"worst_pct":-51.64,
+"avg_pct":0.732,
+"t":0.44,
+"won_pct":60
+},
+"2021-26":{
+"trades":211,
+"ret_pct":188.58,
+"per_year_pct":19.69,
+"worst_pct":-38.73,
+"avg_pct":2.469,
+"t":3.17,
+"won_pct":60
+},
+"all":{
+"trades":331,
+"t":2.37,
+"avg_pct":1.84,
+"view_1000":{
+"ret_pct":127.9,
+"worst_pct":-50.65,
+"taken":331,
+"skipped":0
+}
+},
+"variants":0
+},
+"variety":{
+"max_corr":0.275,
+"copies":[]
+}
+},
+"c-002":{
+"id":"c-002",
+"kind":"code",
+"name":"Washout Buyer of Our Research",
+"nick":"Washout Buyer",
+"does":"Buys a stock down 12%+ in 5 sessions with its RSI under 28 while the S&P is above its 200-day average; holds 5.",
+"parents":[],
+"sources":[
+"Our Research"
+],
+"generation":1,
+"family":"Washout Buyer",
+"born":"2026-12-02",
+"status":"alive",
+"rule":{
+"size_pct":20,
+"max_open":5,
+"conditions":[
+{
+"f":"ret_5d",
+"op":"<=",
+"v":-12.0
+},
+{
+"f":"rsi14",
+"op":"<=",
+"v":28.0
+},
+{
+"f":"spy_dist_200d",
+"op":">=",
+"v":0.0
+}
+],
+"horizon":5,
+"universe":"all",
+"rank":{
+"f":"ret_5d",
+"order":"asc"
+}
+},
+"why":"Forced selling in a healthy market tends to snap back within a week.",
+"born_by":"chat session, round 131",
+"history":{
+"2016-20":{
+"trades":103,
+"ret_pct":-6.77,
+"per_year_pct":-1.39,
+"worst_pct":-31.83,
+"avg_pct":-0.18,
+"t":-0.15,
+"won_pct":50
+},
+"2021-26":{
+"trades":192,
+"ret_pct":127.14,
+"per_year_pct":14.93,
+"worst_pct":-22.19,
+"avg_pct":2.219,
+"t":2.76,
+"won_pct":58
+},
+"all":{
+"trades":295,
+"t":2.03,
+"avg_pct":1.382,
+"view_1000":{
+"ret_pct":113.68,
+"worst_pct":-30.13,
+"taken":291,
+"skipped":4
+}
+},
+"variants":0
+},
+"variety":{
+"max_corr":0.201,
+"copies":[]
+}
+},
+"c-003":{
+"id":"c-003",
+"kind":"code",
+"name":"Breakout Rider of Our Research",
+"nick":"Breakout Rider",
+"does":"Buys a close at a new 52-week high, up 2%+ on 1.5 times normal volume; holds 20 sessions.",
+"parents":[],
+"sources":[
+"Our Research"
+],
+"generation":1,
+"family":"Breakout Rider",
+"born":"2026-12-02",
+"status":"alive",
+"rule":{
+"size_pct":20,
+"max_open":5,
+"conditions":[
+{
+"f":"off_high_252d",
+"op":">=",
+"v":-0.5
+},
+{
+"f":"vol_ratio",
+"op":">=",
+"v":1.5
+},
+{
+"f":"ret_1d",
+"op":">=",
+"v":2.0
+}
+],
+"horizon":20,
+"universe":"all",
+"rank":{
+"f":"vol_ratio",
+"order":"desc"
+}
+},
+"why":"Momentum: new highs on heavy volume tend to keep going for weeks.",
+"born_by":"chat session, round 131",
+"history":{
+"2016-20":{
+"trades":187,
+"ret_pct":-18.47,
+"per_year_pct":-4.01,
+"worst_pct":-51.77,
+"avg_pct":0.141,
+"t":0.18,
+"won_pct":57
+},
+"2021-26":{
+"trades":278,
+"ret_pct":46.34,
+"per_year_pct":6.67,
+"worst_pct":-37.06,
+"avg_pct":1.154,
+"t":1.23,
+"won_pct":51
+},
+"all":{
+"trades":465,
+"t":1.16,
+"avg_pct":0.747,
+"view_1000":{
+"ret_pct":24.53,
+"worst_pct":-48.65,
+"taken":459,
+"skipped":6
+}
+},
+"variants":0
+},
+"variety":{
+"max_corr":0.43,
+"copies":[]
+}
+},
+"c-004":{
+"id":"c-004",
+"kind":"code",
+"name":"Trend Joiner of Our Research",
+"nick":"Trend Joiner",
+"does":"Buys a strong trend (8%+ over its 200-day average, up 4%+ in 20 sessions) when it's back near its 50-day average; holds 10.",
+"parents":[],
+"sources":[
+"Our Research"
+],
+"generation":1,
+"family":"Trend Joiner",
+"born":"2026-12-02",
+"status":"alive",
+"rule":{
+"size_pct":20,
+"max_open":5,
+"conditions":[
+{
+"f":"dist_50d",
+"op":"between",
+"v":[
+0.0,
+3.0
+]
+},
+{
+"f":"dist_200d",
+"op":">=",
+"v":8.0
+},
+{
+"f":"ret_20d",
+"op":">=",
+"v":4.0
+}
+],
+"horizon":10,
+"universe":"all",
+"rank":{
+"f":"dist_200d",
+"order":"desc"
+}
+},
+"why":"Pullbacks to the 50-day line in a strong trend are where trend followers add.",
+"born_by":"chat session, round 131",
+"history":{
+"2016-20":{
+"trades":50,
+"ret_pct":-3.66,
+"per_year_pct":-0.74,
+"worst_pct":-35.91,
+"avg_pct":1.289,
+"t":0.68,
+"won_pct":58
+},
+"2021-26":{
+"trades":450,
+"ret_pct":54.18,
+"per_year_pct":7.62,
+"worst_pct":-32.16,
+"avg_pct":0.689,
+"t":1.64,
+"won_pct":54
+},
+"all":{
+"trades":500,
+"t":1.78,
+"avg_pct":0.749,
+"view_1000":{
+"ret_pct":60.18,
+"worst_pct":-30.1,
+"taken":488,
+"skipped":12
+}
+},
+"variants":0
+},
+"variety":{
+"max_corr":0.43,
+"copies":[]
+}
+},
+"c-005":{
+"id":"c-005",
+"kind":"code",
+"name":"Gap Reverser of Day Trader",
+"nick":"Gap Reverser",
+"does":"Buys a stock that opened 4%+ lower and closed 2%+ above its open; holds 3 sessions.",
+"parents":[
+"f-daytrade"
+],
+"sources":[
+"a Day-Trader Concept"
+],
+"generation":1,
+"family":"Day Trader",
+"born":"2026-12-02",
+"status":"alive",
+"rule":{
+"size_pct":20,
+"max_open":5,
+"conditions":[
+{
+"f":"gap",
+"op":"<=",
+"v":-4.0
+},
+{
+"f":"intraday",
+"op":">=",
+"v":2.0
+}
+],
+"horizon":3,
+"universe":"all",
+"rank":{
+"f":"gap",
+"order":"asc"
+}
+},
+"why":"A day-trader concept: buyers who absorb a gap-down often keep pushing for a few days.",
+"born_by":"chat session, round 131",
+"history":{
+"2016-20":{
+"trades":137,
+"ret_pct":-12.29,
+"per_year_pct":-2.59,
+"worst_pct":-46.01,
+"avg_pct":-0.052,
+"t":-0.04,
+"won_pct":39
+},
+"2021-26":{
+"trades":270,
+"ret_pct":-30.4,
+"per_year_pct":-5.96,
+"worst_pct":-38.03,
+"avg_pct":-0.541,
+"t":-0.99,
+"won_pct":48
+},
+"all":{
+"trades":407,
+"t":-0.62,
+"avg_pct":-0.377,
+"view_1000":{
+"ret_pct":-39.34,
+"worst_pct":-55.7,
+"taken":406,
+"skipped":1
+}
+},
+"variants":0
+},
+"variety":{
+"max_corr":0.314,
+"copies":[]
+}
+},
+"c-006":{
+"id":"c-006",
+"kind":"code",
+"name":"Volume Surge Buyer of Our Research",
+"nick":"Volume Surge Buyer",
+"does":"Buys a beaten-down stock (25%+ under its 52-week high) that jumps 4%+ on 3 times normal volume; holds 10.",
+"parents":[],
+"sources":[
+"Our Research"
+],
+"generation":1,
+"family":"Volume Surge Buyer",
+"born":"2026-12-02",
+"status":"alive",
+"rule":{
+"size_pct":20,
+"max_open":5,
+"conditions":[
+{
+"f":"vol_ratio",
+"op":">=",
+"v":3.0
+},
+{
+"f":"ret_1d",
+"op":">=",
+"v":4.0
+},
+{
+"f":"off_high_252d",
+"op":"<=",
+"v":-25.0
+}
+],
+"horizon":10,
+"universe":"all",
+"rank":{
+"f":"vol_ratio",
+"order":"desc"
+}
+},
+"why":"A heavy-volume jump off a low is often the first day of a re-rating.",
+"born_by":"chat session, round 131",
+"history":{
+"2016-20":{
+"trades":10,
+"ret_pct":-15.84,
+"per_year_pct":-3.39,
+"worst_pct":-24.73,
+"avg_pct":-7.935,
+"t":-0.99,
+"won_pct":50
+},
+"2021-26":{
+"trades":37,
+"ret_pct":97.63,
+"per_year_pct":12.25,
+"worst_pct":-14.11,
+"avg_pct":10.299,
+"t":2.08,
+"won_pct":49
+},
+"all":{
+"trades":47,
+"t":1.47,
+"avg_pct":6.419,
+"view_1000":{
+"ret_pct":66.16,
+"worst_pct":-25.53,
+"taken":47,
+"skipped":0
+}
+},
+"variants":0
+},
+"variety":{
+"max_corr":0.136,
+"copies":[]
+}
+},
+"c-007":{
+"id":"c-007",
+"kind":"code",
+"name":"Utility Dip Buyer of Our Research",
+"nick":"Utility Dip Buyer",
+"does":"Buys a utility or power producer down 5%+ in 5 sessions while above its 200-day average; holds 5.",
+"parents":[],
+"sources":[
+"Our Research"
+],
+"generation":1,
+"family":"Utility Dip Buyer",
+"born":"2026-12-02",
+"status":"alive",
+"rule":{
+"size_pct":20,
+"max_open":5,
+"conditions":[
+{
+"f":"ret_5d",
+"op":"<=",
+"v":-5.0
+},
+{
+"f":"dist_200d",
+"op":">=",
+"v":0.0
+}
+],
+"horizon":5,
+"tickers":[
+"DUK",
+"SO",
+"D",
+"NEE",
+"ETR",
+"AEP",
+"XEL",
+"PEG",
+"PCG",
+"AEE",
+"EVRG",
+"PNW",
+"DTE",
+"WEC",
+"EXC",
+"NRG",
+"PPL",
+"EIX",
+"ED",
+"FE",
+"CEG",
+"VST",
+"TLN"
+],
+"rank":{
+"f":"ret_5d",
+"order":"asc"
+}
+},
+"why":"Utilities in an uptrend tend to recover quick dips; a different set of stocks from the rest of the lab.",
+"born_by":"chat session, round 131",
+"history":{
+"2016-20":{
+"trades":81,
+"ret_pct":-13.77,
+"per_year_pct":-2.92,
+"worst_pct":-26.61,
+"avg_pct":-0.703,
+"t":-0.82,
+"won_pct":46
+},
+"2021-26":{
+"trades":251,
+"ret_pct":9.61,
+"per_year_pct":1.57,
+"worst_pct":-21.5,
+"avg_pct":0.183,
+"t":0.56,
+"won_pct":59
+},
+"all":{
+"trades":332,
+"t":-0.1,
+"avg_pct":-0.033,
+"view_1000":{
+"ret_pct":-6.09,
+"worst_pct":-29.89,
+"taken":330,
+"skipped":2
+}
+},
+"variants":0
+},
+"variety":{
+"max_corr":0.299,
+"copies":[]
+}
+},
+"c-008":{
+"id":"c-008",
+"kind":"code",
+"name":"Low Bouncer of Our Research",
+"nick":"Low Bouncer",
+"does":"Buys a stock within 4% of its 52-week low that rises 3%+ on 1.5 times normal volume; holds 10.",
+"parents":[],
+"sources":[
+"Our Research"
+],
+"generation":1,
+"family":"Low Bouncer",
+"born":"2026-12-02",
+"status":"alive",
+"rule":{
+"size_pct":20,
+"max_open":5,
+"conditions":[
+{
+"f":"off_low_252d",
+"op":"<=",
+"v":4.0
+},
+{
+"f":"ret_1d",
+"op":">=",
+"v":3.0
+},
+{
+"f":"vol_ratio",
+"op":">=",
+"v":1.5
+}
+],
+"horizon":10,
+"universe":"all",
+"rank":{
+"f":"ret_1d",
+"order":"desc"
+}
+},
+"why":"A volume-backed bounce off a yearly low can mark sellers running out.",
+"born_by":"chat session, round 131",
+"history":{
+"2016-20":{
+"trades":8,
+"ret_pct":-6.25,
+"per_year_pct":-1.28,
+"worst_pct":-14.96,
+"avg_pct":-3.595,
+"t":-0.48,
+"won_pct":38
+},
+"2021-26":{
+"trades":13,
+"ret_pct":-0.1,
+"per_year_pct":-0.02,
+"worst_pct":-6.22,
+"avg_pct":-0.019,
+"t":-0.02,
+"won_pct":46
+},
+"all":{
+"trades":21,
+"t":-0.48,
+"avg_pct":-1.381,
+"view_1000":{
+"ret_pct":-6.52,
+"worst_pct":-15.31,
+"taken":21,
+"skipped":0
+}
+},
+"variants":0
+},
+"variety":{
+"max_corr":0.314,
+"copies":[]
+}
+},
+"a-news":{
+"id":"a-news",
+"kind":"ai",
+"style":"news",
+"name":"Headline Trader of the AI Lab",
+"nick":"Headline Trader",
+"parents":[],
+"sources":[
+"the AI Lab"
+],
+"generation":1,
+"family":"Headline Trader",
+"born":"2026-12-02",
+"status":"alive",
+"blind":false
+},
+"a-bottom_fisher":{
+"id":"a-bottom_fisher",
+"kind":"ai",
+"style":"bottom_fisher",
+"name":"Headline Trader of the AI Lab II",
+"nick":"Headline Trader",
+"parents":[],
+"sources":[
+"the AI Lab"
+],
+"generation":1,
+"family":"Headline Trader",
+"born":"2026-12-02",
+"status":"alive",
+"blind":true
+},
+"a-macro":{
+"id":"a-macro",
+"kind":"ai",
+"style":"macro",
+"name":"Headline Trader of the AI Lab V",
+"nick":"Headline Trader",
+"parents":[],
+"sources":[
+"the AI Lab"
+],
+"generation":1,
+"family":"Headline Trader",
+"born":"2026-12-02",
+"status":"alive",
+"blind":false
+},
+"a-options_jackpot":{
+"id":"a-options_jackpot",
+"kind":"ai",
+"style":"options_jackpot",
+"name":"Headline Trader of the AI Lab III",
+"nick":"Headline Trader",
+"parents":[],
+"sources":[
+"the AI Lab"
+],
+"generation":1,
+"family":"Headline Trader",
+"born":"2026-12-02",
+"status":"alive",
+"blind":false
+},
+"a-momentum":{
+"id":"a-momentum",
+"kind":"ai",
+"style":"momentum",
+"name":"Headline Trader of the AI Lab IV",
+"nick":"Headline Trader",
+"parents":[],
+"sources":[
+"the AI Lab"
+],
+"generation":1,
+"family":"Headline Trader",
+"born":"2026-12-02",
+"status":"alive",
+"blind":true
+}
+},
+"updated":"2026-12-04 01:44"
+}
