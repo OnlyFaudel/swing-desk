@@ -3481,6 +3481,25 @@
     "NRG",
     "CEG"
    ]
+  },
+  {
+   "topic": "Buying, selling or avoiding one of our stocks after it announces an acquisition (the acquirer's next 5/20/60 sessions), tested 2016-2026 on official prices (Night Shift round 142, 2026-12-04)",
+   "answer": "WHY: the Creator's Dec 4 note left the Hunter's 'acquisition' playbook card as the next untested card; its raw announcement-day moves could be read as a signal. TEST (research/round142_acquirer_after_deal.py + .json, official daily prices through Dec 3 2026): the Hunter's 39 dated announcements in 10 of our names, Aug 2016 - Oct 2026 (research/hunt/events.json, card acquisition; includes Denison's two failed bids for UEX). The acquirer's adjusted return over the next 5 / 20 / 60 sessions minus SPY and minus the average of the other 12 core names, 0.2% cost. No look-ahead: 26 rows where the release was out before or during the listed session enter at that close; 13 rows with only a dateline enter one session later. Same-day events averaged first. Groups fixed from the title before looking at returns: all, power (CEG/VST/TLN, 11), fuel (28), big deals of $1B+ (11), small (28), paid in the acquirer's shares (10), cash (29). 44 variants (new family acquirer_drift). RESULT: nothing. All announcements, 20 sessions: +1.0% vs SPY (t 0.4, median -3.1%, up 39% of the time; 2016-20 +5.3% on 9 days, 2021-26 -0.3% on 29) and -0.7% vs the other names (t -0.4). 5 sessions +1.3% (t 0.8); 60 sessions +1.6% (t 0.5). Leaving out any one stock keeps the 20-session number between 0.0% and +1.8% (t under 0.7). Strongest reading: $1B+ deals lagged the other nuclear names by 6.8% over 20 sessions (t -1.8, 11 deals, 10 of them since 2021) but were +0.5% vs SPY, so that is the group running, not the acquirer falling. Share-paid deals: +4.2% vs SPY at 20 sessions (t 0.7), and the eras disagree (2016-20 +12.4%, 2021-26 -4.0%, 5 deals each); in 2021-26 they trailed the other names by 6.0% at 60 sessions (t -3.0, 5 deals, all 5 negative) after leading by 6.0% in 2016-20, so no rule. ANNOUNCEMENT DAY (the 25 timed rows; context, you cannot buy it): +1.9% vs SPY on average (t 1.0) but the median is -0.4%; the average is four power-plant deals (CEG-Calpine +26.7%, TLN-Caithness +24.6%, VST-Energy Harbor +13.8%, TLN-ECP plants +11.5%) against falls on share-paid and off-strategy deals (CCJ-Westinghouse -13.3%, UUUU-Base -10.2%, UEC-UEX -8.4%). What happened that day did not carry into the next 20 sessions. Nothing passed the house hurdle (|t| 3 and both eras agreeing), so the whole-account simulator was not run. LIMITS: 39 events, only 9 before 2021 and one power deal before 2021; deal size and payment read from the titles; this is the same small sample the playbook card shows, so it measures the days after and confirms nothing else.",
+   "verdict": "An acquisition announcement by one of our companies has not predicted the acquirer's stock over the next 5, 20 or 60 sessions in either era (all deals +1.0% vs the S&P at 20 sessions, t 0.4), so don't buy, sell or avoid a name because it announced a deal; the announcement-day jump on big power-plant deals is real but over by the close.",
+   "status": "rejected",
+   "tickers": [
+    "CCJ",
+    "NXE",
+    "UEC",
+    "DNN",
+    "UUUU",
+    "LEU",
+    "BWXT",
+    "CEG",
+    "VST",
+    "TLN"
+   ],
+   "source": "research/round142_acquirer_after_deal.py; research/round142_acquirer_after_deal.json; research/hunt/events.json"
   }
  ],
  "format": "Each fact: topic, answer (full evidence), verdict (one line), status (live | practice | rejected | context | event | ops), tickers, roles, optional expires (YYYY-MM-DD). factbook.py sends each agent the full answer only for the few facts relevant to what it is looking at, one line for the rest, and the rejected ideas as a do-not-propose list."
