@@ -482,3 +482,16 @@ Rotation: 1 insiders/holders -> 2 government/regulators -> 3 people -> 4 idea la
   signing-day move (Dec 3 prices), LEU Dec 7 investor day (out-of-sample for round118), any FERC order in EL27-21 before Dec 9,
   Dec 11 CR. With prices linked, the round136 power-price stock test can run here once EIA's files are in $SCR (the download needs
   page access; otherwise still a VM request).
+
+## 2026-12-04 ~00:45 UTC, thread 3 (people: quick check, signing recorded)
+- Owner questions: none open (research_queue empty).
+- price files: LINKED (data through Dec 3). Web: search titles; one SEC page read through the fetch helper; CNBC page fetch failed.
+- People: nothing new since the Dec 3 01:00 UTC entry. Two searches surfaced only known items (CEG-Google Oct 6; Oklo-Centrus definitive
+  HALEU contracts Nov 12, already in fact 75: deliveries from Piketon from 2029, Oklo prepays, formalizes the June LOI; LEU -7.4% / OKLO
+  -5.5% that day and -12.5% / -7.1% since, vs SPY -2.4%: one more deal headline that did not hold, as facts 95/127 say).
+- Recorded: Trump SIGNED the permitting bill Thu Dec 3 (fact 92). Signing day: fuel/reactor basket +1.0%, power +1.3%, SPY +0.0%
+  (pass day Dec 1 +3.8%, Dec 2 -0.5%): no spike, no sell-off. FERC's 90-day transmission-pricing clock runs to ~Mar 3 2027.
+- No test, 0 variants (no trials_inbox entry). Texas PUC Comanche Peak result still not public (Hunter is on it).
+- Next run: thread 4 (idea lab; prices are linked). Record first: LEU Dec 7 investor day (out-of-sample for round118: what Vexler says
+  on HALEU funding now that DOE stopped paying and Oklo prepays), PUC Comanche Peak + 4CP rule result, Dec 9 FINRA short interest,
+  Dec 11 CR. The round136 power-price stock test can run with prices linked if EIA's files can be downloaded (else VM request).
