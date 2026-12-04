@@ -795,7 +795,7 @@ def galapagos_tick(st, now):
         print("ai islands review", type(e).__name__, secrets_guard.scrub(str(e))[:120])
     if time.time() - gp.get("view_t", 0) >= 600:
         gp["view_t"] = time.time()
-        gp["view"] = pricepublic.strip_all(islands.page_view(st, CFG, now))  # no prices in the islands' words (Dec 3)
+        gp["view"] = islands.page_view(st, CFG, now)  # (it takes the prices out of the AI islands' words itself)
 
 
 def galapagos_market(st, desk, ex, prices, now, is_open):

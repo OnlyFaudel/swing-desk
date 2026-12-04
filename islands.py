@@ -523,6 +523,34 @@ def founder_records(st, n_trials):
     return out
 
 
+def gate_bars(st, cfg, now, mv, kv):
+    """How far each gate is, as progress bars for the page: {"phase2": [{"label", "have", "need"}], ...}."""
+    g = ((cfg.get("galapagos") or {}).get("gates") or {})
+    out = {"phase2": [], "ai": [], "kraken": []}
+    try:
+        runs = runner_history()
+
+        def streak(mode):
+            n = 0
+            for r in reversed([r for r in runs if r.get("mode") == mode]):
+                if not r.get("ok") or r.get("errors"):
+                    break
+                n += 1
+            return n
+        since = (mv or {}).get("since")
+        days = (now - dt.datetime.strptime(since, "%Y-%m-%d %H:%M")).total_seconds() / 86400 if since else 0
+        p2 = g.get("phase2") or {}
+        out["phase2"] = [{"label": "Days of memory readings", "have": round(days, 1), "need": p2.get("min_days_measured", 3)},
+                         {"label": "Clean evening runs in a row", "have": streak("shadow"), "need": p2.get("shadow_evenings", 2)}]
+        out["ai"] = [{"label": "Clean live sessions of phase 2", "have": streak("live"), "need": (g.get("ai") or {}).get("clean_sessions", 5)}]
+        out["kraken"] = [{"label": "Sessions in shadow", "have": (kv or {}).get("shadow_sessions") or 0,
+                          "need": (g.get("kraken") or {}).get("shadow_sessions", 10)},
+                         {"label": "Graded signals to train on", "have": (kv or {}).get("labels") or 0, "need": (kv or {}).get("min_labels") or 60}]
+    except Exception as e:
+        out["error"] = err(e, 80)
+    return out
+
+
 def page_view(st, cfg, now=None):
     """What the Galápagos page shows: percentages and trades only (no price series). Built every loop from the files."""
     now = now or dt.datetime.now()
@@ -559,7 +587,7 @@ def page_view(st, cfg, now=None):
             worst, best = tr[0], tr[-1]
         out.append({"id": sid, "name": label(r), "kind": r.get("kind"), "family": r.get("family"), "gen": r.get("generation"),
                     "status": r.get("status"), "born": born, "new": young, "mode": mode, "does": r.get("does"),
-                    "blind": r.get("blind"), "parents": r.get("parents") or [], "children": G.children(reg, sid),
+                    "blind": r.get("blind"), "history": r.get("history"), "parents": r.get("parents") or [], "children": G.children(reg, sid),
                     "ring": ring.get(sid), "cost_usd": r.get("cost_usd"), "best": best, "worst": worst, **rec})
     try:
         import kraken
@@ -571,8 +599,36 @@ def page_view(st, cfg, now=None):
         mv = memmeter.view(st, cfg)
     except Exception as e:
         mv = {"error": type(e).__name__}
+    try:  # against the S&P 500, and the records to beat (vsmarket.py)
+        import vsmarket
+        vs_rows = vsmarket.rows(st, books, reg)
+        byid = {r["id"]: r for r in vs_rows}
+        for x in out:
+            x["vs"] = {k: v for k, v in (byid.get(x["id"]) or {}).items() if k not in ("id", "kind")} or None
+        vs = {"rows": [r for r in vs_rows if r["id"] in ("main", "kraken")], "records": vsmarket.records(vs_rows, now.date())}
+    except Exception as e:
+        vs = {"error": err(e, 80)}
+    sigs = {}
+    for s_ in read_jsonl("ai_signals.jsonl")[-400:]:
+        sigs[s_.get("island")] = s_
+    for x in out:
+        if x["kind"] == "ai":
+            r = reg["species"][x["id"]]
+            last = sigs.get(x["id"])
+            x.update(slot=r.get("slot") or r.get("style"), ended=r.get("ended"), changed=r.get("changed"),
+                     last={"t": last.get("t"), "at": str(last.get("id", "")).split(":", 2)[-1], "why": last.get("why")} if last else None)
+    gens = {}
+    for x in sorted((x for x in out if x["kind"] == "ai"), key=lambda x: (x.get("gen") or 1, x.get("born") or "")):
+        gens.setdefault(x["slot"], []).append(x["id"])
+    slots = (cfg.get("galapagos") or {}).get("ai_slots") or {}
+    generations = {"slots": [{"slot": k, "chain": v} for k, v in gens.items()], "total": slots.get("total", len(gens)),
+                   "queued": slots.get("queued") or [], "queued_note": slots.get("queued_note")}
     fams = G.lineages({"species": {k: {**v, "family": v.get("family") or label(v)} for k, v in (reg.get("species") or {}).items()}})
+    import pricepublic  # no prices in the AI islands' words or the Kraken's reasons (the code rules' own descriptions stay)
+    out = [pricepublic.strip_all(x) if x["kind"] == "ai" else x for x in out]
+    kv = pricepublic.strip_all(kv)
     return {"islands": out, "trials": n, "bar": bar(n), "crowding": crowd, "kraken": kv, "lineages": fams, "mem": mv,
+            "vs": vs, "generations": generations, "gate_bars": gate_bars(st, cfg, now, mv, kv),
             "gates": {k: {kk: vv for kk, vv in v.items()} for k, v in gates(st).items()}, "closes_day": marks,
             "boats": [{"from": p, "to": x["id"]} for x in out for p in x["parents"] if x.get("new")],
             "updated": now.strftime("%Y-%m-%d %H:%M")}
