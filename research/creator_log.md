@@ -539,3 +539,15 @@ Rotation: 1 insiders/holders -> 2 government/regulators -> 3 people -> 4 idea la
   result, Dec 9 FINRA short interest, Dec 11 CR. Thread 1 next time: Form 4s Dec 4-11 (search can't see EDGAR's daily index; the
   bot's insiders.py feed is the better source). Untested Hunter cards for thread 4: acquisition (39), index changes (28). Data-scout
   ideas not yet looked at: Nasdaq trade-halt RSS, White House presidential-actions feed, Department of War contract announcements.
+
+## 2026-12-05 ~08:50 UTC, thread 2 (government: quick check)
+- Owner questions: none open (research_queue has no "from": "owner" item).
+- price files: LINKED (not read this run). Web: three searches, three pages read through the fetch helper.
+- nothing new since the Dec 3 17:20 UTC entry and the Dec 4 updates in facts 91/170: no FERC order in EL27-21 surfaced (PJM auction
+  still opens Wed Dec 9 unless a notational order lands Mon-Tue); no CR text or vote date yet (newest coverage found is Nov 30-Dec 1:
+  end date February vs Mar 31, Iran-war limits and $5B Golden Dome the sticking points); Texas PUC Comanche Peak + 4CP rule result
+  still not public in search (RTO Insider's tag page is a stale Feb 2026 copy). No fact added, no test, 0 variants.
+- Next run: thread 3 (people). Record first: any FERC EL27-21 order Dec 7-8, LEU Dec 7 investor day (out-of-sample for round118),
+  PUC Comanche Peak + 4CP rule result (default approval Sat Dec 12 under Util. Code 39.169(e)), Dec 9 FINRA short interest, Dec 11
+  CR. Untested Hunter cards for thread 4: acquisition (39), index changes (28). Data-scout ideas not yet looked at: Nasdaq
+  trade-halt RSS, White House presidential-actions feed, Department of War contract announcements.
