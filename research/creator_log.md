@@ -528,3 +528,14 @@ Rotation: 1 insiders/holders -> 2 government/regulators -> 3 people -> 4 idea la
   round118), PUC Comanche Peak + 4CP rule result, Dec 9 FINRA short interest, Dec 11 CR. Data-scout ideas not yet looked at: Nasdaq
   trade-halt RSS (LULD halts in OKLO/SMR/NNE), White House presidential-actions feed (executive orders before the Federal Register),
   Department of War daily contract announcements (BWXT). Untested Hunter cards for thread 4: acquisition (39), index changes (28).
+
+## 2026-12-05 ~00:50 UTC, thread 1 (insiders and big holders: quick check)
+- Owner questions: none open (research_queue has no "from": "owner" item).
+- price files: LINKED (not read this run). Web: two searches, four pages read through the fetch helper.
+- nothing new since the Dec 3 12:50 UTC entry: no new open-market insider buy and no new 13D/13G in our names surfaced. The hits were
+  all old (Van Eck 13Gs on LEU 5.13% and UUUU 5.17% filed Feb 13; Vanguard's Oklo 13G/A to 0% filed Mar 27 is its Jan 12 reporting
+  split, not a sale; Rep. Cisneros's small CCJ sale is Dec 24 2025, disclosed Jan 12). No fact added, no test, 0 variants.
+- Next run: thread 2 (government). Record first: LEU Dec 7 investor day (out-of-sample for round118), PUC Comanche Peak + 4CP rule
+  result, Dec 9 FINRA short interest, Dec 11 CR. Thread 1 next time: Form 4s Dec 4-11 (search can't see EDGAR's daily index; the
+  bot's insiders.py feed is the better source). Untested Hunter cards for thread 4: acquisition (39), index changes (28). Data-scout
+  ideas not yet looked at: Nasdaq trade-halt RSS, White House presidential-actions feed, Department of War contract announcements.
