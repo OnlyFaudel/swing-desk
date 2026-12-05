@@ -839,5 +839,38 @@
   "plug_in": "Not a new source, a one-time refill that never ran with the yields. data/daily/_progress.json has macro_v2 = 2026-12-01, so refill_macro() returns at once; the nightly top-up only rewrites the last two months, which is why the rows start 2026-11-02. A 2020-03 month file holds ^VIX and HENRYHUB rows but no DGS rows. Fix for the bot's team: have refill_macro() set its flag only when a 2016 month actually holds DGS rows (or bump the flag name to macro_v3) and run it once; then officialdaily.load(['DGS3MO'],'2016-01-01',...) should return about 2,700 rows. I can't tell from here why the Dec 1 pass wrote no yields (the Treasury fetch prints its error on the VM).",
   "status": "proposed",
   "found_at": "2026-12-04 19:19"
+ },
+ {
+  "for": "data_gap-e4786cf17f",
+  "need": "LEU / US enrichment volumes (the second half of the gap: 'Centrus volume data still missing'), to size news like the GLE licence against the market",
+  "source": "EIA Uranium Marketing Annual Report, Table 16 / Figure 15: enrichment services bought by U.S. reactor owners, by origin country and year (survey EIA-858)",
+  "url": "https://www.eia.gov/uranium/marketing/pdf/umartable16figure15.pdf",
+  "cost": "free",
+  "how": "public PDF, one table, republished once a year (this one is dated July 2026; next release June 2027); the report's own page is https://www.eia.gov/uranium/marketing/",
+  "terms_ok": true,
+  "terms_note": "U.S. government public data; the bot already reads eia.gov for Henry Hub, WTI and Brent. EIA's copyright page was not re-read this run.",
+  "plug_in": "Once a year, the week after EIA's release: read Table 16 and save, per year, thousand SWU bought from the United States, Russia, each other origin and in total, plus the average price per SWU; file it as a desk fact and put it in the enrichment playbook note. Read on 2026-12-05 through a page reader (not checked against the PDF by eye): 2025 United States 2,930, Russia 3,284, total 12,710 thousand SWU at US$108.70 per SWU; 2024 United States 2,892, Russia 3,043, total 15,159 at US$97.66. Some cells are withheld ('W'). Limits: this is origin of the enrichment, not seller, so it is NOT Centrus's own sales (US-origin is whatever was enriched in the US). Centrus's own volumes would have to come from its 10-K and 10-Q on SEC EDGAR, which the bot already reads; whether those give SWU in units or only revenue was not checked this run.",
+  "status": "proposed",
+  "found_at": "2026-12-05 11:12"
+ },
+ {
+  "for": "data_gap-e4786cf17f",
+  "need": "GLE licence terms, any link to Centrus or LEU enrichment volumes, and the NRC press release date (investigator, Dec 4 16:13, on the Energy Intelligence headline)",
+  "source": "NRC news release No. 26-085 (Nov 30 2026), already in the bot's own files, plus the licence document it links and World Nuclear News for the terms",
+  "url": "https://www.nrc.gov/about-nrc/news-releases/2026/26-085",
+  "cost": "free",
+  "how": "already read: the NRC news feed in config.json news_sources ('NRC (US nuclear regulator)'). The vault saved this release at 15:32 ET on Nov 30 2026 (id 659d101be121cf, routed to CCJ and LEU), 11 minutes before the vault saw the first relay (WPSD, seen 15:43, stamped 15:30). The row holds the title and the PDF link only; its summary is empty.",
+  "terms_ok": true,
+  "terms_note": "U.S. government public site the bot already reads every cycle; no new site. NRC's site policy page was not re-read this run.",
+  "plug_in": "Not a missing source: the date was in our files four days before the investigator asked, and the look-up did not hand it over. Three fixes for the bot's team, none made by the Hunter. (1) vault.lookup breaks ties by newest, so on a days-old story the eight slots fill with fresh relays and the original drops out. Re-run on Dec 5 with the investigator's headline: 8 rows came back, the NRC row was not one of them (it matches 3 terms, same as five newer relays). Give official hosts (the licenses.OFFICIAL list: nrc.gov, sec.gov, federalregister.gov, energy.gov...) a tie-break above news relays, and always add one line 'first seen in our files: <time>, <source>' for the oldest matching row; that line is the answer to 'when was this first public'. (2) vault.terms_of takes search words from the outlet's name ('intelligence' from Energy Intelligence, 'wisevoter'): cut the headline at the last ' - ' before picking words. (3) For NRC feed items, save the release text into the row's summary: the HTML copy of this release sits at the url above (same number as the PDF the feed gives), and it links the licence itself (https://www.nrc.gov/docs/ML2624/ML26244A178.pdf, not read by the Hunter). Also hand the investigator the matching research/licensing/calendar.json entry (gle-paducah-licence already said done_on 2026-11-30).",
+  "status": "proposed",
+  "answer": "Release date: Nov 30 2026, no time printed (our first sight 15:32 ET). The NRC release names only GLE; it gives no licence number, term, enrichment limit or capacity; feed is DOE's depleted uranium at Paducah; construction and operation stay subject to licence conditions and inspection. World Nuclear News (Dec 1 2026, 08:33 by its page data) quotes Silex's CEO: up to 2,000 tonnes of natural-grade UF6 and up to 6 million SWU a year, product up to 5% and 'LEU+' up to 8%, subject to a final investment decision; a long-term enrichment offtake with Cameco. Neither page names Centrus or links the plant to it. For scale, 6 million SWU is about 47% of what U.S. reactors bought in 2025 (12,710 thousand SWU, EIA Table 16): a licensed ceiling with no build decision yet, not supply.",
+  "sources": [
+   "https://www.nrc.gov/about-nrc/news-releases/2026/26-085",
+   "https://www.nrc.gov/sites/default/files/cdn/doc-collection-news/2026/26-085.pdf",
+   "https://world-nuclear-news.org/articles/nrc-issues-licence-for-worlds-first-commercial-laser-enrichment-plant",
+   "https://www.eia.gov/uranium/marketing/pdf/umartable16figure15.pdf"
+  ],
+  "found_at": "2026-12-05 11:12"
  }
 ]
