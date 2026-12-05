@@ -551,3 +551,15 @@ Rotation: 1 insiders/holders -> 2 government/regulators -> 3 people -> 4 idea la
   PUC Comanche Peak + 4CP rule result (default approval Sat Dec 12 under Util. Code 39.169(e)), Dec 9 FINRA short interest, Dec 11
   CR. Untested Hunter cards for thread 4: acquisition (39), index changes (28). Data-scout ideas not yet looked at: Nasdaq
   trade-halt RSS, White House presidential-actions feed, Department of War contract announcements.
+
+## 2026-12-05 ~16:45 UTC, thread 3 (people: quick check)
+- Owner questions: none open (research_queue has no "from": "owner" item).
+- price files: LINKED (not read this run). Web: two searches, no page read.
+- nothing new since the Dec 4 00:45 UTC entry: the searches surfaced only known items (CEG-Google 890 MW Oct 6, Meta's earlier
+  nuclear deals, Kazatomprom's CEO change already in fact 60); no new hyperscaler power deal and no new executive, Sprott or
+  Kazatomprom statement dated Dec 4-5. Friday's sell-off is already fact 181. No fact added, no test, 0 variants.
+- Next run: thread 4 (idea lab). Record first: any FERC EL27-21 order Dec 7-8, LEU Dec 7 investor day (out-of-sample for round118),
+  PUC Comanche Peak + 4CP rule result (default approval Sat Dec 12), Dec 9 FINRA short interest, Dec 11 CR. Thread 4 candidates:
+  index changes (28 dated Hunter events; the Dec 11 Russell and Dec 18 S&P/FTSE days in fact 71 make it timely); the round136
+  power-price stock test still needs EIA's files. Data-scout ideas not yet looked at: Nasdaq trade-halt RSS, White House
+  presidential-actions feed, Department of War contract announcements.
