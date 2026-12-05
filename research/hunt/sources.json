@@ -872,5 +872,22 @@
    "https://www.eia.gov/uranium/marketing/pdf/umartable16figure15.pdf"
   ],
   "found_at": "2026-12-05 11:12"
+ },
+ {
+  "for": [
+   "failure_pattern-eda08e3e46",
+   "failure_pattern-39d02112cb"
+  ],
+  "need": "Failure cluster 'wrong_call|rising/nervous' (116 in 4 weeks) and its subset 'wrong_call|level' (30): the common cause, and what the failure log lacks to tell a real pattern from one bad week",
+  "source": "Not a missing outside source. The data is inside the bot: state.json 'calls' (every call with its grade, probability and reason), grading.py (bets and leans, Dec 2) and the Dec 2 audit (research/improver/calls_audit_2026-12-02.md)",
+  "url": "",
+  "cost": "free",
+  "how": "the bot's own files; no site to read",
+  "terms_ok": true,
+  "answer": "One event counted many times, not a market-weather pattern. All 137 wrong calls in state.json were made on 7 days (Nov 23-30), every one of them 'down' (0 of the 18 graded 'up' calls was wrong; 4 of 141 'down' calls were right). They are 73 bets (one agent, one day, one group, one direction), 45 stock-day bets and 7 day-direction bets. 135 of 137 carried no probability. 92% were made after the stock had fallen over the previous 5 sessions (average -7.8%, official closes). 'rising/nervous' is only the label those 7 days carry (uranium month-end +6% over three months, VIX 22-28): every wrong call in the log sits in 'rising/nervous' (116) or 'rising/panicky' (22), so the tag separates nothing. The 30 Level Analyst failures are the same calls (Nov 23-29, all 'down', none with a probability). The cause was already found and tested: the agents turned the rules' caution after a drop into 'down' forecasts and copied each other (Dec 2 audit); calling single names down after a drop was right 36-44% of the time with the basket falling, 2021-26 (round 105, family team_calls, 80 variants, rejected). Not re-tested here.",
+  "plug_in": "Four fixes for the bot's team; none made by the Hunter, none changes trading. (1) failures.py still counts what grading.py stopped counting on Dec 2: it logs every wrong call, leans included (two of the three examples on this queue item are leans, p 0.55 and 0.52), and clusters calls, not bets. Skip leans (grading.is_lean) and count grading.bet_key bets, so one wrong market view on one day is one failure. (2) failures.weekly ranks clusters by raw count. A kind+conditions cluster that holds nearly all of its kind (here 116 of 138, the rest in the neighbouring tag) says nothing; rank wrong_call clusters by wrong rate against that kind's own base rate (right and wrong bets from state.json calls), as the paper_loss clusters already are, and require failures on at least 5 different days. Merge clusters that share most of their items (this one and 'wrong_call|level' went out as two priority-5 items). (3) hunt.close_done only reads the result files, so a failure_pattern item answered by a fix proposal in log.md or a pattern in research/pattern_queue.json never closes and is picked again every run; this entry exists to close these two. Read log.md headings ending in FINISHED, or add a result file for fix proposals. (4) New since the Dec 2 fix, the thing to look at next: 68 of the 75 calls made Dec 1-5 carry p of 0.55 or less (58 at exactly 0.55), and grading.py treats 0.55 or less as a lean that does not count. The call instruction in agents.py says 'say 0.55 when it is close to a coin flip', so the agents now park almost every call on the one number that removes it from the record: about 7 countable forecasts a week for earned say, the bench and rewrites to learn from. The instruction also says 'Skip the call if unsure'; the agents pick 0.55 instead. A candidate wording belongs to the Improver (leave the call out when it is a coin flip; make one only at 0.6 or more, as pm-v2-calls already says for the PM).",
+  "status": "proposed (internal fix; no outside source)",
+  "note": "Counts only, from state.json and official daily closes on Dec 5; no rule variant tested. Down calls fell from 85% of calls (Nov 23-30) to 83% (Dec 1-2) to 50% (Dec 3-5). The 99 calls still open, marked at the Dec 4 close, are near even (down calls: 40 of 72 going the called way; 29 of 46 against their group), so the Nov 23-30 losses are not repeating so far. These are marks, not grades.",
+  "found_at": "2026-12-05 15:13"
  }
 ]
