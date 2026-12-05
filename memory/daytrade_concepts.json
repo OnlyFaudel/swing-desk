@@ -1,80 +1,90 @@
 {
- "updated": "2026-12-03 22:13",
+ "updated": "2026-12-04 22:11",
  "family": "daytrader_concepts",
  "trials": 38,
  "bar": 2.7,
- "days_cached": 600,
- "first_day": "2024-07-15",
- "last_day": "2026-12-02",
+ "days_cached": 800,
+ "first_day": "2023-09-27",
+ "last_day": "2026-12-03",
  "passes": [],
  "best": [
   {
    "rule": "bos_k3_close|am",
-   "t": -1.59,
-   "avg_pct_per_day": -0.207,
-   "days": 137,
-   "older_half": -0.111,
-   "newer_half": -0.301
+   "t": -2.64,
+   "avg_pct_per_day": -0.281,
+   "days": 174,
+   "older_half": -0.275,
+   "newer_half": -0.287
   },
   {
    "rule": "bos_k3_2r|am",
-   "t": -1.81,
-   "avg_pct_per_day": -0.215,
-   "days": 137,
-   "older_half": -0.09,
-   "newer_half": -0.339
+   "t": -2.91,
+   "avg_pct_per_day": -0.287,
+   "days": 174,
+   "older_half": -0.286,
+   "newer_half": -0.287
+  },
+  {
+   "rule": "ob_3x|am",
+   "t": -3.04,
+   "avg_pct_per_day": -0.58,
+   "days": 23,
+   "older_half": -0.513,
+   "newer_half": -0.641
   },
   {
    "rule": "ob_2x|am",
-   "t": -3.11,
-   "avg_pct_per_day": -0.348,
-   "days": 95,
-   "older_half": -0.384,
-   "newer_half": -0.313
-  },
-  {
-   "rule": "bos_k2_close|am",
-   "t": -5.42,
-   "avg_pct_per_day": -0.321,
-   "days": 463,
-   "older_half": -0.303,
-   "newer_half": -0.339
+   "t": -3.91,
+   "avg_pct_per_day": -0.361,
+   "days": 134,
+   "older_half": -0.436,
+   "newer_half": -0.285
   },
   {
    "rule": "bos_k2_2r|am",
-   "t": -5.86,
-   "avg_pct_per_day": -0.314,
-   "days": 463,
-   "older_half": -0.312,
-   "newer_half": -0.315
+   "t": -7.06,
+   "avg_pct_per_day": -0.311,
+   "days": 626,
+   "older_half": -0.327,
+   "newer_half": -0.294
   }
  ],
  "variants": {
   "or5|all": {
    "status": "tested",
-   "days": 600,
-   "trades": 12584,
-   "avg_pct_per_day": -0.394,
-   "older_half": -0.33,
-   "newer_half": -0.459,
-   "t": -8.42,
-   "first": "2024-07-15",
-   "last": "2026-12-02",
+   "days": 800,
+   "trades": 16611,
+   "avg_pct_per_day": -0.344,
+   "older_half": -0.281,
+   "newer_half": -0.406,
+   "t": -8.82,
+   "first": "2023-09-27",
+   "last": "2026-12-03",
    "by_conditions": {
+    "rising/nervous": {
+     "n": 99,
+     "avg": -0.41,
+     "win_share": 0.31
+    },
+    "rising/calm": {
+     "n": 231,
+     "avg": -0.32,
+     "win_share": 0.32
+    },
     "flat/calm": {
-     "n": 159,
-     "avg": -0.53,
-     "win_share": 0.27
+     "n": 204,
+     "avg": -0.44,
+     "win_share": 0.31
     },
     "flat/nervous": {
-     "n": 89,
-     "avg": -0.22,
-     "win_share": 0.37
+     "n": 95,
+     "avg": -0.25,
+     "win_share": 0.36
     },
     "falling/calm": {
-     "n": 74,
-     "avg": -0.32,
-     "win_share": 0.41
+     "n": 96,
+     "avg": -0.26,
+     "win_share": 0.45
     },
     "falling/nervous": {
      "n": 54,
@@ -86,16 +96,6 @@
      "avg": -0.01,
      "win_share": 0.4
     },
-    "rising/nervous": {
-     "n": 83,
-     "avg": -0.43,
-     "win_share": 0.33
-    },
-    "rising/calm": {
-     "n": 120,
-     "avg": -0.43,
-     "win_share": 0.28
-    },
     "rising/panicky": {
      "n": 6,
      "avg": 0.06,
@@ -105,29 +105,39 @@
   },
   "or5|am": {
    "status": "tested",
-   "days": 600,
-   "trades": 11610,
-   "avg_pct_per_day": -0.389,
-   "older_half": -0.325,
-   "newer_half": -0.454,
-   "t": -7.99,
-   "first": "2024-07-15",
-   "last": "2026-12-02",
+   "days": 800,
+   "trades": 15336,
+   "avg_pct_per_day": -0.335,
+   "older_half": -0.269,
+   "newer_half": -0.401,
+   "t": -8.24,
+   "first": "2023-09-27",
+   "last": "2026-12-03",
    "by_conditions": {
+    "rising/nervous": {
+     "n": 99,
+     "avg": -0.41,
+     "win_share": 0.3
+    },
+    "rising/calm": {
+     "n": 231,
+     "avg": -0.31,
+     "win_share": 0.32
+    },
     "flat/calm": {
-     "n": 159,
-     "avg": -0.52,
-     "win_share": 0.28
+     "n": 204,
+     "avg": -0.43,
+     "win_share": 0.32
     },
     "flat/nervous": {
-     "n": 89,
-     "avg": -0.2,
+     "n": 95,
+     "avg": -0.24,
      "win_share": 0.38
     },
     "falling/calm": {
-     "n": 74,
-     "avg": -0.29,
-     "win_share": 0.45
+     "n": 96,
+     "avg": -0.23,
+     "win_share": 0.47
     },
     "falling/nervous": {
      "n": 54,
@@ -139,16 +149,6 @@
      "avg": 0.0,
      "win_share": 0.4
     },
-    "rising/nervous": {
-     "n": 83,
-     "avg": -0.43,
-     "win_share": 0.31
-    },
-    "rising/calm": {
-     "n": 120,
-     "avg": -0.44,
-     "win_share": 0.29
-    },
     "rising/panicky": {
      "n": 6,
      "avg": -0.06,
@@ -158,29 +158,39 @@
   },
   "or15|all": {
    "status": "tested",
-   "days": 598,
-   "trades": 11977,
-   "avg_pct_per_day": -0.416,
-   "older_half": -0.341,
-   "newer_half": -0.492,
-   "t": -7.98,
-   "first": "2024-07-15",
-   "last": "2026-12-02",
+   "days": 798,
+   "trades": 15787,
+   "avg_pct_per_day": -0.371,
+   "older_half": -0.307,
+   "newer_half": -0.435,
+   "t": -8.69,
+   "first": "2023-09-27",
+   "last": "2026-12-03",
    "by_conditions": {
-    "flat/calm": {
-     "n": 159,
-     "avg": -0.51,
-     "win_share": 0.28
-    },
-    "flat/nervous": {
-     "n": 89,
-     "avg": -0.32,
+    "rising/nervous": {
+     "n": 98,
+     "avg": -0.44,
      "win_share": 0.36
     },
+    "rising/calm": {
+     "n": 231,
+     "avg": -0.36,
+     "win_share": 0.35
+    },
+    "flat/calm": {
+     "n": 204,
+     "avg": -0.45,
+     "win_share": 0.32
+    },
+    "flat/nervous": {
+     "n": 95,
+     "avg": -0.36,
+     "win_share": 0.35
+    },
     "falling/calm": {
-     "n": 73,
+     "n": 95,
      "avg": -0.28,
-     "win_share": 0.41
+     "win_share": 0.42
     },
     "falling/nervous": {
      "n": 54,
@@ -192,16 +202,6 @@
      "avg": 0.11,
      "win_share": 0.33
     },
-    "rising/nervous": {
-     "n": 82,
-     "avg": -0.47,
-     "win_share": 0.34
-    },
-    "rising/calm": {
-     "n": 120,
-     "avg": -0.51,
-     "win_share": 0.33
-    },
     "rising/panicky": {
      "n": 6,
      "avg": -0.35,
@@ -211,29 +211,39 @@
   },
   "or15|am": {
    "status": "tested",
-   "days": 598,
-   "trades": 10391,
-   "avg_pct_per_day": -0.415,
-   "older_half": -0.33,
-   "newer_half": -0.499,
-   "t": -7.49,
-   "first": "2024-07-15",
-   "last": "2026-12-02",
+   "days": 798,
+   "trades": 13708,
+   "avg_pct_per_day": -0.368,
+   "older_half": -0.304,
+   "newer_half": -0.432,
+   "t": -8.12,
+   "first": "2023-09-27",
+   "last": "2026-12-03",
    "by_conditions": {
-    "flat/calm": {
-     "n": 159,
-     "avg": -0.53,
-     "win_share": 0.28
-    },
-    "flat/nervous": {
-     "n": 89,
-     "avg": -0.3,
+    "rising/nervous": {
+     "n": 98,
+     "avg": -0.42,
      "win_share": 0.37
     },
+    "rising/calm": {
+     "n": 231,
+     "avg": -0.35,
+     "win_share": 0.38
+    },
+    "flat/calm": {
+     "n": 204,
+     "avg": -0.48,
+     "win_share": 0.31
+    },
+    "flat/nervous": {
+     "n": 95,
+     "avg": -0.34,
+     "win_share": 0.36
+    },
     "falling/calm": {
-     "n": 73,
-     "avg": -0.3,
-     "win_share": 0.4
+     "n": 95,
+     "avg": -0.28,
+     "win_share": 0.41
     },
     "falling/nervous": {
      "n": 54,
@@ -245,16 +255,6 @@
      "avg": -0.1,
      "win_share": 0.33
     },
-    "rising/nervous": {
-     "n": 82,
-     "avg": -0.46,
-     "win_share": 0.35
-    },
-    "rising/calm": {
-     "n": 120,
-     "avg": -0.51,
-     "win_share": 0.35
-    },
     "rising/panicky": {
      "n": 6,
      "avg": -0.33,
@@ -264,29 +264,39 @@
   },
   "or30|all": {
    "status": "tested",
-   "days": 592,
-   "trades": 11211,
-   "avg_pct_per_day": -0.445,
-   "older_half": -0.375,
-   "newer_half": -0.514,
-   "t": -9.0,
-   "first": "2024-07-15",
-   "last": "2026-12-02",
+   "days": 792,
+   "trades": 14890,
+   "avg_pct_per_day": -0.403,
+   "older_half": -0.358,
+   "newer_half": -0.448,
+   "t": -9.97,
+   "first": "2023-09-27",
+   "last": "2026-12-03",
    "by_conditions": {
+    "rising/nervous": {
+     "n": 97,
+     "avg": -0.44,
+     "win_share": 0.38
+    },
+    "rising/calm": {
+     "n": 230,
+     "avg": -0.43,
+     "win_share": 0.32
+    },
     "flat/calm": {
-     "n": 157,
-     "avg": -0.51,
-     "win_share": 0.28
+     "n": 202,
+     "avg": -0.45,
+     "win_share": 0.34
     },
     "flat/nervous": {
-     "n": 89,
-     "avg": -0.28,
-     "win_share": 0.39
+     "n": 95,
+     "avg": -0.32,
+     "win_share": 0.38
     },
     "falling/calm": {
-     "n": 73,
-     "avg": -0.4,
-     "win_share": 0.36
+     "n": 95,
+     "avg": -0.35,
+     "win_share": 0.39
     },
     "falling/nervous": {
      "n": 53,
@@ -298,16 +308,6 @@
      "avg": -0.04,
      "win_share": 0.29
     },
-    "rising/nervous": {
-     "n": 81,
-     "avg": -0.47,
-     "win_share": 0.4
-    },
-    "rising/calm": {
-     "n": 119,
-     "avg": -0.56,
-     "win_share": 0.31
-    },
     "rising/panicky": {
      "n": 6,
      "avg": -0.14,
@@ -317,29 +317,39 @@
   },
   "or30|am": {
    "status": "tested",
-   "days": 588,
-   "trades": 8968,
-   "avg_pct_per_day": -0.46,
-   "older_half": -0.403,
-   "newer_half": -0.516,
-   "t": -8.44,
-   "first": "2024-07-15",
-   "last": "2026-12-02",
+   "days": 787,
+   "trades": 11848,
+   "avg_pct_per_day": -0.409,
+   "older_half": -0.378,
+   "newer_half": -0.441,
+   "t": -9.08,
+   "first": "2023-09-27",
+   "last": "2026-12-03",
    "by_conditions": {
+    "rising/nervous": {
+     "n": 97,
+     "avg": -0.42,
+     "win_share": 0.4
+    },
+    "rising/calm": {
+     "n": 228,
+     "avg": -0.4,
+     "win_share": 0.36
+    },
     "flat/calm": {
-     "n": 156,
-     "avg": -0.53,
-     "win_share": 0.31
+     "n": 201,
+     "avg": -0.48,
+     "win_share": 0.35
     },
     "flat/nervous": {
-     "n": 88,
-     "avg": -0.22,
-     "win_share": 0.43
+     "n": 94,
+     "avg": -0.26,
+     "win_share": 0.41
     },
     "falling/calm": {
-     "n": 73,
-     "avg": -0.51,
-     "win_share": 0.41
+     "n": 95,
+     "avg": -0.45,
+     "win_share": 0.43
     },
     "falling/nervous": {
      "n": 52,
@@ -351,16 +361,6 @@
      "avg": -0.26,
      "win_share": 0.36
     },
-    "rising/nervous": {
-     "n": 81,
-     "avg": -0.45,
-     "win_share": 0.4
-    },
-    "rising/calm": {
-     "n": 118,
-     "avg": -0.57,
-     "win_share": 0.32
-    },
     "rising/panicky": {
      "n": 6,
      "avg": -0.01,
@@ -370,29 +370,39 @@
   },
   "sweep_prev_5|all": {
    "status": "tested",
-   "days": 584,
-   "trades": 5205,
-   "avg_pct_per_day": -0.282,
-   "older_half": -0.288,
-   "newer_half": -0.276,
-   "t": -17.71,
-   "first": "2024-07-15",
-   "last": "2026-12-02",
+   "days": 779,
+   "trades": 6352,
+   "avg_pct_per_day": -0.285,
+   "older_half": -0.289,
+   "newer_half": -0.282,
+   "t": -21.08,
+   "first": "2023-09-27",
+   "last": "2026-12-03",
    "by_conditions": {
+    "rising/nervous": {
+     "n": 93,
+     "avg": -0.28,
+     "win_share": 0.16
+    },
+    "rising/calm": {
+     "n": 228,
+     "avg": -0.3,
+     "win_share": 0.15
+    },
     "flat/calm": {
-     "n": 156,
-     "avg": -0.34,
-     "win_share": 0.08
+     "n": 200,
+     "avg": -0.33,
+     "win_share": 0.1
     },
     "flat/nervous": {
-     "n": 89,
-     "avg": -0.23,
-     "win_share": 0.25
+     "n": 95,
+     "avg": -0.24,
+     "win_share": 0.24
     },
     "falling/calm": {
-     "n": 72,
-     "avg": -0.28,
-     "win_share": 0.19
+     "n": 93,
+     "avg": -0.24,
+     "win_share": 0.2
     },
     "falling/nervous": {
      "n": 51,
@@ -404,16 +414,6 @@
      "avg": -0.46,
      "win_share": 0.07
     },
-    "rising/nervous": {
-     "n": 78,
-     "avg": -0.28,
-     "win_share": 0.17
-    },
-    "rising/calm": {
-     "n": 119,
-     "avg": -0.26,
-     "win_share": 0.15
-    },
     "rising/panicky": {
      "n": 5,
      "avg": 0.52,
@@ -423,29 +423,39 @@
   },
   "sweep_prev_5|am": {
    "status": "tested",
-   "days": 573,
-   "trades": 3511,
-   "avg_pct_per_day": -0.292,
-   "older_half": -0.289,
-   "newer_half": -0.295,
-   "t": -16.18,
-   "first": "2024-07-15",
-   "last": "2026-12-02",
+   "days": 761,
+   "trades": 4307,
+   "avg_pct_per_day": -0.29,
+   "older_half": -0.284,
+   "newer_half": -0.297,
+   "t": -18.59,
+   "first": "2023-09-27",
+   "last": "2026-12-03",
    "by_conditions": {
-    "flat/calm": {
-     "n": 155,
-     "avg": -0.34,
+    "rising/nervous": {
+     "n": 89,
+     "avg": -0.27,
      "win_share": 0.15
     },
+    "rising/calm": {
+     "n": 220,
+     "avg": -0.3,
+     "win_share": 0.16
+    },
+    "flat/calm": {
+     "n": 199,
+     "avg": -0.33,
+     "win_share": 0.16
+    },
     "flat/nervous": {
-     "n": 89,
-     "avg": -0.22,
-     "win_share": 0.26
+     "n": 95,
+     "avg": -0.23,
+     "win_share": 0.24
     },
     "falling/calm": {
-     "n": 72,
-     "avg": -0.31,
-     "win_share": 0.19
+     "n": 92,
+     "avg": -0.27,
+     "win_share": 0.22
     },
     "falling/nervous": {
      "n": 49,
@@ -457,16 +467,6 @@
      "avg": -0.28,
      "win_share": 0.23
     },
-    "rising/nervous": {
-     "n": 74,
-     "avg": -0.26,
-     "win_share": 0.16
-    },
-    "rising/calm": {
-     "n": 117,
-     "avg": -0.3,
-     "win_share": 0.14
-    },
     "rising/panicky": {
      "n": 4,
      "avg": 0.22,
@@ -476,29 +476,39 @@
   },
   "sweep_prev_15|all": {
    "status": "tested",
-   "days": 584,
-   "trades": 5295,
-   "avg_pct_per_day": -0.278,
-   "older_half": -0.279,
-   "newer_half": -0.278,
-   "t": -17.4,
-   "first": "2024-07-15",
-   "last": "2026-12-02",
+   "days": 779,
+   "trades": 6455,
+   "avg_pct_per_day": -0.284,
+   "older_half": -0.286,
+   "newer_half": -0.282,
+   "t": -20.95,
+   "first": "2023-09-27",
+   "last": "2026-12-03",
    "by_conditions": {
+    "rising/nervous": {
+     "n": 92,
+     "avg": -0.28,
+     "win_share": 0.17
+    },
+    "rising/calm": {
+     "n": 228,
+     "avg": -0.3,
+     "win_share": 0.15
+    },
     "flat/calm": {
-     "n": 157,
+     "n": 201,
      "avg": -0.33,
-     "win_share": 0.1
+     "win_share": 0.11
     },
     "flat/nervous": {
-     "n": 89,
-     "avg": -0.22,
-     "win_share": 0.25
+     "n": 95,
+     "avg": -0.23,
+     "win_share": 0.24
     },
     "falling/calm": {
-     "n": 72,
-     "avg": -0.26,
-     "win_share": 0.19
+     "n": 93,
+     "avg": -0.24,
+     "win_share": 0.2
     },
     "falling/nervous": {
      "n": 51,
@@ -510,16 +520,6 @@
      "avg": -0.5,
      "win_share": 0.07
     },
-    "rising/nervous": {
-     "n": 77,
-     "avg": -0.28,
-     "win_share": 0.18
-    },
-    "rising/calm": {
-     "n": 119,
-     "avg": -0.27,
-     "win_share": 0.15
-    },
     "rising/panicky": {
      "n": 5,
      "avg": 0.21,
@@ -529,29 +529,39 @@
   },
   "sweep_prev_15|am": {
    "status": "tested",
-   "days": 573,
-   "trades": 3574,
+   "days": 762,
+   "trades": 4376,
    "avg_pct_per_day": -0.293,
-   "older_half": -0.292,
-   "newer_half": -0.294,
-   "t": -15.79,
-   "first": "2024-07-15",
-   "last": "2026-12-02",
+   "older_half": -0.289,
+   "newer_half": -0.297,
+   "t": -18.38,
+   "first": "2023-09-27",
+   "last": "2026-12-03",
    "by_conditions": {
-    "flat/calm": {
-     "n": 155,
-     "avg": -0.35,
+    "rising/nervous": {
+     "n": 89,
+     "avg": -0.26,
      "win_share": 0.15
     },
+    "rising/calm": {
+     "n": 220,
+     "avg": -0.3,
+     "win_share": 0.17
+    },
+    "flat/calm": {
+     "n": 199,
+     "avg": -0.35,
+     "win_share": 0.17
+    },
     "flat/nervous": {
-     "n": 89,
-     "avg": -0.21,
-     "win_share": 0.27
+     "n": 95,
+     "avg": -0.23,
+     "win_share": 0.25
     },
     "falling/calm": {
-     "n": 72,
-     "avg": -0.29,
-     "win_share": 0.21
+     "n": 92,
+     "avg": -0.25,
+     "win_share": 0.23
     },
     "falling/nervous": {
      "n": 49,
@@ -563,16 +573,6 @@
      "avg": -0.28,
      "win_share": 0.23
     },
-    "rising/nervous": {
-     "n": 74,
-     "avg": -0.26,
-     "win_share": 0.16
-    },
-    "rising/calm": {
-     "n": 116,
-     "avg": -0.3,
-     "win_share": 0.14
-    },
     "rising/panicky": {
      "n": 5,
      "avg": 0.0,
@@ -582,29 +582,39 @@
   },
   "sweep_pre_5|all": {
    "status": "tested",
-   "days": 599,
-   "trades": 7699,
-   "avg_pct_per_day": -0.306,
-   "older_half": -0.307,
-   "newer_half": -0.305,
-   "t": -27.11,
-   "first": "2024-07-15",
-   "last": "2026-12-02",
+   "days": 799,
+   "trades": 9706,
+   "avg_pct_per_day": -0.313,
+   "older_half": -0.324,
+   "newer_half": -0.303,
+   "t": -32.16,
+   "first": "2023-09-27",
+   "last": "2026-12-03",
    "by_conditions": {
-    "flat/calm": {
-     "n": 159,
-     "avg": -0.32,
-     "win_share": 0.09
-    },
-    "flat/nervous": {
-     "n": 89,
-     "avg": -0.29,
+    "rising/nervous": {
+     "n": 99,
+     "avg": -0.31,
      "win_share": 0.11
     },
-    "falling/calm": {
-     "n": 74,
+    "rising/calm": {
+     "n": 231,
+     "avg": -0.32,
+     "win_share": 0.08
+    },
+    "flat/calm": {
+     "n": 204,
+     "avg": -0.32,
+     "win_share": 0.1
+    },
+    "flat/nervous": {
+     "n": 95,
      "avg": -0.29,
      "win_share": 0.12
+    },
+    "falling/calm": {
+     "n": 96,
+     "avg": -0.3,
+     "win_share": 0.11
     },
     "falling/nervous": {
      "n": 53,
@@ -615,16 +625,6 @@
      "n": 15,
      "avg": -0.36,
      "win_share": 0.13
-    },
-    "rising/nervous": {
-     "n": 83,
-     "avg": -0.29,
-     "win_share": 0.12
-    },
-    "rising/calm": {
-     "n": 120,
-     "avg": -0.31,
-     "win_share": 0.07
     },
     "rising/panicky": {
      "n": 6,
@@ -635,29 +635,39 @@
   },
   "sweep_pre_5|am": {
    "status": "tested",
-   "days": 596,
-   "trades": 5962,
-   "avg_pct_per_day": -0.304,
-   "older_half": -0.318,
-   "newer_half": -0.29,
-   "t": -24.08,
-   "first": "2024-07-15",
-   "last": "2026-12-02",
+   "days": 796,
+   "trades": 7496,
+   "avg_pct_per_day": -0.318,
+   "older_half": -0.336,
+   "newer_half": -0.299,
+   "t": -28.82,
+   "first": "2023-09-27",
+   "last": "2026-12-03",
    "by_conditions": {
+    "rising/nervous": {
+     "n": 97,
+     "avg": -0.3,
+     "win_share": 0.13
+    },
+    "rising/calm": {
+     "n": 230,
+     "avg": -0.33,
+     "win_share": 0.07
+    },
     "flat/calm": {
-     "n": 159,
-     "avg": -0.32,
+     "n": 204,
+     "avg": -0.33,
      "win_share": 0.11
     },
     "flat/nervous": {
-     "n": 89,
+     "n": 95,
      "avg": -0.28,
-     "win_share": 0.15
+     "win_share": 0.14
     },
     "falling/calm": {
-     "n": 74,
-     "avg": -0.28,
-     "win_share": 0.11
+     "n": 96,
+     "avg": -0.31,
+     "win_share": 0.08
     },
     "falling/nervous": {
      "n": 53,
@@ -668,16 +678,6 @@
      "n": 15,
      "avg": -0.33,
      "win_share": 0.27
-    },
-    "rising/nervous": {
-     "n": 81,
-     "avg": -0.28,
-     "win_share": 0.15
-    },
-    "rising/calm": {
-     "n": 119,
-     "avg": -0.31,
-     "win_share": 0.08
     },
     "rising/panicky": {
      "n": 6,
@@ -688,29 +688,39 @@
   },
   "sweep_pre_15|all": {
    "status": "tested",
-   "days": 599,
-   "trades": 7846,
-   "avg_pct_per_day": -0.302,
-   "older_half": -0.302,
-   "newer_half": -0.302,
-   "t": -26.26,
-   "first": "2024-07-15",
-   "last": "2026-12-02",
+   "days": 799,
+   "trades": 9917,
+   "avg_pct_per_day": -0.306,
+   "older_half": -0.314,
+   "newer_half": -0.299,
+   "t": -31.27,
+   "first": "2023-09-27",
+   "last": "2026-12-03",
    "by_conditions": {
-    "flat/calm": {
-     "n": 159,
+    "rising/nervous": {
+     "n": 99,
+     "avg": -0.3,
+     "win_share": 0.09
+    },
+    "rising/calm": {
+     "n": 231,
      "avg": -0.31,
-     "win_share": 0.13
+     "win_share": 0.09
+    },
+    "flat/calm": {
+     "n": 204,
+     "avg": -0.32,
+     "win_share": 0.12
     },
     "flat/nervous": {
-     "n": 89,
+     "n": 95,
      "avg": -0.29,
-     "win_share": 0.13
+     "win_share": 0.14
     },
     "falling/calm": {
-     "n": 74,
+     "n": 96,
      "avg": -0.28,
-     "win_share": 0.12
+     "win_share": 0.11
     },
     "falling/nervous": {
      "n": 53,
@@ -721,16 +731,6 @@
      "n": 15,
      "avg": -0.38,
      "win_share": 0.13
-    },
-    "rising/nervous": {
-     "n": 83,
-     "avg": -0.28,
-     "win_share": 0.11
-    },
-    "rising/calm": {
-     "n": 120,
-     "avg": -0.31,
-     "win_share": 0.07
     },
     "rising/panicky": {
      "n": 6,
@@ -741,29 +741,39 @@
   },
   "sweep_pre_15|am": {
    "status": "tested",
-   "days": 596,
-   "trades": 6061,
-   "avg_pct_per_day": -0.301,
-   "older_half": -0.316,
-   "newer_half": -0.287,
-   "t": -23.81,
-   "first": "2024-07-15",
-   "last": "2026-12-02",
+   "days": 796,
+   "trades": 7632,
+   "avg_pct_per_day": -0.308,
+   "older_half": -0.321,
+   "newer_half": -0.295,
+   "t": -28.39,
+   "first": "2023-09-27",
+   "last": "2026-12-03",
    "by_conditions": {
+    "rising/nervous": {
+     "n": 97,
+     "avg": -0.3,
+     "win_share": 0.11
+    },
+    "rising/calm": {
+     "n": 230,
+     "avg": -0.31,
+     "win_share": 0.08
+    },
     "flat/calm": {
-     "n": 159,
-     "avg": -0.32,
-     "win_share": 0.13
+     "n": 204,
+     "avg": -0.33,
+     "win_share": 0.12
     },
     "flat/nervous": {
-     "n": 89,
+     "n": 95,
      "avg": -0.28,
      "win_share": 0.16
     },
     "falling/calm": {
-     "n": 74,
+     "n": 96,
      "avg": -0.27,
-     "win_share": 0.11
+     "win_share": 0.09
     },
     "falling/nervous": {
      "n": 53,
@@ -775,16 +785,6 @@
      "avg": -0.35,
      "win_share": 0.27
     },
-    "rising/nervous": {
-     "n": 81,
-     "avg": -0.28,
-     "win_share": 0.12
-    },
-    "rising/calm": {
-     "n": 119,
-     "avg": -0.3,
-     "win_share": 0.07
-    },
     "rising/panicky": {
      "n": 6,
      "avg": -0.05,
@@ -794,29 +794,39 @@
   },
   "fvg_1m_10|all": {
    "status": "tested",
-   "days": 600,
-   "trades": 29153,
-   "avg_pct_per_day": -0.323,
-   "older_half": -0.314,
-   "newer_half": -0.332,
-   "t": -64.24,
-   "first": "2024-07-15",
-   "last": "2026-12-02",
+   "days": 800,
+   "trades": 38080,
+   "avg_pct_per_day": -0.322,
+   "older_half": -0.316,
+   "newer_half": -0.327,
+   "t": -75.92,
+   "first": "2023-09-27",
+   "last": "2026-12-03",
    "by_conditions": {
+    "rising/nervous": {
+     "n": 99,
+     "avg": -0.31,
+     "win_share": 0.03
+    },
+    "rising/calm": {
+     "n": 231,
+     "avg": -0.33,
+     "win_share": 0.0
+    },
     "flat/calm": {
-     "n": 159,
-     "avg": -0.34,
+     "n": 204,
+     "avg": -0.33,
      "win_share": 0.0
     },
     "flat/nervous": {
-     "n": 89,
+     "n": 95,
      "avg": -0.32,
      "win_share": 0.02
     },
     "falling/calm": {
-     "n": 74,
+     "n": 96,
      "avg": -0.33,
-     "win_share": 0.01
+     "win_share": 0.02
     },
     "falling/nervous": {
      "n": 54,
@@ -828,16 +838,6 @@
      "avg": -0.29,
      "win_share": 0.0
     },
-    "rising/nervous": {
-     "n": 83,
-     "avg": -0.31,
-     "win_share": 0.04
-    },
-    "rising/calm": {
-     "n": 120,
-     "avg": -0.33,
-     "win_share": 0.01
-    },
     "rising/panicky": {
      "n": 6,
      "avg": -0.34,
@@ -847,28 +847,38 @@
   },
   "fvg_1m_10|am": {
    "status": "tested",
-   "days": 600,
-   "trades": 26951,
-   "avg_pct_per_day": -0.325,
-   "older_half": -0.314,
-   "newer_half": -0.335,
-   "t": -59.74,
-   "first": "2024-07-15",
-   "last": "2026-12-02",
+   "days": 800,
+   "trades": 35230,
+   "avg_pct_per_day": -0.324,
+   "older_half": -0.317,
+   "newer_half": -0.33,
+   "t": -71.08,
+   "first": "2023-09-27",
+   "last": "2026-12-03",
    "by_conditions": {
+    "rising/nervous": {
+     "n": 99,
+     "avg": -0.31,
+     "win_share": 0.04
+    },
+    "rising/calm": {
+     "n": 231,
+     "avg": -0.33,
+     "win_share": 0.01
+    },
     "flat/calm": {
-     "n": 159,
+     "n": 204,
      "avg": -0.34,
      "win_share": 0.01
     },
     "flat/nervous": {
-     "n": 89,
-     "avg": -0.33,
+     "n": 95,
+     "avg": -0.32,
      "win_share": 0.02
     },
     "falling/calm": {
-     "n": 74,
-     "avg": -0.33,
+     "n": 96,
+     "avg": -0.32,
      "win_share": 0.03
     },
     "falling/nervous": {
@@ -881,16 +891,6 @@
      "avg": -0.28,
      "win_share": 0.0
     },
-    "rising/nervous": {
-     "n": 83,
-     "avg": -0.31,
-     "win_share": 0.05
-    },
-    "rising/calm": {
-     "n": 120,
-     "avg": -0.34,
-     "win_share": 0.02
-    },
     "rising/panicky": {
      "n": 6,
      "avg": -0.34,
@@ -900,29 +900,39 @@
   },
   "fvg_1m_25|all": {
    "status": "tested",
-   "days": 600,
-   "trades": 20115,
+   "days": 800,
+   "trades": 25531,
    "avg_pct_per_day": -0.343,
-   "older_half": -0.33,
-   "newer_half": -0.357,
-   "t": -42.31,
-   "first": "2024-07-15",
-   "last": "2026-12-02",
+   "older_half": -0.336,
+   "newer_half": -0.35,
+   "t": -49.06,
+   "first": "2023-09-27",
+   "last": "2026-12-03",
    "by_conditions": {
+    "rising/nervous": {
+     "n": 99,
+     "avg": -0.33,
+     "win_share": 0.08
+    },
+    "rising/calm": {
+     "n": 231,
+     "avg": -0.36,
+     "win_share": 0.04
+    },
     "flat/calm": {
-     "n": 159,
-     "avg": -0.37,
-     "win_share": 0.03
+     "n": 204,
+     "avg": -0.35,
+     "win_share": 0.04
     },
     "flat/nervous": {
-     "n": 89,
+     "n": 95,
      "avg": -0.32,
      "win_share": 0.03
     },
     "falling/calm": {
-     "n": 74,
-     "avg": -0.35,
-     "win_share": 0.09
+     "n": 96,
+     "avg": -0.34,
+     "win_share": 0.1
     },
     "falling/nervous": {
      "n": 54,
@@ -934,16 +944,6 @@
      "avg": -0.29,
      "win_share": 0.0
     },
-    "rising/nervous": {
-     "n": 83,
-     "avg": -0.32,
-     "win_share": 0.08
-    },
-    "rising/calm": {
-     "n": 120,
-     "avg": -0.36,
-     "win_share": 0.03
-    },
     "rising/panicky": {
      "n": 6,
      "avg": -0.29,
@@ -953,28 +953,38 @@
   },
   "fvg_1m_25|am": {
    "status": "tested",
-   "days": 600,
-   "trades": 16966,
-   "avg_pct_per_day": -0.343,
-   "older_half": -0.325,
-   "newer_half": -0.361,
-   "t": -37.42,
-   "first": "2024-07-15",
-   "last": "2026-12-02",
+   "days": 800,
+   "trades": 21682,
+   "avg_pct_per_day": -0.342,
+   "older_half": -0.333,
+   "newer_half": -0.352,
+   "t": -43.88,
+   "first": "2023-09-27",
+   "last": "2026-12-03",
    "by_conditions": {
+    "rising/nervous": {
+     "n": 99,
+     "avg": -0.33,
+     "win_share": 0.12
+    },
+    "rising/calm": {
+     "n": 231,
+     "avg": -0.36,
+     "win_share": 0.06
+    },
     "flat/calm": {
-     "n": 159,
-     "avg": -0.37,
-     "win_share": 0.04
+     "n": 204,
+     "avg": -0.36,
+     "win_share": 0.05
     },
     "flat/nervous": {
-     "n": 89,
+     "n": 95,
      "avg": -0.32,
      "win_share": 0.08
     },
     "falling/calm": {
-     "n": 74,
-     "avg": -0.34,
+     "n": 96,
+     "avg": -0.33,
      "win_share": 0.12
     },
     "falling/nervous": {
@@ -987,16 +997,6 @@
      "avg": -0.31,
      "win_share": 0.0
     },
-    "rising/nervous": {
-     "n": 83,
-     "avg": -0.32,
-     "win_share": 0.13
-    },
-    "rising/calm": {
-     "n": 120,
-     "avg": -0.36,
-     "win_share": 0.05
-    },
     "rising/panicky": {
      "n": 6,
      "avg": -0.29,
@@ -1006,28 +1006,38 @@
   },
   "fvg_5m_10|all": {
    "status": "tested",
-   "days": 600,
-   "trades": 25188,
-   "avg_pct_per_day": -0.312,
-   "older_half": -0.3,
-   "newer_half": -0.324,
-   "t": -43.26,
-   "first": "2024-07-15",
-   "last": "2026-12-02",
+   "days": 800,
+   "trades": 32824,
+   "avg_pct_per_day": -0.307,
+   "older_half": -0.301,
+   "newer_half": -0.312,
+   "t": -50.54,
+   "first": "2023-09-27",
+   "last": "2026-12-03",
    "by_conditions": {
+    "rising/nervous": {
+     "n": 99,
+     "avg": -0.3,
+     "win_share": 0.07
+    },
+    "rising/calm": {
+     "n": 231,
+     "avg": -0.31,
+     "win_share": 0.03
+    },
     "flat/calm": {
-     "n": 159,
-     "avg": -0.33,
-     "win_share": 0.04
+     "n": 204,
+     "avg": -0.31,
+     "win_share": 0.05
     },
     "flat/nervous": {
-     "n": 89,
-     "avg": -0.29,
+     "n": 95,
+     "avg": -0.3,
      "win_share": 0.03
     },
     "falling/calm": {
-     "n": 74,
-     "avg": -0.32,
+     "n": 96,
+     "avg": -0.31,
      "win_share": 0.01
     },
     "falling/nervous": {
@@ -1040,16 +1050,6 @@
      "avg": -0.24,
      "win_share": 0.13
     },
-    "rising/nervous": {
-     "n": 83,
-     "avg": -0.31,
-     "win_share": 0.06
-    },
-    "rising/calm": {
-     "n": 120,
-     "avg": -0.32,
-     "win_share": 0.02
-    },
     "rising/panicky": {
      "n": 6,
      "avg": -0.44,
@@ -1059,28 +1059,38 @@
   },
   "fvg_5m_10|am": {
    "status": "tested",
-   "days": 600,
-   "trades": 13800,
-   "avg_pct_per_day": -0.333,
+   "days": 800,
+   "trades": 18086,
+   "avg_pct_per_day": -0.326,
    "older_half": -0.322,
-   "newer_half": -0.345,
-   "t": -31.61,
-   "first": "2024-07-15",
-   "last": "2026-12-02",
+   "newer_half": -0.33,
+   "t": -36.98,
+   "first": "2023-09-27",
+   "last": "2026-12-03",
    "by_conditions": {
+    "rising/nervous": {
+     "n": 99,
+     "avg": -0.32,
+     "win_share": 0.15
+    },
+    "rising/calm": {
+     "n": 231,
+     "avg": -0.33,
+     "win_share": 0.07
+    },
     "flat/calm": {
-     "n": 159,
-     "avg": -0.34,
-     "win_share": 0.08
+     "n": 204,
+     "avg": -0.33,
+     "win_share": 0.1
     },
     "flat/nervous": {
-     "n": 89,
+     "n": 95,
      "avg": -0.32,
      "win_share": 0.08
     },
     "falling/calm": {
-     "n": 74,
-     "avg": -0.34,
+     "n": 96,
+     "avg": -0.33,
      "win_share": 0.05
     },
     "falling/nervous": {
@@ -1093,16 +1103,6 @@
      "avg": -0.24,
      "win_share": 0.27
     },
-    "rising/nervous": {
-     "n": 83,
-     "avg": -0.33,
-     "win_share": 0.16
-    },
-    "rising/calm": {
-     "n": 120,
-     "avg": -0.34,
-     "win_share": 0.07
-    },
     "rising/panicky": {
      "n": 6,
      "avg": -0.42,
@@ -1112,28 +1112,38 @@
   },
   "fvg_5m_25|all": {
    "status": "tested",
-   "days": 600,
-   "trades": 17264,
-   "avg_pct_per_day": -0.329,
-   "older_half": -0.312,
-   "newer_half": -0.345,
-   "t": -30.68,
-   "first": "2024-07-15",
-   "last": "2026-12-02",
+   "days": 800,
+   "trades": 21809,
+   "avg_pct_per_day": -0.325,
+   "older_half": -0.322,
+   "newer_half": -0.328,
+   "t": -35.57,
+   "first": "2023-09-27",
+   "last": "2026-12-03",
    "by_conditions": {
-    "flat/calm": {
-     "n": 159,
+    "rising/nervous": {
+     "n": 99,
+     "avg": -0.31,
+     "win_share": 0.11
+    },
+    "rising/calm": {
+     "n": 231,
      "avg": -0.34,
-     "win_share": 0.09
+     "win_share": 0.07
+    },
+    "flat/calm": {
+     "n": 204,
+     "avg": -0.33,
+     "win_share": 0.12
     },
     "flat/nervous": {
-     "n": 89,
+     "n": 95,
      "avg": -0.3,
-     "win_share": 0.15
+     "win_share": 0.14
     },
     "falling/calm": {
-     "n": 74,
-     "avg": -0.36,
+     "n": 96,
+     "avg": -0.35,
      "win_share": 0.03
     },
     "falling/nervous": {
@@ -1146,16 +1156,6 @@
      "avg": -0.28,
      "win_share": 0.13
     },
-    "rising/nervous": {
-     "n": 83,
-     "avg": -0.32,
-     "win_share": 0.11
-    },
-    "rising/calm": {
-     "n": 120,
-     "avg": -0.34,
-     "win_share": 0.07
-    },
     "rising/panicky": {
      "n": 6,
      "avg": -0.51,
@@ -1165,29 +1165,39 @@
   },
   "fvg_5m_25|am": {
    "status": "tested",
-   "days": 600,
-   "trades": 8851,
-   "avg_pct_per_day": -0.355,
-   "older_half": -0.343,
-   "newer_half": -0.367,
-   "t": -22.3,
-   "first": "2024-07-15",
-   "last": "2026-12-02",
+   "days": 800,
+   "trades": 11313,
+   "avg_pct_per_day": -0.35,
+   "older_half": -0.352,
+   "newer_half": -0.347,
+   "t": -25.74,
+   "first": "2023-09-27",
+   "last": "2026-12-03",
    "by_conditions": {
+    "rising/nervous": {
+     "n": 99,
+     "avg": -0.32,
+     "win_share": 0.18
+    },
+    "rising/calm": {
+     "n": 231,
+     "avg": -0.35,
+     "win_share": 0.16
+    },
     "flat/calm": {
-     "n": 159,
-     "avg": -0.38,
-     "win_share": 0.17
+     "n": 204,
+     "avg": -0.36,
+     "win_share": 0.19
     },
     "flat/nervous": {
-     "n": 89,
-     "avg": -0.33,
+     "n": 95,
+     "avg": -0.34,
      "win_share": 0.21
     },
     "falling/calm": {
-     "n": 74,
+     "n": 96,
      "avg": -0.38,
-     "win_share": 0.19
+     "win_share": 0.2
     },
     "falling/nervous": {
      "n": 54,
@@ -1199,16 +1209,6 @@
      "avg": -0.3,
      "win_share": 0.2
     },
-    "rising/nervous": {
-     "n": 83,
-     "avg": -0.33,
-     "win_share": 0.19
-    },
-    "rising/calm": {
-     "n": 120,
-     "avg": -0.35,
-     "win_share": 0.17
-    },
     "rising/panicky": {
      "n": 6,
      "avg": -0.55,
@@ -1218,28 +1218,38 @@
   },
   "bos_k2_2r|all": {
    "status": "tested",
-   "days": 600,
-   "trades": 23577,
-   "avg_pct_per_day": -0.288,
-   "older_half": -0.264,
-   "newer_half": -0.312,
-   "t": -14.64,
-   "first": "2024-07-15",
-   "last": "2026-12-02",
+   "days": 800,
+   "trades": 30536,
+   "avg_pct_per_day": -0.282,
+   "older_half": -0.263,
+   "newer_half": -0.301,
+   "t": -17.62,
+   "first": "2023-09-27",
+   "last": "2026-12-03",
    "by_conditions": {
+    "rising/nervous": {
+     "n": 99,
+     "avg": -0.29,
+     "win_share": 0.29
+    },
+    "rising/calm": {
+     "n": 231,
+     "avg": -0.29,
+     "win_share": 0.19
+    },
     "flat/calm": {
-     "n": 159,
-     "avg": -0.33,
-     "win_share": 0.21
+     "n": 204,
+     "avg": -0.31,
+     "win_share": 0.23
     },
     "flat/nervous": {
-     "n": 89,
-     "avg": -0.25,
-     "win_share": 0.27
+     "n": 95,
+     "avg": -0.26,
+     "win_share": 0.26
     },
     "falling/calm": {
-     "n": 74,
-     "avg": -0.29,
+     "n": 96,
+     "avg": -0.28,
      "win_share": 0.2
     },
     "falling/nervous": {
@@ -1252,16 +1262,6 @@
      "avg": -0.27,
      "win_share": 0.27
     },
-    "rising/nervous": {
-     "n": 83,
-     "avg": -0.3,
-     "win_share": 0.33
-    },
-    "rising/calm": {
-     "n": 120,
-     "avg": -0.32,
-     "win_share": 0.18
-    },
     "rising/panicky": {
      "n": 6,
      "avg": -0.22,
@@ -1271,24 +1271,39 @@
   },
   "bos_k2_2r|am": {
    "status": "tested",
-   "days": 463,
-   "trades": 1321,
-   "avg_pct_per_day": -0.314,
-   "older_half": -0.312,
-   "newer_half": -0.315,
-   "t": -5.86,
-   "first": "2024-07-15",
-   "last": "2026-12-02",
+   "days": 626,
+   "trades": 1743,
+   "avg_pct_per_day": -0.311,
+   "older_half": -0.327,
+   "newer_half": -0.294,
+   "t": -7.06,
+   "first": "2023-09-27",
+   "last": "2026-12-03",
    "by_conditions": {
-    "flat/calm": {
-     "n": 122,
+    "rising/nervous": {
+     "n": 76,
      "avg": -0.32,
+     "win_share": 0.38
+    },
+    "rising/calm": {
+     "n": 189,
+     "avg": -0.27,
+     "win_share": 0.38
+    },
+    "flat/calm": {
+     "n": 160,
+     "avg": -0.33,
      "win_share": 0.33
     },
     "flat/nervous": {
-     "n": 69,
-     "avg": -0.36,
-     "win_share": 0.35
+     "n": 74,
+     "avg": -0.38,
+     "win_share": 0.34
+    },
+    "falling/calm": {
+     "n": 73,
+     "avg": -0.41,
+     "win_share": 0.33
     },
     "falling/nervous": {
      "n": 41,
@@ -1299,49 +1314,44 @@
      "n": 11,
      "avg": -0.87,
      "win_share": 0.27
-    },
-    "falling/calm": {
-     "n": 54,
-     "avg": -0.52,
-     "win_share": 0.33
-    },
-    "rising/nervous": {
-     "n": 63,
-     "avg": -0.31,
-     "win_share": 0.38
-    },
-    "rising/calm": {
-     "n": 101,
-     "avg": -0.26,
-     "win_share": 0.37
     }
    }
   },
   "bos_k2_close|all": {
    "status": "tested",
-   "days": 600,
-   "trades": 23577,
-   "avg_pct_per_day": -0.273,
-   "older_half": -0.236,
-   "newer_half": -0.31,
-   "t": -9.43,
-   "first": "2024-07-15",
-   "last": "2026-12-02",
+   "days": 800,
+   "trades": 30536,
+   "avg_pct_per_day": -0.27,
+   "older_half": -0.241,
+   "newer_half": -0.299,
+   "t": -11.81,
+   "first": "2023-09-27",
+   "last": "2026-12-03",
    "by_conditions": {
-    "flat/calm": {
-     "n": 159,
-     "avg": -0.34,
-     "win_share": 0.21
-    },
-    "flat/nervous": {
-     "n": 89,
-     "avg": -0.26,
+    "rising/nervous": {
+     "n": 99,
+     "avg": -0.29,
      "win_share": 0.26
     },
+    "rising/calm": {
+     "n": 231,
+     "avg": -0.28,
+     "win_share": 0.23
+    },
+    "flat/calm": {
+     "n": 204,
+     "avg": -0.31,
+     "win_share": 0.23
+    },
+    "flat/nervous": {
+     "n": 95,
+     "avg": -0.27,
+     "win_share": 0.25
+    },
     "falling/calm": {
-     "n": 74,
-     "avg": -0.3,
-     "win_share": 0.19
+     "n": 96,
+     "avg": -0.28,
+     "win_share": 0.18
     },
     "falling/nervous": {
      "n": 54,
@@ -1353,16 +1363,6 @@
      "avg": 0.18,
      "win_share": 0.27
     },
-    "rising/nervous": {
-     "n": 83,
-     "avg": -0.28,
-     "win_share": 0.28
-    },
-    "rising/calm": {
-     "n": 120,
-     "avg": -0.31,
-     "win_share": 0.2
-    },
     "rising/panicky": {
      "n": 6,
      "avg": 0.02,
@@ -1372,24 +1372,39 @@
   },
   "bos_k2_close|am": {
    "status": "tested",
-   "days": 463,
-   "trades": 1321,
-   "avg_pct_per_day": -0.321,
-   "older_half": -0.303,
-   "newer_half": -0.339,
-   "t": -5.42,
-   "first": "2024-07-15",
-   "last": "2026-12-02",
+   "days": 626,
+   "trades": 1743,
+   "avg_pct_per_day": -0.338,
+   "older_half": -0.353,
+   "newer_half": -0.323,
+   "t": -7.2,
+   "first": "2023-09-27",
+   "last": "2026-12-03",
    "by_conditions": {
-    "flat/calm": {
-     "n": 122,
+    "rising/nervous": {
+     "n": 76,
      "avg": -0.4,
-     "win_share": 0.28
+     "win_share": 0.36
     },
-    "flat/nervous": {
-     "n": 69,
+    "rising/calm": {
+     "n": 189,
+     "avg": -0.3,
+     "win_share": 0.31
+    },
+    "flat/calm": {
+     "n": 160,
      "avg": -0.39,
      "win_share": 0.29
+    },
+    "flat/nervous": {
+     "n": 74,
+     "avg": -0.42,
+     "win_share": 0.28
+    },
+    "falling/calm": {
+     "n": 73,
+     "avg": -0.35,
+     "win_share": 0.33
     },
     "falling/nervous": {
      "n": 41,
@@ -1400,48 +1415,43 @@
      "n": 11,
      "avg": -0.95,
      "win_share": 0.18
-    },
-    "falling/calm": {
-     "n": 54,
-     "avg": -0.37,
-     "win_share": 0.35
-    },
-    "rising/nervous": {
-     "n": 63,
-     "avg": -0.36,
-     "win_share": 0.37
-    },
-    "rising/calm": {
-     "n": 101,
-     "avg": -0.24,
-     "win_share": 0.32
     }
    }
   },
   "bos_k3_2r|all": {
    "status": "tested",
-   "days": 600,
-   "trades": 18935,
-   "avg_pct_per_day": -0.325,
-   "older_half": -0.293,
-   "newer_half": -0.358,
-   "t": -15.81,
-   "first": "2024-07-15",
-   "last": "2026-12-02",
+   "days": 800,
+   "trades": 24472,
+   "avg_pct_per_day": -0.313,
+   "older_half": -0.285,
+   "newer_half": -0.342,
+   "t": -18.69,
+   "first": "2023-09-27",
+   "last": "2026-12-03",
    "by_conditions": {
+    "rising/nervous": {
+     "n": 99,
+     "avg": -0.35,
+     "win_share": 0.22
+    },
+    "rising/calm": {
+     "n": 231,
+     "avg": -0.31,
+     "win_share": 0.2
+    },
     "flat/calm": {
-     "n": 159,
-     "avg": -0.37,
-     "win_share": 0.18
+     "n": 204,
+     "avg": -0.35,
+     "win_share": 0.2
     },
     "flat/nervous": {
-     "n": 89,
-     "avg": -0.31,
-     "win_share": 0.25
+     "n": 95,
+     "avg": -0.32,
+     "win_share": 0.24
     },
     "falling/calm": {
-     "n": 74,
-     "avg": -0.29,
+     "n": 96,
+     "avg": -0.27,
      "win_share": 0.22
     },
     "falling/nervous": {
@@ -1454,16 +1464,6 @@
      "avg": -0.28,
      "win_share": 0.27
     },
-    "rising/nervous": {
-     "n": 83,
-     "avg": -0.37,
-     "win_share": 0.23
-    },
-    "rising/calm": {
-     "n": 120,
-     "avg": -0.33,
-     "win_share": 0.19
-    },
     "rising/panicky": {
      "n": 6,
      "avg": -0.28,
@@ -1473,77 +1473,87 @@
   },
   "bos_k3_2r|am": {
    "status": "collecting",
-   "days": 137,
-   "trades": 172,
-   "avg_pct_per_day": -0.215,
-   "older_half": -0.09,
-   "newer_half": -0.339,
-   "t": -1.81,
-   "first": "2024-07-15",
+   "days": 174,
+   "trades": 220,
+   "avg_pct_per_day": -0.287,
+   "older_half": -0.286,
+   "newer_half": -0.287,
+   "t": -2.91,
+   "first": "2023-09-29",
    "last": "2026-12-01",
    "by_conditions": {
+    "rising/calm": {
+     "n": 46,
+     "avg": -0.54,
+     "win_share": 0.3
+    },
+    "rising/nervous": {
+     "n": 23,
+     "avg": -0.18,
+     "win_share": 0.43
+    },
     "flat/calm": {
+     "n": 37,
+     "avg": -0.51,
+     "win_share": 0.3
+    },
+    "flat/nervous": {
      "n": 26,
-     "avg": -0.4,
-     "win_share": 0.35
+     "avg": 0.11,
+     "win_share": 0.46
+    },
+    "falling/calm": {
+     "n": 24,
+     "avg": -0.03,
+     "win_share": 0.46
     },
     "falling/nervous": {
      "n": 14,
      "avg": -0.34,
      "win_share": 0.43
     },
-    "falling/calm": {
-     "n": 22,
-     "avg": 0.08,
-     "win_share": 0.5
-    },
-    "flat/nervous": {
-     "n": 24,
-     "avg": 0.1,
-     "win_share": 0.46
-    },
     "falling/panicky": {
      "n": 4,
      "avg": 0.18,
      "win_share": 0.5
-    },
-    "rising/nervous": {
-     "n": 20,
-     "avg": -0.16,
-     "win_share": 0.45
-    },
-    "rising/calm": {
-     "n": 27,
-     "avg": -0.58,
-     "win_share": 0.37
     }
    }
   },
   "bos_k3_close|all": {
    "status": "tested",
-   "days": 600,
-   "trades": 18935,
-   "avg_pct_per_day": -0.308,
-   "older_half": -0.262,
-   "newer_half": -0.353,
-   "t": -9.87,
-   "first": "2024-07-15",
-   "last": "2026-12-02",
+   "days": 800,
+   "trades": 24472,
+   "avg_pct_per_day": -0.3,
+   "older_half": -0.261,
+   "newer_half": -0.338,
+   "t": -12.2,
+   "first": "2023-09-27",
+   "last": "2026-12-03",
    "by_conditions": {
+    "rising/nervous": {
+     "n": 99,
+     "avg": -0.34,
+     "win_share": 0.22
+    },
+    "rising/calm": {
+     "n": 231,
+     "avg": -0.3,
+     "win_share": 0.21
+    },
     "flat/calm": {
-     "n": 159,
-     "avg": -0.37,
-     "win_share": 0.19
+     "n": 204,
+     "avg": -0.35,
+     "win_share": 0.21
     },
     "flat/nervous": {
-     "n": 89,
-     "avg": -0.31,
-     "win_share": 0.25
+     "n": 95,
+     "avg": -0.33,
+     "win_share": 0.24
     },
     "falling/calm": {
-     "n": 74,
-     "avg": -0.3,
-     "win_share": 0.2
+     "n": 96,
+     "avg": -0.29,
+     "win_share": 0.21
     },
     "falling/nervous": {
      "n": 54,
@@ -1555,16 +1565,6 @@
      "avg": 0.28,
      "win_share": 0.27
     },
-    "rising/nervous": {
-     "n": 83,
-     "avg": -0.35,
-     "win_share": 0.23
-    },
-    "rising/calm": {
-     "n": 120,
-     "avg": -0.33,
-     "win_share": 0.19
-    },
     "rising/panicky": {
      "n": 6,
      "avg": -0.07,
@@ -1574,77 +1574,87 @@
   },
   "bos_k3_close|am": {
    "status": "collecting",
-   "days": 137,
-   "trades": 172,
-   "avg_pct_per_day": -0.207,
-   "older_half": -0.111,
-   "newer_half": -0.301,
-   "t": -1.59,
-   "first": "2024-07-15",
+   "days": 174,
+   "trades": 220,
+   "avg_pct_per_day": -0.281,
+   "older_half": -0.275,
+   "newer_half": -0.287,
+   "t": -2.64,
+   "first": "2023-09-29",
    "last": "2026-12-01",
    "by_conditions": {
+    "rising/calm": {
+     "n": 46,
+     "avg": -0.56,
+     "win_share": 0.3
+    },
+    "rising/nervous": {
+     "n": 23,
+     "avg": -0.06,
+     "win_share": 0.43
+    },
     "flat/calm": {
+     "n": 37,
+     "avg": -0.49,
+     "win_share": 0.32
+    },
+    "flat/nervous": {
      "n": 26,
-     "avg": -0.39,
-     "win_share": 0.38
+     "avg": -0.05,
+     "win_share": 0.42
+    },
+    "falling/calm": {
+     "n": 24,
+     "avg": 0.13,
+     "win_share": 0.46
     },
     "falling/nervous": {
      "n": 14,
      "avg": -0.33,
      "win_share": 0.43
     },
-    "falling/calm": {
-     "n": 22,
-     "avg": 0.25,
-     "win_share": 0.5
-    },
-    "flat/nervous": {
-     "n": 24,
-     "avg": -0.04,
-     "win_share": 0.42
-    },
     "falling/panicky": {
      "n": 4,
      "avg": -0.2,
      "win_share": 0.5
-    },
-    "rising/nervous": {
-     "n": 20,
-     "avg": -0.02,
-     "win_share": 0.45
-    },
-    "rising/calm": {
-     "n": 27,
-     "avg": -0.63,
-     "win_share": 0.37
     }
    }
   },
   "ob_2x|all": {
    "status": "tested",
-   "days": 445,
-   "trades": 1870,
-   "avg_pct_per_day": -0.409,
-   "older_half": -0.452,
-   "newer_half": -0.366,
-   "t": -10.81,
-   "first": "2024-07-15",
-   "last": "2026-12-02",
+   "days": 602,
+   "trades": 2390,
+   "avg_pct_per_day": -0.414,
+   "older_half": -0.443,
+   "newer_half": -0.384,
+   "t": -12.25,
+   "first": "2023-09-27",
+   "last": "2026-12-03",
    "by_conditions": {
+    "rising/nervous": {
+     "n": 70,
+     "avg": -0.24,
+     "win_share": 0.29
+    },
+    "rising/calm": {
+     "n": 179,
+     "avg": -0.37,
+     "win_share": 0.17
+    },
     "flat/calm": {
-     "n": 108,
-     "avg": -0.51,
+     "n": 144,
+     "avg": -0.54,
      "win_share": 0.2
     },
     "flat/nervous": {
-     "n": 66,
-     "avg": -0.34,
+     "n": 71,
+     "avg": -0.37,
      "win_share": 0.24
     },
     "falling/calm": {
-     "n": 60,
-     "avg": -0.56,
-     "win_share": 0.18
+     "n": 80,
+     "avg": -0.57,
+     "win_share": 0.17
     },
     "falling/nervous": {
      "n": 43,
@@ -1656,16 +1666,6 @@
      "avg": -0.31,
      "win_share": 0.33
     },
-    "rising/nervous": {
-     "n": 57,
-     "avg": -0.2,
-     "win_share": 0.32
-    },
-    "rising/calm": {
-     "n": 96,
-     "avg": -0.46,
-     "win_share": 0.19
-    },
     "rising/panicky": {
      "n": 3,
      "avg": 1.11,
@@ -1675,130 +1675,168 @@
   },
   "ob_2x|am": {
    "status": "collecting",
-   "days": 95,
-   "trades": 174,
-   "avg_pct_per_day": -0.348,
-   "older_half": -0.384,
-   "newer_half": -0.313,
-   "t": -3.11,
-   "first": "2024-07-19",
-   "last": "2026-12-02",
+   "days": 134,
+   "trades": 222,
+   "avg_pct_per_day": -0.361,
+   "older_half": -0.436,
+   "newer_half": -0.285,
+   "t": -3.91,
+   "first": "2023-10-02",
+   "last": "2026-12-03",
    "by_conditions": {
+    "rising/calm": {
+     "n": 30,
+     "avg": -0.27,
+     "win_share": 0.3
+    },
+    "rising/nervous": {
+     "n": 17,
+     "avg": -0.52,
+     "win_share": 0.24
+    },
     "flat/calm": {
-     "n": 24,
-     "avg": -0.54,
-     "win_share": 0.33
+     "n": 38,
+     "avg": -0.67,
+     "win_share": 0.29
+    },
+    "flat/nervous": {
+     "n": 16,
+     "avg": -0.29,
+     "win_share": 0.5
+    },
+    "falling/calm": {
+     "n": 18,
+     "avg": -0.19,
+     "win_share": 0.22
     },
     "falling/nervous": {
      "n": 11,
      "avg": -0.19,
      "win_share": 0.36
     },
-    "falling/calm": {
-     "n": 14,
-     "avg": -0.28,
-     "win_share": 0.21
-    },
-    "flat/nervous": {
-     "n": 13,
-     "avg": -0.46,
-     "win_share": 0.38
-    },
     "falling/panicky": {
      "n": 3,
      "avg": 0.61,
      "win_share": 0.67
-    },
-    "rising/calm": {
-     "n": 16,
-     "avg": -0.38,
-     "win_share": 0.25
-    },
-    "rising/nervous": {
-     "n": 13,
-     "avg": -0.49,
-     "win_share": 0.23
     }
    }
   },
   "ob_3x|all": {
-   "status": "collecting",
-   "days": 167,
-   "trades": 440,
+   "status": "tested",
+   "days": 210,
+   "trades": 525,
    "avg_pct_per_day": -0.642,
-   "older_half": -0.895,
-   "newer_half": -0.393,
-   "t": -7.15,
-   "first": "2024-07-18",
-   "last": "2026-11-05",
+   "older_half": -0.726,
+   "newer_half": -0.559,
+   "t": -8.2,
+   "first": "2023-09-27",
+   "last": "2026-12-03",
    "by_conditions": {
+    "rising/nervous": {
+     "n": 28,
+     "avg": -0.55,
+     "win_share": 0.21
+    },
+    "rising/calm": {
+     "n": 67,
+     "avg": -0.43,
+     "win_share": 0.28
+    },
     "flat/calm": {
-     "n": 37,
-     "avg": -0.86,
-     "win_share": 0.16
+     "n": 50,
+     "avg": -0.83,
+     "win_share": 0.18
+    },
+    "flat/nervous": {
+     "n": 19,
+     "avg": -0.79,
+     "win_share": 0.11
+    },
+    "falling/calm": {
+     "n": 27,
+     "avg": -0.79,
+     "win_share": 0.11
     },
     "falling/nervous": {
      "n": 13,
      "avg": -1.14,
      "win_share": 0.31
     },
-    "falling/calm": {
-     "n": 23,
-     "avg": -0.74,
-     "win_share": 0.13
-    },
-    "flat/nervous": {
-     "n": 17,
-     "avg": -0.59,
-     "win_share": 0.06
-    },
     "falling/panicky": {
      "n": 4,
      "avg": 0.23,
      "win_share": 0.25
-    },
-    "rising/nervous": {
-     "n": 23,
-     "avg": -0.47,
-     "win_share": 0.26
-    },
-    "rising/calm": {
-     "n": 48,
-     "avg": -0.5,
-     "win_share": 0.29
     }
    }
   },
   "ob_3x|am": {
    "status": "collecting",
-   "days": 17,
-   "trades": 44
+   "days": 23,
+   "trades": 50,
+   "avg_pct_per_day": -0.58,
+   "older_half": -0.513,
+   "newer_half": -0.641,
+   "t": -3.04,
+   "first": "2023-12-05",
+   "last": "2026-11-04",
+   "by_conditions": {
+    "rising/calm": {
+     "n": 3,
+     "avg": -1.22,
+     "win_share": 0.33
+    },
+    "flat/calm": {
+     "n": 8,
+     "avg": -0.59,
+     "win_share": 0.25
+    },
+    "falling/calm": {
+     "n": 5,
+     "avg": -0.45,
+     "win_share": 0.0
+    },
+    "rising/nervous": {
+     "n": 5,
+     "avg": -0.54,
+     "win_share": 0.2
+    }
+   }
   },
   "yhl_2v|all": {
    "status": "tested",
-   "days": 586,
-   "trades": 10731,
-   "avg_pct_per_day": -0.494,
-   "older_half": -0.439,
-   "newer_half": -0.55,
-   "t": -14.1,
-   "first": "2024-07-15",
-   "last": "2026-12-02",
+   "days": 783,
+   "trades": 13074,
+   "avg_pct_per_day": -0.469,
+   "older_half": -0.456,
+   "newer_half": -0.482,
+   "t": -15.6,
+   "first": "2023-09-27",
+   "last": "2026-12-03",
    "by_conditions": {
-    "flat/calm": {
-     "n": 156,
-     "avg": -0.59,
-     "win_share": 0.19
-    },
-    "flat/nervous": {
-     "n": 88,
-     "avg": -0.31,
+    "rising/nervous": {
+     "n": 98,
+     "avg": -0.49,
      "win_share": 0.27
     },
+    "rising/calm": {
+     "n": 227,
+     "avg": -0.43,
+     "win_share": 0.24
+    },
+    "flat/calm": {
+     "n": 201,
+     "avg": -0.53,
+     "win_share": 0.23
+    },
+    "flat/nervous": {
+     "n": 94,
+     "avg": -0.37,
+     "win_share": 0.26
+    },
     "falling/calm": {
-     "n": 72,
-     "avg": -0.42,
-     "win_share": 0.29
+     "n": 94,
+     "avg": -0.44,
+     "win_share": 0.27
     },
     "falling/nervous": {
      "n": 50,
@@ -1810,16 +1848,6 @@
      "avg": -0.81,
      "win_share": 0.14
     },
-    "rising/nervous": {
-     "n": 82,
-     "avg": -0.53,
-     "win_share": 0.26
-    },
-    "rising/calm": {
-     "n": 119,
-     "avg": -0.48,
-     "win_share": 0.21
-    },
     "rising/panicky": {
      "n": 5,
      "avg": -0.16,
@@ -1829,29 +1857,39 @@
   },
   "yhl_2v|am": {
    "status": "tested",
-   "days": 576,
-   "trades": 8646,
-   "avg_pct_per_day": -0.475,
-   "older_half": -0.417,
-   "newer_half": -0.534,
-   "t": -10.36,
-   "first": "2024-07-15",
-   "last": "2026-12-02",
+   "days": 769,
+   "trades": 10525,
+   "avg_pct_per_day": -0.442,
+   "older_half": -0.433,
+   "newer_half": -0.451,
+   "t": -11.2,
+   "first": "2023-09-27",
+   "last": "2026-12-03",
    "by_conditions": {
+    "rising/nervous": {
+     "n": 95,
+     "avg": -0.44,
+     "win_share": 0.34
+    },
+    "rising/calm": {
+     "n": 224,
+     "avg": -0.42,
+     "win_share": 0.26
+    },
     "flat/calm": {
-     "n": 155,
-     "avg": -0.61,
-     "win_share": 0.21
+     "n": 199,
+     "avg": -0.53,
+     "win_share": 0.24
     },
     "flat/nervous": {
-     "n": 87,
-     "avg": -0.2,
-     "win_share": 0.32
+     "n": 92,
+     "avg": -0.25,
+     "win_share": 0.3
     },
     "falling/calm": {
-     "n": 72,
-     "avg": -0.37,
-     "win_share": 0.33
+     "n": 94,
+     "avg": -0.41,
+     "win_share": 0.29
     },
     "falling/panicky": {
      "n": 13,
@@ -1863,16 +1901,6 @@
      "avg": -0.5,
      "win_share": 0.26
     },
-    "rising/nervous": {
-     "n": 79,
-     "avg": -0.5,
-     "win_share": 0.3
-    },
-    "rising/calm": {
-     "n": 118,
-     "avg": -0.49,
-     "win_share": 0.19
-    },
     "rising/panicky": {
      "n": 5,
      "avg": -0.32,
@@ -1882,29 +1910,39 @@
   },
   "yhl_3v|all": {
    "status": "tested",
-   "days": 579,
-   "trades": 8951,
-   "avg_pct_per_day": -0.505,
-   "older_half": -0.458,
-   "newer_half": -0.551,
-   "t": -13.79,
-   "first": "2024-07-15",
-   "last": "2026-12-02",
+   "days": 774,
+   "trades": 10997,
+   "avg_pct_per_day": -0.489,
+   "older_half": -0.489,
+   "newer_half": -0.489,
+   "t": -15.78,
+   "first": "2023-09-27",
+   "last": "2026-12-03",
    "by_conditions": {
+    "rising/nervous": {
+     "n": 96,
+     "avg": -0.48,
+     "win_share": 0.23
+    },
+    "rising/calm": {
+     "n": 225,
+     "avg": -0.47,
+     "win_share": 0.23
+    },
     "flat/calm": {
-     "n": 155,
-     "avg": -0.58,
-     "win_share": 0.21
+     "n": 199,
+     "avg": -0.52,
+     "win_share": 0.24
     },
     "flat/nervous": {
-     "n": 87,
-     "avg": -0.33,
-     "win_share": 0.26
+     "n": 92,
+     "avg": -0.38,
+     "win_share": 0.25
     },
     "falling/calm": {
-     "n": 72,
-     "avg": -0.43,
-     "win_share": 0.29
+     "n": 94,
+     "avg": -0.47,
+     "win_share": 0.27
     },
     "falling/panicky": {
      "n": 14,
@@ -1916,16 +1954,6 @@
      "avg": -0.7,
      "win_share": 0.22
     },
-    "rising/nervous": {
-     "n": 80,
-     "avg": -0.51,
-     "win_share": 0.24
-    },
-    "rising/calm": {
-     "n": 117,
-     "avg": -0.48,
-     "win_share": 0.18
-    },
     "rising/panicky": {
      "n": 5,
      "avg": -0.01,
@@ -1935,29 +1963,39 @@
   },
   "yhl_3v|am": {
    "status": "tested",
-   "days": 570,
-   "trades": 6757,
-   "avg_pct_per_day": -0.481,
-   "older_half": -0.447,
-   "newer_half": -0.515,
-   "t": -9.93,
-   "first": "2024-07-15",
-   "last": "2026-12-02",
+   "days": 762,
+   "trades": 8324,
+   "avg_pct_per_day": -0.468,
+   "older_half": -0.494,
+   "newer_half": -0.442,
+   "t": -11.41,
+   "first": "2023-09-27",
+   "last": "2026-12-03",
    "by_conditions": {
+    "rising/nervous": {
+     "n": 93,
+     "avg": -0.39,
+     "win_share": 0.3
+    },
+    "rising/calm": {
+     "n": 223,
+     "avg": -0.46,
+     "win_share": 0.25
+    },
     "flat/calm": {
-     "n": 153,
-     "avg": -0.58,
-     "win_share": 0.23
+     "n": 196,
+     "avg": -0.52,
+     "win_share": 0.24
     },
     "flat/nervous": {
-     "n": 86,
-     "avg": -0.24,
-     "win_share": 0.29
+     "n": 91,
+     "avg": -0.31,
+     "win_share": 0.27
     },
     "falling/calm": {
-     "n": 72,
-     "avg": -0.36,
-     "win_share": 0.32
+     "n": 94,
+     "avg": -0.41,
+     "win_share": 0.29
     },
     "falling/panicky": {
      "n": 13,
@@ -1968,16 +2006,6 @@
      "n": 47,
      "avg": -0.76,
      "win_share": 0.19
-    },
-    "rising/nervous": {
-     "n": 77,
-     "avg": -0.42,
-     "win_share": 0.3
-    },
-    "rising/calm": {
-     "n": 117,
-     "avg": -0.49,
-     "win_share": 0.18
     },
     "rising/panicky": {
      "n": 5,
