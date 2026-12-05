@@ -681,3 +681,32 @@ One entry per run: time, what was picked up (and from which log), what was found
   (VM data request stands); LEU Dec 7 investor day; Dec 9 Fed and FINRA short interest; Dec 10 ERCOT reports; round135 waits
   for macro_release_dates.json; year_end_wide decision before Dec 18 (Faudel / Engineer); Sprott daily NAV file; Dresden 3 /
   Peach Bottom 2 / Salem 1 outage notices (queue, Dec 3-4); DGS3MO missing.
+
+## 2026-12-05 ~08:10 UTC (run 2 of the night, the wider Patient Level stop)
+- price files: LINKED (`python3 datarepo.py link ../swing-desk-data` ok).
+- Owner questions: none open (research_queue: 30 items, all in-house). Radar: inbox empty, all 9 spots have a cause. Nothing new
+  in the Creator, Explorer, influence or Pattern Lab logs since my 01:05 ET entry; the one open note was my own "next run
+  should" from run 1.
+- Picked: the Dec 4 queue item "Mistakes review fix: For Patient Level buys, set the stop at the larger of the support-based
+  stop or 2.5% below entry (or 1.5x the stock's 5-day average daily range), and skip the trade if that pushes R:R below 2".
+  No existing replay takes a stop rule (patient.simulate hard-codes it), so round 147 copies the live engine and changes
+  only the stop and the minimum reward:risk.
+- Found (research/round147_patient_level_wider_stop.py + .json; hourly bars from official 15-minute candles 2016-26, 0.1%
+  costs, 10 variants). Core ten, 2016-20 / 2021-26: today's rule +0.38R / +0.30R per trade (+0.55% / +0.47%, 2,729 / 4,058
+  trades, stopped out 61% / 65%). The fix as queued: +0.52R / +0.18R on 1,344 / 2,246 trades, worst run of losses 117 / 238
+  points vs 99 / 228, summed return down 13% / 42%. With the 5-day-range stop: +0.06R / +0.17R on 121 / 209 trades. Wider stop
+  alone (reward:risk 1.5): +0.42R / +0.21R; reward:risk 2 alone: +0.40R / +0.29R. Stop-outs fall only to 53% / 58% while each
+  loss is about 60% bigger.
+- Lead, not a rule: today's entry test with only the exit stop moved to 2.5% below entry earns +0.77% / +0.60% per trade vs
+  +0.55% / +0.47% (holds without the best stock), but the worst run of losses grows in step (115 / 286 vs 99 / 228 points).
+  Newer names (OKLO, SMR, NNE; 2021-26 only): the 2.5% stop gives +0.25R vs +0.14R (t 2.9 vs 1.6) with a smaller worst run;
+  one era, three stocks.
+- Verdict: desk fact 184, status rejected, answers_question set to the queue item. Simulator not run (nothing passed, and it
+  has no Patient Level stop setting). 10 variants to trials_inbox (family patient_levels).
+- Limits: the replay leaves out the live volume filter and the 15:30 last-entry time (same for every variant); LTBR and ASPI
+  have no 15-minute file.
+- Still open: whether the three newer names should get their own wider pad (needs the VM's practice book with the volume
+  filter on, or more history); index_change Hunter card (28 events); FERC on EL27-21 by Tue Dec 8 (auction opens Dec 9);
+  Texas PUC Dec 3 results for 59399 and Project 58000 (VM data request stands); LEU Dec 7 investor day; Dec 9 Fed and FINRA
+  short interest; Dec 10 ERCOT reports; round135 waits for macro_release_dates.json; year_end_wide decision before Dec 18
+  (Faudel / Engineer); Sprott daily NAV file; Dresden 3 / Peach Bottom 2 / Salem 1 outage notices; DGS3MO missing.
