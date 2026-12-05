@@ -1,5 +1,5 @@
 {
-"built": "2026-12-02 16:12",
+"built": "2026-12-05 10:27",
 "about": "The players: who the big money in our sector is, what forces their hand, and whether they turn out right (Faudel,\nNov 29 2026: \"I want the bot to understand how the big money in our sector thinks and decides... Grade the people too...\nWe follow more of the ones who are right and early, and the rest go to the bench.\" Plan, approved 9:27 PM:\nhttps://claude.ai/artifact/14NDJAzhfmwyaj2LAQZuxw).",
 "how_graded": "Grading, the same idea as our own agents: an analyst's rating or price-target change is a call on the stock against\nits group. It is right when the stock then beats its group (or lags it, for a bearish call) over 3 months, and over 6\nmonths. Measured from the close of the action day: the first-day jump is not credited, since nobody could trade it.\n\"After a run\" = the stock had already moved 10+ points the same way vs its group in the 20 days before (chasing).\nNeutral starts (Hold, Equal-Weight) and unchanged targets are logged but not graded. A grade is final once its 6 months\nare up, and is never recomputed (so grades from Yahoo's long history survive the move to Alpaca's, which starts in 2016).",
 "follow_bench_rule": "Follow / bench (players with 10+ graded calls). The luck check is the bot's own (pattern_lab's hurdle, discovery's\nhalves): with many players graded, a few look great by chance, so a record counts as skill only when its hit rate beats\nluck by z >= max(2, sqrt(2 ln N)), N = every player of that kind ever graded (68 banks -> 2.9), AND it holds in both\nits older and newer half. Every record shows how sure it is: how often luck alone does this well, and how many of the\nN would by chance. Follow = right 60%+ with a 2+ point average edge AND past the luck check (its items go to the front\nof the news queue). Bench = right half the time or less, or no average edge (its rating headlines stop reaching the\nagents unless we hold the stock or have a buy waiting; still logged and graded; back only by being right on new\ncalls). In between, including good records luck could explain -> watch. Under 10 -> new.",
@@ -2861,7 +2861,7 @@
 "avg_edge_6m_pts": -6.1,
 "halves_agree": null,
 "status": "new",
-"calls_logged": 17,
+"calls_logged": 18,
 "by_kind": {
 "new coverage": {
 "n": 4,
@@ -3550,7 +3550,7 @@
 "avg_edge_6m_pts": 0.5,
 "halves_agree": false,
 "status": "bench",
-"calls_logged": 29,
+"calls_logged": 30,
 "by_kind": {
 "new coverage": {
 "n": 3,
@@ -3955,7 +3955,7 @@
 "avg_edge_6m_pts": 10.9,
 "halves_agree": null,
 "status": "new",
-"calls_logged": 10,
+"calls_logged": 11,
 "by_kind": {
 "new coverage": {
 "n": 3,
@@ -8145,13 +8145,13 @@
 "makes_money_from": "its bank's trading and underwriting",
 "forced_moves": "ratings cluster around earnings and deals; a bank that just underwrote an offering usually starts or keeps a Buy",
 "record": {
-"n": 4,
-"right_3m": 2,
-"avg_edge_3m_pts": 7.4,
-"median_edge_3m_pts": 2.0,
+"n": 6,
+"right_3m": 4,
+"avg_edge_3m_pts": 9.2,
+"median_edge_3m_pts": 12.9,
 "after_a_run": 1,
 "first": "2024-09-13",
-"last": "2026-02-10",
+"last": "2026-09-03",
 "n_6m": 4,
 "right_6m": 2,
 "avg_edge_6m_pts": 5.5,
@@ -8160,13 +8160,13 @@
 "calls_logged": 10,
 "by_kind": {
 "new coverage": {
-"n": 2,
-"right_3m": 1,
-"avg_edge_3m_pts": 12.8,
-"median_edge_3m_pts": 12.8,
+"n": 4,
+"right_3m": 3,
+"avg_edge_3m_pts": 12.9,
+"median_edge_3m_pts": 12.9,
 "after_a_run": 1,
 "first": "2024-09-13",
-"last": "2024-09-13",
+"last": "2026-09-03",
 "n_6m": 2,
 "right_6m": 1,
 "avg_edge_6m_pts": 11.6,
@@ -8194,7 +8194,14 @@
 },
 "by_stock": {
 "BWXT": {
-"n": 0,
+"n": 1,
+"right_3m": 1,
+"avg_edge_3m_pts": 10.9,
+"median_edge_3m_pts": 10.9,
+"after_a_run": 0,
+"first": "2026-09-03",
+"last": "2026-09-03",
+"halves_agree": null,
 "status": "new"
 },
 "CEG": {
@@ -8206,7 +8213,14 @@
 "status": "new"
 },
 "NXE": {
-"n": 0,
+"n": 1,
+"right_3m": 1,
+"avg_edge_3m_pts": 14.9,
+"median_edge_3m_pts": 14.9,
+"after_a_run": 0,
+"first": "2026-09-03",
+"last": "2026-09-03",
+"halves_agree": null,
 "status": "new"
 },
 "TLN": {
@@ -8252,12 +8266,12 @@
 "VST"
 ],
 "analysts": [],
-"p_luck": 0.6875,
-"z": -0.49,
+"p_luck": 0.3438,
+"z": 0.4,
 "hurdle_z": 2.87,
 "graded_in_family": 62,
 "family": "banks",
-"lucky_expected": 42.6,
+"lucky_expected": 21.3,
 "beats_luck": false
 },
 "status": "confirmed",

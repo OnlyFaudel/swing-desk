@@ -1140,9 +1140,182 @@
     "trend": "down"
    },
    "good_conditions": {}
+  },
+  "source-44e74f47b2": {
+   "id": "source-44e74f47b2",
+   "kind": "source",
+   "name": "https://news.google.com/rss/search?q=%22Centrus+Energy%22+OR+%22LEU+stock%22+when%3A2d&hl=en-US&gl=US&ceid=US%3Aen",
+   "benched": "2026-12-05",
+   "why": "news.google.com: page gone (404/410)",
+   "spec": {
+    "url": "https://news.google.com/rss/search?q=%22Centrus+Energy%22+OR+%22LEU+stock%22+when%3A2d&hl=en-US&gl=US&ceid=US%3Aen",
+    "host": "news.google.com"
+   },
+   "paper": [
+    {
+     "day": "2026-12-05",
+     "v": 0,
+     "cond": "flat/nervous",
+     "note": "still gone"
+    }
+   ],
+   "status": "bench",
+   "history": [
+    "2026-12-05: benched: news.google.com: page gone (404/410)"
+   ],
+   "cond_at_bench": {
+    "uranium": "flat",
+    "market": "nervous",
+    "vix": 18.5,
+    "trend": "down"
+   },
+   "_last_check": "2026-12-05",
+   "good_conditions": {}
+  },
+  "agent_version-0c41dac9b9": {
+   "id": "agent_version-0c41dac9b9",
+   "kind": "agent_version",
+   "name": "pm-v2-calls",
+   "benched": "2026-12-05",
+   "why": "rewrite of pm: PM calls: 21 of 21 'down', 0 of 12 right; 19 of 21 give inaction as the reason (gate closed, no order, no holding, nothing requires an exit) or p under 0.6. Across all agents, the 52 graded inaction-r",
+   "spec": {
+    "role": "pm",
+    "text": "THESE INSTRUCTIONS CHANGE ONLY YOUR \"call\" FIELD: your decision, orders, skips, holds and reasons stay exactly as they would be without them. A call is a forecast with its own reason about where the price goes, never your decision restated. Holding off, a closed basket gate, no resting order, no holding, 'nothing requires an exit', 'no fresh catalyst' and 'no edge' are reasons to make NO call: the rules' caution is not a prediction that the stock falls. Make a call only when a specific fact (a dated event, a tested playbook card, a price level with its tested record) gives at least a 60% chance; otherwise leave \"call\" out (a 0.52-0.55 call is a coin flip recorded as a forecast). After the group fell over the last 5 sessions, start from the base rate (after a 10%+ drop our stocks rose over the next 5 days slightly more often than not) and name the fact that beats it before calling down. Read teammates' calls as one view, not confirmation: five seats saying 'down' because the gate is closed is one fact, already in the price. Prefer \"vs\":\"group\" so the call is about the stock, not the sector's next move.",
+    "version": "pm-v2-calls",
+    "from": "imp-20261202-4"
+   },
+   "paper": [],
+   "status": "shadow",
+   "history": [
+    "2026-12-05: on trial beside the live version: rewrite of pm: PM calls: 21 of 21 'down', 0 of 12 right; 19 of 21 give inaction as the reason (gate closed, no order, no holding, nothing requires an "
+   ],
+   "cond_at_bench": {
+    "uranium": "flat",
+    "market": "nervous",
+    "vix": 18.5,
+    "trend": "down"
+   },
+   "good_conditions": {},
+   "score": {
+    "live": {
+     "n": 0,
+     "brier": null
+    },
+    "candidate": {
+     "n": 0,
+     "brier": null
+    },
+    "counts": "bets"
+   }
+  },
+  "strategy-d05eaf5e6d": {
+   "id": "strategy-d05eaf5e6d",
+   "kind": "strategy",
+   "name": "practice rule worst_week",
+   "benched": "2026-11-24",
+   "why": "made money 2019-2026 but failed 2008-2018: paper only (recent.py)",
+   "spec": {
+    "rule": "worst_week",
+    "where": "memory/recent_book.json"
+   },
+   "paper": [
+    {
+     "day": "2026-12-02",
+     "v": 22.51,
+     "cond": "flat/nervous",
+     "note": "UUUU +25.3%"
+    },
+    {
+     "day": "2026-12-02",
+     "v": 2.05,
+     "cond": "flat/nervous",
+     "note": "LEU +4.9%"
+    },
+    {
+     "day": "2026-12-03",
+     "v": 8.65,
+     "cond": "flat/nervous",
+     "note": "CEG +11.8%"
+    }
+   ],
+   "status": "bench",
+   "history": [
+    "2026-11-24: benched: made money 2019-2026 but failed 2008-2018: paper only (recent.py)"
+   ],
+   "cond_at_bench": {
+    "uranium": "rising",
+    "market": "nervous",
+    "vix": 26.6,
+    "trend": "down"
+   },
+   "_seen": [
+    "UUUU|2026-11-24",
+    "LEU|2026-11-24",
+    "CEG|2026-11-25"
+   ],
+   "good_conditions": {
+    "flat/nervous": {
+     "n": 3,
+     "avg": 11.07,
+     "win_share": 1.0
+    }
+   }
+  },
+  "strategy-c17717ac72": {
+   "id": "strategy-c17717ac72",
+   "kind": "strategy",
+   "name": "practice rule four_down",
+   "benched": "2026-11-25",
+   "why": "made money 2019-2026 but failed 2008-2018: paper only (recent.py)",
+   "spec": {
+    "rule": "four_down",
+    "where": "memory/recent_book.json"
+   },
+   "paper": [
+    {
+     "day": "2026-12-03",
+     "v": 5.17,
+     "cond": "flat/nervous",
+     "note": "MPC +8.3%"
+    },
+    {
+     "day": "2026-12-03",
+     "v": 3.07,
+     "cond": "flat/nervous",
+     "note": "PSX +6.2%"
+    },
+    {
+     "day": "2026-12-03",
+     "v": 7.13,
+     "cond": "flat/nervous",
+     "note": "VLO +10.3%"
+    }
+   ],
+   "status": "bench",
+   "history": [
+    "2026-11-25: benched: made money 2019-2026 but failed 2008-2018: paper only (recent.py)"
+   ],
+   "cond_at_bench": {
+    "uranium": "rising",
+    "market": "nervous",
+    "vix": 26.4,
+    "trend": "down"
+   },
+   "_seen": [
+    "MPC|2026-11-25",
+    "PSX|2026-11-25",
+    "VLO|2026-11-25"
+   ],
+   "good_conditions": {
+    "flat/nervous": {
+     "n": 3,
+     "avg": 5.123,
+     "win_share": 1.0
+    }
+   }
   }
  },
  "attempts": 0,
- "updated": "2026-12-05 09:51",
+ "updated": "2026-12-05 10:28",
  "_last_regime": "{\"uranium\": \"flat\"}"
 }
