@@ -333,3 +333,22 @@ Dec 7 JBIC/NEXI + LEU investor day, Dec 11 CR, Dec 15 PJM auction, Dec 21 EL27-1
   for filings dated Dec 3-4.
 - Next run: thread 3 (political money and lobbying). First check: FERC on EL27-21 (by Dec 8), Dec 3 Texas PUC results, Dec 7
   Hazle Twp + JBIC/NEXI + LEU investor day, Dec 10 ERCOT audit reports and OPSB hearing, Dec 11 CR, Dec 15 PJM auction close.
+
+## 2026-12-05 04:52 ET, thread 3 (political money and lobbying): BAAJA signed Dec 3 (recorded); nothing else new
+- Quick check (5 searches, 1 page): President Trump signed BAAJA (H.R. 2347) on Thu Dec 3 2026. White House fact sheet dated
+  Dec 3, posted 3:17 pm ET; it gives no signing time, place or public-law number and names no nuclear provision. CNBC and The
+  Hill carried it the same day (both refused the fetch). No new uranium Section 232 action, no CR text or vote before Dec 11, no
+  FERC order on the advocates' complaint (EL27-21) found. Price files linked; no test, 0 variants.
+- Prices (official daily): Dec 3 fuel/reactor basket +1.0%, power +1.3%, SPY 0.0%. Fri Dec 4 fuel/reactor -6.8% (NNE -14.0%,
+  OKLO -13.0%, SMR -9.0%, LEU -8.2%), power -4.6% (CEG -5.9%), SPY -1.5%. I did not find out why Dec 4 fell; not attributed to
+  the law.
+- Verdict: a calendar item, not a trade (round 91). The signing fixes two FERC dates: large-load transmission pricing revised by
+  Mar 3 2027, final rule by Dec 3 2027 (provisions as on file from the House-vote fact; enrolled text not re-read this run).
+- Written: 1 new desk fact (BAAJA is law = event to 2027-12-03); status line on the House-vote fact (index 92); map: Mar 3 2027
+  decision confirmed, Dec 3 2027 decision added.
+- DATA REQUESTS FOR THE VM: (1) congress.gov API: public-law number and enrolled text of H.R. 2347; confirm the 90-day and
+  one-year FERC deadlines and the section numbers; (2) FERC eLibrary: any new RM docket opened for the BAAJA large-load pricing
+  revision; (3) still open: EL27-21 order Dec 7-8; PUCT 59399 and 58000 filings dated Dec 3-4; LDA Q4 LD-2s after Jan 20.
+- Next run: thread 4 (ownership and boards). First check: why the Dec 4 drop (any 13D/13G, offering or insider filing behind
+  NNE/OKLO/SMR/LEU), FERC on EL27-21 (by Dec 8), Dec 7 Hazle Twp + JBIC/NEXI + LEU investor day, Dec 3 Texas PUC results,
+  Dec 11 CR, Dec 15 PJM auction close.
