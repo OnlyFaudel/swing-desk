@@ -352,3 +352,23 @@ Dec 7 JBIC/NEXI + LEU investor day, Dec 11 CR, Dec 15 PJM auction, Dec 21 EL27-1
 - Next run: thread 4 (ownership and boards). First check: why the Dec 4 drop (any 13D/13G, offering or insider filing behind
   NNE/OKLO/SMR/LEU), FERC on EL27-21 (by Dec 8), Dec 7 Hazle Twp + JBIC/NEXI + LEU investor day, Dec 3 Texas PUC results,
   Dec 11 CR, Dec 15 PJM auction close.
+
+## 2026-12-05 16:58 ET, thread 4 (ownership and boards): nothing new
+- Quick check (2 searches, 2 pages read): no new 13D/13G, activist stake, board or officer change in our names since the Dec 3
+  thread-4 entry. The search surfaced only older filings: Energy Fuels 8-Ks of Apr 17 2026 (leadership update, headline only) and
+  May 15 2026 (Frydenlund to special counsel ahead of an October 2026 retirement, Longenecker to Chief Legal Officer and head of
+  government relations, effective May 11). The Dec 4 drop needs no ownership explanation: Explorer's fact 181 has it as an
+  AI-trade sell-off plus Oklo target cuts, not a filing. Price files linked; no test, 0 variants.
+- Not read: a NuScale Schedule 13G notice on quantisnow (date and holder unknown; the page redirected and the fetch asked for
+  approval, so I skipped it). The Creator covers 13G changes.
+- To verify next thread-4 run (not changed now, no source read): the map entry "Energy Fuels (CEO Mark Chalmers)" may be stale;
+  the Creator log has Form 4 buys by "CEO Bhappu" (Jul 7 2026), and the Apr 17 2026 8-K may be that handover. Longenecker now
+  runs Energy Fuels' government relations (the Section 232 push), which belongs in that entry once confirmed.
+- Written: nothing beyond this entry.
+- DATA REQUESTS FOR THE VM: (1) EDGAR full-text/daily index: SC 13D, SC 13G and amendments filed Dec 1-5 for the core names
+  (the NuScale 13G above: holder, percent, event date); (2) Energy Fuels 8-K accession 0001062993-26-002047 (Apr 17 2026): who
+  changed role; (3) still open: FERC eLibrary EL27-21 order Dec 7-8; PUCT 59399 and 58000 filings dated Dec 3-4; congress.gov
+  public-law number for H.R. 2347; LDA Q4 LD-2s after Jan 20.
+- Next run: thread 5 (contracts, grants, courts, jobs, patents). First check: FERC on EL27-21 (by Dec 8), Dec 7 Hazle Twp vote +
+  JBIC/NEXI + LEU investor day, Dec 3 Texas PUC results, Dec 10 ERCOT audit reports and OPSB hearing, Dec 11 CR, Dec 15 PJM
+  auction close, NuScale lead-plaintiff deadline Jan 11.
