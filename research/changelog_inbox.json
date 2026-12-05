@@ -268,6 +268,28 @@
    "family": "event_cards",
    "commit": "fbdbe81",
    "for": "imp-20261202-6"
+  },
+  {
+   "id": "improver-20261204-1",
+   "at": "2026-12-04 19:20",
+   "by": "improver",
+   "kind": "fixed",
+   "what": "The desk's long-term memory has its own file again: the event calendar had been saving over it since Dec 2, which stopped the evening memory job and crashed the Level Analyst for two sessions",
+   "why": "The calendar (Dec 2) saves memory/events.json, the file the desk kept its 2,170 past events in. From Dec 2 8:15 PM every reader got the calendar instead. Dec 3-4: no outcome fills, discovery run, playbook cards or skip grading; the Level Analyst's call crashed on every setup and the fallback armed them on the rules alone (63 arm decisions, 0 skips; Dec 1-2: 178 skips, 2 arms). 3 filled, 3 stopped: UEC -1.9%, LEU -2.2%, CCJ -1.6%, -$3.45. Found from one line in the failure log. The list now lives in memory/desk_events.json and the first read restores the last saved list (Dec 2, 8:06 PM). Test t71_desk_events_file: 14 checks, 8 fail without the fix. Suite 53 of 53. No trial: a fix, not a rule change. Not yet verified on the VM.",
+   "family": null,
+   "commit": "ae4c9ec",
+   "for": "imp-20261202-2"
+  },
+  {
+   "id": "improver-20261204-2",
+   "at": "2026-12-04 19:20",
+   "by": "improver",
+   "kind": "fixed",
+   "what": "A Level Analyst call that fails no longer arms the setup; setups armed without the analyst are put to it as soon as it is back",
+   "why": "When the analyst was on but its call raised, the scan armed the setup as 'rules (agents off)' and only printed a line: that is how 3 unjudged trades filled Dec 3-4, and 5 more buys were resting tonight (UUUU, VST, TLN, NXE, LEU). Now a failed call waits, is written to the failure log and the stock's status line, and is asked again at the next scan; a resting rules-only setup is re-judged (its buy canceled if the analyst skips it). Agents really off (no key, budget spent): the rules still arm. Test t72_level_failsafe runs the real scan with the Dec 3-4 crash: 13 checks, 4 fail without the fix. No trial: it restores the rule in force.",
+   "family": null,
+   "commit": "00884c4",
+   "for": "imp-20261202-2"
   }
  ]
 }
