@@ -534,6 +534,25 @@ def level_memo(st, t, s, today):
     return key, news, (old if same else {})
 
 
+UNJUDGED = "rules (agents off)"  # the reason on a setup armed by the rules alone, with no Level Analyst
+
+
+def level_failed(st, t, e, today):
+    """The Level Analyst is on but its call failed: the setup waits, it is never armed on the rules alone. Dec 3-4 2026: the
+    call crashed on every setup for two sessions (a file mix-up in its context, see desk_memory.OLD), each one was armed as
+    "rules (agents off)" (63 setups; on Dec 1-2 the analyst had skipped 178 of 180), 3 filled and all 3 hit their stops,
+    and nothing said so but a printed line. Now the failure is logged (once per day and error kind), and the setup is
+    asked again at the next scan (no line in the setup log: it was neither taken nor skipped). Returns the reason."""
+    why = f"{type(e).__name__}: {e}"[:160]
+    try:
+        failures.log("error", "the Level Analyst judges every Patient Level setup before it is armed", why,
+                     why="level trader failed: no setup is armed without its judgment; asked again at the next scan",
+                     tickers=[t], tags=["level"], key=f"level_failed|{today}|{type(e).__name__}", day=today)
+    except Exception as e2:
+        print("level failure log", e2)
+    return f"a support setup is ready, but the Level Analyst's call failed ({type(e).__name__}); not armed without its judgment, asking again at the next scan"
+
+
 def refresh_candidates(st, desk, data, prices, today, brk_state, force=False):
     """Find a support setup for each lineup stock without a trade; keep it (fixed zone) for up to 5 sessions."""
     P = CFG["patient"]
@@ -551,10 +570,13 @@ def refresh_candidates(st, desk, data, prices, today, brk_state, force=False):
             print("pulse check", e)
     for t, c in list(st["candidates"].items()):
         broke = prices.get(t) is not None and prices[t] <= c["stop"]  # price fell through the level: that setup is dead
-        if str(today) > c["valid_until"] or t not in T or broke:
+        rejudge = bool(desk.available and c.get("reason") == UNJUDGED and not broke)  # armed while the analyst was off or failing
+        if str(today) > c["valid_until"] or t not in T or broke or rejudge:
             st["candidates"].pop(t)
             if t in st["armed"]:
                 ex_cancel(st, t, "expired")
+            if rejudge:
+                st.setdefault("last_scan", {}).pop(t, None)  # looked at again in this pass, by the analyst this time
             if broke:
                 st.setdefault("setup_status", {})[t] = (f"its support at ${c['zone']} broke (now ${prices[t]:.2f}, under the "
                                                         f"${c['stop']} stop), so that setup was dropped; waiting for a new level")
@@ -622,6 +644,8 @@ def refresh_candidates(st, desk, data, prices, today, brk_state, force=False):
                 asked_ok = True
             except Exception as e:
                 print("level trader failed", e)
+                why[t] = level_failed(st, t, e, today)
+                continue
         if asked_ok:  # only a real judgment is kept (a failed call is asked again next scan)
             st.setdefault("level_seen", {})[t] = {"key": lkey, "date": str(today), "news": lnews, "decision": decision, "reason": reason[:200]}
         st["setup_log"].append({"date": str(today), "time": market.now_et().strftime("%H:%M"), "ticker": t, **s, "decision": decision, "reason": reason[:200], "evaluated": False,
