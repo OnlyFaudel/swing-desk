@@ -357,7 +357,7 @@
    "by": "chat",
    "family": "galapagos_species",
    "n": 8,
-   "what": "round 131: the Gal\u00e1pagos' first 8 code species (one definition each, no parameter search), history-tested on official prices 2016-20 and 2021-26",
+   "what": "round 131: the Galápagos' first 8 code species (one definition each, no parameter search), history-tested on official prices 2016-20 and 2021-26",
    "verdict": "8 born, 0 turned away as copies; they trade in shadow until phase 2's gate opens",
    "for": "galapagos phase 2"
   },
@@ -460,6 +460,16 @@
    "what": "round 146: down calls from state alone (stock below its 200-day average, basket below its 10-day average, both, neither, any day) plus two price breaks (first close below the 200-day, new 20-day low) x 3/5/10 sessions, on the core ten and on the five newer names; official prices 2016-26, non-overlapping windows, per-day clustering, short vs SPY net of 0.2%",
    "verdict": "rejected: state-only down calls right 45-52% on the core ten (any day 48-50%), stock up on average afterwards; new 20-day low right 43-47% then a bounce (t 2.2-3.2 in 2021-26); short vs SPY loses after costs in 41 of 42 core cells; simulator not run",
    "for": "research_queue 2026-12-04 Instant review fix (wrong_calls): down calls need a named catalyst"
+  },
+  {
+   "id": "nightshift-2026-12-05-round147",
+   "at": "2026-12-05 03:09",
+   "by": "night_shift",
+   "family": "patient_levels",
+   "n": 10,
+   "what": "round 147: Patient Level stop rules on hourly bars from official 15-minute candles 2016-26 (today's 1.2% below the level; 2.5% below entry; 1.5x the 5-day daily range; the widest of the three) x minimum reward:risk 1.5 / 2.0, plus two exit-only versions (today's entry test, wider exit stop); core ten and three newer names, 0.1% costs, per-day clustering, best stock left out",
+   "verdict": "rejected: the queued fix (wider stop, reward:risk 2) gives 0.18R vs 0.30R per trade in 2021-26, a deeper worst run and about half the trades; the range stop is worse; a 2.5% exit-only stop earns more per trade (+0.77% / +0.60% vs +0.55% / +0.47%) with a proportionally bigger drawdown; simulator not run",
+   "for": "research_queue 2026-12-04 Mistakes review fix: Patient Level stop at the larger of the support stop or 2.5% / 1.5x the 5-day range, R:R at least 2"
   }
  ]
 }

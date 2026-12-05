@@ -3651,6 +3651,29 @@
    ],
    "source": "research/round146_state_only_down_calls.py; research/round146_state_only_down_calls.json (Night Shift 2026-12-05)",
    "answers_question": "Instant review fix (wrong_calls): Test on history: require a down call to carry a named catalyst (dated headline, filing, or price break) and check whether down calls made only from 'basket below average / stock below 200-day' beat a coin flip over 2016-2026; if not, retire that as a stand-alone reason for down calls."
+  },
+  {
+   "topic": "Patient Level buys: should the stop be wider (the larger of the support stop, 2.5% below entry, or 1.5x the 5-day daily range) with reward:risk at least 2? (Night Shift round 147, 2026-12-05)",
+   "answer": "Test: research/round147_patient_level_wider_stop.py (JSON next to it). The live Patient Level engine (buy 0.4% above the nearest hourly swing low, stop 1.2% below it, target the nearest swing high, reward:risk at least 1.5, order rests 5 sessions, held up to 3) replayed on hourly bars built from official 15-minute candles, 2016-20 and 2021-26 (nothing before 2016 has an official source), 0.1% round-trip costs, a stop touched inside an hourly bar counts as hit before the target, t-stats clustered by entry day. Only the stop and the minimum reward:risk change. 10 variants. Not modelled, the same for every variant: the live volume filter and the 15:30 last-entry time. TODAY'S RULE, core ten (2016-20 / 2021-26): 2,729 / 4,058 trades, +0.38R / +0.30R per trade, +0.55% / +0.47% per trade after costs (t 7.0 / 5.9), stopped out 61% / 65% of the time, average risk 1.5% of the entry price; worst run of losses 99 / 228 points of summed trade returns. THE FIX AS QUEUED (stop at the larger of the support stop or 2.5% below entry, skip unless reward:risk is at least 2): 1,344 / 2,246 trades, +0.52R / +0.18R, +0.98% / +0.49% per trade; R per trade is LOWER in 2021-26 (0.18 vs 0.30; without the best stock 0.15 vs 0.28), the worst run of losses is deeper in both eras (117 / 238 points vs 99 / 228), and it takes 45-51% fewer trades, so the summed return falls 13% / 42%. Fails its own test. WITH THE 5-DAY-RANGE STOP (1.5x the average daily range of the five sessions before, about 6-7% below entry on these names; reward:risk at least 2): 121 / 209 trades, +0.06R / +0.17R; taking the widest of all three stops: 112 / 204 trades, +0.03R / +0.18R. Lower R in both eras; 2016-20 turns negative without LEU. WHICH HALF HURTS: the wider stop alone with reward:risk kept at 1.5 gives +0.42R / +0.21R on 1,773 / 2,874 trades (still lower in 2021-26); raising reward:risk to 2 on today's stop changes nothing (+0.40R / +0.29R). So the wider stop does not buy better trades: stop-outs fall only from 61% / 65% to 53% / 58%, each loss is about 60% bigger, and the reward:risk test then throws out the setups with nearer targets. WHAT DID HELP PER TRADE (a lead, not a rule): keep today's entry test (reward:risk at least 1.5 measured on today's stop) and only place the exit stop 2.5% below entry: +0.77% / +0.60% per trade vs +0.55% / +0.47% (t 7.6 / 5.8; without the best stock +0.67% / +0.55% vs +0.52% / +0.43%), stop-outs 48% / 54%, summed return up 22% / 13%; but the worst run of losses grows too (115 / 286 points vs 99 / 228), so return per point of drawdown is about the same in 2016-20 (15.9 vs 15.2) and worse in 2021-26 (7.5 vs 8.4): it is more risk per trade, not a better trade. The same exit stop at 1.5x the 5-day range: +1.16% / +1.04% per trade, stop-outs 14% / 16%, drawdown 221 / 257 points. INDEPENDENT CHECK, newer names (OKLO, SMR, NNE; LTBR and ASPI have no 15-minute file; 2021-26 only): today's rule earns +0.14R, +0.24% per trade (t 1.6, 942 trades, stopped out 75%); the 2.5% stop gives +0.25R, +0.65% per trade (t 2.9, 779 trades), with a smaller worst run (95 vs 120 points); with reward:risk 2 on top +0.24R (689 trades). One era and three stocks, so it cannot pass a two-era test; it says today's 1.2% pad is tight for the most volatile names, not that the core rule should change. WHOLE-ACCOUNT SIMULATOR: not run (nothing passed; the simulator does not take a Patient Level stop setting as an input).",
+   "verdict": "Don't adopt the wider stop with reward:risk 2 for Patient Levels: on official 2016-2026 candles it lowers R per trade in 2021-26 (0.18 vs 0.30), deepens the worst run of losses and takes about half as many trades, so it fails its own test; a 2.5% exit stop on today's entries earns more per trade only by taking more risk.",
+   "status": "rejected",
+   "tickers": [
+    "CCJ",
+    "NXE",
+    "UEC",
+    "DNN",
+    "UUUU",
+    "LEU",
+    "BWXT",
+    "CEG",
+    "VST",
+    "TLN",
+    "OKLO",
+    "SMR",
+    "NNE"
+   ],
+   "source": "research/round147_patient_level_wider_stop.py; research/round147_patient_level_wider_stop.json (Night Shift 2026-12-05)",
+   "answers_question": "Mistakes review fix: For Patient Level buys, set the stop at the larger of the support-based stop or 2.5% below entry (or 1.5x the stock's 5-day average daily range), and skip the trade if that pushes R:R below 2. Test: Replay all Patient Level fills 2016-2026 on official minute data with the current stop vs the wider stop in both eras (2016-20, 2021-26), after costs. It passes only if average R per trade is higher in both eras, with at least 100 trades and no worse max drawdown."
   }
  ],
  "format": "Each fact: topic, answer (full evidence), verdict (one line), status (live | practice | rejected | context | event | ops), tickers, roles, optional expires (YYYY-MM-DD). factbook.py sends each agent the full answer only for the few facts relevant to what it is looking at, one line for the rest, and the rejected ideas as a do-not-propose list."
