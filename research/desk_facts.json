@@ -3626,6 +3626,31 @@
     "UEC",
     "CCJ"
    ]
+  },
+  {
+   "topic": "DOWN calls made only because 'the basket is below its 10-day average' or 'the stock is below its 200-day average': do they beat a coin flip, and does a price break count as a catalyst? (Night Shift round 146, 2026-12-05)",
+   "answer": "Test: research/round146_state_only_down_calls.py (JSON next to it), official daily prices 2016-20 and 2021-26 (data through Dec 4 2026; nothing before 2016 has an official source). The 10 core names; the state is read at a close and the call is scored close to close 3, 5 and 10 sessions later, absolute and against the S&P fund; windows do not overlap, stocks are averaged per day first and t-stats are across days; a down call as a trade is short the stock against the S&P after 0.2% costs. 200-day averages are on adjusted prices. 42 variants (7 states x 3 horizons, core ten and the five newer names). BASELINE: a down call on any core name on any day is right 49.6% / 48.1% of the time over 3 sessions (2016-20 / 2021-26). STOCK BELOW ITS 200-DAY AVERAGE: right 48.8% / 49.5% (3 sessions), 47.3% / 46.3% (5), 47.1% / 49.0% (10); the stock then rose +0.6% / +0.4% in 3 sessions. BASKET BELOW ITS 10-DAY AVERAGE: right 48.7% / 47.0% (3), 49.6% / 46.5% (5); in 2021-26 the stocks then beat the S&P by +0.6% in 3 sessions (t 2.0), the opposite of the call. BOTH AT ONCE (the reason the agents gave): right 50.9% / 47.9% (3 sessions; 650 / 865 stock-windows on 162 / 187 days), 50.8% / 45.5% (5), 50.8% / 52.2% (10). Against the S&P: 52.8% / 49.0% (3). The stock's average move after 'both' was up, not down (+0.3% / +0.8% in 3 sessions; +0.1% / +1.2% in 5). No state reaches 53% right in both eras at any horizon, and shorting the stock against the S&P lost money after costs in 41 of the 42 core state cells (the one exception is +0.01%). PRICE BREAKS (the only kind of 'named catalyst' that has a dated history): a new 20-day closing low is a worse reason, not a better one: right 45.2% / 45.8% (3 sessions), 46.7% / 44.3% (5), 46.5% / 43.1% (10), and in 2021-26 the stock then BEAT the S&P by +0.6% (t 2.2), +1.25% (t 3.2) and +1.9% (t 2.9) over 3, 5 and 10 sessions; that is the dip bounce the sharp-drop rule already trades. The first close below the 200-day average: right 52.4% / 54.1% over 3 sessions (stock vs S&P -0.1% / -0.2%, t -0.1 / -0.5), gone by 5 sessions (51.2% / 49.0%); too small to call. INDEPENDENT CHECK, the five newer names (OKLO SMR NNE LTBR ASPI; 2016-20 is LTBR alone): down calls are right more often on ANY day (57.9% / 53.8% over 3 sessions) because most days these names fall and a few huge up days carry the average (mean +0.5% per 3 sessions in 2021-26, so a short still loses 0.6% after costs); being below the 200-day average or in a falling basket adds nothing to that (54.4% / 55.6% and 55.1% / 51.4%). 'Both' over 10 sessions was right 70% in 2021-26 (110 windows on 43 days, t -1.6) but 54.5% in 2016-20 with the stock up +1.2%: one era, not a rule. NOT TESTED: headlines and filings as catalysts (no dated history file to replay). The live news-call record is the only evidence there: 8 of 12 material calls right, +1.1% vs the S&P in the called direction after 3 sessions (state.json news_radar, Dec 4), too few to judge. Consistent with round 105 (facts 117-118): down calls after a drop are right 36-48% of the time, worst in a falling basket. Simulator not run (no rule to add). Trials: 42 variants in trials_inbox (family team_calls).",
+   "verdict": "Retire 'basket below its 10-day average / stock below its 200-day average' as a stand-alone reason for a down call: on 2016-2026 official prices it is right 45-52% of the time (no better than calling down on any day) and the stock's average move afterwards is up; a new 20-day low is no catalyst either (right 43-47%, then a bounce), so a down call needs a dated stock-specific reason.",
+   "status": "rejected",
+   "tickers": [
+    "CCJ",
+    "NXE",
+    "UEC",
+    "DNN",
+    "UUUU",
+    "LEU",
+    "BWXT",
+    "CEG",
+    "VST",
+    "TLN",
+    "OKLO",
+    "SMR",
+    "NNE",
+    "LTBR",
+    "ASPI"
+   ],
+   "source": "research/round146_state_only_down_calls.py; research/round146_state_only_down_calls.json (Night Shift 2026-12-05)",
+   "answers_question": "Instant review fix (wrong_calls): Test on history: require a down call to carry a named catalyst (dated headline, filing, or price break) and check whether down calls made only from 'basket below average / stock below 200-day' beat a coin flip over 2016-2026; if not, retire that as a stand-alone reason for down calls."
   }
  ],
  "format": "Each fact: topic, answer (full evidence), verdict (one line), status (live | practice | rejected | context | event | ops), tickers, roles, optional expires (YYYY-MM-DD). factbook.py sends each agent the full answer only for the few facts relevant to what it is looking at, one line for the rest, and the rejected ideas as a do-not-propose list."

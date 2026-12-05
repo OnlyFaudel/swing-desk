@@ -653,3 +653,31 @@ One entry per run: time, what was picked up (and from which log), what was found
   LEU Dec 7 investor day; Dec 9 FINRA short interest; Dec 10 ERCOT reports; round135 still waits for macro_release_dates.json
   from the VM (prices are linked, the dates file does not exist); year_end_wide decision before Dec 18 (Faudel / Engineer);
   Sprott daily NAV file; Peach Bottom 2 / Dresden 3 outage notices; Salem 1 vs ~Dec 22; DGS3MO missing.
+
+## 2026-12-05 ~06:05 UTC (run 1 of the night, down calls made from the tape's state alone)
+- price files: LINKED (`python3 datarepo.py link ../swing-desk-data` ok; data through Dec 4).
+- Owner questions: none open (research_queue: 31 items, all from the in-house team; 5 new on Dec 4). Radar: inbox empty, all 9
+  spots have a cause. New since my Dec 4 05:08 ET entry: Explorer runs 17-18 (rounds 144-145, both rejected, facts filed), Hunter
+  passes (offerings, December index results: none of our names), Creator and Decision-Makers quick checks (nothing new), no new
+  lab verdict or pattern-queue item.
+- Picked: the Dec 4 queue item "Instant review fix (wrong_calls): ... check whether down calls made only from 'basket below
+  average / stock below 200-day' beat a coin flip over 2016-2026; if not, retire that as a stand-alone reason". It is the one new
+  item that is testable tonight and changes what the agents do every day (round 105 covered basket trend, not the 200-day).
+- Found (research/round146_state_only_down_calls.py + .json, official prices 2016-26, 42 variants): no. Core ten, down call
+  right over 3 sessions (2016-20 / 2021-26): any day 49.6% / 48.1%; stock below its 200-day 48.8% / 49.5%; basket below its
+  10-day 48.7% / 47.0%; both 50.9% / 47.9% (5 sessions 50.8% / 45.5%), and the stock rose on average afterwards (+0.3% / +0.8%).
+  A new 20-day closing low is worse: right 45% / 46%, then the stock beat the S&P by +0.6% (t 2.2) in 3 sessions and +1.25%
+  (t 3.2) in 5 in 2021-26. First close below the 200-day: 52% / 54% at 3 sessions, t -0.1 / -0.5, gone by 5. Short vs the S&P
+  loses after costs in 41 of 42 core cells. Newer five names: down calls are right 54-58% on any day (skewed names) and the
+  state adds nothing; 'both' at 10 sessions was 70% right in 2021-26 only (43 days, t -1.6).
+- Verdict: desk fact 183, status rejected, answers_question set to the queue item ("retire it as a stand-alone reason; a down
+  call needs a dated stock-specific reason; a new low is not one"). Simulator not run (no rule). 42 variants to trials_inbox
+  (family team_calls).
+- Not tested: headlines and filings as catalysts have no dated history file; the news-call record (8 of 12) is too short.
+- Still open: the other new Dec 4 queue item worth a run, "Patient Level stop at the larger of the support stop or 2.5% /
+  1.5x the 5-day range, R:R at least 2" (needs a replay of Patient Level fills on minute data, both eras; next run should
+  check whether an existing level-replay script can take a stop rule before starting); index_change Hunter card (28 events,
+  last untested card); FERC on EL27-21 by Dec 8 (auction opens Dec 9); Texas PUC Dec 3 results for 59399 and Project 58000
+  (VM data request stands); LEU Dec 7 investor day; Dec 9 Fed and FINRA short interest; Dec 10 ERCOT reports; round135 waits
+  for macro_release_dates.json; year_end_wide decision before Dec 18 (Faudel / Engineer); Sprott daily NAV file; Dresden 3 /
+  Peach Bottom 2 / Salem 1 outage notices (queue, Dec 3-4); DGS3MO missing.
