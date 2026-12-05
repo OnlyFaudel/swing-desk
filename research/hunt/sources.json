@@ -826,5 +826,18 @@
   "plug_in": "On each PUCT meeting day and the two days after: GET the filings list for the control numbers on the agenda we track (59399, 58000), and report any item filed on or after the meeting date whose description contains Order, Memorandum or Notice of Approval, with its item number and filed time. Until an order appears, the outcome is 'not known', never a guess.",
   "status": "proposed",
   "found_at": "2026-12-03 19:13"
+ },
+ {
+  "for": "req-sim-official",
+  "need": "Treasury 3-month and 10-year yields (DGS3MO, DGS10) for 2016-01 to 2026-10 in data/daily. Only 2026-11-02 to 2026-12-03 is saved (22 rows each), so the simulator's T-bill rerun and any test that reads yields since 2016 gets an empty series for ten years.",
+  "source": "U.S. Treasury daily par yield curve, one CSV per year (the address officialdaily._macro_series already uses, officialdaily.py lines 193-205)",
+  "url": "see officialdaily.py line 198 (home.treasury.gov daily-treasury-rates.csv, type=daily_treasury_yield_curve); not re-typed here",
+  "cost": "free",
+  "how": "already coded: plain GET, columns '3 Mo' and '10 Yr'",
+  "terms_ok": true,
+  "terms_note": "U.S. government public data; the bot already reads it daily.",
+  "plug_in": "Not a new source, a one-time refill that never ran with the yields. data/daily/_progress.json has macro_v2 = 2026-12-01, so refill_macro() returns at once; the nightly top-up only rewrites the last two months, which is why the rows start 2026-11-02. A 2020-03 month file holds ^VIX and HENRYHUB rows but no DGS rows. Fix for the bot's team: have refill_macro() set its flag only when a 2016 month actually holds DGS rows (or bump the flag name to macro_v3) and run it once; then officialdaily.load(['DGS3MO'],'2016-01-01',...) should return about 2,700 rows. I can't tell from here why the Dec 1 pass wrote no yields (the Treasury fetch prints its error on the VM).",
+  "status": "proposed",
+  "found_at": "2026-12-04 19:19"
  }
 ]
