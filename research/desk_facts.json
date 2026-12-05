@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04",
+ "updated": "2026-12-05",
  "facts": [
   {
    "topic": "TLN officer selling Nov 11 - Dec 1 2026 (COO Brad Berryman's Nov 17 ~$19.8M planned sale, plus Casulli, Plagens, Lebsack, Wright)",
@@ -3607,6 +3607,25 @@
     "questioner"
    ],
    "expires": "2026-12-18"
+  },
+  {
+   "topic": "Fri Dec 4 2026 sell-off (OKLO -13%, NNE -14%, SMR -9%, LEU -8%, CEG -6%): what caused it, what retail forums said, and whether tech-led sell-off days like it are followed by a bounce or more selling (Explorer round 145, social_web beat)",
+   "answer": "WHAT HAPPENED (official closes): on Fri Dec 4 2026 our 15 core names fell 6.1% on average while the S&P fund fell 1.5% and the Nasdaq-100 fund 2.6%: NNE -14.0%, OKLO -13.0%, SMR -9.0%, LEU -8.2%, UUUU -7.4%, LTBR -6.6%, CEG -5.9%, UEC -5.6%, TLN -4.4%, VST -3.5%, CCJ -3.0%. It was the 47th worst day of 2,746 since 2016 for the basket against the S&P. CAUSE (press, same day): an AI-trade sell-off, not company news. 24/7 Wall St (Dec 4, 1:51 pm ET) cites broad selling in AI-linked trades (CNBC) after a Wall Street Journal report that OpenAI is behind its internal revenue targets; GuruFocus (Dec 4) has the tech fund XLK down nearly 4% and says sector sentiment, not company news, drove Nano Nuclear; Motley Fool (Dec 4, 2:24 pm ET) found no Nano news behind the drop (its Dec 1 fuel-test release and Dec 3 NRC audit meetings were positive). On top of that, analysts kept cutting Oklo: Bank of America halved its target $80 -> $40 on Dec 1 (Buy kept; first Aurora unit assumed 2029 instead of 2028; SMR target $12 -> $4, Neutral), and UBS cut $41 -> $26 on Dec 4 (Neutral; relayed by KoalaGains from MarketBeat, not checked at the source). Oklo closed near $19.76, down about 71% this year; NuScale about -74%. RETAIL FORUMS (Stocktwits' own article, Dec 1 11:47 pm ET, the only platform reading a search engine surfaced): OKLO sentiment 'bearish' with message volume +77% in a day; SMR flipped from 'bearish' to 'bullish' with volume +45%. No viral post, short report or politician post about our names turned up for Dec 1-4 in five searches. TEST (research/round145_ai_selloff_days.py, official daily prices 2016-26, 6 variants = 2 thresholds x 3 horizons; entry at the signal day's close, 0.2% cost, overlapping events dropped): days when the basket lost 3%+ (or 4%+) more than the S&P while the Nasdaq-100 fund fell 2%+. 21 such days, 20 of them since 2021 (only 2020-03-12 before), so the two-era bar cannot be met. Basket minus S&P afterwards, 3% threshold: next 5 sessions +0.1% (median -2.5%, 48% up, t 0.1); next 10 +2.1% (61% up, t 0.9; ordinary 10-session windows +0.8%); next 20 +1.7% mean but median -3.5% and 38% up (t 0.4; ordinary +1.7%). 4% threshold: 5 sessions -0.6%, 10 sessions +0.9%, 20 sessions +1.6% (median -3.5%), all |t| under 0.6. No bounce edge and no keep-falling edge. Simulator not run (no rule to test). WHAT IT MEANS FOR THE DESK: tag Dec 4 as 'AI-trade sell-off plus Oklo target cuts', not company news; no core name fell 15% over 5 sessions on it (NNE about -10%, OKLO about -5%), so the sharp-drop rule decides as usual if more selling follows, at base size for the speculative names (fact on speculative rebounds). Stocktwits sentiment has no free history we can test; a rule on it would need the bot to save the readings daily first.",
+   "verdict": "Dec 4 was an AI-trade sell-off (OpenAI revenue report) plus more Oklo target cuts, not company news, and days like it (21 since 2020) were followed by neither a reliable bounce nor more selling, so don't buy or cut because of the day itself; the existing sharp-drop rule decides.",
+   "status": "rejected",
+   "tickers": [
+    "OKLO",
+    "NNE",
+    "SMR",
+    "LEU",
+    "CEG",
+    "VST",
+    "TLN",
+    "UUUU",
+    "LTBR",
+    "UEC",
+    "CCJ"
+   ]
   }
  ],
  "format": "Each fact: topic, answer (full evidence), verdict (one line), status (live | practice | rejected | context | event | ops), tickers, roles, optional expires (YYYY-MM-DD). factbook.py sends each agent the full answer only for the few facts relevant to what it is looking at, one line for the rest, and the rejected ideas as a do-not-propose list."
