@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04",
+ "updated": "2026-12-05",
  "note": "Every rule variant ever backtested counts as a trial. Add to it whenever research tests something new.",
  "strategies": {
   "patient_levels": {
@@ -869,6 +869,11 @@
    "trials": 32,
    "verdict": "2026-12-04 16:25 explorer: round 144: 5 backdrop states from official fund prices (IEF, HYG-IEF, UUP, XLU-SPY 20-session moves, HYG vs its 200-day) x 2 sides x 2 outcomes (basket next 20 sessions vs SPY; 10-session rebound after a 15% 5-session drop) = 20, plus 20 Fed hike days x 3 groups x 4 windows = 12; official prices, month-clustered, eras 2016-20 / 2021-26 -> rejected: every backdrop cell flips or vanishes between eras (dollar-up +7.4% then -0.3%); sharp drops during credit stress rebound worse in both (-4.0% / -2.6%) but t -0.2 in 2021-26; hike days: +0.3% day 0, -0.4% next 5, +3.8% next 20 vs SPY (t 1.5, about the basket's normal); simulator not run",
    "source": "explorer credit_macro beat, run 1"
+  },
+  "econ_leadlag": {
+   "trials": 246,
+   "verdict": "246 lead-lag pairs re-run weekly; 1 count",
+   "source": "econ.py"
   }
  },
  "inbox_applied": [
