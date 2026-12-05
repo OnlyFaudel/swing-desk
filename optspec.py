@@ -34,7 +34,7 @@ def bs_put(S, K, T, iv, r=0.04):
 def history_moves(kind="offering_dilution"):
     """Next-5-day moves after past events of this kind in our stocks (one per stock per month)."""
     ev, seen, out = [], set(), []
-    for p in ("events.json", "history_events.json", "archive_events.json"):
+    for p in ("desk_events.json", "history_events.json", "archive_events.json"):  # desk_events: desk_memory.EV
         try:
             ev += json.load(open(os.path.join(ROOT, "memory", p)))
         except Exception:

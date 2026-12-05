@@ -1,6 +1,7 @@
 """Desk Memory: the team's long-term memory, kept in memory/*.json (separate from the day-to-day state).
 
-events.json  every material event (headline, SEC filing, price shock) with what happened after: 1, 5, 20 and 60 trading
+desk_events.json  (memory/events.json until Dec 4 2026; that name is the event calendar's now, see OLD below)
+             every material event (headline, SEC filing, price shock) with what happened after: 1, 5, 20 and 60 trading
              days later, for the stock and versus the 10-stock basket. Backfilled from SEC 8-K filings since 2019, so
              the desk starts with years of history, not zero.
 watch.json   dated reminders the team writes for the future ("NRC decision expected Feb 12", "Kazatomprom guidance in
@@ -13,7 +14,15 @@ import numpy as np, pandas as pd
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 DIR = os.path.join(ROOT, "memory")
-EV, WA = os.path.join(DIR, "events.json"), os.path.join(DIR, "watch.json")
+EV, WA = os.path.join(DIR, "desk_events.json"), os.path.join(DIR, "watch.json")
+# Dec 4 2026: this list lived in memory/events.json until the event calendar (events.py, Dec 2) began saving its own file
+# under that name. From the calendar's first run (Dec 2, 8:15 PM) the list was gone and events() handed every reader the
+# calendar instead: the evening memory job stopped at its first line (no outcomes, discovery or playbook cards on Dec 3-4)
+# and the Level Analyst's call crashed while its context was built, so every Patient Level setup was armed without it
+# ("rules (agents off)": 3 trades, 3 stops). The list has its own file now. The first read brings it back from the old
+# file if that still holds a list, else from the copy of the last list the bot saved (Dec 2, 8:06 PM; 2,170 events).
+OLD = os.path.join(DIR, "events.json")
+SEED = os.path.join(ROOT, "research", "improver", "desk_events_20261202.json")
 import contact
 UA = contact.ua()
 ITEMS = {"1.01": "contract_deal", "1.02": "contract_end", "2.01": "acquisition", "2.02": "earnings", "2.03": "new_debt",
@@ -33,8 +42,22 @@ def _save(p, obj):
     json.dump(obj, open(p, "w"), indent=0, default=str)
 
 
+def _is_events(ev):
+    return isinstance(ev, list) and all(isinstance(e, dict) and "ticker" in e and "date" in e for e in ev[:5] + ev[-5:])
+
+
 def events():
-    return _load(EV, [])
+    """Always a list of event records, whatever is on disk (a missing or foreign file reads as empty, never as a dict)."""
+    ev = _load(EV, None)
+    if _is_events(ev):
+        return ev
+    if ev is None and not os.path.exists(EV):  # first read after the move (see OLD above)
+        for p in (OLD, SEED):
+            ev = _load(p, None)
+            if ev and _is_events(ev):
+                _save(EV, ev)
+                return ev
+    return []
 
 
 def _words(s):
@@ -57,8 +80,8 @@ def add_event(ticker, title, etype, date=None, source="", materiality=None, dire
 def fill(closes, path=None):
     """closes: DataFrame of daily closes (columns = tickers + '_basket'). Fills every outcome that is now known.
     path: another event file (the news archive) instead of the main memory."""
+    ev, changed = (_load(path, []) if path else events()), False
     path = path or EV
-    ev, changed = _load(path, []), False
     bk = closes.get("_basket")
     for e in ev:
         if e.get("r60") is not None or e["ticker"] not in closes:
