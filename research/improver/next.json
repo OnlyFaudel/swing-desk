@@ -2,24 +2,14 @@
  "about": "The Improver's queue (research/improver/next.json). Items: id, what, why, source, status (open | testing | shipped | failed | benched), family, added, updated. The 3 most important open items come first: the bot's 8:45 PM 'Before the open' post shows them as what the team is improving next.",
  "items": [
   {
-   "id": "imp-20261202-4",
-   "what": "PM: stop turning 'don't buy' into 'down' calls (0 of 12 right, all 21 calls 'down')",
-   "why": "Faudel, Dec 2: 'If the 16% is real, find the pattern the agents keep getting wrong and have the Improver fix it, the PM first.' The grading is right (re-graded from daily prices: 116 of 121 match). The PM's calls restate inaction (gate closed, no order, 'nothing requires an exit', 'no edge') as 'down' forecasts, after drops, while the group rebounded +9%. Rewrite its call instructions and test on the bench: fewer calls, no gate-driven 'down' calls, its skip/hold decisions unchanged. Keep the rules as they are. | Dec 2 evening: rewrite pm-v2-calls is on the bench (research/hunt/agent_candidates.json): calls only, decisions unchanged. Watch: if it makes under 15 bets in 3 weeks (a stricter PM calls less), grade it on what it declined too.",
-   "source": "research/improver/calls_audit_2026-12-02.md",
-   "status": "testing",
-   "family": "agent_calls",
-   "added": "2026-12-02",
-   "updated": "2026-12-02"
-  },
-  {
-   "id": "imp-20261203-1",
-   "what": "CPI and PCE cards: check the nowcast reader against the live page, then build the surprise split",
-   "why": "Dec 3: the reader shipped from the page as read through the web reader (the cloud run can't download raw HTML). First: memory/events.json health 'Cleveland Fed inflation nowcast' after the 8:15 PM run; if it's down, fix the parser from what the VM saw. Then the split: the page shows only open months. Data request for the bot (needs a direct call from the VM): save the raw page to research/events/pages/ once, and find the official history behind the page's chart (nowcast per release since 2016) so past CPI and PCE days can be split by actual minus nowcast. Proves it: 20+ past releases per measure with a nowcast on file; test in family event_cards against the luck bar.",
-   "source": "Faudel Dec 2 (event cards) and tonight's run",
+   "id": "imp-20261204-0",
+   "what": "Check the desk memory came back on the VM and the Level Analyst is judging setups again",
+   "why": "Dec 4: the event calendar had been saving over the desk's event list since Dec 2 (fixed tonight, commits ae4c9ec and 00884c4). Not verified on the VM. Proves it: memory/desk_events.json with 2,170+ events; state 'discovery' run_at Dec 5 or later; playbook cards rebuilt; skip grades moving; Monday's setup_log lines carry the analyst's reasons, none say 'rules (agents off)'; the 5 resting rules-only setups (UUUU, VST, TLN, NXE, LEU) were re-judged. If the restore didn't run, read the bot's changelog for a rollback first.",
+   "source": "tonight's run (failure log, Dec 4 2:38 AM)",
    "status": "open",
-   "family": "event_cards",
-   "added": "2026-12-03",
-   "updated": "2026-12-03"
+   "family": null,
+   "added": "2026-12-04",
+   "updated": "2026-12-04"
   },
   {
    "id": "imp-20261202-1",
@@ -30,6 +20,56 @@
    "family": "agent_wakes",
    "added": "2026-12-02",
    "updated": "2026-12-03"
+  },
+  {
+   "id": "imp-20261202-4",
+   "what": "PM: stop turning 'don't buy' into 'down' calls (0 of 12 right, all 21 calls 'down')",
+   "why": "Faudel, Dec 2: 'If the 16% is real, find the pattern the agents keep getting wrong and have the Improver fix it, the PM first.' The grading is right (re-graded from daily prices: 116 of 121 match). The PM's calls restate inaction (gate closed, no order, 'nothing requires an exit', 'no edge') as 'down' forecasts, after drops, while the group rebounded +9%. Rewrite its call instructions and test on the bench: fewer calls, no gate-driven 'down' calls, its skip/hold decisions unchanged. Keep the rules as they are. | Dec 2 evening: rewrite pm-v2-calls is on the bench (research/hunt/agent_candidates.json): calls only, decisions unchanged. Watch: if it makes under 15 bets in 3 weeks (a stricter PM calls less), grade it on what it declined too.",
+   "source": "research/improver/calls_audit_2026-12-02.md",
+   "status": "testing",
+   "family": "agent_calls",
+   "added": "2026-12-02",
+   "updated": "2026-12-02"
+  },
+  {
+   "id": "imp-20261204-1",
+   "what": "Sweep: any other file that two modules save under one name, and any other fallback that trades when an agent's call fails",
+   "why": "Dec 4: events.py and desk_memory.py both saved memory/events.json for two days and only one printed line showed it; the Level Analyst's failed call armed setups on the rules alone. Search every module's save paths (memory/, research/, data/) for a name with two writers of different shapes, and every 'except' around an agent call for a default that buys, sells or sizes. Fix each with a test; add one test that lists every save path and fails on a second writer.",
+   "source": "tonight's run",
+   "status": "open",
+   "family": null,
+   "added": "2026-12-04",
+   "updated": "2026-12-04"
+  },
+  {
+   "id": "imp-20261204-2",
+   "what": "EIA's keyed check fails around 6:30 PM two evenings running: our pacing or EIA's evenings?",
+   "why": "Dec 3 6:26 PM and Dec 4 6:36 PM: connection to api.eia.gov failed (max retries), and EIA prices then read 'cooling'. EIA prices were fine at 5:26 PM Dec 3. Check ratekeeper's EIA pace against what the evening jobs ask at that hour, and keyed.py's retry; if it's EIA's side, move the check's hour. Proves it: a week of keyed_health with the hour of each failure.",
+   "source": "review: sources",
+   "status": "open",
+   "family": null,
+   "added": "2026-12-04",
+   "updated": "2026-12-04"
+  },
+  {
+   "id": "imp-20261204-3",
+   "what": "Event expectations: count graded days, not graded events, toward the 20 before the Brier test",
+   "why": "Dec 4: 4 graded expectations, all Dec 3, all graded on the same basket move (+0.11%): one day, not four bets (2 Treasury bill auctions, claims and gas storage). At this pace '20 graded' arrives in about a week with 5 days of evidence. Cluster the score by day in events.py's grading before the Brier test is run.",
+   "source": "review: event cards",
+   "status": "open",
+   "family": "event_cards",
+   "added": "2026-12-04",
+   "updated": "2026-12-04"
+  },
+  {
+   "id": "imp-20261203-1",
+   "what": "CPI and PCE cards: build the surprise split (nowcast history)",
+   "why": "Dec 4: the reader works on the live page (Dec 3 8:15 PM run saved the day's reading; the Dec 10 CPI card shows it as Expected). Left: the split. The page shows only open months. Data request for the bot (needs a direct call from the VM): save the raw page to research/events/pages/ once, and find the official history behind the page's chart (nowcast per release since 2016) so past CPI and PCE days can be split by actual minus nowcast. Proves it: 20+ past releases per measure with a nowcast on file; test in family event_cards against the luck bar.",
+   "source": "Faudel Dec 2 (event cards) and tonight's run",
+   "status": "open",
+   "family": "event_cards",
+   "added": "2026-12-03",
+   "updated": "2026-12-04"
   },
   {
    "id": "imp-20261202-6",
@@ -74,12 +114,12 @@
   {
    "id": "imp-20261202-2",
    "what": "Missed schedules: find and fix every agent or job that missed its run",
-   "why": "memory/improver_requests.json items 'agent missed its schedule' and 'missed job' (agentclock.py, watchdog.py); fix with a test or log why skipping was right | Dec 3: 3 items, all false alarms: Questioner (fixed Dec 2, t61), Misses Review (clock read the wrong key, fixed, t66), Plant report (deadline on the retry, now 9:45, t67).",
+   "why": "memory/improver_requests.json items 'agent missed its schedule' and 'missed job' (agentclock.py, watchdog.py); fix with a test or log why skipping was right | Dec 3: 3 items, all false alarms: Questioner (fixed Dec 2, t61), Misses Review (clock read the wrong key, fixed, t66), Plant report (deadline on the retry, now 9:45, t67). Dec 4: no missed-schedule alerts, but a silent one found from the failure log: the Level Analyst's call crashed for two sessions and the evening memory job died at its first line (a file mix-up with the event calendar; fixed, commits ae4c9ec and 00884c4). Neither showed as a missed schedule: the agent clock counted the analyst's wakes (9 and 6) though no call came back.",
    "source": "Faudel 2026-12-02",
    "status": "open",
    "family": null,
    "added": "2026-12-02",
-   "updated": "2026-12-03"
+   "updated": "2026-12-04"
   },
   {
    "id": "imp-20261202-3",
@@ -104,12 +144,12 @@
   {
    "id": "imp-20261201-2",
    "what": "Grade the Level Analyst's skips",
-   "why": "69 skips captured since Dec 1, graded 8 sessions later; if most were wrong, test loosening the skip rule | Dec 2: 77 captured (65 SKIP), 0 graded yet; the first are due this week. | Dec 3: 83 captured, still 0 graded; the Nov 20 ones were due today (8 sessions). If none are graded by Dec 4's review, find why in misses.py.",
+   "why": "69 skips captured since Dec 1, graded 8 sessions later; if most were wrong, test loosening the skip rule | Dec 2: 77 captured (65 SKIP), 0 graded yet; the first are due this week. | Dec 3: 83 captured, still 0 graded; the Nov 20 ones were due today (8 sessions). If none are graded by Dec 4's review, find why in misses.py. Dec 4: 65 skips, 0 graded; grading runs inside the evening memory job, which was dead Dec 3-4 (fixed). Check after Saturday's job; if still 0, look in misses.py.",
    "source": "memory/skip_grades.json",
    "status": "open",
    "family": "agent_skips",
    "added": "2026-12-01",
-   "updated": "2026-12-03"
+   "updated": "2026-12-04"
   },
   {
    "id": "imp-20261201-3",

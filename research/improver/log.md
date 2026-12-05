@@ -83,3 +83,62 @@ what's next.
   Weekend, with 4+ days.
 - Next: check the nowcast reader against tonight's run; the surprise split's history (data request for the bot);
   PM rewrite on the bench; wake test on the weekend.
+
+## 2026-12-04 19:08, Friday (weekday run)
+
+- Price files: linked. Suite: 53 of 53 (the cloud copy needed requirements.txt installed first).
+- Rollbacks: none since Dec 2. Open requests (memory/improver_requests.json): none, all 3 closed Dec 3.
+- Found and fixed tonight (two commits, both pushed about 7:20 PM, outside market hours, pushcheck Go):
+  1. **The event calendar had been saving over the desk's long-term memory since Dec 2** (commit ae4c9ec).
+     events.py (Dec 2) writes memory/events.json; desk_memory kept its list of past events in the same file. From the
+     calendar's first run (Dec 2, 8:15 PM) the 2,170-event list was gone and desk_memory.events() returned the calendar
+     (a dict) to every reader. Found from one line in the failure log (Dec 4 2:38 AM, "string indices must be integers",
+     desk_memory.py all_playbooks). What it broke, Dec 3 and Dec 4:
+     - the evening memory job stopped at its first line: no outcome fills, peer filings, price events, discovery run
+       (last run Dec 2 4:10 PM), playbook cards (built Dec 2 4:12 PM) or skip grading (65 skips, 0 graded);
+     - the Level Analyst's call crashed while its context was built, every time. The scan's fallback armed each setup as
+       "rules (agents off)": 63 arm decisions on 7 stocks in two sessions, 0 skips (Dec 1-2: 178 skips, 2 arms).
+       3 filled, 3 hit their stops: UEC -1.9%, LEU -2.2%, CCJ -1.6%, -$3.45 (-$3.75 with realistic costs);
+     - news reactions (the similar-past-events context), the 3:30 PM discovery-pattern check and the stock files read the
+       same list. My Dec 3 note "first day without a skip" was this, and I didn't look into it then.
+     Fix: the list lives in memory/desk_events.json, events() always returns a list, and the first read restores the last
+     list the bot saved (public commit 587bb8a, Dec 2 8:06 PM, raw prices taken out) from
+     research/improver/desk_events_20261202.json. The calendar keeps memory/events.json. Lost for good: events the desk
+     would have added Dec 2 8:15 PM to Dec 4 (the news archive has the headlines). tests/t71_desk_events_file.py:
+     14 checks, 8 fail without the fix.
+  2. **A failed Level Analyst call never arms a setup** (commit 00884c4). A call that raises now leaves the setup
+     unarmed, goes in the failure log (once per day and error kind) and on the stock's status line, and is asked again at
+     the next scan. A resting setup armed as "rules (agents off)" is put to the analyst as soon as it is available, and
+     its resting buy is canceled if the analyst skips it: 5 are resting now (UUUU, VST, TLN to Dec 9; NXE, LEU to
+     Dec 10). With the agents really off (no key, budget spent) the rules still arm, as before.
+     tests/t72_level_failsafe.py runs the real scan with the Dec 3-4 crash: 13 checks, 4 fail without the fix.
+  No trials: both restore rules in force, neither changes one. Not verified: the restore on the VM. First check next
+  run: memory/desk_events.json exists with 2,170+ events, state "discovery" run_at is Dec 5 or later (the Saturday
+  10 AM session runs the memory job), the Level Analyst's lines in setup_log carry its reasons again on Monday, and the
+  5 resting setups were judged.
+- Event cards: the nowcast reader worked against the live page (Dec 3, 8:15 PM: memory/cleveland_nowcast.json has the
+  day, November CPI -0.06% and core +0.21%, the numbers I read by hand), and the Dec 10 CPI card shows it as "Expected".
+  14 of 14 sources ok. Expectations: 4 graded, Brier 0.192 (under 20). All 4 are Dec 3 events graded on the same basket
+  move (+0.11%), so they are one day, not four bets: when the count reaches 20, count days (queue imp-20261204-3).
+  Claim checks: no memory/claim_checks.json yet.
+- Review:
+  - Trades: 3 closed since Dec 3, all Patient Level, all armed without the analyst, all stopped (above). 20 trades in
+    all. Account $1,049.98 vs peak $1,069.16 (-1.8%); today -$16.80, of which the 3 trades -$3.45 and the rest the
+    S&P parking position (S&P -1.5% on the day).
+  - Misses: ASPI +63.6% over 5 sessions, third miss in 4 weeks, with the Hunter. UUUU -7.4% today (2.6x usual), no
+    cause found yet (the Radar keeps looking). Nothing new to test.
+  - Skipped setups: 65 skips in memory/skip_grades.json, 0 graded. Grading runs inside the evening memory job, which
+    was dead Dec 3-4 (fix 1). If the Nov 20 skips are still ungraded after Saturday's job, the cause is in misses.py.
+  - Exits: nothing new (early Thanksgiving sales: still one day; benched until a second).
+  - Sizing: no tier change. Twin -1.83% vs our book -1.23% since Dec 1 (worst day -3.4% vs -1.6%); the twin closed
+    5 trades (2 of its own), no winner, -$19.55.
+  - Sources: EIA's keyed check failed again at 6:36 PM (api.eia.gov connection, second evening running, both about
+    6:30 PM; EIA prices then read "cooling"). Queue imp-20261204-2: find out whether it's our pacing or EIA's evenings.
+  - Agents: the Level Analyst judged 0 setups in two sessions (every call crashed, fixes 1 and 2), and the agent clock
+    still counted its wakes (9 and 6), so nothing alerted. AI spend $3.92 of $25 this month.
+  - Playbook: cards not rebuilt since Dec 2 (fix 1). Nothing to re-test until they are.
+- Tried against the luck bar: nothing tonight. The run went to the two fixes. No new trials.
+- Wake test: 3 days of counts (Postmortem woke 3 times Dec 4 on the 3 closed trades; Radar Scout 0 wakes in 339
+  checks). Weekend run.
+- Next: check the restore and the analyst's return (above); a sweep for other files two modules save under one name
+  (queue imp-20261204-1); the wake test; the EIA evening failures.
