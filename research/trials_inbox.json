@@ -470,6 +470,16 @@
    "what": "round 147: Patient Level stop rules on hourly bars from official 15-minute candles 2016-26 (today's 1.2% below the level; 2.5% below entry; 1.5x the 5-day daily range; the widest of the three) x minimum reward:risk 1.5 / 2.0, plus two exit-only versions (today's entry test, wider exit stop); core ten and three newer names, 0.1% costs, per-day clustering, best stock left out",
    "verdict": "rejected: the queued fix (wider stop, reward:risk 2) gives 0.18R vs 0.30R per trade in 2021-26, a deeper worst run and about half the trades; the range stop is worse; a 2.5% exit-only stop earns more per trade (+0.77% / +0.60% vs +0.55% / +0.47%) with a proportionally bigger drawdown; simulator not run",
    "for": "research_queue 2026-12-04 Mistakes review fix: Patient Level stop at the larger of the support stop or 2.5% / 1.5x the 5-day range, R:R at least 2"
+  },
+  {
+   "id": "nightshift-2026-12-05-round148",
+   "at": "2026-12-05 05:15",
+   "by": "night_shift",
+   "family": "pjm_auction",
+   "n": 18,
+   "what": "round 148: PJM auction results days 2016-26, CEG / VST / TLN each vs SPY, day 0 / next 5 / next 20 sessions, split by cleared-at-the-cap and by price up vs the prior auction (10 auctions; CEG 6, VST 9, TLN 4)",
+   "verdict": "rejected as a sizing rule: at the cap (n 3) day 0 +2.1% to +4.2%, next 20 -3.4% to -7.0% (7 of 9 stock-cases down); 2016-20 has only VST and 2 auctions, so the both-halves test cannot be met",
+   "for": "research_queue 2026-12-02 Questioner: event study on PJM capacity auction results days, split by cleared at the cap"
   }
  ]
 }

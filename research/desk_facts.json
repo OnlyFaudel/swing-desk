@@ -3694,6 +3694,19 @@
    ],
    "expires": "2027-12-03",
    "source": "https://www.whitehouse.gov/fact-sheets/2026/12/fact-sheet-president-trump-signs-bipartisan-american-affordability-and-jobs-act-into-law/"
+  },
+  {
+   "topic": "PJM capacity-auction results days, stock by stock (CEG, VST, TLN) vs the S&P, split by whether the auction cleared at the cap (Night Shift round 148, 2026-12-05)",
+   "answer": "Test: research/round148_pjm_auction_by_stock.py (JSON next to it), official daily prices, the 10 auction results since 2016 (dates from research/hunt/calendar.json; results are posted after the close, so day 0 is the next session). CEG trades from Feb 2022 (6 auctions), VST from May 2017 (9), TLN from Jul 2024 (4). 18 cells looked at (3 stocks x 3 windows x 2 splits), no costs (an event read, not a trade). AT THE CAP (3 auctions: Jul 22 2025, Dec 17 2025, Jul 14 2026), stock minus S&P: day 0 up in all 9 stock-cases, average CEG +2.1%, VST +3.0%, TLN +4.2% (the Jul 2026 one, when the cap itself was 2.5% lower, only +0.3% to +0.7%); next 5 sessions CEG +3.9%, VST +1.2%, TLN +2.1% (6 of 9 up); next 20 sessions CEG -5.5%, VST -7.0%, TLN -3.4% (7 of 9 down; VST down all three times: -4.2%, -6.0%, -10.8%). NOT AT THE CAP: CEG (3) day 0 +1.7%, next 20 -4.5%; VST (6) day 0 +3.3% (3 of 6 down), next 20 +3.3%; TLN (1, Jul 2024, the price jump to $270) +10.8% then +17.5%. PRICE UP vs the prior auction (2018, 2024, Jul 2025, Dec 2025) is the cleaner day-0 split: CEG +5.7%, VST +6.3%, TLN +7.7%, none of 10 stock-cases down; next 20: CEG -7.1%, VST -2.5%, TLN +6.2%. Price down (5): day 0 CEG -1.9%, VST +0.7%; nothing after. BOTH HALVES: cannot be met. 2016-20 holds only VST and only 2 auctions (day 0 +1.8%, next 20 +3.6%); CEG and TLN did not trade and every at-the-cap auction is 2025-26. One more caution: on Dec 17 2025 the three stocks fell 5.5-6.7% vs the S&P during the posting day itself (a market-wide AI sell-off day, before the results), so that auction's +3% to +5% day 0 is partly a rebound. Agrees with the basket facts (rounds 21 and 102, vs the utilities fund): a day-0 pop, then a fade in most cases, on 3-4 events. For the 2029/30 auction (window Dec 9-15, results expected about Dec 22 after the close, reaction day about Dec 23; date from ESAI, not yet confirmed by PJM): another clear at the cap is the expected outcome, so a pop is likely small unless the price surprises.",
+   "verdict": "No sizing rule for PJM auction results: at-the-cap auctions (3, all 2025-26) gave CEG/VST/TLN +2% to +4% vs the S&P on day 0 and then -3% to -7% over 20 sessions in 7 of 9 stock-cases, but it cannot hold in both halves (CEG and TLN have no 2016-20 history), so keep it as judgment: don't buy the results-day pop.",
+   "status": "rejected",
+   "tickers": [
+    "CEG",
+    "VST",
+    "TLN"
+   ],
+   "source": "research/round148_pjm_auction_by_stock.py; research/round148_pjm_auction_by_stock.json (Night Shift 2026-12-05); earlier basket tests: rounds 21 and 102",
+   "answers_question": "Questioner: Event study on the PJM capacity auction results days (2016-2026): for CEG, VST and TLN, measure the day-0 move and the 5- and 20-session returns vs the S&P, split by whether the auction cleared at the cap. Count every auction and every variant tried, and require the result to hold in both halves before any sizing rule is written."
   }
  ],
  "format": "Each fact: topic, answer (full evidence), verdict (one line), status (live | practice | rejected | context | event | ops), tickers, roles, optional expires (YYYY-MM-DD). factbook.py sends each agent the full answer only for the few facts relevant to what it is looking at, one line for the rest, and the rejected ideas as a do-not-propose list."

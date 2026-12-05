@@ -710,3 +710,27 @@ One entry per run: time, what was picked up (and from which log), what was found
   Texas PUC Dec 3 results for 59399 and Project 58000 (VM data request stands); LEU Dec 7 investor day; Dec 9 Fed and FINRA
   short interest; Dec 10 ERCOT reports; round135 waits for macro_release_dates.json; year_end_wide decision before Dec 18
   (Faudel / Engineer); Sprott daily NAV file; Dresden 3 / Peach Bottom 2 / Salem 1 outage notices; DGS3MO missing.
+
+## 2026-12-05 ~10:15 UTC (run 3 of the night, PJM auction results by stock, at the cap vs not)
+- price files: LINKED (`python3 datarepo.py link ../swing-desk-data` ok; data through Dec 4).
+- Owner questions: none open (research_queue: 29 items, none from the owner). Radar: inbox empty, all spots have a cause. New
+  since my 03:10 ET entry: Creator quick check (nothing new) and Decision-Makers thread 3 (BAAJA signed Dec 3, fact filed). Its
+  note "did not find out why Dec 4 fell" is already answered by the Explorer's round 145 fact (AI-trade sell-off after the
+  OpenAI revenue report plus Oklo target cuts; rejected as a signal), so nothing to do there.
+- Picked: the Dec 2 queue item "Event study on the PJM capacity auction results days (2016-2026): for CEG, VST and TLN ...
+  split by whether the auction cleared at the cap". The window opens Wed Dec 9 and results are due about Dec 22; rounds 21 and
+  102 only had the basket vs the utilities fund.
+- Found (research/round148_pjm_auction_by_stock.py + .json, official daily prices, 10 auctions, 18 cells, no web):
+  at the cap (Jul 2025, Dec 2025, Jul 2026), stock minus S&P: day 0 CEG +2.1%, VST +3.0%, TLN +4.2% (9 of 9 up; Jul 2026 only
+  +0.3% to +0.7%); next 20 sessions CEG -5.5%, VST -7.0%, TLN -3.4% (7 of 9 down). Not at the cap: mixed (VST day 0 +3.3%
+  with 3 of 6 down, next 20 +3.3%). Price up vs the prior auction is the cleaner day-0 split (+5.7% / +6.3% / +7.7%, 0 of 10
+  down). 2016-20 holds only VST and 2 auctions, so the both-halves test cannot be met.
+- Verdict: desk fact 185, status rejected (no sizing rule; judgment stays "don't buy the results-day pop"), answers_question
+  set to the queue item. Simulator not run (no rule). 18 variants to trials_inbox (family pjm_auction).
+- Limits: n 3 at the cap; Dec 17 2025 was a market-wide sell-off on the posting day, so its day-0 gain is partly a rebound;
+  results day (Dec 22) is still from ESAI only, not PJM.
+- Still open: FERC on EL27-21 by Tue Dec 8 (auction opens Dec 9); whether OKLO/SMR/NNE should get a wider Patient Level pad
+  (round 147 lead); index_change Hunter card (28 events); Texas PUC Dec 3 results for 59399 and Project 58000 (VM data request
+  stands); LEU Dec 7 investor day; Dec 9 Fed and FINRA short interest; Dec 10 ERCOT reports; round135 waits for
+  macro_release_dates.json; year_end_wide decision before Dec 18 (Faudel / Engineer); Sprott daily NAV file; Dresden 3 /
+  Peach Bottom 2 / Salem 1 outage notices; DGS3MO missing.
