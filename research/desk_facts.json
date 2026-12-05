@@ -3800,6 +3800,22 @@
    "status": "ops",
    "tickers": [],
    "expires": "2026-12-13"
+  },
+  {
+   "topic": "Leveraged single-stock funds on our names (2x Oklo, NuScale, Constellation...): do they push the stock into the close on big days, and should sharp-drop buys wait for the close? (Explorer round 151, leveraged_products beat, 2026-12-05)",
+   "answer": "THE IDEA. A 2x daily fund must trade 2 times its assets times the stock's move, in the direction of the move, near the close, every day. If the funds were big, a stock down 10% at 3:30 PM would be pushed lower into the close and part of that would come back overnight; the desk buys sharp drops at about 3:30-3:40 PM, so the close would be the cheaper fill. THE FUNDS (search-engine sources, incomplete list): Defiance 2x Long OKLO (OKLL, since Jun 2025, about $30M of assets in December 2026 per Snowball Analytics), Corgi OKLO 2x (OKLC, Jul 2026, $0.1M), Tradr 2x Long CEG (CEGX) and 2x Long SMR (SMU), both launched Jul 2025 (etf.com, Jul 11 2025; assets not shown). Search titles also show a Tradr 2x Nano Nuclear fund and a 2x Centrus fund (LEUX); their pages could not be read. No inverse or 3x fund on our names surfaced. SIZE. On OKLO's 38 days since July 2026 with a 5%+ move by 3:30 PM (median move 7.0%), the last 30 minutes traded a median $49M; a $30M 2x fund has to trade about $4.2M on such a day, about 9% of that half hour. TEST (research/round151_leveraged_etf_close.py, 13 variants, official 15-minute candles 2016-2026, days averaged before the t-stat, no look-ahead). Names with 2x funds (OKLO, SMR, NNE, CEG, VST, CCJ, LEU) against names without (BWXT, DNN, UEC, NXE, UUUU, TLN). Stock down 5%+ at 3:30 PM, 3:30 to the close minus the S&P: with funds +0.30% in 2016-20 (t 1.2, 87 days), +0.03% in 2021-24 (t 0.4, 250 days), +0.07% in 2025-26 when the funds existed (t 1.0, 171 days); without funds +0.14% / +0.15% / +0.14% (t 1.4 / 2.4 / 2.0). So the last half hour bounces a little after a drop, it does not extend it, and the fund names look no different from the others or from the years before the funds. Down 8%+: +0.17% in 2025-26 (t 1.4, 85 days). OKLO alone, the name with the largest known fund: +0.14% (t 1.3, 104 days). Up 5%+ at 3:30: the last half hour was -0.02% in 2025-26 (t -0.3, 176 days), again no push. Across all days the slope of the last half hour on the day's move is -0.010 in 2025-26 for both groups (a mild fade, not a chase). SIDE READING. The overnight give-back after a 5%+ day shrank: after a 5%+ drop the fund names gained 0.75% overnight vs the S&P in 2021-24 (t 5.2) and 0.25% in 2025-26 (t 1.3); after a 5%+ rise they lost 1.28% overnight in 2021-24 (t -6.3) and 0.28% in 2025-26 (t -1.2). That is the opposite of what bigger leveraged-fund flows would produce. LIMITS. Fund assets come from one aggregator and the list is incomplete; no daily assets history, so the test compares eras and groups instead of scaling by fund size. Two-era house bar does not apply to an effect that could only exist since 2025; nothing was found in the fund era anyway. Simulator not run (no rule). 13 variants logged in research/trials_inbox.json (family leveraged_etf_flows).",
+   "verdict": "Don't move sharp-drop buys from 3:30 PM to the close, and don't propose a 'leveraged-fund closing push' rule: the 2x funds on our names are small (about $30M on Oklo) and on 5%+ days the last half hour drifts slightly against the day's move, the same with or without funds and the same as before they existed.",
+   "status": "rejected",
+   "tickers": [
+    "OKLO",
+    "SMR",
+    "NNE",
+    "CEG",
+    "VST",
+    "CCJ",
+    "LEU"
+   ],
+   "source": "https://snowball-analytics.com/tools/single-stock-etfs/oklo"
   }
  ],
  "format": "Each fact: topic, answer (full evidence), verdict (one line), status (live | practice | rejected | context | event | ops), tickers, roles, optional expires (YYYY-MM-DD). factbook.py sends each agent the full answer only for the few facts relevant to what it is looking at, one line for the rest, and the rejected ideas as a do-not-propose list."

@@ -105,6 +105,15 @@
    "proposed": "2026-12-04 (Explorer run 15)",
    "last_run": "2026-12-04",
    "note": "Run 1 (Dec 4): proposed and quick-checked; two searches found nothing dated after the policy facts already filed (Proclamation 11001 of Jan 14 2026 = negotiate, no tariff; Russian volumes still flowing under waivers per July-August press). Not useful. Next: needs the numbers, which only a direct API call gives (data request logged: Census monthly imports HS 2844 by country, 2016 on); with that file, test whether months when Russian enriched-uranium imports fall are followed by LEU/CCJ strength (2016-20 vs 2021-26), and file the current mix as a context fact."
+  },
+  "leveraged_products": {
+   "status": "trial",
+   "runs": 1,
+   "useful": 0,
+   "focus": "leveraged and inverse single-stock funds and option-income funds built on our names (2x OKLO, SMR, CEG, NNE, LEU and any new ones): launches, closures, assets and the end-of-day trading they are forced to do, plus reverse splits and closures that mark washed-out retail positioning. Sources: issuer pages and prospectuses (Defiance, Tradr, Direxion, GraniteShares...), SEC EDGAR 485 filings, exchange listing notices, ETF press",
+   "proposed": "2026-12-05 (Explorer run 20)",
+   "last_run": "2026-12-05",
+   "note": "Run 1 (Dec 5): proposed and worked. Funds found: OKLL (Defiance 2x OKLO, Jun 2025, ~$30M), OKLC ($0.1M), Tradr CEGX and SMU (Jul 2025, assets not shown); NNE and LEU 2x funds seen in search titles only. Tested the closing push on official 15-minute candles (round151_leveraged_etf_close.py, 13 variants): on 5%+ days the last half hour drifts slightly against the day's move, same with or without funds and same as before 2025 (rejected fact: keep sharp-drop buys at 3:30 PM). Not useful. Next: needs a daily assets/shares-outstanding history for the funds (data request logged) to scale the test by fund size; otherwise only a new launch (inverse or 3x fund, or a fund that reaches $200M+) or a closure is worth a run; runs 2-4 decide retirement."
   }
  }
 }
