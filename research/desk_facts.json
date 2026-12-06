@@ -3871,6 +3871,36 @@
     "URG"
    ],
    "source": "research/round156_index_change_events.py"
+  },
+  {
+   "topic": "Using a playbook card's 5-day median (per stock, vs the group) as a call on which way the next example goes",
+   "answer": "Hunter, Dec 5 2026 (research/hunt_card_broke.py, the bot's graded events since 2016 for the 10 core names, checked against official daily prices). For each card and stock, the median of EARLIER examples only (5 or more, each already finished) against the next example's 5-session move minus the 10-name basket; events on the same day averaged first. All medians: right side 49.8% in 2016-20 (315 examples, 244 days, t -0.07) and 50.6% in 2021-26 (3,087 examples, 1,070 days, t +0.49); gain in the card's direction -0.04 and +0.00 points. Medians of 1+ point: 54.5% and 52.3% (t +1.13, +1.47); gain +0.46 and +0.01 points. Medians of 2+ points: 56.0% and 53.4% (t +1.12, +1.61); gain +1.12 points (t +1.68) and +0.03 (t +0.11). Before costs. Nothing reaches t 2 in either half; the bar for the event_cards family is about 3.1. Limits: only 315 examples before 2021 (the event files are thin there); the cards mix headlines about other companies with the stock's own (a keyword check finds the company named in 42% of graded card-events), and this test did not separate them by source. The clean, dated rows the Hunter adds (announcement days from filings) are too few yet to test on their own.",
+   "verdict": "Don't read a card's 5-day median as a direction call and don't propose a rule on it: out of sample it is right 50% of the time (6 readings, none clears t 2 in either half). The card is history to compare today with, as its own note says.",
+   "status": "rejected",
+   "tickers": [],
+   "roles": [
+    "scout",
+    "researcher",
+    "strategist",
+    "pm",
+    "questioner"
+   ],
+   "source": "research/hunt_card_broke.py; trials: 6 in event_cards (3 median sizes x 2 measures)"
+  },
+  {
+   "topic": "What a 'card broke' line in the failure log means (and the 95 logged for Nov 8-27)",
+   "answer": "Hunter, Dec 5 2026. 'Broke' = the 5-day move had the other sign than the card's median and was 3+ points away. The medians are small (under 1 point for about half of graded card-events) and our stocks move 3+ points against the group in half of all 5-session windows, so the rule says 'broke' on 34% of ALL trading days since 2016, news or not, and on 29% of real events (4,449 graded). The 95 lines for Nov 8-27 were the sector's swing (93 of 95 pointed the way the basket went; official prices); under the Dec 5 rule (move vs the group) the last 28 days hold 57 breaks of 260 graded (22%), fewer than an ordinary month. The 95 lines are 60 stock-days and 25 stock-weeks: one move is logged once per card and headline. 71 of the 95 old lines are not breaks under the new rule but stay in the log until Dec 25.",
+   "verdict": "A 'card broke' count near one in three is normal and says nothing about the card; the Nov 8-27 lines were the group's swing. Don't treat them as evidence against a card.",
+   "status": "ops",
+   "tickers": [],
+   "roles": [
+    "postmortem",
+    "researcher",
+    "strategist",
+    "pm"
+   ],
+   "expires": "2026-12-26",
+   "source": "research/hunt_card_broke.py; research/hunt/log.md, 2026-12-05 23:14 ET entry"
   }
  ],
  "format": "Each fact: topic, answer (full evidence), verdict (one line), status (live | practice | rejected | context | event | ops), tickers, roles, optional expires (YYYY-MM-DD). factbook.py sends each agent the full answer only for the few facts relevant to what it is looking at, one line for the rest, and the rejected ideas as a do-not-propose list."

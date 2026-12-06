@@ -2123,3 +2123,49 @@ One entry per run, newest at the bottom: time, item id and kind, what was found 
   2. data_gap-8c2480f24c and data_gap-87f050bbe1 (both VST, priority 3).
   3. Unchanged: Russell Dec 4 lists (one look Dec 7 or later); req-sim-official's rerun once DGS3MO has 2016 rows; about Dec 10 FERC's notice, PJM's results day, UEC's results; Dec 14 PUCT, req-x-retest, conferences; Dec 19-23 claims.
 - **Sources:** data/shadow/trades.jsonl, memory/failures.json, data/daily (official), failures.py, shadow.py, patient.py, hunt.py (read only), research/desk_facts.json (Nov 25 practice notes), research/trial_ledger.json (level_fill_context, patient_levels_lineup, shadow_patterns)
+
+## 2026-12-05 23:14 ET: failure_pattern-4426e101d5 (failure_pattern, priority 5): "37 failures in 4 weeks: card_broke|rising/panicky". FINISHED (no card broke: the Improver's Dec 5 fix confirmed on official prices; new: the grading rule calls "broke" on one day in three with or without news, and a card's 5-day median does not call direction)
+
+- **price files:** linked (`datarepo.py link` OK, all 9 folders). Read: official daily returns for the 10 core names, 2016-Dec 4 2026.
+- **Why this one:** the only priority-5 item still open (every priority-5 request is finished in this log); left by the 15:13 and 19:17 runs.
+- **What had already happened:** the Improver's weekend run (commit 18b0a5d, 19:28 tonight, after the VM queued this item at 11:22) changed playbook.check to grade a card on the stock's move against the group. Its reason: 93 of the 95 "card broke" lines for Nov 8-27 pointed the way the whole group went. The queue item stayed open because hunt.close_done only reads the Hunter's result files. I checked the claim independently and looked at what the fix leaves.
+- **Finding 1: the Improver's cause holds (official prices).** 93 of the 95 lines moved the way the 10-name basket moved over the same 5 sessions (two weeks down, then the Nov 25-27 rebound). Average miss: 9.9 points raw, 3.3 with the basket taken out (the Improver had 3.6 from the bot's own numbers). Under the new rule 71 of the 95 are no longer breaks; 24 still are.
+- **Finding 2: "rising/panicky" is the calendar, not a cause.** The tag is the event day's: the 37 lines are events of Nov 20-23 and Nov 26 (VIX 28-36); 28 more sit under "rising/nervous" (Nov 18, 24, 25, 27) and 30 have no reading at all (Nov 8-19: the conditions record only starts about Nov 18). Same breaks, three labels: the days just before and into the rebound, as the 15:13 entry guessed.
+- **Finding 3: one move is counted several times.** 95 lines = 60 stock-days = 25 stock-weeks = 18 event days. One stock's 5-day move gets a line per card and per headline (40 stock-days once, 12 twice, 8 three to five times): CCJ's +3.5% on Nov 26-27 is four lines (restarts, share offerings, laws and elections, supply cuts).
+- **Finding 4 (new): the rule says "broke" on one day in three, news or not.** "Broke" = other sign than the card's median and 3+ points from it. The medians are tiny: under 1 point for 60% of graded card-events (raw) and 51% (vs the group). A core stock moves 3+ points against the group in 50% of all 5-session windows since 2016 (57% raw). So:
+
+  | | old rule (raw move) | new rule (vs the group) |
+  |---|---|---|
+  | every trading day since 2016, same card-stock pairs, no news needed | 34.2% | 34.4% |
+  | real events since 2016 (4,449 graded card-events) | 33.6% | 29.3% |
+  | events of the last 28 days (260 graded) | 107 (41%) | 57 (22%), 39 stock-days |
+
+  The events' rate sits a little under the any-day rate (-4.4 points, t -4.66 on day averages) only because each median is fitted to those same events; that is not skill (Finding 5). By year the new rule runs 23-32% (2026: 27.8%). So the last four weeks held fewer breaks than an ordinary month once the group's swing is out, and about a third of all graded events will always "break": a count like 95 is what the log produces in any busy month.
+- **Finding 5 (new, tested, rejected): a card's 5-day median does not call the next example's direction.** Median of earlier examples only (5 or more, each finished before the new one), move vs the group, same-day events averaged:
+
+  | medians used | 2016-20 | 2021-26 |
+  |---|---|---|
+  | all | right side 49.8% (315 examples, t -0.07); gain -0.04 points | 50.6% (3,087, t +0.49); +0.00 |
+  | 1+ point | 54.5% (171, t +1.13); +0.46 (t +0.87) | 52.3% (1,636, t +1.47); +0.01 (t +0.03) |
+  | 2+ points | 56.0% (92, t +1.12); +1.12 (t +1.68) | 53.4% (783, t +1.61); +0.03 (t +0.11) |
+
+  Before costs. Nothing reaches t 2 in either half. So a "break" is not a failed forecast: the 5-day median was never one. The cards stay useful as history to compare today with (their own note says "history, not a rule").
+- **Side finding: the cards hold many headlines about other companies.** In the last 28 days 217 headlines were graded; 94 (43%) name the stock's own company (keyword check on company, ticker and main asset: rough, it misses headlines that name neither). Examples on the wrong desk: "Niger: WFP approves $772.66 million plan for 2027-2031" on UEC's geopolitics card; "ERCOT approves CEO Pablo Vegas' contract" on VST's reactor approvals card; "Standard Uranium Closes Final Tranche of LIFE Offering", "Stallion Uranium Announces Private Placement" and "Canadian Uranium Corp. Announces $3,000,000 Flow-Through Private Placement" on CCJ's and NXE's share offerings cards; "Russia attacked the Zaporizhzhia RMA with an FPV drone" on CEG's geopolitics card. Over the whole record the company is named in 42% of graded card-events (share offerings 35%, earnings 44%, restarts 58%, insider cards 98-100%). Break rates are the same either way (29.6% not named, 29.0% named), so this is not the cause of the cluster; it is why "median of 174" overstates what a card knows, and why the dated announcement-day rows this job adds matter.
+- **Check of the bot's numbers:** its 5-day moves agree with the ones computed here from official prices on 3,075 stock-days (raw: correlation 0.999; vs the group: 0.995, gap over 3 points in 0.4%; none in the last 28 days). The last 28 days regraded on the official numbers: the same 57 of 260.
+- **For the VM (fix proposals; nothing changed by me, nothing here changes trading):**
+  1. One-time clean of memory/failures.json: 71 of the 95 card_broke lines do not break under the new rule. They stay "recent" until Dec 6-25 and failures.log dedupes by key, so the same cluster comes back to this queue on Dec 12 and 19 unless they are regraded or dropped.
+  2. playbook.check: one line per stock and week (the cards are already built one row per stock-week), not one per card and headline.
+  3. Grade a card only where it says something: e.g. 20+ vs-the-group examples and a median of 2+ points. A card whose median is under a point has no side to break. Better: keep a running count per card of right-side calls on new examples (median of earlier examples only) and flag a card when that count says its edge is gone. Today that count is 50% for the cards as a whole.
+  4. failures.weekly: send a card_broke cluster only when the four-week break rate is above the any-day rate (about one in three) by t 2 on day averages; drop a conditions cluster that only names the weeks the failures fell in (as proposed for wrong_call at 15:13).
+  5. Single-company cards (share offerings, earnings, CEO changes, acquisitions, contracts): take only events whose headline names the company or that come from its own filings.
+  6. hunt.close_done still closes a failure_pattern item only through a result file (third time today); closed with a sources.json entry that says it is not an outside source.
+- **Verdict:** fix proposal. No pattern queued (the one idea in it, trading a card's median direction, fails out of sample) and no outside data is missing.
+- **Confidence:** high on the counts (computed this run; script saved). Limits: the test in Finding 5 uses today's event files, which are thin before 2021 (315 examples) and mix other companies' headlines in; it does not test the first-day reaction, 20-day moves or single cards on their own, and the clean announcement-day rows are too few yet to test separately. No pre-2016 half (no official prices). Not checked: whether the VM's failures.json has changed since this clone's copy (pushed 22:13).
+- **Luck check:** 6 readings (3 median sizes x 2 measures), family event_cards (117 in the ledger, plus tonight's inbox entries: bar about 3.1). None passed. Appended to research/trials_inbox.json. Findings 1-4 count events and days; they test no rule.
+- **Approvals:** none asked. No web searches or pages this run.
+- **No plan watch this run** (the 19:09 run did it); siblings copied from the last heartbeat. The Improver, still running at that plan watch, left its run line at 19:33 ("done").
+- **Files:** research/hunt/sources.json (+1), research/desk_facts.json (+2: one rejected, one ops expiring Dec 26), research/trials_inbox.json (+1), research/hunt_card_broke.py (new), heartbeat.json, this log.
+- **Still open:**
+  1. data_gap-8c2480f24c and data_gap-87f050bbe1 (both VST, priority 3): the Vistra press release on the AWS and Meta deals, and the downgrade-or-deal question. Next run.
+  2. Unchanged: Russell Dec 4 lists (one look Dec 7 or later); req-sim-official's rerun once DGS3MO has 2016 rows; about Dec 10 FERC's notice, PJM's results day, UEC's results; Dec 14 PUCT, req-x-retest, conferences; Dec 19-23 claims.
+- **Sources:** memory/failures.json, memory/playbook_cards.json, the bot's event files (discovery._events), data/daily (official), playbook.py, failures.py, hunt.py, tests/t77_card_vs_group.py, research/improver/log.md, research/changelog_inbox.json (read only), research/trial_ledger.json (event_cards)
