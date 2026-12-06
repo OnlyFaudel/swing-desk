@@ -961,5 +961,22 @@
   "confidence": "high that Dec 4 was a group move and that there was no downgrade (computed and read this run); medium on the analyst's name for the Dec 3 note; low to medium on the Dec 3 lag being the target cut (timing only, one case)",
   "status": "proposed",
   "found_at": "2026-12-06 03:15"
+ },
+ {
+  "for": "thin_card-f648a97056",
+  "need": "Every 5% stake filing (Schedule 13D and 13G, with amendments) on the ten core U.S.-listed names since 2016, each with the minute EDGAR made it public. The stake_disclosed card is thin for nine of ten core names because it is built from news titles and the Hunter's search finds; the bot has no direct read of these filings.",
+  "source": "SEC EDGAR submissions API (per-company filing history), the same file history.py, insiders.py and mechanics.py already read",
+  "url": "https://www.sec.gov/search-filings/edgar-application-programming-interfaces",
+  "cost": "free",
+  "how": "JSON over plain HTTP, no key: https://data.sec.gov/submissions/CIK##########.json (10-digit CIK), plus the older-filing files named in filings.files[]. Nightly bulk copy: https://www.sec.gov/Archives/edgar/daily-index/bulkdata/submissions.zip",
+  "terms_ok": true,
+  "plug_in": "In history.sec_full (or a small stakes.py), for each core CIK read filings.recent and every file in filings.files, and keep rows whose form starts with 'SC 13D', 'SC 13G', 'SCHEDULE 13D' or 'SCHEDULE 13G' (the name changed to SCHEDULE 13x when the forms became structured XML; the newest old-style one seen is Nov 2024, the 2025-26 ones are primary_doc.xml). Fields: form, filingDate, acceptanceDateTime, accessionNumber, primaryDocument. Date each row by the first session it was public: the acceptance day if accepted before 16:00 ET, else the next session (the same rule as the insider-card fix proposal of Dec 1). Holder, percent and rule: for SCHEDULE 13x read the XML tags reportingPersonName, classPercent, eventDateRequiresFilingThisStatement and designateRulePursuantThisScheduleFiled; for the old text forms the holder is the filer on the filing index, and percent can stay blank. Tag each row passive (13G under rule 13d-1(b)), deal_holder (13d-1(c) or (d): sellers paid in shares, pre-IPO owners) or activist (any 13D), and build the card's averages per tag. Run once for the backfill, then weekly. NOT CHECKED from here (the cloud run cannot reach sec.gov from the shell): that a company's own file lists filings made ABOUT it by holders. One line on the VM settles it: count forms starting 'SC 13' or 'SCHEDULE 13' in CIK0001486957.json (BWXT); the Hunter has read 8 such BWXT filings from 2017-2026, so the count should be well above 8.",
+  "status": "proposed",
+  "note": "SEC's stated terms (read Dec 6 2026): no key or login; at most 10 requests a second; declare a User-Agent; 'download only what you need'; updated in real time, usually under a second after a filing is released. No limit on commercial use or reuse is stated. Why it matters: the Hunter's three passes found 54 dated rows by search, all dated by signature day because no document prints its acceptance time, and most year-end 13Gs are filed on the deadline day, often after the close. The backfill would replace those guesses with exact times and fill every core name at once.",
+  "sources": [
+   "https://www.sec.gov/search-filings/edgar-application-programming-interfaces",
+   "https://www.sec.gov/os/accessing-edgar-data"
+  ],
+  "found_at": "2026-12-06 07:15"
  }
 ]
