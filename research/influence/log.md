@@ -393,3 +393,16 @@ Dec 7 JBIC/NEXI + LEU investor day, Dec 11 CR, Dec 15 PJM auction, Dec 21 EL27-1
 - Next run: thread 1 (local and state decisions). First check: Dec 7 Hazle Twp vote + JBIC/NEXI + LEU investor day, FERC on
   EL27-21 (by Dec 8), Dec 3 Texas PUC results, Dec 10 ERCOT audit reports and OPSB hearing, Dec 11 CR, Dec 15 PJM auction
   close, NuScale lead-plaintiff deadline Jan 11. Thread 4 to-do stands: verify the Energy Fuels CEO name in the map.
+
+## 2026-12-06 16:50 ET, thread 1 (local and state decisions): nothing new
+- Quick check (2 searches, 0 pages): nothing new since the Dec 4 thread-1 entry. Hazle Township: the newest items found are
+  the ones on file (Nov 2025 rejection, Jun 2026 six-month pause); the supervisors' vote is tomorrow, Dec 7, so there is no
+  result to read yet. Texas PUC Dec 3 votes (59399, Project 58000): still no published outcome; the search returned only the
+  Jul 2026 proposal and older Texas Register pages. Sunday, no agency action expected. Price files linked; no test, 0 variants.
+- Written: nothing beyond this entry.
+- DATA REQUESTS FOR THE VM (all still open, none new): PUCT Interchange 59399 and 58000 filings dated Dec 3-4 and the Dec 3
+  open-meeting minutes; FERC eLibrary EL27-21 order Dec 7-8; congress.gov public-law number for H.R. 2347; EDGAR SC 13D/13G
+  Dec 1-5 (the NuScale 13G); USAspending Gen III+ SMR awards; LDA Q4 LD-2s after Jan 20.
+- Next run: thread 2 (regulators and dockets). First check: Dec 7 Hazle Twp vote result + JBIC/NEXI + LEU investor day, FERC
+  on EL27-21 (by Dec 8), Dec 3 Texas PUC results, Dec 10 ERCOT audit reports and OPSB hearing, Dec 11 CR, Dec 15 PJM auction
+  close, NuScale lead-plaintiff deadline Jan 11. Thread 4 to-do stands: verify the Energy Fuels CEO name in the map.
