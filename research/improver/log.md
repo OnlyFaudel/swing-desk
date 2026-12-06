@@ -142,3 +142,64 @@ what's next.
   checks). Weekend run.
 - Next: check the restore and the analyst's return (above); a sweep for other files two modules save under one name
   (queue imp-20261204-1); the wake test; the EIA evening failures.
+
+## 2026-12-05 19:08, Saturday (weekend run)
+
+- Price files: linked. Suite: 53 of 53 at the start, 58 of 58 at the end (5 new tests).
+- Rollbacks: none since Dec 2. Open requests (memory/improver_requests.json): none (the 3 from Dec 2-3 are closed).
+  No memory/claim_checks.json yet. Events: 14 of 14 sources ok; 8 expectations registered, under 20.
+- Friday's fix on the VM (queue imp-20261204-0): the desk memory is back (memory/desk_events.json 2,221 events;
+  discovery ran Dec 5 10:24 AM; playbook cards rebuilt 10:26). Still to see on Monday: the Level Analyst's own reasons
+  in setup_log.
+- Correction to my Dec 3-4 notes: skips are graded inside the 4:30 PM misses review, not the memory job, and only
+  12 calendar days on. The first ones (Nov 23) are due Monday Dec 7; nothing was broken. Run by hand tonight: of the
+  5 Nov 23 skips, 4 would have filled and all 4 hit their stops (-1.59%). One day so far.
+- Shipped tonight (5 commits, pushed 7:29 PM, pushcheck Go, no data job running):
+  1. **A Level Analyst answer with no decision never arms a setup** (d11203a). A cut-off or unreadable answer fell
+     through to ARM with an empty reason. tests/t74_level_no_decision.py, 17 checks, 13 fail without it.
+  2. **The trial ledger can't be wiped by one bad read** (a7a68de). Three of its four writers started from an empty
+     ledger on any read error and saved it: all 204 families gone, every luck bar down to 2. It hasn't happened.
+     Now one safe writer (trialbox). tests/t76_ledger_safe.py, 13 checks.
+  3. **Test: one file, one writer** (e57a91b). 105 save paths read from the source; no file with two writers of
+     different shapes is left. tests/t73_one_writer.py, 9 checks. Closes the sweep (imp-20261204-1) except
+     aiislands.py and islands.py, which were only searched, not read (imp-20261205-3).
+  4. **Wake test decided** (4a7ffa4), family agent_wakes, 13 alternatives, bar 2.27. Radar Scout: its trigger fired
+     0 times in 18 sessions (Nov 10-Dec 4). It watched only our 10 stocks with a bar above the misses review's, so
+     nobody looked up ASPI's +19%, +20%, +52% days or NNE's -14%, and the review said "the Radar keeps looking" at
+     UUUU's -7.4% when it never had. Lower bars on our 10 add 2 to 8 look-ups, mostly days with news; the same bar
+     on OKLO, SMR, NNE, LTBR, ASPI adds 4 nobody explained. Nothing clears a bar on 18 sessions, so decided on cost
+     (about 4 cents a look-up, inside the 3-a-day cap): the 4:20 PM sweep covers those 5 as well, our own stocks
+     first, and the misses review hands its unexplained surprises to the Radar for the next sweep. Postmortem:
+     19 of 20 closed trades got one in the same cycle; a schedule adds nothing; trigger kept. The one miss (a banked
+     jump with no buy-back, UUUU +$16.09 Nov 27) is queued (imp-20261205-2). tests/t75_radar_wider.py, 23 checks.
+     Not verified: a live look-up on a related name; Monday's sweep is the first.
+  5. **Playbook cards are graded against the group** (18b0a5d). 95 "card broke" lines for Nov 8-27, 93 pointing the
+     way the whole group went; average miss 9.9 points raw, 3.6 with the other nine names taken out. Old rule on the
+     desk's real events: 103 of 277 broken; new: 43. tests/t77_card_vs_group.py, 10 checks, 5 fail without it.
+- Tested against the luck bar (4 ideas, 46 variants):
+  - Leader and followers (round 152, 11 variants, bar 2.19): **failed**. Best +0.44% t 2.15, only in 2016-20
+    (+0.92%); -0.09% since 2021; -0.31% with a one-cent spread; the independent check disagrees.
+  - Bigger swingers (round 153, 8 variants, simulator, bar 2.04): **failed**. Highest-beta swap -0.13 account points
+    per signal day (t -1.5, both halves negative); account 12.1% a year vs 17.0%, worst drop -19.4% vs -18.0%.
+  - Data audit (round 154): analyst actions (8, bar 2.04, best t 1.66) and headline bursts (6, all negative):
+    **benched**. Table: 13 datasets; the vault and option chains are too new to test.
+  - Catch-up (round 155, 13 variants, bar 2.26): bought at the next open, nothing (t 0.26 to 1.38). Lag of 5+
+    points read at 3:45 PM, bought at the close, sold at the next close: +1.03% t 2.62, halves +1.15% / +0.81%,
+    136 days, 10 of 11 years up. **Passed the first bar only, not shipped**: since 2021 alone t 1.4, UEC and NXE
+    carry it (CCJ +0.13% on 51 of the days), 0.5% more cost gives t 1.35, worst day -13.8%, the check with LEU in
+    the group is t 1.97, the power names show nothing. The simulator is next (imp-20261205-1).
+- Review:
+  - Trades: none since Dec 4 (20 in all). Account $1,049.98 vs peak $1,069.16.
+  - Misses: ASPI and NNE now fall inside the Radar's sweep (above).
+  - Skipped setups: 65 skips, 0 graded; first grades Monday (above).
+  - Exits: nothing new.
+  - Sizing: no tier change. Twin -1.83% vs our book -1.23% since Dec 1.
+  - Sources: EIA's keyed check passed at 6:31 PM tonight after two evening failures; GDELT cooling down after 38
+    failures in 24 hours (HTTP 429). Queue imp-20261204-2 stays open.
+  - Agents: 280 calls, 159 graded, 22 right. Level Analyst 46 of 49 calls "down", 0 of 30 right, all from the week of
+    Nov 23-27: its call rewrite (level-v2-calls) went on the bench beside the PM's, calls only (1 trial, agent_calls).
+  - Playbook: the card grading fix (above). No card re-tested tonight.
+- Not done: the playbook's thin cards were not re-tested; the catch-up simulator run; the delegated tests' code
+  (rounds 152-154) was not re-read line by line, only their result files against the numbers reported.
+- Next: catch-up through the simulator; Monday's checks (analyst reasons, the wider sweep, the card-break count,
+  first skip grades); the Postmortem's banked-jump miss.

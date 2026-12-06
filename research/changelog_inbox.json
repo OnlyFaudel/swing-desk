@@ -290,6 +290,97 @@
    "family": null,
    "commit": "00884c4",
    "for": "imp-20261202-2"
+  },
+  {
+   "id": "improver-20261205-1",
+   "at": "2026-12-05 19:35",
+   "by": "improver",
+   "kind": "fixed",
+   "what": "A Level Analyst answer with no decision in it no longer arms a setup",
+   "why": "Dec 4's fix covered a call that crashes. A cut-off or unreadable answer still fell through to ARM with an empty reason. Now it counts as a failed call: not armed, logged, asked again at the next scan. tests/t74_level_no_decision.py: 17 checks, 13 fail without the fix. No trial: it restores the rule that the analyst judges every setup.",
+   "for": "imp-20261204-1",
+   "commit": "d11203a"
+  },
+  {
+   "id": "improver-20261205-2",
+   "at": "2026-12-05 19:35",
+   "by": "improver",
+   "kind": "fixed",
+   "what": "The trial ledger can no longer be wiped by one bad read, and a new test fails when two modules save the same file",
+   "why": "Three of the ledger's four writers started from an empty ledger on any read error and saved it: one read caught mid-save would have replaced all 204 families and dropped every luck bar to 2. It hasn't happened. Now every writer goes through one safe path (tests/t76_ledger_safe.py, 13 checks). The sweep of all 105 save paths found no other file with two writers of different shapes (tests/t73_one_writer.py, 9 checks). Suite 58 of 58.",
+   "for": "imp-20261204-1",
+   "commit": "a7a68de"
+  },
+  {
+   "id": "improver-20261205-3",
+   "at": "2026-12-05 19:35",
+   "by": "improver",
+   "kind": "shipped",
+   "what": "Wake test decided: the Radar Scout keeps its bar and watches 5 more names; the Postmortem keeps its trigger",
+   "why": "Nov 10-Dec 4 the Radar's trigger fired 0 times in 18 sessions: it only watched our 10 stocks, and its bar sits above the misses review's. Nobody looked up ASPI's +19%, +20% and +52% days or NNE's -14%, and the review said 'the Radar keeps looking' at UUUU's -7.4% when it never had. Lower bars on our 10 names add 2 to 8 look-ups, mostly days that had news; the same bar on OKLO, SMR, NNE, LTBR and ASPI adds 4 nobody explained. 13 alternatives, bar 2.27, nothing can clear it on 18 sessions, so decided on cost: about 4 cents a look-up inside the 3-a-day cap. The 4:20 PM sweep now covers those 5, and the misses review hands its unexplained surprises to the Radar. Postmortem: 19 of 20 closed trades got one in the same cycle; a schedule adds nothing. tests/t75_radar_wider.py, 23 checks.",
+   "for": "imp-20261202-1",
+   "family": "agent_wakes",
+   "commit": "4a7ffa4"
+  },
+  {
+   "id": "improver-20261205-4",
+   "at": "2026-12-05 19:35",
+   "by": "improver",
+   "kind": "shipped",
+   "what": "Playbook cards are graded on the stock's move against the group, not the raw move",
+   "why": "95 'card broke' lines were logged for Nov 8-27; 93 pointed the way the whole group went (two weeks down, then the rebound). The average miss was 9.9 points raw and 3.6 with the other nine names taken out. On the desk's real events the old rule called 103 of 277 broken, the new one 43. tests/t77_card_vs_group.py, 10 checks, 5 fail without it. No trial: it changes a grade, not a trade.",
+   "for": "weekend playbook review",
+   "commit": "18b0a5d"
+  },
+  {
+   "id": "improver-20261205-5",
+   "at": "2026-12-05 19:35",
+   "by": "improver",
+   "kind": "failed",
+   "what": "Leader and followers: buying UUUU, UEC, DNN and NXE when CCJ jumps in the first 30-60 minutes",
+   "why": "11 variants, bar 2.19. Best: +0.44% a signal day after costs, t 2.15, and only in 2016-20 (+0.92%); since 2021 it is -0.09% and 9 of 10 variants lose. A one-cent spread takes it to -0.31%. The independent check disagrees (-0.06%).",
+   "for": "imp-20261203-leader",
+   "family": "leader_follow"
+  },
+  {
+   "id": "improver-20261205-6",
+   "at": "2026-12-05 19:35",
+   "by": "improver",
+   "kind": "failed",
+   "what": "Bigger swingers: buying the highest-swing names on the days our rebound rules buy",
+   "why": "8 variants through the whole-account simulator, bar 2.04. Swapping to the highest-beta name lost 0.13 account points per signal day (t -1.5, both halves negative); the account made 12.1% a year instead of 17.0% with a worst drop of -19.4% instead of -18.0%. Every panic and sharp-drop variant is negative in both halves. The worst signal day goes from -8.9 to as much as -11.2 points.",
+   "for": "imp-20261203-swing",
+   "family": "high_beta_swap"
+  },
+  {
+   "id": "improver-20261205-7",
+   "at": "2026-12-05 19:35",
+   "by": "improver",
+   "kind": "benched",
+   "what": "Data audit: analyst upgrades and headline bursts don't improve our calls",
+   "why": "Analyst actions, 8 variants, bar 2.04: best is an upgrade held one session, +0.62%, t 1.66, negative by 5 sessions, and negative against SPY. Headline bursts (the news archive standing in for the vault), 6 variants: all negative, t -0.41 to -1.45. The vault and the option chains are too new to test (late Nov 2026). The audit table now has 13 datasets.",
+   "for": "imp-20261201-1",
+   "family": "data_audit"
+  },
+  {
+   "id": "improver-20261205-8",
+   "at": "2026-12-05 19:35",
+   "by": "improver",
+   "kind": "tried",
+   "what": "Catch-up: a miner that lags the others by 5+ points on a day they rise, bought at the close",
+   "why": "13 variants, bar 2.26. Bought at the next open it makes nothing (t 0.26 to 1.38): the laggard gaps up overnight first. Read at 3:45 PM and bought at the close, held to the next close: +1.03% after costs, t 2.62, 136 days, both halves up (+1.15% / +0.81%), 10 of 11 years. It passed the first bar only, and it is fragile: since 2021 alone t 1.4, UEC and NXE carry it, half a point more cost drops it to t 1.35, worst day -13.8%. The whole-account simulator comes next; nothing is built.",
+   "for": "imp-20261203-catchup",
+   "family": "catch_up"
+  },
+  {
+   "id": "improver-20261205-9",
+   "at": "2026-12-05 19:35",
+   "by": "improver",
+   "kind": "tried",
+   "what": "Level Analyst: a rewrite of its calls goes on the bench (a skip is not a 'down' call)",
+   "why": "46 of its 49 calls are 'down', each beside a skip; 30 graded, 0 right, all from the rebound week of Nov 23-27 (one week, not 30 bets). Calls only: its ARM and SKIP decisions don't change. The bench runs it beside the current one and decides on new bets.",
+   "for": "imp-20261202-5",
+   "family": "agent_calls"
   }
  ]
 }

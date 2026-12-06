@@ -520,6 +520,76 @@
    "what": "practice book (9,959 hourly Patient Levels trades, Jan 2024-Dec 2026), halves at Aug 2025, t on day averages: VIX at the prior close 20/22/25+, VIX up 15%/30% in 5 sessions, hourly range 1.5/2/2.5/3%+ of price, S&P below its 10-day average (10 splits), plus high beta and AI chips against the other groups on the same buy days (2)",
    "verdict": "rejected: no split reaches t 2 in either half and the signs flip (largest VIX 20+: t +1.90 older, -0.02 newer); high beta vs rest -0.02R, t -0.23 on the whole record; one era of hourly data, 2016-20 not available; simulator not run (nothing to adopt)",
    "for": "failure_pattern-f1ce4e275e, failure_pattern-5e3d9b4629"
+  },
+  {
+   "id": "improver-2026-12-05-round152-leader-follow",
+   "at": "2026-12-05 19:35",
+   "by": "improver",
+   "family": "leader_follow",
+   "n": 11,
+   "what": "round 152: CCJ's move by 10:00 / 10:30 (+1.5% / +3% from the prior close, +1.5% from the open) -> buy UUUU, UEC, DNN, NXE (all four or laggards only) at the next 15-minute bar's open, sell at the close; official 15-minute candles, 0.2% cost, 2016-20 and 2021-26; control; independent check with the median of CCJ/BWXT/LEU on 5-minute candles vs SPY",
+   "verdict": "rejected: best (10:00, +1.5%, laggards) +0.44% t 2.15 under the bar 2.19; +0.92% in 2016-20, -0.09% in 2021-26; 9 of 10 negative since 2021; -0.31% with a one-cent spread; independent check -0.06%; simulator not run",
+   "for": "imp-20261203-leader"
+  },
+  {
+   "id": "improver-2026-12-05-round153-high-beta-swap",
+   "at": "2026-12-05 19:35",
+   "by": "improver",
+   "family": "high_beta_swap",
+   "n": 8,
+   "what": "round 153: on panic, sharp-drop and Thanksgiving buy days, tilt picks or dollars to the highest-swing names (60-session beta or range), 8 variants, per-signal paired test and whole-account simulator, 0.2% cost, 2016-10 to 2020 and 2021-26",
+   "verdict": "rejected: no variant clears 2.04; highest-beta swap -0.13 account points per signal day (t -1.5), account 12.1%/yr vs 17.0, worst drop -19.4 vs -18.0; only Thanksgiving top-3 positive (t 0.46)",
+   "for": "imp-20261203-swing"
+  },
+  {
+   "id": "improver-2026-12-05-round154-analyst-actions",
+   "at": "2026-12-05 19:35",
+   "by": "improver",
+   "family": "data_audit",
+   "n": 8,
+   "what": "round 154: analyst actions (upgrades, downgrades as a veto, new coverage, target raises x hold 1/5/20), next-open entry, vs our other 9 names, 0.2% cost, 2016-20 and 2021-26; check vs SPY from the next close",
+   "verdict": "benched: best t 1.66 (upgrade, 1 session) under the bar 2.04; negative by 5 sessions; the SPY check is negative; 339 of 439 action dates come from Yahoo's ratings history (the official backfill only covers 2026)",
+   "for": "imp-20261201-1"
+  },
+  {
+   "id": "improver-2026-12-05-round154-headline-bursts",
+   "at": "2026-12-05 19:35",
+   "by": "improver",
+   "family": "data_audit",
+   "n": 6,
+   "what": "round 154: headline bursts in the news archive 2016-26 (stand-in for the vault, which starts Nov 29 2026): burst / on an up day / on a down day x hold 1/5",
+   "verdict": "benched: all six negative, t -0.41 to -1.45, bar 2.0; 2016-20 has only 24 burst days",
+   "for": "imp-20261201-1"
+  },
+  {
+   "id": "improver-2026-12-05-wake-test",
+   "at": "2026-12-05 19:35",
+   "by": "improver",
+   "family": "agent_wakes",
+   "n": 13,
+   "what": "wake test, Nov 10-Dec 4 (18 sessions, 20 closed trades): Radar Scout 9 alternatives (bar 6%/2.5x, 6%/2.0x, 5%/2.0x, 4%/2.0x, 6%/1.5x, 6% flat, each on our 10 names; the live bar, 6%/2.0x and 6% flat with OKLO, SMR, NNE, LTBR, ASPI); Postmortem 4 (the trigger as is, a daily run, postmortems for the twin's own trades, one per idea)",
+   "verdict": "nothing can clear 2.27 on 18 sessions; decided on the merits: Radar keeps its bar, the 4:20 PM sweep also covers the 5 related names (4 unexplained moves nobody looked up) and takes the misses review's surprises; Postmortem keeps its trigger (19 of 20 trades got one in the same cycle)",
+   "for": "imp-20261202-1"
+  },
+  {
+   "id": "improver-2026-12-05-round155-catch-up",
+   "at": "2026-12-05 19:35",
+   "by": "improver",
+   "family": "catch_up",
+   "n": 13,
+   "what": "round 155: a miner (CCJ, NXE, UEC, DNN, UUUU) that lags the other four by 3+ / 5+ points on a day they rise 2%+. Part 1 (7): bought at the next open, held 1 / 3 sessions, plus stock-down and a control. Part 2 (6): lag read at 3:45 PM from 15-minute candles, bought at the close, sold at the next open / next close / third close. 0.2% cost, 2016-20 and 2021-26, one observation per day; checks with LEU in the group and on the power names",
+   "verdict": "next-open buys: nothing (best t 1.38, bar 2.26). At the close, lag 5+: next close +1.03% t 2.62 (halves +1.15 / +0.81, 136 days, 10 of 11 years up), third close +2.03% t 2.69; lag 3+: under the bar. Fragile: 2021-26 alone t 1.4, UEC and NXE carry it, 0.5% more cost gives t 1.35, check with LEU t 1.97, power names nothing. Passed the first bar only; simulator not run, not shipped",
+   "for": "imp-20261203-catchup"
+  },
+  {
+   "id": "improver-2026-12-05-level-v2-calls",
+   "at": "2026-12-05 19:35",
+   "by": "improver",
+   "family": "agent_calls",
+   "n": 1,
+   "what": "Level Analyst call rewrite (level-v2-calls) on the bench: a SKIP is not a 'down' call; calls only, decisions unchanged",
+   "verdict": "on the bench: 46 of its 49 calls are 'down', 30 graded, 0 right (all Nov 23-27, one rebound week); the bench decides on new bets",
+   "for": "imp-20261202-5"
   }
  ]
 }

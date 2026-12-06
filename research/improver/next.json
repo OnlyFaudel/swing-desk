@@ -2,24 +2,24 @@
  "about": "The Improver's queue (research/improver/next.json). Items: id, what, why, source, status (open | testing | shipped | failed | benched), family, added, updated. The 3 most important open items come first: the bot's 8:45 PM 'Before the open' post shows them as what the team is improving next.",
  "items": [
   {
+   "id": "imp-20261205-1",
+   "what": "Catch-up at the close: run it through the whole-account simulator before anything is built",
+   "why": "Round 155: a miner lagging the other four by 5+ points at 3:45 PM on a day they are up 2%+, bought at the close and sold at the next close, made +1.03% after costs (t 2.62, bar 2.26, both halves up, 136 days in 11 years). Proves it: the simulator's account is not worse on return and worst drop with it as a small rule; it survives without UEC and NXE; the closing-auction fill is realistic at 3:50 PM. Kills it: any of those failing, or since-2021 staying near t 1.4 with 2027 data. If it passes, it becomes a code island in shadow.",
+   "source": "round 155, Faudel Dec 3",
+   "status": "open",
+   "family": "catch_up",
+   "added": "2026-12-05",
+   "updated": "2026-12-05"
+  },
+  {
    "id": "imp-20261204-0",
    "what": "Check the desk memory came back on the VM and the Level Analyst is judging setups again",
-   "why": "Dec 4: the event calendar had been saving over the desk's event list since Dec 2 (fixed tonight, commits ae4c9ec and 00884c4). Not verified on the VM. Proves it: memory/desk_events.json with 2,170+ events; state 'discovery' run_at Dec 5 or later; playbook cards rebuilt; skip grades moving; Monday's setup_log lines carry the analyst's reasons, none say 'rules (agents off)'; the 5 resting rules-only setups (UUUU, VST, TLN, NXE, LEU) were re-judged. If the restore didn't run, read the bot's changelog for a rollback first.",
+   "why": "Dec 4: the event calendar had been saving over the desk's event list since Dec 2 (fixed tonight, commits ae4c9ec and 00884c4). Not verified on the VM. Proves it: memory/desk_events.json with 2,170+ events; state 'discovery' run_at Dec 5 or later; playbook cards rebuilt; skip grades moving; Monday's setup_log lines carry the analyst's reasons, none say 'rules (agents off)'; the 5 resting rules-only setups (UUUU, VST, TLN, NXE, LEU) were re-judged. If the restore didn't run, read the bot's changelog for a rollback first. | Dec 5: memory is back (memory/desk_events.json 2,221 events; discovery ran Dec 5 10:24; cards rebuilt 10:26). Still to see on Monday: the analyst's reasons in setup_log and no 'rules (agents off)' line. Also check tonight's five commits started clean (bot changelog), Monday's 4:20 PM sweep ran with the 5 extra names, and Monday's 'card broke' count.",
    "source": "tonight's run (failure log, Dec 4 2:38 AM)",
    "status": "open",
    "family": null,
    "added": "2026-12-04",
-   "updated": "2026-12-04"
-  },
-  {
-   "id": "imp-20261202-1",
-   "what": "Wake test: do the trigger-only agents (Radar Scout, Postmortem) wake up often enough?",
-   "why": "Faudel, Dec 2: they looked dead on the agent list (Radar Scout's last post Nov 30, Postmortem's Dec 1) while they were checking and finding nothing. Measure how often each trigger fired (state agent_clock days; the radar's blind-spot log; closed trades, the twin's and the shadow desk's) and what a wider trigger or a scheduled run would have added, graded on outcomes; decide keep / widen / add a schedule, ship it, say why | Dec 2: agent_clock only started 17:45 today (scout 46 checks/6 wakes, postmortem 46/0, radar 6/0); test on the weekend with 4+ days of counts. | Dec 3: 2 days of counts (Postmortem 647 checks, 0 wakes, no trade closed since Dec 1; Radar Scout 172 checks, 0 wakes). Test on the weekend with 4+ days.",
-   "source": "Faudel 2026-12-02",
-   "status": "open",
-   "family": "agent_wakes",
-   "added": "2026-12-02",
-   "updated": "2026-12-03"
+   "updated": "2026-12-05"
   },
   {
    "id": "imp-20261202-4",
@@ -32,14 +32,34 @@
    "updated": "2026-12-02"
   },
   {
-   "id": "imp-20261204-1",
-   "what": "Sweep: any other file that two modules save under one name, and any other fallback that trades when an agent's call fails",
-   "why": "Dec 4: events.py and desk_memory.py both saved memory/events.json for two days and only one printed line showed it; the Level Analyst's failed call armed setups on the rules alone. Search every module's save paths (memory/, research/, data/) for a name with two writers of different shapes, and every 'except' around an agent call for a default that buys, sells or sizes. Fix each with a test; add one test that lists every save path and fails on a second writer.",
-   "source": "tonight's run",
+   "id": "imp-20261205-2",
+   "what": "Postmortem for a banked jump that is never bought back",
+   "why": "Wake test: 19 of 20 closed trades got a postmortem; the one without is the biggest winner (UUUU panic rebound +$16.09, Nov 27 9:53 AM). run.py's fill handler drops the record for a 'prg' sale (it expects a buy-back near the close) and nothing picks it up when no buy-back follows. Fix: when the day ends with a banked jump and no buy-back, run its postmortem. Test: every record in book.trades has one.",
+   "source": "wake test, Dec 5",
    "status": "open",
    "family": null,
-   "added": "2026-12-04",
-   "updated": "2026-12-04"
+   "added": "2026-12-05",
+   "updated": "2026-12-05"
+  },
+  {
+   "id": "imp-20261205-3",
+   "what": "Fallback sweep, the rest: aiislands.py and islands.py, and a waiting buy that stays resting on bad news while the agents are down",
+   "why": "Dec 5's sweep read run.py and agents.py in full and only searched the others. The event PM's error path does nothing, which also means a resting Patient Level buy is not pulled on bad news while agents are down. Decide by reading: is that safe by design (the stop still protects) or should bad news rated 7+ cancel resting buys by rule?",
+   "source": "sweep, Dec 5",
+   "status": "open",
+   "family": null,
+   "added": "2026-12-05",
+   "updated": "2026-12-05"
+  },
+  {
+   "id": "imp-20261205-4",
+   "what": "Data requests for the bot: FINRA short-interest history back to 2016, and 8-K item numbers on saved filings",
+   "why": "Data audit Dec 5: memory/short_interest.json has 13 months only, too short for both halves; saved SEC filing events carry no item numbers, so the 8-K item test can't run. Both need direct calls from the VM.",
+   "source": "data audit, Dec 5",
+   "status": "open",
+   "family": "data_audit",
+   "added": "2026-12-05",
+   "updated": "2026-12-05"
   },
   {
    "id": "imp-20261204-2",
@@ -72,24 +92,14 @@
    "updated": "2026-12-04"
   },
   {
-   "id": "imp-20261202-6",
-   "what": "Event cards: Cleveland Fed inflation nowcast as CPI's and PCE's expected value and surprise split",
-   "why": "Faudel Dec 2 open item, needed before the next CPI card; parser checked in tests/t50_events.py from a copy of the real page | Dec 3: shipped as the expected value (commit fbdbe81); the surprise split is imp-20261203-1.",
-   "source": "Faudel 2026-12-02",
-   "status": "shipped",
-   "family": "event_cards",
-   "added": "2026-12-02",
-   "updated": "2026-12-03"
-  },
-  {
    "id": "imp-20261202-5",
    "what": "Then Level, Risk, Macro, Investigator and Scout: the same call fix, one agent at a time",
-   "why": "112 of 123 graded calls were 'down', 94% of them after the stock fell (avg -8.3% over 5 days), and the agents piled onto each other's call (123 calls = 49 distinct bets). After the PM's rewrite passes the bench, the same fix for the agents with the most graded calls.",
+   "why": "112 of 123 graded calls were 'down', 94% of them after the stock fell (avg -8.3% over 5 days), and the agents piled onto each other's call (123 calls = 49 distinct bets). After the PM's rewrite passes the bench, the same fix for the agents with the most graded calls. | Dec 5: level-v2-calls is on the bench beside pm-v2-calls (46 of 49 calls 'down', 0 of 30 right, one week). Risk, Macro, Investigator and Scout follow once one of the two has 15 bets.",
    "source": "research/improver/calls_audit_2026-12-02.md",
    "status": "open",
    "family": "agent_calls",
    "added": "2026-12-02",
-   "updated": "2026-12-02"
+   "updated": "2026-12-05"
   },
   {
    "id": "imp-20261202-7",
@@ -134,22 +144,22 @@
   {
    "id": "imp-20261201-1",
    "what": "Weekly data-use audit: which data we collect that no decision reads",
-   "why": "first pass this weekend (vault, option chains, 1-minute history, players, licensing calendar, grid data, filings)",
+   "why": "first pass this weekend (vault, option chains, 1-minute history, players, licensing calendar, grid data, filings) | Dec 5: 13 datasets in the table; analyst actions and headline bursts benched (round 154). Next weekend: the licensing calendar once it has more dated milestones, or short interest if the FINRA backfill is in.",
    "source": "Faudel 2026-12-01 item 2",
    "status": "open",
    "family": null,
    "added": "2026-12-01",
-   "updated": "2026-12-01"
+   "updated": "2026-12-05"
   },
   {
    "id": "imp-20261201-2",
    "what": "Grade the Level Analyst's skips",
-   "why": "69 skips captured since Dec 1, graded 8 sessions later; if most were wrong, test loosening the skip rule | Dec 2: 77 captured (65 SKIP), 0 graded yet; the first are due this week. | Dec 3: 83 captured, still 0 graded; the Nov 20 ones were due today (8 sessions). If none are graded by Dec 4's review, find why in misses.py. Dec 4: 65 skips, 0 graded; grading runs inside the evening memory job, which was dead Dec 3-4 (fixed). Check after Saturday's job; if still 0, look in misses.py.",
+   "why": "69 skips captured since Dec 1, graded 8 sessions later; if most were wrong, test loosening the skip rule | Dec 2: 77 captured (65 SKIP), 0 graded yet; the first are due this week. | Dec 3: 83 captured, still 0 graded; the Nov 20 ones were due today (8 sessions). If none are graded by Dec 4's review, find why in misses.py. Dec 4: 65 skips, 0 graded; grading runs inside the evening memory job, which was dead Dec 3-4 (fixed). Check after Saturday's job; if still 0, look in misses.py. | Dec 5: my Dec 3-4 notes were wrong about where grading runs: it is inside the 4:30 PM misses review and waits 12 calendar days, so the first skips (Nov 23) are graded on Monday Dec 7. Run by hand tonight: of the 5 Nov 23 skips, 4 would have filled and all 4 hit their stops (-1.59%); one day so far.",
    "source": "memory/skip_grades.json",
    "status": "open",
    "family": "agent_skips",
    "added": "2026-12-01",
-   "updated": "2026-12-04"
+   "updated": "2026-12-05"
   },
   {
    "id": "imp-20261201-3",
@@ -172,16 +182,6 @@
    "updated": "2026-12-01"
   },
   {
-   "id": "imp-20261203-2",
-   "what": "Early sales after the Thanksgiving exit: re-test only if a second day adds to them",
-   "why": "Dec 3: 5 early sales on the misses review (UUUU +16.1% and +13.4%, BWXT +13.9%, TLN +12.0%, CEG +11.5% since sold), all sold the same day (Nov 27), so by day it's one case. 30 trailing and split exits failed on Dec 1 (no re-test inside 30 days without new data). New data would be early sales from a second exit day; then the test is exits by setup, 2016-20 and 2021-26, through the account simulator.",
-   "source": "misses review Dec 3",
-   "status": "benched",
-   "family": "exits",
-   "added": "2026-12-03",
-   "updated": "2026-12-03"
-  },
-  {
    "id": "imp-20261203-earn-hist",
    "what": "Earnings history for DNN (last known results 2026-03-31) and any other Canadian filer whose recent results 6-Ks weren't detected",
    "why": "Dec 3 fix: earnings_dates.next_date gives no estimate when the last known release is over 100 days old (the old rule made up today + 3 days: UUUU slid Dec 4-5-6, DNN said Dec 6). DNN's Q2 and Q3 2026 results are missing from memory/earnings_dates.json (6-K text regex or the 40-reads cap), so DNN has no date until refresh_past finds them. 10-Q/10-K filing days now count for US filers (UUUU, OKLO).",
@@ -193,33 +193,73 @@
   },
   {
    "source": "Faudel, Dec 3 4:23 PM (seen for two weeks, may be noise: the history decides)",
-   "status": "open",
+   "status": "testing",
    "added": "2026-12-03",
-   "updated": "2026-12-03",
+   "updated": "2026-12-05",
    "id": "imp-20261203-catchup",
    "family": "catch_up",
    "what": "Catch-up: a uranium stock that lags its group on a day the group rises (LEU fell while the rest rose, then caught up next day): does it catch up over the next 1-3 sessions?",
-   "why": "Use econ.py's split into market, group and stock-specific moves, and test within sub-groups (miners with miners; LEU is an enricher with its own news). Close to the pairs test rejected after costs: say what's different before testing, and count the trials. House rules: both halves (2016-20, 2021-26), after costs, the luck bar for the family's N, no look-ahead. A pass becomes a code island (and an input the AI islands can use) so the Kraken judges it live. Normal runs, no extra budget."
+   "why": "Use econ.py's split into market, group and stock-specific moves, and test within sub-groups (miners with miners; LEU is an enricher with its own news). Close to the pairs test rejected after costs: say what's different before testing, and count the trials. House rules: both halves (2016-20, 2021-26), after costs, the luck bar for the family's N, no look-ahead. A pass becomes a code island (and an input the AI islands can use) so the Kraken judges it live. Normal runs, no extra budget. | Dec 5: round 155, 13 variants, bar 2.26. Next-open buys fail. Lag of 5+ points read at 3:45 PM, bought at the close, sold at the next close: +1.03% t 2.62, both halves up, 136 days; fragile (see imp-20261205-1). Not a pass until the simulator says the account is not worse."
+  },
+  {
+   "id": "imp-20261202-1",
+   "what": "Wake test: do the trigger-only agents (Radar Scout, Postmortem) wake up often enough?",
+   "why": "Faudel, Dec 2: they looked dead on the agent list (Radar Scout's last post Nov 30, Postmortem's Dec 1) while they were checking and finding nothing. Measure how often each trigger fired (state agent_clock days; the radar's blind-spot log; closed trades, the twin's and the shadow desk's) and what a wider trigger or a scheduled run would have added, graded on outcomes; decide keep / widen / add a schedule, ship it, say why | Dec 2: agent_clock only started 17:45 today (scout 46 checks/6 wakes, postmortem 46/0, radar 6/0); test on the weekend with 4+ days of counts. | Dec 3: 2 days of counts (Postmortem 647 checks, 0 wakes, no trade closed since Dec 1; Radar Scout 172 checks, 0 wakes). Test on the weekend with 4+ days. | Dec 5: decided and shipped (commit 4a7ffa4): Radar keeps its bar, the 4:20 PM sweep also covers OKLO, SMR, NNE, LTBR, ASPI, and the misses review hands its surprises over; Postmortem keeps its trigger. 13 trials, nothing could clear 2.27 on 18 sessions, decided on cost.",
+   "source": "Faudel 2026-12-02",
+   "status": "shipped",
+   "family": "agent_wakes",
+   "added": "2026-12-02",
+   "updated": "2026-12-05"
+  },
+  {
+   "id": "imp-20261204-1",
+   "what": "Sweep: any other file that two modules save under one name, and any other fallback that trades when an agent's call fails",
+   "why": "Dec 4: events.py and desk_memory.py both saved memory/events.json for two days and only one printed line showed it; the Level Analyst's failed call armed setups on the rules alone. Search every module's save paths (memory/, research/, data/) for a name with two writers of different shapes, and every 'except' around an agent call for a default that buys, sells or sizes. Fix each with a test; add one test that lists every save path and fails on a second writer. | Dec 5: done (commits d11203a, a7a68de, e57a91b): no file with two writers of different shapes is left (105 save paths), the ledger's writers are safe, a no-decision answer never arms. Not covered: paths built at run time; aiislands.py and islands.py were not read for fallbacks (new item imp-20261205-3).",
+   "source": "tonight's run",
+   "status": "shipped",
+   "family": null,
+   "added": "2026-12-04",
+   "updated": "2026-12-05"
+  },
+  {
+   "id": "imp-20261202-6",
+   "what": "Event cards: Cleveland Fed inflation nowcast as CPI's and PCE's expected value and surprise split",
+   "why": "Faudel Dec 2 open item, needed before the next CPI card; parser checked in tests/t50_events.py from a copy of the real page | Dec 3: shipped as the expected value (commit fbdbe81); the surprise split is imp-20261203-1.",
+   "source": "Faudel 2026-12-02",
+   "status": "shipped",
+   "family": "event_cards",
+   "added": "2026-12-02",
+   "updated": "2026-12-03"
+  },
+  {
+   "id": "imp-20261203-2",
+   "what": "Early sales after the Thanksgiving exit: re-test only if a second day adds to them",
+   "why": "Dec 3: 5 early sales on the misses review (UUUU +16.1% and +13.4%, BWXT +13.9%, TLN +12.0%, CEG +11.5% since sold), all sold the same day (Nov 27), so by day it's one case. 30 trailing and split exits failed on Dec 1 (no re-test inside 30 days without new data). New data would be early sales from a second exit day; then the test is exits by setup, 2016-20 and 2021-26, through the account simulator.",
+   "source": "misses review Dec 3",
+   "status": "benched",
+   "family": "exits",
+   "added": "2026-12-03",
+   "updated": "2026-12-03"
   },
   {
    "source": "Faudel, Dec 3 4:23 PM (seen for two weeks, may be noise: the history decides)",
-   "status": "open",
+   "status": "failed",
    "added": "2026-12-03",
-   "updated": "2026-12-03",
+   "updated": "2026-12-05",
    "id": "imp-20261203-leader",
    "family": "leader_follow",
    "what": "Leader and followers: when CCJ (or the big names) moves in the first 30-60 minutes, do UUUU, UEC, DNN and NXE follow by the close?",
-   "why": "Use the 5- and 15-minute candles since 2016 (data/candles5, data/candles15; link the private price files first). House rules: both halves (2016-20, 2021-26), after costs, the luck bar for the family's N, no look-ahead. A pass becomes a code island (and an input the AI islands can use) so the Kraken judges it live. Normal runs, no extra budget."
+   "why": "Use the 5- and 15-minute candles since 2016 (data/candles5, data/candles15; link the private price files first). House rules: both halves (2016-20, 2021-26), after costs, the luck bar for the family's N, no look-ahead. A pass becomes a code island (and an input the AI islands can use) so the Kraken judges it live. Normal runs, no extra budget. | Dec 5: round 152, 11 variants, bar 2.19: best t 2.15, positive only in 2016-20, negative since 2021; independent check disagrees."
   },
   {
    "source": "Faudel, Dec 3 4:23 PM (seen for two weeks, may be noise: the history decides)",
-   "status": "open",
+   "status": "failed",
    "added": "2026-12-03",
-   "updated": "2026-12-03",
+   "updated": "2026-12-05",
    "id": "imp-20261203-swing",
    "family": "high_beta_swap",
    "what": "Bigger swingers: on the days our rules already buy the group (panic rebound, sharp drop, Thanksgiving), would buying the highest-swing names (UUUU often moves about 2x CCJ, both ways) have made more after costs, and how much worse were the bad days?",
-   "why": "Run it through the whole-account simulator (research/earned_sizing.py), since the extra swing hits the worst drop and the sizing caps. House rules: both halves (2016-20, 2021-26), after costs, the luck bar for the family's N, no look-ahead. A pass becomes a code island (and an input the AI islands can use) so the Kraken judges it live. Normal runs, no extra budget."
+   "why": "Run it through the whole-account simulator (research/earned_sizing.py), since the extra swing hits the worst drop and the sizing caps. House rules: both halves (2016-20, 2021-26), after costs, the luck bar for the family's N, no look-ahead. A pass becomes a code island (and an input the AI islands can use) so the Kraken judges it live. Normal runs, no extra budget. | Dec 5: round 153, 8 variants through the simulator, bar 2.04: all panic and sharp variants negative in both halves; account 12.1%/yr vs 17.0, worst drop -19.4 vs -18.0."
   }
  ]
 }
