@@ -758,3 +758,11 @@ One entry per run: time, what was picked up (and from which log), what was found
   VM data request stands); Dec 9 Fed and FINRA short interest; Dec 10 ERCOT reports; round135 waits for
   macro_release_dates.json; a clean earnings-date history from 2016 (Explorer's data request); year_end_wide decision before
   Dec 18 (Faudel / Engineer); Sprott daily NAV file; Dresden 3 / Peach Bottom 2 / Salem 1 outage notices; DGS3MO missing.
+
+## 2026-12-06 ~08:10 UTC (run 2 of the night)
+- nothing open. Price files linked. No owner or radar question (research_queue: 33 in-house items, none from the owner, newest
+  Dec 5; radar inbox empty, every spot has a cause); no research log, lab result, pattern-queue item or dated decision changed
+  since my 01:09 ET entry (only the bot's own saves, the Hunter queue closing one item and chat notes in after_reset.md item 19).
+  The Texas PUC 59399 result was searched on Dec 4 and Dec 5 without a readable source, so no third try on a Sunday night: the
+  VM data request stands. Run 1's still-open list stands unchanged (first up Monday: LEU investor day Dec 7, FERC on EL27-21 by
+  Dec 8).
