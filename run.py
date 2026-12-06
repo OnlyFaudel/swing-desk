@@ -639,7 +639,9 @@ def refresh_candidates(st, desk, data, prices, today, brk_state, force=False):
                                                 "recent_headlines": [f["title"] for f in st["news_feed"] if f["ticker"] == t][-8:]})
                 v = (lv.get("setups") or {}).get(t, {})
                 said = str(lv.get("say") or "")
-                d0 = v.get("decision") or lv.get("decision") or ("SKIP" if re.search(r"\bskip", said, re.I) else "ARM")
+                d0 = v.get("decision") or lv.get("decision") or ("SKIP" if re.search(r"\bskip", said, re.I) else None)
+                if not d0:  # an answer with no decision in it (cut off, unreadable) is a failed call, never an ARM (Dec 5 2026)
+                    raise ValueError("no decision in the Level Analyst's answer")
                 decision, reason = str(d0).upper(), v.get("reason") or lv.get("reason") or said[:200]
                 asked_ok = True
             except Exception as e:
