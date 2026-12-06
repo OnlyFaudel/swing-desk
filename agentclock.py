@@ -101,7 +101,8 @@ AGENTS = {
               "entries": [{"key": "radar:{d}", "at": "16:20", "due": "17:20", "days": "trading", "label": "the 4:20 PM sweep"},
                           {"stamp": "radar_live_at", "every": 10, "grace": 30, "window": ("04:30", "19:50"), "days": "trading",
                            "label": "the live check", "watch": True}],
-              "wakes": "a big move nothing in our news explains", "trigger_only": True},
+              "wakes": ("a big move nothing in our news explains (6% or 2.5x its usual gap to the S&P): our 10 stocks live, plus OKLO, SMR, "
+                        "NNE, LTBR and ASPI at the 4:20 PM sweep; and any surprise the misses review hands over"), "trigger_only": True},
     "misses": {"runs": "trading days at 4:30 PM: what we missed today",
                "entries": [{"key": "@misses", "at": "16:30", "due": "17:30", "days": "trading", "label": "the 4:30 PM misses review"}]},
     "improver": {"runs": "every evening: the Improver's run at 7:07 PM (cloud) and the changelog at 9 PM",

@@ -37,7 +37,7 @@ import feed
 NY = ZoneInfo("America/New_York")
 NAMES = {"CCJ": "Cameco", "NXE": "NexGen Energy", "UEC": "Uranium Energy Corp", "DNN": "Denison Mines", "UUUU": "Energy Fuels",
          "LEU": "Centrus Energy", "BWXT": "BWX Technologies", "CEG": "Constellation Energy", "VST": "Vistra", "TLN": "Talen Energy",
-         "OKLO": "Oklo", "SMR": "NuScale Power", "NNE": "Nano Nuclear Energy", "LTBR": "Lightbridge"}
+         "OKLO": "Oklo", "SMR": "NuScale Power", "NNE": "Nano Nuclear Energy", "LTBR": "Lightbridge", "ASPI": "ASP Isotopes"}
 # a learned keyword must be specific: these alone would route half the internet to our stocks
 TOO_BROAD = {"stock", "stocks", "shares", "nuclear", "uranium", "power", "energy", "market", "markets", "data center", "data centers",
              "texas", "ai", "electricity", "utility", "utilities", "grid", "reactor", "reactors", "price", "prices", "deal", "deals",
@@ -49,6 +49,21 @@ def _r(st):
     for k, v in (("topics", {}), ("spots", []), ("calls", []), ("record", {}), ("inbox", [])):
         r.setdefault(k, v)
     return r
+
+
+HANDED = "handed over by the misses review"
+
+
+def hand_over(st, ticker, day, move_pct, vs_spy_pct):
+    """The misses review found a surprise (2x the stock's usual move, nobody saw it coming) that the radar never looked at
+    because it was under the radar's own bar. It goes in the blind-spot log as a waiting spot; the next evening sweep looks it
+    up once (daily(), inside the daily cap). Returns True when it was added (False: the radar already has that day and stock)."""
+    r = _r(st)
+    if any(str(x.get("date")) == str(day) and ticker in (x.get("tickers") or [x.get("ticker")]) for x in r["spots"]):
+        return False
+    r["spots"].append({"ticker": ticker, "date": str(day), "move_pct": round(float(move_pct), 1), "vs_spy_pct": round(float(vs_spy_pct), 1),
+                       "status": HANDED})
+    return True
 
 
 def _all_topics(r):
@@ -465,10 +480,15 @@ def daily(st, desk, data, today, tickers, cfg, sessions_after=None, research_que
     r["backfilled"] = str(today)
     known = _known(r)
     live_today = {t for x in r["spots"] if x.get("session") and x["date"] == str(today) for t in (x.get("tickers") or [x["ticker"]])}
-    spots = [s for s in find_spots(data, tickers, days, cfg.get("move_pct", 6.0))
+    # Dec 5 2026 (wake test): the evening sweep also covers the related nuclear names we don't trade by news (config radar
+    # "also"): ASPI's +19%, +20% and +52% days and NNE's -14% (Nov 25-Dec 4) were looked up by nobody. Same bar, same daily
+    # cap; our own stocks' spots are looked up first, and searches are only ever learned for the lineup (learn()).
+    own = set(tickers)
+    wide = list(tickers) + [t for t in (cfg.get("also") or []) if t not in own]
+    spots = [s for s in find_spots(data, wide, days, cfg.get("move_pct", 6.0))
              if (s["date"], tuple(s.get("tickers") or [s["ticker"]])) not in known
              and not (s["date"] == str(today) and set(s.get("tickers") or [s["ticker"]]) <= live_today)]  # already looked up live
-    spots.sort(key=lambda s: -abs(s["vs_spy_pct"]) * (1.5 if s.get("group") else 1))
+    spots.sort(key=lambda s: (not (set(s.get("tickers") or [s["ticker"]]) & own), -abs(s["vs_spy_pct"]) * (1.5 if s.get("group") else 1)))
     watching = _watching(st, tickers, cfg)
     lines, done = [], 0
     for s in spots:
@@ -483,15 +503,18 @@ def daily(st, desk, data, today, tickers, cfg, sessions_after=None, research_que
         done += 1
         lines.append(handle(st, desk, s, today, tickers, watching, sessions_after, research_queue))
     # a second look at recent blind spots whose cause wasn't found (on Nov 29 every web search failed), once each
-    again = sorted([x for x in r["spots"] if x.get("status") == "cause not found" and not x.get("retried")
-                    and x.get("date", "") >= str(today - dt.timedelta(days=35))], key=lambda x: -abs(x.get("vs_spy_pct") or 0))
+    # and a first look at the surprises the misses review handed over (HANDED: big for the stock, under the radar's own bar)
+    again = sorted([x for x in r["spots"] if x.get("status") in ("cause not found", HANDED) and not x.get("retried")
+                    and x.get("date", "") >= str(today - dt.timedelta(days=35))],
+                   key=lambda x: (x.get("status") != HANDED, -abs(x.get("vs_spy_pct") or 0)))
     for x in again:
         if done >= cap or not getattr(desk, "available", False):
             break
         x["retried"] = str(today)
         done += 1
         s = {k: x[k] for k in ("ticker", "tickers", "date", "group", "move_pct", "vs_spy_pct", "detail", "session", "live_at") if k in x}
-        lines.append(handle(st, desk, s, today, tickers, watching, sessions_after, research_queue) + " (second look)")
+        lines.append(handle(st, desk, s, today, tickers, watching, sessions_after, research_queue)
+                     + (" (from the misses review)" if x.get("status") == HANDED else " (second look)"))
         r["spots"][-1].setdefault("retried", str(today))  # the second look's own record is never looked at a third time
     del r["spots"][:-300]
     for x in decided:

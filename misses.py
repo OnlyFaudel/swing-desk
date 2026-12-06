@@ -375,9 +375,14 @@ def route(kind, rec, history_n=0):
     if kind == "page_broken":
         return "fix", "page fix (alerted to the engineer)"
     if kind == "surprise":
-        if rec.get("radar") and str(rec.get("radar")).lower() not in ("not found", "cause not found", "not investigated (budget)"):
+        seen = str(rec.get("radar") or "").lower()
+        if rec.get("handed") or seen.startswith("handed over"):  # under the Radar's own bar, so it never looked (Dec 5 2026)
+            return "radar", "no cause found and under the Radar's own bar: handed to the Radar Scout, which looks it up at its next 4:20 PM sweep"
+        if seen.startswith("not investigated"):
+            return "nothing", "no cause found: the Radar's look-ups for the day were used up, so it wasn't looked up"
+        if seen and seen not in ("not found", "cause not found"):
             return "test", "source check: did one of our sources carry the cause before the move?"
-        return "nothing", "no cause found yet; the Radar keeps looking"
+        return "nothing", "the Radar looked it up and found no cause; it takes one second look, then it stays logged as unexplained"
     if kind == "missed_mover":
         if history_n >= 2:
             return "test", "third time in 4 weeks: the Hunter tests whether a rule would have caught moves like it"
@@ -421,6 +426,14 @@ def review(st, cfg, today, now, closes, bars, docs=None, paths=None):
     for m in rev["page"]:
         m["route"] = route("page_broken", m)
     for m in rev["surprises"]:
+        if m.get("radar") is None:  # the radar has no spot for it (under its own bar): hand it over, so the route is true (Dec 5 2026)
+            try:
+                import radar
+                spy_pct = (s.get("SPY") or {}).get("day_pct") or 0.0
+                radar.hand_over(st, m["ticker"], today, m["day_pct"], m["day_pct"] - spy_pct)
+                m["handed"] = True
+            except Exception as e:
+                print("misses: hand to radar", type(e).__name__, str(e)[:120])
         m["route"] = route("surprise", m)
     return rev
 
