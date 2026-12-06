@@ -734,3 +734,27 @@ One entry per run: time, what was picked up (and from which log), what was found
   stands); LEU Dec 7 investor day; Dec 9 Fed and FINRA short interest; Dec 10 ERCOT reports; round135 waits for
   macro_release_dates.json; year_end_wide decision before Dec 18 (Faudel / Engineer); Sprott daily NAV file; Dresden 3 /
   Peach Bottom 2 / Salem 1 outage notices; DGS3MO missing.
+
+## 2026-12-06 ~06:15 UTC (run 1 of the night, the two rival-licence tests from the owner hand-off)
+- price files: LINKED (`python3 datarepo.py link ../swing-desk-data` ok; data through Dec 4).
+- Owner questions: the queue shows none open (37 items; the 4 owner items share one "asked" text and the Explorer's round 157
+  fact carries it), but that fact says two of the four tests were NOT run: the rival-licence pair. Radar: inbox empty, 9 spots
+  all with a cause. Nothing else new since my Dec 5 05:15 ET entry beyond rounds 149-157 (all filed by their owners).
+- Picked: those two tests (Explorer log, run 21 "next run: FIRST the two rival-licence tests"), as the one owner item left.
+- Found (research/round158_rival_enrichment_events.py + .json, official daily prices, 20 variants; dates from ANS Nuclear
+  Newswire, Urenco, WNN, tn.gov via 3 searches and 9 pages): 11 rival-only events since Sep 2024 (Urenco USA, GLE, Orano,
+  General Matter; 6 NRC actions) and 3 days Centrus won too. LEU minus the S&P after a rival-only event: day +2.9% (t 2.1),
+  5 sessions +4.0% (t 1.7, 7 of 11 up), 20 sessions +16.1% (t 1.4, -29% to +76%); against LEU's ordinary days in the same
+  run (+1.4% / +6.0%) that is 0.7 to 1.1 standard errors. NRC actions alone: +2.3% (t 0.8) / -0.4%. Miners vs the S&P: +0.3%
+  / +4.3%. GLE's licence (Nov 30): LEU +2.8% on the day, -2.2% over the 5 sessions to Dec 4 (the Dec 4 sell-off is inside).
+  Side reading: Cameco beat the S&P on all 4 GLE milestone days (+2.7%) and gave it back within 5 sessions.
+- Verdict: desk fact 199, status rejected (no rival-win drag on LEU, nothing in the miners, no event before 2021 so the
+  both-halves bar cannot be met), answers_question = the hand-off text. Fact 198's "not yet run" sentence now points here.
+  Simulator not run (no rule). 20 variants to trials_inbox (new family rival_enrichment_events).
+- For the Explorer: the hand-off is fully answered; your next run can go straight to earnings_language.
+- Limits: event dates known to within a day (four are trade-press dates), windows overlap, one bull run.
+- Still open: FERC on EL27-21 by Tue Dec 8 (auction opens Dec 9); LEU Dec 7 investor day; whether OKLO/SMR/NNE should get a
+  wider Patient Level pad (round 147 lead); Texas PUC Dec 3 results for 59399 and Project 58000 (five queue items now ask;
+  VM data request stands); Dec 9 Fed and FINRA short interest; Dec 10 ERCOT reports; round135 waits for
+  macro_release_dates.json; a clean earnings-date history from 2016 (Explorer's data request); year_end_wide decision before
+  Dec 18 (Faudel / Engineer); Sprott daily NAV file; Dresden 3 / Peach Bottom 2 / Salem 1 outage notices; DGS3MO missing.
