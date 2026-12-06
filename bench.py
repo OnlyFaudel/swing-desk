@@ -103,17 +103,16 @@ def _attempt(d, it, passed, why, today):
     """Every try at bringing something back counts in the trial ledger (research/trial_ledger.json, strategy 'bench')."""
     d["attempts"] = d.get("attempts", 0) + 1
     it.setdefault("attempts", []).append({"day": str(today), "passed": bool(passed), "why": str(why)[:200]})
+    import trialbox  # the ledger's one safe writer: an unreadable ledger is never written back (Dec 5 2026)
+    was, trialbox.LEDGER = trialbox.LEDGER, LEDGER
     try:
-        L = json.load(open(LEDGER))
-    except Exception:
-        L = {"strategies": {}}
-    s = L.setdefault("strategies", {}).setdefault("bench_returns", {"trials": 0})
-    s["trials"] = d["attempts"]
-    s["verdict"] = (f"{today}: {d['attempts']} attempts to bring benched ideas back; "
-                    f"{sum(1 for x in d['items'].values() if x.get('status') == 'returned')} returned. Latest: {it['name'][:80]}: "
-                    + ("passed" if passed else "failed") + f" ({str(why)[:120]})")
-    os.makedirs(os.path.dirname(LEDGER), exist_ok=True)
-    json.dump(L, open(LEDGER, "w"), indent=1)
+        trialbox.set_family("bench_returns", {
+            "trials": d["attempts"],
+            "verdict": (f"{today}: {d['attempts']} attempts to bring benched ideas back; "
+                        f"{sum(1 for x in d['items'].values() if x.get('status') == 'returned')} returned. Latest: {it['name'][:80]}: "
+                        + ("passed" if passed else "failed") + f" ({str(why)[:120]})")})
+    finally:
+        trialbox.LEDGER = was
 
 
 def _words(s):

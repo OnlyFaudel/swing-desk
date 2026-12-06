@@ -118,15 +118,13 @@ def run(min_n=30, min_half=10):
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     json.dump(out, open(OUT, "w"), indent=1)
     # the research log the agents and the page read
-    lp = os.path.join(ROOT, "research", "trial_ledger.json")
-    L = _load(lp, {"strategies": {}})
-    L.setdefault("strategies", {})["auto_discovery"] = {
+    import trialbox  # the ledger's one safe writer: an unreadable ledger is never written back (Dec 5 2026)
+    trialbox.set_family("auto_discovery", {
         "trials": len(seen),
         "verdict": f"{out['run_at']}: the bot tested {len(tests)} event patterns on {len(ev):,} events (older vs newer half, "
                    f"corrected for the number of tests). {len(surv)} hold up"
                    + (": " + "; ".join(f"{s['event']} -> {s['avg_pct']:+.2f}% {PLAIN.get(s['metric'], s['metric'])} "
-                                       f"(n={s['n']}, up {s['up_share']:.0%})" for s in surv[:6]) if surv else ".")}
-    json.dump(L, open(lp, "w"), indent=1)
+                                       f"(n={s['n']}, up {s['up_share']:.0%})" for s in surv[:6]) if surv else ".")}, replace=True)
     new = [s for s in surv if s["key"] not in {x["key"] for x in prev.get("survivors", [])}]
     return out, new
 

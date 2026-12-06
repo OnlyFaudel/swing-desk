@@ -77,12 +77,14 @@ def _key(h):
 
 
 def _trial(n=1):
-    p = os.path.join(ROOT, "research", "trial_ledger.json")
     try:
-        L = json.load(open(p))
+        import trialbox  # the ledger's one safe writer (strict read, temp-file write; Dec 5 2026)
+        L = trialbox._load()
+        if L.get(trialbox.UNREADABLE):
+            return None
         fam = L["strategies"].setdefault("shadow_patterns", {"trials": 0, "verdict": "background research lab"})
-        fam["trials"] += n
-        json.dump(L, open(p, "w"), indent=1)
+        fam["trials"] = int(fam.get("trials") or 0) + n
+        trialbox._save(L)
         return fam["trials"]
     except Exception:
         return None

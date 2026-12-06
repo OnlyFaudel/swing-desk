@@ -20,19 +20,47 @@ LEDGER = os.path.join(ROOT, "research", "trial_ledger.json")
 INBOX = os.path.join(ROOT, "research", "trials_inbox.json")
 
 
+UNREADABLE = "_unreadable"
+
+
 def _load():
+    """The ledger. A missing file is an empty ledger; a file that is there but can't be read (caught mid-write, cut off) is
+    marked, and _save never writes a marked ledger back: Dec 5 2026, every writer used to fall back to an empty ledger on any
+    read error and save it, which would have replaced all 204 families with one and dropped every luck bar to 2."""
     try:
         L = json.load(open(LEDGER))
-    except Exception:
+        if not isinstance(L, dict) or not isinstance(L.get("strategies", {}), dict):
+            raise ValueError("not a ledger")
+    except FileNotFoundError:
         L = {}
+    except Exception as e:
+        print("trial ledger unreadable, nothing will be written:", type(e).__name__, str(e)[:100])
+        L = {UNREADABLE: True}
     L.setdefault("strategies", {})
     return L
 
 
 def _save(L):
+    if L.get(UNREADABLE):
+        return False
     L["updated"] = str(dt.date.today())
+    os.makedirs(os.path.dirname(LEDGER), exist_ok=True)
     json.dump(L, open(LEDGER + ".tmp", "w"), indent=1)
     os.replace(LEDGER + ".tmp", LEDGER)
+    return True
+
+
+def set_family(family, fields, replace=False):
+    """The one way for the bot's other labs (bench.py, discovery.py, research_lab.py) to set their own family's line: a
+    strict read, the family's fields set (or the whole line replaced), a write through a temp file. Returns the family's
+    line, or None when the ledger couldn't be read (nothing is written; the next run sets it)."""
+    L = _load()
+    if L.get(UNREADABLE):
+        return None
+    s = dict(fields) if replace else {**(L["strategies"].get(family) or {}), **fields}
+    L["strategies"][family] = s
+    _save(L)
+    return s
 
 
 def count(family):
@@ -74,6 +102,8 @@ def apply_inbox():
     if not isinstance(items, list):
         return []
     L = _load()
+    if L.get(UNREADABLE):
+        return []  # nothing is marked applied, so the next evening adds them
     done = set(L.get("inbox_applied") or [])
     applied = []
     for e in items:
