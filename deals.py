@@ -3,7 +3,11 @@
 Power deals: big tech buying nuclear power for data centers (researched Nov 2026). Moves CEG, VST and TLN.
 Fuel policy: the US ban on Russian enriched uranium, the biggest long-run driver for Centrus (LEU).
 Event study (research/trial_ledger.json: power_deal_events): the jump comes on the announcement day
-(dealmaker +8.8% average, rivals +5%); buying after that day's close was a coin flip, and the 2026 deals faded.
+(dealmaker +7.1% average, rivals +4.6%, 8 deals); buying after that day's close was a coin flip, and two of the three
+2026 deals faded.
+Dec 5 2026: the Vistra-Amazon Comanche Peak deal (Sep 29 2025) was missing from the list, so a "Vistra signs deals with AWS
+and Meta" headline was pushed as news 14 months later. Added, with its day measured from official prices (-4.5%; the buyer
+was not named that day), and the averages recomputed over all 8.
 """
 import datetime as dt
 
@@ -16,6 +20,9 @@ DEALS = [
      "size_mw": 1121, "years": 20, "day0_pct": -0.1},
     {"date": "2025-06-11", "seller": "TLN", "buyer": "Amazon (AWS)", "what": "Up to 1,920 MW of Susquehanna's output for at least 16 years (through the grid)",
      "size_mw": 1920, "years": 16, "day0_pct": 7.7},
+    {"date": "2025-09-29", "seller": "VST", "buyer": "Amazon (AWS)", "what": "20-year deal (options for 20 more) for 1,200 MW from Comanche Peak "
+     "(Texas), deliveries from late 2027; the buyer was not named on the day and was later named as AWS", "size_mw": 1200, "years": 20,
+     "day0_pct": -4.5},
     {"date": "2026-01-09", "seller": "VST", "buyer": "Meta", "what": "20-year deals for 2,176 MW from Perry and Davis-Besse plus 433 MW of uprates; "
      "same day Meta also backed Oklo (1.2 GW campus in Ohio) and TerraPower", "size_mw": 2609, "years": 20, "day0_pct": 10.5,
      "also": ["OKLO"]},
@@ -28,9 +35,9 @@ WATCH = ["Constellation's Quad Cities reactors come up for relicensing in 2029 a
          "Power bills in the PJM region rose as data centers grew; politics on who pays is the main risk to new deals.",
          "Constellation's 'Peak+' program (first deal 270 MW, 20 years, from 2028) ties nuclear to new power plants."]
 
-HISTORY = ("Past deals: the stock that signed jumped +8.8% on average on the day (median +10.5%) and its rivals +5%. "
-           "Buying after the day's close was a coin flip: 5 days later -7% to +18%, and the 2026 deals were lower 20 days later. "
-           "7 deals only: context, not a rule.")
+HISTORY = ("Past deals: the stock that signed rose +7.1% on average on the day (median +9.1%; 5 of the 8 rose) and its rivals +4.6%. "
+           "Buying after the day's close was a coin flip: 5 days later -7% to +18%, and two of the three 2026 deals were lower 20 days "
+           "later. 8 deals only: context, not a rule.")
 
 POLICY = [
     {"item": "US ban on Russian enriched uranium", "status": "In force since Aug 11 2024 and lasts until the end of 2040. "
@@ -49,14 +56,23 @@ SELLERS = {"constellation": "CEG", "vistra": "VST", "talen": "TLN", "oklo": "OKL
 BUYERS = ("microsoft", "amazon", "aws", "google", "alphabet", "meta", "oracle", "openai", "apple", "nvidia", "xai")
 
 
-def is_deal_news(text):
+DEAL_WORDS = ("deal", "agreement", "contract", "sign", "ppa", "supply")
+
+
+def is_deal_news(text, title=None):
+    """'policy' (the Russian-fuel ban), 'deal' (a seller of ours with a big-tech buyer or data-center words, and a deal word)
+    or None. With the headline given, the headline itself has to name the seller or carry a deal word: a market round-up
+    whose summary mentions Vistra and a contract in passing is not deal news (Dec 5 2026: "Texas' Data Center Boom Faces a
+    Roadblock - But These 2 Power Stocks Have Options" went out as POWER DEAL NEWS)."""
     t = (text or "").lower()
     if any(k in t for k in ("russian uranium", "russian enriched", "tenex", "uranium import")) or \
             ("russia" in t and any(k in t for k in ("enriched uranium", "centrus", "enrichment", "nuclear fuel"))):
         return "policy"
     seller = any(s in t for s in SELLERS)
-    if seller and (any(b in t for b in BUYERS) or any(k in t for k in KEYWORDS[:6])) and any(w in t for w in ("deal", "agreement", "contract", "sign", "ppa", "supply")):
-        return "deal"
+    if seller and (any(b in t for b in BUYERS) or any(k in t for k in KEYWORDS[:6])) and any(w in t for w in DEAL_WORDS):
+        h = (title or "").lower()
+        if title is None or any(s in h for s in SELLERS) or any(w in h for w in DEAL_WORDS):
+            return "deal"
     return None
 
 

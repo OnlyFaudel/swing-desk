@@ -985,9 +985,10 @@ def license_changes(st, today, ch):
         elif licenses.is_big(c):
             big = "DATE MOVED" if c["type"] == "moved" else ("MILESTONE DONE" if c["type"] == "done" else "SCHEDULE PAGE")
             feed.post("engineer", txt, tk, kind="alert", art={"big": big, "sub": str(c.get("project"))[:90]})
-            ew = st.setdefault("event_watch", [])  # the page's licensing alerts card
-            ew.append({"date": str(today), "kind": "license", "title": txt[:160], "tickers": tk})
-            del ew[:-60]
+            ew = st.setdefault("event_watch", [])  # the page's licensing alerts card, and what later headlines are checked against
+            ew.append({"date": str(today), "at": market.now_et().strftime("%H:%M"), "kind": "license", "title": txt[:160], "tickers": tk,
+                       "topic": ("license:" + str(c["project"])[:60]) if c.get("project") else None})
+            del ew[:-250]
             if set(tk) & (set(licenses.CORE) | held | jt) or c["type"] in ("moved", "done"):
                 notify(f"Licensing: {big.lower()}", _trim(txt, 300), tags="calendar", who="engineer")
         elif quiet < 5:
@@ -4601,10 +4602,14 @@ def _trim(txt, n):
     return cut[:cut.rfind(" ")].rstrip(",;:") + "…"
 
 
-def event_watch(st, items, today):
-    """Big producer cuts (Kazatomprom, Cameco...) and NRC licensing news get their own alert with history attached.
-    Same story from a second outlet is skipped; routine NRC paperwork goes to the page quietly, no phone buzz."""
+def event_watch(st, items, today, now=None):
+    """Big producer cuts (Kazatomprom, Cameco...), NRC licensing news and power deals get an alert with history attached.
+    One push per topic, at normal priority, and none for a story the desk already has: an earlier alert, a deal on our list,
+    a licence our calendar has marked done, an old article (pushpolicy.news_verdict; Faudel, Dec 5: a 5:44 AM push repeated
+    a licence issued five days earlier, and three "Power deal news" pushes in an hour were about deals signed long before).
+    What is held back goes to the page with the reason; routine NRC paperwork goes there quietly as before."""
     import hashlib
+    now = now or market.now_et()
     sent = st.setdefault("event_watch", [])
     done = []
     for it in items:  # 'licence issued' headlines: every outlet counts here, before the same-story filter below drops them
@@ -4616,71 +4621,107 @@ def event_watch(st, items, today):
     if done:
         license_changes(st, today, done)
         st["license_view"] = licenses.summary()
-    n_today = sum(1 for e in sent if e.get("date") == str(today))
+    stamp = {"date": str(today), "at": now.strftime("%H:%M")}
+    n_today = sum(1 for e in sent if e.get("date") == str(today) and e.get("push") is not False and e.get("kind") != "routine")
+    said = sum(1 for e in sent if e.get("date") == str(today) and e.get("said"))
+    lead, pending = {}, []  # this batch's pushes by topic: a later headline on the same topic rides along with the first
     for it in items:
-        if n_today >= 4:
-            break
-        text = f"{it.get('title', '')} {it.get('summary', '')}"
+        title = it.get("title") or ""
+        text = f"{title} {it.get('summary', '')}"
         sh, lic = shocks.is_supply_shock(text), licenses.is_license_news(text)
-        dl = None if (sh or lic) else deals.is_deal_news(text)
+        dl = None if (sh or lic) else deals.is_deal_news(text, title)
         if not (sh or lic or dl):
             continue
-        key = "ev:" + hashlib.sha1((it.get("title") or "")[:80].lower().encode()).hexdigest()[:12]
+        key = "ev:" + hashlib.sha1(title[:80].lower().encode()).hexdigest()[:12]
         if st["flags"].get(key):
             continue
         st["flags"][key] = True
-        w = _ev_words(it.get("title"))
-        recent = [e for e in sent if e.get("date", "") >= str(today - dt.timedelta(days=3))]
-        if w and any(len(w & _ev_words(e.get("title"))) / max(1, len(w | _ev_words(e.get("title")))) >= 0.5 for e in recent):
-            continue  # same story, different outlet
-        routine = bool(lic and not sh and _ROUTINE.search(it.get("title") or ""))
-        if routine:
-            feed.post("engineer", f"Routine NRC paperwork (no phone alert): {it.get('title')}", [], kind="news")
-            sent.append({"date": str(today), "kind": "routine", "title": it.get("title"), "tickers": []})
+        if lic and not sh and _ROUTINE.search(title):
+            feed.post("engineer", f"Routine NRC paperwork (no phone alert): {title}", [], kind="news")
+            sent.append({**stamp, "kind": "routine", "title": title, "tickers": [], "push": False})
+            continue
+        kind = "supply" if sh else (dl or "license")
+        try:
+            v = pushpolicy.news_verdict(kind, it, now, sent, site=(sh or {}).get("site"))
+        except Exception as e:  # the check itself broke: alert as before rather than lose the news
+            print("news verdict", type(e).__name__, str(e)[:120])
+            v = {"push": True, "why": "", "topic": None, "code": None}
+        if v["push"] and n_today >= 4:
+            v = {**v, "push": False, "why": "today's four news alerts are used up", "code": "cap"}
+        entry = {**stamp, "kind": kind, "title": title, "tickers": [], "topic": v.get("topic")}
+        if not v["push"]:
+            entry.update(push=False, code=v.get("code"), why=str(v["why"])[:200])
+            ld = lead.get(v["topic"]) if v.get("topic") else None
+            if ld is not None and v.get("code") in ("topic", "story"):
+                ld["more"].append(title)  # same topic as a push in this batch: it goes out with that one
+            elif v.get("code") in ("old", "done", "on_file", "cap") and said < 6:
+                said += 1  # on the page with the reason; a second outlet's copy of an alert we sent is just dropped
+                entry["said"] = True
+                feed.post("engineer", f"No phone alert for this one, the desk already has it: {title}. Why: {v['why']}.", [], kind="news")
+            sent.append(entry)
             continue
         n_today += 1
         if sh:
             who = shocks.beneficiaries(sh["site"], T)
             h = shocks.HISTORY
-            body = (f"Supply shock watch: {it.get('title')}. In the last {h['events']} big producer cuts, the other miners averaged "
+            body = (f"Supply shock watch: {title}. In the last {h['events']} big producer cuts, the other miners averaged "
                     f"{h['other_miners_5d_avg_pct']:+.1f}% over 5 days and {h['other_miners_20d_avg_pct']:+.1f}% over 20 days, but only "
                     f"{h['up_after_20d']} went up. {h['note']} Watching {', '.join(who)}.")
-            kind, tick, title = "supply", who, f"SUPPLY SHOCK? {sh['site'].title()}"
+            tick, big = who, f"SUPPLY SHOCK? {sh['site'].title()}"
         elif dl:
             who = deals.tickers_for(text) if dl == "deal" else ["LEU", "CCJ"]
-            body = (f"Power deal news: {it.get('title')}. {deals.HISTORY}" if dl == "deal" else
-                    f"Fuel policy news: {it.get('title')}. The US ban on Russian enriched uranium allows exceptions only until Jan 1 2028; "
+            body = (f"Power deal news: {title}. {deals.HISTORY}" if dl == "deal" else
+                    f"Fuel policy news: {title}. The US ban on Russian enriched uranium allows exceptions only until Jan 1 2028; "
                     "Centrus (LEU) gets well over half its supply through 2027 from Russia.")
-            kind, tick, title = dl, who, ("POWER DEAL NEWS" if dl == "deal" else "RUSSIAN URANIUM NEWS")
+            tick, big = who, ("POWER DEAL NEWS" if dl == "deal" else "RUSSIAN URANIUM NEWS")
         else:
             who = licenses.tickers_for(text)
-            body = f"Licensing news: {it.get('title')}. {licenses.calendar_line(text)} {licenses.history_line()}"
+            body = f"Licensing news: {title}. {licenses.calendar_line(text)} {licenses.history_line()}"
             for mv in licenses.news_moves(text):  # slip or early words about a tracked project: logged; the official page confirms
                 licenses.log({"seen": str(today), "type": "news", "milestone": mv["milestone"], "project": mv["project"],
-                              "row": f"news says {mv['direction']} ({mv['words']}): {it.get('title')}"[:200], "before": mv["official_date"],
+                              "row": f"news says {mv['direction']} ({mv['words']}): {title}"[:200], "before": mv["official_date"],
                               "after": None, "url": it.get("link") or it.get("url"), "tickers": mv["tickers"][:5]})
                 body += (f" The headline says {mv['project']} may move {mv['direction']} ('{mv['words']}'); the official date on file is "
                          f"{mv['official_date'] or 'none'}. The evening check of the official page will confirm or not.")
-            kind, tick, title = "license", who, "NRC LICENSING NEWS"
-        rd = ""
+            tick, big = who, "NRC LICENSING NEWS"
+        entry["tickers"] = tick[:4]
+        sent.append(entry)
+        p = {"it": it, "sh": sh, "dl": dl, "lic": lic, "body": body, "tick": tick, "big": big, "entry": entry, "more": []}
+        pending.append(p)
+        if v.get("topic"):
+            lead.setdefault(v["topic"], p)
+    for p in pending:
+        it, sh, dl, lic, title = p["it"], p["sh"], p["dl"], p["lic"], p["it"].get("title") or ""
+        rd, on_file = "", False
         if DESK.get("d") and DESK["d"].available:
             try:
-                r = DESK["d"].ask("engineer", "fast", "Plant Engineer: a headline just hit about uranium supply or reactor licensing. In 2 short "
-                                  "plain sentences: what physically changes (pounds of uranium, a reactor's timeline) and which of our "
-                                  "stocks it really affects. Say plainly if it is minor or already known. "
-                                  '{"say":"","to":"team"}', {"headline": it.get("title"), "summary": it.get("summary", "")[:300],
+                r = DESK["d"].ask("engineer", "fast", "Plant Engineer: a headline just hit about uranium supply, reactor licensing or a "
+                                  "power deal. In 2 short plain sentences: what physically changes (pounds of uranium, a reactor's timeline, "
+                                  "megawatts sold) and which of our stocks it really affects. Say plainly if it is minor. Set on_file to "
+                                  "true ONLY when the headline reports nothing beyond an entry already listed in "
+                                  "power_deals_and_fuel_policy or license_tracker below, and name that entry and its date in say; a new "
+                                  "deal, buyer, plant, date or decision is never on file, and when unsure it is false. "
+                                  '{"say":"","on_file":false,"to":"team"}', {"headline": title, "summary": it.get("summary", "")[:300],
+                                                            "also_in_this_batch": p["more"][:3],
                                                             "history": shocks.HISTORY if sh else (deals.HISTORY if dl else licenses.history_line()),
                                                             "power_deals_and_fuel_policy": deals.summary() if dl else None,
                                                             "license_tracker": licenses.summary() if lic else None,
                                                             "plants_now": plant.snapshot(st)}, max_tokens=350)
                 rd = r.get("say") or ""
+                on_file = r.get("on_file") is True and not sh and bool(rd)
             except Exception as e:
                 print("event watch engineer", e)
-        feed.post("engineer", body + (f"\n\nPlant Engineer: {rd}" if rd else ""), [t for t in tick if t][:4], kind="alert",
-                  art={"big": title, "sub": (it.get("title") or "")[:90]})
-        notify(title, _trim(it.get("title"), 140) + (f" | {_trim(rd, 260)}" if rd else ""), tags="warning" if sh else ("handshake" if dl else "scroll"), priority="high", who="engineer")
-        sent.append({"date": str(today), "kind": kind, "title": it.get("title"), "tickers": tick[:4]})
-    del sent[:-60]
+        if on_file:  # the engineer checked it against our own lists: nothing new in it, so the page gets it and the phone doesn't
+            p["entry"].update(push=False, said=True, why=f"the Plant Engineer finds nothing new in it: {_trim(rd, 160)}")
+            feed.post("engineer", f"No phone alert for this one, the desk already has it: {title}.\n\nPlant Engineer: {rd}",
+                      [t for t in p["tick"] if t][:4], kind="news")
+            continue
+        also = ("\n\nAlso on this: " + "; ".join(_trim(x, 110) for x in p["more"][:3])) if p["more"] else ""
+        feed.post("engineer", p["body"] + (f"\n\nPlant Engineer: {rd}" if rd else "") + also, [t for t in p["tick"] if t][:4], kind="alert",
+                  art={"big": p["big"], "sub": title[:90]})
+        notify(p["big"], _trim(title, 140) + (f" (+{len(p['more'])} more on this)" if p["more"] else "")
+               + (f" | {_trim(rd, 260)}" if rd else ""), tags="warning" if sh else ("handshake" if dl else "scroll"), who="engineer")
+    del sent[:-250]
 
 
 # ======================================================================= news (agents: veto + exits)

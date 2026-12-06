@@ -765,7 +765,7 @@ function stockState(t){
     const mv=((S.movers||{}).list||[]).slice(0,8);
     const movers=mv.length?mv.map(m=>`<div class="kv"><span><b style="color:var(--ink)">${esc(m.ticker)}</b>${m.core?"":" <small>(related)</small>"}: ${esc(m.why.join(", "))}</span><b>${money(m.price)}</b></div>`).join(""):`<p class="mut" style="font-size:13px;margin:0">No stock is in a big-move setup right now.</p>`;
     const lastQ=(S.questions||[]).slice(-1)[0];
-    const lv=(S.license_view||{}).projects||[], ew=(S.event_watch||[]).slice(-3).reverse();
+    const lv=(S.license_view||{}).projects||[], ew=(S.event_watch||[]).filter(e=>e.push!==false).slice(-3).reverse();
     const lic=lv.map(p=>`<div class="kv" title="${esc(p.why_it_matters||"")}"><span><b style="color:var(--ink)">${esc(p.project)}</b><br><small>${esc(p.status)} Next: ${esc(p.next)} (${esc(p.window)})</small></span><b>${esc((p.tickers||[]).slice(0,2).join(" "))}</b></div>`).join("");
     const evs=ew.map(e=>`<div class="kv"><span><small>${esc(fd(e.date))}</small> ${esc(String(e.title||"").slice(0,90))}</span><b class="${e.kind==="supply"?"neg":""}">${({supply:"supply",license:"NRC",deal:"deal",policy:"Russia"})[e.kind]||e.kind}</b></div>`).join("");
     const rs=S.radar_score||{}, dv=S.deals_view||{};

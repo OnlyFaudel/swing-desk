@@ -393,23 +393,56 @@ def _ts_day(ts):
         return None
 
 
+def _score(title, m):
+    """How well a headline's words fit a milestone's (construction permit, restart, renewal...)."""
+    t = title.lower()
+    tw = set(re.findall(r"[a-z]{6,}", t))
+    w = (m.get("what") or "").lower()
+    s = sum(3 for k in TARGET_WORDS if k in t and k in w)
+    s += 2 if re.search(r"licen[cs]", t) and re.search(r"licen[cs]|decision", w) else 0
+    s += 2 if "permit" in t and "permit" in w else 0
+    s += 1 if re.search(r"approv|authori", t) and re.search(r"approv|decision|licen|authori|permit|restart", w) else 0
+    return s + min(2, len(tw & (set(re.findall(r"[a-z]{6,}", w)) - {"nuclear", "decision", "reactor", "approves", "issues"})))
+
+
 def _target(title, ms):
     """The open milestone a 'licence issued' headline is about: its words match the milestone's (construction permit,
     restart, renewal...), and between equals the decision the others lead to (checkpoint_for) wins."""
-    t = title.lower()
-    tw = set(re.findall(r"[a-z]{6,}", t))
     open_ = [m for m in ms if m.get("status") != "done"]
     ends = {m.get("checkpoint_for") for m in ms}
+    best = max(open_, key=lambda m: (_score(title, m), m["id"] in ends), default=None)
+    return best if best and _score(title, best) >= 2 else None  # 'approval' alone is too vague (Holtec's Palisades vs its SMR site)
 
-    def score(m):
-        w = (m.get("what") or "").lower()
-        s = sum(3 for k in TARGET_WORDS if k in t and k in w)
-        s += 2 if re.search(r"licen[cs]", t) and re.search(r"licen[cs]|decision", w) else 0
-        s += 2 if "permit" in t and "permit" in w else 0
-        s += 1 if re.search(r"approv|authori", t) and re.search(r"approv|decision|licen|authori|permit|restart", w) else 0
-        return s + min(2, len(tw & (set(re.findall(r"[a-z]{6,}", w)) - {"nuclear", "decision", "reactor", "approves", "issues"})))
-    best = max(open_, key=lambda m: (score(m), m["id"] in ends), default=None)
-    return best if best and score(best) >= 2 else None  # 'approval' alone is too vague (Holtec's Palisades vs its SMR site)
+
+def already_done(title, text="", today=None, fresh_days=2):
+    """The milestone a licence headline repeats: one our calendar has had marked done for `fresh_days` days or more, so the
+    desk has it and the phone doesn't need it again (Dec 5 2026, 5:44 AM: "NRC issues license for GLE's laser enrichment
+    facility", done and on the page since Nov 30; Dec 4: Long Mott's construction permit, done since Nov 9).
+    Read from the headline (the summary only when it names one project). A headline about what is still ahead (an
+    application, a hearing, a lawsuit, a delay) is never a repeat. Returns the milestone, else None."""
+    today = today or dt.date.today()
+    if not title or NOT_YET.search(title) or SLIP.search(title):
+        return None
+    projs = projects_in(title)
+    if not projs:
+        allp = projects_in(text)
+        projs = allp if len(allp) == 1 else {}
+    cut = str(today - dt.timedelta(days=fresh_days))
+    ms_all = milestones()
+    for proj in projs:
+        ms = [m for m in ms_all if m["project"] == proj]
+        old = [m for m in ms if m.get("status") == "done" and m.get("done_on") and str(m["done_on"]) <= cut]
+        open_ = [m for m in ms if m.get("status") != "done"]
+        if not old:
+            continue
+        best = max(old, key=lambda m: (_score(title, m), m.get("checkpoint_for") is None))
+        if _score(title, best) < 2:  # not about a decision we have (a new kind of licence for the same project)
+            continue
+        if not open_:  # everything on this project's calendar is decided: a headline about that decision repeats it
+            return best
+        if DONE_WORDS.search(title) and DONE_OBJ.search(title) and _score(title, best) > max(_score(title, m) for m in open_):
+            return best
+    return None
 
 
 def _chain(mid, ms):
