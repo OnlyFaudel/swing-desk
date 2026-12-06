@@ -371,7 +371,11 @@ def for_news(item, ticker=None, cards=None):
 
 def check(events, cards=None, today=None):
     """Grade each event whose 5 days are up against its card's median for that stock; a miss beyond the card's usual
-    range is logged as a failure ("card broke"). Returns [(card, ticker, date, expected, actual, ok)]."""
+    range is logged as a failure ("card broke"). Returns [(card, ticker, date, expected, actual, ok)].
+    Dec 5 2026: graded on the stock's move vs the group (x5: its 5 days minus the basket's) whenever the event has it,
+    against the card's own vs-the-group median when that has 5+ examples. Graded on raw moves, 93 of the 95 breaks logged
+    Nov 8-27 pointed the way the whole group went (two weeks down, then the rebound): the log was measuring the sector's
+    swing, not broken cards. Events with no group reading are graded on the raw move, as before."""
     import failures
     cards = cards or load()
     out = []
@@ -384,12 +388,17 @@ def check(events, cards=None, today=None):
             s = ((cards.get(cid) or {}).get("stocks") or {}).get(e["ticker"])
             if not s or not s["moves"].get("r5") or s["n"] < 5:
                 continue
-            exp = s["moves"]["r5"]["median"]
-            ok = np.sign(exp) == np.sign(e["r5"]) or abs(e["r5"] - exp) < 3
-            out.append((cid, e["ticker"], e["date"], exp, e["r5"], bool(ok)))
+            exp, act, vs, n_ = s["moves"]["r5"]["median"], e["r5"], "", s["n"]
+            if e.get("x5") is not None:  # the stock's own part of the move: what the card is about
+                act, vs = e["x5"], " vs the group"
+                x = s["moves"].get("x5")
+                if x and x.get("n", 0) >= 5 and x.get("median") is not None:
+                    exp, n_ = x["median"], x["n"]
+            ok = np.sign(exp) == np.sign(act) or abs(act - exp) < 3
+            out.append((cid, e["ticker"], e["date"], exp, act, bool(ok)))
             if not ok:
-                failures.log("card_broke", f"{CARDS[cid][0]} card: {e['ticker']} {exp:+.1f}% over 5 days (median of {s['n']})",
-                             f"{e['r5']:+.1f}% after \"{(e.get('title') or '')[:90]}\"", tickers=[e["ticker"]], tags=[cid],
+                failures.log("card_broke", f"{CARDS[cid][0]} card: {e['ticker']} {exp:+.1f}%{vs} over 5 days (median of {n_})",
+                             f"{act:+.1f}%{vs} after \"{(e.get('title') or '')[:90]}\"", tickers=[e["ticker"]], tags=[cid],
                              key=f"card|{cid}|{e['ticker']}|{e['date']}", day=e["date"])
     return out
 
