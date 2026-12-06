@@ -3816,6 +3816,37 @@
     "LEU"
    ],
    "source": "https://snowball-analytics.com/tools/single-stock-etfs/oklo"
+  },
+  {
+   "topic": "Practice support-level buys (Patient Levels on the wide list): the four weeks to Dec 4 2026, and the 'high beta' and 'AI chips' failure clusters",
+   "answer": "Hunter, Dec 5 2026, from the practice book (data/shadow/trades.jsonl, 9,959 closed trades since Jan 2024) and official daily prices. Trades closed Nov 7-Dec 4: 331, of which 285 lost (86%), -0.45R a trade, against 67% losers and +0.23R over the whole record. Every group lost alike: high beta 89%, uranium/nuclear 87%, AI chips 87%, scarce materials 85%, AI power 81%, megacap 77%. 73% of the losers were bought Nov 9-24, when the group baskets fell 14-16% (S&P -2.2%) and 95% of level buys lost; buys from Nov 25 to Dec 2 lost 60% of the time and made +1.08R a trade. The 86% is at about the 99th percentile of all 28-day windows since 2024; the earlier stretches above 80% (Aug 2024, Mar-Apr 2025, Nov 2025) were followed by ordinary or better months (+0.22R, +1.34R, +0.23R over the next 28 days; three cases, not a test). High beta is not worse than the other groups: -0.72R on the same buy days in the window (t -1.85, 19 days), -0.02R over the record (t -0.23). The failure log ranked it first because failures.py reads the last 3,000 lines of a file that is not in time order (2,226 of them are high beta), so it logged all 72 high-beta losers but only 27 of uranium/nuclear's 69; and its flag (60%+ losers) sits below the setup's normal 67%.",
+   "verdict": "The practice level buys had one of their worst four-week stretches since 2024 in every group because the groups slid 14-16% on Nov 9-24, not because of high-beta or AI-chip stocks; results since Nov 25 are back to normal, and the 'high beta' ranking came from a file-order slip in the failure log.",
+   "status": "ops",
+   "tickers": [],
+   "roles": [
+    "level",
+    "pm",
+    "risk",
+    "researcher",
+    "strategist"
+   ],
+   "expires": "2026-12-26",
+   "source": "research/hunt/log.md 2026-12-05 19:20; research/hunt_paper_loss_clusters.py"
+  },
+  {
+   "topic": "Skip or shrink practice level buys when volatility is high (VIX level or jump, wide hourly ranges, S&P below its 10-day average)?",
+   "answer": "Hunter, Dec 5 2026: 10 splits on the 9,959 practice Patient Levels trades (hourly engine, Jan 2024-Dec 2026), halves at Aug 2025, each reading taken before the buy (prior close), t on day averages. VIX 20+: +0.42R against +0.27R older (t +1.90), +0.23R against +0.14R newer (t -0.02). VIX 22+ and 25+: t +1.35 / -0.55 and +0.78 / -0.85. VIX up 15% or 30% in 5 sessions: t between -0.54 and +0.20. Hourly range 1.5%, 2%, 2.5% or 3% of price or more: losers rise from 58-68% to 72-81% of trades but the day-average R is no worse (t between -0.46 and +0.70). S&P below its 10-day average: t -0.10 / +0.63. Nothing reaches t 2 in either half and the signs flip between halves (bar for the family level_fill_context with these trials: about 2.5). Only one era of hourly data, so 2016-20 could not be run. Fits the Nov 25 finding that the S&P's own move before the fill does not matter; what does show in both halves is the stock's own group being below its 10-day average (already in the practice notes).",
+   "verdict": "Don't propose a VIX, hourly-range or S&P-trend filter for level buys: 10 variants, none clears t 2 in either half and the signs flip.",
+   "status": "rejected",
+   "tickers": [],
+   "roles": [
+    "level",
+    "pm",
+    "risk",
+    "researcher",
+    "strategist"
+   ],
+   "source": "research/hunt_paper_loss_clusters.py; trials: 12 in level_fill_context (10 splits + 2 group comparisons)"
   }
  ],
  "format": "Each fact: topic, answer (full evidence), verdict (one line), status (live | practice | rejected | context | event | ops), tickers, roles, optional expires (YYYY-MM-DD). factbook.py sends each agent the full answer only for the few facts relevant to what it is looking at, one line for the rest, and the rejected ideas as a do-not-propose list."
