@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05",
+ "updated": "2026-12-06",
  "note": "Every rule variant ever backtested counts as a trial. Add to it whenever research tests something new.",
  "strategies": {
   "patient_levels": {
@@ -159,8 +159,9 @@
    "verdict": "2026-11-23 (13 nuclear stocks, hourly bars Dec 2023-Nov 2026, 9,158 stock-days): the first hour is weak on average (-0.2 to -0.3%) on every gap size except gap-downs of 2%+ (+0.3%, halves disagree). Its low sits 2-3% under the open. Limit buys 1-3% under the open: ~80% of first-hour fills trade at the limit again after 10:30 anyway, and the ~20% that only fill in the first hour are the best trades (+4.5% to +5.2% by the close). So waiting until 10:30 gets no better price and drops the best fills. Kept: orders go in at 9:31 after the open prints (setups the open already broke are dropped first). Not adopted: orders before the bell (they fill at the open even when the stock gaps through support)."
   },
   "power_deal_events": {
-   "trials": 2,
-   "verdict": "2026-11-23 (7 big-tech nuclear power deals, Mar 2024-Oct 2026: AWS-Talen x2, Microsoft/Meta/Amazon/Google-Constellation, Meta-Vistra): the stock that signed rose +8.8% on the day (median +10.5%), rivals CEG/VST/TLN +5.0%, SPY +0.1%. Buying after the announcement-day close: 5 days later -7% to +18%; 20 days later -12% to +10%, and every 2026 deal was lower 20 days later except one. The move happens on the day; too few deals for a rule. Adopted as alerts + context (deals.py), with the no-chase guard covering +15% days."
+   "trials": 3,
+   "verdict": "2026-12-05 19:20 chat: power-deal event study re-measured with the deal it was missing: Vistra-Amazon, Comanche Peak, 1,200 MW, announced Sep 29 2025 with the buyer unnamed (found Dec 5, when a 'Vistra signs deals with AWS and Meta' headline was pushed as news). Official daily prices: the seller's day, rivals CEG/VST/TLN, 5 and 20 sessions after that day's close; the six other days the official files cover match the list -> context only, as before: 8 deals, seller +7.1% on the day (median +9.1%, 5 of 8 up), rivals +4.6%, SPY +0.2%; the new one: VST -4.5% on the day, +1.2% after 5 sessions, +0.7% after 20, inside the old ranges (5 sessions -7% to +18%); Talen's Mar 4 2024 day (+12.7%) is from before its Nasdaq listing and isn't in the official files; no rule",
+   "source": "deals.py HISTORY (alerts and agent context)"
   },
   "group_exposure_caps": {
    "trials": 9,
@@ -580,8 +581,9 @@
    "verdict": "2026-11-25 04:55. supply_cut_news, selloff_leadership: both rejected. Options data still only 2 days (Nov 23-24)."
   },
   "level_fill_context": {
-   "trials": 9,
-   "verdict": "2026-11-25 05:05 (round 34, new features on shadow_desk 9,844 hourly level trades 2024-01..2026-11 joined with daily data; halves at 2025-08-01 plus nuclear vs others). Below 200-day: R +0.218 vs +0.345 (t -1.9) / +0.021 vs +0.235 (t -3.4); nuclear +0.052 vs +0.232 (t -2.2), others +0.142 vs +0.313 (t -3.1). Below by 20%+: t -0.4 / -1.6. Above 200-day by 30%+: t +0.6 / +2.9. Within 5% of 6-month weekly low: +0.096 vs +0.320 (t -2.0) / +0.031 vs +0.168 (t -1.3); nuclear t -0.9, others t -2.3. 40%+ above weekly low: t +1.9 / +4.6 / +1.9 / +4.4. S&P move before the fill (strictly earlier bars; 5,246 fills, 9:30 fills excluded): down 1%+ t -0.4 / +0.6 (nothing); up 0.5%+ t +1.7 / +1.2 / +1.6 / +2.4 (weak). A first version used the fill bar's own S&P close and showed t -3.4 / +5.5: LOOK-AHEAD, discarded. Candidate sizing rule (smaller level buys below the 200-day) consistent in 4 splits but one era: fact for agents, re-test as more shadow trades accrue. ACCOUNT SIM 2026-11-25 05:15 (round 35; shadow trades as a portfolio, 20% per trade, max 4 open, 0.1% cost, same-bar exits fixed): lineup 10 names: base +28.7%/yr (worst -32.8%, 1,810 trades), half below 200d +27.9% (-25.7%), skip below 200d +29.4% (-19.8%, 1,196 trades); halves: older +23.6 / +21.7 / +24.0 (dd -32.6 / -25.4 / -19.5), newer +31.5 / +32.6 / +32.5 (dd -17.6 / -15.4 / -15.4). Whole practice universe: base +23.0% (-42.1%), half +28.3% (-30.3%), skip +30.9% (-33.3%); halves base 62.4 / 56.5, skip 46.4 / 29.9 (skip hurts there). On the live lineup the skip keeps return and cuts drawdown in both halves; still one era (2024-26): PROPOSED to the owner, not switched on. LONG-HISTORY PROXY 2026-11-25 05:25 (round 36): daily support bounce (close within 2% above a held 20-day low, stop 2% under, +1.5R target, 15d, 0.2% cost, one per stock per 5 days). Ours (88) 2008-18: above 200d +0.050R (n 4,313) vs below +0.069R (n 3,632), t -0.8; 2019-26 +0.041 (n 3,158) vs +0.101 (n 2,597), t -1.9. Wide (140): +0.086 vs +0.077 (t +0.5); -0.023 vs +0.042 (t -2.7). The proxy does NOT confirm (if anything below-200d bounces were better). Proposal DOWNGRADED: not proposed as a rule; agents told to size down a little, not skip."
+   "trials": 21,
+   "verdict": "2026-12-05 19:15 hunter: practice book (9,959 hourly Patient Levels trades, Jan 2024-Dec 2026), halves at Aug 2025, t on day averages: VIX at the prior close 20/22/25+, VIX up 15%/30% in 5 sessions, hourly range 1.5/2/2.5/3%+ of price, S&P below its 10-day average (10 splits), plus high beta and AI chips against the other groups on the same buy days (2) -> rejected: no split reaches t 2 in either half and the signs flip (largest VIX 20+: t +1.90 older, -0.02 newer); high beta vs rest -0.02R, t -0.23 on the whole record; one era of hourly data, 2016-20 not available; simulator not run (nothing to adopt)",
+   "source": "failure_pattern-f1ce4e275e, failure_pattern-5e3d9b4629"
   },
   "night_round_34_2026_11_25": {
    "trials": 9,
@@ -723,9 +725,9 @@
    "source": "exp-20261201-1"
   },
   "pjm_auction": {
-   "trials": 60,
-   "verdict": "2026-12-05 05:15 night_shift: round 148: PJM auction results days 2016-26, CEG / VST / TLN each vs SPY, day 0 / next 5 / next 20 sessions, split by cleared-at-the-cap and by price up vs the prior auction (10 auctions; CEG 6, VST 9, TLN 4) -> rejected as a sizing rule: at the cap (n 3) day 0 +2.1% to +4.2%, next 20 -3.4% to -7.0% (7 of 9 stock-cases down); 2016-20 has only VST and 2 auctions, so the both-halves test cannot be met",
-   "source": "research_queue 2026-12-02 Questioner: event study on PJM capacity auction results days, split by cleared at the cap"
+   "trials": 64,
+   "verdict": "2026-12-06 00:23 explorer: round 157 A: CEG/VST/TLN average minus XLU in the 5 sessions up to the PJM results posting and in sessions -10 to -5, 10 auctions 2016-26, with NRG+PEG as the independent group; official daily prices -> rejected: last 5 sessions -0.9% (t -0.4, 9 auctions); sessions -10 to -5 -2.5% (t -2.3), 2021-26 only (-3.0%, t -2.6, n 7; one 2016-20 auction +0.8%); check group same sign, t -1.5; no costs, simulator not run",
+   "source": "owner hand-off Dec 5 (Send everything): PJM pre-auction drift"
   },
   "analyst_actions": {
    "trials": 12,
@@ -773,9 +775,9 @@
    "source": "Faudel 2026-12-01 19:14 item 3"
   },
   "investor_days": {
-   "trials": 30,
-   "verdict": "2026-12-01 23:55 creator: Company investor/analyst days (65 dated events 2016-26, nuclear core + power/grid related; research/investor_days.json): run-up from announcement, 5 sessions into, event day, 5 and 20 after, vs SPY and XLU, groups and targets/earnings slices, random-date placebo (research/round118_investor_days.py) -> Rejected: week-before sag -1.5% (t -2.8) only significant in 2021-26 (2016-20 t -0.9); event-day and after windows not significant; speculative names' event pops faded within 20 sessions.",
-   "source": "creator thread 3"
+   "trials": 34,
+   "verdict": "2026-12-06 00:23 explorer: round 157 B: stock down 7%+ or 5%+ in the session before its investor day or earnings date, next 1 and 5 sessions vs SPY, against the same stocks' other drops; 65 investor days + SEC earnings dates, 27 stocks, 2016-26, per-day averages -> rejected: 6 cases on 5 days at 7%+ (2 rebounded, +2.5%, t 0.4, one case before 2021); 5%+: 12 days, +1.3% (t 0.3); other 7%+ drops +1.9% over 5 sessions (t 3.5, 51% up); no costs, simulator not run",
+   "source": "owner hand-off Dec 5 (Send everything): 7%+ drop before an investor day or earnings"
   },
   "vix_relief": {
    "trials": 57,
@@ -823,14 +825,14 @@
    "source": "decision-makers thread 3"
   },
   "event_cards": {
-   "trials": 117,
-   "verdict": "117 event tests (direction, size, surprise) per kind and group",
-   "source": "events.py"
+   "trials": 133,
+   "verdict": "2026-12-05 23:14 hunter: does a playbook card's 5-day median (earlier examples only, 5+, move vs the 10-name basket) call the next example's direction: all medians, medians of 1+ and of 2+ points, each as right-side share and as gain in the card's direction; 3,402 examples 2016-2026, halves 2016-20 / 2021-26, same-day events averaged -> rejected: right side 49.8% / 50.6% (t -0.07 / +0.49); 2+ point medians 56.0% / 53.4% (t +1.12 / +1.61), gain +1.12 / +0.03 points (t +1.68 / +0.11); before costs; nothing reaches t 2 in either half",
+   "source": "failure_pattern-4426e101d5"
   },
   "agent_calls": {
-   "trials": 1,
-   "verdict": "2026-12-02 19:25 improver: Inaction-reason calls (gate closed, no order/holding, nothing requires an exit, no edge) vs other calls, all agents, 123 graded calls Nov 23-27, clustered by day -> descriptive only: 5/52 right (10%) vs 13/71 (18%); by day the gap averages +3 points (4 days, t about 0.4, far under the bar 2): not proven by counts, the case is that a decision isn't a forecast. PM rewrite pm-v2-calls goes to the bench, which decides by probability score on new bets",
-   "source": "imp-20261202-4"
+   "trials": 2,
+   "verdict": "2026-12-05 19:35 improver: Level Analyst call rewrite (level-v2-calls) on the bench: a SKIP is not a 'down' call; calls only, decisions unchanged -> on the bench: 46 of its 49 calls are 'down', 30 graded, 0 right (all Nov 23-27, one rebound week); the bench decides on new bets",
+   "source": "imp-20261202-5"
   },
   "galapagos_species": {
    "trials": 8,
@@ -886,6 +888,36 @@
    "trials": 13,
    "verdict": "2026-12-05 16:23 explorer: round 151: last-30-minute move (3:30 PM to close, vs SPY) and overnight give-back on days a stock is up/down 5%+ or 8%+ at 3:30 PM, names with 2x single-stock funds vs names without, eras 2016-20 / 2021-24 / 2025-26, slope of the last half hour on the day's move, per-stock and 2026-only cuts; official 15-minute candles -> rejected: no closing push in the fund era (down 5%+: +0.07% into the close, t 1.0, 171 days; control +0.14%); funds are small (OKLL ~$30M); simulator not run",
    "source": "explorer beat leveraged_products (new beat, run 20)"
+  },
+  "leader_follow": {
+   "trials": 11,
+   "verdict": "2026-12-05 19:35 improver: round 152: CCJ's move by 10:00 / 10:30 (+1.5% / +3% from the prior close, +1.5% from the open) -> buy UUUU, UEC, DNN, NXE (all four or laggards only) at the next 15-minute bar's open, sell at the close; official 15-minute candles, 0.2% cost, 2016-20 and 2021-26; control; independent check with the median of CCJ/BWXT/LEU on 5-minute candles vs SPY -> rejected: best (10:00, +1.5%, laggards) +0.44% t 2.15 under the bar 2.19; +0.92% in 2016-20, -0.09% in 2021-26; 9 of 10 negative since 2021; -0.31% with a one-cent spread; independent check -0.06%; simulator not run",
+   "source": "imp-20261203-leader"
+  },
+  "high_beta_swap": {
+   "trials": 8,
+   "verdict": "2026-12-05 19:35 improver: round 153: on panic, sharp-drop and Thanksgiving buy days, tilt picks or dollars to the highest-swing names (60-session beta or range), 8 variants, per-signal paired test and whole-account simulator, 0.2% cost, 2016-10 to 2020 and 2021-26 -> rejected: no variant clears 2.04; highest-beta swap -0.13 account points per signal day (t -1.5), account 12.1%/yr vs 17.0, worst drop -19.4 vs -18.0; only Thanksgiving top-3 positive (t 0.46)",
+   "source": "imp-20261203-swing"
+  },
+  "data_audit": {
+   "trials": 14,
+   "verdict": "2026-12-05 19:35 improver: round 154: headline bursts in the news archive 2016-26 (stand-in for the vault, which starts Nov 29 2026): burst / on an up day / on a down day x hold 1/5 -> benched: all six negative, t -0.41 to -1.45, bar 2.0; 2016-20 has only 24 burst days",
+   "source": "imp-20261201-1"
+  },
+  "agent_wakes": {
+   "trials": 13,
+   "verdict": "2026-12-05 19:35 improver: wake test, Nov 10-Dec 4 (18 sessions, 20 closed trades): Radar Scout 9 alternatives (bar 6%/2.5x, 6%/2.0x, 5%/2.0x, 4%/2.0x, 6%/1.5x, 6% flat, each on our 10 names; the live bar, 6%/2.0x and 6% flat with OKLO, SMR, NNE, LTBR, ASPI); Postmortem 4 (the trigger as is, a daily run, postmortems for the twin's own trades, one per idea) -> nothing can clear 2.27 on 18 sessions; decided on the merits: Radar keeps its bar, the 4:20 PM sweep also covers the 5 related names (4 unexplained moves nobody looked up) and takes the misses review's surprises; Postmortem keeps its trigger (19 of 20 trades got one in the same cycle)",
+   "source": "imp-20261202-1"
+  },
+  "catch_up": {
+   "trials": 13,
+   "verdict": "2026-12-05 19:35 improver: round 155: a miner (CCJ, NXE, UEC, DNN, UUUU) that lags the other four by 3+ / 5+ points on a day they rise 2%+. Part 1 (7): bought at the next open, held 1 / 3 sessions, plus stock-down and a control. Part 2 (6): lag read at 3:45 PM from 15-minute candles, bought at the close, sold at the next open / next close / third close. 0.2% cost, 2016-20 and 2021-26, one observation per day; checks with LEU in the group and on the power names -> next-open buys: nothing (best t 1.38, bar 2.26). At the close, lag 5+: next close +1.03% t 2.62 (halves +1.15 / +0.81, 136 days, 10 of 11 years up), third close +2.03% t 2.69; lag 3+: under the bar. Fragile: 2021-26 alone t 1.4, UEC and NXE carry it, 0.5% more cost gives t 1.35, check with LEU t 1.97, power names nothing. Passed the first bar only; simulator not run, not shipped",
+   "source": "imp-20261203-catchup"
+  },
+  "rival_enrichment_events": {
+   "trials": 20,
+   "verdict": "2026-12-06 01:12 night_shift: round 158: LEU, miners (CCJ, UEC, UUUU, DNN, NXE) and LEU minus miners vs SPY over 1, 5 and 20 sessions after 11 rival-only U.S. enrichment events (Urenco USA, GLE, Orano, General Matter; 6 NRC actions) and 3 days Centrus won too, Sep 2024 - Nov 2026, against all start days in the same period -> rejected: LEU +4.0% vs SPY over 5 sessions (t 1.7) and +16.1% over 20 (t 1.4), within 0.7-1.1 standard errors of its ordinary days; NRC actions alone +2.3% (t 0.8) / -0.4%; miners +0.3% / +4.3%; no event before 2021; no costs, simulator not run",
+   "source": "owner hand-off Dec 5 (Send everything): the two rival-licence tests"
   }
  },
  "inbox_applied": [
@@ -894,6 +926,7 @@
   "chat-2026-12-01-round114",
   "chat-2026-12-02-kraken-history-v1",
   "chat-2026-12-02-round131-galapagos-births",
+  "chat-2026-12-05-power-deals-8th",
   "chat-20261201-moment",
   "creator-2026-12-01-round100",
   "creator-2026-12-01-round109",
@@ -904,6 +937,7 @@
   "creator-2026-12-02-round131",
   "creator-2026-12-03-round139-agency-meeting-days",
   "creator-2026-12-04-round141-stake-disclosures",
+  "creator-2026-12-05-round156-index-change",
   "creator-20261202-etf-flow",
   "creator-20261202-investor-days",
   "decisionmakers-2026-12-01-round107-contract-awards",
@@ -920,11 +954,23 @@
   "explorer-2026-12-05-round145-ai-selloff-days",
   "explorer-2026-12-05-round149-ai-bellwether-reports",
   "explorer-2026-12-05-round151-leveraged-etf-close",
+  "explorer-2026-12-06-round157-drop-before-event",
+  "explorer-2026-12-06-round157-pjm-run-in",
   "hunter-2026-12-01-fuel-upgrades",
   "hunter-2026-12-01-miner-miss-drift",
   "hunter-2026-12-01-round100-second-sector",
+  "hunter-2026-12-05-card-median-direction",
+  "hunter-2026-12-05-paper-loss-clusters",
   "improver-2026-12-02-pmcalls",
+  "improver-2026-12-05-level-v2-calls",
+  "improver-2026-12-05-round152-leader-follow",
+  "improver-2026-12-05-round153-high-beta-swap",
+  "improver-2026-12-05-round154-analyst-actions",
+  "improver-2026-12-05-round154-headline-bursts",
+  "improver-2026-12-05-round155-catch-up",
+  "improver-2026-12-05-wake-test",
   "night-shift-2026-12-04-round142-acquirer-drift",
+  "night-shift-2026-12-06-round158-rival-enrichment",
   "nightshift-2026-12-01-round102",
   "nightshift-2026-12-01-round104",
   "nightshift-2026-12-01-round105",
