@@ -183,8 +183,28 @@ def _same(a, b, cut=0.35):
     return bool(wa and wb) and len(wa & wb) / len(wa | wb) >= cut
 
 
-def watch_add(items, by):
+WATCH_CAP = 500
+
+
+def _trim_watch(w, today=None):
+    """A full list (sorted by date) gives up what was already shown, oldest first, then what lies furthest ahead. The nearest
+    dates stay, and so does everything Faudel asked for himself. (Until Dec 5 2026 the cut kept the 500 LATEST dates, so a
+    full list dropped the reminders that were due next.)"""
+    over = len(w) - WATCH_CAP
+    if over <= 0:
+        return w
+    today = str(today or dt.date.today())
+    gone = [x for x in w if x["date"] < today and x.get("surfaced") and not x.get("owner")][:over]
+    gone += [x for x in reversed(w) if not x.get("owner") and not any(x is g for g in gone)][:over - len(gone)]
+    return [x for x in w if not any(x is g for g in gone)]
+
+
+def watch_add(items, by, owner=False):
+    """Dated reminders. owner=True: Faudel asked for it himself (his reminders are posted first on their date, go to his
+    phone that morning and are never trimmed); when the team had the same reminder already, that one becomes his.
+    Returns the reminders saved or matched."""
     w = _load(WA, [])
+    out = []
     for it in items or []:
         if not isinstance(it, dict):
             continue
@@ -194,11 +214,19 @@ def watch_add(items, by):
             continue
         what = str(it.get("what") or "")[:200]
         tk = str(it.get("ticker") or "")[:6].upper()
-        if what and not any(x["date"] == d and (x["what"] == what or (x.get("ticker") == tk and _same(x["what"], what))) for x in w):
-            w.append({"date": d, "ticker": str(it.get("ticker") or "")[:6].upper(), "what": what, "by": by,
-                      "written": str(dt.date.today()), "surfaced": False})
+        if not what:
+            continue
+        same = next((x for x in w if x["date"] == d and (x["what"] == what or (x.get("ticker") == tk and _same(x["what"], what))
+                                                        or _same(x["what"], what, 0.6))), None)
+        if same is None:
+            same = {"date": d, "ticker": tk, "what": what, "by": by, "written": str(dt.date.today()), "surfaced": False}
+            w.append(same)
+        if owner and not same.get("surfaced"):
+            same["owner"] = True
+        out.append(same)
     w.sort(key=lambda x: x["date"])
-    _save(WA, w[-500:])
+    _save(WA, _trim_watch(w))
+    return out
 
 
 def watch_due(today, ahead_days=3):

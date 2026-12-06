@@ -6,7 +6,8 @@ get tested like any other idea before they change how we trade."
 memory/failures.json  {"items": [...newest last, capped], "counts": {kind: all-time count}, "weekly": [...]}
 Each item: id, at, kind, expected, happened, why, tickers, tags, cond (market conditions that day), ref.
 Kinds: losing_trade, paper_loss, wrong_call, wrong_news_call, empty_search, dead_source, error, missed_winner, card_broke,
-and from the daily misses review (misses.py): missed_mover, sold_early, page_broken, surprise.
+from the daily misses review (misses.py): missed_mover, sold_early, page_broken, surprise, and from Faudel's posts:
+no_card, vague_answer, owner_unanswered.
 
 sync(st) runs nightly and collects them from what the bot already records (postmortems, calls, the radar, the site
 health, skipped setups), so nothing in the trading code had to change. weekly(st) clusters the last four weeks and sends
@@ -29,7 +30,9 @@ KINDS = {"losing_trade": "losing trade", "paper_loss": "losing practice trade", 
          "missed_mover": "big move we didn't own", "sold_early": "sold too early", "page_broken": "page broken",
          "surprise": "move nobody saw coming",
          # Faudel's questions (events.py and run.py owner_scan, Dec 2 2026)
-         "no_card": "asked about something with no card or test", "vague_answer": "answer without a concrete action"}
+         "no_card": "asked about something with no card or test", "vague_answer": "answer without a concrete action",
+         # a post of his that hit an error before the team could answer (run.py handle_owner_posts, Dec 5 2026)
+         "owner_unanswered": "post of Faudel's that hit an error"}
 
 
 def _load():

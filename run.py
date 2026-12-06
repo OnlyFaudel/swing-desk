@@ -1615,10 +1615,17 @@ def premarket(st, desk, prices, today):
     heads = ([f"{x['ticker']} {x['materiality']}/10: {x['title']} ({x['published']})" for x in ov.get("stories", [])]
              or [f"{f['ticker']}: {f['title']}" for f in st.get("news_feed", [])[-12:]])
     waiting = {t: c["entry"] for t, c in st["candidates"].items()}
-    due = desk_memory.watch_mark(today)
+    due = sorted(desk_memory.watch_mark(today), key=lambda x: not x.get("owner"))  # the ones Faudel asked for come first
     for x in due:
-        feed.post(x.get("by") or "chief", f"Reminder written {x['written']}: {x['what']}", [x["ticker"]] if x.get("ticker") in T else [],
-                  kind="alert", art={"big": f"Today: {x['what'][:50]}", "sub": f"Noted by the team on {x['written']}"})
+        mine = bool(x.get("owner"))
+        feed.post("chief" if mine else (x.get("by") or "chief"),
+                  (f"You asked us to remind you (saved {x['written']}): " if mine else f"Reminder written {x['written']}: ") + x["what"],
+                  [x["ticker"]] if x.get("ticker") in T else [], kind="alert",
+                  art={"big": f"Today: {x['what'][:50]}", "sub": f"Your reminder from {x['written']}" if mine else f"Noted by the team on {x['written']}"})
+    mine = [x for x in due if x.get("owner")]
+    if mine:  # his own reminders also reach his phone: one push for the day (held until 8 AM by the quiet hours)
+        notify("Your reminders for today", "; ".join(_trim(x["what"], 120) for x in mine[:6])
+               + (f" (+{len(mine) - 6} more on the page)" if len(mine) > 6 else ""), tags="calendar", who="chief")
     with feed.thread(f"Pre-market check-in {today:%a %b %d}", T, kind="morning"):
         if due:
             feed.say("chief", "From the memory, due now: " + "; ".join(f"{x['what']} (noted {x['written']})" for x in due), to="team")
@@ -3871,19 +3878,97 @@ def handle_owner_posts(st, desk, ex, data, prices, today, brk_state):
         msgs = inbox.poll()
     except Exception as e:
         print("inbox poll failed", e); return
+    msgs = list(msgs) + _owner_replays(st)
     seen = st.setdefault("inbox_seen", [])
+    tries = st.setdefault("owner_tries", {})  # posts that hit an error: {"n", "t", "err"}; they stay open until answered
     done_today = sum(1 for x in st.get("owner_posts", []) if x["date"] == str(today))
-    for m in sorted(msgs, key=lambda x: x["time"]):
+
+    def close(m):
+        seen.append(m["id"]); del seen[:-300]
+        tries.pop(m["id"], None)
+        if m.get("replay"):  # a replay runs once, ever (the seen list above only keeps the last 300 posts)
+            st.setdefault("owner_replayed", []).append(m["id"]); del st["owner_replayed"][:-200]
+
+    for m in sorted(msgs, key=lambda x: str(x["time"])):
         if m["id"] in seen:
             continue
-        seen.append(m["id"]); del seen[:-300]
-        if done_today >= cfg.get("max_per_day", 8) and not unleashed():
-            feed.post("chief", f"Got your post, but that's {done_today} today, the daily cap. We'll pick it up tomorrow if it still matters.")
+        tr = tries.get(m["id"]) or {}
+        if tr.get("n") and time.time() - tr.get("t", 0) < OWNER_RETRY_S:
+            continue  # a post that failed waits a little before its next try
+        first = not tr.get("n")
+        if first:
+            if done_today >= cfg.get("max_per_day", 8) and not unleashed() and not m.get("replay"):
+                close(m)
+                feed.post("chief", f"Got your post, but that's {done_today} today, the daily cap. We'll pick it up tomorrow if it still matters.")
+                continue
+            done_today += 1
+            st.setdefault("owner_posts", []).append({"date": str(today), "id": m["id"], "text": m["text"]})
+            del st["owner_posts"][:-100]
+            if m.get("note"):
+                feed.post("chief", str(m["note"])[:600], [], kind="owner")
+        try:
+            owner_scan(st, desk, ex, data, prices, today, brk_state, m["text"], again=not first)
+        except Exception as e:
+            # Dec 4 2:38 AM: Faudel's "Send everything" post hit an error, was already marked read, and nobody ever
+            # answered it. A post is only done once the team answered: a failed one is tried again (3 times), he is told at
+            # once, and a post that keeps failing is logged for the Improver and he is told that too.
+            n = tr.get("n", 0) + 1
+            err = f"{type(e).__name__}: {secrets_guard.scrub(str(e))[:140]}"
+            tries[m["id"]] = {"n": n, "t": time.time(), "err": err}
+            print("owner post failed", n, err)
+            try:
+                failures.log("owner_unanswered", "an answer to Faudel's post", m["text"][:200], err,
+                             key=f"owner_unanswered|{m['id']}|{n}", day=today)
+            except Exception as e2:
+                print("owner post failure log", type(e2).__name__)
+            if n >= OWNER_TRIES:
+                close(m)
+                try:
+                    events.improver_request("fix: Faudel's post got no answer", f"{err}; his post: {m['text'][:160]}",
+                                            f"owner_unanswered|{m['id']}", today=today)
+                except Exception as e2:
+                    print("owner post improver request", type(e2).__name__)
+                notify("Couldn't answer your post", f"The team hit an error {n} times in a row ({err[:120]}). It's logged for the "
+                       "Improver's next run (7:07 PM); post it again after that.", tags="warning", who="chief", direct=True)
+            elif n == 1:
+                feed.post("chief", f"Your post hit an error on our side before the team could answer ({type(e).__name__}). "
+                          "Nothing is lost: we try again in a couple of minutes.", [], kind="owner")
             continue
-        done_today += 1
-        st.setdefault("owner_posts", []).append({"date": str(today), "id": m["id"], "text": m["text"]})
-        del st["owner_posts"][:-100]
-        owner_scan(st, desk, ex, data, prices, today, brk_state, m["text"])
+        close(m)
+
+
+OWNER_TRIES, OWNER_RETRY_S = 3, 120
+
+
+def _owner_replays(st=None, path=None, today=None):
+    """Posts of Faudel's that never got an answer and that he asked to run again (research/owner_replay.json, written by a
+    chat session): each runs once, like a post of his, with a line saying why it is being run again. An entry older than a
+    week ("added") is ignored, and so is one that already ran."""
+    try:
+        d = json.load(open(path or os.path.join(ROOT, "research", "owner_replay.json")))
+    except Exception:
+        return []
+    ran = set((st or {}).get("owner_replayed") or [])
+    cut = str((today or dt.date.today()) - dt.timedelta(days=7))
+    out = []
+    for x in d.get("items") or []:
+        if not (isinstance(x, dict) and x.get("id") and x.get("text")) or str(x.get("added") or "") < cut:
+            continue
+        if "replay:" + str(x["id"]) not in ran:
+            out.append({"id": "replay:" + str(x["id"]), "time": str(x.get("time") or ""), "text": str(x["text"]),
+                        "note": x.get("note"), "replay": True})
+    return out
+
+
+def _owner_waiting(st, poll=None):
+    """True when a post of Faudel's (or one he asked to run again) is waiting for the team: the next cycle runs at once.
+    A post that just failed waits OWNER_RETRY_S before its next try, so it doesn't force a cycle every minute."""
+    seen, tries = st.get("inbox_seen", []), st.get("owner_tries", {})
+
+    def ready(m):
+        tr = tries.get(m["id"]) or {}
+        return m["id"] not in seen and not (tr.get("n") and time.time() - tr.get("t", 0) < OWNER_RETRY_S)
+    return any(ready(m) for m in _owner_replays(st)) or any(ready(m) for m in (poll or inbox.poll)("2h"))
 
 
 OWNER_READ = ("Faudel types fast on his phone: read his words for what he most likely means (for example 'data bases' usually "
@@ -3907,23 +3992,25 @@ def _say_long(who, text, to="team", limit=880):
         feed.say(who, part[:limit], to=to)
 
 
-def owner_scan(st, desk, ex, data, prices, today, brk_state, text):
+def owner_scan(st, desk, ex, data, prices, today, brk_state, text, again=False):
     """The owner's post. A post about buys or setups makes the team rescan for support setups; any other question (news, a
     sector, an idea a friend told him) goes straight to the team. Specialists each add ONE new point or stay quiet, then the
     PM answers his actual question with both sides, checking current facts on the web when our files don't cover it."""
     import re
     words = set(re.findall(r"[A-Z]{2,5}", text.upper()))
     extra = sorted(w for w in words if w in shadow.GROUP and w not in T)[:3]
-    feed.post("owner", text, [t for t in T if t in words] + extra, kind="owner")
+    if not again:  # (a second try after an error: his post is already on the page)
+        feed.post("owner", text, [t for t in T if t in words] + extra, kind="owner")
     dump = "intel collector" in text.lower()
+    week = None
     wants_scan = bool(_WANTS_SCAN.search(text))
     with feed.thread(f"You asked: {text[:70]}", list(T) + extra, kind="owner"):
         feed.say("owner", text, to="team")
         if dump:
-            d = collector.digest(days=7, top=40)
+            d = week = collector.digest(days=7, top=40, summaries=True)
             feed.say("chief", f"The boss sent us everything the collector gathered: {d['stories']} separate stories in 7 days from "
                      f"{len(d['stories_by_place'])} places, plus the reactor report. Everyone read it from your seat. Anything with a date "
-                     "goes in the reminders (\"watch\"), and anything worth testing goes to the Research Lab.", to="team")
+                     "still ahead becomes a dated reminder, and anything worth testing goes to the Research Lab.", to="team")
         before = set(st["candidates"])
         is_open = market.market_open()
         info, lines = {}, []
@@ -4013,7 +4100,8 @@ def owner_scan(st, desk, ex, data, prices, today, brk_state, text):
                                 "parking) run on their own schedule. Answer from ALL_POSITIONS_NOW and orders_today, never say "
                                 "'no trades' if orders_today has buys.",
                    "recent_headlines": [f["title"] for f in st["news_feed"]][-10:], "research_notebook": research_lab.highlights(st)}
-            ctx["local_intel"] = collector.digest(days=7, top=40) if dump else intel_brief()
+            ctx["local_intel"] = week if dump else intel_brief()
+            ctx["today"] = str(today)
             try:
                 ctx["EVENT_CALENDAR"] = events.calendar_view(today, 10)
             except Exception as e:
@@ -4043,20 +4131,28 @@ def owner_scan(st, desk, ex, data, prices, today, brk_state, text):
                         said_by[role] = {"text": str(out["say"])[:300], "builds_on": out.get("builds_on")}
                 except Exception as e:
                     feed.say("system", f"{role} couldn't answer: {e}"[:150]); break
-            try:
-                ans = desk.ask("pm", "fast",
+            try:  # (the whole week's reading gets the stronger model: one call, a few cents, on a button he rarely presses)
+                ans = desk.ask("pm", "smart" if dump else "fast",
                                f"Portfolio Manager. The OWNER (your boss) posted; teammates added their points (already_said). {OWNER_READ} "
                                "Answer HIS question first, directly, in plain English. If it's an idea or a view (a sector, a stock, a "
                                "story a friend told him), give both sides with numbers and dates: what supports it, what argues "
                                "against it, and what would make the desk act. Our data first (OUR_DATA, our feeds, the calendar and cards); "
                                "if a fact you need isn't there, name it in need_web (it is looked up on the web next, then you answer, "
                                "naming the sources in a few words), and put a question that needs real research in \"research\" for "
-                               "the Hunter; never answer 'no evidence' only because our files are silent. Follow EVENT_RULES and FACT_RULE: if FACT_CHECK has a "
+                               "the Hunter; never answer 'no evidence' only because our files are silent. "
+                               + ("THIS POST HANDS YOU THE COLLECTOR'S WHOLE WEEK (local_intel). Say in plain words the three to six things "
+                                  "in it that matter for our stocks and why, and say so when the week holds nothing that changes anything. "
+                                  "Every item with a date still ahead (after today) becomes a remind action, up to 12; every claim worth "
+                                  "testing becomes a test action, up to 5. " if dump else "")
+                               + "Follow EVENT_RULES and FACT_RULE: if FACT_CHECK has a "
                                "wrong claim, your first sentence tells him straight, with the right fact and its source, and "
                                "\"corrected\" lists its number; never answer as if a claim marked wrong or unverified were true. "
                                "Then turn his post into "
-                               "CONCRETE actions: an order, a card, a queued test or a graded expectation. Never 'watch' or 'keep an eye "
-                               "on': those aren't actions. Allowed: cancel_buy (drop a resting buy), exit (sell an open trade), card "
+                               "CONCRETE actions: an order, a card, a queued test, a graded expectation or a dated reminder. Never 'watch' or "
+                               "'keep an eye on': those aren't actions. Allowed: cancel_buy (drop a resting buy), exit (sell an open trade), "
+                               "remind (something with a DATE still ahead: date YYYY-MM-DD, the ticker if it has one, and in text what "
+                               "happens that day and why it matters to us; it comes back to the team and to the boss on that date; with no "
+                               "date it isn't a reminder), card "
                                "(build or update the card for an event kind on EVENT_CALENDAR; kind is one of " + ", ".join(sorted(events.IMPORTANT | {"claims", "opex", "auction_bill", "eia_oil"}))
                                + "), test (queue a test for the research team, who have web access and 2016-2026 data: say what is tested, "
                                "on which data, and what result would change what we do), expect (register a graded probability that "
@@ -4067,12 +4163,15 @@ def owner_scan(st, desk, ex, data, prices, today, brk_state, text):
                                "Thanksgiving, parking...) run on their own; you can't place new trades from here. End with exactly what "
                                "you did. "
                                '{"say":"","to":"You","post":"one-line headline of what the team found","corrected":[],"builds_on":[],'
-                               '"actions":[{"type":"cancel_buy|exit|card|test|expect|no_card|remember","ticker":"","kind":"","date":"",'
+                               '"actions":[{"type":"cancel_buy|exit|card|test|expect|no_card|remember|remind","ticker":"","kind":"","date":"",'
                                '"p":0.5,"text":"","owner_words":""}]}',
                                {**ctx, "already_said": said}, web_search=int((CFG.get("owner_posts") or {}).get("web_searches", 0) or 0),
-                               max_tokens=900, to="owner", focus=text)
+                               max_tokens=3000 if dump else 900, to="owner", focus=text)
             except Exception as e:
                 print("owner answer failed", e)
+                if not MOCK:  # no answer is not an answer: handle_owner_posts tries the post again and tells him if it keeps failing
+                    raise RuntimeError(f"the PM's answer failed ({type(e).__name__}: {secrets_guard.scrub(str(e))[:120]})") from e
+            reminders = []
             for a in (ans or {}).get("actions") or []:
                 if not isinstance(a, dict):
                     continue
@@ -4107,6 +4206,15 @@ def owner_scan(st, desk, ex, data, prices, today, brk_state, text):
                                  key=f"no_card|{txt[:60]}|{today}", day=today)
                     events.improver_request(f"build a card or test: {txt[:120]}", f"Faudel asked: {text[:160]}", txt[:60], today=today)
                     done.append(f"logged a miss (no card or test for {txt[:80]}); the Improver builds it at its next run"); concrete.append("miss logged")
+                elif typ == "remind" and txt:  # a dated reminder (desk memory's watch list): it comes back on its date
+                    try:
+                        d_ = dt.date.fromisoformat(str(a.get("date"))[:10])
+                    except ValueError:
+                        d_ = None
+                    if d_ and d_ >= today and len(reminders) < 12:
+                        desk_memory.watch_add([{"date": str(d_), "ticker": t if t in set(T) | set(shadow.GROUP) else "", "what": txt[:200]}],
+                                              "pm", owner=True)
+                        reminders.append(f"{d_:%b} {d_.day}: {txt[:70]}")
                 elif typ in ("research", "test") and txt:
                     # "from": "owner" + his words: the scheduled research chats answer these first, as a desk fact with
                     # "answers_question" = his words, and announce_answers() tells him when it lands
@@ -4120,6 +4228,9 @@ def owner_scan(st, desk, ex, data, prices, today, brk_state, text):
                         done.append(f"the team will keep your instruction (\"{said_w[:80]}\") in mind for a week")
                     else:
                         print("refused a 'remember' that was not the owner's own words:", txt[:120])
+            if reminders:
+                done.append(f"saved {len(reminders)} dated reminder{'s' if len(reminders) != 1 else ''} ({'; '.join(reminders)})")
+                concrete.append("reminder")
         try:  # the house rule, enforced: a wrong claim is corrected first; a teammate who went along is a miss (factcheck.py)
             fixed, fc_misses = factcheck.enforce(claims, ans if desk.available else None, said_by)
             if fixed:
@@ -4145,7 +4256,7 @@ def owner_scan(st, desk, ex, data, prices, today, brk_state, text):
         feed.post("pm", ((ans or {}).get("say") or "\n".join(lines) or "The team couldn't answer right now (the AI agents are off).")
                   + (("\n\nDone: " + "; ".join(done) + ".") if done else ""),
                   list(found) or T, kind="answer", art={"big": headline[:60], "sub": "The team's answer to your post"})
-    notify("Team answered your post", headline, tags="speech_balloon", who="pm")
+    notify("Team answered your post", headline, tags="speech_balloon", who="pm", direct=True)
 
 
 def radar_daily(st, desk, data, today, now):
@@ -6439,7 +6550,7 @@ def main():
             due = active or time.time() - last_cycle >= (600 if weekday else 1800)
             if not due:  # your posts never wait: check the inbox every minute, day or night, and run at once if you wrote
                 try:
-                    due = any(m["id"] not in st.get("inbox_seen", []) for m in inbox.poll("2h"))
+                    due = _owner_waiting(st)
                 except Exception:
                     pass
             if not due and not active and time.time() - st.get("news_tick_at", 0) >= CFG.get("night_news_seconds", 60):

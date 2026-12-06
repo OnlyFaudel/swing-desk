@@ -611,17 +611,27 @@ def _slim(i):
     return {k: i.get(k) for k in ("date", "title", "outlet", "place", "tickers", "tags", "numbers", "score", "link")}
 
 
-def digest(days=7, top=40):
-    """Everything worth reading from the last `days`, for the 'Send everything to the team' button."""
+def digest(days=7, top=40, summaries=False):
+    """Everything worth reading from the last `days`, for the 'Send everything to the team' button. summaries: each top
+    item also carries the start of its text (where the dates are)."""
     import reactors
     cut = time.time() - days * 86400
     items = [i for i in _load(ITEMS, []) if i["ts"] >= cut and not i["echo_of"]]
     by_place = Counter(i["place"] for i in items)
     snap = _load(reactors.STATUS, {})
+    try:  # one part that can't be read never stops the hand-off (Dec 4: the playbooks did, and the post went unanswered)
+        books = {k: v for k, v in desk_memory.all_playbooks(None).items() if k.startswith("intel_") or k in ("reactor_outage", "news_burst")}
+    except Exception as e:
+        books = {"note": f"unreadable ({type(e).__name__})"}
+    top_items = []
+    for i in sorted(items, key=lambda i: -i["score"])[:top]:
+        x = _slim(i)
+        if summaries and i.get("summary"):
+            x["summary"] = str(i["summary"])[:180]
+        top_items.append(x)
     return {"days": days, "stories": len(items), "stories_by_place": dict(by_place.most_common(20)),
             "bursts_today": bursts(), "reactors": {k: snap.get(k) for k in ("date", "us_fleet_running_pct", "owners", "open_outages")},
-            "top_items": [_slim(i) for i in sorted(items, key=lambda i: -i["score"])[:top]],
-            "memory_playbooks_for_local_news": {k: v for k, v in desk_memory.all_playbooks(None).items() if k.startswith("intel_") or k in ("reactor_outage", "news_burst")}}
+            "top_items": top_items, "memory_playbooks_for_local_news": books}
 
 
 def view(st):
