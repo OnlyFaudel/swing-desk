@@ -3,8 +3,8 @@ waiting on them, and confirm the SEC requests now use my email. Make sure none o
 log or post. Tell me if anything fails.").
 
 When: once after every start of the bot (keys only change through deploy/add-key.sh, which restarts it), when
-st["flags"]["keytest_now"] is set, and every hour for a test that failed (6 tries, then once a day). Each test is one small
-real request:
+st["flags"]["keytest_now"] is set, and every hour for a test that failed (6 tries, then once a day). The page gets the
+results once a day, and again when a key is refused or a refused key works again. Each test is one small real request:
   SEC_CONTACT_EMAIL       the SEC's User-Agent carries it (and no other site's does), and the SEC answers with it
                           (Cameco's filing list)
   YOUTUBE_API_KEY         YouTube's Data API answers a 1-unit request (of 10,000 a day)
@@ -390,8 +390,13 @@ def tick(st, now, post=None, alert=None, force=False):
             down.pop(n, None)
     shown = [n for n in ("SEC_CONTACT_EMAIL", "YOUTUBE_API_KEY", "COURTLISTENER_TOKEN", "ERCOT_USERNAME", "ERCOT_SUBSCRIPTION_KEY",
                          "EIA_API_KEY", "TIINGO_API_KEY") if n in res]
-    if post and (kt.get("posted_started") != started or bad):
-        kt["posted_started"] = started
+    # One "Key tests" post a day, and one more whenever the set of REFUSED keys changes (Faudel, Dec 5: a service that
+    # merely didn't answer was retried every hour, and each retry posted the whole list again). A refused key still posts
+    # and alerts at once; a restart or an hourly retry with nothing new to say doesn't.
+    day = now.strftime("%Y-%m-%d")
+    refused = sorted(n for n, r in bad.items() if r["kind"] == "key")
+    if post and (kt.get("posted_day") != day or refused != (kt.get("posted_refused") or [])):
+        kt.update(posted_day=day, posted_refused=refused, posted_started=started)
         post("Key tests: " + "; ".join(_line(n, res[n]) for n in shown) + ".")
     if alert:
         for n, r in bad.items():

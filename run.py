@@ -22,6 +22,7 @@ bootguard.boot()
 import secrets_guard  # keys and private values never reach a log, the feed, the saves or the page (Nov 30)
 secrets_guard.install()
 import pricepublic  # raw prices never reach the public repo or the page (Dec 3)
+import pushpolicy  # high priority only for what Faudel must act on; the night's pushes wait for one morning push (Dec 5)
 os.environ["PYTHONPATH"] = os.pathsep.join(  # the bot's own Python jobs load sitecustomize.py, which does the same for them
     [os.path.dirname(os.path.abspath(__file__))] + [x for x in os.environ.get("PYTHONPATH", "").split(os.pathsep) if x])
 
@@ -72,31 +73,56 @@ def ntfy_topic():
 NOTIFY_ERR = []
 
 
-def notify(title, body, tags="chart_with_upwards_trend", priority="default", who=None):
-    title, body = secrets_guard.scrub(str(title)), secrets_guard.scrub(str(body))
+def _push(title, body, tags="chart_with_upwards_trend", priority="default"):
+    """One phone push through ntfy. Nothing in mock runs or without a topic. True when it went out."""
     topic = ntfy_topic()
-    print(f"[notify] {title} | {body}")
-    w = who or feed.who_for_title(title)
-    feed.post(w, body, [t for t in T if t in f"{title} {body}"], kind="alert", title=title)
-    feed.say(w, f"{title}. {body}", outcome=True)
     if not topic or MOCK:
-        return
+        return False
     try:
         h = {"Title": title.encode("ascii", "ignore").decode(), "Tags": tags, "Priority": priority}
         if os.environ.get("NTFY_TOKEN", "").strip():  # your own ntfy account: limits are yours, not the shared GitHub machine's
             h["Authorization"] = "Bearer " + os.environ["NTFY_TOKEN"].strip()
         req = urllib.request.Request(f"https://ntfy.sh/{topic}", data=body.encode(), headers=h)
         urllib.request.urlopen(req, timeout=15)
+        return True
     except Exception as e:
         print("notify failed", e)
         NOTIFY_ERR.append(str(e))
+        return False
 
 
-def notify_once(st, key, title, body):
+def notify(title, body, tags="chart_with_upwards_trend", priority="default", who=None, act=False, direct=False):
+    """A post on the page, and a phone push under the push policy (pushpolicy.py, Dec 5): high priority only with act=True
+    (Faudel has to do something); at night everything else waits for ONE morning push, except the answer to a post he just
+    sent (direct=True)."""
+    title, body = secrets_guard.scrub(str(title)), secrets_guard.scrub(str(body))
+    print(f"[notify] {title} | {body}")
+    w = who or feed.who_for_title(title)
+    feed.post(w, body, [t for t in T if t in f"{title} {body}"], kind="alert", title=title)
+    feed.say(w, f"{title}. {body}", outcome=True)
+    if not ntfy_topic() or MOCK:
+        return
+    if not (act or direct):
+        try:
+            now = market.now_et()
+            if pushpolicy.quiet(now, CFG.get("notify")):
+                pushpolicy.hold(title, body, now)
+                return
+        except Exception as e:  # can't keep it for the morning: send it now rather than lose it
+            print("push hold failed", type(e).__name__, str(e)[:120])
+    _push(title, body, tags, pushpolicy.level(priority, act))
+
+
+def push_flush(now):
+    """When the night is over: everything that waited goes out as one push (pushpolicy.flush)."""
+    return pushpolicy.flush(now, CFG.get("notify"), lambda t, b: _push(t, b, tags="sunrise", priority="default"))
+
+
+def notify_once(st, key, title, body, act=False):
     k = f"{key}:{dt.date.today()}"
     if not st["flags"].get(k):
         st["flags"][k] = True
-        notify(title, body, tags="warning")
+        notify(title, body, tags="warning", act=act or pushpolicy.needs_act(key))
 
 
 def load_state():
@@ -336,7 +362,7 @@ class Exec:
         try:
             log_order(self.st, self.br.market_sell(t, L["qty"], price, tag), reason)
         except Exception as e:
-            notify(f"EXIT FAILED {t}", f"{reason}: {str(e)[:150]}", tags="rotating_light", priority="high")
+            notify(f"EXIT FAILED {t}", f"{reason}: {str(e)[:150]}", tags="rotating_light", priority="high", act=True)
 
     def place_stop(self, t, stop):
         L = account.lot(self.st["book"], t, "trade")
@@ -360,7 +386,7 @@ class Exec:
             L["stop"] = new_stop
             return self.place_stop(t, new_stop)
         notify(f"STOP FAILED {t}: exiting", f"Could not place a stop at ${stop:.2f} twice, so the trade is being closed.",
-               tags="rotating_light", priority="high")
+               tags="rotating_light")
         px = market.INTRADAY[t].Close.iloc[-1] if market.INTRADAY.get(t) is not None else L["stop"]
         self.exit_trade(t, px, "no stop could be placed")
 
@@ -376,7 +402,7 @@ class Exec:
             o = self.br.market_sell(t, L["qty"], price, tag)
             log_order(self.st, o, reason)
         except Exception as e:
-            notify(f"EXIT FAILED {t}", f"{reason}: {str(e)[:150]}", tags="rotating_light", priority="high")
+            notify(f"EXIT FAILED {t}", f"{reason}: {str(e)[:150]}", tags="rotating_light", priority="high", act=True)
 
 
 # ======================================================================= fills + learning
@@ -963,8 +989,7 @@ def license_changes(st, today, ch):
             ew.append({"date": str(today), "kind": "license", "title": txt[:160], "tickers": tk})
             del ew[:-60]
             if set(tk) & (set(licenses.CORE) | held | jt) or c["type"] in ("moved", "done"):
-                notify(f"Licensing: {big.lower()}", _trim(txt, 300), tags="calendar", priority="high" if set(tk) & (held | jt) else "default",
-                       who="engineer")
+                notify(f"Licensing: {big.lower()}", _trim(txt, 300), tags="calendar", who="engineer")
         elif quiet < 5:
             quiet += 1
             feed.post("engineer", txt, tk, kind="news")
@@ -1103,7 +1128,7 @@ def run_radar(st, prices, earnings):
                 notify(f"OPTIONS RADAR {t}: options look cheap into earnings",
                        f"Options imply ±{r['implied_move_pct']}% by {r['expiry']}; {t}'s history says ±{r['history_expected_move_pct']}%. "
                        f"Capped-loss call spread {r['call_spread']} ${r['call_spread_cost_usd']}. Alert only; max loss = what you pay.",
-                       tags="crystal_ball", priority="high")
+                       tags="crystal_ball")
     st["radar"] = {"date": str(dt.date.today()), "results": res}
     try:
         radarlog.log(res, prices)
@@ -2180,7 +2205,7 @@ def cover_negative(st, ex, today):
     L = (st["book"]["lots"].get(held, {}).get("park") or {})
     px = spy_px(st, held)
     if not (L.get("qty", 0) > 1e-6 and px):
-        notify("Cash below zero", f"Our books show ${fc:.0f} cash and nothing parked to sell. Check the account.", tags="warning")
+        notify("Cash below zero", f"Our books show ${fc:.0f} cash and nothing parked to sell. Check the account.", tags="warning", act=True)
         return
     q = min(L["qty"], round(-fc * 1.01 / px, 6))
     try:
@@ -2822,7 +2847,7 @@ def _safe(st, name, fn, *a, **k):
             msg = f"{name} has crashed {r['n']} cycles in a row: {r['last'][:160]}"
             try:
                 feed.post("watchdog", msg, [], kind="alert", art={"big": "Rule failing", "sub": name})
-                notify("Rule failing", msg, tags="rotating_light", priority="high", who="watchdog")
+                notify("Rule failing", msg, tags="rotating_light", priority="high", who="watchdog", act=True)
             except Exception:
                 pass
         return None
@@ -4349,10 +4374,10 @@ def keep_records(st, today, now):
                 e["split_pct"] = {k: round(100 * v[0] / span) for k, v in pm.items()
                                   if not k.startswith("_") and k != "fetch_new_connections"}
                 e["split_pct"]["other"] = round(100 * pm.get("_other_bytes", 0) / span)
-            if e["projected_month_mb"] > 900 and tracked_days >= 3:
-                notify_once(st, "egress", "VM data out heading past the free 1 GB",
-                            f"At this pace the VM sends about {e['projected_month_mb']} MB this month; Google's free tier covers 1 GB, "
-                            "about 12 cents per extra GB after that. Biggest senders: GitHub saves and AI prompts.")
+            e["extra_usd_month"] = egress.extra_cost(e["projected_month_mb"])
+            al_ = egress.alert(e, month, tracked_days)  # only past $1 a month of extra cost, and once a month (Faudel, Dec 5)
+            if al_:
+                notify(al_[0], al_[1], tags="warning")
     except Exception as ex_:
         print("egress meter", ex_)
     try:
@@ -4477,7 +4502,7 @@ def keep_records(st, today, now):
 
 def money_week(st, today, now):
     """The money rule (ledger.py): alerts any time, the cost-vs-value report and the budget moves every Saturday."""
-    ledger.alerts(st, CFG, lambda title, body: notify(title, body, tags="moneybag", priority="high", who="gate"))
+    ledger.alerts(st, CFG, lambda title, body: notify(title, body, tags="moneybag", priority="high", who="gate", act=True))  # budget and credit are his call
     if now.weekday() != 5 or now.time() < dt.time(11, 0) or st["flags"].get(f"ledger:{today}"):
         return
     st["flags"][f"ledger:{today}"] = True
@@ -5494,7 +5519,7 @@ def manage_open(st, ex, prices, today, brk_state):
     if brk_state["killed"] and not st["flags"].get("kill_notified"):
         st["flags"]["kill_notified"] = True
         notify("KILL SWITCH", "Account is down 20% from its peak. Trades closed; set resume_after_kill to true to restart.",
-               tags="rotating_light", priority="urgent")
+               tags="rotating_light", priority="urgent", act=True)
 
 
 def close_routine(st, desk, ex, data, prices, today, brk_state):
@@ -5901,7 +5926,7 @@ def review(st, desk, data, prices, today, brk_state):
             st["gate"] = gate.evaluate(st, CFG)
             if st["gate"].get("passed") and not before:
                 notify("Promotion gate PASSED", f"Paper record: Deflated Sharpe {st['gate']['dsr']} over {st['gate']['days']} days, "
-                       f"worst drop {st['gate']['maxdd_pct']}%. Live trading is now allowed by the gate.", tags="trophy", priority="high")
+                       f"worst drop {st['gate']['maxdd_pct']}%. Live trading is now allowed by the gate.", tags="trophy", priority="high", act=True)
     except Exception as e:
         print("gate failed", e)
 
@@ -6014,7 +6039,7 @@ def cycle(st, desk, br, ex, force=()):
     _safe(st, "ah_bank", ah_bank, st, ex, st.get("last_prices") or {}, today, now)
     try:  # did every scheduled job run? (alerts + one automatic retry)
         watchdog.check(st, now, market.cclock, market.is_holiday,
-                       lambda title, body: notify(title, body, tags="rotating_light", priority="high", who="watchdog"),
+                       lambda title, body: notify(title, body, tags="rotating_light", who="watchdog"),
                        lambda msg: feed.post("watchdog", msg, [], kind="alert", art={"big": "Missed job", "sub": msg[:90]}))
     except Exception as e:
         print("watchdog", e)
@@ -6300,6 +6325,10 @@ def main():
                         datarepo.tidy(st, now)
                 except Exception as e:
                     print("data repo", type(e).__name__, secrets_guard.scrub(str(e))[:160])
+            try:  # the night's held pushes go out as one push once the quiet hours end (pushpolicy.py, Dec 5)
+                push_flush(now)
+            except Exception as e:
+                print("push flush", type(e).__name__, str(e)[:120])
             try:  # every key tested on a real request after each start; failures alert Faudel (keycheck.py, Dec 1)
                 keycheck.tick(st, now, lambda txt: feed.post("engineer", txt, [], kind="learn"),
                               lambda key, title, body: notify_once(st, key, title, body))
@@ -6534,5 +6563,5 @@ if __name__ == "__main__":
     try:
         main()
     except Exception as e:
-        notify("Swing Desk ERROR", str(e)[:300], tags="warning", priority="high")
+        notify("Swing Desk ERROR", str(e)[:300], tags="warning", priority="high", act=True)
         raise

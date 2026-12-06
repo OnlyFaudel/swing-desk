@@ -147,7 +147,7 @@ run.licensing_tick(st, dt.datetime(2026, 12, 2, 17, 0, tzinfo=run.radar.NY) if h
 check(not posts, "not before 17:30")
 run.licensing_tick(st, dt.datetime(2026, 12, 2, 17, 35))
 check(any(p[2] == "alert" and "DATE MOVED" in p[1] for p in posts) and any(p[2] == "news" for p in posts), "the move is an alert; the meeting notice posts quietly")
-check(buzz and buzz[0][1] == "high", "phone alert, high priority because NNE is held")
+check(buzz and buzz[0][1] == "default", "phone alert at normal priority, also on a held stock (Dec 5: high is for what Faudel must act on)")
 n = len(posts)
 run.licensing_tick(st, dt.datetime(2026, 12, 2, 18, 35))
 check(len(posts) == n, "once a day")
