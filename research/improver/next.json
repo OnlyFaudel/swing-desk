@@ -260,6 +260,16 @@
    "family": "high_beta_swap",
    "what": "Bigger swingers: on the days our rules already buy the group (panic rebound, sharp drop, Thanksgiving), would buying the highest-swing names (UUUU often moves about 2x CCJ, both ways) have made more after costs, and how much worse were the bad days?",
    "why": "Run it through the whole-account simulator (research/earned_sizing.py), since the extra swing hits the worst drop and the sizing caps. House rules: both halves (2016-20, 2021-26), after costs, the luck bar for the family's N, no look-ahead. A pass becomes a code island (and an input the AI islands can use) so the Kraken judges it live. Normal runs, no extra budget. | Dec 5: round 153, 8 variants through the simulator, bar 2.04: all panic and sharp variants negative in both halves; account 12.1%/yr vs 17.0, worst drop -19.4 vs -18.0."
+  },
+  {
+   "source": "chat session, Dec 5 (found while fixing Faudel's unanswered \"Send everything\" request)",
+   "status": "open",
+   "added": "2026-12-05",
+   "updated": "2026-12-05",
+   "id": "imp-20261205-reminder-copies",
+   "family": "desk_reminders",
+   "what": "Dated reminders: fold the near-copies. memory/watch.json holds 500 reminders and most are copies of a few events (on Dec 5: 31 for Dec 7, 23 of them 'Centrus Investor Day'; 47 for Dec 8; 66 for Dec 15, 50 of them 'PJM 2029/30 capacity auction closes'). Each copy becomes its own page post on its morning.",
+   "why": "Every agent's 'watch' output is saved (agents.py), and desk_memory.watch_add only folds copies with the same ticker and 35% shared words. Tried on the Dec 5 file: comparing the event named before the first ; : ( . , (half the words shared, or one name inside the other) gives 31 -> 6, 33 -> 9 and 66 -> 9 groups, but it wrongly folds the Investigator's 'Did CCJ deliver? They promised ...' reminders (22 different promises on Dec 31), so those need their own rule. Fold when a reminder is written and when the morning post is built. Faudel's own reminders (owner: true, since Dec 5) stay separate and first. No trading rule reads this list; the agents see the next 7 days of it."
   }
  ]
 }
