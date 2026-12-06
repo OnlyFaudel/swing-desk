@@ -3,9 +3,9 @@
  "note": "Every rule variant ever backtested counts as a trial. Add to it whenever research tests something new.",
  "strategies": {
   "patient_levels": {
-   "trials": 30,
+   "trials": 40,
    "sr_var_daily": 0.0011407750552069407,
-   "source": "research/incumbent_dsr.py (test half, 0.20% costs)",
+   "source": "research_queue 2026-12-04 Mistakes review fix: Patient Level stop at the larger of the support stop or 2.5% / 1.5x the 5-day range, R:R at least 2",
    "backtest_test_half": {
     "dsr": 0.668,
     "sharpe": 1.56,
@@ -18,7 +18,8 @@
     "sharpe": 1.75,
     "ann_pct": 27,
     "maxdd_pct": -10
-   }
+   },
+   "verdict": "2026-12-05 03:09 night_shift: round 147: Patient Level stop rules on hourly bars from official 15-minute candles 2016-26 (today's 1.2% below the level; 2.5% below entry; 1.5x the 5-day daily range; the widest of the three) x minimum reward:risk 1.5 / 2.0, plus two exit-only versions (today's entry test, wider exit stop); core ten and three newer names, 0.1% costs, per-day clustering, best stock left out -> rejected: the queued fix (wider stop, reward:risk 2) gives 0.18R vs 0.30R per trade in 2021-26, a deeper worst run and about half the trades; the range stop is worse; a 2.5% exit-only stop earns more per trade (+0.77% / +0.60% vs +0.55% / +0.47%) with a proportionally bigger drawdown; simulator not run"
   },
   "relative_value": {
    "trials": 16,
@@ -113,8 +114,9 @@
    "source": "night shift follow-through (live rule fires Dec 18)"
   },
   "hyperscaler_earnings": {
-   "trials": 2,
-   "verdict": "2026-11-23: 64 MSFT/AMZN/GOOGL/META earnings since 2023: CEG/VST/TLN move 2.5% on the reaction day vs 2.0% normal, avg +0.6% (MSFT +2.0%, GOOGL -0.5%), next 5 days +1.15%. Context for the calendar, not a trade."
+   "trials": 12,
+   "verdict": "2026-12-05 08:23 explorer: round 149: Oracle and Broadcom report-reaction sessions 2016-26 (86, inferred from price and volume, no official date file) vs the 15-name basket minus SPY over the next 5 / 10 sessions, reporter +3% / -3% vs the S&P; same four cells on Nvidia reports as the independent sample; first-of-fortnight re-cut -> rejected as a live rule: after a strong report +2.9% over 5 sessions in 2024-26 (t 3.6, n 12) but +0.6% (t 0.8) in 2016-20, opposite sign for Nvidia in 2016-20, and both 2026 cases failed; weak reports no edge; dated event fact filed (Broadcom Dec 9, Oracle ~Dec 14); simulator not run",
+   "source": "explorer beat datacenter_buildout run 1"
   },
   "index_rebalance": {
    "trials": 2,
@@ -721,9 +723,9 @@
    "source": "exp-20261201-1"
   },
   "pjm_auction": {
-   "trials": 42,
-   "verdict": "2026-12-01 01:40 night_shift: round 102: trim merchant power basket (VST/NRG/CEG/TLN) on PJM BRA results, 10 auctions 2016-26: trim at day-1 open/close/day-2 close x 5 conditions x abs/vs XLU (30), PEG/EXC and nuclear checks (4), base-rate pops 2/4/6% x 2 eras (6), 10:30 trim from 15-min bars (2) -> rejected as a rule: best t 1.8 (trim at day-1 open vs XLU, n 4); trim at day-1 close on price-up auctions +1.7% (t 0.5); pop-size trigger loses; other power pops keep running",
-   "source": "research_queue Questioner 2026-11-30 (PJM trim rule before Dec 15)"
+   "trials": 60,
+   "verdict": "2026-12-05 05:15 night_shift: round 148: PJM auction results days 2016-26, CEG / VST / TLN each vs SPY, day 0 / next 5 / next 20 sessions, split by cleared-at-the-cap and by price up vs the prior auction (10 auctions; CEG 6, VST 9, TLN 4) -> rejected as a sizing rule: at the cap (n 3) day 0 +2.1% to +4.2%, next 20 -3.4% to -7.0% (7 of 9 stock-cases down); 2016-20 has only VST and 2 auctions, so the both-halves test cannot be met",
+   "source": "research_queue 2026-12-02 Questioner: event study on PJM capacity auction results days, split by cleared at the cap"
   },
   "analyst_actions": {
    "trials": 12,
@@ -731,9 +733,9 @@
    "source": "unanswered-fd4918a971"
   },
   "team_calls": {
-   "trials": 80,
-   "verdict": "2026-12-01 03:10 night_shift: round 105: single-name down calls on the 10 core names (any day, own -3% day, lags group 3+ pts, -10% in 5 sessions) x 3/5/10 sessions x basket above/below its 10-day average x eras 2016-20/2021-26 (72) + related-names check (8); official daily prices -> rejected: down calls right 48-51% with the basket rising, 36-44% with it falling (2021-26); basket-agreement rule would keep the worst calls; practice fact added",
-   "source": "research_queue wrong_calls (Nov 30)"
+   "trials": 122,
+   "verdict": "2026-12-05 01:08 night_shift: round 146: down calls from state alone (stock below its 200-day average, basket below its 10-day average, both, neither, any day) plus two price breaks (first close below the 200-day, new 20-day low) x 3/5/10 sessions, on the core ten and on the five newer names; official prices 2016-26, non-overlapping windows, per-day clustering, short vs SPY net of 0.2% -> rejected: state-only down calls right 45-52% on the core ten (any day 48-50%), stock up on average afterwards; new 20-day low right 43-47% then a bounce (t 2.2-3.2 in 2021-26); short vs SPY loses after costs in 41 of 42 core cells; simulator not run",
+   "source": "research_queue 2026-12-04 Instant review fix (wrong_calls): down calls need a named catalyst"
   },
   "contract_awards": {
    "trials": 6,
@@ -841,9 +843,9 @@
    "source": "kraken gate"
   },
   "anomaly_scan": {
-   "trials": 83,
-   "verdict": "2026-12-04 01:12 night_shift: round 140: independent check of the lab's promising exp-20261203-1 (nuclear gap up 4%+ then day-session fall 4%+, 5 sessions): 4 benchmarks, 7 horizons x 2 benchmarks, 3 entries, 5 placebos x 2 benchmarks, 6 other-stock groups; official prices 2016-26 -> not confirmed: +3.1% vs SPY (54 days, t 2.1) in 2021-26 reproduces, but +1.6% (t 1.25) vs the other nuclear names, only at 5 sessions, +0.3% if bought at the signal close, LEU-heavy, nothing in 1,181 cases in other stocks",
-   "source": "exp-20261203-1"
+   "trials": 89,
+   "verdict": "2026-12-05 00:24 explorer: round 145: days when the nuclear basket lost 3%+ or 4%+ more than the S&P while the Nasdaq-100 fund fell 2%+ (2 thresholds) x next 5/10/20 sessions vs SPY (3 horizons); official prices 2016-26, entry at the signal close, 0.2% cost, overlapping events dropped -> rejected: 21 days, 20 since 2021 (two-era bar cannot be met); next 5 sessions +0.1% (median -2.5%), next 10 +2.1% (t 0.9), next 20 +1.7% (median -3.5%, 38% up); no bounce or continuation edge; simulator not run",
+   "source": "explorer social_web beat, run 1"
   },
   "agency_meeting_days": {
    "trials": 24,
@@ -874,6 +876,16 @@
    "trials": 246,
    "verdict": "246 lead-lag pairs re-run weekly; 1 count",
    "source": "econ.py"
+  },
+  "close_location": {
+   "trials": 18,
+   "verdict": "2026-12-05 13:50 weekly_research: round 150: close location (where the stock sits in its day's range at 3:30 PM, official 15-minute candles, buy that close) on our 10 names: bottom tenth / bottom fifth x hold 1/3/5, bottom fifth on a 3%+ down day x 1/3/5, top tenth x 1/5, one control; independent check on the 74 related names and on our 10 with the full-day reading and a next-open buy x 1/3/5; vs SPY, 0.2% cost, 2016-20 and 2021-26 -> rejected: no next-day bounce after costs in either half (-0.09% / -0.12%); weak close on a 3%+ down day held 5 sessions +0.01% / +0.87% (t 2.9), carried by 2025 and negative in 2026; related names -0.24% / -0.23% at 1 session; simulator not run",
+   "source": "weekly research: new idea"
+  },
+  "leveraged_etf_flows": {
+   "trials": 13,
+   "verdict": "2026-12-05 16:23 explorer: round 151: last-30-minute move (3:30 PM to close, vs SPY) and overnight give-back on days a stock is up/down 5%+ or 8%+ at 3:30 PM, names with 2x single-stock funds vs names without, eras 2016-20 / 2021-24 / 2025-26, slope of the last half hour on the day's move, per-stock and 2026-only cuts; official 15-minute candles -> rejected: no closing push in the fund era (down 5%+: +0.07% into the close, t 1.0, 171 days; control +0.14%); funds are small (OKLL ~$30M); simulator not run",
+   "source": "explorer beat leveraged_products (new beat, run 20)"
   }
  },
  "inbox_applied": [
@@ -905,6 +917,9 @@
   "explorer-2026-12-03-round138-anomaly-scan",
   "explorer-2026-12-04-round143-offering-events",
   "explorer-2026-12-04-round144-credit-macro",
+  "explorer-2026-12-05-round145-ai-selloff-days",
+  "explorer-2026-12-05-round149-ai-bellwether-reports",
+  "explorer-2026-12-05-round151-leveraged-etf-close",
   "hunter-2026-12-01-fuel-upgrades",
   "hunter-2026-12-01-miner-miss-drift",
   "hunter-2026-12-01-round100-second-sector",
@@ -917,9 +932,13 @@
   "nightshift-2026-12-01-round106-wide",
   "nightshift-2026-12-01-round108-index-flow-closes",
   "nightshift-2026-12-04-round140-gapfade-check",
+  "nightshift-2026-12-05-round146-state-only-down-calls",
+  "nightshift-2026-12-05-round147",
+  "nightshift-2026-12-05-round148",
   "nightshift-20261202-group-crash",
   "nightshift-20261202-tbill-parking",
   "nightshift-20261202-uranium-momentum",
-  "nightshift-20261202-vix-relief"
+  "nightshift-20261202-vix-relief",
+  "weekly-2026-12-05-round150-close-location"
  ]
 }
