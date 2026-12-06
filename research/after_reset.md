@@ -99,3 +99,16 @@ Done on Dec 3 instead of waiting (Faudel, 4:23 PM): the prices in the AI islands
 written and on the page, and the price check now catches prices written into sentences (pricepublic.sentence_prices);
 the old copies go in the one history rewrite.
 
+## 19. From the Dec 6 memory and hand-over fixes (chat, Dec 6 2:00 AM)
+19.1 **What uses the memory at the low.** The memory meter now keeps the five biggest programs at each hour's lowest
+    sample (memory/galapagos/mem.json, hours[..].top). After Monday Dec 7's 4-6 PM data jobs, read that hour's list,
+    tell Faudel what was running (name and MB) and how much running the after-close jobs one at a time would give back
+    (intraday 4:50, candles 4:55 / 5:05 / 5:20 and the options recorder 4:10-6 PM start by the clock and can overlap).
+    Then build the one-at-a-time queue if the numbers say it helps. Free; no bigger computer needed for it.
+19.2 **The AI islands' gate counts 5 clean live evenings even if no island sent an order in them** (the code rules fire
+    rarely: one island traded in the first 3 sessions). Their live orders are guarded and tested against a fake account
+    (tests/t83), never against the real one. Ask Faudel whether the gate should also need one real fill first.
+19.3 **Founders have no lab book** (their cards say so since Dec 6, with their own numbers inside). If Faudel wants them
+    to trade in the lab like the others, each needs a rule the evening run can execute: a build, his call.
+19.4 **The first live evening is Monday Dec 7, 7:15 PM** (phase 2's gate opened Dec 6 once the bad reading was dropped).
+    Check runs.json after it: mode live, no errors, recon_gap_pct 0; and mornings.json after Tuesday 9:35 AM.

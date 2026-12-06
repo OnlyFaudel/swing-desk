@@ -825,6 +825,12 @@ def galapagos_tick(st, now):
             ab = islands.load("ai_books.json", {"books": {}})
             ab.setdefault("live_since", {}).update({sid: str(today) for sid in ab.get("books", {}) if sid.startswith("a-")})
             islands.save("ai_books.json", ab)
+        try:  # "Tell me if anything fails": one alert for an island run that had a problem (Dec 6: nothing reported them)
+            for title, txt in islands.run_problems(gp):
+                feed.post("galapagos", txt, [], kind="learn", title="Galápagos")
+                notify(title, txt, tags="warning", who="galapagos")
+        except Exception as e:
+            print("galapagos run check", type(e).__name__, secrets_guard.scrub(str(e))[:120])
     busy = [j for j in jobguard.running() if any(k in str(j.get("job")) for k in ("officialdaily", "candles", "intraday", "islandrun"))]
     bk_day = islands.load("books.json", {}).get("day")
     tries = gp.get("run_tries") if (gp.get("run_tries") or {}).get("day") == str(today) else {"day": str(today), "n": 0}
@@ -845,7 +851,8 @@ def galapagos_tick(st, now):
         aiislands.weekly_review(st, DESK.get("d"), now, CFG)
     except Exception as e:
         print("ai islands review", type(e).__name__, secrets_guard.scrub(str(e))[:120])
-    if time.time() - gp.get("view_t", 0) >= 600:
+    age = time.time() - gp.get("view_t", 0)
+    if age >= 600 or (age >= 60 and "lab_since" not in (gp.get("view") or {})):  # (sooner for a view an older build made)
         gp["view_t"] = time.time()
         gp["view"] = islands.page_view(st, CFG, now)  # (it takes the prices out of the AI islands' words itself)
 

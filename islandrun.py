@@ -13,6 +13,12 @@ Shadow mode (until phase 2's gate opens): the evening fills each planned order a
 costs, and nothing goes to Alpaca. Live mode: the morning sends the orders to the lab account; the evening applies the
 real fills (plus half the spread, since paper fills skip it) and checks that the islands' books add up to Alpaca's.
 Every new signal also goes to the Kraken (kraken.py), which logs a take-or-pass decision on it.
+
+The hand-over from shadow to live (Dec 6 2026): a position knows whether the lab account really holds it ("real": set
+only when its buy came back as a fill). A position bought on paper before the island went live stays on paper to its
+exit: it leaves at the official open like every shadow exit and is never sent to Alpaca as a sell (the account holds no
+such shares, and on a paper account a sell with nothing behind it opens a short). Only real positions count when the
+books are checked against the account, and a morning sell never goes past what the account holds.
 """
 import datetime as dt
 import json
@@ -136,24 +142,28 @@ def snapshot(F, t, day, fields=("ret_1d", "ret_5d", "ret_20d", "dist_20d", "dist
 
 
 # ---------------------------------------------------------------------------------------------------- one island, one session
-def step(sid, spec, book, day, data_day, F, cfg, mode, spreads=None, next_day=None):
-    """Process one session for a code island in shadow mode (live mode applies real fills in reconcile first).
-    data_day: {ticker: {"open", "close"}} official prices for `day`. Returns (fills, new_signals)."""
+def step(sid, spec, book, day, data_day, F, cfg, mode, spreads=None, next_day=None, paper_plan=False):
+    """Process one session for a code island (live mode applies the real fills in reconcile first).
+    data_day: {ticker: {"open", "close"}} official prices for `day`. Returns (fills, new_signals).
+    paper_plan: the plan in the book was made while the island was still on paper (its first live evening), so its
+    buys fill on paper one last time; the plans made from this evening on go to the lab account."""
     rule = spec["rule"]
     fills, sigs = [], []
     plan = book.setdefault("plan", {"buy": [], "sell": []})
-    if mode == "live" and (plan.get("buy") or plan.get("sell")):  # a plan the morning never sent is stale: start over
-        book["stale_plans"] = int(book.get("stale_plans", 0)) + 1
+    on_paper = mode == "shadow" or paper_plan
+    if not on_paper and (plan.get("buy") or any((book["pos"].get(t) or {}).get("real") for t in plan.get("sell") or [])):
+        book["stale_plans"] = int(book.get("stale_plans", 0)) + 1  # orders the morning never sent are stale: start over
+    for t in list(plan.get("sell") or []):  # exits planned last evening, at today's open: every paper position (all of
+        d = data_day.get(t) or {}           # them in shadow; in live mode the ones bought before the island went live)
+        p = book["pos"].get(t)
+        if p and not p.get("real") and d.get("open") and d.get("ron") is not None:
+            gross = p["val"] * (1 + float(d["ron"]))  # last close's value times the overnight move (split-safe)
+            tr = islands.sell(book, t, gross, day, islands.half_spread_pct(t, cfg, spreads), cfg, p.get("exit_why") or "time")
+            if tr:
+                fills.append({"side": "sell", **tr})
+    if not on_paper:
         book["plan"] = plan = {"buy": [], "sell": []}
-    if mode == "shadow":
-        for t in list(plan.get("sell") or []):  # exits planned last evening, at today's open
-            d = data_day.get(t) or {}
-            p = book["pos"].get(t)
-            if p and d.get("open") and d.get("ron") is not None:
-                gross = p["val"] * (1 + float(d["ron"]))  # last close's value times the overnight move (split-safe)
-                tr = islands.sell(book, t, gross, day, islands.half_spread_pct(t, cfg, spreads), cfg, p.get("exit_why") or "time")
-                if tr:
-                    fills.append({"side": "sell", **tr})
+    if on_paper:
         for b in list(plan.get("buy") or []):  # entries planned last evening, at today's open
             px = (data_day.get(b["t"]) or {}).get("open")
             if not px:
@@ -185,8 +195,9 @@ def step(sid, spec, book, day, data_day, F, cfg, mode, spreads=None, next_day=No
     for t in signals_on(spec, F, day):
         if slots <= 0:
             break
-        if t in book["pos"] and t not in plan["sell"]:
-            continue
+        if t in book["pos"] and (t not in plan["sell"] or (mode == "live" and not book["pos"][t].get("real"))):
+            continue  # still held (a paper position leaving tomorrow can't be rebought for real the same morning: its
+            #           paper exit is booked in the evening, after the real fill would have to land in the book)
         usd = min(eq * float(rule.get("size_pct", 20)) / 100, cash)
         if usd < 25:
             break
@@ -327,9 +338,10 @@ def evening(today=None, cfg=None):
         for sid, spec in species.items():
             benched = (reg.get("species", {}).get(sid) or {}).get("status") == "benched" or spec.get("status") == "benched"
             book = books.setdefault(sid, islands.new_book(slice_usd, day))
+            was = book.get("mode")
             book["mode"] = "shadow" if benched else mode  # a benched species keeps being graded on paper, never live
-            try:
-                f, s = step(sid, spec, book, day, dd, F, cfg, book["mode"], spreads)
+            try:  # its first live evening: last evening's plan was made on paper and fills on paper one last time
+                f, s = step(sid, spec, book, day, dd, F, cfg, book["mode"], spreads, paper_plan=book["mode"] == "live" and was != "live")
                 run["fills"] += len(f)
                 new_sigs += s
             except Exception as e:
@@ -380,31 +392,63 @@ def finish(run, t0, record=True):
 
 # ---------------------------------------------------------------------------------------------------- live mode
 def morning(cfg=None, st=None, broker=None):
-    """Live only: send the planned exits and entries to the lab's paper account (sells first, then buys)."""
+    """Live only: send the planned exits and entries to the lab's paper account (sells first, then buys). Only real
+    positions are sold there, and never more than the account holds; a paper position's exit stays in the plan for the
+    evening, which fills it on paper at the official open."""
     cfg = cfg or cfg_load()
     gates = islands.load("gates.json", {}).get("gates") or {}
     if not (gates.get("phase2") or {}).get("open"):
         print("morning: phase 2's gate is closed, nothing to send (shadow mode)")
         return {"sent": 0, "mode": "shadow"}
+    stamp = lambda: dt.datetime.now().strftime("%Y-%m-%d %H:%M")
+
+    def done(out):  # every live morning leaves a record, also one that couldn't start (the bot reports its errors once)
+        h = islands.load("mornings.json", {"runs": []})
+        h["runs"] = (h.get("runs") or [])[-60:] + [out]
+        islands.save("mornings.json", h)
+        print(json.dumps(out)[:400], flush=True)
+        return out
     if broker is None:
-        import labbroker
-        st = st or json.load(open(os.path.join(ROOT, "state.json")))
-        broker = labbroker.LabBroker(st)
+        try:
+            import labbroker
+            st = st or json.load(open(os.path.join(ROOT, "state.json")))
+            broker = labbroker.LabBroker(st)
+        except Exception as e:
+            return done({"sent": 0, "errors": [f"the lab's broker couldn't start, so nothing was sent: {islands.err(e, 160)}"],
+                         "mode": "live", "at": stamp()})
     bk = islands.load("books.json", {"books": {}})
     sent, errors = 0, []
     reg = islands.load("registry.json", {"species": {}})
+    try:
+        left = {t: float(q) for t, q in (broker.positions() or {}).items()}  # what the account holds, counted down as we sell
+    except Exception as e:
+        left = None
+        errors.append(f"the lab account's positions couldn't be read, so nothing was sent: {islands.err(e, 120)}")
     for sid, book in (bk.get("books") or {}).items():
+        if left is None:
+            break
         if book.get("mode") == "shadow" or (reg.get("species", {}).get(sid) or {}).get("status") == "benched":
             continue  # benched species stay on paper in shadow
         plan = book.get("plan") or {}
         book.setdefault("sent", [])
+        paper = []
         for t in plan.get("sell") or []:
             p = book["pos"].get(t)
             if not p:
                 continue
+            if not p.get("real"):
+                paper.append(t)  # bought on paper before the island went live: the evening sells it on paper
+                continue
+            qty = min(float(p["qty"]), left.get(t, 0.0))
+            if qty <= 1e-9:
+                errors.append(f"{sid} sell {t}: the lab account holds none, nothing sent")
+                continue
+            if qty < float(p["qty"]) - 1e-6:
+                errors.append(f"{sid} sell {t}: the lab account holds {qty:.6f} of the book's {float(p['qty']):.6f} shares; sold what it holds")
             try:
-                o = broker.market_sell(t, p["qty"], sid)
-                book["sent"].append({"t": t, "side": "sell", "client_id": o["client_id"], "at": dt.datetime.now().strftime("%Y-%m-%d %H:%M")})
+                o = broker.market_sell(t, qty, sid)
+                left[t] = left.get(t, 0.0) - qty
+                book["sent"].append({"t": t, "side": "sell", "client_id": o["client_id"], "at": stamp()})
                 sent += 1
             except Exception as e:
                 errors.append(f"{sid} sell {t}: {islands.err(e, 120)}")
@@ -412,29 +456,29 @@ def morning(cfg=None, st=None, broker=None):
             try:
                 o = broker.market_buy(b["t"], b["usd"], sid)
                 book["sent"].append({"t": b["t"], "side": "buy", "client_id": o["client_id"], "usd": b["usd"], "signal": b.get("signal"),
-                                     "why": b.get("why"), "at": dt.datetime.now().strftime("%Y-%m-%d %H:%M")})
+                                     "why": b.get("why"), "at": stamp()})
                 sent += 1
             except Exception as e:
                 errors.append(f"{sid} buy {b['t']}: {islands.err(e, 120)}")
-        book["plan"] = {"buy": [], "sell": []}
+        book["sent"] = book["sent"][-200:]
+        book["plan"] = {"buy": [], "sell": paper}
     islands.save("books.json", bk)
-    out = {"sent": sent, "errors": errors, "mode": "live", "at": dt.datetime.now().strftime("%Y-%m-%d %H:%M")}
-    h = islands.load("mornings.json", {"runs": []})
-    h["runs"] = (h.get("runs") or [])[-60:] + [out]
-    islands.save("mornings.json", h)
-    print(json.dumps(out)[:400], flush=True)
-    return out
+    return done({"sent": sent, "errors": errors, "mode": "live", "at": stamp()})
+
+
+LOOK_BACK_DAYS = 6  # fills are looked up this far back, so an evening that failed doesn't lose its fills for good
 
 
 def reconcile(pools, day, cfg, spreads, broker=None, st=None):
-    """Live: apply today's lab fills to each island's book (the island is in every order's id), with half the spread
-    added since paper fills skip it, then compare the islands' total shares with Alpaca's. Returns the gap in % of the
-    lab's equity."""
-    import labbroker
+    """Live: apply the lab's fills to each island's book (the island is in every order's id), with half the spread added
+    since paper fills skip it, then compare the shares the books really hold with Alpaca's. Sells are applied before
+    buys (an island that sells and rebuys a stock the same morning keeps the new position). Paper positions (bought
+    before the island went live) are in no order and don't count. Returns the gap in % of the lab's equity."""
     if broker is None:
+        import labbroker
         st = st or json.load(open(os.path.join(ROOT, "state.json")))
         broker = labbroker.LabBroker(st)
-    after = dt.datetime.combine(dt.date.fromisoformat(day), dt.time(4, 0)).astimezone()
+    after = dt.datetime.combine(dt.date.fromisoformat(day) - dt.timedelta(days=LOOK_BACK_DAYS), dt.time(4, 0)).astimezone()
     if isinstance(pools, dict):
         pools = [pools]
     books = {}
@@ -443,14 +487,15 @@ def reconcile(pools, day, cfg, spreads, broker=None, st=None):
     seen = set()
     for b in books.values():
         seen |= set(b.get("applied") or [])
-    for f in broker.fills(after):
+    for f in sorted(broker.fills(after), key=lambda f: (f["side"] != "sell", str(f.get("at") or ""))):
         if f["id"] in seen:
             continue
-        sid = labbroker.island_of(f["client_id"])
+        sid = _island_of(f["client_id"])
         book = books.get(sid)
         if book is None:
             continue
-        hs = islands.half_spread_pct(f["symbol"], cfg, spreads)
+        sym = f["symbol"]
+        hs = islands.half_spread_pct(sym, cfg, spreads)
         sent = next((s for s in book.get("sent") or [] if s.get("client_id") == f["client_id"]), {})
         if f["side"] == "buy":
             usd = f["qty"] * f["price"]
@@ -459,25 +504,54 @@ def reconcile(pools, day, cfg, spreads, broker=None, st=None):
                 meta["hold"] = sent.get("hold")
             else:
                 meta["exit_on"] = islands.sessions_after(day, int((islands.code_species().get(sid) or {}).get("rule", {}).get("horizon", 5)))
-            p = islands.buy(book, f["symbol"], usd * (1 + hs / 100), f["price"], day, hs, meta)
-            if p:
-                p["qty"], p["val"] = f["qty"], round(f["qty"] * f["price"], 4)  # the real share count and value
+            p = islands.buy(book, sym, usd * (1 + hs / 100), f["price"], day, hs, meta)
+            if not p:
+                continue  # the book couldn't take it (it still holds the stock, or no settled cash): it stays in the gap
+            p["qty"], p["val"], p["real"] = f["qty"], round(f["qty"] * f["price"], 4), True  # the real share count and value
+            stop_pct = (islands.code_species().get(sid) or {}).get("rule", {}).get("stop_pct")
+            if stop_pct:  # the same stop a paper buy gets
+                p["stop"] = round(p["px"] * (1 - float(stop_pct) / 100), 4)
         else:
-            islands.sell(book, f["symbol"], f["qty"] * f["price"], day, hs, cfg, (book["pos"].get(f["symbol"]) or {}).get("exit_why") or "exit")
+            p = book["pos"].get(sym)
+            if not p or not p.get("real"):
+                continue  # no real position behind this sale: nothing in the book to close (it shows in the gap)
+            rest = None
+            if f["qty"] < float(p["qty"]) - 1e-6:  # the order sold part of the position: close that part, keep the rest
+                k = f["qty"] / float(p["qty"])
+                rest = {**p, "qty": float(p["qty"]) - f["qty"], "cost": round(p["cost"] * (1 - k), 4), "val": round(p["val"] * (1 - k), 4)}
+                p.update(qty=f["qty"], cost=round(p["cost"] * k, 4), val=round(p["val"] * k, 4))
+            tr = islands.sell(book, sym, f["qty"] * f["price"], day, hs, cfg, p.get("exit_why") or "exit")
+            if tr:
+                tr["real"] = True
+            if rest:
+                book["pos"][sym] = rest
         book.setdefault("applied", []).append(f["id"])
         book["applied"] = book["applied"][-300:]
     ours = {}
     for b in books.values():
         for t, p in (b.get("pos") or {}).items():
-            ours[t] = ours.get(t, 0) + p["qty"]
+            if p.get("real"):
+                ours[t] = ours.get(t, 0) + float(p["qty"])
     theirs = broker.positions()
+    try:
+        worth = broker.values()
+    except Exception:
+        worth = {}
     acct = broker.account()
     gap_usd = 0.0
     for t in set(ours) | set(theirs):
         diff = abs(ours.get(t, 0) - theirs.get(t, 0))
-        px = next((b["pos"][t]["px"] for b in books.values() if t in (b.get("pos") or {})), 0) or 0
+        if diff < 1e-6:
+            continue
+        px = (worth.get(t, 0) / abs(theirs[t])) if theirs.get(t) and worth.get(t) else 0  # the account's own value per share
+        px = px or next((float(b["pos"][t]["px"]) for b in books.values() if t in (b.get("pos") or {})), 0) or 0
         gap_usd += diff * px
     return round(100 * gap_usd / max(acct.get("equity") or 1, 1), 3)
+
+
+def _island_of(client_id):
+    import labbroker
+    return labbroker.island_of(client_id)
 
 
 if __name__ == "__main__":

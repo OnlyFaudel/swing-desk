@@ -60,6 +60,24 @@ ok(not room and "adds up to 247 MB, leaving 153 MB" in why, f"an older run witho
 islands.save("runs.json", {"runs": [{**run1, "peak_mb": 130, "avail_min_mb": 300}]})
 room, why = memmeter.room({}, CFG)
 ok(room and "300 MB while" in why, f"room when the run's own low is fine: {why}")
+# Dec 6 fix: one old run without its own reading (Dec 2: its "peak" was the bot's own size, 247 MB) kept the whole test on
+# the fallback above ("211 MB less 247 MB leaves -36 MB"). Once a later run has measured the machine, the old one is left out.
+mixed = [{**run1, "date": "2026-12-02", "peak_mb": 247.1}, {**run1, "peak_mb": 106.8, "avail_min_mb": 272.0},
+         {**run1, "date": "2026-12-04", "peak_mb": 107.5, "avail_min_mb": 268.2}]
+islands.save("runs.json", {"runs": mixed})
+hours[now.strftime("%Y-%m-%d %H")]["lo"] = 210.9
+islands.save("mem.json", {"hours": hours, "first": (now - dt.timedelta(hours=89)).strftime("%Y-%m-%d %H:%M"), "last": now.strftime("%Y-%m-%d %H:%M")})
+room, why = memmeter.room({}, CFG)
+ok(room and "211 MB over 3 days and 268 MB while" in why and "247" not in why and "peak 108 MB" in why, f"the old run's bad reading is left out: {why}")
+m_ = memmeter.measure({}, CFG)
+ok(m_["left"] == 210.9 and m_["need"] == 210.0 and m_["peak"] == 107.5 and m_["during"] == 268.2 and m_["low_at"] == now.strftime("%Y-%m-%d %H"), f"the test's own numbers: {m_}")
+v_ = memmeter.view({}, CFG)
+ok(v_["runner_peak_mb"] == 107.5 and v_["spare_mb"] == 210.9 and v_["need_mb"] == 210.0 and v_["room"], "the page gets the same numbers, and the run's real peak")
+hours[now.strftime("%Y-%m-%d %H")]["lo"] = 209.0
+islands.save("mem.json", {"hours": hours, "first": (now - dt.timedelta(hours=89)).strftime("%Y-%m-%d %H:%M"), "last": now.strftime("%Y-%m-%d %H:%M")})
+room, why = memmeter.room({}, CFG)
+ok(not room and "209 MB over 3 days" in why and "under the 210 MB" in why, f"one MB short is still short: {why}")
+hours[now.strftime("%Y-%m-%d %H")]["lo"] = 400.0
 ok(0 < memmeter.peak_self_mb() < 2000 and (memmeter.avail_mb() or 1) > 0, "the runner's own peak and the machine's free memory read")
 import subprocess
 big = bytearray(160 * 1048576)  # a parent this size (like the bot) must not show up in its child's own peak

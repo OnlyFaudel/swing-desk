@@ -3,7 +3,10 @@
    as cards (generation, last move); the code rules are small chips on the right; the Kraken sits between them and
    feeds Patient Levels. Below: AI generations (one row per slot), the selected island's card, the leaderboard against
    the S&P 500, the records to beat, the Kraken and today's events. Fog thins as an island's proof climbs toward the
-   luck bar. Percentages and trades only: no prices. */
+   luck bar. Percentages and trades only: no prices.
+   Dec 6 2026: every card shows the same thing, the island's lab record since the lab opened (return, with what sits in
+   open positions and what closed trades made labelled apart). The founders have no lab book: their cards say so and
+   keep their own experiment's numbers inside. The phase 2 gate card has a "Memory to spare" bar. */
 (function(){
 const G=S.galapagos||{islands:[]};
 const IS=G.islands||[];
@@ -22,19 +25,28 @@ const proof=x=>x.t==null||!x.bar?0:Math.max(0,Math.min(1,x.t/x.bar));
 const cleared=x=>x.fog===false&&x.t!=null&&x.bar&&x.t>=x.bar;
 const kindC=x=>x.status==="benched"?"bench":x.kind==="ai"?"ai":x.kind==="founder"?"founder":"code";
 const hhmm=s=>{const m=String(s||"").match(/(\d\d):(\d\d)$/); if(!m) return ""; const h=+m[1]; return (h%12||12)+":"+m[2]+(h<12?" AM":" PM")};
-const statusPill=x=>x.status==="benched"?["Benched","pb"]:x.status==="graduated"?["Graduated","pg"]:cleared(x)?["Cleared the bar","pg"]:x.new?["Born "+esc((x.born||"").slice(5)),"pn"]:["In fog","pf"];
-const AI=IS.filter(x=>x.kind==="ai"), CODE=IS.filter(x=>x.kind!=="ai");
+const noBook=x=>x.lab_book===false;
+const statusPill=x=>x.status==="benched"?["Benched","pb"]:noBook(x)?["Founder","pm"]:x.status==="graduated"?["Graduated","pg"]:cleared(x)?["Cleared the bar","pg"]:x.new?["Born "+esc((x.born||"").slice(5)),"pn"]:["In fog","pf"];
+const MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const md=s=>{const m=String(s||"").match(/^\d{4}-(\d\d)-(\d\d)/); return m?MON[+m[1]-1]+" "+(+m[2]):""};
+const AI=IS.filter(x=>x.kind==="ai"), CODE=IS.filter(x=>x.kind!=="ai"), LAB=IS.filter(x=>!noBook(x));
 const aliveAI=AI.filter(x=>x.status!=="benched");
 let sel=(aliveAI[0]||IS[0]||{}).id, sortKey="vs_since", sortDir=-1;
 
-function trLine(x){const n=x.trades||0; return x.kind==="founder"&&x.ret_pct==null&&x.avg_pct!=null?`${fmtP(x.avg_pct,2)} a trade`:`${fmtP(x.ret_pct)} · ${n} trade${n===1?"":"s"}`}
+// The lab record, the same on every card: the return on its slice since the lab opened and its closed trades. What sits
+// in open positions (valued at the latest prices) is labelled "open", apart from what closed trades made.
+function trLine(x){
+  if(noBook(x)) return "No lab book";
+  const n=x.trades||0;
+  if(x.open) return n?`${fmtP(x.open_pct)} open · ${fmtP(x.closed_pct)} in ${n} closed`:`${fmtP(x.open_pct??x.ret_pct)} open · 0 closed`;
+  return `${fmtP(x.ret_pct)} · ${n} closed`}
 function lastMove(x){const l=x.last; return l&&l.t?`Bought ${esc(l.t)}${l.at?" · "+esc(l.at.slice(5,10))+" "+hhmm(l.at):""}`:(x.open?`${x.open} open position${x.open===1?"":"s"}`:"No move yet")}
 
 function gates(){
   const title={phase2:"Phase 2: code islands trade the lab account",ai:"AI islands trade the lab account",kraken:"The Kraken's first live pick"};
   return ["phase2","ai","kraken"].map(k=>{const g=(G.gates||{})[k]||{}, bars=(G.gate_bars||{})[k]||[];
     return `<div class="g2gate"><div class="g2gh"><b>${title[k]}</b><span class="g2pill ${g.open?"pg":"pf"}">${g.open?"Open":"Waiting"}</span></div>
-      ${bars.map(b=>{const f=Math.max(0,Math.min(1,b.need?b.have/b.need:0)); return `<div class="g2bar"><div><span>${esc(b.label)}</span><b>${b.have} / ${b.need}</b></div><i><u style="width:${(f*100).toFixed(0)}%" class="${f>=1?"full":""}"></u></i></div>`}).join("")}
+      ${bars.map(b=>{const f=Math.max(0,Math.min(1,b.need?b.have/b.need:0)); return `<div class="g2bar"><div><span>${esc(b.label)}</span><b>${b.have} / ${b.need}${b.unit?" "+esc(b.unit):""}</b></div><i><u style="width:${(f*100).toFixed(0)}%" class="${f>=1?"full":""}"></u></i></div>`}).join("")}
       <p>${g.open?`Opened by itself on ${esc(g.since||"")}: ${esc(g.why||"")}`:esc(g.waiting_on||"not checked yet")}</p></div>`}).join("");
 }
 
@@ -55,13 +67,13 @@ function map(){
       <div class="g2flow r"><span class="arr" aria-hidden="true">←</span><span>${cN} code signal${cN===1?"":"s"}<br>${cT} taken</span></div>
       <div class="g2down" aria-hidden="true">⇣</div>
       <div class="g2pl"><b>Patient Levels</b><span>main book · ${K.live_bets??0} Kraken pick${(K.live_bets??0)===1?"":"s"}</span></div></div>
-    <div class="g2pan codep"><h3>Code islands · ${CODE.length}</h3><div class="g2chips">${CODE.map(chip).join("")}</div><p>Fixed rules and their tweaks: judged on 10 years of history first, then live.</p></div>
+    <div class="g2pan codep"><h3>Code islands · ${CODE.filter(x=>!noBook(x)).length}${CODE.some(noBook)?` · founders · ${CODE.filter(noBook).length}`:""}</h3><div class="g2chips">${CODE.map(chip).join("")}</div><p>Fixed rules and their tweaks: judged on 10 years of history first, then live. Founders are the older experiments they descend from; those keep their own records outside the lab.</p></div>
     <p class="g2leg"><i class="d ai"></i>AI<i class="d code"></i>code rule<i class="d founder"></i>founder<i class="d ring"></i>cleared the luck bar · Fog thins as an island's proof climbs toward the bar. Tap any island for its card.</p></div>`;
 }
 
 function generations(){
   const g=G.generations||{slots:[]};
-  const res=x=>`Started ${esc((x.born||"").slice(5))} · ${x.trades||0} closed trade${(x.trades||0)===1?"":"s"} · ${fmtP(x.ret_pct)}`;
+  const res=x=>`Started ${esc(md(x.born))} · ${trLine(x)}`;
   const end=x=>x.status==="benched"?esc(x.ended||"Benched"):lastMove(x);
   const chipG=(id,i)=>{const x=BYID[id]; if(!x) return ""; const alive=x.status!=="benched";
     return `${i?'<span class="arr" aria-hidden="true">→</span>':""}<${alive?'button type="button"':"div"} class="g2gen ${alive?"":"dead"}" data-id="${esc(id)}"><b>${esc(nick(x))}</b> <span class="gen">gen ${x.gen||1}</span><br>${res(x)}<br><span class="end">${end(x)}</span>${x.changed?`<br><span class="chg">Changed: ${esc(x.changed)}</span>`:""}</${alive?"button":"div"}>`};
@@ -85,20 +97,24 @@ function detail(){
       <p>${esc(x.does||(x.kind==="ai"?"An AI trader with its own $5,000 paper slice. It decides at set times each session and writes down why.":""))}</p>
       ${x.changed?`<p class="chg"><b>What it changed from its parent:</b> ${esc(x.changed)}</p>`:""}
       <div class="sub">Parent: <b>${par}</b><br>Children: <b>${kids}</b>${x.cost_usd!=null?`<br>AI cost so far: <b>$${(+x.cost_usd).toFixed(2)}</b>`:""}</div></div>
-    <div class="col"><div class="lab">Record in the lab</div>
-      <div class="kv"><div><span>Return</span><b class="${cls(x.ret_pct)}">${fmtP(x.ret_pct,2)}</b></div><div><span>Vs the S&P since it started</span><b class="${cls(v.vs_since)}">${fmtPts(v.vs_since,2)}${v.vs_since==null?"":" pts"}</b></div>
-        <div><span>Worst drop</span><b>${fmtP(x.worst_pct,2)}</b></div><div><span>Closed trades</span><b>${x.trades??0}</b></div>
+    <div class="col"><div class="lab">Record in the lab${G.lab_since?" since "+esc(md(G.lab_since)):""}</div>
+      ${noBook(x)?`<p class="sub"><b>No lab book.</b> A founder is one of the experiments that ran before the lab opened. It keeps its own record and holds no slice of the lab's paper account, so it has no lab return and no lab trades. Its children trade in the lab.</p>
+      <div class="lab2">Its own experiment</div><div class="sub hist">${((x.own||{}).lines||[]).map(l=>`<div>${esc(l)}</div>`).join("")||"<div>Nothing on file yet.</div>"}</div>`
+      :`<div class="kv"><div><span>Return</span><b class="${cls(x.ret_pct)}">${fmtP(x.ret_pct,2)}</b></div><div><span>Vs the S&P since it started</span><b class="${cls(v.vs_since)}">${fmtPts(v.vs_since,2)}${v.vs_since==null?"":" pts"}</b></div>
+        <div><span>In ${x.open||0} open position${x.open===1?"":"s"}</span><b class="${cls(x.open_pct)}">${x.open?fmtP(x.open_pct,2):"—"}</b></div><div><span>From ${x.trades??0} closed trade${x.trades===1?"":"s"}</span><b class="${cls(x.closed_pct)}">${x.trades?fmtP(x.closed_pct,2):"—"}</b></div>
+        <div><span>Worst drop</span><b>${fmtP(x.worst_pct,2)}</b></div><div><span>Green days</span><b>${v.green_days_pct==null?"—":v.green_days_pct+"%"}</b></div>
         <div><span>Vs the S&P today</span><b class="${cls(v.vs_today)}">${fmtPts(v.vs_today,2)}</b></div><div><span>This month</span><b class="${cls(v.vs_month)}">${fmtPts(v.vs_month,2)}</b></div>
-        <div><span>Weeks it beat the S&P</span><b>${v.weeks?v.weeks_beat+" of "+v.weeks:"—"}</b></div><div><span>Green days</span><b>${v.green_days_pct==null?"—":v.green_days_pct+"%"}</b></div></div>
+        <div><span>Weeks it beat the S&P</span><b>${v.weeks?v.weeks_beat+" of "+v.weeks:"—"}</b></div></div>
+      <div class="sub">The return is on its $5,000 slice. Open positions count at their latest value; closed trades are after costs.</div>
       <div class="lab2">Proof</div><i class="pbar"><u style="width:${(p*100).toFixed(0)}%" class="${cleared(x)?"full":""}"></u></i>
       <div class="sub">t ${x.t==null?"—":(+x.t).toFixed(2)} against a luck bar of ${x.bar??G.bar} (${G.trials} trials in the lab). ${x.fog===false?"":"Still in fog: too few closed trades to tell skill from luck."}</div>
-      ${hist?`<div class="lab2">History test</div><div class="sub hist">${hist}</div>`:""}</div>
+      ${hist?`<div class="lab2">History test</div><div class="sub hist">${hist}</div>`:""}`}</div>
     <div class="col"><div class="lab">Now</div>
-      <div class="sub">${x.open!=null?`${x.open} open position${x.open===1?"":"s"}. `:""}${x.last&&x.last.t?`Last move: bought ${esc(x.last.t)} (${esc((x.last.at||"").slice(5))}).`:""}${x.note?" "+esc(x.note):""}</div>
+      <div class="sub">${noBook(x)?"It trades outside the lab's books. ":x.open!=null?`${x.open} open position${x.open===1?"":"s"}${x.mode==="live"&&x.open_paper?` (${x.open_paper===x.open?(x.open===1?"it is":"all"):x.open_paper} still on paper from before it went live: ${x.open_paper===1?"it leaves":"they leave"} on paper)`:""}. `:""}${x.last&&x.last.t?`Last move: bought ${esc(x.last.t)} (${esc((x.last.at||"").slice(5))}).`:""}</div>
       ${x.last&&x.last.why?`<p class="why">“${esc(x.last.why)}”</p>`:""}
-      <div class="lab2">What the Kraken did with its signals</div>
+      ${noBook(x)?"":`<div class="lab2">What the Kraken did with its signals</div>
       <div class="sub">${kd.length?kd.slice(0,4).map(r=>`${esc(r.t)}: ${r.take?"taken":"passed"} (${esc((r.why||[]).join("; "))})`).join("<br>"):"No signals judged in the Kraken's last session."}</div>
-      <div class="lab2">Best and worst trade</div>${x.best||x.worst?tl(x.best)+(x.worst&&x.worst!==x.best?tl(x.worst):""):'<div class="sub">No closed trades yet.</div>'}</div></div>`;
+      <div class="lab2">Best and worst closed trade</div>${x.best||x.worst?tl(x.best)+(x.worst&&x.worst!==x.best?tl(x.worst):""):'<div class="sub">No closed trades yet.</div>'}`}</div></div>`;
 }
 
 function board(){
@@ -109,13 +125,13 @@ function board(){
   const th=(k,lab,c="")=>`<th data-sort="${k}" class="${c}"><button type="button">${lab}${sortKey===k?(sortDir<0?" ↓":" ↑"):""}</button></th>`;
   const row=x=>{const b=statusPill(x), p=proof(x);
     return `<tr data-id="${esc(x.id)}" class="${x.id===sel?"sel":""}"><td><button type="button" class="nm"><i class="d ${kindC(x)}"></i><span><b>${esc(nick(x))}</b><br><small>${esc(from(x))}</small></span></button></td>
-      <td class="num ${cls(x.ret_pct)}">${fmtP(x.ret_pct,2)}</td>${vsCells(x.vs)}<td class="num">${fmtP(x.worst_pct,1)}</td><td class="num">${x.trades??0}</td>
-      <td><i class="pbar s"><u style="width:${(p*100).toFixed(0)}%" class="${cleared(x)?"full":""}"></u></i> <small>${x.t==null?"—":(+x.t).toFixed(2)} / ${x.bar??G.bar}</small></td>
+      <td class="num ${cls(x.ret_pct)}">${fmtP(x.ret_pct,2)}</td>${vsCells(x.vs)}<td class="num">${fmtP(x.worst_pct,1)}</td><td class="num">${noBook(x)?"—":x.trades??0}</td><td class="num">${noBook(x)?"—":x.open||0}</td>
+      <td>${noBook(x)?"<small>no lab book</small>":`<i class="pbar s"><u style="width:${(p*100).toFixed(0)}%" class="${cleared(x)?"full":""}"></u></i> <small>${x.t==null?"—":(+x.t).toFixed(2)} / ${x.bar??G.bar}</small>`}</td>
       <td><span class="g2pill ${b[1]}">${b[0]}</span></td><td><small>${esc(x.mode||"")}</small></td></tr>`};
   const topRow=r=>`<tr class="g2top"><td><span class="nm"><i class="d ${r.kind==="kraken"?"ai":"main"}"></i><span><b>${esc(r.name)}</b><br><small>${esc(r.note||(r.since?"since "+r.since.slice(5):""))}</small></span></span></td>
-      <td class="num ${cls(r.ret_pct)}">${fmtP(r.ret_pct,2)}</td>${vsCells(r)}<td class="num">${fmtP(r.worst_pct,1)}</td><td></td><td></td><td></td><td></td></tr>`;
-  return `<div class="g2box"><div class="g2h"><h2>Leaderboard against the S&P 500</h2><span>Return after costs, then the lead over the S&P in percentage points over the same days. AI islands first. Tap a column to sort, a name to open its card.</span></div>
-    <div class="g2scroll"><table class="g2tab"><thead><tr>${th("name","Island")}${th("ret_pct","Return","num")}${th("vs_today","Vs S&P today","num")}${th("vs_month","This month","num")}${th("vs_since","Since start","num")}<th class="num">Weeks beat</th>${th("worst_pct","Worst drop","num")}${th("trades","Trades","num")}${th("proof","Proof")}<th>Status</th><th>Mode</th></tr></thead>
+      <td class="num ${cls(r.ret_pct)}">${fmtP(r.ret_pct,2)}</td>${vsCells(r)}<td class="num">${fmtP(r.worst_pct,1)}</td><td></td><td></td><td></td><td></td><td></td></tr>`;
+  return `<div class="g2box"><div class="g2h"><h2>Leaderboard against the S&P 500</h2><span>Each island's lab record${G.lab_since?" since "+esc(md(G.lab_since)):""}: its return (open positions at their latest value, closed trades after costs), then its lead over the S&P in percentage points over the same days. AI islands first. Tap a column to sort, a name to open its card.</span></div>
+    <div class="g2scroll"><table class="g2tab"><thead><tr>${th("name","Island")}${th("ret_pct","Return","num")}${th("vs_today","Vs S&P today","num")}${th("vs_month","This month","num")}${th("vs_since","Since start","num")}<th class="num">Weeks beat</th>${th("worst_pct","Worst drop","num")}${th("trades","Closed trades","num")}${th("open","Open now","num")}${th("proof","Proof")}<th>Status</th><th>Mode</th></tr></thead>
     <tbody>${top.map(topRow).join("")}${L.map(row).join("")}</tbody></table></div>
     <p class="foot">Losing to the S&P on a given day is normal. What counts is the rolling windows and the luck bar.</p></div>`;
 }
@@ -150,16 +166,16 @@ function events(){
 
 function render(){
   const v=$("gpview"); if(!v) return;
-  const m=G.mem||{}, closed=IS.reduce((a,x)=>a+(x.kind==="founder"?0:(x.trades||0)),0);
+  const m=G.mem||{}, closed=LAB.reduce((a,x)=>a+(x.trades||0),0), open=LAB.reduce((a,x)=>a+(x.open||0),0), nf=IS.length-LAB.length;
   v.innerHTML=`<div class="g2">
     <div class="g2head"><h1>Galápagos</h1><p>AI islands are born, compete and get replaced; the Kraken follows the ones that clear the luck bar (${G.bar} for the ${G.trials} trials in the lab so far). Code islands are fixed rules, kept for comparison. Everything trades the lab's paper account, apart from the main book, after real costs.</p></div>
-    <div class="g2note"><b>Updated ${esc(G.updated||"")}.</b> ${IS.length} islands, ${closed} closed trade${closed===1?"":"s"} between them${closed?"":": everything is still in full fog"}. No real money.</div>
+    <div class="g2note"><b>Updated ${esc(G.updated||"")}.</b> ${IS.length} islands. The ${LAB.length} with a lab book have ${closed} closed trade${closed===1?"":"s"} and ${open} open position${open===1?"":"s"} between them${G.lab_since?" since "+esc(md(G.lab_since)):""}${closed?"":": everything is still in full fog"}.${nf?` The ${nf} founders are older experiments with no lab book; their own numbers are inside their cards.`:""} No real money.</div>
     <div class="g2gates">${gates()}</div>
     <div id="g2mapw">${map()}</div>
     ${generations()}
     <div id="g2detw">${detail()}</div>
     <div id="g2boardw">${board()}</div><div class="g2side">${krakenBox()}${records()}${events()}</div>
-    <p class="foot">Memory: ${m.now?`${Math.round(m.now.avail)} MB free of ${Math.round(m.now.total)} MB, lowest ${m.low_mb==null?"—":Math.round(m.low_mb)+" MB"}; the islands' evening run peaks at ${m.runner_peak_mb??"—"} MB.`:"no readings yet."}</p></div>`;
+    <p class="foot">Memory: ${m.now?`${Math.round(m.now.avail)} MB free of ${Math.round(m.now.total)} MB now; lowest ${m.low_mb==null?"—":Math.round(m.low_mb)+" MB"}${m.low_at?" ("+esc(md(m.low_at))+", "+hhmm(m.low_at+":00")+" hour)":""}; ${m.runner_low_mb==null?"":Math.round(m.runner_low_mb)+" MB free at the heaviest moment of the islands' evening run, which itself peaks at "}${m.runner_peak_mb??"—"} MB.`:"no readings yet."}</p></div>`;
   bind();
 }
 function pick(id,scroll){sel=id; $("g2mapw").innerHTML=map(); $("g2detw").innerHTML=detail(); $("g2boardw").innerHTML=board(); bind();

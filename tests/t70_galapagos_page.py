@@ -61,7 +61,25 @@ st = {"benchmark": {"equity": spx}, "book": {"lots": {}, "trades": []},
 cfg = json.load(open("config.json"))
 v = islands.page_view(st, cfg, dt.datetime(2026, 12, 4, 0, 30))
 by = {x["id"]: x for x in v["islands"]}
-check(by["c-001"]["vs"]["vs_since"] == round(2.0 - (103 / 101 - 1) * 100, 2) and by["f-twin"]["vs"]["ret_pct"] == 3.0, "each island's lead over the S&P")
+check(by["c-001"]["vs"]["vs_since"] == round(2.0 - (103 / 101 - 1) * 100, 2), "each island's lead over the S&P")
+# Dec 6: every card shows the same thing, the island's lab record. A founder has no lab book: no lab return, no lab
+# trades, no S&P row of its own; what its own experiment shows sits inside its card.
+tw = by["f-twin"]
+check(tw["lab_book"] is False and tw["ret_pct"] is None and tw["trades"] is None and tw["vs"] is None and tw["fog"],
+      "a founder has no lab record")
+check(any("+3.00%" in l and "its own paper book" in l.lower() for l in tw["own"]["lines"]) and any("Against the S&P" in l for l in tw["own"]["lines"]),
+      f"its own experiment's numbers are inside its card: {tw['own']['lines']}")
+check(by["c-001"]["lab_book"] is True and by["c-001"]["trades"] == 0 and by["c-001"]["open"] == 0 and by["c-001"]["ret_pct"] == 2.0,
+      "a lab book's record: return and closed trades")
+mixed = islands.new_book(5000, "2026-12-02")
+islands.buy(mixed, "AAA", 1000, 50.0, "2026-12-02", 0.1)
+islands.buy(mixed, "BBB", 1000, 20.0, "2026-12-02", 0.1)
+islands.revalue(mixed, {"AAA": {"close": 47.0}, "BBB": {"close": 21.0}}, "2026-12-02")
+islands.sell(mixed, "BBB", mixed["pos"]["BBB"]["val"], "2026-12-03", 0.1, cfg, "time")
+islands.mark(mixed, {}, "2026-12-03")
+r = islands.record(mixed, 19)
+check(r["open"] == 1 and r["trades"] == 1 and r["open_pct"] < 0 < r["closed_pct"] and abs(r["open_pct"] + r["closed_pct"] - r["ret_pct"]) < 0.011
+      and r["open_paper"] == 1, f"the return splits into what sits in open positions and what closed trades made: {r['open_pct']} + {r['closed_pct']} = {r['ret_pct']}")
 check([r["id"] for r in v["vs"]["rows"]] == ["main", "kraken"] and v["vs"]["rows"][0]["ret_pct"] == 0.4 and v["vs"]["rows"][1]["note"] == "no live picks yet",
       "the main book and the Kraken's picks lead the table")
 check(len(v["vs"]["records"]["rows"]) == 7, "the records table has its seven measures")
@@ -76,6 +94,9 @@ import zoneinfo
 aware = dt.datetime(2026, 12, 4, 2, 0, tzinfo=zoneinfo.ZoneInfo("America/New_York"))  # the bot's own clock has a time zone
 gb = islands.gate_bars(st, cfg, aware, {"since": "2026-12-02 22:18"}, {})
 check("error" not in gb and gb["phase2"][0]["have"] == 1.2, f"gate bars with the bot's time-zone clock (Dec 4: they came back empty on the VM): {gb.get('error')}")
+check(len(gb["phase2"]) == 2, "no memory bar before the meter has a number")
+gb = islands.gate_bars(st, cfg, aware, {"since": "2026-12-02 22:18", "spare_mb": 210.94, "need_mb": 210.0}, {})
+check(gb["phase2"][2] == {"label": "Memory to spare", "have": 210.9, "need": 210, "unit": "MB"}, f"the memory bar shows what the gate's test compares: {gb['phase2']}")
 check(not pricepublic.find("state.json", json.dumps({"galapagos": {"view": v}}).encode()), "nothing in the page data trips the price check")
 
 import scoreboard
@@ -86,6 +107,8 @@ check("Against the S&P 500" in txt and "Patient Levels (main book)" in txt and "
 js = open("web/galapagos.js").read()
 check(all(k in js for k in ("AI generations", "Leaderboard against the S&P 500", "Records to beat", "g2isl", "generations()")) and "last_prices" not in js
       and "gpsvg" not in js, "the page code has the new sections and reads no prices")
+check(all(k in js for k in ("No lab book", "} open · ", " closed`", "b.unit", "Its own experiment")) and "a trade`" not in js,
+      "one record line on every card (open and closed labelled apart), founders' own numbers inside, a unit on the gate bars")
 check("__GALAPAGOS__" in open("web/app.html").read() and ".g2map" in open("web/app.html").read(), "the page loads it, with its styles")
 print("ALL OK" if ok else "FAILED")
 sys.exit(0 if ok else 1)

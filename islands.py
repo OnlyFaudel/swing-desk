@@ -35,6 +35,9 @@ GATES = ("phase2", "ai", "kraken")
 GATE_WHAT = {"phase2": "the code islands trading the lab's paper account",
              "ai": "the AI islands trading the lab's paper account",
              "kraken": "the Kraken's first live pick for Patient levels"}
+GATE_ALSO = {"phase2": " Positions an island already holds on paper stay on paper until their exits; the orders planned from the next evening run on go to the lab account.",
+             "ai": " Positions an AI island already holds on paper stay on paper until it sells them; its new orders go to the lab account."}
+LAB_START = "2026-12-02"  # the lab's first day: every lab book's record counts from here
 
 
 # ---------------------------------------------------------------------------------------------------- files
@@ -376,8 +379,13 @@ def record(book, n_trials, closes=None):
     marks = [m[1] for m in book.get("marks") or []]
     eq = equity(book, closes) if closes is not None else (marks[-1] if marks else book["start"])
     b, t = bar(n_trials), tstat(rets)
-    return {"ret_pct": round((eq / book["start"] - 1) * 100, 2), "worst_pct": worst_drop([book["start"]] + marks),
-            "trades": len(tr), "open": len(book.get("pos") or {}), "avg_pct": round(sum(rets) / len(rets), 3) if rets else None,
+    pos = book.get("pos") or {}
+    ret = (eq / book["start"] - 1) * 100
+    in_open = sum(p.get("val", p["cost"]) - p["cost"] for p in pos.values()) / book["start"] * 100 if pos else 0.0
+    return {"ret_pct": round(ret, 2), "worst_pct": worst_drop([book["start"]] + marks),
+            "open_pct": round(in_open, 2) + 0.0, "closed_pct": round(ret - in_open, 2) + 0.0,  # open positions at their last value; closed trades after costs
+            "open_paper": sum(1 for p in pos.values() if not p.get("real")),  # held on paper, not in the lab account
+            "trades": len(tr), "open": len(pos), "avg_pct": round(sum(rets) / len(rets), 3) if rets else None,
             "won_pct": round(100 * sum(1 for r in rets if r > 0) / len(rets)) if rets else None, "t": t, "bar": b,
             "fog": not (len(rets) >= 10 and t >= b), "costs_usd": round(book.get("costs", 0), 2),
             "view_1000": view_1000(tr) if tr else None}
@@ -468,59 +476,105 @@ def check_gates(st, now, cfg, post=None):
             x.update(open=True, since=stamp, why=why)
             opened.append(k)
             if post:
-                post(f"Started: {GATE_WHAT[k]}. Its gate opened by itself: {why}. Paper only; real money still waits for Faudel.")
+                post(f"Started: {GATE_WHAT[k]}. Its gate opened by itself: {why}.{GATE_ALSO.get(k, '')} Paper only; real money still waits for Faudel.")
     save("gates.json", {"gates": g, "updated": stamp})  # the evening runner reads which pieces are live
     return opened
 
 
+def run_problems(gp, runs=None, mornings=None):
+    """Island runs that had a problem and haven't been reported yet: [(title, text)], each once (gp["run_told"] keeps
+    what was told). An evening run with errors (in shadow they hold phase 2's gate), a live evening whose books don't
+    match the lab account, and a live morning whose orders had errors. No prices in the text."""
+    import pricepublic
+    told = gp.setdefault("run_told", [])
+    out = []
+    last = ((runs if runs is not None else runner_history()) or [{}])[-1]
+    gap = float(last.get("recon_gap_pct") or 0)
+    key = f"evening:{last.get('at')}"
+    if last.get("at") and key not in told and (last.get("errors") or (last.get("mode") == "live" and gap > 0.5)):
+        what = "; ".join(str(e) for e in last.get("errors") or [])[:400]
+        if last.get("mode") == "live" and gap > 0.5:
+            what = (what + "; " if what else "") + f"the islands' books and the lab account differ by {gap:.2f}% (0.5% or less is clean)"
+        told.append(key)
+        out.append(("Galápagos: the islands' evening run had a problem",
+                    pricepublic.strip_prices(f"The islands' {last.get('mode')} evening run for {last.get('date')} had a problem: {what}. "
+                                             "Paper only. An evening like this doesn't count as clean for the gates.")))
+    mo = ((mornings if mornings is not None else load("mornings.json", {}).get("runs")) or [{}])[-1]
+    key = f"morning:{mo.get('at')}"
+    if mo.get("at") and key not in told and mo.get("errors"):
+        told.append(key)
+        out.append(("Galápagos: this morning's island orders had a problem",
+                    pricepublic.strip_prices(f"The islands' morning orders ({mo.get('at')}): {mo.get('sent', 0)} sent, "
+                                             f"{len(mo['errors'])} with a problem: " + "; ".join(str(e) for e in mo["errors"])[:400] + ". Paper only.")))
+    del told[:-40]
+    return out
+
+
 # ---------------------------------------------------------------------------------------------------- the page
+def _md(day):
+    """'2026-12-02' -> 'Dec 2'."""
+    try:
+        d = dt.date.fromisoformat(str(day)[:10])
+        return f"{d.strftime('%b')} {d.day}"
+    except ValueError:
+        return str(day)
+
+
 def founder_records(st, n_trials):
-    """Records for the experiments we already run, from their own files (they keep their own books)."""
-    out = {}
+    """The founders are the experiments that ran before the lab opened. They keep their own records and hold no slice
+    of the lab's paper account, so they have no lab return and no lab trades (Faudel, Dec 6 2026: every card shows the
+    same thing, its lab record; "keep the founders' old experiment stats inside their cards"). {id: {"lab_book": False,
+    "own": {"lines": [...]}}}: sentences with percentages and counts only, shown inside the founder's card."""
+    b = bar(n_trials)
+    own = {}
     try:  # Practice Trader: the shadow desk's practice trades (no money, no book): average per trade after a 0.2% round
-        import shadow  # trip, and its t; no return %, since thousands of overlapping practice trades don't make one account
+        import shadow  # trip; no return %, since thousands of overlapping practice trades don't make one account
         tr = shadow.trades(st)
         rets = [float(t.get("ret_pct") or 0) - 0.2 for t in tr]
-        out["f-practice"] = {"ret_pct": None, "trades": len(rets), "avg_pct": round(sum(rets) / len(rets), 3) if rets else None,
-                             "t": tstat(rets), "note": "practice trades on 52 stocks (no money): average per trade after a 0.2% round trip"}
+        new = [float(t.get("ret_pct") or 0) - 0.2 for t in tr if str(t.get("exit") or "") >= LAB_START]
+        first = min((str(t.get("exit"))[:10] for t in tr if t.get("exit")), default=None)
+        L = [f"{len(rets):,} practice trades on 52 stocks" + (f" since {dt.date.fromisoformat(first).strftime('%B %Y')}" if first else "") +
+             " (no money)" + (f": {sum(rets) / len(rets):+.2f}% a trade after a 0.2% round trip, t {tstat(rets):.2f} against the luck bar of {b}." if rets else ".")]
+        if new:
+            L.append(f"Since {_md(LAB_START)}: {len(new)} closed, {sum(1 for r in new if r > 0)} won, {sum(new) / len(new):+.2f}% a trade.")
+        own["f-practice"] = L
     except Exception as ex:
-        out["f-practice"] = {"note": f"record unreadable ({type(ex).__name__})"}
+        own["f-practice"] = [f"Its record couldn't be read ({type(ex).__name__})."]
     tw = st.get("twin") or {}
     mk = [m.get("twin") for m in tw.get("marks") or [] if m.get("twin")]
     if mk:
-        out["f-twin"] = {"ret_pct": round((mk[-1] / (tw.get("start") or mk[0]) - 1) * 100, 2),
-                         "worst_pct": worst_drop([tw.get("start") or mk[0]] + mk), "trades": len(tw.get("trades") or []),
-                         "t": tstat([t.get("ret_pct", 0) for t in tw.get("trades") or [] if "ret_pct" in t]),
-                         "note": f"since {tw.get('since')}"}
+        base = tw.get("start") or mk[0]
+        n = len(tw.get("trades") or [])
+        own["f-twin"] = [f"Its own paper book{' since ' + _md(tw['since']) if tw.get('since') else ''}: {(mk[-1] / base - 1) * 100:+.2f}%, worst drop "
+                         f"{worst_drop([base] + mk):.2f}%, {n} closed trade{'' if n == 1 else 's'}. It takes the main book's trades at the rule's own size."]
+    else:
+        own["f-twin"] = ["Its own paper book has no daily record yet."]
     try:
         dl = json.load(open(os.path.join(ROOT, "memory", "daytrade_lab.json")))
         sets = dl.get("setups") or {}
         best = max(sets.items(), key=lambda kv: kv[1].get("t_stat") or -99) if sets else None
-        out["f-daytrade"] = {"trades": sum(int(v.get("trades") or 0) for v in sets.values()),
-                             "t": best[1].get("t_stat") if best else None,
-                             "note": f"{len(sets)} day-trading setups on history; best {best[0]} t {best[1].get('t_stat')}" if best else "no setups yet"}
+        total = sum(int(v.get("trades") or 0) for v in sets.values())
+        paper = sum(1 for v in sets.values() if v.get("status") == "paper")
+        own["f-daytrade"] = ([f"{len(sets)} day-trading setups tested on history ({total:,} history trades). The best, {best[0]}, has t "
+                              f"{best[1].get('t_stat')} (it takes {b} or more to count). "
+                              + (f"{paper} trade on paper." if paper else "None has passed to paper trading.")] if best else ["No setups tested yet."])
     except Exception:
-        pass
+        own["f-daytrade"] = ["Its history tests aren't on file yet."]
     try:
-        jp = json.load(open(os.path.join(ROOT, "memory", "jackpot.json")))
-        th = jp.get("theses") or []
-        out["f-jackpot"] = {"trades": len(th), "note": f"{sum(1 for t in th if t.get('status') == 'open')} open theses"}
+        th = json.load(open(os.path.join(ROOT, "memory", "jackpot.json"))).get("theses") or []
+        own["f-jackpot"] = [f"{len(th)} thesis bet{'' if len(th) == 1 else 's'} so far, {sum(1 for t in th if t.get('status') == 'open')} open."]
     except Exception:
-        pass
+        own["f-jackpot"] = ["No thesis bets on file yet."]
     try:
-        bj = json.load(open(os.path.join(ROOT, "memory", "bench.json")))
-        out["f-bench"] = {"trades": len(bj.get("items") or {}), "note": f"{len(bj.get('items') or {})} benched ideas graded on paper"}
+        n = len(json.load(open(os.path.join(ROOT, "memory", "bench.json"))).get("items") or {})
+        own["f-bench"] = [f"{n} benched idea{'' if n == 1 else 's'}, each still graded on paper so one that starts working again is noticed."]
     except Exception:
-        pass
+        own["f-bench"] = ["No benched ideas on file yet."]
     pb = st.get("pattern_book") or {}
-    out["f-pattern"] = {"trades": len(pb.get("signals") or []), "note": f"{pb.get('trials', 0)} patterns tested, bar {pb.get('hurdle')}"}
-    for v in out.values():
-        if v.get("t") is not None:
-            v["bar"] = bar(n_trials)
-            v["fog"] = not (v.get("trades", 0) >= 10 and (v.get("t") or 0) >= v["bar"])
-        else:
-            v["fog"] = True
-    return out
+    n = len(pb.get("signals") or [])
+    own["f-pattern"] = [f"{pb.get('trials', 0)} patterns tested against a luck bar of {pb.get('hurdle')}; {n} signal{'' if n == 1 else 's'} so far."]
+    return {sid: {"lab_book": False, "ret_pct": None, "trades": None, "open": None, "t": None, "fog": True, "own": {"lines": L}}
+            for sid, L in own.items()}
 
 
 def gate_bars(st, cfg, now, mv, kv):
@@ -542,6 +596,10 @@ def gate_bars(st, cfg, now, mv, kv):
         p2 = g.get("phase2") or {}
         out["phase2"] = [{"label": "Days of memory readings", "have": round(days, 1), "need": p2.get("min_days_measured", 3)},
                          {"label": "Clean evening runs in a row", "have": streak("shadow"), "need": p2.get("shadow_evenings", 2)}]
+        if (mv or {}).get("spare_mb") is not None:  # the number the memory test compares (memmeter.measure): the real blocker
+            need = float(mv.get("need_mb") or 0)
+            out["phase2"].append({"label": "Memory to spare", "have": round(float(mv["spare_mb"]), 1),
+                                  "need": int(need) if need == int(need) else need, "unit": "MB"})
         out["ai"] = [{"label": "Clean live sessions of phase 2", "have": streak("live"), "need": (g.get("ai") or {}).get("clean_sessions", 5)}]
         out["kraken"] = [{"label": "Sessions in shadow", "have": (kv or {}).get("shadow_sessions") or 0,
                           "need": (g.get("kraken") or {}).get("shadow_sessions", 10)},
@@ -569,11 +627,11 @@ def page_view(st, cfg, now=None):
     for sid, r in (reg.get("species") or {}).items():
         if r.get("kind") == "ai":  # its AI cost so far (all months), from the bot's own spend record
             r = {**r, "cost_usd": round(sum(((m or {}).get(f"island_{r.get('style')}") or [0])[0] for m in spent.values()), 2)}
-        if r.get("kind") == "founder":
-            rec = founders.get(sid) or {"fog": True}
+        if r.get("kind") == "founder":  # no lab book: its own experiment's numbers go inside its card
+            rec = founders.get(sid) or {"lab_book": False, "ret_pct": None, "trades": None, "open": None, "fog": True, "own": {"lines": []}}
         else:
             b = books.get(sid)
-            rec = record(b, n) if b else {"fog": True, "trades": 0}
+            rec = {**(record(b, n) if b else {"fog": True, "trades": 0, "open": 0}), "lab_book": True}
         born = r.get("born") or ""
         try:
             young = (now.date() - dt.date.fromisoformat(born)).days < 14
@@ -605,6 +663,12 @@ def page_view(st, cfg, now=None):
         byid = {r["id"]: r for r in vs_rows}
         for x in out:
             x["vs"] = {k: v for k, v in (byid.get(x["id"]) or {}).items() if k not in ("id", "kind")} or None
+            if x.get("lab_book") is False and x["vs"]:  # a founder's own book against the S&P belongs with its own numbers
+                c = x["vs"]
+                if c.get("vs_since") is not None:
+                    x["own"]["lines"].append(f"Against the S&P{' since ' + _md(c['since']) if c.get('since') else ''}: {c['vs_since']:+.2f} points "
+                                             f"(it made {c.get('ret_pct', 0):+.2f}%, the S&P {c.get('spx_pct', 0):+.2f}%).")
+                x["vs"] = None
         vs = {"rows": [r for r in vs_rows if r["id"] in ("main", "kraken")], "records": vsmarket.records(vs_rows, now.date())}
     except Exception as e:
         vs = {"error": err(e, 80)}
@@ -628,6 +692,7 @@ def page_view(st, cfg, now=None):
     out = [pricepublic.strip_all(x) if x["kind"] == "ai" else x for x in out]
     kv = pricepublic.strip_all(kv)
     return {"islands": out, "trials": n, "bar": bar(n), "crowding": crowd, "kraken": kv, "lineages": fams, "mem": mv,
+            "lab_since": LAB_START,
             "vs": vs, "generations": generations, "gate_bars": gate_bars(st, cfg, now, mv, kv),
             "gates": {k: {kk: vv for kk, vv in v.items()} for k, v in gates(st).items()}, "closes_day": marks,
             "boats": [{"from": p, "to": x["id"]} for x in out for p in x["parents"] if x.get("new")],

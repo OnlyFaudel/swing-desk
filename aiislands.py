@@ -13,6 +13,9 @@ Shadow until the AI islands' gate opens (phase 2 ran cleanly): its decisions fil
 half the spread, nothing goes to Alpaca. Live: market orders on the lab's paper account (labbroker.py), fills applied
 each evening. Every buy is also a signal for the Kraken, which decides on it at once (shadow until its own gate).
 AI islands are judged from their first live day only (the AI may know how past years turned out).
+The hand-over (Dec 6 2026): a position bought on paper before the gate opened stays on paper to its exit; only a
+position whose buy came back as a fill ("real") is sold at the broker, never more than the account holds, one sell
+order a day, and a stock ordered today isn't ordered again before the evening's fills are in the book.
 """
 import datetime as dt
 import json
@@ -143,14 +146,17 @@ def decide(st, desk, sid, r, key, book, px, now, cfg, reg, live, broker=None):
         if t in book["pos"] and px.get(t):
             hs = islands.half_spread_pct(t, cfg)
             p = book["pos"][t]
-            if live and broker is not None:
+            if live and broker is not None and p.get("real"):  # shares the lab account really holds
+                if p.get("sell_sent") == day:
+                    continue  # one sell order a day: its fill reaches the book in the evening
                 try:
-                    broker.market_sell(t, p["qty"], sid)
-                    p["exit_why"] = why
+                    broker.sell_held(t, p["qty"], sid)  # never more than the account holds (no accidental short)
+                    p["exit_why"], p["sell_sent"] = why, day
                     res["sells"] += 1
                 except Exception as e:
                     res.setdefault("errors", []).append(f"sell {t}: {type(e).__name__}")
                 continue
+            # a paper position (all of them in shadow; live, the ones bought before the AI gate opened) leaves on paper
             if islands.sell(book, t, p["qty"] * px[t], day, hs, cfg, why):
                 res["sells"] += 1
     signals = []
@@ -169,10 +175,12 @@ def decide(st, desk, sid, r, key, book, px, now, cfg, reg, live, broker=None):
         why = pricepublic.strip_prices(str(b.get("why") or "")[:200])
         sig_id = f"{sid}:{t}:{now.strftime('%Y-%m-%d %H:%M')}"
         if live and broker is not None:
+            if any(x.get("t") == t and x.get("day") == day for x in book.get("sent") or []):
+                continue  # already ordered today: the fill reaches the book in the evening, so it isn't bought twice
             try:
                 o_ = broker.market_buy(t, usd, sid)
                 book.setdefault("sent", []).append({"t": t, "usd": round(usd, 2), "why": why, "hold": hold, "signal": sig_id,
-                                                    "client_id": o_.get("client_id")})
+                                                    "client_id": o_.get("client_id"), "day": day})
                 book["sent"] = book["sent"][-200:]
                 res["buys"] += 1
             except Exception as e:

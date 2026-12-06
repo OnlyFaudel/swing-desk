@@ -7,7 +7,10 @@ can never touch a real-money account, and can never change the main book's rules
   the main account's key or keys that open the main account are refused there, and the lab places nothing.
 - Market orders by notional (buys) and by quantity (sells), DAY orders, a unique client id per order. Islands never fetch
   prices here (Alpaca's free data limit counts per login): they use the bot's own data.
+- A sell never goes past what the account holds (sell_held; the morning run keeps its own count): on a paper account a
+  sell with nothing behind it would open a short. Share counts are cut to 9 decimals, never rounded up (Dec 6 2026).
 """
+import math
 import os
 import uuid
 
@@ -47,6 +50,10 @@ class LabBroker:
     def positions(self):
         return {p.symbol: float(p.qty) for p in self.c.get_all_positions()}
 
+    def values(self):
+        """{symbol: what the account's shares are worth}, for the evening's check of the books against the account."""
+        return {p.symbol: abs(float(p.market_value or 0)) for p in self.c.get_all_positions()}
+
     def _submit(self, req):
         o = self.c.submit_order(req)
         return {"id": str(o.id), "symbol": o.symbol, "side": o.side.value, "status": o.status.value,
@@ -61,8 +68,15 @@ class LabBroker:
     def market_sell(self, t, qty, island):
         from alpaca.trading.requests import MarketOrderRequest
         from alpaca.trading.enums import OrderSide, TimeInForce
-        return self._submit(MarketOrderRequest(symbol=t, qty=float(f"{float(qty):.6f}"), side=OrderSide.SELL,
+        return self._submit(MarketOrderRequest(symbol=t, qty=shares(qty), side=OrderSide.SELL,
                                                time_in_force=TimeInForce.DAY, client_order_id=cid(island)))
+
+    def sell_held(self, t, qty, island):
+        """A market sell of at most what the account holds; refused when it holds none."""
+        q = min(float(qty), float(self.positions().get(t, 0.0)))
+        if shares(q) <= 0:
+            raise LabRefused(f"the lab account holds no {t}: nothing sold")
+        return self.market_sell(t, q, island)
 
     def fills(self, after):
         """Filled orders since `after` (aware datetime): [{id, client_id, symbol, side, qty, price, at}]."""
@@ -75,6 +89,11 @@ class LabBroker:
                             "qty": float(o.filled_qty), "price": float(o.filled_avg_price),
                             "at": o.filled_at.astimezone().strftime("%Y-%m-%d %H:%M")})
         return out
+
+
+def shares(qty):
+    """A share count Alpaca accepts: 9 decimals, cut and never rounded up (a count rounded up past the holding is refused)."""
+    return math.floor(float(qty) * 1e9 + 1e-6) / 1e9
 
 
 def cid(island):
