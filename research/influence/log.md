@@ -372,3 +372,24 @@ Dec 7 JBIC/NEXI + LEU investor day, Dec 11 CR, Dec 15 PJM auction, Dec 21 EL27-1
 - Next run: thread 5 (contracts, grants, courts, jobs, patents). First check: FERC on EL27-21 (by Dec 8), Dec 7 Hazle Twp vote +
   JBIC/NEXI + LEU investor day, Dec 3 Texas PUC results, Dec 10 ERCOT audit reports and OPSB hearing, Dec 11 CR, Dec 15 PJM
   auction close, NuScale lead-plaintiff deadline Jan 11.
+
+## 2026-12-06 04:52 ET, thread 5 (contracts, grants, courts, jobs, patents): nothing new since Dec 3; one old gap filled (DOE light-water SMR awards)
+- Quick check (3 searches, 1 page): no new contract award, grant, court filing or lead-plaintiff order since the Dec 3 thread-5
+  entry (search results were all items on file: Jan 2026 enrichment awards, NuScale suits). No FERC order on the advocates'
+  complaint (EL27-21) found; nothing expected over the weekend. Price files linked; no test, 0 variants.
+- Gap filled (old, was not on file): DOE's Generation III+ SMR Pathway to Deployment Program ($900M solicitation, Mar 2025).
+  Round 1 Dec 2025: $800M to TVA and Holtec. Round 2 May 14 2026: $94M to eight companies: NPPD $27.9M and Constellation SMR
+  Development $17.3M (early site permits, Nebraska and New York), BWXT $21.4M (Mount Vernon, Indiana), Scot Forge $12.3M,
+  Framatome $8.8M, Global Nuclear Fuel $3.0M, American Forgemasters $2.9M, Container Technologies $0.5M. NuScale/ENTRA1 in
+  neither round. About $6M left; another round only "if additional funds become available" (no date). Source: energy.gov release.
+- Verdict: context, not a trade (round 107 already rejected BWXT award headlines; amounts are small).
+- Written: 1 desk fact (context to 2027-05-14), 1 map entity (the DOE program). No dated decision to add.
+- Not read: the Dec 2025 round-1 release, Constellation's New York site name, any NRC early-site-permit filing date.
+- DATA REQUESTS FOR THE VM: (1) USAspending: assistance awards under the Gen III+ SMR program to Constellation SMR Development,
+  BWXT Nuclear Energy and NPPD (obligation dates, amounts), added to the open usaspending_awards.csv request; (2) NRC ADAMS:
+  any early-site-permit pre-application letter from Constellation SMR Development (site, planned filing date); (3) still open:
+  FERC eLibrary EL27-21 order Dec 7-8; PUCT 59399 and 58000 filings dated Dec 3-4; congress.gov public-law number for
+  H.R. 2347; EDGAR SC 13D/13G Dec 1-5 (the NuScale 13G); LDA Q4 LD-2s after Jan 20.
+- Next run: thread 1 (local and state decisions). First check: Dec 7 Hazle Twp vote + JBIC/NEXI + LEU investor day, FERC on
+  EL27-21 (by Dec 8), Dec 3 Texas PUC results, Dec 10 ERCOT audit reports and OPSB hearing, Dec 11 CR, Dec 15 PJM auction
+  close, NuScale lead-plaintiff deadline Jan 11. Thread 4 to-do stands: verify the Energy Fuels CEO name in the map.
