@@ -766,3 +766,11 @@ One entry per run: time, what was picked up (and from which log), what was found
   The Texas PUC 59399 result was searched on Dec 4 and Dec 5 without a readable source, so no third try on a Sunday night: the
   VM data request stands. Run 1's still-open list stands unchanged (first up Monday: LEU investor day Dec 7, FERC on EL27-21 by
   Dec 8).
+
+## 2026-12-06 ~10:10 UTC (run 3 of the night)
+- nothing open. Price files linked. No owner or radar question (research_queue: 33 in-house items, none from the owner; radar
+  inbox empty, every spot has a cause). Since my 03:06 ET entry only two research entries landed, both filed by their owners and
+  with no hand-off: Creator thread 5 (Nasdaq trade-halt feed, ops fact; its three checks are VM data requests) and
+  Decision-Makers thread 5 (DOE light-water SMR awards, context; no dated decision added). The Hunter closed its last two queue
+  items. Pattern Lab ledger and pattern queue unchanged since Dec 5 12:24 ET. Run 1's still-open list stands (first up Monday:
+  LEU investor day Dec 7, FERC on EL27-21 by Dec 8).
