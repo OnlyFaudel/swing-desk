@@ -367,6 +367,21 @@ def build(today=None, days=60, fetch=_get, is_holiday=None):
     return {"built": str(today), "events": out, "past": past, "health": health}
 
 
+def read_calendar(path=None):
+    """The saved calendar as the team may use it: without an 'earnings date announced by the company' whose source is a
+    headline about another company (Dec 5 2026: "LEU earnings Dec 10" came from "UEC Gears Up to Report Q1 Earnings";
+    earnings_dates.names_company). The next evening build no longer writes such a row; this covers the file until then."""
+    cal = json.load(open(path or OUT))
+    try:
+        import earnings_dates
+        cal["events"] = [e for e in cal.get("events") or []
+                         if not (e.get("kind") == "earnings" and e.get("tickers")
+                                 and not earnings_dates.names_company(e["tickers"][0], e.get("source")))]
+    except Exception as e:
+        print("calendar earnings check", type(e).__name__, str(e)[:120])
+    return cal
+
+
 def upcoming(cal, start, days=7, important_only=False):
     a, b = str(start), str(start + dt.timedelta(days=days))
     return [e for e in (cal or {}).get("events") or [] if a <= e["when"][:10] < b and (e.get("important") or not important_only)]
@@ -989,7 +1004,7 @@ def card_for(kind, today, post=None, fetch=_get, held_groups=(), load_returns=No
     """The card for the next event of this kind on the calendar (built now if it doesn't exist; posted if post is given).
     Returns (card, text) or (None, reason)."""
     try:
-        cal = json.load(open(OUT))
+        cal = read_calendar()
     except Exception:
         return None, "the event calendar hasn't been built yet"
     nxt = [e for e in cal.get("events") or [] if e["kind"] == kind and e["when"][:10] >= str(today)]
@@ -1139,7 +1154,7 @@ def _tmax(c):
 def calendar_view(today, days=10):
     """For the team's prompts: the next days' events with exact times and each card's verdict."""
     try:
-        cal = json.load(open(OUT))
+        cal = read_calendar()
     except Exception:
         return {"note": "the event calendar hasn't been built yet"}
     try:
@@ -1173,7 +1188,7 @@ def tomorrow_lines(st, today, is_holiday=None):
     """For the 8:45 PM post: tomorrow's events with their verdicts and registered probabilities."""
     nxt = next_session(today, is_holiday)
     try:
-        cal = json.load(open(OUT))
+        cal = read_calendar()
         cards_ = json.load(open(CARDS))["cards"]
     except Exception:
         return []

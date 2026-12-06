@@ -4049,7 +4049,7 @@ def owner_scan(st, desk, ex, data, prices, today, brk_state, text, again=False):
         ev_kinds, ev_cards = events.kinds_in(text)[:3], {}
         # house rule (Faudel, Dec 2): every claim he makes is checked against official sources before anyone answers
         try:
-            cal_events = json.load(open(events.OUT)).get("events") or []
+            cal_events = events.read_calendar().get("events") or []
         except Exception:
             cal_events = []
         try:

@@ -26,11 +26,33 @@ DATE = re.compile(r"\b(Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|June
                   r"Nov(?:ember)?|Dec(?:ember)?)\.? (\d{1,2})(?:st|nd|rd|th)?(?:,? (20\d\d))?", re.I)
 
 
+def names_company(ticker, headline):
+    """True when the headline itself is about this company and no other of ours: it carries its name or its ticker, and
+    no other tracked company's name. A results preview of a peer that shows up in this stock's news feed is not its
+    announcement, and neither is a round-up naming several. (Dec 4 2026: "UEC Gears Up to Report Q1 Earnings:
+    What's in Store for the Stock?" was saved as Centrus's date, Dec 10. Centrus had announced nothing, the event calendar
+    listed "LEU earnings", the team told Faudel so, and the no-trade-through-earnings rules would have followed it.)"""
+    try:
+        from analyst_news import NAMES
+    except Exception:
+        NAMES = {}
+    h = str(headline or "")
+    pat = NAMES.get(ticker)
+    mine = bool((pat and re.search(pat, h, re.I)) or re.search(rf"(?<![A-Za-z]){re.escape(str(ticker))}(?![A-Za-z])", h))
+    # a company's own announcement names no other company of ours; a round-up that does is nobody's announcement
+    return mine and not any(re.search(p, h, re.I) for t, p in NAMES.items() if t != ticker)
+
+
 def _load():
     try:
-        return json.load(open(OUT))
+        doc = json.load(open(OUT))
     except Exception:
         return {"announced": {}, "past": {}}
+    ann = doc.setdefault("announced", {})
+    for t in list(ann):  # a date read from another company's headline is dropped wherever it is read (and at the next save)
+        ann[t] = [r for r in ann[t] or [] if names_company(t, r.get("headline"))]
+    doc.setdefault("past", {})
+    return doc
 
 
 def _save(doc):
@@ -71,6 +93,8 @@ def add_news(ticker, items):
     for it in items or []:
         if str(it.get("created_at") or "") < cut:
             continue
+        if not names_company(ticker, it.get("headline")):
+            continue  # about another company (a peer's preview in this stock's feed)
         text = f"{it.get('headline') or ''}. {it.get('summary') or ''}"
         d = parse_announcement(text, it.get("created_at"))
         if not d:
