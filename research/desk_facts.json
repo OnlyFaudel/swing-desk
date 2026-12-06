@@ -3847,6 +3847,30 @@
     "strategist"
    ],
    "source": "research/hunt_paper_loss_clusters.py; trials: 12 in level_fill_context (10 splits + 2 group comparisons)"
+  },
+  {
+   "topic": "Buying a stock of ours after it is announced as joining an index (or selling/avoiding it after a deletion): the next 5 and 20 sessions, tested 2017-2026 on official prices (Creator round 156, 2026-12-05)",
+   "answer": "WHY: the Hunter's 'index_change' playbook card was the last untested event card, and the Dec 11 Russell day (UROY, IMSR, FISN join the Russell 3000; URG, EU leave) makes it timely. TEST (research/round156_index_change_events.py + .json, official daily prices through 2026-12-04): the Hunter's 30 dated announcements in research/hunt/events.json, 25 additions (Russell 3000 lists, S&P 500/400/600, S&P/TSX Composite, MSCI moves up, S&P/ASX 200, Dow Utilities) and 5 removals, in 17 names, Mar 2017 - Nov 2026. Two rows have no official price that day (NXE Mar 2017 and CEG Jan 2022, both before the US listing). No look-ahead: every list was out after the previous close or before/during the listed session, so entry is that session's close; the stock's adjusted return over the next 5 / 20 sessions minus SPY and minus the average of the other core names, 0.2% cost, same-day events averaged first. 10 variants (family event_cards): 2 directions x 2 horizons x 2 benchmarks, plus the announcement day for additions x 2. RESULT: nothing passes the house hurdle (|t| 3 overall and both eras agreeing). ADDITIONS, 5 sessions (23 rows on 17 days): +5.3% vs SPY (t 1.7) but the median is -0.25% and only 47% of days are up; +6.3% vs the other names (t 2.5, median +2.5%, 59% up). The average is four rows: Deep Fission Nov 2026 (+37% vs the other names), NNE Sep 2024 (+33%), URG May 2026 (+24%), Vistra's two 2024 additions (+14% each); without NNE Sep 2024 alone it is +3.3% vs SPY (t 1.3) and +4.7% vs the others (t 2.3). ADDITIONS, 20 sessions (19 rows on 15 days): +10.5% vs SPY (t 1.7, median +7.1%, 67% up) but +5.0% vs the other names (t 1.2, median +0.9%, 53% up), and since 2021 +3.3% vs the others (t 0.7, median -3.7%, 46% up): mostly the whole group rising in 2024-25, not the index buyer. ERAS: 2016-20 has only two usable additions (UEC Jun 2017, UUUU Jun 2018) and one removal (NXE Sep 2019), so the two-era rule cannot be met; this is a recent-only reading at best. REMOVALS, 5 sessions (5 rows on 4 days): -6.7% vs SPY (t -2.9, 0 of 4 up) but -1.9% vs the other names (t -1.25): the lists came out in weeks when the whole group fell (Nov 2025, May 2026, Nov 2026); 20 sessions -3.2% vs SPY (t -0.5), +1.9% vs the others. ANNOUNCEMENT DAY, additions (context, you cannot buy it): +1.2% vs SPY (t 0.8), 53% up; since 2021 the median is -1.1%. THIS DECEMBER'S ROWS so far (5 sessions after the Nov 16 list): UROY -8.0% vs SPY / -2.3% vs the others, IMSR -4.8% / +0.9%, FISN +31% / +37%, URG -12.3% / -6.6%, EU -8.8% / -3.2%. OUTSIDE EVIDENCE agrees (cited from the paper as known, not re-read this run): the S&P 500 addition pop shrank from about 7% in the 1990s to under 1% in the 2010s (Greenwood and Sammon, 'The Disappearing Index Effect', 2022) and Russell changes are traded ahead of the effective day by funds reading the same public lists. Simulator not run (no candidate). 10 variants logged in research/trials_inbox.json.",
+   "verdict": "An index addition or deletion in our names is not a buy or sell signal: after costs the next 5 and 20 sessions show no reliable drift (the average is four outliers, the median is about zero, and only two usable events exist before 2021), so don't expect index buying to lift UROY into Dec 11 or a deletion to sink URG beyond what the group does.",
+   "status": "rejected",
+   "tickers": [
+    "CCJ",
+    "NXE",
+    "UEC",
+    "DNN",
+    "UUUU",
+    "LEU",
+    "BWXT",
+    "CEG",
+    "VST",
+    "TLN",
+    "OKLO",
+    "SMR",
+    "NNE",
+    "UROY",
+    "URG"
+   ],
+   "source": "research/round156_index_change_events.py"
   }
  ],
  "format": "Each fact: topic, answer (full evidence), verdict (one line), status (live | practice | rejected | context | event | ops), tickers, roles, optional expires (YYYY-MM-DD). factbook.py sends each agent the full answer only for the few facts relevant to what it is looking at, one line for the rest, and the rejected ideas as a do-not-propose list."

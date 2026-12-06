@@ -563,3 +563,20 @@ Rotation: 1 insiders/holders -> 2 government/regulators -> 3 people -> 4 idea la
   index changes (28 dated Hunter events; the Dec 11 Russell and Dec 18 S&P/FTSE days in fact 71 make it timely); the round136
   power-price stock test still needs EIA's files. Data-scout ideas not yet looked at: Nasdaq trade-halt RSS, White House
   presidential-actions feed, Department of War contract announcements.
+
+## 2026-12-06 ~00:45 UTC, thread 4 (idea lab: index additions and deletions, round 156)
+- Owner questions: none open (research_queue has no "from": "owner" item).
+- price files: LINKED (daily prices through Dec 4). Web: none needed (the events are the Hunter's dated index_change card).
+- Tested: buy after one of our names is announced as joining an index, sell/avoid after a deletion (30 dated announcements
+  2017-2026, 25 additions and 5 removals, entry at the first session's close, 5 and 20 sessions vs SPY and vs the other core
+  names, 0.2% cost, clustered by day). 10 variants (family event_cards, logged in trials_inbox.json).
+- Result: REJECTED. Additions at 5 sessions +5.3% vs SPY (t 1.7, median -0.25%, 47% up), +6.3% vs the other names (t 2.5) but
+  that is four outliers (FISN Nov 2026, NNE Sep 2024, URG May 2026, VST 2024); 20 sessions +5.0% vs the others (t 1.2). Only two
+  usable additions before 2021, so the two-era rule can't be met. Removals fall with the group (-6.7% vs SPY, -1.9% vs the
+  others, 4 days). Simulator not run (no candidate). Desk fact added (rejected): no index buying to count on for UROY into
+  Dec 11, no extra selling to fear in URG.
+- Every Hunter event card is now tested (acquisition round 142, offerings 143, index changes 156).
+- Next run: thread 5 (data scout): Nasdaq trade-halt RSS, White House presidential-actions feed, Department of War contract
+  announcements. Record first: any FERC EL27-21 order Dec 7-8, LEU Dec 7 investor day (out-of-sample for round118), PUC Comanche
+  Peak + 4CP rule result (default approval Sat Dec 12), Dec 9 FINRA short interest, Dec 11 CR. Thread 4 next time: the round136
+  power-price stock test still needs EIA's files; otherwise take an idea from threads 1-3.
