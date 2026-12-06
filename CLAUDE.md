@@ -18,6 +18,9 @@
   `research/budget/runs.jsonl`: {"task", "start", "end" (New York time, "YYYY-MM-DD HH:MM"), "item", "result":
   "done|partial|nothing open", "changed": [files you changed beyond your own log and heartbeat]}; on a push conflict keep
   both sides.
+- **Schedule watch** (Dec 5 2026): the VM tells Faudel when a scheduled run leaves no line in `research/budget/runs.jsonl`
+  after its time cap (hunt.overdue). The times it expects are in `research/budget/schedule.json`: whoever changes a task's
+  schedule changes its line there in the same push, and every run keeps the task's name in its run line.
 - **Pushing:** follow PUSHING.md (tests, then pushcheck; no code or config pushes 9:25 AM-4:05 PM on trading days, none
   while the VM's data jobs run).
 - **History:** if `.history_rewrite.json` is at the top of the repo, the public history was rewritten on purpose; the full

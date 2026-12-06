@@ -4576,7 +4576,7 @@ def keep_records(st, today, now):
         st["hunt_at"] = time.time()
         try:
             hunt.sync(st, today)
-            hunt.alerts(st, notify_once, today)
+            hunt.alerts(st, notify_once, today, now)
         except Exception as ex_:
             print("hunt queue", ex_)
     if time.time() - (st.get("disk") or {}).get("_t", 0) >= 6 * 3600:

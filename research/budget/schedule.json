@@ -1,0 +1,81 @@
+{
+ "about": "When each scheduled research chat runs, for the VM's 'Research chats look paused' watch (hunt.overdue). Whoever changes a scheduled task's times changes its line here in the same push. cron: the task's own 5-field line; tz: the zone it is written in; cap_min: the run's time cap; match: words that find its lines in runs.jsonl; since: the first New York time a run line is expected under this schedule (runs before it are not checked).",
+ "updated": "2026-12-05",
+ "since": "2026-12-04 00:00",
+ "tasks": [
+  {
+   "task": "Hunter",
+   "match": [
+    "hunter"
+   ],
+   "cron": "9 */4 * * *",
+   "tz": "UTC",
+   "cap_min": 25
+  },
+  {
+   "task": "Night Shift",
+   "match": [
+    "night shift"
+   ],
+   "cron": "5 1,3,5 * * *",
+   "tz": "America/New_York",
+   "cap_min": 15
+  },
+  {
+   "task": "Decision-Makers",
+   "match": [
+    "decision-makers",
+    "decision makers"
+   ],
+   "cron": "50 4,16 * * *",
+   "tz": "America/New_York",
+   "cap_min": 15
+  },
+  {
+   "task": "Explorer",
+   "match": [
+    "explorer"
+   ],
+   "cron": "20 0,8,16 * * *",
+   "tz": "America/New_York",
+   "cap_min": 15
+  },
+  {
+   "task": "Creator",
+   "match": [
+    "creator"
+   ],
+   "cron": "40 */8 * * *",
+   "tz": "UTC",
+   "cap_min": 15
+  },
+  {
+   "task": "Weekly research",
+   "match": [
+    "weekly research"
+   ],
+   "cron": "35 13 * * 6",
+   "tz": "America/New_York",
+   "cap_min": 60
+  },
+  {
+   "task": "Improver",
+   "match": [
+    "improver"
+   ],
+   "cron": "7 19 * * *",
+   "tz": "America/New_York",
+   "cap_min": 120
+  },
+  {
+   "task": "World Brief",
+   "match": [
+    "world brief"
+   ],
+   "cron": "23 15 * * 0",
+   "tz": "America/New_York",
+   "cap_min": 60,
+   "since": "2026-12-06 00:00"
+  }
+ ]
+}

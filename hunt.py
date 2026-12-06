@@ -1,11 +1,12 @@
-"""The Hunter's queue: what the bot couldn't answer, find or explain, waiting for the hourly Playbook & Data Hunter.
+"""The Hunter's queue: what the bot couldn't answer, find or explain, waiting for the Playbook & Data Hunter.
 
 Faudel, Nov 29 2026: "When data is missing, go get it", "'Couldn't find it' isn't an answer", "Cards with few examples get
 marked thin, and the bot hunts for more history", "Agents that keep missing get their instructions rewritten".
 
 The VM writes research/hunt/queue.json (only the VM writes it). The Hunter, a scheduled research chat on Faudel's Claude
-plan (not API credit), picks the most valuable open item every hour, works it deep, and writes its results into its own
-files next to it (only the Hunter writes those):
+plan (not API credit), picks the most valuable open item at each run (every 4 hours since Dec 3 2026; every research
+chat's times are in research/budget/schedule.json, which the "Research chats look paused" watch below reads), works it
+deep, and writes its results into its own files next to it (only the Hunter writes those):
   events.json            past examples of an event type, dated and sourced (thin playbook cards)
   answers.json           answers to questions the bot couldn't settle (blind spots, "can't explain" moves)
   sources.json           where missing data lives, what it costs, how to plug it in, and whether it was built
@@ -162,21 +163,129 @@ def heartbeat():
     return out
 
 
-def alerts(st, notify_once, today=None):
-    """Tell Faudel when the research chats seem stuck: no Hunter run for 3+ hours, or a research run failed."""
+SCHEDULE = os.path.join(ROOT, "research", "budget", "schedule.json")
+RUNS = os.path.join(ROOT, "research", "budget", "runs.jsonl")
+SYNC_MIN = 90  # a run's log line reaches the VM at its next save (hourly outside market hours), plus a margin
+
+
+def _field(spec, lo, hi):
+    """One cron field ('*', '*/4', '1,3,5', '9-17', '7') as the sorted values it allows."""
+    out = set()
+    for part in str(spec).split(","):
+        step = 1
+        if "/" in part:
+            part, st_ = part.split("/", 1)
+            step = max(1, int(st_))
+        if part in ("*", ""):
+            a, b = lo, hi
+        elif "-" in part:
+            a, b = (int(x) for x in part.split("-", 1))
+        else:
+            a = b = int(part)
+        out.update(range(a, b + 1, step))
+    return sorted(v for v in out if lo <= v <= hi)
+
+
+def last_fire(cron, tz, now):
+    """The latest time at or before `now` that a 5-field cron line fires in time zone `tz`, as a New York clock time
+    without a zone (the run log's clock). Day of week: 0 or 7 is Sunday. None when it didn't fire in the last 35 days."""
+    from zoneinfo import ZoneInfo
+    ny = ZoneInfo("America/New_York")
+    if now.tzinfo is None:
+        now = now.replace(tzinfo=ny)
+    local = now.astimezone(ZoneInfo(tz or "UTC"))
+    mi, hr, dom, mon, dow = str(cron).split()[:5]
+    mins, hrs = _field(mi, 0, 59), _field(hr, 0, 23)
+    doms, mons = _field(dom, 1, 31), _field(mon, 1, 12)
+    dows = {d % 7 for d in _field(dow, 0, 7)}
+    for back in range(36):
+        day = (local - dt.timedelta(days=back)).date()
+        if day.day not in doms or day.month not in mons or (day.weekday() + 1) % 7 not in dows:
+            continue
+        for h in reversed(hrs):
+            for m in reversed(mins):
+                t = dt.datetime(day.year, day.month, day.day, h, m, tzinfo=local.tzinfo)
+                if t <= local:
+                    return t.astimezone(ny).replace(tzinfo=None)
+    return None
+
+
+def _runs(path=None):
+    out = []
+    try:
+        for line in open(path or RUNS):
+            try:
+                r = json.loads(line)
+            except ValueError:
+                continue  # (a push conflict can leave a marker line)
+            if isinstance(r, dict) and r.get("task"):
+                out.append(r)
+    except OSError:
+        pass
+    return out
+
+
+def _clock(s):
+    try:
+        return dt.datetime.fromisoformat(str(s)[:16])
+    except (TypeError, ValueError):
+        return None
+
+
+def overdue(now, schedule=None, runs=None):
+    """The research chats whose latest scheduled run left no line in the run log (research/budget/runs.jsonl) although its
+    time cap and the VM's sync time have passed: [{task, due, by, last}], New York clock times. Each task is checked
+    against its own schedule (research/budget/schedule.json, kept next to the scheduled tasks by whoever changes them), so
+    the Hunter running every 4 hours is not 'paused' three hours after a run (Faudel, Dec 5 2026)."""
+    if schedule is None:
+        schedule = _load(SCHEDULE, {})
+    runs = _runs() if runs is None else runs
+    out = []
+    for t in schedule.get("tasks") or []:
+        try:  # the latest run that should have reported by now: its time cap has passed and its line had time to reach the VM
+            grace = dt.timedelta(minutes=int(t.get("cap_min") or 15) + SYNC_MIN)
+            due = last_fire(t["cron"], t.get("tz") or "UTC", now - grace)
+        except (KeyError, ValueError, TypeError):
+            continue
+        since = _clock(t.get("since") or schedule.get("since"))
+        if not due or (since and due < since):
+            continue  # (no run was expected yet under this schedule)
+        by = due + grace
+        keys = [k.lower() for k in t.get("match") or [t["task"]]]
+        mine = [r for r in runs if any(k in str(r.get("task")).lower() for k in keys)]
+        clocks = [c for c in (_clock(r.get("end")) or _clock(r.get("start")) for r in mine) if c]
+        if any(c >= due - dt.timedelta(minutes=10) for c in clocks):
+            continue
+        out.append({"task": t["task"], "due": due.strftime("%Y-%m-%d %H:%M"), "by": by.strftime("%Y-%m-%d %H:%M"),
+                    "last": max(clocks).strftime("%Y-%m-%d %H:%M") if clocks else None})
+    return out
+
+
+def _nice(clock, today):
+    t = _clock(clock)
+    if not t:
+        return "never"
+    day = "" if t.date() == today else (" yesterday" if t.date() == today - dt.timedelta(days=1) else f" on {t:%b} {t.day}")
+    return f"{t.hour % 12 or 12}:{t:%M} {'AM' if t.hour < 12 else 'PM'}{day}"
+
+
+def alerts(st, notify_once, today=None, now=None):
+    """Tell Faudel when the research chats are stuck: a run really overdue on its own schedule (overdue() above), or a
+    research run that failed. One alert a day at most, naming the runs that are late."""
     today = today or dt.date.today()
     hb = (st.get("hunt") or {}).get("heartbeat") or {}
-    started = (st.get("flags") or {}).get("hunt_started")
-    if not started:
-        st.setdefault("flags", {})["hunt_started"] = time.time()
-        return
-    if time.time() - started < 4 * 3600:
-        return
-    h = hb.get("hours_since")
-    if h is None or h >= 3:
+    try:
+        late = overdue(now or dt.datetime.now())
+    except Exception as e:
+        print("research schedule watch", type(e).__name__, str(e)[:120])
+        late = []
+    st.setdefault("hunt", {})["overdue"] = late
+    if late:
+        lines = "; ".join(f"{x['task']} (due {_nice(x['due'], today)}, last ran {_nice(x['last'], today)})" for x in late[:5])
         notify_once(st, f"hunt_quiet:{today}", "Research chats look paused",
-                    f"The hourly Hunter last ran {('%.0f hours ago' % h) if h is not None else 'never'}. The research chats run on your Claude "
-                    "plan; if Claude says you've hit a usage limit, they pick up again when it resets. Nothing in trading depends on them.")
+                    f"No log line from: {lines}. Each run is checked against its own schedule, with time for it to finish and reach "
+                    "the VM. The research chats run on your Claude plan; if Claude says you've hit a usage limit, they pick up "
+                    "again when it resets. Nothing in trading depends on them.")
     if hb.get("siblings_failed"):
         notify_once(st, f"hunt_failed:{today}", "A research chat run failed",
                     f"Last run failed for: {', '.join(hb['siblings_failed'])}. If Claude shows a usage limit, that's the cause.")
