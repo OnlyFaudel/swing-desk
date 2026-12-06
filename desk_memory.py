@@ -229,6 +229,28 @@ def watch_add(items, by, owner=False):
     return out
 
 
+FIXES = os.path.join(ROOT, "research", "reminder_fixes.json")
+
+
+def watch_fix(path=None):
+    """Reminders that turned out to be wrong come off the list: research/reminder_fixes.json (written by a chat session or
+    the Improver, with the reason) names each by its date, its ticker and a word its text carries. Run at every start and
+    before the morning's reminders are shown. Returns what was removed."""
+    try:
+        drops = [d for d in json.load(open(path or FIXES)).get("drop") or [] if isinstance(d, dict) and d.get("date") and d.get("has")]
+    except Exception:
+        return []
+    w = _load(WA, [])
+
+    def wrong(x):
+        return any(x.get("date") == d["date"] and (not d.get("ticker") or x.get("ticker") == d["ticker"])
+                   and str(d["has"]).lower() in str(x.get("what") or "").lower() for d in drops)
+    gone = [x for x in w if wrong(x)]
+    if gone:
+        _save(WA, [x for x in w if not wrong(x)])
+    return gone
+
+
 def watch_due(today, ahead_days=3):
     end = str(today + dt.timedelta(days=ahead_days))
     return [x for x in _load(WA, []) if str(today) <= x["date"] <= end]

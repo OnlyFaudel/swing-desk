@@ -1615,6 +1615,10 @@ def premarket(st, desk, prices, today):
     heads = ([f"{x['ticker']} {x['materiality']}/10: {x['title']} ({x['published']})" for x in ov.get("stories", [])]
              or [f"{f['ticker']}: {f['title']}" for f in st.get("news_feed", [])[-12:]])
     waiting = {t: c["entry"] for t, c in st["candidates"].items()}
+    try:  # reminders found to be wrong never come back (research/reminder_fixes.json)
+        desk_memory.watch_fix()
+    except Exception as e:
+        print("reminder fixes", type(e).__name__, str(e)[:120])
     due = sorted(desk_memory.watch_mark(today), key=lambda x: not x.get("owner"))  # the ones Faudel asked for come first
     for x in due:
         mine = bool(x.get("owner"))
@@ -3979,17 +3983,27 @@ _UNCARDED = re.compile(r"\b(retail sales|ism|pmi|housing starts|durable goods|co
 _WANTS_SCAN = re.compile(r"\b(levels?|setups?|support|scan|rescan|buy|buys|buying|entry|entries|dips?)\b", re.I)
 
 
-def _say_long(who, text, to="team", limit=880):
+def _say_long(who, text, to="team", limit=880, outcome=False):
     """A thread message is cut at 900 characters: longer texts (an event card) go out in parts, split between lines."""
     part = ""
     for ln in str(text).split("\n"):
         if part and len(part) + 1 + len(ln) > limit:
-            feed.say(who, part, to=to)
+            feed.say(who, part, to=to, outcome=outcome)
             part = ln
         else:
             part = f"{part}\n{ln}" if part else ln
     if part:
-        feed.say(who, part[:limit], to=to)
+        feed.say(who, part[:limit], to=to, outcome=outcome)
+
+
+def _done_text(done):
+    """What the team did: one line when short, a list when long, so the end is never cut off (Dec 5: 11 reminders and 2
+    tests didn't fit the line)."""
+    one = "Done: " + "; ".join(done) + "."
+    if len(one) <= 700:
+        return one
+    return "Done:\n" + "\n".join("- " + str(d).replace(": ", ":\n  ", 1).replace(" | ", "\n  ") if " | " in str(d) else "- " + str(d)
+                                 for d in done)
 
 
 def owner_scan(st, desk, ex, data, prices, today, brk_state, text, again=False):
@@ -4008,9 +4022,10 @@ def owner_scan(st, desk, ex, data, prices, today, brk_state, text, again=False):
         feed.say("owner", text, to="team")
         if dump:
             d = week = collector.digest(days=7, top=40, summaries=True)
-            feed.say("chief", f"The boss sent us everything the collector gathered: {d['stories']} separate stories in 7 days from "
-                     f"{len(d['stories_by_place'])} places, plus the reactor report. Everyone read it from your seat. Anything with a date "
-                     "still ahead becomes a dated reminder, and anything worth testing goes to the Research Lab.", to="team")
+            feed.say("chief", f"The boss asked us to read the collector's week: {d['stories']} separate stories in 7 days from "
+                     f"{len(d['stories_by_place'])} places. Each of us gets the {len(d['top_items'])} it scored highest, with the start of "
+                     "each story, plus the count by place and the reactor report. Read it from your seat. Anything with a date still "
+                     "ahead becomes a dated reminder, and anything worth testing goes to the Research Lab.", to="team")
         before = set(st["candidates"])
         is_open = market.market_open()
         info, lines = {}, []
@@ -4052,8 +4067,8 @@ def owner_scan(st, desk, ex, data, prices, today, brk_state, text, again=False):
             cal_events = events.read_calendar().get("events") or []
         except Exception:
             cal_events = []
-        try:
-            claims = factcheck.check(text, today, cal_events, ev_kinds, data, prices, is_open, desk if desk.available else None,
+        try:  # (the "Send everything" button's text is the page's own wording: it holds no claim of his for the Questioner to check)
+            claims = factcheck.check(text, today, cal_events, ev_kinds, data, prices, is_open, desk if desk.available and not dump else None,
                                      {"EVENT_CALENDAR": events.calendar_view(today, 10)},
                                      web_search=int((CFG.get("owner_posts") or {}).get("web_searches", 0) or 0) or 2)
         except Exception as e:
@@ -4124,6 +4139,10 @@ def owner_scan(st, desk, ex, data, prices, today, brk_state, text, again=False):
                                    "and nothing else. Loyal but honest: if what he wants would break the rules (buys only at support "
                                    "with a stop), say so and offer the closest thing that doesn't. Follow FACT_RULE: never build on a "
                                    "claim of his that FACT_CHECK doesn't mark right. "
+                                   + ("THE WEEK HE MEANS IS IN local_intel: top_items are the stories the collector scored highest "
+                                      "(title, outlet, date, place and the start of the text), stories_by_place counts all of the week's "
+                                      "stories, reactors is the fleet report. Read them from your seat and take your point from them. "
+                                      if dump else "") +
                                    '{"say":"","to":"You","builds_on":[]}',
                                    {**ctx, "already_said": said}, max_tokens=260)
                     if isinstance(out, dict) and out.get("say") and out.get("quiet") is not True:
@@ -4140,10 +4159,13 @@ def owner_scan(st, desk, ex, data, prices, today, brk_state, text, again=False):
                                "if a fact you need isn't there, name it in need_web (it is looked up on the web next, then you answer, "
                                "naming the sources in a few words), and put a question that needs real research in \"research\" for "
                                "the Hunter; never answer 'no evidence' only because our files are silent. "
-                               + ("THIS POST HANDS YOU THE COLLECTOR'S WHOLE WEEK (local_intel). Say in plain words the three to six things "
-                                  "in it that matter for our stocks and why, and say so when the week holds nothing that changes anything. "
-                                  "Every item with a date still ahead (after today) becomes a remind action, up to 12; every claim worth "
-                                  "testing becomes a test action, up to 5. " if dump else "")
+                               + ("THIS POST HANDS YOU THE COLLECTOR'S WEEK (local_intel: the stories it scored highest, with the start of "
+                                  "each, the count of all stories by place, the reactor report). Say in plain words the three to six "
+                                  "things in it that matter for our stocks and why, in at most 1,400 characters, and say so when the "
+                                  "week holds nothing that changes anything; open with how many of the week's stories you read. "
+                                  "Every item with a date still ahead (after today) becomes a remind action, up to 12, but only with a "
+                                  "date you can see in local_intel or EVENT_CALENDAR; every claim worth testing becomes a test action, "
+                                  "up to 5. " if dump else "")
                                + "Follow EVENT_RULES and FACT_RULE: if FACT_CHECK has a "
                                "wrong claim, your first sentence tells him straight, with the right fact and its source, and "
                                "\"corrected\" lists its number; never answer as if a claim marked wrong or unverified were true. "
@@ -4214,10 +4236,13 @@ def owner_scan(st, desk, ex, data, prices, today, brk_state, text, again=False):
                     if d_ and d_ >= today and len(reminders) < 12:
                         desk_memory.watch_add([{"date": str(d_), "ticker": t if t in set(T) | set(shadow.GROUP) else "", "what": txt[:200]}],
                                               "pm", owner=True)
-                        reminders.append(f"{d_:%b} {d_.day}: {txt[:70]}")
+                        reminders.append(f"{d_:%b} {d_.day}: {txt[:110]}")
                 elif typ in ("research", "test") and txt:
                     # "from": "owner" + his words: the scheduled research chats answer these first, as a desk fact with
                     # "answers_question" = his words, and announce_answers() tells him when it lands
+                    if any(q_.get("asked") == text[:300] and desk_memory._same(str(q_.get("q")), txt, 0.5) for q_ in st.get("research_queue", [])):
+                        done.append(f"already in the research queue: {txt[:120]}"); concrete.append("test queued")
+                        continue  # (the same post run again: the same test isn't queued twice)
                     st.setdefault("research_queue", []).append({"q": txt, "date": str(today), "from": "owner", "asked": text[:300]})
                     done.append(f"queued a test with the research team: {txt[:120]}"); concrete.append("test queued")
                 elif typ == "remember" and txt:
@@ -4229,7 +4254,7 @@ def owner_scan(st, desk, ex, data, prices, today, brk_state, text, again=False):
                     else:
                         print("refused a 'remember' that was not the owner's own words:", txt[:120])
             if reminders:
-                done.append(f"saved {len(reminders)} dated reminder{'s' if len(reminders) != 1 else ''} ({'; '.join(reminders)})")
+                done.append(f"saved {len(reminders)} dated reminder{'s' if len(reminders) != 1 else ''}: " + " | ".join(reminders))
                 concrete.append("reminder")
         try:  # the house rule, enforced: a wrong claim is corrected first; a teammate who went along is a miss (factcheck.py)
             fixed, fc_misses = factcheck.enforce(claims, ans if desk.available else None, said_by)
@@ -4251,11 +4276,12 @@ def owner_scan(st, desk, ex, data, prices, today, brk_state, text, again=False):
             events.improver_request("answer with a card or test", f"Faudel asked: {text[:160]}", text[:60], today=today)
             done.append("the answer had no order, card, test or graded call, so that's logged as a miss and your question is queued as a test")
         if done:
-            feed.say("exec", "Done: " + "; ".join(done) + ".", outcome=True, to="owner")
+            _say_long("exec", _done_text(done), "owner", outcome=True)
         headline = (ans or {}).get("post") or (f"Found {len(found)} setup{'s' if len(found) != 1 else ''}" if found else "The team looked into it")
+        # his answer gets the room it needs: the whole text and the whole list of what was done (Dec 5: cut mid-sentence)
         feed.post("pm", ((ans or {}).get("say") or "\n".join(lines) or "The team couldn't answer right now (the AI agents are off).")
-                  + (("\n\nDone: " + "; ".join(done) + ".") if done else ""),
-                  list(found) or T, kind="answer", art={"big": headline[:60], "sub": "The team's answer to your post"})
+                  + (("\n\n" + _done_text(done)) if done else ""),
+                  list(found) or T, kind="answer", art={"big": headline[:60], "sub": "The team's answer to your post"}, limit=4000)
     notify("Team answered your post", headline, tags="speech_balloon", who="pm", direct=True)
 
 
@@ -6418,6 +6444,15 @@ def main():
             notify("Swing Desk online", f"Always-on mode started ({br.name}). Hawk mode: live prices, news every minute.", tags="green_heart")
         st["online_at"] = time.time()
         st.pop("restart_pending", None)  # this start already runs the newest code (systemd pulls before starting)
+        try:  # reminders found to be wrong come off the list (research/reminder_fixes.json, Dec 5)
+            gone_ = desk_memory.watch_fix()
+            if gone_:
+                feed.post("chief", "Took " + (f"{len(gone_)} reminders" if len(gone_) != 1 else "one reminder") + " off the list because "
+                          "the facts behind them were wrong: " + "; ".join(f"{x['date']} {x.get('ticker') or ''} {x['what'][:70]}".strip()
+                                                                           for x in gone_[:5]) + ". The reasons are in "
+                          "research/reminder_fixes.json.", [], kind="learn")
+        except Exception as e:
+            print("reminder fixes", type(e).__name__, str(e)[:120])
         try:  # a new code version is a 'shipped' line in the change log, naming the commits (changelog.py)
             changelog.note_version(st, bootguard.RUN.get("fp"), bootguard.RUN.get("commit"))
         except Exception as e:

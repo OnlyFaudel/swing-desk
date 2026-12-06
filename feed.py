@@ -75,13 +75,14 @@ def who_for_title(title):
     return "chief"
 
 
-def post(who, text, tickers=(), kind="note", title=None, art=None):
-    """A public announcement on the main feed. art = {"big": "...", "sub": "..."} for the picture block."""
+def post(who, text, tickers=(), kind="note", title=None, art=None, limit=1200):
+    """A public announcement on the main feed. art = {"big": "...", "sub": "..."} for the picture block. A post is cut at
+    1,200 characters; the team's answer to Faudel's own post may ask for more room (limit), so it never ends mid-sentence."""
     if who not in PEOPLE:
         PEOPLE[who] = (who.replace("_", " ").title(), "", 8)
     import secrets_guard  # the feed is public: no key or private value, even inside an error message
     BUF.append({"t": _now().strftime("%Y-%m-%d %H:%M"), "who": who, "kind": kind, "title": secrets_guard.scrub(title),
-                "text": secrets_guard.scrub(str(text))[:1200], "tickers": sorted(set(tickers)), "art": secrets_guard.scrub_obj(art),
+                "text": secrets_guard.scrub(str(text))[:max(200, min(int(limit or 1200), 4000))], "tickers": sorted(set(tickers)), "art": secrets_guard.scrub_obj(art),
                 "thread": CUR["id"] if CUR is not None else None})
 
 

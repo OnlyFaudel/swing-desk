@@ -9,9 +9,13 @@ tried again, and the PM had lost its way to save a dated reminder on Dec 2.
 2) A post that hits an error stays open: he is told at once, it is tried again after a short wait, and after three
    failures he gets a push and the Improver gets a request. A post that works on its second try is answered once.
 3) A request he asks to run again (research/owner_replay.json) runs once, ever, with a line saying why.
-4) "Send everything": the PM gets the whole week with the start of each story, saves dated reminders as his own, queues
-   tests, and the answer goes to his phone at any hour.
-5) The reminder list keeps his reminders and the nearest dates when it is full."""
+4) "Send everything": every seat is pointed at the week's stories, the button's own words aren't fact-checked as claims,
+   the PM saves dated reminders as his own and queues tests, the answer and the list of what was done reach the page
+   whole, and the answer goes to his phone at any hour. Run twice, it queues nothing twice. (The first replay, Dec 5
+   8:08 PM: two seats said the stories weren't in their notes, the Questioner "couldn't verify" the button's text, and
+   the page post ended mid-sentence.)
+5) The reminder list keeps his reminders and the nearest dates when it is full, and a reminder found to be wrong comes
+   off it (research/reminder_fixes.json)."""
 import os, sys, json, tempfile, time, types, datetime as dt
 sys.path.insert(0, os.getcwd())
 os.environ["DESK_MOCK"] = "1"
@@ -153,7 +157,8 @@ desk = run.Desk(run.CFG, st)
 ex = run.Exec(st, run.brk.make(run.CFG, st))
 seen = {}
 soon, later = today + dt.timedelta(days=5), today + dt.timedelta(days=40)
-ANSWER = {"say": "Three things matter this week: UEC reports, the Fed meets, PJM's auction closes.", "post": "The week: UEC, the Fed, PJM",
+LONG = "Three things matter this week: UEC reports, the Fed meets, PJM's auction closes. " + "That is one more sentence of the answer. " * 32 + "THE END OF THE ANSWER."
+ANSWER = {"say": LONG, "post": "The week: UEC, the Fed, PJM",
           "actions": [{"type": "remind", "date": str(soon), "ticker": "UEC", "text": "UEC reports fiscal Q1 before the open; the call is at 11 AM"},
                       {"type": "remind", "date": str(later), "ticker": "", "text": "PJM posts its capacity auction results"},
                       {"type": "remind", "date": "sometime", "text": "no date, not a reminder"},
@@ -174,10 +179,15 @@ feed.THREADS.clear()
 run.owner_scan(st, desk, ex, {}, st.get("last_prices") or {}, today, {}, SEND)
 msgs = [m for t in feed.THREADS for m in t["msgs"]]
 p, ctx, tier, kw = seen["pm"]
-check("THIS POST HANDS YOU THE COLLECTOR'S WHOLE WEEK" in p and "remind" in p and tier == "smart" and kw.get("max_tokens", 0) >= 3000,
+check("THIS POST HANDS YOU THE COLLECTOR'S WEEK" in p and "remind" in p and tier == "smart" and kw.get("max_tokens", 0) >= 3000,
       "the PM is told to read the whole week and save reminders, on the stronger model with room to answer")
 check(isinstance(ctx.get("local_intel"), dict) and "top_items" in ctx["local_intel"] and ctx.get("today") == str(today),
       "the PM gets the week's digest and today's date")
+check(all("THE WEEK HE MEANS IS IN local_intel" in seen[r][0] and "top_items" in seen[r][1]["local_intel"] for r in ("macro", "whale", "crowd", "risk")),
+      "every seat is told where the week's stories are, and has them")
+check("questioner" not in seen and not any(m["who"] == "questioner" for m in msgs), "the button's own words aren't fact-checked as claims of his")
+chief = [m["text"] for m in msgs if m["who"] == "chief" and "collector's week" in m["text"]]
+check(chief and "Each of us gets the" in chief[0] and "it scored highest" in chief[0], "the chief says what the team really reads: the top stories, not all of them")
 check("Never 'watch'" in p and "watch (focus" not in p, "a reminder needs a date: 'watch' still isn't an action")
 w = json.load(open(desk_memory.WA))
 mine = [x for x in w if x.get("owner")]
@@ -186,6 +196,19 @@ check(sorted(x["date"] for x in mine) == [str(soon), str(later)] and all(x["by"]
 done = [m["text"] for m in msgs if m["who"] == "exec" and m["text"].startswith("Done:")]
 check(done and "saved 2 dated reminders" in done[-1] and "queued a test with the research team" in done[-1],
       f"the answer ends with what was saved and queued ({done[-1][:150] if done else ''})")
+feed.flush(st)
+page = [p_ for p_ in st["feed"] if p_["who"] == "pm" and p_["kind"] == "answer"][-1]["text"]
+check(len(LONG) > 1300 and LONG in page and "THE END OF THE ANSWER." in page and "saved 2 dated reminders" in page and "PJM posts its capacity auction results" in page,
+      f"a long answer reaches the page whole, with everything that was done ({len(page)} characters)")
+many = run._done_text(["queued a test with the research team: " + "x" * 250] * 2 + ["saved 11 dated reminders: " + " | ".join(f"Dec {7 + i}: thing {i}; and why" for i in range(11))])
+check(many.startswith("Done:\n- queued a test") and "\n- saved 11 dated reminders:\n  Dec 7: thing 0; and why\n  Dec 8: thing 1" in many
+      and run._done_text(["sold CCJ", "posted the GDP card"]) == "Done: sold CCJ; posted the GDP card.",
+      "a long list of what was done is written as a list, a short one on one line")
+feed.THREADS.clear()
+run.owner_scan(st, desk, ex, {}, st.get("last_prices") or {}, today, {}, SEND)  # the same request again
+w2 = json.load(open(desk_memory.WA))
+check(len(st["research_queue"]) == q0 + 1 and len([x for x in w2 if x.get("owner")]) == 2,
+      "the same request run again queues no test twice and saves no reminder twice")
 check(len(st.get("research_queue") or []) == q0 + 1 and st["research_queue"][-1]["from"] == "owner", "the testable claim is in the Research Lab's queue as his")
 check(pushes and pushes[-1][0] == "Team answered your post" and pushes[-1][2].get("direct") is True,
       "the answer goes to his phone as a direct reply (it isn't held at night)")
@@ -205,6 +228,19 @@ check(len(w) == desk_memory.WATCH_CAP and any(x.get("owner") and x["what"] == "h
 check(not any(x["what"].startswith("old note") for x in w) and sum(1 for x in w if x["what"].startswith("xk")) == 8
       and min(x["date"] for x in w) == str(today + dt.timedelta(days=1)),
       "what was already shown goes first, then the furthest dates: tomorrow's reminders all stay")
+
+# ---- a reminder found to be wrong comes off the list
+json.dump([{"date": "2026-12-10", "ticker": "LEU", "what": "Centrus earnings, time not yet published.", "by": "crowd", "written": "2026-12-05", "surfaced": False, "owner": True},
+           {"date": "2026-12-10", "ticker": "UEC", "what": "UEC fiscal Q1 results before the open", "by": "pm", "written": "2026-12-05", "surfaced": False, "owner": True},
+           {"date": "2026-12-07", "ticker": "LEU", "what": "Centrus investor day", "by": "risk", "written": "2026-12-05", "surfaced": False}], open(desk_memory.WA, "w"))
+gone = desk_memory.watch_fix(os.path.join(run.ROOT, "research", "reminder_fixes.json"))
+left = json.load(open(desk_memory.WA))
+check([x["what"] for x in gone] == ["Centrus earnings, time not yet published."] and [x["ticker"] for x in left] == ["UEC", "LEU"],
+      "the wrong 'Centrus earnings Dec 10' reminder is taken off; UEC's Dec 10 results and Centrus's investor day stay")
+check(desk_memory.watch_fix(os.path.join(run.ROOT, "research", "reminder_fixes.json")) == [] and desk_memory.watch_fix(os.path.join(d0, "none.json")) == [],
+      "nothing more to remove the second time, and no fix file means no change")
+src = open("run.py").read()
+check(src.count("desk_memory.watch_fix()") == 2, "the fixes are applied at every start and before the morning's reminders")
 
 print("t78 OK" if ok else "t78 FAILED")
 sys.exit(0 if ok else 1)
