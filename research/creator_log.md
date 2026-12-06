@@ -580,3 +580,22 @@ Rotation: 1 insiders/holders -> 2 government/regulators -> 3 people -> 4 idea la
   announcements. Record first: any FERC EL27-21 order Dec 7-8, LEU Dec 7 investor day (out-of-sample for round118), PUC Comanche
   Peak + 4CP rule result (default approval Sat Dec 12), Dec 9 FINRA short interest, Dec 11 CR. Thread 4 next time: the round136
   power-price stock test still needs EIA's files; otherwise take an idea from threads 1-3.
+
+## 2026-12-06 ~08:55 UTC, thread 5 (data scout: halts, White House, War Department contracts)
+- Owner questions: none open (research_queue has no "from": "owner" item).
+- price files: LINKED (not read this run). Web: three searches, five pages read through the fetch helper (whitehouse.gov and the
+  war.gov contract list could not be read directly: one refused, one came back without its links).
+- Found: (1) Nasdaq's trade-halt RSS is free, covers Nasdaq and other-exchange listings, updates once a minute (poll no faster),
+  has reason codes (LUDP/LUDS/M volatility pauses, T1/T2 news, T12, H10) and a by-day history (&haltdate=mmddyyyy). The bot reads
+  no halt data today. (2) White House presidential-actions feed (address from Feeder's directory, not tested): first text of
+  executive orders and determinations, hours to days before the Federal Register; nothing on our sector Dec 4-5. (3) Department
+  of War contracts: $7.5M+ each business day at 5 p.m.; no feed confirmed; low value (BWXT contract rule already rejected).
+- Verdict: one desk fact added (ops). No test, 0 variants.
+- Data requests for the bot (VM, after the close, low priority): (a) Engineer: one test call of the halt feed, confirm NYSE names
+  appear, then a once-a-minute reader that flags a halt in a held or about-to-buy name; (b) a by-day backfill of the halt feed since
+  2016 (one call a minute) saved as research/halts_history.csv for a thread-4 test; (c) one test call of the two whitehouse.gov
+  feed addresses in the fact.
+- Next run: thread 1 (insiders/holders: Form 4s Dec 4-11, any 13D/13G). Record first: any FERC EL27-21 order Dec 7-8, LEU Dec 7
+  investor day (out-of-sample for round118), PUC Comanche Peak + 4CP rule result (default approval Sat Dec 12), Dec 9 FINRA short
+  interest, Dec 11 CR. Thread 4 next time: volatility-pause test once halts_history.csv exists; the round136 power-price stock
+  test still needs EIA's files.

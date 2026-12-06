@@ -3931,6 +3931,36 @@
    ],
    "source": "research/round158_rival_enrichment_events.py; research/round158_rival_enrichment_events.json (Night Shift 2026-12-06); event dates: ans.org Nuclear Newswire (enrichment and General Matter tags, articles 6358, 6637, 7169, 7424, 7652, 8626), urenco.com release Dec 11 2024, world-nuclear-news.org Dec 1 2026, tn.gov Sep 4 2024",
    "answers_question": "Send everything: here is the intel collector's last 7 days. Read all of it, tell me what matters for our stocks, save anything with a date as a reminder, and send anything worth testing to the Research Lab."
+  },
+  {
+   "topic": "Three more free official feeds checked: Nasdaq's trade-halt RSS (all U.S. listings), the White House presidential-actions feed, and the Department of War's daily contract list (Creator data scout, 2026-12-06)",
+   "answer": "Follow-up to the Nov 30 data-scout fact. None of the three is read by the bot today (no halt, whitehouse.gov feed or war.gov reader in the code; sources.json only lists whitehouse.gov/releases as a look-up page). Read Dec 6 2026 through search results and stored page copies; the cloud Creator cannot call these hosts, so nothing below was pulled live and every address needs one test call from the VM. (1) NASDAQ TRADE-HALT RSS (nasdaqtrader.com page 'Trade Halt RSS Feed'): feed address as printed there is http://www.nasdaqtrader.com/rss.aspx?feed=tradehalts ; it carries the same halts and pauses as Nasdaq's Trading Halts page for 'Nasdaq-Listed Securities' and 'Other Exchange-Listed Securities' (so NYSE names such as OKLO, SMR, VST, CEG, BWXT, LEU should appear, with Mkt = Non-NASDAQ; the page does not name NYSE itself, check on the first pull). Free, no key. 'Data is updated each trading day once a minute. Please do not query the data more than once a minute.' Fields per item: Halt Date, Halt Time, Issue Symbol, Issue Name, Mkt, Reason Code, Pause Threshold Price, resumption Date, Resumption Quote Time, Resumption Trade Time. No per-symbol filter is documented (filter in code). History by day: add &haltdate=mmddyyyy and/or &resumedate=mmddyyyy; the page gives no limit on how far back. Reason codes that matter to us: LUDP (limit-up/limit-down volatility pause), LUDS (straddle), M (volatility pause in an exchange-listed issue), T1 (news pending), T2 (news released), T3 (news and resumption times), T5 (single-stock pause, 10% in five minutes), T12 (more information requested), H10 (SEC suspension), MWC1-3 (market-wide circuit breakers). Terms (Nasdaq's RSS feed terms PDF): anyone may use it; the one stated ban is editing or misrepresenting the feed, so store it as received and keep it out of public pages. Use for the bot: (a) safety: a T1/T12/H10 halt in a name we hold or are about to buy means orders will not fill and news is coming, which the bot cannot see today except as an order rejection; (b) research: one call per trading day since 2016 (about 2,750 calls at one a minute, roughly two evenings) builds a dated halt history for a thread-4 test of what OKLO, SMR, NNE, LEU and UUUU do after a volatility pause up vs down. (2) WHITE HOUSE PRESIDENTIAL ACTIONS: feed addresses as listed by the feed directory Feeder (which showed it working, checked minutes before the read): https://www.whitehouse.gov/presidential-actions/feed/ and, for orders only, https://www.whitehouse.gov/presidential-actions/executive-orders/feed/ (whitehouse.gov itself refused the fetch from here, so the addresses are second-hand). Newest items Dec 4-5 2026: Pearl Harbor proclamation, a John Wayne renaming order, Senate nominations; nothing on nuclear, uranium, power or data centers since the last entries in the policy facts. It is the first official text of executive orders, proclamations (Section 232 tariff actions) and presidential determinations: the five Defense Production Act determinations on grid equipment, large energy infrastructure, gas, coal baseload and petroleum were posted there on the evening of Apr 20 2026 (20:13-20:25), days before the Federal Register prints such documents. The bot already reads the Federal Register, so this feed buys hours to days on the text; the earlier test of policy headlines (fact 'Federal nuclear and uranium policy news: how our stocks actually reacted') found no drift to trade, so it is a label for the news agents, not a signal. (3) DEPARTMENT OF WAR CONTRACTS (war.gov/News/Contracts): 'Contracts valued at $7.5 million or more are announced each business day at 5 p.m.' (after the close). The stored copy of the list page came back without the daily links, so no feed address and no page format could be confirmed from here; a VM look is needed before any wiring. Value is low anyway: buying BWXT after a big contract release was tested and rejected (Decision-Makers round 107), the naval-reactor awards are announced by BWXT the same evening, and USAspending (Nov 30 fact) already covers amounts for fact-checking. No rule was tested this run (0 variants).",
+   "verdict": "Wire Nasdaq's free trade-halt RSS first (a halted name is a blind spot for orders today, and its by-day history allows a volatility-pause test); the White House feed is a cheap earlier label for executive orders but no signal; the Department of War contract list is not worth wiring.",
+   "status": "ops",
+   "tickers": [
+    "CCJ",
+    "NXE",
+    "UEC",
+    "DNN",
+    "UUUU",
+    "LEU",
+    "BWXT",
+    "CEG",
+    "VST",
+    "TLN",
+    "OKLO",
+    "SMR",
+    "NNE"
+   ],
+   "roles": [
+    "engineer",
+    "researcher",
+    "investigator",
+    "scout",
+    "strategist"
+   ],
+   "source": "https://nasdaqtrader.com/Trader.aspx?id=TradeHaltRSS",
+   "expires": "2027-06-30"
   }
  ],
  "format": "Each fact: topic, answer (full evidence), verdict (one line), status (live | practice | rejected | context | event | ops), tickers, roles, optional expires (YYYY-MM-DD). factbook.py sends each agent the full answer only for the few facts relevant to what it is looking at, one line for the rest, and the rejected ideas as a do-not-propose list."
