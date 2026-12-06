@@ -599,3 +599,16 @@ Rotation: 1 insiders/holders -> 2 government/regulators -> 3 people -> 4 idea la
   investor day (out-of-sample for round118), PUC Comanche Peak + 4CP rule result (default approval Sat Dec 12), Dec 9 FINRA short
   interest, Dec 11 CR. Thread 4 next time: volatility-pause test once halts_history.csv exists; the round136 power-price stock
   test still needs EIA's files.
+
+## 2026-12-06 ~16:45 UTC, thread 1 (insiders and big holders: quick check)
+- Owner questions: none open (research_queue has no "from": "owner" item).
+- price files: LINKED (TLN and OKLO closes read through Dec 4). Web: two searches, no page read.
+- nothing new that matters since the Dec 5 00:50 UTC entry. The bot's Form 4 feed (filings through Dec 4) has one new trade: TLN's
+  Chief Accounting Officer Plagens sold 1,563 shares Dec 3 at $397.59 (~$0.62M, not under a plan; half his stake gone in two
+  weeks). Added as an update to the existing TLN officer-selling fact (discretionary selling now ~$9.4M across 3 officers; still
+  context only, insider sales don't predict our names). No insider buy, no new 13D/13G; the searches surfaced only old items
+  (Energy Fuels CEO's July buy is already in the feed). No new fact, no test, 0 variants.
+- Next run: thread 2 (government). Record first: any FERC EL27-21 order Dec 7-8 (PJM auction opens Dec 9), LEU Dec 7 investor day
+  (out-of-sample for round118), PUC Comanche Peak + 4CP rule result (default approval Sat Dec 12), Dec 9 FINRA short interest,
+  Dec 11 CR. Thread 1 next time: Form 4s filed Dec 7-14 from the bot's feed. Thread 4 next time: volatility-pause test once
+  halts_history.csv exists; the round136 power-price stock test still needs EIA's files.
