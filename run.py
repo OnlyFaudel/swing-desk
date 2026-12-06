@@ -91,10 +91,10 @@ def _push(title, body, tags="chart_with_upwards_trend", priority="default"):
         return False
 
 
-def notify(title, body, tags="chart_with_upwards_trend", priority="default", who=None, act=False, direct=False):
+def notify(title, body, tags="chart_with_upwards_trend", priority="default", who=None, act=False, direct=False, solo=False):
     """A post on the page, and a phone push under the push policy (pushpolicy.py, Dec 5): high priority only with act=True
     (Faudel has to do something); at night everything else waits for ONE morning push, except the answer to a post he just
-    sent (direct=True)."""
+    sent (direct=True). solo=True: when it waits, it goes out in the morning as its own push (his own reminders)."""
     title, body = secrets_guard.scrub(str(title)), secrets_guard.scrub(str(body))
     print(f"[notify] {title} | {body}")
     w = who or feed.who_for_title(title)
@@ -106,7 +106,7 @@ def notify(title, body, tags="chart_with_upwards_trend", priority="default", who
         try:
             now = market.now_et()
             if pushpolicy.quiet(now, CFG.get("notify")):
-                pushpolicy.hold(title, body, now)
+                pushpolicy.hold(title, body, now, solo=solo)
                 return
         except Exception as e:  # can't keep it for the morning: send it now rather than lose it
             print("push hold failed", type(e).__name__, str(e)[:120])
@@ -1627,9 +1627,9 @@ def premarket(st, desk, prices, today):
                   [x["ticker"]] if x.get("ticker") in T else [], kind="alert",
                   art={"big": f"Today: {x['what'][:50]}", "sub": f"Your reminder from {x['written']}" if mine else f"Noted by the team on {x['written']}"})
     mine = [x for x in due if x.get("owner")]
-    if mine:  # his own reminders also reach his phone: one push for the day (held until 8 AM by the quiet hours)
-        notify("Your reminders for today", "; ".join(_trim(x["what"], 120) for x in mine[:6])
-               + (f" (+{len(mine) - 6} more on the page)" if len(mine) > 6 else ""), tags="calendar", who="chief")
+    if mine:  # his own reminders also reach his phone: one push for the day, whole (it waits for 8 AM with the quiet hours)
+        notify("Your reminders for today", "\n".join("- " + _trim(x["what"], 200) for x in mine[:8])
+               + (f"\n(+{len(mine) - 8} more on the page)" if len(mine) > 8 else ""), tags="calendar", who="chief", solo=True)
     with feed.thread(f"Pre-market check-in {today:%a %b %d}", T, kind="morning"):
         if due:
             feed.say("chief", "From the memory, due now: " + "; ".join(f"{x['what']} (noted {x['written']})" for x in due), to="team")
@@ -6447,10 +6447,11 @@ def main():
         try:  # reminders found to be wrong come off the list (research/reminder_fixes.json, Dec 5)
             gone_ = desk_memory.watch_fix()
             if gone_:
-                feed.post("chief", "Took " + (f"{len(gone_)} reminders" if len(gone_) != 1 else "one reminder") + " off the list because "
-                          "the facts behind them were wrong: " + "; ".join(f"{x['date']} {x.get('ticker') or ''} {x['what'][:70]}".strip()
-                                                                           for x in gone_[:5]) + ". The reasons are in "
-                          "research/reminder_fixes.json.", [], kind="learn")
+                feed.post("chief", (f"Took {len(gone_)} reminders off the list because the facts behind them were wrong"
+                                    if len(gone_) != 1 else "Took one reminder off the list because the facts behind it were wrong")
+                          + ": " + "; ".join(f"{x['date']} {x.get('ticker') or ''} {x['what'][:70].rstrip('.')}".strip() for x in gone_[:5])
+                          + (f" and {len(gone_) - 5} more" if len(gone_) > 5 else "")
+                          + ". The reasons are in research/reminder_fixes.json.", [], kind="learn")
         except Exception as e:
             print("reminder fixes", type(e).__name__, str(e)[:120])
         try:  # a new code version is a 'shipped' line in the change log, naming the commits (changelog.py)

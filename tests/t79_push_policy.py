@@ -51,6 +51,17 @@ check("5:44 AM NRC LICENSING NEWS: NRC issues license" in body and "1:05 AM Swin
 check(json.load(open(held)) == [] and P.flush(at(8, 2), None, lambda t, b: sent.append((t, b)), held) is None and len(sent) == 1,
       "and it is sent once")
 
+P.hold("Your reminders for today", "- " + "A long reminder about what happens today and why it matters to us. " * 6 + "\n- The second reminder, in full.", at(7, 0, 7), held, solo=True)
+P.hold("Open watch UEC", "gap up", at(7, 30, 7), held)
+sent.clear()
+P.flush(at(8, 0, 7), None, lambda t, b: sent.append((t, b)), held)
+check([t for t, _ in sent] == ["Overnight: 1 update", "Your reminders for today"] and sent[1][1].endswith("- The second reminder, in full.") and len(sent[1][1]) > 400,
+      "his own reminders, kept from 7 AM, go out at 8 AM as their own push, whole, after the morning push")
+P.hold("Your reminders for today", "- Fed decision at 2:00 PM", at(7, 0, 9), held, solo=True)
+sent.clear()
+P.flush(at(8, 0, 9), None, lambda t, b: sent.append((t, b)), held)
+check(sent == [("Your reminders for today", "- Fed decision at 2:00 PM")], "with nothing else kept, the reminders are the only push")
+
 # ---- 3) run.notify
 import run, feed, market
 feed.post = lambda *a, **k: None
@@ -92,6 +103,17 @@ check(out == [], "once a day per alert, as before")
 clock["now"] = at(8, 3, 6)
 sent2 = run.push_flush(clock["now"])
 check(sent2 and out == [("Overnight: 2 updates", "default")], f"the main loop's morning push ({out})")
+out.clear()
+clock["now"] = at(7, 0, 7)
+run.notify("Your reminders for today", "- UEC fiscal Q1 results before the open\n- CPI 8:30 AM ET", tags="calendar", who="chief", solo=True)
+check(out == [] and json.load(open(P.HELD))[0].get("solo") is True, "at 7 AM his reminders wait")
+clock["now"] = at(8, 0, 7)
+run.push_flush(clock["now"])
+check(out == [("Your reminders for today", "default")], f"and reach his phone at 8 AM as their own push ({out})")
+out.clear()
+clock["now"] = at(9, 0, 7)
+run.notify("Your reminders for today", "- x", tags="calendar", who="chief", solo=True)
+check(out == [("Your reminders for today", "default")], "after 8 AM they go out at once")
 
 bad = []
 tree = ast.parse(open("run.py").read())
@@ -107,6 +129,7 @@ for node in ast.walk(tree):
 check(not bad and n_act >= 6, f"no notify() in run.py asks for high priority without act=True (lines {bad}; {n_act} act calls)")
 src = open("run.py").read()
 check('who="pm", direct=True)' in src and 'who="chief", direct=True)' in src, "the answer to his post, and the 'couldn't answer' notice, are direct")
+check('notify("Your reminders for today"' in src and 'who="chief", solo=True)' in src, "the morning's reminders he asked for are sent as their own push")
 check("push_flush(now)" in src[src.index("def main("):], "the main loop sends the morning push")
 
 # ---- 5) the VM's data out

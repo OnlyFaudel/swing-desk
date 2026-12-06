@@ -7,7 +7,8 @@ news into one push, and keep high priority for things I need to act on." A 5:44 
   Everything else goes out at "default", whatever the caller asked for.
 - At night (config notify.quiet_from / quiet_to, New York time; 11 PM to 8 AM) only what he must act on, and the answer
   to a post he just sent (direct=True), reaches the phone. The rest is kept in memory/push_held.json and goes out as ONE
-  push when the night ends. Everything is on the page at once either way.
+  push when the night ends; the reminders he asked for (solo=True) follow as their own push, whole. Everything is on the
+  page at once either way.
 
 The second half is for news alerts (run.event_watch): one push per topic, none for a story the desk already has.
 news_verdict() decides; the reasons are plain sentences because they go on the page next to the headline.
@@ -75,10 +76,14 @@ def _save(items, path=None):
     os.replace(path + ".tmp", path)
 
 
-def hold(title, body, now, path=None):
-    """Keep a push for the morning."""
+def hold(title, body, now, path=None, solo=False):
+    """Keep a push for the morning. solo: it goes out as its own push then, whole, instead of as a line of the morning
+    push (the reminders Faudel asked for)."""
     items = _load(path)
-    items.append({"at": now.strftime("%Y-%m-%d %H:%M"), "title": str(title)[:120], "body": str(body)[:300]})
+    it = {"at": now.strftime("%Y-%m-%d %H:%M"), "title": str(title)[:120], "body": str(body)[:1500 if solo else 300]}
+    if solo:
+        it["solo"] = True
+    items.append(it)
     _save(items, path)
 
 
@@ -106,16 +111,20 @@ def digest(items):
 
 
 def flush(now, cfg, send, path=None):
-    """When the night is over: send what was kept as one push. Returns the (title, body) sent, else None."""
+    """When the night is over: send what was kept as one push, then each solo push on its own. Returns the (title, body)
+    of the first push sent, else None."""
     if quiet(now, cfg):
         return None
     items = _load(path)
     if not items:
         return None
-    t, b = digest(items)
     _save([], path)
-    send(t, b)
-    return t, b
+    rest, solo = [x for x in items if not x.get("solo")], [x for x in items if x.get("solo")]
+    out = [digest(rest)] if rest else []
+    out += [(x["title"], x["body"]) for x in solo]
+    for t, b in out:
+        send(t, b)
+    return out[0]
 
 
 # ------------------------------------------------------------------ news alerts: one push per topic
