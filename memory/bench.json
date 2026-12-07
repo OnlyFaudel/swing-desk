@@ -1157,6 +1157,12 @@
      "v": 0,
      "cond": "flat/nervous",
      "note": "still gone"
+    },
+    {
+     "day": "2026-12-07",
+     "v": 1,
+     "cond": "flat/nervous",
+     "note": "answers"
     }
    ],
    "status": "bench",
@@ -1169,7 +1175,7 @@
     "vix": 18.5,
     "trend": "down"
    },
-   "_last_check": "2026-12-05",
+   "_last_check": "2026-12-07",
    "good_conditions": {}
   },
   "agent_version-0c41dac9b9": {
@@ -1313,9 +1319,103 @@
      "win_share": 1.0
     }
    }
+  },
+  "agent_part-76131cfb6d": {
+   "id": "agent_part-76131cfb6d",
+   "kind": "agent_part",
+   "name": "news_reading",
+   "benched": "2026-12-07",
+   "why": "cost $1.27 vs value $-88.57 over 39 scored calls (the money rule)",
+   "spec": {
+    "part": "news_reading"
+   },
+   "paper": [
+    {
+     "day": "2026-12-07",
+     "v": -89.84,
+     "cond": "flat/nervous",
+     "note": "value minus cost this month"
+    }
+   ],
+   "status": "bench",
+   "history": [
+    "2026-12-07: benched: cost $1.27 vs value $-88.57 over 39 scored calls (the money rule)"
+   ],
+   "cond_at_bench": {
+    "uranium": "flat",
+    "market": "nervous",
+    "vix": 21.7,
+    "trend": "down"
+   },
+   "good_conditions": {}
+  },
+  "agent_part-972b98b3d9": {
+   "id": "agent_part-972b98b3d9",
+   "kind": "agent_part",
+   "name": "team",
+   "benched": "2026-12-07",
+   "why": "cost $3.54 vs value $-451.68 over 62 scored calls (the money rule)",
+   "spec": {
+    "part": "team"
+   },
+   "paper": [
+    {
+     "day": "2026-12-07",
+     "v": -455.22,
+     "cond": "flat/nervous",
+     "note": "value minus cost this month"
+    }
+   ],
+   "status": "bench",
+   "history": [
+    "2026-12-07: benched: cost $3.54 vs value $-451.68 over 62 scored calls (the money rule)"
+   ],
+   "cond_at_bench": {
+    "uranium": "flat",
+    "market": "nervous",
+    "vix": 21.7,
+    "trend": "down"
+   },
+   "good_conditions": {}
+  },
+  "agent_version-299b00a6be": {
+   "id": "agent_version-299b00a6be",
+   "kind": "agent_version",
+   "name": "level-v2-calls",
+   "benched": "2026-12-07",
+   "why": "rewrite of level: Level Analyst calls: 46 of 49 'down' (every one beside a skip), 30 graded, 0 right; its one 'up' call was right. All 30 are from Nov 23-27, the week the group rebounded 9-13%, so it is one week, not 3",
+   "spec": {
+    "role": "level",
+    "text": "THESE INSTRUCTIONS CHANGE ONLY YOUR \"call\" FIELD: your ARM or SKIP decision and its reason stay exactly as they would be without them. A SKIP is a decision about one resting buy order (this entry, this stop, this zone); it is not a forecast that the stock falls. Do not restate a skip as a 'down' call: 'the entry is too far from the price', 'the stop is too tight', 'the zone is thin', 'the basket gate', 'below its averages' and 'no fresh catalyst' are reasons to skip and reasons to make NO call. Make a call only when a specific fact (a dated event, a tested playbook card, a level with its tested record) gives at least a 60% chance of the direction over your stated days; otherwise leave \"call\" out (a 0.52-0.55 call is a coin flip recorded as a forecast). After the group fell over the last 5 sessions, start from the base rate (after a 10%+ drop our stocks rose over the next 5 days slightly more often than not) and name the fact that beats it before calling down. When you ARM, an 'up' call needs the same 60% and its own fact, not the setup's existence. Prefer \"vs\":\"group\" so the call is about this stock, not the sector's next move.",
+    "version": "level-v2-calls",
+    "from": "imp-20261202-5"
+   },
+   "paper": [],
+   "status": "shadow",
+   "history": [
+    "2026-12-07: on trial beside the live version: rewrite of level: Level Analyst calls: 46 of 49 'down' (every one beside a skip), 30 graded, 0 right; its one 'up' call was right. All 30 are from Nov"
+   ],
+   "cond_at_bench": {
+    "uranium": "flat",
+    "market": "nervous",
+    "vix": 21.7,
+    "trend": "down"
+   },
+   "good_conditions": {},
+   "score": {
+    "live": {
+     "n": 0,
+     "brier": null
+    },
+    "candidate": {
+     "n": 0,
+     "brier": null
+    },
+    "counts": "bets"
+   }
   }
  },
  "attempts": 0,
- "updated": "2026-12-07 16:00",
+ "updated": "2026-12-07 16:11",
  "_last_regime": "{\"uranium\": \"flat\"}"
 }
