@@ -185,7 +185,7 @@ def turned_away():
 
 def sync(reg, cfg, now=None):
     """Founders (once), every code species from the species file (kept as bred: name, family, rule, history), and a place
-    for each AI island (named by its own first call, aiislands.py)."""
+    for each AI island (it names itself after its first 10 trades, aiislands.py)."""
     import galapagos as G
     now = now or dt.datetime.now()
     sp = reg.setdefault("species", {})
@@ -219,7 +219,7 @@ def sync(reg, cfg, now=None):
 
 
 def label(r):
-    return r.get("name") or f"AI {str(r.get('style') or r.get('id')).replace('_', ' ')} (names itself at its first call)"
+    return r.get("name") or f"AI {str(r.get('style') or r.get('id')).replace('_', ' ')} (names itself after 10 trades)"
 
 
 # ---------------------------------------------------------------------------------------------------- costs

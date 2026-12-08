@@ -208,7 +208,7 @@ class FakeDesk:
 
     def ask(self, role, tier, system, payload, **k):
         self.calls.append((role, tier, k.get("web_search")))
-        return {"nick": "Headline Trader", "buys": [{"t": "CCJ", "usd_pct": 10, "why": "contract news", "hold": 3}], "sells": [], "say": "ok"}
+        return {"nick": "Early Bird", "buys": [{"t": "CCJ", "usd_pct": 10, "why": "contract news", "hold": 3}], "sells": [], "say": "ok"}
 
 
 reg = islands.sync({"species": {}}, CFG, dt.datetime(2026, 12, 7, 9))
@@ -221,8 +221,8 @@ ok(all(c[0].startswith("island_") and c[1] == "fast" for c in desk.calls), "isla
 ab = islands.load("ai_books.json")["books"]
 ok(all("CCJ" in b["pos"] for b in ab.values()), "shadow buys land in each island's own book")
 reg2 = islands.load("registry.json")
-ok(all(r["name"].startswith("Headline Trader") for r in reg2["species"].values() if r["kind"] == "ai"), "named at the first call, II/III when taken")
-ok(len({r["name"] for r in reg2["species"].values() if r["kind"] == "ai"}) == 5, "names are unique")
+ok(all(r["name"] is None and r.get("nick") is None for r in reg2["species"].values() if r["kind"] == "ai"),
+   "nobody is named at the first call, even when the answer volunteers a name (they name themselves after 10 trades: t89)")
 n_calls = len(desk.calls)
 aiislands.tick(st, desk, dt.datetime(2026, 12, 7, 10, 30), {"CCJ": 66.0}, CFG, True)
 ok(len(desk.calls) == n_calls, "one decision per scheduled slot")

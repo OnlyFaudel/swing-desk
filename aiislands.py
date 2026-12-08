@@ -5,7 +5,8 @@ Each decides 4 times a trading day on the fast model (config galapagos.ai_schedu
 book (galapagos.main_book_view; the bottom-fisher and momentum islands are blind to the team's opinions), its own book,
 today's prices the bot already has (islands never fetch prices) and our own data first (the data-first gate in
 agents.Desk.ask; a web look-up only for a fact our data lacks, logged as a data gap). On Saturdays it reviews its week
-on the smart model. It names itself on its first call (galapagos naming rules, fixed for life).
+on the smart model. It names itself after its first 10 trades, from what it actually did (galapagos naming rules, fixed
+for life; Faudel, Dec 3: the old first-call instruction carried an example name, and all five islands took it).
 
 Money: its own share of the islands' $10 a month ($2 each, config galapagos.ai_share_usd): an island that used its
 share goes quiet until the 1st, and never touches the team's budget (roles starting "island" are counted apart).
@@ -36,6 +37,37 @@ STYLES = {
     "momentum": "You ride stocks already moving on heavy volume and cut what stops moving.",
 }
 MAX_HOLD = 15  # sessions; anything older is sold at the next decision
+NAME_AFTER = 10  # trades before an island names itself, from what it did (Faudel, Dec 3: after-reset item 12.5)
+NAME_TRIES = 3  # a name another island already holds is refused twice; the third time it gets a numeral
+
+
+def trades_made(book):
+    return len(book.get("trades") or []) + len(book.get("pos") or {})
+
+
+def _trade_view(book, day):
+    """What the island actually did, for naming itself: its last trades (no prices: percentages, sessions held, its own reasons)."""
+    out = []
+    for tr in (book.get("trades") or [])[-15:]:
+        out.append({"t": tr.get("t"), "sessions_held": max(0, len(_sessions(tr.get("in"), tr.get("out"))) - 1),
+                    "ret_pct": tr.get("ret_pct"), "why_in": tr.get("why_in"), "why_out": tr.get("why_out")})
+    for t, pos in (book.get("pos") or {}).items():
+        out.append({"t": t, "still_held": True, "sessions_held": max(0, len(_sessions(pos.get("opened"), day)) - 1), "why_in": pos.get("why")})
+    return out
+
+
+def drop_early_name(r):
+    """A name given at the first call, before the island had traded (the Dec 2 rule), is dropped once: the island names
+    itself again from what it did. The record keeps the old name in "was"."""
+    if r.get("kind", "ai") == "ai" and r.get("name") and "named_after" not in r:
+        r["was"] = r["name"]
+        r["name"] = r["nick"] = r["family"] = None
+        return True
+    return False
+
+
+def _names_taken(reg, sid):
+    return sorted({str(x["nick"]).strip() for k, x in (reg.get("species") or {}).items() if k != sid and x.get("nick")})
 
 
 def role(key):
@@ -90,7 +122,10 @@ def tick(st, desk, now, prices, cfg, open_now, post=None, broker=None):
     out = []
     share = float(islands.cfg_lab(cfg).get("ai_share_usd", 2.0))
     for sid, r in (reg.get("species") or {}).items():
-        if r.get("kind") != "ai" or r.get("status") == "benched" or done.get(sid) == slot:
+        if r.get("kind") != "ai":
+            continue
+        drop_early_name(r)
+        if r.get("status") == "benched" or done.get(sid) == slot:
             continue
         key = r.get("style") or sid[2:]
         done[sid] = slot
@@ -113,26 +148,44 @@ def tick(st, desk, now, prices, cfg, open_now, post=None, broker=None):
 def decide(st, desk, sid, r, key, book, px, now, cfg, reg, live, broker=None):
     import galapagos as G
     blind = G.is_blind(key, cfg)
-    name_ask = "" if r.get("name") else (
-        ' This is your first call: name yourself in "nick", 1-3 plain words for what you do (no ticker or company '
-        'name), e.g. "Headline Trader". It is fixed for life.')
+    # A name given at the first call, before the island had traded (the Dec 2 rule), is dropped: it names itself again
+    # from what it did. The record keeps the old one in "was".
+    drop_early_name(r)
+    made = trades_made(book)
+    naming = not r.get("name") and made >= NAME_AFTER
+    taken = _names_taken(reg, sid) if naming else []
+    name_ask = "" if not naming else (
+        f' You have now made {made} trades (your_trades). Name yourself in "nick": 1-3 plain words for how you actually '
+        "traded, judged from those trades and not from your instructions. No ticker or company name, and different from "
+        "every name in names_taken. It is fixed for life.")
     system = (f"You are an AI island in the Galápagos, the bot's paper-trading lab: a separate paper book of "
               f"${book['start']:,.0f}, apart from the main book. {STYLES.get(key, '')} Trade only stocks in prices_now, "
               "long only, no borrowing. Each buy: the ticker, how much of your book (usd_pct, at most 25), why in one "
               "sentence, and how many sessions you plan to hold (1-15). Sell what no longer fits. Doing nothing is fine "
               "when nothing is clearly worth it. You never see or change the main book's orders." + name_ask +
-              ' Answer JSON: {"nick":"","buys":[{"t":"","usd_pct":10,"why":"","hold":5}],"sells":[{"t":"","why":""}],"say":""}')
+              ' Answer JSON: {' + ('"nick":"",' if naming else "") + '"buys":[{"t":"","usd_pct":10,"why":"","hold":5}],"sells":[{"t":"","why":""}],"say":""}')
     pack = {"main_book": G.main_book_view(st, blind=blind, now=now), "your_book": _book_view(book, px), "prices_now": px,
             "your_style": key, "time": now.strftime("%Y-%m-%d %H:%M"), "your_lessons": book.get("lessons")}
+    if naming:
+        pack["your_trades"], pack["names_taken"] = _trade_view(book, str(now.date())), taken
     first_today = not (book.get("web_day") == str(now.date()))
     web = 1 if (key == "news" and first_today) or (first_today and now.weekday() == 0) else 0
     o = desk.ask(role(key), "fast", system, pack, web_search=web, max_tokens=700, post=False) or {}
     if web:
         book["web_day"] = str(now.date())
-    if not r.get("name") and o.get("nick") and G.nickname_ok(o["nick"], cfg):
-        r["name"] = islands._name(reg, o["nick"], [], ["ai_lab"])
-        r["nick"] = o["nick"].strip()
-        r["family"] = r["nick"]
+    if naming and o.get("nick") and G.nickname_ok(o["nick"], cfg):
+        nick = " ".join(str(o["nick"]).split())
+        r["name_tries"] = int(r.get("name_tries") or 0) + 1
+        same = next((x for x in taken if x.lower() == nick.lower()), None)
+        if same and r["name_tries"] >= NAME_TRIES:
+            nick = same  # the third time it insists on a taken name it gets that name with a numeral
+        if not same or r["name_tries"] >= NAME_TRIES:
+            sp = reg.get("species") or {}
+            parents = [x for x in (r.get("parents") or []) if (sp.get(x) or {}).get("nick")]  # "of" its parent, once the parent has a name
+            r["name"] = islands._name(reg, nick, parents, ["ai_lab"])
+            r["nick"] = nick
+            r["family"] = (sp[parents[0]].get("family") if parents else None) or nick
+            r["named_after"] = made
     res = {"island": sid, "buys": 0, "sells": 0, "mode": "live" if live else "shadow",
            "say": pricepublic.strip_prices(str(o.get("say") or "")[:200])}  # no prices in the islands' words (Dec 3)
     day = str(now.date())

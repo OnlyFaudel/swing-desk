@@ -167,7 +167,7 @@ def variety(islands, main_trades=()):
 # The rules (picked Dec 2, see the plan doc):
 #   - A name has two parts: what it does, in 1-3 plain words ("Night Dip-Buyer"), then where it came from: "of" its first
 #     parent island ("Quick Rebounder of Night Dip-Buyer") or, for a first generation, its source ("of the Pattern Lab",
-#     "of a Miss", "of the Library", "of the Twin"). The species writes it at birth: an AI island in its first call, a code
+#     "of a Miss", "of the Library", "of the Twin"). The species writes it at birth: an AI island after its first 10 trades, a code
 #     island through the Improver or Hunter who bred it. A name never changes, so a lineage stays readable.
 #   - Unique: a taken name gets II, III... No real person's or company's name, no ticker (a species is an idea, not a stock).
 #   - Its family is its first founder's nickname; generation = its oldest parent's + 1 (founders are generation 0).
