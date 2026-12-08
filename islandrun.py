@@ -298,6 +298,7 @@ def vs_hold(spec, book, curve, data, cfg):
         any_day_pct   what the field made over the island's holding time from any day's open (riding the field)
         timing_pct/t  what the field made from the island's buy days, minus that (choosing the days)
         picking_pct/t the island's trades minus the field over the same days (choosing the stocks)
+        edge_pct/t    timing + picking together: the island's trades minus the field on any day
     An edge is timing + picking; the luck bar belongs on those, not on the trade's average alone."""
     import pandas as pd
     rule = spec["rule"]
@@ -317,7 +318,7 @@ def vs_hold(spec, book, curve, data, cfg):
         tot, mine = (hv[-1] / hv[0] - 1) * 100, (cv[-1] / cv[0] - 1) * 100
         any_day = fwd.reindex(days).dropna()
         any_day = float(any_day.mean()) if len(any_day) else 0.0
-        pick, alone, timing = {}, {}, {}
+        pick, alone, timing, edge = {}, {}, {}, {}
         for t in book["trades"]:
             if not (a <= t["in"] <= b):
                 continue
@@ -329,14 +330,17 @@ def vs_hold(spec, book, curve, data, cfg):
                 continue
             pick.setdefault(t["in"], []).append(t["ret_pct"] - float(w.mean()))
             alone.setdefault(t["in"], []).append(t["ret_pct"])
+            edge.setdefault(t["in"], []).append(t["ret_pct"] - any_day)
             timing[t["in"]] = [float(w.mean()) - any_day]
         tp, mp, nd = _day_t(pick)
+        te, me, _ = _day_t(edge)
         ta, ma, _ = _day_t(alone)
         tt, mt, _ = _day_t(timing)
         out[name] = {"hold": {"ret_pct": round(tot, 2), "per_year_pct": round(((1 + tot / 100) ** (1 / yrs) - 1) * 100, 2),
                               "worst_pct": islands.worst_drop(hv), "stocks": n},
                      "slice_pct": round(mine, 2), "beat_hold": bool(mine > tot), "buy_days": nd, "trade_pct": ma, "trade_t": ta,
-                     "any_day_pct": round(any_day, 3), "timing_pct": mt, "timing_t": tt, "picking_pct": mp, "picking_t": tp}
+                     "any_day_pct": round(any_day, 3), "timing_pct": mt, "timing_t": tt, "picking_pct": mp, "picking_t": tp,
+                     "edge_pct": me, "edge_t": te}
     return out
 
 

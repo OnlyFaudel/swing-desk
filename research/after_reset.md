@@ -149,6 +149,25 @@ the old copies go in the one history rewrite.
   set FAIR_SINCE to the day it changed.
   Known limits to tell Faudel: official extended-hours prices are 16 minutes old before 8 AM and after 5 PM (IEX is
   closed); the VIX during the day has no source we may use but Yahoo; SQ and X (dead tickers) are still in some list.
+- **10, the rewrite: done Dec 7, 9:25 PM.** The scan of every file version ever public (the push guard's own
+  detector) flagged 2,369 versions in 254 files: 1,056 old copies each of state.json and docs/index.html (last prices and
+  price history), 6 versions of the AI islands' two lab files (prices in their words), and data/candles1: 250
+  one-minute price files that were public for an hour on Nov 29 and that the Dec 2 rewrite missed (it removed the
+  folders in its list; candles1 wasn't in it). Now: candles1 is out of every commit, the old state and page copies are
+  one-line notes, the lab files are scrubbed. 1,985 commits became 1,785; today's files are byte for byte the same; a
+  fresh clone of GitHub scans clean (0 of 12,871 versions). The complete old history is in the private repo, branch
+  backup-public-history-20261207. .history_rewrite.json (id 2026-12-07-prices-in-history) tells the VM to re-sync.
+  LIMITS, told to Faudel: GitHub can still serve an old commit to someone who has its exact ID until GitHub clears
+  unreferenced commits; nothing links to them any more. Any other copy of the repo made before 9:25 PM (his PC) must be
+  cloned again, never pushed from.
+- **10, breeding: the tool is in (research/galapagos/breed.py, t87), the runs are paused.** One child a run: written
+  down first (what, why, which kind of breeding), then tested like every island, next to holding its field; copies are
+  turned away; born needs an edge over the field above zero in both halves (10+ buy days each) and a free slice (12
+  code islands at most); every child tested is a lab trial, born or not (islands.lab_trials counts the turned away);
+  research/galapagos/breeding_log.json keeps the score by kind of breeding. The 27 features a rule can use today are
+  all prices, volume, the VIX and the calendar, so "new information" starts with a feature: a dated history as it was
+  known each day (Hunter), added to pattern_lab.features with a test (Improver), then one child. Nothing is bred until
+  the Improver's and Hunter's tasks are back on (paused since Dec 6, 6:57 PM; Faudel's call).
 - **11: done Dec 7 (round 160, islandrun.vs_hold, t86; on every code island's card).** As traded, NO island beat
   holding its own field in either half. Fear Relief Buyer 2021-26: +155% (the card's +189% was Dec 2; its five open
   buys fell since) against +268% for holding the same 84 stocks; 2016-20: -4% against +180%. Each trade taken apart

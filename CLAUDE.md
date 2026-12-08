@@ -33,6 +33,16 @@
   an island or a child ends with `islandrun.vs_hold(spec, book, curve, data, cfg)`: report what holding the field made
   next to the slice, and judge the rule on timing (the days it picks) and picking (the stocks it picks) against the
   luck bar, by buy day, never on its trades' average alone (in a rising field every rule's trades average up).
+- **Breeding code islands** (Dec 7 2026; Faudel: "Yes to breeding new species inside the Improver's and Hunter's runs,
+  within the research budget. Breed mostly around new information (insider filings, event cards, power prices, fund
+  flows) rather than new settings on the same price features, and track which kind of breeding produces islands that
+  pass."). At most one child a run, and only when nothing more urgent is open. Write the child (what it does, why it
+  should work, which kind of breeding) BEFORE testing, then `python3 research/galapagos/breed.py child.json`: it runs
+  the history test, puts the child next to holding its field, turns copies away, records the trial and keeps the score
+  by kind in `research/galapagos/breeding_log.json` (`--log` prints it, `--features` lists what a rule can use). Every
+  child tested is a lab trial, born or not: no second version the same day because the first one missed. New
+  information starts with the feature, not the rule: the Hunter finds a dated history of the information as it was
+  known on each day, the Improver adds it to `pattern_lab.features` with a test, then one child on it.
 - **Off Yahoo, call by call** (Dec 7 2026; Faudel: "judge each source on what it can actually have at that moment,
   decide by test which calls move"). `yfshim.GROUPS` (stock and ETF prices, option chains, crypto, the VIX's history)
   each move on their own five clean trading days (memory/sidebyside.json "streaks", counted from `yfshim.FAIR_SINCE`).

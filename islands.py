@@ -31,6 +31,7 @@ import os
 ROOT = os.path.dirname(os.path.abspath(__file__))
 DIR = os.path.join(ROOT, "memory", "galapagos")
 SPECIES_FILE = os.path.join(ROOT, "research", "galapagos", "species.json")
+BREED_LOG = os.path.join(os.path.dirname(SPECIES_FILE), "breeding_log.json")  # every child tested, born or not (research/galapagos/breed.py)
 GATES = ("phase2", "ai", "kraken")
 GATE_WHAT = {"phase2": "the code islands trading the lab's paper account",
              "ai": "the AI islands trading the lab's paper account",
@@ -173,6 +174,15 @@ def code_species():
     return {s["id"]: s for s in (d.get("species") or []) if isinstance(s, dict) and s.get("id") and s.get("rule")}
 
 
+def turned_away():
+    """Children that were history-tested and not born (the breeding log). Each was a trial all the same, so each
+    raises the luck bar like a living island does."""
+    try:
+        return sum(1 for c in (json.load(open(BREED_LOG)).get("children") or []) if c.get("verdict") != "born")
+    except Exception:
+        return 0
+
+
 def sync(reg, cfg, now=None):
     """Founders (once), every code species from the species file (kept as bred: name, family, rule, history), and a place
     for each AI island (named by its own first call, aiislands.py)."""
@@ -203,6 +213,7 @@ def sync(reg, cfg, now=None):
             sp[sid] = {"id": sid, "kind": "ai", "style": key, "name": None, "nick": None, "parents": [],
                        "sources": [G.SOURCES.get("ai_lab", "the AI Lab")], "generation": 1, "family": None,
                        "born": now.strftime("%Y-%m-%d"), "status": "alive", "blind": key in (cfg_lab(cfg).get("blind") or [])}
+    reg["turned_away"] = turned_away()
     reg["updated"] = now.strftime("%Y-%m-%d %H:%M")
     return reg
 
@@ -404,10 +415,12 @@ def crowding(books, main_tickers=()):
 
 
 def lab_trials(reg):
-    """The lab's trial count: every species, plus every variant tested at its birth (bar = max(2, sqrt(2 ln N)))."""
+    """The lab's trial count: every species, every variant tested at its birth, and every child that was tested and
+    turned away (bar = max(2, sqrt(2 ln N)))."""
     n = 0
     for r in (reg.get("species") or {}).values():
         n += 1 + int(((r.get("history") or {}).get("variants") or 0))
+    n += int(reg.get("turned_away") or 0)  # children tested and not born
     return max(n, 2)
 
 

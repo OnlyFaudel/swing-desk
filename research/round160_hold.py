@@ -31,7 +31,8 @@ import islands  # noqa: E402
 import islandrun  # noqa: E402
 
 SPECIES = os.path.join(ROOT, "research", "galapagos", "species.json")
-SPLIT = ("slice_pct", "beat_hold", "buy_days", "trade_pct", "trade_t", "any_day_pct", "timing_pct", "timing_t", "picking_pct", "picking_t")
+SPLIT = ("slice_pct", "beat_hold", "buy_days", "trade_pct", "trade_t", "any_day_pct", "timing_pct", "timing_t", "picking_pct", "picking_t",
+         "edge_pct", "edge_t")
 
 
 def one(spec, data, raw, F, cfg, end):
