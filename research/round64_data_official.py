@@ -120,6 +120,17 @@ def _save(path, df):
 def main():
     allc = od.load(None, None, None, "close")
     have = set(allc.columns)
+    # Dec 8 2026 (Hunter): outside series come late (CLAUDE.md, Dec 7). By default the macro columns (^VIX, DGS10,
+    # DGS3MO, HENRYHUB, WTI) are read with od.known(), i.e. moved to the first evening each value was really public
+    # (officialdaily.AVAILABLE: VIX 1 session, yields 0, EIA spot 6). LOADMACRO=1 keeps the old same-day load() values.
+    if os.environ.get("LOADMACRO") != "1":
+        mk = [c for c in list(MACRO.values()) + ["DGS3MO"] if c in have]
+        km = od.known(["SPY"] + mk, None, None, "close")
+        for c in mk:
+            allc[c] = km[c].reindex(allc.index)
+        print("macro columns read with officialdaily.known():", {c: od.AVAILABLE.get(c) for c in mk})
+    else:
+        print("LOADMACRO=1: macro columns read with load() (same-day values, the pre-Dec 7 way)")
     miss = sorted(set(DAILY + WIDE + CROSS_STOCKS + ["SPY", "SSO"]) - have)
     print("tickers missing from data/daily:", miss or "none")
 

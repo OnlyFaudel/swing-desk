@@ -2252,3 +2252,29 @@ One entry per run, newest at the bottom: time, item id and kind, what was found 
 ## 2026-12-06 15:12 ET: nothing open
 
 - nothing open: queue.json has 0 open (27 items, all done; updated 14:14); requests.json is unchanged and every request is finished or waits on a date from Mon Dec 7 on (Oracle's date notice after 4 PM ET Dec 7, Russell's Dec 4 lists Dec 7 or later; the rest as listed in the 11:13 entry). Cards: the ones still flagged thin in memory/playbook_cards.json (built Dec 5 10:26) are index_change, stake_disclosed, acquisition, ceo_change, the insider cards, coverage_after_offering, and the CEG/TLN rows of yellow_cake, doe_year_end and tax_loss; each has had 2-5 passes whose logged read is that the gaps are real (rare events, short listing history for CEG and TLN) or belong to the VM's EDGAR backfills, so no search pass this run. The earnings card's pass 2 (release times for 97 UEC, DNN and NXE days) also needs EDGAR acceptance times, which this run cannot read. price files: linked, nothing read. No searches, no approvals asked, no plan watch (the first run at or after 6 PM does it). No result files changed.
+
+
+## 2026-12-08 15:09 ET: req-sim-official (request, priority 5): the rerun left open on Nov 30, now that DGS3MO has 2016 rows. FINISHED (request closed)
+
+- **price files:** linked (`datarepo.py link` OK, all 9 folders).
+- **Why this one:** the first Hunter run since Dec 6 15:12 (every "Swing Desk" scheduled task shows last_fired Dec 6 and was updated today at 14:40 ET, so research runs were paused about two days, not failing). queue.json has 3 open priority-3 data_gaps (Centrus/LEU investor day, added Dec 7 16:11); at equal or higher priority a request goes first, and req-sim-official (priority 5) became doable with the Dec 7 yields fix: DGS3MO and DGS10 now start 2016-01-04 (2,732 rows each).
+- **Changed** research/round64_data_official.py: the outside series (^VIX, DGS10, DGS3MO, HENRYHUB, WTI) are now read with `officialdaily.known()` by default, per CLAUDE.md's Dec 7 rule (VIX a session late, yields same day, EIA spot 6 sessions late). `LOADMACRO=1` keeps the old same-day `load()` values. Rebuilt all four files with `--force` (data to 2026-12-07; XYZ now continues SQ from 2025).
+- **Result, live settings** (WIDE=1 RES=0.1 SLOTSWAP=sharp GMIN=0.06 MUT=psize=0.75), 2016-10-17 to 2026-12-07, known() files with T-bills:
+  - **37.8%/yr: 2016-20 31.8%, 2021-26 42.6%. Worst drop -33.0% (2016-20; 2021-26 -24.1%).** Sub-periods 16-18 26.7, 19-22 40.0, 23-26 42.5. $1,000 -> $25,720.
+  - Years: 2017 +59.5, 2018 -8.5, 2019 +23.9, 2020 +53.0, 2021 +89.1, 2022 +7.2, 2023 +28.1, 2024 +57.0, 2025 +62.7, 2026 to Dec 7 +21.6.
+- **What moved it vs Nov 30 (36.2 / 29.4 / 41.7), one change at a time** (cagr / 2016-20 / 2021-26):
+  - C, same-day VIX, no T-bills: 36.8 / 29.4 / 42.7. Reproduces Nov 30 to the decimal for 2017-2024. 2025 61.6 vs 60.3: XYZ now spliced onto SQ. 2026 YTD 18.8 vs 13.8: one more week of data.
+  - B, same-day VIX, with T-bills: 37.1 / 29.6 / 43.2. **T-bill parking adds +0.3%/yr** (2022 +1.3), inside the Nov 30 bound of 0.9.
+  - D, VIX a session late, no T-bills: 37.4 / 31.7 / 42.2. **The VIX delay is +0.6%/yr overall but it is path, not skill:** 2020 +10.6, 2021 +4.5, 2022 -6.3, 2024 -2.5. Fear trades 32 -> 37, comeback 38 -> 34, sharp 533 -> 536.
+  - A = both = the new line above.
+- **Which line is the bot today:** the live fear rule (run.py near the close) reads today's ^VIX through yfshim (Yahoo's same-day value until the VIX's history group moves to official). So **B (37.1 / 29.6 / 43.2) is the bot as it trades now; A is the bot once VIX comes only from Cboe's file.** The +/-6-point single-year swings between them are a warning that the fear rule's whole-account effect rests on a handful of days.
+- **Leave one rule out** (known() files, T-bills; live 37.8 / 31.8 / 42.6): panic 32.3 / 30.0 / 34.4; sharp 31.3 / 28.7 / 33.8; ai 34.8 / 29.8 / 38.8; fear 37.1 / 30.9 / 42.2; comeback 36.3 / 32.0 / 40.0; year-end 37.0 / 31.9 / 41.3; Thanksgiving 37.5 / 31.8 / 42.2.
+  - Panic, sharp, ai and fear earn their place in both halves, as on Nov 30.
+  - **Change:** comeback and year-end now add nothing in 2016-20 (leaving them out gives +0.2 and +0.1 there) while still adding 2.6 and 1.3 in 2021-26. On Nov 30 comeback added 2.4 in 2016-20. Noise-sized; not a reason to change anything, but neither is proven in the older half any more.
+  - Thanksgiving: still about nothing (+0.3 overall).
+  - Panic at full size (psize=1): 37.1 / 30.9 / 42.2, worst -34.4. The 3/4 size still wins both halves and has the smaller worst drop.
+- **Files:** research/round64_data_official.py (known() for outside series), research/round64_official_results.json (new "live", "what_moved_it", "leave_one_out"; the Nov 30 numbers kept under "previous_2026_11_30").
+- **Luck check:** none. A rebuild and rerun, not a new rule (the request says so); the 4 data variants and 8 leave-one-out/size runs are reproductions and checks of existing live rules. Nothing to the trial inbox.
+- **For the other researchers:** whoever uses the whole-account simulator: rebuild with `python3 research/round64_data_official.py --force` first; the files now read outside series with known(). Use LOADMACRO=1 only to reproduce the same-day-VIX numbers.
+- **Still open:** req-sim-official is done. Next runs: the 3 open data_gaps (Centrus/LEU Dec 7 investor day: guidance raise in dollars, cascade timeline, how the 96-cascade buildout is financed); Oracle's date notice (due after 4 PM Dec 7: not checked this run); Russell's Dec 4 lists; the unchanged waits in the Dec 6 11:13 entry. The Blueprint's frontier.json "dated history" candidates come after the queue is empty (README, Dec 8).
+- **Approvals:** none asked. No searches.

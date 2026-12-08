@@ -1,76 +1,86 @@
 {
  "for": "req-sim-official",
- "written": "2026-12-01 (Hunter)",
- "how": "research/round64_data_official.py (official data/daily, no Yahoo) then WIDE=1 RES=0.1 SLOTSWAP=sharp GMIN=0.06 MUT=psize=0.75 python3 research/round64_darwin_sweep.py; start 2016-10-17 (first day with an S&P 200-day average), halves 2016-20 / 2021-26",
- "caveat": "DGS3MO is not in data/daily yet (the Treasury refill waits for the 6:40 AM push), so T-bill parking below the S&P 200-day earned 0 here. SPY was below its 200-day on 16% of days (81% of 2022), so the true numbers are a little higher; hard upper bound under 0.9%/yr. Rebuild with --force and rerun once DGS3MO lands.",
+ "written": "2026-12-08 (Hunter rerun; first written 2026-12-01)",
+ "how": "research/round64_data_official.py --force (official data/daily, no Yahoo; since Dec 8 the outside series ^VIX, DGS10, DGS3MO, HENRYHUB, WTI are read with officialdaily.known(), LOADMACRO=1 for the old same-day load()) then WIDE=1 RES=0.1 SLOTSWAP=sharp GMIN=0.06 MUT=psize=0.75 python3 research/round64_darwin_sweep.py; start 2016-10-17, data to 2026-12-07, halves 2016-20 / 2021-26",
+ "caveat": "DGS3MO now has 2016 rows (Dec 7 yields fix), so T-bill parking earns. ^VIX is known one session late (Cboe's file comes after the evening run: officialdaily.AVAILABLE), so the fear rule and the VIX>30 sharp sizing now act a day later than in the Nov 30 run. XYZ is now spliced onto SQ (2025 on). Data runs one week longer (to Dec 7).",
  "live": {
-  "cagr": 36.2,
-  "h2016_20": 29.4,
-  "h2021_26": 41.7,
-  "worst_drop": -32.9,
-  "q16_18": 26.5,
-  "q19_22": 38.3,
-  "q23_26": 40.3,
-  "q19_26": 39.0,
-  "end_value_from_1000": 22781,
+  "cagr": 37.8,
+  "h2016_20": 31.8,
+  "h2021_26": 42.6,
+  "worst_drop": -33.0,
+  "worst_drop_2021_26": -24.1,
+  "q16_18": 26.7,
+  "q19_22": 40.0,
+  "q23_26": 42.5,
+  "q19_26": 41.0,
+  "end_value_from_1000": 25720,
+  "trades": {
+   "panic": 119,
+   "sharp": 536,
+   "comeback": 34,
+   "fear": 37,
+   "ai": 85,
+   "yearend": 25,
+   "tg": 53
+  },
   "yearly": {
-   "2016 (from Oct 17)": 15.3,
+   "2016 (from Oct 17)": 15.32,
    "2017": 59.5,
-   "2018": -8.7,
-   "2019": 23.7,
-   "2020": 42.4,
-   "2021": 84.6,
-   "2022": 12.3,
-   "2023": 27.7,
-   "2024": 59.4,
-   "2025": 60.3,
-   "2026 (to Nov 30)": 13.8
+   "2018": -8.48,
+   "2019": 23.93,
+   "2020": 52.99,
+   "2021": 89.1,
+   "2022": 7.17,
+   "2023": 28.07,
+   "2024": 56.95,
+   "2025": 62.7,
+   "2026 (to Dec 7)": 21.57
   }
  },
  "panic_full_size_psize1": {
-  "cagr": 35.5,
-  "h2016_20": 28.4,
-  "h2021_26": 41.3,
-  "worst_drop": -32.7,
-  "note": "the 3/4 panic size still wins in both halves (+1.0 / +0.4)"
+  "cagr": 37.1,
+  "h2016_20": 30.9,
+  "h2021_26": 42.2,
+  "worst_drop": -34.4,
+  "note": "the 3/4 panic size still wins in both halves (+0.9 / +0.4) and has the smaller worst drop"
  },
  "leave_one_out": {
   "panic": [
-   31.9,
-   29.3,
-   34.1
+   32.3,
+   30.0,
+   34.4
   ],
   "sharp": [
-   29.1,
-   23.7,
-   33.7
+   31.3,
+   28.7,
+   33.8
   ],
   "comeback": [
-   33.4,
-   27.0,
-   38.6
+   36.3,
+   32.0,
+   40.0
   ],
   "fear": [
-   34.9,
-   28.7,
-   39.9
+   37.1,
+   30.9,
+   42.2
   ],
   "ai": [
-   33.1,
-   26.5,
-   38.4
+   34.8,
+   29.8,
+   38.8
   ],
   "yearend": [
-   35.8,
-   29.6,
-   41.0
+   37.0,
+   31.9,
+   41.3
   ],
   "tg": [
-   36.3,
-   29.5,
-   41.7
+   37.5,
+   31.8,
+   42.2
   ],
-  "columns": "cagr, 2016-20, 2021-26 (live 36.2, 29.4, 41.7)"
+  "columns": "cagr, 2016-20, 2021-26 (live 37.8, 31.8, 42.6), known() files with T-bills, Dec 8"
  },
  "checks": {
   "tier2_total_return_instead_of_split_only (WIDEADJ=1)": [
@@ -230,5 +240,168 @@
    "worst_drop": -32.9
   },
   "note": "the Dec 2 rerun with 0% parking gives 36.9 (data through Dec 1) vs the Dec 1 36.2 above; parking adds +0.3 pt a year and no rule's leave-one-out moves by more than 0.2 pt (see research/round125_tbill_parking.json)"
+ },
+ "previous_2026_11_30": {
+  "written": "2026-12-01 (Hunter)",
+  "how": "research/round64_data_official.py (official data/daily, no Yahoo) then WIDE=1 RES=0.1 SLOTSWAP=sharp GMIN=0.06 MUT=psize=0.75 python3 research/round64_darwin_sweep.py; start 2016-10-17 (first day with an S&P 200-day average), halves 2016-20 / 2021-26",
+  "caveat": "DGS3MO is not in data/daily yet (the Treasury refill waits for the 6:40 AM push), so T-bill parking below the S&P 200-day earned 0 here. SPY was below its 200-day on 16% of days (81% of 2022), so the true numbers are a little higher; hard upper bound under 0.9%/yr. Rebuild with --force and rerun once DGS3MO lands.",
+  "live": {
+   "cagr": 36.2,
+   "h2016_20": 29.4,
+   "h2021_26": 41.7,
+   "worst_drop": -32.9,
+   "q16_18": 26.5,
+   "q19_22": 38.3,
+   "q23_26": 40.3,
+   "q19_26": 39.0,
+   "end_value_from_1000": 22781,
+   "yearly": {
+    "2016 (from Oct 17)": 15.3,
+    "2017": 59.5,
+    "2018": -8.7,
+    "2019": 23.7,
+    "2020": 42.4,
+    "2021": 84.6,
+    "2022": 12.3,
+    "2023": 27.7,
+    "2024": 59.4,
+    "2025": 60.3,
+    "2026 (to Nov 30)": 13.8
+   }
+  },
+  "panic_full_size_psize1": {
+   "cagr": 35.5,
+   "h2016_20": 28.4,
+   "h2021_26": 41.3,
+   "worst_drop": -32.7,
+   "note": "the 3/4 panic size still wins in both halves (+1.0 / +0.4)"
+  },
+  "leave_one_out": {
+   "panic": [
+    31.9,
+    29.3,
+    34.1
+   ],
+   "sharp": [
+    29.1,
+    23.7,
+    33.7
+   ],
+   "comeback": [
+    33.4,
+    27.0,
+    38.6
+   ],
+   "fear": [
+    34.9,
+    28.7,
+    39.9
+   ],
+   "ai": [
+    33.1,
+    26.5,
+    38.4
+   ],
+   "yearend": [
+    35.8,
+    29.6,
+    41.0
+   ],
+   "tg": [
+    36.3,
+    29.5,
+    41.7
+   ],
+   "columns": "cagr, 2016-20, 2021-26 (live 36.2, 29.4, 41.7)"
+  }
+ },
+ "what_moved_it": {
+  "columns": "cagr, 2016-20, 2021-26, worst drop; then yearly",
+  "C_load_vix_same_day_no_tbill (reproduces Nov 30 through 2024)": {
+   "head": [
+    36.8,
+    29.4,
+    42.7,
+    -32.9
+   ],
+   "yearly": {
+    "2016 (from Oct 17)": 15.32,
+    "2017": 59.5,
+    "2018": -8.66,
+    "2019": 23.7,
+    "2020": 42.4,
+    "2021": 84.64,
+    "2022": 12.25,
+    "2023": 27.74,
+    "2024": 59.4,
+    "2025": 61.62,
+    "2026 (to Dec 7)": 18.76
+   }
+  },
+  "B_load_vix_same_day_with_tbill": {
+   "head": [
+    37.1,
+    29.6,
+    43.2,
+    -32.9
+   ],
+   "yearly": {
+    "2016 (from Oct 17)": 15.32,
+    "2017": 59.5,
+    "2018": -8.48,
+    "2019": 23.93,
+    "2020": 42.41,
+    "2021": 84.64,
+    "2022": 13.52,
+    "2023": 28.07,
+    "2024": 59.4,
+    "2025": 62.12,
+    "2026 (to Dec 7)": 18.97
+   }
+  },
+  "D_known_vix_no_tbill": {
+   "head": [
+    37.4,
+    31.7,
+    42.2,
+    -33.0
+   ],
+   "yearly": {
+    "2016 (from Oct 17)": 15.32,
+    "2017": 59.5,
+    "2018": -8.66,
+    "2019": 23.7,
+    "2020": 52.97,
+    "2021": 89.1,
+    "2022": 5.93,
+    "2023": 27.74,
+    "2024": 56.95,
+    "2025": 62.2,
+    "2026 (to Dec 7)": 21.36
+   }
+  },
+  "A_known_vix_with_tbill (the new live line)": {
+   "head": [
+    37.8,
+    31.8,
+    42.6,
+    -33.0
+   ],
+   "yearly": {
+    "2016 (from Oct 17)": 15.32,
+    "2017": 59.5,
+    "2018": -8.48,
+    "2019": 23.93,
+    "2020": 52.99,
+    "2021": 89.1,
+    "2022": 7.17,
+    "2023": 28.07,
+    "2024": 56.95,
+    "2025": 62.7,
+    "2026 (to Dec 7)": 21.57
+   }
+  },
+  "read": "T-bill parking (B-C): +0.3%/yr (2016-20 +0.2, 2021-26 +0.5; 2022 +1.3), inside the Nov 30 bound of 0.9. VIX a session late (D-C): +0.6%/yr overall but it is path, not skill: 2020 +10.6, 2021 +4.5, 2022 -6.3, 2024 -2.5; 2016-20 +2.3, 2021-26 -0.5. Fear trades 32->37, sharp 533->536, comeback 38->34. 2025 61.6 vs 60.3 on Nov 30 with the same settings: XYZ now continues SQ. 2026 YTD 18.8 vs 13.8: one more week (Dec 1-7).",
+  "which_line_matches_live": "The live fear rule (run.py, near the close) reads today's ^VIX through yfshim, i.e. Yahoo's same-day value while the VIX's history group has not moved to the official source. So B (same-day VIX, with T-bills: 37.1 / 29.6 / 43.2) is the bot as it trades today; A (known(), 37.8 / 31.8 / 42.6) is the bot once VIX comes only from Cboe's file, a session late. Neither is better by skill: the gap is which days fear and VIX>30 sharp sizing fire, worth +/-6 points in single years."
  }
 }
