@@ -35,9 +35,28 @@ real days, keep the ones that are really better, and prove they aren't lucky." "
 - Sources: the snapshot at or just before the frame time. `backup-public-history-20261207` in the private repo holds
   1,282 saves of state.json from 2026-11-20 06:25 to 2026-12-07 21:15 New York time; the public repo's own history
   after that; `data/` in the private repo for prices and the vault.
-- Leak check: the frame FAILS if any item is dated after it. The suite plants a future item and requires the failure.
-- Moments: before the open, 2 PM, after the close, and every real decision (agent calls, team sessions, PM stances,
-  skips, exits). Fills at the next 5-minute bar, or the next open for after-close frames, at measured spreads.
+- Built by `timemachine/frames.py` (t91). Every price carries the minute it became knowable (the 10:00 price at 10:00,
+  the day's bar at 16:15, an outside series at 19:00 after its delay in `officialdaily.AVAILABLE`); a frame reads only
+  what is stamped strictly before its own minute, and the last save of state.json before it.
+- Two guards, in the suite and again on every round's frames. `leak_check`: every item, number and save must carry a
+  full stamp before the frame (a bare date fails; so does anything riding along outside the checked parts).
+  `unchanged_by_future`: the frame built from everything must equal the frame built from sources with every later value
+  removed; this is the one that catches code reading tomorrow under an old date. A frame that fails either is not written.
+- Moments (v0, New York): pre 09:15 (after the morning brief), filled at the open; am 09:50, filled at the 10:00 price;
+  eve 19:05, filled at the next open. A window of h sessions runs from the fill to the close of the h-th session,
+  counting the fill's own. The evening frame of one day and the morning frame of the next share a fill: the difference
+  between them is what the night's news was worth.
+- Not yet: a frame at every real decision (agent calls, team sessions, PM stances, skips, exits). That needs 5-minute
+  bars for all 84; on Dec 8 the 5-minute files held 7 names and the 15-minute files 14, while `data/intraday` has the
+  open, 9:35, 9:45, 10:00, 15:30 and close for all 84. Until then a call made at 2 PM counts from that evening's frame:
+  late for the desk, never early.
+- Items carry a layer: world (public record), desk (our own reading: posts, calls, stances, lessons), owner (Faudel's
+  posts; he is a contestant, so the others never get them). Packs are cut by layer, which is also how "does the desk's
+  own reading help?" gets tested. Text is washed on the way in: no links, no addresses, nothing shaped like a key (the
+  old saves predate the desk stripping keys from its own error messages).
+- Prices in a frame are percent moves only. The daily file is adjusted and `data/intraday` is not (they sit up to 1.9%
+  apart on a name-day, mostly dividends): a move is always a ratio inside one file on one day, chained with daily
+  returns, never a level from one file over a level from the other.
 - Two packs: the 84 in full; the wide set (research/official_universe.json) in numbers only.
 
 ## Layers
@@ -73,3 +92,7 @@ desk (calls and PM stances from the snapshots), the eight code islands; Haiku, S
 
 ## Changes
 - 2026-12-08: first version.
+- 2026-12-08, later: `timemachine/frames.py` and t91. The moments moved from "before the open, 2 PM, after the close" to
+  09:15, 09:50 and 19:05, because those are the moments with a price for all 84 to fill at; windows defined; a second
+  guard added (the rebuild from cut sources). First real build: 33 frames for the 11 sessions Nov 20 to Dec 7, all 84
+  names in each, none refused.

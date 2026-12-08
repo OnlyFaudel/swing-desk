@@ -217,6 +217,42 @@
    "why": "v1's rule, reversed by Faudel on Dec 8: collect everything, weight is earned in the time machine",
    "added": "2026-12-08",
    "retest_when": "if storage or reading cost ever binds"
+  },
+  {
+   "id": "bars5-for-the-84",
+   "idea": "Keep 5-minute bars for all 84, regular and extended hours, back to Nov 20, so a frame can sit at any minute and fill at the next bar",
+   "origin": "invented",
+   "status": "queued",
+   "why": "found while building frames: the 5-minute files hold 7 names and the 15-minute files 14, so v0's moments had to move to 09:15, 09:50 and 19:05 and a 2 PM call counts from the evening",
+   "added": "2026-12-08",
+   "test": "a VM data job, then one frame per real decision moment (due with layer b, Dec 19)"
+  },
+  {
+   "id": "rebuild-from-cut-sources",
+   "idea": "Build every frame twice, from everything and from sources with every later value removed; any difference is a leak whatever the stamps say",
+   "origin": "invented",
+   "status": "testing",
+   "why": "a stamp check cannot see code that reads tomorrow and files it under an old date; t91 plants exactly that and only the rebuild catches it",
+   "added": "2026-12-08",
+   "test": "in use since Dec 8 (t91; every frame written is rebuilt first)"
+  },
+  {
+   "id": "overnight-pair",
+   "idea": "The evening frame and the next morning's frame fill at the same open: score each contestant on both and the gap is what the night's news was worth to it",
+   "origin": "invented",
+   "status": "queued",
+   "why": "a clean, free measure of whether reading overnight news helps, per contestant and per source",
+   "added": "2026-12-08",
+   "test": "round 1"
+  },
+  {
+   "id": "layer-packs",
+   "idea": "Cut each frame two ways (public record only; public record plus the desk's own posts, calls and stances) and race the same model on each",
+   "origin": "invented",
+   "status": "queued",
+   "why": "tells us whether the desk's own reading adds anything to an outside reader, which is the question behind every seat we pay for",
+   "added": "2026-12-08",
+   "test": "round 1"
   }
  ]
 }
