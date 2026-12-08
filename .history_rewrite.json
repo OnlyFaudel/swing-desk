@@ -1,7 +1,49 @@
-{"id": "2026-12-02-price-files",
- "why": "Alpaca's terms don't allow sharing their data: the price folders were moved to the private repo OnlyFaudel/swing-desk-data and removed from this history; a leaked EIA key value was replaced by <hidden>.",
- "old_tip": "9ecc3796ce4c05b26a0f95fa366fbc932934c172",
- "rewritten_tip": "ed10731f640720d5e962a17e689a3eca14be0592",
- "backup": "OnlyFaudel/swing-desk-data, branch backup-public-history-20261202 (the complete old history)",
- "removed": ["data/daily", "data/candles5", "data/candles15", "data/intraday", "data/labs", "data/orbsip", "data/options", "data/options_summary", "data/vault"],
- "at": "2026-12-02 20:35 ET"}
+{
+ "id": "2026-12-07-prices-in-history",
+ "why": "The one rewrite Faudel approved on Dec 3 (\"scan the whole public history for anything with prices and remove it all at once, backup first, VM re-sync like last time\"): every file version the push guard's price detector flags is out of the public history.",
+ "old_tip": "583ce2d16a0bf3e302321e685f654793db817379",
+ "rewritten_tip": "1c46ead2e1c5aba4d019acff6e3420008f742899",
+ "backup": "OnlyFaudel/swing-desk-data, branch backup-public-history-20261207 (the complete old history)",
+ "removed": [
+  "data/candles1 (one-minute price files, public for an hour on Nov 29)"
+ ],
+ "replaced_by_a_note": {
+  "state.json": 1056,
+  "docs/index.html": 1056
+ },
+ "scrubbed": {
+  "memory/galapagos/ai_books.json": 3,
+  "memory/galapagos/ai_signals.jsonl": 3
+ },
+ "commits": {
+  "before": 1985,
+  "after": 1785
+ },
+ "checks": {
+  "flagged_before": 2369,
+  "flagged_after": 0,
+  "tip_files_unchanged": true
+ },
+ "at": "2026-12-07 21:25 ET",
+ "earlier": [
+  {
+   "id": "2026-12-02-price-files",
+   "why": "Alpaca's terms don't allow sharing their data: the price folders were moved to the private repo OnlyFaudel/swing-desk-data and removed from this history; a leaked EIA key value was replaced by <hidden>.",
+   "old_tip": "9ecc3796ce4c05b26a0f95fa366fbc932934c172",
+   "rewritten_tip": "ed10731f640720d5e962a17e689a3eca14be0592",
+   "backup": "OnlyFaudel/swing-desk-data, branch backup-public-history-20261202 (the complete old history)",
+   "removed": [
+    "data/daily",
+    "data/candles5",
+    "data/candles15",
+    "data/intraday",
+    "data/labs",
+    "data/orbsip",
+    "data/options",
+    "data/options_summary",
+    "data/vault"
+   ],
+   "at": "2026-12-02 20:35 ET"
+  }
+ ]
+}
