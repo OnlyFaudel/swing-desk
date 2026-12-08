@@ -21,6 +21,13 @@
 - **Schedule watch** (Dec 5 2026): the VM tells Faudel when a scheduled run leaves no line in `research/budget/runs.jsonl`
   after its time cap (hunt.overdue). The times it expects are in `research/budget/schedule.json`: whoever changes a task's
   schedule changes its line there in the same push, and every run keeps the task's name in its run line.
+- **Outside series come late** (Dec 7 2026; Faudel: "record when each one is really available, and make history tests
+  and live rules use exactly that"). In `data/daily` a row dated D says what the value was on D, not that anyone had it
+  on D: Cboe's file gets the VIX close after the evening run, EIA's spot prices come about a week late, the Treasury's
+  yields the same afternoon. `officialdaily.AVAILABLE` has each series' delay in sessions and `data/daily/_seen.json`
+  the measurements behind it. A test or rule that mixes ^VIX, DGS3MO, DGS10, HENRYHUB, WTI or BRENT with prices reads
+  them with `officialdaily.known()` (not `load()`), and says so. The yields' history (2016 to Oct 2026) was missing from
+  the files until the Dec 7 fix; a study from before that which "used" DGS10 or DGS3MO ran on empty columns.
 - **Pushing:** follow PUSHING.md (tests, then pushcheck; no code or config pushes 9:25 AM-4:05 PM on trading days, none
   while the VM's data jobs run).
 - **History:** if `.history_rewrite.json` is at the top of the repo, the public history was rewritten on purpose; the full

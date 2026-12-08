@@ -3461,6 +3461,19 @@ def intel_tick(st, today, force=False):
                 st["flags"][f"officialdaily:{today}"] = True
                 subprocess.Popen(["nice", "-n", "15", sys.executable, "officialdaily.py", "daily"], cwd=ROOT, start_new_session=True,
                                  stdout=open("/tmp/officialdaily.log", "a"), stderr=subprocess.STDOUT)
+            elif odone:
+                # The outside series only (VIX, Treasury yields, EIA; no Alpaca calls): a light check at 9:15 AM and
+                # 8:40 PM that records what day each source has reached (Dec 7: "record when each one is really
+                # available"), and the history fill until every series is in (the yields' history never arrived).
+                slot = ("am" if dt.time(9, 15) <= now.time() < dt.time(9, 27) else
+                        "pm" if dt.time(20, 40) <= now.time() < dt.time(21, 20) and now.weekday() < 5 and not market.is_holiday(today) else None)
+                fill = late and not set(_od.MACRO) <= set(_od._load_prog().get("macro_done") or []) and time.time() - st["flags"].get("odmacro_fill_t", 0) > 3 * 3600
+                if (slot and not st["flags"].get(f"odmacro:{today}:{slot}")) or (fill and not slot):
+                    if slot:
+                        st["flags"][f"odmacro:{today}:{slot}"] = True
+                    st["flags"]["odmacro_fill_t"] = time.time()
+                    subprocess.Popen(["nice", "-n", "15", sys.executable, "officialdaily.py", "macro"], cwd=ROOT, start_new_session=True,
+                                     stdout=open("/tmp/officialdaily.log", "a"), stderr=subprocess.STDOUT)
         except Exception as e_:
             print("officialdaily launch", e_)
         # real spreads at the open and close for the pairs and day/night tests (spreadlab.py, Nov 30): the quote sample at

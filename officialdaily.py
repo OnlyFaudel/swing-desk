@@ -14,11 +14,19 @@ Also in the same files, official non-stock series as rows with only `close` (and
 history file), DGS3MO and DGS10 (3-month and 10-year Treasury yields, %, from the Treasury's daily yield curve), HENRYHUB, WTI,
 BRENT (EIA spot prices, the bot's keyed copy).
 
+WHEN EACH OUTSIDE SERIES IS REALLY AVAILABLE (Faudel, Dec 3 2026: "record when each one is really available, and make
+history tests and live rules use exactly that"). A row dated D says what the value WAS on D, not that we had it on D:
+Cboe's history file gets a day's VIX close late, and EIA publishes its daily spot prices days later. data/daily/_seen.json
+records the first time each series showed each day (and the source's own Last-Modified stamp when it sends one), from
+every fetch: the evening top-up, and the light `macro` check before the open and in the evening. A test or a live rule
+that uses one of these series must shift it by what that record shows (see AVAILABLE below and known()).
+
 Which tickers: research/official_universe.json (researchers may append; new tickers get their history at the next run).
 Futures, indices, foreign listings and over-the-counter names have no Alpaca data and are listed there as such.
 
 Runs on the VM (it has the Alpaca keys), low priority:   python officialdaily.py backfill   (once, resumable)
                                                          python officialdaily.py daily      (each evening)
+                                                         python officialdaily.py macro      (outside series only, no Alpaca)
 Research scripts read it anywhere with load() (no keys, no network, no yfinance).
 """
 import datetime as dt
@@ -172,38 +180,61 @@ def _save_prog(p):
 
 
 MACRO = {"^VIX": "cboe", "DGS3MO": "fred", "DGS10": "fred", "HENRYHUB": "RNGWHHD", "WTI": "RWTC", "BRENT": "RBRTE"}
+VIX_URL = "https://cdn.cboe.com/api/global/us_indices/daily_prices/VIX_History.csv"
+YIELD_URL = ("https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/"
+             "{y}/all?type=daily_treasury_yield_curve&field_tdr_date_value={y}&page&_format=csv")
+# What an evening decision (about 7 PM New York on day D) may count on, in sessions of delay. From what the sources
+# publish and what data/daily/_seen.json has recorded; a number here only goes down when that record shows it.
+#   ^VIX      1: Cboe's history file didn't have the day's close at 6 PM or after midnight (Dec 2 and Dec 7 2026). Cboe's
+#                delayed-quote pages do have it by 4:30 PM, but their notice forbids automated downloads, so we don't.
+#   DGS*      0: the Treasury posts the day's par yields that afternoon (Dec 7's were in the 5:50 PM fetch).
+#   EIA spot  6: EIA publishes its daily spot prices about once a week (Dec 7's evening file ended Dec 1).
+AVAILABLE = {"^VIX": 1, "DGS3MO": 0, "DGS10": 0, "HENRYHUB": 6, "WTI": 6, "BRENT": 6}
 _MAC = {}
 
 
-def _macro_series():
-    """{name: pandas Series by date} from the official sources, fetched once per run."""
-    if "s" in _MAC:
+def _macro_series(years=None):
+    """{name: pandas Series by date} from the official sources, fetched once per run. years: the Treasury years to read
+    (default last year and this one, all the evening top-up needs; the history fill asks for every year). What failed is
+    kept in _MAC["bad"] ({"^VIX": why, "DGS 2019": why, "EIA": why}), so a history fill knows what it didn't get."""
+    today = dt.date.today()
+    years = sorted(set(years or (today.year - 1, today.year)))
+    if "s" in _MAC and ("years" not in _MAC or set(years) <= set(_MAC["years"])):
         return _MAC["s"]
     import pandas as pd
     import ratekeeper
-    out = {}
+    out, bad, stamps = {}, {}, {}
     ua = {"User-Agent": "SwingDesk personal research"}
     try:
-        raw = ratekeeper.fetch("https://cdn.cboe.com/api/global/us_indices/daily_prices/VIX_History.csv", ua, timeout=40)
+        raw = ratekeeper.fetch(VIX_URL, ua, timeout=40)
         d = pd.read_csv(io.BytesIO(raw))
         d.columns = [c.strip().upper() for c in d.columns]
         out["^VIX"] = pd.Series(d["CLOSE"].values, index=pd.to_datetime(d["DATE"]).dt.date)
+        stamps["^VIX"] = getattr(ratekeeper, "stamp", lambda u: None)(VIX_URL)
     except Exception as e:
+        bad["^VIX"] = repr(e)[:120]
         print("officialdaily macro VIX", repr(e)[:120], flush=True)
     # Treasury yields from the Treasury itself (daily par yield curve, one file a year): FRED's DGS3MO and DGS10 are these
     # same numbers, but FRED's download didn't answer the VM on Nov 30
     ys = {"DGS3MO": {}, "DGS10": {}}
-    for y in range(START.year, dt.date.today().year + 1):
+    for y in sorted(years, reverse=True):  # this year first: after one failed request the site cools off and the rest
+        err = None                         # of that evening's years go unread (that is how the history went missing)
         try:
-            raw = ratekeeper.fetch("https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/"
-                                   f"{y}/all?type=daily_treasury_yield_curve&field_tdr_date_value={y}&page&_format=csv", ua, timeout=40)
+            raw = ratekeeper.fetch(YIELD_URL.format(y=y), ua, timeout=40)
             d = pd.read_csv(io.BytesIO(raw))
             days = pd.to_datetime(d["Date"], format="%m/%d/%Y").dt.date
+            got = 0
             for col, name in (("3 Mo", "DGS3MO"), ("10 Yr", "DGS10")):
                 if col in d:
-                    ys[name].update({k: float(v) for k, v in zip(days, d[col]) if v == v})
+                    rows = {k: float(v) for k, v in zip(days, d[col]) if v == v}
+                    ys[name].update(rows)
+                    got += len(rows)
+            err = None if got or y == today.year else "no rows"
         except Exception as e:
-            print("officialdaily macro Treasury", y, repr(e)[:120], flush=True)
+            err = repr(e)[:120]
+        if err:
+            bad[f"DGS {y}"] = err
+            print("officialdaily macro Treasury", y, err, flush=True)
     for name, v in ys.items():
         if v:
             out[name] = pd.Series(v)
@@ -213,18 +244,59 @@ def _macro_series():
             ser = keyed.series(MACRO[name])
             if ser is not None and len(ser):
                 out[name] = pd.Series(ser.values, index=[x.date() for x in ser.index])
+            else:
+                bad[name] = "no data in the bot's EIA copy"
     except Exception as e:
+        bad["EIA"] = repr(e)[:120]
         print("officialdaily macro EIA", repr(e)[:120], flush=True)
     for k in list(out):
         out[k] = out[k][~pd.Index(out[k].index).duplicated(keep="last")].sort_index()
-    _MAC["s"] = out
+    _MAC.update(s=out, years=years, bad=bad)
+    try:
+        note_seen(out, stamps)
+    except Exception as e:
+        print("officialdaily seen", repr(e)[:120], flush=True)
     return out
 
 
-def _macro_rows(a, b):
+def note_seen(ser, stamps=None, now=None):
+    """The availability record (data/daily/_seen.json): for each outside series, the first time each day showed up as its
+    latest value, with the source's own Last-Modified stamp when it sends one, and the last 60 checks (when we looked and
+    what the latest day was), so "still not there at 8:40 PM" is on record too."""
+    now = now or dt.datetime.now()
+    path = os.path.join(OUT, "_seen.json")
+    try:
+        d = json.load(open(path))
+    except Exception:
+        d = {"about": "When each outside series really showed each day: first = the first fetch in which that day was the "
+                      "series' latest value (New York time); stamp = the source's own Last-Modified. A day marked "
+                      "'start' was already there when this record began, so it says nothing about the delay.", "series": {}}
+    at = now.strftime("%Y-%m-%d %H:%M")
+    fresh = not d["series"]
+    for name, s in ser.items():
+        if not len(s):
+            continue
+        last = str(s.index[-1])
+        rec = d["series"].setdefault(name, {"days": {}, "checks": []})
+        st = (stamps or {}).get(name)
+        if last not in rec["days"]:
+            rec["days"][last] = {"first": at, **({"stamp": st} if st else {}), **({"start": True} if fresh or not rec["checks"] else {})}
+        rec["checks"] = (rec["checks"] + [{"at": at, "latest": last, **({"stamp": st} if st else {})}])[-60:]
+        for k in sorted(rec["days"])[:-400]:
+            del rec["days"][k]
+    os.makedirs(OUT, exist_ok=True)
+    json.dump(d, open(path + ".tmp", "w"), indent=1)
+    os.replace(path + ".tmp", path)
+    return d
+
+
+def _macro_rows(a, b, ser=None, names=None):
     import pandas as pd
     frames = []
-    for name, ser in _macro_series().items():
+    for name, ser_ in (ser if ser is not None else _macro_series()).items():
+        if names is not None and name not in names:
+            continue
+        ser = ser_
         ret = (ser / ser.shift(1) - 1) if not name.startswith("DGS") else ser * float("nan")
         keep = [(d >= a) and (d <= b) for d in ser.index]
         if not any(keep):
@@ -337,22 +409,86 @@ def daily():
 
 
 def refill_macro():
-    """Once: write the macro rows into every finished month (the first fill ran without the Treasury yields)."""
+    """Write the outside series' whole history into every finished month, until each one is really there. A series is
+    ticked off (progress "macro_done") only when its fetch covered every year; one that failed is tried again the next
+    evening. (The first version ran once, on Dec 1 2026, and set its flag although the Treasury yields hadn't come that
+    evening: on Dec 7 they were in 24 of 2,748 trading days, November and December only.)"""
     p = _load_prog()
-    if p.get("macro_v2") or not p.get("_complete"):
+    if not p.get("_complete"):
         return 0
-    n = 0
+    todo = [name for name in MACRO if name not in (p.get("macro_done") or [])]
+    if not todo:
+        return 0
     today = dt.date.today()
-    for y, m in _months(START, today):
+    ser = _macro_series(range(START.year, today.year + 1))
+    bad = dict(_MAC.get("bad") or {})
+
+    def came(name):  # its whole history really arrived this run
+        if name not in ser or not len(ser[name]) or name in bad:
+            return False
+        if name.startswith("DGS") and any(k.startswith("DGS ") for k in bad):
+            return False
+        return not (name in ("HENRYHUB", "WTI", "BRENT") and "EIA" in bad)
+    ok = [name for name in todo if came(name)]
+    n = 0
+    if ok:
+        for y, m in _months(START, today):
+            a = dt.date(y, m, 1)
+            b = dt.date(y + (m == 12), m % 12 + 1, 1) - dt.timedelta(days=1)
+            rows = _macro_rows(a, b, ser, ok)
+            if len(rows) and os.path.exists(_path(y, m)):
+                _merge(y, m, rows, sorted(set(rows["t"])))
+                n += len(rows)
+    p = _load_prog()
+    p["macro_done"] = sorted(set(p.get("macro_done") or []) | set(ok))
+    p["macro_tried"] = dt.datetime.now().strftime("%Y-%m-%d %H:%M")
+    p["macro_bad"] = {k: str(v)[:120] for k, v in bad.items()}
+    p["macro_rows"] = {name: {"rows": int(len(s_)), "first": str(s_.index[0]), "last": str(s_.index[-1])} for name, s_ in ser.items() if len(s_)}
+    p.pop("macro_v2", None)
+    _save_prog(p)
+    return n
+
+
+def macro():
+    """The light check of the outside series (no Alpaca calls): fetch them, note what day each one reaches
+    (note_seen), write this month's rows (and last month's in the first week), and go on with the history fill if a
+    series still lacks it."""
+    p = _load_prog()
+    if not p.get("_complete"):
+        return {"rows": 0, "why": "the first fill isn't finished"}
+    today = dt.date.today()
+    first = dt.date(today.year, today.month, 1)
+    if today.day <= 7:
+        first = (first - dt.timedelta(days=1)).replace(day=1)
+    n = 0
+    for y, m in _months(first, today):
         a = dt.date(y, m, 1)
         b = dt.date(y + (m == 12), m % 12 + 1, 1) - dt.timedelta(days=1)
         rows = _macro_rows(a, b)
         if len(rows) and os.path.exists(_path(y, m)):
             _merge(y, m, rows, sorted(set(rows["t"])))
             n += len(rows)
-    p["macro_v2"] = str(today)
-    _save_prog(p)
-    return n
+    filled = refill_macro()
+    return {"rows": n, "history_rows": filled, "bad": dict(_MAC.get("bad") or {}),
+            "latest": {k: str(v.index[-1]) for k, v in _macro_series().items() if len(v)}}
+
+
+def known(names=None, start=None, end=None, field="close"):
+    """load(), with every outside series moved to the day an evening decision could first have used it (AVAILABLE):
+    the row for day D holds the latest value that was really public by about 7 PM New York on D. Stocks and funds are
+    unchanged (Alpaca has the day's bar minutes after the close). Use this, not load(), whenever a test or a rule mixes
+    an outside series with prices."""
+    w = load(names, start, end, field)
+    if w is None or not len(w):
+        return w
+    days = w.index[w[[c for c in w.columns if c not in MACRO]].notna().any(axis=1)] if any(c not in MACRO for c in w.columns) else w.index
+    for c in w.columns:
+        k = AVAILABLE.get(c)
+        if k is None:
+            continue
+        s_ = w[c].reindex(days).ffill() if len(days) else w[c]
+        w[c] = s_.shift(k).reindex(w.index) if k else s_.reindex(w.index)
+    return w
 
 
 def complete():
@@ -403,8 +539,11 @@ if __name__ == "__main__":
     if _locked():
         sys.exit(0)
     try:
-        out = backfill() if mode == "backfill" else daily()
-        print("officialdaily done:", {k: out.get(k) for k in ("_complete", "last", "last_daily")}, flush=True)
+        if mode == "macro":
+            print("officialdaily macro:", json.dumps(macro(), default=str)[:600], flush=True)
+        else:
+            out = backfill() if mode == "backfill" else daily()
+            print("officialdaily done:", {k: out.get(k) for k in ("_complete", "last", "last_daily")}, flush=True)
     finally:
         for lk in (_lockpath(), os.path.join(OUT, "_lock")):
             try:

@@ -167,6 +167,25 @@ def _direct():
         os.environ.get("HTTPS_PROXY") or os.environ.get("https_proxy"))
 
 
+STAMPS = {}  # {url: the server's Last-Modified text} for the last answer of each page (when a file was really updated)
+
+
+def _stamp(url, headers):
+    try:
+        v = headers.get("Last-Modified") if headers is not None else None
+        if v:
+            if len(STAMPS) > 200:
+                STAMPS.clear()
+            STAMPS[url] = str(v)[:60]
+    except Exception:
+        pass
+
+
+def stamp(url):
+    """The Last-Modified time the site gave with this page's last answer, or None."""
+    return STAMPS.get(url)
+
+
 def _get(url, headers, data, timeout):
     h = dict(headers or {})
     out_bytes = len(url) + sum(len(k) + len(str(v)) + 4 for k, v in h.items()) + len(data or b"") + 120
@@ -174,6 +193,7 @@ def _get(url, headers, data, timeout):
         req = urllib.request.Request(url, data=data, headers=h)
         with urllib.request.urlopen(req, timeout=timeout) as r:
             raw = r.read()
+            _stamp(url, getattr(r, "headers", None))
         new = 1
     else:
         import urllib3
@@ -193,6 +213,7 @@ def _get(url, headers, data, timeout):
             egress.add("fetch", out_bytes + 1500 * new)
             raise urllib.error.HTTPError(url, r.status, r.reason, r.headers, None)
         raw = r.data
+        _stamp(url, getattr(r, "headers", None))
         enc = str(r.headers.get("Content-Encoding") or "").lower()
         try:
             wire = int(r.headers.get("Content-Length") or 0) or (len(raw) // 4 if enc in ("gzip", "deflate", "br") else len(raw))
