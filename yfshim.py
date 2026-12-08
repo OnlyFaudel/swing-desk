@@ -220,7 +220,7 @@ def _field(df, field, syms=None):
 
 
 def _vix_topup(got):
-    """Cboe's history file gets a day's close late (measured: officialdaily.AVAILABLE, data/daily/_seen.json) and never
+    """Cboe's history file gets a day's close late (measured: officialdaily.AVAILABLE, data/daily/_arrivals.json) and never
     has the VIX during the day. Until there is a same-day official source we may use, the days Cboe's file doesn't have
     yet come from Yahoo, counted as still on Yahoo: a rule that reads today's VIX (the panic-day sizing, the fear-fade
     buy) must not get yesterday's."""

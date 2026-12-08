@@ -24,7 +24,7 @@
 - **Outside series come late** (Dec 7 2026; Faudel: "record when each one is really available, and make history tests
   and live rules use exactly that"). In `data/daily` a row dated D says what the value was on D, not that anyone had it
   on D: Cboe's file gets the VIX close after the evening run, EIA's spot prices come about a week late, the Treasury's
-  yields the same afternoon. `officialdaily.AVAILABLE` has each series' delay in sessions and `data/daily/_seen.json`
+  yields the same afternoon. `officialdaily.AVAILABLE` has each series' delay in sessions and `data/daily/_arrivals.json`
   the measurements behind it. A test or rule that mixes ^VIX, DGS3MO, DGS10, HENRYHUB, WTI or BRENT with prices reads
   them with `officialdaily.known()` (not `load()`), and says so. The yields' history (2016 to Oct 2026) was missing from
   the files until the Dec 7 fix; a study from before that which "used" DGS10 or DGS3MO ran on empty columns.

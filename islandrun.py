@@ -60,7 +60,7 @@ def frames(tickers, start, end=None):
             continue
         c = close[t]
         if t == "^VIX":  # Cboe's history file gets a day's close after the evening run (officialdaily.AVAILABLE, measured in
-            v = c.shift(od.AVAILABLE.get("^VIX", 1)).ffill()  # data/daily/_seen.json), so the evening and the history test
+            v = c.shift(od.AVAILABLE.get("^VIX", 1)).ffill()  # data/daily/_arrivals.json), so the evening and the history test
             # both use the last close the run could really have. Round 159 (Dec 7): with the same day's close the Fear
             # Relief Buyer's history doubles, so the delay is worth removing once a permitted source or a pre-open pass has it.
             out[t] = pd.DataFrame({"Open": v, "High": v, "Low": v, "Close": v, "Volume": 0.0}).dropna(subset=["Close"])

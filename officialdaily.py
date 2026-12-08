@@ -16,7 +16,7 @@ BRENT (EIA spot prices, the bot's keyed copy).
 
 WHEN EACH OUTSIDE SERIES IS REALLY AVAILABLE (Faudel, Dec 3 2026: "record when each one is really available, and make
 history tests and live rules use exactly that"). A row dated D says what the value WAS on D, not that we had it on D:
-Cboe's history file gets a day's VIX close late, and EIA publishes its daily spot prices days later. data/daily/_seen.json
+Cboe's history file gets a day's VIX close late, and EIA publishes its daily spot prices days later. data/daily/_arrivals.json
 records the first time each series showed each day (and the source's own Last-Modified stamp when it sends one), from
 every fetch: the evening top-up, and the light `macro` check before the open and in the evening. A test or a live rule
 that uses one of these series must shift it by what that record shows (see AVAILABLE below and known()).
@@ -184,7 +184,7 @@ VIX_URL = "https://cdn.cboe.com/api/global/us_indices/daily_prices/VIX_History.c
 YIELD_URL = ("https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/"
              "{y}/all?type=daily_treasury_yield_curve&field_tdr_date_value={y}&page&_format=csv")
 # What an evening decision (about 7 PM New York on day D) may count on, in sessions of delay. From what the sources
-# publish and what data/daily/_seen.json has recorded; a number here only goes down when that record shows it.
+# publish and what data/daily/_arrivals.json has recorded; a number here only goes down when that record shows it.
 #   ^VIX      1: Cboe's history file didn't have the day's close at 6 PM or after midnight (Dec 2 and Dec 7 2026). Cboe's
 #                delayed-quote pages do have it by 4:30 PM, but their notice forbids automated downloads, so we don't.
 #   DGS*      0: the Treasury posts the day's par yields that afternoon (Dec 7's were in the 5:50 PM fetch).
@@ -260,14 +260,22 @@ def _macro_series(years=None):
 
 
 def note_seen(ser, stamps=None, now=None):
-    """The availability record (data/daily/_seen.json): for each outside series, the first time each day showed up as its
+    """The availability record (data/daily/_arrivals.json): for each outside series, the first time each day showed up as its
     latest value, with the source's own Last-Modified stamp when it sends one, and the last 60 checks (when we looked and
     what the latest day was), so "still not there at 8:40 PM" is on record too."""
     now = now or dt.datetime.now()
-    path = os.path.join(OUT, "_seen.json")
-    try:
+    path = os.path.join(OUT, "_arrivals.json")  # not "_seen.json": the price repo ignores that name (social.py's working
+    try:                                        # file), so the Dec 7 evening's first record never left the VM
         d = json.load(open(path))
     except Exception:
+        d = None
+    if d is None:
+        try:  # the record begun under the old name on Dec 7 carries over
+            d = json.load(open(os.path.join(OUT, "_seen.json")))
+            assert isinstance(d.get("series"), dict)
+        except Exception:
+            d = None
+    if d is None:
         d = {"about": "When each outside series really showed each day: first = the first fetch in which that day was the "
                       "series' latest value (New York time); stamp = the source's own Last-Modified. A day marked "
                       "'start' was already there when this record began, so it says nothing about the delay.", "series": {}}

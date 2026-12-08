@@ -121,13 +121,13 @@ the old copies go in the one history rewrite.
 - **7, the same-day close: NOT solved.** Cboe's delayed-quote pages have the close by 4:30 PM, but their notice forbids
   automated downloads ("strictly prohibited ... Cboe will block IP addresses"), so we don't use them. Cboe's history
   file (the one we may download) didn't have Monday's close at 6 PM. Shipped Dec 7: the availability record
-  (data/daily/_seen.json, with Cboe's own Last-Modified stamp) and a light check at 9:15 AM and 8:40 PM. NEXT: read the
+  (data/daily/_arrivals.json, with Cboe's own Last-Modified stamp; it was first written as _seen.json, a name the price repo ignores, so the Dec 7 evening's record stayed on the VM until the rename that night) and a light check at 9:15 AM and 8:40 PM. NEXT: read the
   record on Dec 8 after 9:30 AM. If Monday's close was there before 9:15 AM, build a pre-open pass (the island reads the
   VIX at 9:20 and its buys go with the 9:35 orders: same rule as the history test). If it comes the same evening, run
   the islands after it. If neither, tell Faudel the choices (a rule on VIX funds that Alpaca has at the close, or a
   paid index feed: his call).
 - **7, every outside series:** officialdaily.AVAILABLE and known() shipped Dec 7 (VIX 1 session late, yields 0, EIA 6);
-  CLAUDE.md tells every run. The numbers get corrected from _seen.json as it fills.
+  CLAUDE.md tells every run. The numbers get corrected from _arrivals.json as it fills.
 - **8: the comparisons rebuilt, pushed Dec 7 (yfshim.py, t85).** What was wrong, from the VM's own record:
   (1) intraday bars were asked for bars the free feed can't have yet (full-market data stops 15 minutes back) and the
   bar at that edge comes back cut short; (2) last_price had no comparisons because nothing calls fast_info in the

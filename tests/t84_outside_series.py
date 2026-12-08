@@ -97,16 +97,28 @@ calls.clear()
 ok(O.refill_macro() == 0 and not calls, "once every series is in, the fill asks for nothing more")
 
 # ---- 4) the availability record: when each series first showed each day
-seen = json.load(open(os.path.join(O.OUT, "_seen.json")))["series"]
+seen = json.load(open(os.path.join(O.OUT, "_arrivals.json")))["series"]
 ok(seen["^VIX"]["days"]["2026-12-04"].get("start") and seen["^VIX"]["checks"][-1]["latest"] == "2026-12-04"
    and seen["^VIX"]["checks"][-1]["stamp"].startswith("Tue, 08 Dec"), "a day already there when the record began says nothing about delay; every check is on record with the source's stamp")
 ok(seen["DGS10"]["days"]["2026-12-07"] and seen["HENRYHUB"]["checks"][-1]["latest"] == "2026-12-01", "yields reach today, EIA is days behind: both recorded")
 VIX_LAST, NOW = "2026-12-07", dt.datetime(2026, 12, 8, 9, 15)  # the next morning Cboe's file has Monday's close
 O._MAC.clear()
 O._macro_series()
-seen = json.load(open(os.path.join(O.OUT, "_seen.json")))["series"]
+seen = json.load(open(os.path.join(O.OUT, "_arrivals.json")))["series"]
 d7 = seen["^VIX"]["days"]["2026-12-07"]
 ok(d7["first"] == "2026-12-08 09:15" and "start" not in d7 and d7["stamp"].startswith("Tue, 08 Dec"), f"Monday's VIX close first seen Tuesday 9:15 AM, with Cboe's own stamp: {d7}")
+
+# the record's name: the private price repo ignores "_seen.json" (social.py's working file), so the first evening's
+# record, written under that name, never left the VM. The record written under the old name carries over.
+import shutil
+igndir = os.path.join(tmp, "oldname"); os.makedirs(igndir)
+shutil.copy(os.path.join(O.OUT, "_arrivals.json"), os.path.join(igndir, "_seen.json"))
+keep_out, O.OUT = O.OUT, igndir
+O.note_seen({"^VIX": pd.Series([17.0], index=["2026-12-08"])}, {"^VIX": "x"}, now=dt.datetime(2026, 12, 8, 20, 40))
+moved = json.load(open(os.path.join(igndir, "_arrivals.json")))["series"]["^VIX"]["days"]
+O.OUT = keep_out
+ok("2026-12-07" in moved and moved["2026-12-08"]["first"] == "2026-12-08 20:40" and "_seen.json" not in open("officialdaily.py").read().split("def note_seen")[0],
+   "the availability record is data/daily/_arrivals.json (a name the price repo saves); what was recorded as _seen.json carries over")
 
 # ---- 5) the light check (no Alpaca): this month's rows for the outside series, nothing else
 O._MAC.clear(); calls.clear()
