@@ -4587,25 +4587,28 @@ def keep_records(st, today, now):
                       "bench. The team pulls the card for each news item before it discusses.", kind="learn")
         except Exception as ex_:
             print("first build", ex_)
-    try:  # off Yahoo (yfshim.py): each trading day's side-by-side verdict after the close; 5 clean days in a row switch at 8 PM
-        import yfshim
+    try:  # off Yahoo (yfshim.py): each trading day's side-by-side verdict after the close. Each group of calls (prices, option
+        import yfshim  # chains, crypto, the VIX's history) moves on its own five clean trading days, at 8 PM; the rest stay.
         if now.weekday() < 5 and not market.is_holiday(today) and now.time() >= dt.time(16, 45) and st["flags"].get("sbs_day") != str(today):
             st["flags"]["sbs_day"] = str(today)
             v = yfshim.close_day(today)
             if v:
                 st["sidebyside"] = {**v, "mode": yfshim.mode()}
-                if not v["clean"] and yfshim.mode() == "compare":
-                    feed.post("system", "Yahoo side-by-side, " + str(today) + ": not clean yet (" + "; ".join(v["why"][:3])
-                              + f"). Clean days in a row: {v['streak']} of 5.", [], kind="data")
-        sb = st.get("sidebyside") or {}
-        if (yfshim.mode() == "compare" and sb.get("streak", 0) >= 5 and now.time() >= dt.time(20, 0)
-                and not st["flags"].get("sbs_switched")):
-            st["flags"]["sbs_switched"] = str(today)
-            yfshim.switch(f"5 clean trading days in a row through {sb.get('day')}")
-            notify_once(st, "sbs_switch", "Off Yahoo: switched",
-                        "Five clean trading days in a row: prices, extended hours, last prices and option chains now come from "
-                        "Alpaca's official API and the VIX from Cboe. Company info, earnings dates, holders and analyst actions "
-                        "still come from Yahoo until their SEC and news replacements are built.")
+                if yfshim.mode() == "compare":
+                    feed.post("system", yfshim.day_line(v), [], kind="data")
+        if (yfshim.mode() == "compare" and now.weekday() < 5 and now.time() >= dt.time(20, 0)
+                and st["flags"].get("sbs_move_day") != str(today)):
+            st["flags"]["sbs_move_day"] = str(today)
+            due_ = yfshim.due()
+            for g_ in due_:
+                yfshim.move(g_, f"5 clean trading days in a row through {(st.get('sidebyside') or {}).get('day')}")
+                if st.get("sidebyside"):
+                    st["sidebyside"]["moved"] = sorted(set(st["sidebyside"].get("moved") or []) | {g_})
+                feed.post("system", "Off Yahoo: " + yfshim.LABEL[g_] + " moved. " + yfshim.MOVED_TEXT[g_], [], kind="data")
+            if due_:  # one message for the evening, whatever moved
+                notify_once(st, f"sbs_move:{today}", "Off Yahoo: moved tonight",
+                            "Five clean trading days in a row for: " + ", ".join(yfshim.LABEL[g_] for g_ in due_)
+                            + ". They come from the official sources from now on; the rest stays on Yahoo with its own count.")
     except Exception as ex_:
         print("side-by-side", ex_)
     if time.time() - st.get("keyed_at", 0) >= 3600:  # free sources that need a free key (keyed.py): silent until the key is in

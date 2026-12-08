@@ -73,7 +73,7 @@ price_events.PATH = os.path.join(TMP, "price_events.json")
 import yfshim
 class FakeYF:
     @staticmethod
-    def mode(): return "compare"
+    def mode(kind=None): return "compare"
     notes = []
     @staticmethod
     def _note(kind, ok, detail=None, error=None): FakeYF.notes.append((kind, ok, detail))
@@ -119,14 +119,14 @@ assert any(n[0] == "eia_macro" for n in FakeYF.notes), FakeYF.notes
 assert [e for e in ev if e["type"].startswith("macro_dollar")] or True
 print("notes:", [n[2] for n in FakeYF.notes if n[0] == "eia_macro"])
 # official mode keeps the dollar/10-year stand-ins and puts EIA in for gas/oil
-FakeYF.mode = staticmethod(lambda: "official")
+FakeYF.mode = staticmethod(lambda kind=None: "official")
 json.dump(ev, open(price_events.PATH, "w"))
 ev2 = price_events._macro(["CCJ"], "2006-01-01")
 g2 = [e for e in ev2 if e["ticker"] == "_basket" and e["type"].startswith("macro_gas_")]
 assert sum(1 for e in g2 if e["source"] == "EIA (official)") == len(eia_g), "no duplicates of the pre-2016 EIA events"
 # without EIA history: the old behavior
 keyed._PR["p"] = os.path.join(TMP, "none.json")
-FakeYF.mode = staticmethod(lambda: "compare")
+FakeYF.mode = staticmethod(lambda kind=None: "compare")
 ev3 = price_events._macro(["CCJ"], "2006-01-01")
 assert not any(e["source"] == "EIA (official)" for e in ev3)
 keyed._PR["p"] = os.path.join(TMP, "prices.json")

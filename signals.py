@@ -187,7 +187,7 @@ def nowcast(tickers, D=None):
     """Before 9:30 ET: expected opening gap per ticker from Asia. After the switch: the Asia ETFs on Alpaca (official,
     live); until then Yahoo's index closes, with the ETF version computed beside it and compared (yfshim's side-by-side)."""
     import yfshim
-    m = yfshim.mode()
+    m = yfshim.mode("nowcast_asia")
     if m == "official":
         return nowcast_etf(tickers, D)
     out = _nowcast_indices(tickers, D)

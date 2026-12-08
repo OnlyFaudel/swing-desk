@@ -161,7 +161,7 @@ def next_earnings(t):
         ours = earnings_dates.next_date(t)
     except Exception:
         pass
-    if yf.mode() == "official" and ours:
+    if yf.mode("earnings_dates") == "official" and ours:
         d = ours["date"]
     else:
         try:
@@ -172,13 +172,13 @@ def next_earnings(t):
                 d = str(future[0]) if future else None
         except Exception:
             pass
-        if d and ours and yf.mode() == "compare":
+        if d and ours and yf.mode("earnings_dates") == "compare":
             try:
                 gap = abs((dt.date.fromisoformat(ours["date"]) - dt.date.fromisoformat(d)).days)
                 yf._note("earnings_dates", gap <= 3, f"{t}: Yahoo {d}, ours {ours['date']} ({ours['how']})")
             except Exception:
                 pass
-        if not d and ours and yf.mode() == "official":
+        if not d and ours and yf.mode("earnings_dates") == "official":
             d = ours["date"]
     _earn_cache[t] = d
     return d

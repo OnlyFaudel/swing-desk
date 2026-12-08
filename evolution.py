@@ -60,8 +60,15 @@ def report(st, today=None):
                      + (". Biggest cluster: " + fs["top_clusters"][0]["what"] if fs.get("top_clusters") else "") + ".")
     sb = st.get("sidebyside") or {}
     if sb:
-        lines.append(f"Off Yahoo: data comes from {sb.get('mode', 'compare')}; clean side-by-side days in a row: {sb.get('streak', 0)} of 5"
-                     + (f" (last: {'; '.join(sb.get('why', [])[:2])})" if sb.get("why") else "") + ".")
+        if sb.get("streaks"):  # each group of calls moves on its own five clean trading days (yfshim.GROUPS)
+            import yfshim
+            lines.append("Off Yahoo: " + "; ".join(
+                f"{yfshim.LABEL.get(g, g)} " + ("moved" if g in (sb.get("moved") or []) else f"{n} of 5 clean days")
+                for g, n in sb["streaks"].items())
+                + (f" (last: {'; '.join(sb.get('why', [])[:2])})" if sb.get("why") else "") + ".")
+        else:
+            lines.append(f"Off Yahoo: data comes from {sb.get('mode', 'compare')}; clean side-by-side days in a row: {sb.get('streak', 0)} of 5"
+                         + (f" (last: {'; '.join(sb.get('why', [])[:2])})" if sb.get("why") else "") + ".")
     use = _load("research/hunt/usage.json", {})
     mins = 0
     for day, v in use.items():

@@ -78,7 +78,7 @@ def one(t):
                      "target": a.get("target"), "analyst": a.get("analyst")} for a in analyst_news.latest(t, 400)]
     except Exception as e:
         print("analyst news", t, e)
-    if yf.mode() == "official" and official:
+    if yf.mode("analyst_actions") == "official" and official:
         analysts = official
     else:
         ana = _rows(getattr(tk, "upgrades_downgrades", None), 400)
@@ -96,7 +96,7 @@ def one(t):
                          f"{t}: official feed has {hit} of Yahoo's {len(recent)} actions in 90 days")
             except Exception as e:
                 print("analyst compare", t, e)
-    if yf.mode() == "official":  # the SEC's 13F data sets (holders13f.py) instead of Yahoo's holder table
+    if yf.mode("holders") == "official":  # the SEC's 13F data sets (holders13f.py) instead of Yahoo's holder table
         holders = []
         try:
             import holders13f
@@ -109,7 +109,7 @@ def one(t):
     else:
         holders = _rows(getattr(tk, "institutional_holders", None), 15)
     consensus = {"target_mean": info.get("targetMeanPrice"), "rating": info.get("recommendationKey"), "count": info.get("numberOfAnalystOpinions")}
-    if yf.mode() == "official" and official:  # from the Benzinga actions: each firm's latest target and rating in 12 months
+    if yf.mode("analyst_actions") == "official" and official:  # from the Benzinga actions: each firm's latest target and rating in 12 months
         last = {}
         for a in sorted(official, key=lambda a: a["date"]):
             if a["date"] >= str(dt.date.today() - dt.timedelta(days=365)):
@@ -130,7 +130,7 @@ def one(t):
             sec_tr = [{"date": r["date"], "who": r["who"], "role": r["role"], "kind": {"P": "buy", "S": "sell"}.get(r["code"], "award/other"),
                        "shares": r["shares"], "value_usd": r.get("value_usd"), "what": r["kind"] + (" (pre-set 10b5-1 plan)" if r.get("plan_10b5_1") else ""),
                        "plan_10b5_1": r.get("plan_10b5_1"), "source": "SEC Form 4"} for r in sec]
-            if yf.mode() == "official" and sec:
+            if yf.mode("insider_trades") == "official" and sec:
                 trades = sec_tr
             elif sec and trades:
                 cut = str(dt.date.today() - dt.timedelta(days=90))

@@ -128,6 +128,27 @@ the old copies go in the one history rewrite.
   paid index feed: his call).
 - **7, every outside series:** officialdaily.AVAILABLE and known() shipped Dec 7 (VIX 1 session late, yields 0, EIA 6);
   CLAUDE.md tells every run. The numbers get corrected from _seen.json as it fills.
+- **8: the comparisons rebuilt, pushed Dec 7 (yfshim.py, t85).** What was wrong, from the VM's own record:
+  (1) intraday bars were asked for bars the free feed can't have yet (full-market data stops 15 minutes back) and the
+  bar at that edge comes back cut short; (2) last_price had no comparisons because nothing calls fast_info in the
+  normal loop; (3) option chains were judged strike by strike on open interest, where the two sources show different
+  days' counts; (4) hourly bars could never match (Alpaca's start on the hour, Yahoo's on the half hour: "0 of 142
+  bars"); (5) crypto days ended at different hours; (6) one odd closing print failed a 20-day window. And one switch
+  would have flipped everything at once, side sources included (earnings dates, analyst actions at 1 of 8, macro events
+  at 5 of 8), and left the panic-day rule on yesterday's VIX.
+  Now: each group (stock and ETF prices; option chains; crypto; the VIX's history) is judged on what it can have and
+  moves on its own five clean trading days, counted from Dec 8. Official intraday = full-market bars to 16 minutes back
+  + IEX in real time for the newest minutes; today's daily row rebuilt from them; hourly bars built from 30-minute
+  ones; the VIX's newest day stays Yahoo's until Cboe's file has it; history before 2016 and names Alpaca lacks stay on
+  Yahoo. Side sources never move by themselves (yfshim.move by hand after a look at their misses).
+  **The date: Mon Dec 14, 8 PM at the earliest** (trading days Dec 8, 9, 10, 11, 14), group by group; every day that
+  isn't clean moves that group's date by the days it has to count again.
+  NOT TESTED AGAINST ALPACA ITSELF: the sandbox has no keys, so t85 runs on a fake that behaves the way the VM's record
+  says Alpaca does. Dec 8 is the first real day. CHECK Dec 8 after 4:45 PM: memory/sidebyside.json verdicts["2026-12-08"]
+  groups, and the "examples"/"good" lines of each kind (fresh_price and options most of all). If a rule has to change,
+  set FAIR_SINCE to the day it changed.
+  Known limits to tell Faudel: official extended-hours prices are 16 minutes old before 8 AM and after 5 PM (IEX is
+  closed); the VIX during the day has no source we may use but Yahoo; SQ and X (dead tickers) are still in some list.
 - **9: cause found, fix shipped Dec 7.** The yields' history fill ran once (Dec 1) on an evening when the Treasury's
   files didn't all come, and set its flag anyway: 24 of 2,748 days had yields. Now each series is ticked off only when
   its whole history came; the VM fills it the first night after the push. EIA "stopping" a week back is EIA's own

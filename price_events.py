@@ -180,13 +180,13 @@ def _macro(tickers, start):
     After the switch off Yahoo: the ETF stand-ins from 2016 for the dollar and the 10-year, the futures-based events
     before 2016 kept as they were; until then the futures (Yahoo), with the ETF version compared day by day."""
     import yfshim as yf
-    if yf.mode() == "official":
+    if yf.mode("macro_events") == "official":
         try:
             old = [e for e in json.load(open(PATH)) if e.get("type", "").startswith("macro_") and e["date"] < OFFICIAL_FROM]
         except Exception:
             old = []
         return _with_eia(old + _macro_etf(tickers, start), tickers, start, "official")[0]
-    return _with_eia(_macro_futures(tickers, start), tickers, start, yf.mode())[0]
+    return _with_eia(_macro_futures(tickers, start), tickers, start, yf.mode("macro_events"))[0]
 
 
 def _macro_futures(tickers, start):
@@ -213,7 +213,7 @@ def _macro_futures(tickers, start):
                 for t in list(tickers) + ["_basket"]:
                     out.append({"ticker": t, "date": str(d.date()), "title": title, "type": f"macro_{key}_{way}", "source": "markets",
                                 "r0": None, "r1": None, "r5": None, "r20": None, "r60": None, "x5": None, "x20": None})
-    if yf.mode() == "compare":  # side by side: do the ETFs flag the same big days as the futures (2016 on)?
+    if yf.mode("macro_events") == "compare":  # side by side: do the ETFs flag the same big days as the futures (2016 on)?
         try:
             a = {(e["date"], e["type"]) for e in out if e["ticker"] == "_basket" and e["date"] >= OFFICIAL_FROM}
             b = {(e["date"], e["type"]) for e in _macro_etf(tickers, start) if e["ticker"] == "_basket" and not e["type"].startswith("macro_gauge")}

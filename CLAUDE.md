@@ -28,6 +28,14 @@
   the measurements behind it. A test or rule that mixes ^VIX, DGS3MO, DGS10, HENRYHUB, WTI or BRENT with prices reads
   them with `officialdaily.known()` (not `load()`), and says so. The yields' history (2016 to Oct 2026) was missing from
   the files until the Dec 7 fix; a study from before that which "used" DGS10 or DGS3MO ran on empty columns.
+- **Off Yahoo, call by call** (Dec 7 2026; Faudel: "judge each source on what it can actually have at that moment,
+  decide by test which calls move"). `yfshim.GROUPS` (stock and ETF prices, option chains, crypto, the VIX's history)
+  each move on their own five clean trading days (memory/sidebyside.json "streaks", counted from `yfshim.FAIR_SINCE`).
+  Side sources (earnings dates, analyst actions, insider trades, holders, company numbers, the Asia nowcast, macro
+  events) never move by themselves: read their misses, then `yfshim.move("<kind>", why)`. Code that chooses between
+  Yahoo and an official replacement asks `yf.mode("<its kind>")`, never `yf.mode() == "official"`. If you change what
+  a comparison judges, set FAIR_SINCE to that day: the count starts again. Nothing in the side-by-side log may carry a
+  price or a count from Alpaca (it is in the public repo): percentages, dates and bar counts only.
 - **Pushing:** follow PUSHING.md (tests, then pushcheck; no code or config pushes 9:25 AM-4:05 PM on trading days, none
   while the VM's data jobs run).
 - **History:** if `.history_rewrite.json` is at the top of the repo, the public history was rewritten on purpose; the full
