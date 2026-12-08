@@ -189,3 +189,24 @@ the old copies go in the one history rewrite.
   would give back nothing; my 50-100 MB estimate was wrong. The bigger piece is the bot itself, 399 MB at 5 PM against
   about 300 in the day. Not needed for phase 2; no build.
 
+- **Dec 8: Faudel's brief for the next phase replaces the morning's requests** ("Know everything knowable about our 84
+  stocks... get measurably better at trading them every week. Nothing gets stored without being learned from").
+  Blueprint v1 (https://claude.ai/artifact/LGUCFukGpYvPxiQbLNoTVr) is the answer: the map, the frontier, the learning
+  machine, the ranked plan, the red team. Its working copy is research/frontier.json (build order, 30 candidates, the
+  Explorer's frontier_scan beat, the Hunter's dated-history job; CLAUDE.md "Blueprint and frontier").
+  BUILT: item 1, callskill.py (every graded call against its field and the base rate, in shadow; test t88). First
+  read: 216 calls on 11 days, 85% said down while 80% of the field rose, right 21% against a 25% base rate, -0.41%
+  against the field (t -0.45): no skill shown yet. NEXT: item 2, the dated store and the wide-set event lab (Alpaca's
+  news history on the VM, SEC acceptance times and 8-K items, ten event families written down before any run).
+  WAITS ON FAUDEL: the 8 research tasks are still off (a permission check stopped the chat from switching them on);
+  the Max plan's API credit (he checks his billing page); the 4 GB VM (he resizes).
+- **Dec 8, from the 9:50 AM check (not fixed yet, on purpose).** (a) Monday's VIX close reached Cboe's file at 9:11 PM
+  ET (Last-Modified Tue 02:11 GMT; we first saw it Tue 9:16 AM): the same evening, but after the islands' 7:15 PM run.
+  AVAILABLE says one session late and history tests match that, so nothing is wrong today. Making the evening run wait
+  for the day's row would change what c-001 knows when it decides: that is round 159's same-day variant, a rule change
+  that needs its own history test first, not a fix. (b) Alpaca's option open interest was "as of" two sessions back on
+  Tuesday morning and near-the-money quotes compared right after the open agreed 0% of the time: judge option quotes
+  only 10:00-15:45, make FAIR_SINCE per group so an options change doesn't restart the price count, and check whether
+  the open-interest date catches up later in the day. (c) MOD: one daily move differed by 8.1 points between Yahoo and
+  Alpaca (cause unknown; MOD is the stock c-006 bought). AEE: a uniform 0.66% level gap, a dividend adjusted on
+  different days. Read verdicts["2026-12-08"] in memory/sidebyside.json before touching the comparison.
