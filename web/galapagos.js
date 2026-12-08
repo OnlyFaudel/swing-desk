@@ -108,7 +108,8 @@ function detail(){
       <div class="sub">The return is on its $5,000 slice. Open positions count at their latest value; closed trades are after costs.</div>
       <div class="lab2">Proof</div><i class="pbar"><u style="width:${(p*100).toFixed(0)}%" class="${cleared(x)?"full":""}"></u></i>
       <div class="sub">t ${x.t==null?"—":(+x.t).toFixed(2)} against a luck bar of ${x.bar??G.bar} (${G.trials} trials in the lab). ${x.fog===false?"":"Still in fog: too few closed trades to tell skill from luck."}</div>
-      ${hist?`<div class="lab2">History test</div><div class="sub hist">${hist}</div>`:""}`}</div>
+      ${hist?`<div class="lab2">History test</div><div class="sub hist">${hist}</div>`:""}
+      ${(x.retests||[]).map(r=>`<div class="lab2">Re-test, ${esc(md(r.at))}</div><div class="sub hist"><div>${esc(r.what||"")}</div>${Object.entries(r.halves||{}).map(([k,h])=>`<div>${esc(k)}: ${fmtP(h.avg_pct,2)} a trade over ${h.trades} trades, t ${(+h.t).toFixed(2)}</div>`).join("")}<div>${esc(r.verdict||"")}</div></div>`).join("")}`}</div>
     <div class="col"><div class="lab">Now</div>
       <div class="sub">${noBook(x)?"It trades outside the lab's books. ":x.open!=null?`${x.open} open position${x.open===1?"":"s"}${x.mode==="live"&&x.open_paper?` (${x.open_paper===x.open?(x.open===1?"it is":"all"):x.open_paper} still on paper from before it went live: ${x.open_paper===1?"it leaves":"they leave"} on paper)`:""}. `:""}${x.last&&x.last.t?`Last move: bought ${esc(x.last.t)} (${esc((x.last.at||"").slice(5))}).`:""}</div>
       ${x.last&&x.last.why?`<p class="why">“${esc(x.last.why)}”</p>`:""}

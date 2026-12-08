@@ -112,3 +112,28 @@ the old copies go in the one history rewrite.
     to trade in the lab like the others, each needs a rule the evening run can execute: a build, his call.
 19.4 **The first live evening is Monday Dec 7, 7:15 PM** (phase 2's gate opened Dec 6 once the bad reading was dropped).
     Check runs.json after it: mode live, no errors, recon_gap_pct 0; and mornings.json after Tuesday 9:35 AM.
+
+## Progress (started Dec 7, 7:10 PM)
+- **7, re-test: done (round 159).** With the same day's VIX the Fear Relief Buyer makes +3.83% a trade instead of +1.84%
+  (329 trades on 74 buy days); t by buy day 3.36 against a bar of 2.45 for 20 lab trials; 2021-26 clears it (2.78),
+  2016-20 doesn't (1.90; +3.69% a trade there). Two separate sets of stocks both show it. Not graduated (the lab asks
+  for the bar in both halves). On its card as a re-test.
+- **7, the same-day close: NOT solved.** Cboe's delayed-quote pages have the close by 4:30 PM, but their notice forbids
+  automated downloads ("strictly prohibited ... Cboe will block IP addresses"), so we don't use them. Cboe's history
+  file (the one we may download) didn't have Monday's close at 6 PM. Shipped Dec 7: the availability record
+  (data/daily/_seen.json, with Cboe's own Last-Modified stamp) and a light check at 9:15 AM and 8:40 PM. NEXT: read the
+  record on Dec 8 after 9:30 AM. If Monday's close was there before 9:15 AM, build a pre-open pass (the island reads the
+  VIX at 9:20 and its buys go with the 9:35 orders: same rule as the history test). If it comes the same evening, run
+  the islands after it. If neither, tell Faudel the choices (a rule on VIX funds that Alpaca has at the close, or a
+  paid index feed: his call).
+- **7, every outside series:** officialdaily.AVAILABLE and known() shipped Dec 7 (VIX 1 session late, yields 0, EIA 6);
+  CLAUDE.md tells every run. The numbers get corrected from _seen.json as it fills.
+- **9: cause found, fix shipped Dec 7.** The yields' history fill ran once (Dec 1) on an evening when the Treasury's
+  files didn't all come, and set its flag anyway: 24 of 2,748 days had yields. Now each series is ticked off only when
+  its whole history came; the VM fills it the first night after the push. EIA "stopping" a week back is EIA's own
+  publishing delay. CHECK Dec 8: _progress.json macro_done has all six, macro_bad is empty.
+- **19.1: read Dec 7.** At the day's two lowest moments only one data job was running (the options recorder, 142 MB, at
+  the 4 PM hour's low of 233 MB; the candles job, 109 MB, at the 5 PM hour's low of 219 MB). So a one-at-a-time queue
+  would give back nothing; my 50-100 MB estimate was wrong. The bigger piece is the bot itself, 399 MB at 5 PM against
+  about 300 in the day. Not needed for phase 2; no build.
+

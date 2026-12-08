@@ -46,7 +46,7 @@ def universe(cfg, which):
 
 def frames(tickers, start, end=None):
     """{ticker: DataFrame(Open, High, Low, Close, Volume)} on official daily prices, split-adjusted with the adjusted
-    returns (the raw close times the adjustment), plus SPY and ^VIX (VIX carried forward a day when FRED lags)."""
+    returns (the raw close times the adjustment), plus SPY and ^VIX (the VIX as late as Cboe's file really has it)."""
     import officialdaily as od
     import pandas as pd
     names = sorted(set(tickers) | {"SPY", "^VIX"})
@@ -59,8 +59,10 @@ def frames(tickers, start, end=None):
         if t not in close or close[t].dropna().empty:
             continue
         c = close[t]
-        if t == "^VIX":  # the VIX comes from FRED a day late, so every evening (and the history test) uses yesterday's
-            v = c.shift(1).ffill()  # close: live and history see the same thing
+        if t == "^VIX":  # Cboe's history file gets a day's close after the evening run (officialdaily.AVAILABLE, measured in
+            v = c.shift(od.AVAILABLE.get("^VIX", 1)).ffill()  # data/daily/_seen.json), so the evening and the history test
+            # both use the last close the run could really have. Round 159 (Dec 7): with the same day's close the Fear
+            # Relief Buyer's history doubles, so the delay is worth removing once a permitted source or a pre-open pass has it.
             out[t] = pd.DataFrame({"Open": v, "High": v, "Low": v, "Close": v, "Volume": 0.0}).dropna(subset=["Close"])
             continue
         r = ret[t] if t in ret else c.pct_change()

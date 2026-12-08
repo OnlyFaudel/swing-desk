@@ -192,7 +192,7 @@ def sync(reg, cfg, now=None):
             r.setdefault("generation", 1)
             sp[sid] = r
         else:  # the rule and history can be updated by the breeders; the name and family never change
-            for k in ("rule", "history", "does", "trials"):
+            for k in ("rule", "history", "does", "trials", "retests"):
                 if k in s:
                     sp[sid][k] = s[k]
             if s.get("status") in ("benched", "graduated", "alive") and sp[sid].get("status") != s["status"]:
@@ -645,7 +645,7 @@ def page_view(st, cfg, now=None):
             worst, best = tr[0], tr[-1]
         out.append({"id": sid, "name": label(r), "kind": r.get("kind"), "family": r.get("family"), "gen": r.get("generation"),
                     "status": r.get("status"), "born": born, "new": young, "mode": mode, "does": r.get("does"),
-                    "blind": r.get("blind"), "history": r.get("history"), "parents": r.get("parents") or [], "children": G.children(reg, sid),
+                    "blind": r.get("blind"), "history": r.get("history"), "retests": r.get("retests"), "parents": r.get("parents") or [], "children": G.children(reg, sid),
                     "ring": ring.get(sid), "cost_usd": r.get("cost_usd"), "best": best, "worst": worst, **rec})
     try:
         import kraken
