@@ -51,15 +51,27 @@
   Yahoo and an official replacement asks `yf.mode("<its kind>")`, never `yf.mode() == "official"`. If you change what
   a comparison judges, set FAIR_SINCE to that day: the count starts again. Nothing in the side-by-side log may carry a
   price or a count from Alpaca (it is in the public repo): percentages, dates and bar counts only.
-- **Blueprint and frontier** (Dec 8 2026; Faudel: "Nothing gets stored without being learned from"). The plan is
-  Blueprint v1 (https://claude.ai/artifact/LGUCFukGpYvPxiQbLNoTVr); `research/frontier.json` keeps it current: every
-  candidate source, model, server and method with its status, its test and its kill, plus the build order. It sets four
-  rules. Discover on the wide set (`research/official_universe.json`), check our 84 for the same sign only, trade only
-  our 84. A new collector needs a written prediction, a first-test date and a kill date in frontier.json before it is
-  built. Free tiers that train on what we send get public-record text only (never Benzinga headlines or anything from
-  Alpaca). Research chats write code and judge: reading at volume and heavy tests run on the VM, on the API in batch or
-  on GitHub Actions, never in a chat. The Explorer's `frontier_scan` beat and the Hunter's "Frontier" section keep the
-  file current; the Weekly research run adds one line per build-order item (where it stands, its two-week measure).
+- **Blueprint v2 and the Time Machine** (Dec 8 2026; Faudel: "Any commit shows what the desk knew at that moment. Use it
+  to race AIs against each other on the same real days, keep the ones that are really better, and prove they aren't
+  lucky."). The plan is Blueprint v2 (https://claude.ai/artifact/SHYi5H7pzyNtQYhBocatnn; v1 holds the map:
+  https://claude.ai/artifact/LGUCFukGpYvPxiQbLNoTVr). The build spec is `research/timemachine/README.md`: read it before
+  touching `timemachine/` or anything in the private repo. His fixed rules: trade only the 84 and learn from anything;
+  proof before money (the luck bar out of sample, real costs, every test and contestant a trial; a test is swapped only
+  for a stricter one); no future leaks (a frame holds only what existed before it); paper only, and contestants never
+  touch Alpaca or a key; legal routes only, no raw prices in this repo and no private-data jobs in its Actions; spending
+  inside the Time Machine workspace's limit; heavy work runs as code on the API credit and servers, never in a chat.
+  Rounds are written down in `research/timemachine/rounds/` and committed before they run. Frames, answers and scores
+  go to the private repo's `tm` branch, never its `main` (the VM saves price files there). The key is one Actions secret
+  in the private repo (`TIME_MACHINE_API_KEY`): it is never asked for, pasted or stored anywhere else.
+- **Collect everything; one ideas file** (Dec 8 2026; Faudel: "Collect everything. Information earns weight in decisions
+  when the time machine shows it helped."). Nothing we collect overwrites itself; what may trade is still decided by
+  proof. `research/frontier.json` lists candidate sources, models, servers and methods; `research/ideas.json` is the one
+  ideas file (queued, testing, proven, benched: benched ideas stay, and are retested when new data arrives). Discover on
+  the wide set (`research/official_universe.json`), trade only our 84. Free tiers that train on what we send get
+  public-record text only (never Benzinga headlines or anything from Alpaca). A fifth of every round comes from outside
+  his brief. Every Saturday report ends with "Beyond the brief": what was added that he didn't ask for, what was changed
+  or dropped and why, and what's next in the ideas file. An example in an instruction shows the idea, never the answer:
+  the AI islands' naming instruction gave one example and all five islands took it.
 - **Pushing:** follow PUSHING.md (tests, then pushcheck; no code or config pushes 9:25 AM-4:05 PM on trading days, none
   while the VM's data jobs run).
 - **History:** if `.history_rewrite.json` is at the top of the repo, the public history was rewritten on purpose; the full
