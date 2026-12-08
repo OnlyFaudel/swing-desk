@@ -17,6 +17,7 @@ a clone of the private repo, so code that reads data/daily keeps working. `pytho
 folder points.
 """
 import datetime as dt
+import re
 import hashlib
 import os
 import shutil
@@ -133,6 +134,21 @@ def verify(src_root, dst_root, dirs=DIRS):
     return bad
 
 
+def _replay_and_push(path, env):
+    """The remote moved: fetch it, replay our own commits on top, push once more. (rc, stderr of the last step)."""
+    rc, _, err = _git(path, "fetch", "origin", "main", env=env)
+    if rc:
+        return rc, err
+    rc, _, err = _git(path, "-c", "user.name=swing-desk VM", "-c", "user.email=OnlyFaudel@users.noreply.github.com",
+                      "rebase", "FETCH_HEAD", env=env)
+    if rc:
+        _git(path, "rebase", "--abort", env=env)
+        print("private repo: someone else changed files under data/; our commit waits (", _scrub(err)[:160], ")")
+        return rc, err
+    rc, _, err = _git(path, "push", "--progress", "origin", "HEAD:main", env=env)
+    return rc, err
+
+
 def commit_push(c, msg, env=None, guard=None):
     """Commit and push the private clone. (rc, bytes sent). guard(path) runs between the commit and the push: False
     blocks the push (rc 3; the commit waits in the clone for the next save)."""
@@ -152,9 +168,13 @@ def commit_push(c, msg, env=None, guard=None):
     if guard is not None and not guard(path):
         return 3, 0
     rc, _, err = _git(path, "push", "--progress", "origin", "HEAD:main", env=env)
+    if rc and re.search(r"rejected|fetch first|non-fast-forward", err or ""):
+        # Someone else wrote to the private repo since our last push (Dec 8: the Time Machine's workflow file and its
+        # results live there too). We only ever commit under data/, so our commits replay cleanly on top of theirs. If
+        # they don't (another writer touched data/), put the clone back as it was: the commit waits for the next save.
+        rc, err = _replay_and_push(path, env)
     sent = 0
     try:
-        import re
         m = re.findall(r"Writing objects: 100% \(\d+/\d+\), ([\d.]+) (bytes|KiB|MiB|GiB)", err)
         if m:
             sent = int(float(m[-1][0]) * {"bytes": 1, "KiB": 1024, "MiB": 1048576, "GiB": 1073741824}[m[-1][1]])
