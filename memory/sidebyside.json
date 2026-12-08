@@ -807,8 +807,8 @@
   },
   "2026-12-08": {
    "still_yahoo": {
-    "n": 11,
-    "ok": 11,
+    "n": 27,
+    "ok": 27,
     "errors": 0,
     "examples": []
    },
@@ -824,50 +824,51 @@
     ]
    },
    "intraday_bars": {
-    "n": 651,
-    "ok": 651,
+    "n": 664,
+    "ok": 664,
     "errors": 0,
     "examples": [],
     "good": [
      "SPY: newest whole 5m bar's gap 0.01%, bar-to-bar moves within 0.3 points (or 2 cents) 100% of 77",
      "SGOV: newest whole 5m bar's gap 0.00%, bar-to-bar moves within 0.3 points (or 2 cents) 100% of 77",
-     "CCJ: newest whole 5m bar's gap 0.00%, bar-to-bar moves within 0.3 points (or 2 cents) 100% of 77"
+     "BWXT: newest whole 5m bar's gap 0.00%, bar-to-bar moves within 0.3 points (or 2 cents) 100% of 0"
     ]
    },
    "daily_bars": {
-    "n": 127,
-    "ok": 125,
+    "n": 133,
+    "ok": 131,
     "errors": 0,
     "examples": [
      "AEE: latest whole day's close gap 0.66%; 0 of 83 daily moves differ by more than 0.3 points (or 2 cents), the largest by 0.0 points",
      "MOD: latest whole day's close gap 0.00%; 1 of 83 daily moves differ by more than 0.3 points (or 2 cents), the largest by 8.1 points"
     ],
     "good": [
-     "NNE: latest whole day's close gap 0.00%; 0 of 499 daily moves differ by more than 0.3 points (or 2 cents), the largest by 0.0 points",
-     "SPY: latest whole day's close gap 0.00%; 0 of 499 daily moves differ by more than 0.3 points (or 2 cents), the largest by 0.0 points",
-     "SGOV: latest whole day's close gap 0.00%; 1 of 499 daily moves differ by more than 0.3 points (or 2 cents), the largest by 0.3 points"
+     "URNM: latest whole day's close gap 0.00%; 0 of 19 daily moves differ by more than 0.3 points (or 2 cents), the largest by 0.0 points",
+     "VST: latest whole day's close gap 0.00%; 0 of 19 daily moves differ by more than 0.3 points (or 2 cents), the largest by 0.0 points",
+     "XLU: latest whole day's close gap 0.00%; 0 of 19 daily moves differ by more than 0.3 points (or 2 cents), the largest by 0.0 points"
     ]
    },
    "highs_lows": {
-    "n": 127,
-    "ok": 126,
+    "n": 133,
+    "ok": 132,
     "errors": 0,
     "examples": [
      "AEE: highs and lows within 0.5% on 0% of the last 20 whole days"
     ],
     "good": [
-     "NNE: highs and lows within 0.5% on 100% of the last 20 whole days",
-     "SPY: highs and lows within 0.5% on 100% of the last 20 whole days",
-     "SGOV: highs and lows within 0.5% on 100% of the last 20 whole days"
+     "URNM: highs and lows within 0.5% on 100% of the last 20 whole days",
+     "VST: highs and lows within 0.5% on 100% of the last 20 whole days",
+     "XLU: highs and lows within 0.5% on 100% of the last 20 whole days"
     ]
    },
    "vix_bars": {
-    "n": 1,
-    "ok": 1,
+    "n": 2,
+    "ok": 2,
     "errors": 0,
     "examples": [],
     "good": [
-     "^VIX: latest whole day's gap 0.00%, level within 1% on 100% of 254 days"
+     "^VIX: latest whole day's gap 0.00%, level within 1% on 100% of 254 days",
+     "^VIX: latest whole day's gap 0.00%, level within 1% on 100% of 22 days"
     ]
    },
    "nowcast_asia": {
@@ -877,6 +878,65 @@
     "examples": [],
     "good": [
      "index closes vs ETFs: same direction for 100% of 10 stocks; CCJ +1.1/+0.9, NXE +1.2/+0.9, UEC +1.5/+1.2, DNN +1.1/+0.9"
+    ]
+   },
+   "crypto_bars": {
+    "n": 2,
+    "ok": 2,
+    "errors": 0,
+    "examples": [],
+    "good": [
+     "BTC-USD: latest whole day's close gap 0.00%; 0 of 31 daily moves differ by more than 0.5 points (or 2 cents), the largest by 0.2 points",
+     "ETH-USD: latest whole day's close gap 0.02%; 0 of 31 daily moves differ by more than 0.5 points (or 2 cents), the largest by 0.2 points"
+    ]
+   },
+   "options": {
+    "n": 24,
+    "ok": 11,
+    "errors": 0,
+    "examples": [
+     "DNN 2026-12-11 calls: strikes matched 100%; total open interest differs by 7%; biggest strikes agree; near the money: prices within 10% (or 5 cents) 100%, implied volatility present 0% and within 30% 0%; strike by strike, open interest within 5%: 50%; official open interest is as of 2026-12-04",
+     "DNN 2026-12-11 puts: strikes matched 100%; total open interest differs by 0%; biggest strikes agree; near the money: prices within 10% (or 5 cents) 100%, implied volatility present 0% and within 30% 0%; strike by strike, open interest within 5%: 100%; official open interest is as of 2026-12-04",
+     "UUUU 2026-12-11 calls: strikes matched 100%; total open interest differs by 17%; biggest strikes agree; near the money: prices within 10% (or 5 cents) 100%, implied volatility present 100% and within 30% 0%; strike by strike, open interest within 5%: 78%; official open interest is as of 2026-12-04",
+     "UUUU 2026-12-11 puts: strikes matched 100%; total open interest differs by 128%; biggest strikes agree; near the money: prices within 10% (or 5 cents) 50%, implied volatility present 75% and within 30% 25%; strike by strike, open interest within 5%: 43%; official open interest is as of 2026-12-04",
+     "UUUU 2026-12-24 calls: strikes matched 100%; total open interest differs by 0%; biggest strikes agree; near the money: prices within 10% (or 5 cents) 100%, implied volatility present 100% and within 30% 0%; strike by strike, open interest within 5%: 89%; official open interest is as of 2026-12-04",
+     "UUUU 2026-12-24 puts: strikes matched 100%; total open interest differs by 7%; biggest strikes agree; near the money: prices within 10% (or 5 cents) 60%, implied volatility present 100% and within 30% 80%; strike by strike, open interest within 5%: 100%; official open interest is as of 2026-12-04",
+     "UUUU 2027-01-08 calls: strikes matched 100%; total open interest differs by 17%; biggest strikes agree; near the money: prices within 10% (or 5 cents) 0%, implied volatility present 100% and within 30% 80%; strike by strike, open interest within 5%: 33%; official open interest is as of 2026-12-04",
+     "UUUU 2027-01-08 puts: strikes matched 100%; total open interest differs by 5% (a thin chain: not judged); biggest strikes agree; near the money: prices within 10% (or 5 cents) 0%, implied volatility present 100% and within 30% 60%; strike by strike, open interest within 5%: 100%; official open inter",
+     "CEG 2027-01-08 calls: strikes matched 100%; total open interest differs by 17%; biggest strikes DIFFER; near the money: prices within 10% (or 5 cents) 100%, implied volatility present 100% and within 30% 100%; strike by strike, open interest within 5%: 100%; official open interest is as of 2026-12-0",
+     "VST 2026-12-24 calls: strikes matched 100%; total open interest differs by 10%; biggest strikes agree; near the money: prices within 10% (or 5 cents) 100%, implied volatility present 100% and within 30% 100%; strike by strike, open interest within 5%: 58%; official open interest is as of 2026-12-04",
+     "VST 2026-12-31 calls: strikes matched 100%; total open interest differs by 14%; biggest strikes agree; near the money: prices within 10% (or 5 cents) 100%, implied volatility present 100% and within 30% 100%; strike by strike, open interest within 5%: 50%; official open interest is as of 2026-12-04",
+     "VST 2026-12-31 puts: strikes matched 100%; total open interest differs by 36%; biggest strikes agree; near the money: prices within 10% (or 5 cents) 100%, implied volatility present 100% and within 30% 100%; strike by strike, open interest within 5%: 25%; official open interest is as of 2026-12-04"
+    ],
+    "good": [
+     "VST 2027-01-08 calls: strikes matched 100%; total open interest differs by 6%; biggest strikes agree; near the money: prices within 10% (or 5 cents) 100%, implied volatility present 100% and within 30% 100%; strike by strike, open interest within 5%: 100%; official open interest is as of 2026-12-04",
+     "TLN 2026-12-18 calls: strikes matched 100%; total open interest differs by 1%; biggest strikes agree; near the money: prices within 10% (or 5 cents) 100%, implied volatility present 100% and within 30% 100%; strike by strike, open interest within 5%: 90%; official open interest is as of 2026-12-04",
+     "TLN 2026-12-18 puts: strikes matched 100%; total open interest differs by 0%; biggest strikes agree; near the money: prices within 10% (or 5 cents) 100%, implied volatility present 100% and within 30% 100%; strike by strike, open interest within 5%: 100%; official open interest is as of 2026-12-04"
+    ]
+   },
+   "short_interest": {
+    "n": 10,
+    "ok": 10,
+    "errors": 0,
+    "examples": [],
+    "good": [
+     "CEG 2026-11-13: Yahoo 11,927,796 short, FINRA 11,927,796",
+     "VST 2026-11-13: Yahoo 9,273,289 short, FINRA 9,273,289",
+     "TLN 2026-11-13: Yahoo 4,757,592 short, FINRA 4,757,592"
+    ]
+   },
+   "company_info": {
+    "n": 19,
+    "ok": 17,
+    "errors": 0,
+    "examples": [
+     "DNN totalRevenue: ours is +20% against Yahoo's",
+     "LEU marketCap: ours is -34% against Yahoo's"
+    ],
+    "good": [
+     "VST totalRevenue: ours is +0% against Yahoo's",
+     "TLN marketCap: ours is +0% against Yahoo's",
+     "TLN totalRevenue: ours is -12% against Yahoo's"
     ]
    }
   }
