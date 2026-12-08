@@ -1,0 +1,154 @@
+{
+ "about": "The event lab's first batch, written down BEFORE anything is run (Blueprint v1, item 2; Faudel, Dec 8 2026: 'what result in two weeks would prove or kill it'; 'the luck bar, real costs, both halves of history, every test counted as a trial'). Ten families, eleven legs (guidance has two). Nobody edits a leg after its first run: a changed definition is a new leg and a new trial.",
+ "registered": "2026-12-08",
+ "runs": [],
+ "protocol": {
+  "discover_on": "the wide set: every stock in research/official_universe.json with official daily prices (funds left out)",
+  "event_day": "the session during which the item became public (a filing's SEC acceptance time, a headline's created time; after 4:00 PM New York counts to the next session)",
+  "entry": "the official open of the session after the event day",
+  "exits": "the official close 1, 5 and 20 sessions after the entry session; all three are reported, only the leg's written horizon counts",
+  "measure": "the stock's return minus the equal-weight average return of all wide-set stocks over the same sessions, signed by the leg's direction",
+  "costs": "0.2% round trip, 0.4% for a stock under $5 at entry",
+  "one_at_a_time": "one open event per stock per leg: a new event inside the written horizon is skipped",
+  "by_day": "events entered on the same day are averaged first; the t is on the daily averages",
+  "halves": [
+   "2016-2020",
+   "2021-2026"
+  ],
+  "pass": "t at or above the bar in the written direction in BOTH halves, and still standing after the batch is corrected for its size (Benjamini-Hochberg at 10%, as discovery.py does)",
+  "bar": 2.19,
+  "bar_note": "max(2, sqrt(2 ln 11)) for 11 legs; a leg added later raises it for all",
+  "then_our_84": "the same sign at the written horizon on our 84 stocks (no bar: a consistency check, not a second lottery ticket)",
+  "trade": "only our 84, on paper, through the tilt book or as a veto; a leg that passed wide but shows the wrong sign on our 84 after 60 live sessions is benched",
+  "kill": "no leg passes: stop building event machinery and say so (Blueprint, 'What would make me drop it')",
+  "ledger": "every run is one entry in research/trials_inbox.json, family event_lab, n = legs run"
+ },
+ "legs": [
+  {
+   "id": "earn_pop",
+   "event": "SEC 8-K item 2.02 (results) on the event day, and the stock closed that day 5 points or more above the wide set's average move",
+   "direction": "up",
+   "horizon_sessions": 20,
+   "why": "A results day the market cheered keeps drifting. Our own earnings_pop rule rests on 41 cases; the wide set has thousands.",
+   "if_it_passes": "size of the earnings_pop rule, and a tilt up",
+   "status": "written, not run"
+  },
+  {
+   "id": "earn_drop",
+   "event": "SEC 8-K item 2.02 on the event day, and the stock closed that day 5 points or more below the wide set's average move",
+   "direction": "down",
+   "horizon_sessions": 20,
+   "why": "A results day the market punished keeps lagging.",
+   "if_it_passes": "a veto on rebound buys in that stock, and a tilt down",
+   "status": "written, not run"
+  },
+  {
+   "id": "offering_priced",
+   "event": "a priced share sale: SEC form 424B5 or 424B4 filed",
+   "direction": "down",
+   "horizon_sessions": 5,
+   "why": "New shares are sold below the market and the buyers hedge. On file for our names: 51 offerings, next 5 sessions -4.5% on average.",
+   "if_it_passes": "a veto on new buys for 5 sessions",
+   "status": "written, not run"
+  },
+  {
+   "id": "shelf_filed",
+   "event": "a new shelf registration: SEC form S-3 (not S-3ASR, which large companies file as routine)",
+   "direction": "down",
+   "horizon_sessions": 20,
+   "why": "A company that registers shares to sell usually sells them soon.",
+   "if_it_passes": "a veto on new buys, and a tilt down",
+   "status": "written, not run"
+  },
+  {
+   "id": "insider_cluster_buy",
+   "event": "three or more different insiders report open-market purchases (Form 4, code P) within 10 sessions; the event day is the third filing",
+   "direction": "up",
+   "horizon_sessions": 20,
+   "why": "Several insiders buying with their own money at once is the classic informed-buying pattern. 116 tests on our names found no rule; our names give too few clusters.",
+   "if_it_passes": "a tilt up",
+   "status": "written, not run"
+  },
+  {
+   "id": "activist_stake",
+   "event": "a first Schedule 13D for the company by that filer",
+   "direction": "up",
+   "horizon_sessions": 20,
+   "why": "A holder declaring an active stake above 5% intends to change something.",
+   "if_it_passes": "a tilt up",
+   "status": "written, not run"
+  },
+  {
+   "id": "analyst_upgrade",
+   "event": "a Benzinga analyst-rating headline that upgrades the stock (Alpaca news, 2015 on)",
+   "direction": "up",
+   "horizon_sessions": 5,
+   "why": "Rating changes move prices for days, not minutes. Benched on our names with 40 event days.",
+   "if_it_passes": "a tilt up for 5 sessions",
+   "status": "written, not run"
+  },
+  {
+   "id": "analyst_downgrade",
+   "event": "a Benzinga analyst-rating headline that downgrades the stock",
+   "direction": "down",
+   "horizon_sessions": 5,
+   "why": "The mirror of the upgrade.",
+   "if_it_passes": "a veto on new buys for 5 sessions",
+   "status": "written, not run"
+  },
+  {
+   "id": "news_burst_up_day",
+   "event": "3 or more headlines on the stock in one session, at least 4 times its average daily count over the prior 60 sessions, on a day it closed up",
+   "direction": "down",
+   "horizon_sessions": 5,
+   "why": "A crowd arriving on an up day marks a short-term top. Rejected twice on our names (attention_spikes, round 154) with a few hundred days.",
+   "if_it_passes": "the 'don't chase' flag becomes a veto",
+   "status": "written, not run"
+  },
+  {
+   "id": "guidance_raise",
+   "event": "a headline in which the company raises its own guidance or outlook (words: raises|lifts|boosts|increases with guidance|outlook|forecast, the company as subject)",
+   "direction": "up",
+   "horizon_sessions": 20,
+   "why": "Raised guidance is under-reacted to, like an earnings surprise.",
+   "if_it_passes": "a tilt up",
+   "status": "written, not run"
+  },
+  {
+   "id": "guidance_cut",
+   "event": "a headline in which the company cuts its own guidance or outlook (words: cuts|lowers|reduces|slashes|withdraws with guidance|outlook|forecast)",
+   "direction": "down",
+   "horizon_sessions": 20,
+   "why": "The mirror of the raise.",
+   "if_it_passes": "a veto on rebound buys, and a tilt down",
+   "status": "written, not run"
+  }
+ ],
+ "needs": {
+  "SEC filing index for the wide set with acceptance times and 8-K item numbers": [
+   "earn_pop",
+   "earn_drop",
+   "offering_priced",
+   "shelf_filed",
+   "activist_stake"
+  ],
+  "Form 4 transactions for the wide set (the SEC's bulk insider data sets, if the Hunter confirms them)": [
+   "insider_cluster_buy"
+  ],
+  "Alpaca's news history, kept with the price files (never in this repo)": [
+   "analyst_upgrade",
+   "analyst_downgrade",
+   "news_burst_up_day",
+   "guidance_raise",
+   "guidance_cut"
+  ]
+ },
+ "second_wave": [
+  "8-K item 1.01 material agreements",
+  "buyback announcements",
+  "contract award headlines",
+  "Wikipedia page-view spikes",
+  "year-over-year changes in annual report text",
+  "Federal Register rule days for regulated owners"
+ ]
+}
