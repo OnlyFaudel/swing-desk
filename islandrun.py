@@ -257,6 +257,89 @@ def halves(book, curve):
     return out
 
 
+def hold_curve(data, tickers, days):
+    """The same money split equally over every stock of a field on the first day and left alone: [(day, value)] from 1,
+    and how many stocks. A stock listed later waits in cash until its first day."""
+    cols = []
+    for t in tickers:
+        d = data.get(t)
+        if d is None:
+            continue
+        c = d["Close"].reindex(days)
+        first = c.first_valid_index()
+        if first is None:
+            continue
+        cols.append((c / c[first]).ffill().fillna(1.0))
+    if not cols:
+        return [], 0
+    total = sum(cols) / len(cols)
+    return [(str(d.date()), float(x)) for d, x in total.items()], len(cols)
+
+
+def _day_t(by_day):
+    """(t, mean, days) of values averaged within each buy day first (trades bought the same day are one bet)."""
+    import math
+    x = [sum(v) / len(v) for v in by_day.values()]
+    if not x:
+        return None, None, 0
+    m = sum(x) / len(x)
+    if len(x) < 3:
+        return None, round(m, 3) + 0.0, len(x)
+    sd = (sum((v - m) ** 2 for v in x) / (len(x) - 1)) ** 0.5
+    return (round(m / (sd / math.sqrt(len(x))), 2) if sd > 1e-9 else None), round(m, 3) + 0.0, len(x)
+
+
+def vs_hold(spec, book, curve, data, cfg):
+    """An island's history next to just holding its field (Faudel, Dec 3 2026: "2021-26 was a huge run for nuclear
+    stocks, so +189% only counts as skill if it beat holding them."). Per half and overall:
+      hold      the field bought equally on the first day and left alone (return, per year, worst drop), no costs
+      beat_hold did the island's slice end above it?
+      and each trade's average, by buy day, taken apart:
+        any_day_pct   what the field made over the island's holding time from any day's open (riding the field)
+        timing_pct/t  what the field made from the island's buy days, minus that (choosing the days)
+        picking_pct/t the island's trades minus the field over the same days (choosing the stocks)
+    An edge is timing + picking; the luck bar belongs on those, not on the trade's average alone."""
+    import pandas as pd
+    rule = spec["rule"]
+    field = list(rule.get("tickers") or universe(cfg, rule.get("universe") or "all"))
+    opens = pd.DataFrame({t: data[t]["Open"] for t in field if t in data})
+    hz = int(rule.get("horizon") or 10)
+    fwd = (opens.shift(-hz) / opens - 1).mean(axis=1) * 100
+    sess = data["SPY"].index
+    out = {}
+    for name, a, b in (("2016-20", "2016-01-01", "2020-12-31"), ("2021-26", "2021-01-01", "2026-12-31"), ("all", "2016-01-01", "2026-12-31")):
+        days = sess[(sess >= a) & (sess <= b)]
+        hc, n = hold_curve(data, field, days)
+        hv, cv = [v for _, v in hc], [v for d, v in curve if a <= d <= b]
+        if len(hv) < 2 or len(cv) < 2:
+            continue
+        yrs = max(len(hv) / 252, 0.5)
+        tot, mine = (hv[-1] / hv[0] - 1) * 100, (cv[-1] / cv[0] - 1) * 100
+        any_day = fwd.reindex(days).dropna()
+        any_day = float(any_day.mean()) if len(any_day) else 0.0
+        pick, alone, timing = {}, {}, {}
+        for t in book["trades"]:
+            if not (a <= t["in"] <= b):
+                continue
+            try:
+                w = (opens.loc[pd.Timestamp(t["out"])] / opens.loc[pd.Timestamp(t["in"])] - 1).dropna() * 100
+            except KeyError:
+                continue
+            if not len(w):
+                continue
+            pick.setdefault(t["in"], []).append(t["ret_pct"] - float(w.mean()))
+            alone.setdefault(t["in"], []).append(t["ret_pct"])
+            timing[t["in"]] = [float(w.mean()) - any_day]
+        tp, mp, nd = _day_t(pick)
+        ta, ma, _ = _day_t(alone)
+        tt, mt, _ = _day_t(timing)
+        out[name] = {"hold": {"ret_pct": round(tot, 2), "per_year_pct": round(((1 + tot / 100) ** (1 / yrs) - 1) * 100, 2),
+                              "worst_pct": islands.worst_drop(hv), "stocks": n},
+                     "slice_pct": round(mine, 2), "beat_hold": bool(mine > tot), "buy_days": nd, "trade_pct": ma, "trade_t": ta,
+                     "any_day_pct": round(any_day, 3), "timing_pct": mt, "timing_t": tt, "picking_pct": mp, "picking_t": tp}
+    return out
+
+
 def daily_returns(curve):
     out, prev = {}, None
     for d, v in curve:

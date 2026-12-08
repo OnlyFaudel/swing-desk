@@ -149,6 +149,18 @@ the old copies go in the one history rewrite.
   set FAIR_SINCE to the day it changed.
   Known limits to tell Faudel: official extended-hours prices are 16 minutes old before 8 AM and after 5 PM (IEX is
   closed); the VIX during the day has no source we may use but Yahoo; SQ and X (dead tickers) are still in some list.
+- **11: done Dec 7 (round 160, islandrun.vs_hold, t86; on every code island's card).** As traded, NO island beat
+  holding its own field in either half. Fear Relief Buyer 2021-26: +155% (the card's +189% was Dec 2; its five open
+  buys fell since) against +268% for holding the same 84 stocks; 2016-20: -4% against +180%. Each trade taken apart
+  (by buy day): of its +2.47% a trade in 2021-26, +1.07% is the field on any day, +0.81% the days it picked (t 1.14),
+  +0.59% the stocks it picked (t 0.59). Nothing in the lab clears the luck bar (2.45) on timing or picking. Closest:
+  the Fear Relief Buyer with the same day's VIX (timing +1.26%, t 2.09; picking +1.65%, t 1.93; both halves positive;
+  it beat holding in 2021-26, +353% against +268%, not in 2016-20) and the Volume Surge Buyer's 2021-26 picks
+  (+11.2% a trade, t 2.15 on 32 days; negative on 10 trades in 2016-20). The Breakout Rider picks bad days (timing
+  -0.73% a trade, t -2.44). The hold itself is flattered: the field was chosen in 2026, knowing the winners; the
+  islands trade the same flattered field, which is why the field and not the S&P is the fair yardstick.
+  RULE FROM NOW ON (Faudel: "only counts as skill if it beat holding them"): a history test ends with
+  islandrun.vs_hold, and a child passes on timing + picking against the luck bar, not on its trades' average alone.
 - **9: cause found, fix shipped Dec 7.** The yields' history fill ran once (Dec 1) on an evening when the Treasury's
   files didn't all come, and set its flag anyway: 24 of 2,748 days had yields. Now each series is ticked off only when
   its whole history came; the VM fills it the first night after the push. EIA "stopping" a week back is EIA's own

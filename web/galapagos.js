@@ -89,7 +89,14 @@ function detail(){
   const v=x.vs||{}, p=proof(x), b=statusPill(x), kids=(x.children||[]).map(c=>esc(nick(BYID[c]||{name:c}))).join(", ")||"none yet";
   const par=(x.parents||[]).map(c=>esc(nick(BYID[c]||{name:c}))).join(", ")||(x.kind==="ai"?"none: first of its slot":"none: a founder");
   const kd=[...(K.taken||[]),...(K.passed||[])].filter(r=>r.island===x.id);
-  const hist=x.history?Object.entries(x.history).filter(([k,h])=>h&&h.ret_pct!=null).map(([k,h])=>`<div>${esc(k)}: ${fmtP(h.ret_pct)} over ${h.trades} trades, t ${(+h.t).toFixed(2)}, worst drop ${fmtP(h.worst_pct)}</div>`).join(""):"";
+  // next to just holding the same stocks (Faudel, Dec 3: "+189% only counts as skill if it beat holding them"): round 160
+  const tt=v=>v==null?"—":(+v<0?"−":"")+Math.abs(+v).toFixed(2);
+  const holdL=h=>h.hold&&h.split?`<div class="vh">Holding the same ${h.hold.stocks} stocks: <b>${fmtP(h.hold.ret_pct)}</b>, worst drop ${fmtP(h.hold.worst_pct)}. ${h.split.beat_hold?"It beat holding them.":"It did not beat holding them."}</div>`
+    +`<div class="vh">By buy day, its trades made ${fmtP(h.split.trade_pct,2)}: ${fmtP(h.split.any_day_pct,2)} is the field on any day, ${fmtP(h.split.timing_pct,2)} the days it picked (t ${tt(h.split.timing_t)}), ${fmtP(h.split.picking_pct,2)} the stocks it picked (t ${tt(h.split.picking_t)}).</div>`:"";
+  const holdAll=()=>{const s=((x.history||{}).all||{}).split; if(!s) return ""; const bar=x.bar??G.bar, past=v=>v!=null&&+v>=bar;
+    const beat=["2016-20","2021-26"].filter(k=>(((x.history||{})[k]||{}).split||{}).beat_hold).length;
+    return `<div class="vh"><b>Skill is an edge over holding its field.</b> It beat holding in ${beat} of 2 halves. Over both: the days it picked ${fmtP(s.timing_pct,2)} a trade (t ${tt(s.timing_t)}), the stocks it picked ${fmtP(s.picking_pct,2)} (t ${tt(s.picking_t)}). The luck bar is ${bar}${past(s.timing_t)||past(s.picking_t)?"":": neither is past it"}.</div>`;};
+  const hist=x.history?Object.entries(x.history).filter(([k,h])=>h&&h.ret_pct!=null).map(([k,h])=>`<div>${esc(k)}: ${fmtP(h.ret_pct)} over ${h.trades} trades, t ${(+h.t).toFixed(2)}, worst drop ${fmtP(h.worst_pct)}</div>${holdL(h)}`).join("")+holdAll():"";
   const tl=t=>t?`<div class="tr"><b>${esc(t.t)}</b><span>${esc(t.in||"")} → ${esc(t.out||"")}</span><span class="${cls(t.ret_pct)}">${fmtP(t.ret_pct,2)}</span></div>`:"";
   return `<div class="g2box det" id="g2det"><div class="col">
       <div class="lab">Island card</div><h2><i class="d ${kindC(x)}"></i>${esc(nick(x))}</h2><div class="sub">${esc(from(x))}${x.kind==="ai"?` · ${esc(slotName(x.slot))} slot · generation ${x.gen||1}`:""}</div>
@@ -108,8 +115,8 @@ function detail(){
       <div class="sub">The return is on its $5,000 slice. Open positions count at their latest value; closed trades are after costs.</div>
       <div class="lab2">Proof</div><i class="pbar"><u style="width:${(p*100).toFixed(0)}%" class="${cleared(x)?"full":""}"></u></i>
       <div class="sub">t ${x.t==null?"—":(+x.t).toFixed(2)} against a luck bar of ${x.bar??G.bar} (${G.trials} trials in the lab). ${x.fog===false?"":"Still in fog: too few closed trades to tell skill from luck."}</div>
-      ${hist?`<div class="lab2">History test</div><div class="sub hist">${hist}</div>`:""}
-      ${(x.retests||[]).map(r=>`<div class="lab2">Re-test, ${esc(md(r.at))}</div><div class="sub hist"><div>${esc(r.what||"")}</div>${Object.entries(r.halves||{}).map(([k,h])=>`<div>${esc(k)}: ${fmtP(h.avg_pct,2)} a trade over ${h.trades} trades, t ${(+h.t).toFixed(2)}</div>`).join("")}<div>${esc(r.verdict||"")}</div></div>`).join("")}`}</div>
+      ${hist?`<div class="lab2">History test${(x.history||{}).as_of?", prices through "+esc(md(x.history.as_of)):""}</div><div class="sub hist">${hist}</div>`:""}
+      ${(x.retests||[]).map(r=>`<div class="lab2">Re-test, ${esc(md(r.at))}</div><div class="sub hist"><div>${esc(r.what||"")}</div>${Object.entries(r.halves||{}).map(([k,h])=>`<div>${esc(k)}: ${fmtP(h.avg_pct,2)} a trade over ${h.trades} trades, t ${(+h.t).toFixed(2)}</div>`).join("")}<div>${esc(r.verdict||"")}</div>${r.vs_hold_note?`<div class="vh">${esc(r.vs_hold_note)}</div>`:""}</div>`).join("")}`}</div>
     <div class="col"><div class="lab">Now</div>
       <div class="sub">${noBook(x)?"It trades outside the lab's books. ":x.open!=null?`${x.open} open position${x.open===1?"":"s"}${x.mode==="live"&&x.open_paper?` (${x.open_paper===x.open?(x.open===1?"it is":"all"):x.open_paper} still on paper from before it went live: ${x.open_paper===1?"it leaves":"they leave"} on paper)`:""}. `:""}${x.last&&x.last.t?`Last move: bought ${esc(x.last.t)} (${esc((x.last.at||"").slice(5))}).`:""}</div>
       ${x.last&&x.last.why?`<p class="why">“${esc(x.last.why)}”</p>`:""}

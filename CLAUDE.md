@@ -28,6 +28,11 @@
   the measurements behind it. A test or rule that mixes ^VIX, DGS3MO, DGS10, HENRYHUB, WTI or BRENT with prices reads
   them with `officialdaily.known()` (not `load()`), and says so. The yields' history (2016 to Oct 2026) was missing from
   the files until the Dec 7 fix; a study from before that which "used" DGS10 or DGS3MO ran on empty columns.
+- **Skill is an edge over holding the field** (Dec 7 2026; Faudel: "+189% only counts as skill if it beat holding
+  them"). Round 160: as traded, no island beat holding its own field in either half of history. Every history test of
+  an island or a child ends with `islandrun.vs_hold(spec, book, curve, data, cfg)`: report what holding the field made
+  next to the slice, and judge the rule on timing (the days it picks) and picking (the stocks it picks) against the
+  luck bar, by buy day, never on its trades' average alone (in a rising field every rule's trades average up).
 - **Off Yahoo, call by call** (Dec 7 2026; Faudel: "judge each source on what it can actually have at that moment,
   decide by test which calls move"). `yfshim.GROUPS` (stock and ETF prices, option chains, crypto, the VIX's history)
   each move on their own five clean trading days (memory/sidebyside.json "streaks", counted from `yfshim.FAIR_SINCE`).
