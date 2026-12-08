@@ -7960,8 +7960,40 @@
 "analyst": null,
 "source": "benzinga",
 "after_a_run": false
+},
+"LEU|2026-12-08|Truist": {
+"base_day": "2026-12-08",
+"d0_vs_group": 2.48,
+"before_20d_vs_group": -23.67,
+"final": false,
+"ticker": "LEU",
+"date": "2026-12-08",
+"firm": "Truist",
+"kind": "target change",
+"dir": -1,
+"group": "the other nuclear names we follow",
+"what": "main ->, target 178.0->162.0",
+"analyst": null,
+"source": "news headline (Google News)",
+"after_a_run": true
+},
+"VST|2026-12-08|Jefferies": {
+"base_day": "2026-12-08",
+"d0_vs_group": 2.52,
+"before_20d_vs_group": 0.34,
+"final": false,
+"ticker": "VST",
+"date": "2026-12-08",
+"firm": "Jefferies",
+"kind": "target change",
+"dir": -1,
+"group": "its sub-group (CEG, TLN)",
+"what": "main ->, target 203.0->166.0",
+"analyst": null,
+"source": "news headline (Google News: Vistra)",
+"after_a_run": false
 }
 },
-"built": "2026-12-07 16:10",
+"built": "2026-12-08 16:10",
 "method": "Grading, the same idea as our own agents: an analyst's rating or price-target change is a call on the stock against\nits group. It is right when the stock then beats its group (or lags it, for a bearish call) over 3 months, and over 6\nmonths. Measured from the close of the action day: the first-day jump is not credited, since nobody could trade it.\n\"After a run\" = the stock had already moved 10+ points the same way vs its group in the 20 days before (chasing).\nNeutral starts (Hold, Equal-Weight) and unchanged targets are logged but not graded. A grade is final once its 6 months\nare up, and is never recomputed (so grades from Yahoo's long history survive the move to Alpaca's, which starts in 2016)."
 }
