@@ -51,6 +51,15 @@
   Yahoo and an official replacement asks `yf.mode("<its kind>")`, never `yf.mode() == "official"`. If you change what
   a comparison judges, set FAIR_SINCE to that day: the count starts again. Nothing in the side-by-side log may carry a
   price or a count from Alpaca (it is in the public repo): percentages, dates and bar counts only.
+- **Blueprint and frontier** (Dec 8 2026; Faudel: "Nothing gets stored without being learned from"). The plan is
+  Blueprint v1 (https://claude.ai/artifact/LGUCFukGpYvPxiQbLNoTVr); `research/frontier.json` keeps it current: every
+  candidate source, model, server and method with its status, its test and its kill, plus the build order. It sets four
+  rules. Discover on the wide set (`research/official_universe.json`), check our 84 for the same sign only, trade only
+  our 84. A new collector needs a written prediction, a first-test date and a kill date in frontier.json before it is
+  built. Free tiers that train on what we send get public-record text only (never Benzinga headlines or anything from
+  Alpaca). Research chats write code and judge: reading at volume and heavy tests run on the VM, on the API in batch or
+  on GitHub Actions, never in a chat. The Explorer's `frontier_scan` beat and the Hunter's "Frontier" section keep the
+  file current; the Weekly research run adds one line per build-order item (where it stands, its two-week measure).
 - **Pushing:** follow PUSHING.md (tests, then pushcheck; no code or config pushes 9:25 AM-4:05 PM on trading days, none
   while the VM's data jobs run).
 - **History:** if `.history_rewrite.json` is at the top of the repo, the public history was rewritten on purpose; the full

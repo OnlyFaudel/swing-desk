@@ -83,6 +83,16 @@ predictions.
 
 `inbox_test.md`: the bot-inbox test (see the queue item), ending with a line that starts `VERDICT:`.
 
+## Frontier: dated history (Faudel, Dec 8 2026)
+
+`research/frontier.json` lists every source we could add, with the test that would prove it. Faudel: "Turn snapshots
+into dated history and backfill from archives, so 'too new to test' stops blocking us." When the queue has nothing open,
+take ONE candidate marked `"needs": "dated history"` and find its history as it was known each day: the source's own
+publication stamp, or an archive's capture time as the latest it could have become public. Write where it lives, how far
+back it goes and what its terms allow to `sources.json` with `"for": "frontier-<id>"`, and add one line to the
+candidate's `note`. Never type in values or returns: the VM fetches and computes. If the only route is a login, a
+paywall or a page whose terms forbid it, say so in the note and leave it.
+
 ## Requests from chat sessions
 
 `requests.json`: research asks written by Faudel's chat sessions (never edited by the VM or the Hunter). The Hunter
