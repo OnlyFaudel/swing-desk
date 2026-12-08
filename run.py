@@ -32,6 +32,7 @@ import sizing  # earned sizing: tiers from the graded record and the luck bar, h
 import jackpot  # thesis bets with a fixed maximum loss, paper only, fed by the licensing calendar (Dec 1)
 import tiingo  # prices before 2016 for the 2011-2020 core test; VM-only storage, never the repo or the page (Dec 1)
 import misses  # the daily misses review and the page check: what we missed, and where each miss goes (Dec 1)
+import callskill  # every graded call against its field and the base rate, in shadow (Dec 8: Blueprint item 1)
 import scoreboard  # the honest scoreboard (account vs just holding the S&P, where the money came from) and the Saturday report (Dec 1)
 import changelog  # every improvement tried, shipped, failed or rolled back; a short post every evening (Dec 1)
 import twin  # the aggressive twin: every trade at the rule's own size, no caps, scored against our book weekly (Dec 1)
@@ -6560,6 +6561,10 @@ def main():
                             lambda key, title, body: notify_once(st, key, title, body))
             except Exception as e:
                 print("misses", type(e).__name__, secrets_guard.scrub(str(e))[:160])
+            try:  # calls against the field and the base rate, once a day, in shadow: nothing reads it yet (callskill.py, Dec 8)
+                callskill.tick(st, CFG, now, lambda txt: feed.post("auditor", txt, [], kind="learn", title="Calls against the field"))
+            except Exception as e:
+                print("call skill", type(e).__name__, secrets_guard.scrub(str(e))[:160])
             try:  # the world brief's expectations: price claims graded by code as they come due (worldbrief.py, Dec 1)
                 worldbrief.tick(st, now)
             except Exception as e:
