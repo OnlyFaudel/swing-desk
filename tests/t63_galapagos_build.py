@@ -118,6 +118,8 @@ ok(len(notes) == n_before, "an open gate never posts twice")
 # ---- 4) the Kraken
 import kraken
 kraken.HISTORY = os.path.join(T, "kh.json")
+kraken.VM_HISTORY = os.path.join(T, "kh_vm.json")  # (Dec 7: the VM's own rerun, saved in the repo on Dec 6, is newer than this
+#                                                     test's file and says "fail", so the test read the VM's verdict, not its own)
 ok(not kraken.ready(st, CFG, now)[0], "no history test, no live pick")
 json.dump({"made": "2026-12-05 10:00", "verdict": "pass", "why": "test"}, open(kraken.HISTORY, "w"))
 ok(not kraken.ready(st, CFG, now)[0] and "sessions in shadow" in kraken.ready(st, CFG, now)[1], "the history test alone isn't enough")
