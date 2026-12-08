@@ -406,3 +406,19 @@ Dec 7 JBIC/NEXI + LEU investor day, Dec 11 CR, Dec 15 PJM auction, Dec 21 EL27-1
 - Next run: thread 2 (regulators and dockets). First check: Dec 7 Hazle Twp vote result + JBIC/NEXI + LEU investor day, FERC
   on EL27-21 (by Dec 8), Dec 3 Texas PUC results, Dec 10 ERCOT audit reports and OPSB hearing, Dec 11 CR, Dec 15 PJM auction
   close, NuScale lead-plaintiff deadline Jan 11. Thread 4 to-do stands: verify the Energy Fuels CEO name in the map.
+
+## 2026-12-08 16:51 ET, thread 2 (regulators and dockets): nothing new
+- Quick check (5 searches, 0 pages; no Dec 7 runs happened, so this covered Dec 6-8): no FERC order found on the eight
+  consumer advocates' complaint to postpone PJM's 2029/30 capacity auction (EL27-21); results showed only the Nov 27 filing
+  and Nov 30 coverage. Today (Dec 8) was the one secondary report's requested ruling date: no public order as of this run,
+  so the auction schedule on file stands (window closes ~Dec 15, results Dec 22). NRC: newest permits in results are the ones
+  on file (Clinch River Sep 28, Long Mott Nov). Texas PUC Dec 3 votes (59399, Project 58000): still no published outcome; the
+  search returned the Sep 18 large-load rule (58481) and Abbott's audit, both on file. Hazle Twp Dec 7 supervisors' vote:
+  no result published yet (newest items are Nov 2025 and Jun 2026, on file). Price files linked; no test, 0 variants.
+- Written: nothing beyond this entry.
+- DATA REQUESTS FOR THE VM (still open): FERC eLibrary EL27-21 issuances Dec 7-9; PUCT Interchange 59399 and 58000 filings
+  dated Dec 3-8 and the Dec 3 open-meeting minutes; Hazle Township Dec 7 meeting minutes/agenda; congress.gov public-law
+  number for H.R. 2347; EDGAR SC 13D/13G Dec 1-5 (the NuScale 13G); USAspending Gen III+ SMR awards; LDA Q4 LD-2s after Jan 20.
+- Next run: thread 3 (political money and lobbying). First check: EL27-21 order, Hazle Twp Dec 7 result, Texas PUC Dec 3
+  outcomes, Dec 10 ERCOT audit reports and OPSB hearing, Dec 11 CR deadline, Dec 15 PJM auction close, Dec 21 EL27-11
+  answers, Dec 22 BRA results. Thread 4 to-do stands: verify the Energy Fuels CEO name in the map.
