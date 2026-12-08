@@ -208,3 +208,13 @@ One entry per run: time, beat, what was found, verdict, what the next run on thi
 - Verdict: nothing new. No desk fact, no pattern, no test (0 variants), simulator not run. Beat: 2 runs, 1 useful.
 - Data request for the bot (VM, full internet): read the Texas PUC's Dec 3 2026 open-meeting agenda and docket pages for 59399 and 58000 (interchange.puc.texas.gov) and record whether each was voted, approved or held over; the two event facts expire Dec 15 and Dec 31 and still say "result not public".
 - Next run on this beat: after Dec 10 (Broadcom) and Dec 15 (Oracle) add the two reactions to the bellwether fact and say whether the basket followed; otherwise a quick check and stop.
+
+## 2026-12-08 ~21:25 UTC (run 24) - beat: frontier_scan (first run)
+- Owner questions: none open (no "from": "owner" item in state.json's research_queue).
+- Price files: linked (`python3 datarepo.py link ../swing-desk-data` OK); not read this run (no price test on this beat).
+- Beat pick: frontier_scan (standing, never run, score 1.00). Not a 5th run (24th entry), so no new beat. Candidate: max-api-credit (never opened, the one with money attached).
+- Read Anthropic's own pages (1 search, 2 pages): https://support.claude.com/en/articles/17154008-monthly-api-credits-for-max-ultra-and-team-plans and https://support.claude.com/en/articles/15036540-use-the-claude-agent-sdk-with-your-claude-plan . Max $100 a month (the page does not split Max 5x and 20x), Ultra $200, Team $20/$100 per seat pooled to $500; seven days on the plan; claimed by linking one Console org at claude.ai Settings > Billing > API credits; no rollover; spent before purchased credit; covers Messages API, Message Batches, Managed Agents, Agent SDK and claude -p with the linked org's key; NOT interactive Claude Code and no change to plan usage limits (these research runs still use the weekly limit).
+- Correction: frontier.json said "$200 on Max 20x" from a secondary report; on Anthropic's page $200 is the Ultra plan.
+- Desk impact: agents.py uses ANTHROPIC_API_KEY on the Messages API and config.json caps lifetime spend at budget_total_usd $29.50. Linking that key's org adds $100 a month; the lifetime cap would then stop the bot first, so it needs a monthly cap (Improver, market closed, after Faudel links the org).
+- Verdict: ops desk fact filed (roles improver, engineer; expires 2027-03-08); frontier candidate opened (url, note, status stays needs_owner). No test, 0 variants, no pattern. Beat useful (a term that changes what we build).
+- Next run on this beat: the next never-opened candidate (gdelt-bigquery's free query allowance on Google's own BigQuery pricing page, then the Wayback Machine's terms, wikipedia-views' API limits, kaggle-gpu quota, student-deals).

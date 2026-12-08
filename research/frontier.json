@@ -155,16 +155,16 @@
   {
    "id": "max-api-credit",
    "category": "AI budget",
-   "what": "monthly Claude API credit reported for Max plans since Oct 7 2026 ($100 on Max 5x, $200 on Max 20x)",
-   "chain": "pays for every AI seat without new money",
-   "how": "Faudel claims it in billing settings",
+   "what": "monthly Claude API credit for Max, Ultra and Team plans since Oct 7 2026: $100 a month on Max (the page does not split 5x and 20x), $200 on Ultra; no rollover",
+   "chain": "pays the VM's Messages API seats (and Batch API reading at volume) without new money: $100 a month vs the $29.50 prepaid cap in config.json",
+   "how": "Faudel (as the subscriber) links ONE Claude Console organization at claude.ai Settings > Billing > 'API credits' > 'Link organization' (one org per plan, the link can't be changed without support); link the org that holds the VM's ANTHROPIC_API_KEY, then raise budget_total_usd so the bot's code cap doesn't stop it first",
    "cost": "$0",
    "status": "needs_owner",
    "test": "Faudel reads his billing page",
    "kill": "not offered on his plan",
-   "opened": null,
-   "url": "https://mixed-news.com/en/?p=35956",
-   "note": "secondary reports only: Anthropic's own help page was not opened on Dec 8"
+   "opened": "2026-12-08",
+   "url": "https://support.claude.com/en/articles/17154008-monthly-api-credits-for-max-ultra-and-team-plans",
+   "note": "Read Anthropic's own pages Dec 8 (Explorer): Max $100/mo, Ultra $200/mo, Team $20 Standard/$100 Premium seat pooled to $500; needs 7 days on the plan; expires at the end of each billing cycle; spent before purchased credit; covers any model on the Claude Platform incl. Messages API, Message Batches, Managed Agents, Agent SDK and claude -p WITH the linked org's API key; NOT interactive Claude Code (terminal, IDE, desktop, web, GitHub Action) and does not change plan usage limits, so these scheduled research runs still draw on the weekly limit. Correction: the earlier '$200 on Max 20x' came from a secondary report; Anthropic's page says $200 is Ultra. When credit runs out with no purchased credit, API calls stop (never charged to the plan)."
   },
   {
    "id": "github-actions-private",

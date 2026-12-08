@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-06",
+ "updated": "2026-12-08",
  "facts": [
   {
    "topic": "TLN officer selling Nov 11 - Dec 3 2026 (COO Brad Berryman's Nov 17 ~$19.8M planned sale, plus Casulli, Plagens, Lebsack, Wright)",
@@ -4077,6 +4077,18 @@
     "scout"
    ],
    "expires": "2027-01-03"
+  },
+  {
+   "topic": "Monthly Claude API credit on Faudel's plan (frontier: max-api-credit)",
+   "answer": "Anthropic's help article 'Monthly API credits for Max, Ultra, and Team plans' (support.claude.com/en/articles/17154008, read Dec 8 2026) and 'Use the Claude Agent SDK with your Claude plan' (articles/15036540, update note Oct 7 2026): Max plans get $100 of API credit a month (no separate 5x/20x amounts on the page), Ultra $200, Team $20 per Standard and $100 per Premium seat pooled up to $500. Pro, Free and Enterprise get none. Conditions: active plan, seven days on it, no payment method needed. Claim: as the subscriber, claude.ai Settings > Billing > 'API credits' > 'Link organization', pick or create a Claude Console org (same email), accept the Supplemental Credit Terms; one org per plan, the link can't be changed by the user. Credits refresh each billing cycle, do not roll over, and are spent before purchased credit. They cover any model on the Claude Platform: Messages API, Message Batches API, Console Playground, Managed Agents, Agent SDK and claude -p run with an API key from the linked org. Not covered: interactive Claude Code (terminal, IDE, desktop, web, GitHub Action) and extra usage; they do not change usage limits, so the scheduled research runs still use Faudel's weekly limit. When credit runs out and the org has no purchased credit, API requests stop; nothing is charged to the plan. What it means for the desk: agents.py calls the Messages API with ANTHROPIC_API_KEY and config.json caps lifetime spend at budget_total_usd = $29.50 (the prepaid credit). Linking the org that holds that key would add $100 a month, about 3x the whole prepaid balance every month. Two things then need changing by the Improver, market closed: budget_total_usd is a lifetime cap and would stop the bot before the monthly credit is used (it needs a monthly cap near $100), and the earlier frontier note '$200 on Max 20x' was a secondary report: on Anthropic's page $200 is Ultra.",
+   "verdict": "If Faudel is on a Max plan, linking the Console org that holds the VM's API key gives the bot $100 of API use a month for free; it does not ease the weekly limit these research runs share.",
+   "status": "ops",
+   "tickers": [],
+   "roles": [
+    "improver",
+    "engineer"
+   ],
+   "expires": "2027-03-08"
   }
  ],
  "format": "Each fact: topic, answer (full evidence), verdict (one line), status (live | practice | rejected | context | event | ops), tickers, roles, optional expires (YYYY-MM-DD). factbook.py sends each agent the full answer only for the few facts relevant to what it is looking at, one line for the rest, and the rejected ideas as a do-not-propose list."
