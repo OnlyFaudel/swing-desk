@@ -807,8 +807,8 @@
   },
   "2026-12-08": {
    "still_yahoo": {
-    "n": 10,
-    "ok": 10,
+    "n": 11,
+    "ok": 11,
     "errors": 0,
     "examples": []
    },
@@ -824,36 +824,59 @@
     ]
    },
    "intraday_bars": {
-    "n": 430,
-    "ok": 430,
+    "n": 520,
+    "ok": 520,
     "errors": 0,
     "examples": [],
     "good": [
+     "NNE: newest whole 5m bar's gap 0.06%, bar-to-bar moves within 0.3 points (or 2 cents) 100% of 77",
      "SPY: newest whole 5m bar's gap 0.01%, bar-to-bar moves within 0.3 points (or 2 cents) 100% of 77",
-     "SGOV: newest whole 5m bar's gap 0.00%, bar-to-bar moves within 0.3 points (or 2 cents) 100% of 77",
-     "CCJ: newest whole 5m bar's gap 0.00%, bar-to-bar moves within 0.3 points (or 2 cents) 100% of 77"
+     "SGOV: newest whole 5m bar's gap 0.00%, bar-to-bar moves within 0.3 points (or 2 cents) 100% of 77"
     ]
    },
    "daily_bars": {
-    "n": 26,
-    "ok": 26,
+    "n": 114,
+    "ok": 112,
     "errors": 0,
-    "examples": [],
+    "examples": [
+     "AEE: latest whole day's close gap 0.66%; 0 of 83 daily moves differ by more than 0.3 points (or 2 cents), the largest by 0.0 points",
+     "MOD: latest whole day's close gap 0.00%; 1 of 83 daily moves differ by more than 0.3 points (or 2 cents), the largest by 8.1 points"
+    ],
     "good": [
-     "NNE: latest whole day's close gap 0.00%; 0 of 499 daily moves differ by more than 0.3 points (or 2 cents), the largest by 0.0 points",
-     "SPY: latest whole day's close gap 0.00%; 0 of 499 daily moves differ by more than 0.3 points (or 2 cents), the largest by 0.0 points",
-     "SGOV: latest whole day's close gap 0.00%; 1 of 499 daily moves differ by more than 0.3 points (or 2 cents), the largest by 0.3 points"
+     "BHP: latest whole day's close gap 0.00%; 0 of 83 daily moves differ by more than 0.3 points (or 2 cents), the largest by 0.0 points",
+     "RIO: latest whole day's close gap 0.00%; 0 of 83 daily moves differ by more than 0.3 points (or 2 cents), the largest by 0.0 points",
+     "MP: latest whole day's close gap 0.00%; 0 of 83 daily moves differ by more than 0.3 points (or 2 cents), the largest by 0.0 points"
     ]
    },
    "highs_lows": {
-    "n": 26,
-    "ok": 26,
+    "n": 114,
+    "ok": 113,
+    "errors": 0,
+    "examples": [
+     "AEE: highs and lows within 0.5% on 0% of the last 20 whole days"
+    ],
+    "good": [
+     "BHP: highs and lows within 0.5% on 100% of the last 20 whole days",
+     "RIO: highs and lows within 0.5% on 100% of the last 20 whole days",
+     "MP: highs and lows within 0.5% on 100% of the last 20 whole days"
+    ]
+   },
+   "vix_bars": {
+    "n": 1,
+    "ok": 1,
     "errors": 0,
     "examples": [],
     "good": [
-     "NNE: highs and lows within 0.5% on 100% of the last 20 whole days",
-     "SPY: highs and lows within 0.5% on 100% of the last 20 whole days",
-     "SGOV: highs and lows within 0.5% on 100% of the last 20 whole days"
+     "^VIX: latest whole day's gap 0.00%, level within 1% on 100% of 254 days"
+    ]
+   },
+   "nowcast_asia": {
+    "n": 1,
+    "ok": 1,
+    "errors": 0,
+    "examples": [],
+    "good": [
+     "index closes vs ETFs: same direction for 100% of 10 stocks; CCJ +1.1/+0.9, NXE +1.2/+0.9, UEC +1.5/+1.2, DNN +1.1/+0.9"
     ]
    }
   }
