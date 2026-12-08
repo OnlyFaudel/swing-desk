@@ -317,10 +317,13 @@ def _bars(symbols, start, end, interval="1d", auto_adjust=True, prepost=False, l
         tail = {}
         ny = _ny(now)
         day0 = ny.replace(hour=4, minute=0, second=0, microsecond=0).astimezone(dt.timezone.utc)
-        if live and not daily and ny.weekday() < 5 and dt.time(8, 0) <= ny.time() < dt.time(17, 15):  # IEX's hours: 8 AM to 5 PM
+        if (live and not daily and ny.weekday() < 5 and dt.time(8, 0) <= ny.time() < dt.time(17, 15)  # IEX's hours: 8 AM to 5 PM
+                and time.time() - _CACHE.get(("iex_refused",), 0) > 6 * 3600):
             try:
                 tail = _alpaca_bars("stocks", syms, atf, max(start, day0), now, "iex", auto_adjust)
             except Exception as e:
+                if type(e).__name__ != "Cooling":  # a refused request cools the whole Alpaca data host for every other job
+                    _CACHE[("iex_refused",)] = time.time()  # (ratekeeper): after one refusal, not asked again for six hours
                 _note("intraday_bars", False, error=f"the real-time bars failed: {type(e).__name__}: {str(e)[:120]}")
         for sym in syms:
             bs, tl = rows.get(sym) or [], tail.get(sym) or []

@@ -304,6 +304,24 @@ yc = FakeYahoo.download(["BTC-USD"], period="10d")["Close"]["BTC-USD"]
 k_ = cr.index.intersection(yc.index)[-4]
 ok(abs(cr[k_] / yc[k_] - 1) < 0.001 and cr.index[-1] == pd.Timestamp(Clock.now.date()), "crypto days are UTC days like Yahoo's, up to now (no 16-minute wait for crypto)")
 
+# Alpaca refuses the real-time bars (it never has; this code was written without being able to ask it): the bars still
+# come, 16 minutes old, the error is counted, and IEX isn't asked again for six hours, because a refused request puts
+# the whole Alpaca data host on cooldown for every other job (ratekeeper).
+_ok_alpaca = Y._alpaca
+refused = []
+def _no_iex(url):
+    if "feed=iex" in url and "/stocks/bars" in url:
+        refused.append(url)
+        raise RuntimeError("HTTP 403")
+    return _ok_alpaca(url)
+Y._alpaca = _no_iex; Y._CACHE.clear(); notes.clear(); calls.clear()
+o403 = Y._official_download(["CCJ"], period="1d", interval="5m")["Close"]["CCJ"].dropna()
+o403b = Y._official_download(["CCJ"], period="1d", interval="5m")["Close"]["CCJ"].dropna()
+ok(o403.index[-1].time() == dt.time(11, 50) and any("real-time bars failed" in n[2] for n in said("intraday_bars")) and len(said("intraday_bars")) == 1
+   and len(refused) == 1 and len(o403b) == len(o403),
+   "if Alpaca refuses the real-time bars: the 16-minute-old ones still come, the error is counted once, and IEX isn't asked again for six hours")
+Y._alpaca = _ok_alpaca; Y._CACHE.clear(); notes.clear(); calls.clear()
+
 # ------------------------------------------------------------------ 3. the VIX: Cboe's history, today's from Yahoo
 notes.clear(); ycalls.clear()
 vx = Y._official_download("^VIX", period="5d")["Close"]["^VIX"].dropna()
