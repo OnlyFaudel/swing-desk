@@ -84,6 +84,35 @@ not); cost per frame; its place among its own shuffled twins; skill by market co
 - A fifth of every round comes from outside Faudel's brief (`origin`: brief | scout | invented). Each round file names
   the next two classes of test to try if this one fails.
 
+## How it is built (Dec 9)
+- `timemachine/outcomes.py` (t92): the move of every name from the frame's fill to the close of the h-th session, and
+  the target (1 if it beat the field's median, one half if exactly on it). A window counts once nine in ten of the field
+  have a move. `frames.py` imports nothing from the Time Machine, and a frame carrying an outcome fails its check.
+- `timemachine/score.py` (t93), per contestant, frame and horizon: `brier_gain` and `log_gain` (how much closer than one
+  half for every name; probabilities clipped to 1%..99% for the log), `ic` (rank correlation with the moves that
+  followed), `top_vs_field` (its top fifth against the field, in points, before costs). One half for every name is
+  exactly 0 on all four; a lean is below 0 on the first two and 0 on the others. A day's value is the mean of its
+  frames; the t is on days, widened for overlapping windows (Newey-West, lag h-1) and never narrower than the plain one.
+- Shuffled twins: the same answers with the names relabelled, one relabelling per twin held across all frames. A twin
+  keeps the contestant's habits and loses only its picking. This guards against luck inside days; luck across days
+  (a tilt that sat on the right side of the market for two weeks) is what the day count and the bar are for.
+- Verdicts: "too early to tell" under the round's minimum days; "skill shown" needs the bar on `ic`, a positive
+  `brier_gain` and a place in the best `twin_max` of its twins; "worse than a coin" is the bar the other way.
+- Sealed days: `score.sealed(day, rule)`, one day in `one_in` by a hash of the date and the round's salt. They are
+  scored only by an exam the round file itself declares.
+- `timemachine/baselines.py`: hold_field, always_up, momentum (20 sessions), reversal (5 sessions), random. Still to
+  come for v0: the gradient-boosted model, the plain rules, the desk, the islands.
+- `timemachine/run.py nightly` is the one thing the private repo's workflow calls. It writes under the `tm` branch:
+  `frames/<day>/<kind>.json` (built once, the night after the session), `outcomes/...` (rewritten nightly: windows
+  ripen), `answers/<contestant>/...`, `scores/<round>.json` (only with a round file: nothing is scored before its round
+  is written down), `status.json` (counts, and the key check's status code).
+- An answer is `{"frame": <hash>, "p": {"1": {ticker: probability}, "5": {...}, "10": {...}}}`. A name left out or a
+  value that is not a probability becomes one half and is counted; an answer to another build of the frame is no answer.
+- A frame is never rebuilt in place once a round has used it. A new frame format is a new version in its own folder,
+  and a new round.
+- Whoever can push to this repo's main can run code next to the private data and the Time Machine key: the workflow
+  checks out this repo's main. That is Faudel, his sessions and his scheduled runs, through the tests and pushcheck.
+
 ## v0 (Saturday Dec 12 2026): the minimum
 Frame compiler with its leak check; layer a frames; seven baselines (hold the field, always up, momentum rank, reversal
 rank, gradient-boosted on the numbers pack, random picks at matched turnover, the plain rules without the PM), the real
@@ -96,3 +125,5 @@ desk (calls and PM stances from the snapshots), the eight code islands; Haiku, S
   09:15, 09:50 and 19:05, because those are the moments with a price for all 84 to fill at; windows defined; a second
   guard added (the rebuild from cut sources). First real build: 33 frames for the 11 sessions Nov 20 to Dec 7, all 84
   names in each, none refused.
+- 2026-12-09: outcomes, scores, shuffled twins, five baselines and the nightly run (t92, t93). The twins are relabelled
+  once per twin across all frames, not per frame (stricter: a per-frame shuffle would let a habit pass for picking).
