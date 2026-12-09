@@ -235,3 +235,12 @@ One entry per run: time, beat, what was found, verdict, what the next run on thi
 - Quick check (2 searches, 1 fetch): no new activist short report on our names since Dec 1. The one case not in round101's list: Iceberg Research, "Deep Fission: A Money Pit", Sep 24 2026, on FISN (wide set, not the 84): -10.9% that day to $6.95 (IPO $16, June), four law-firm probes after (source: https://www.neimagazine.com/news/deep-fission-faces-financial-scrutiny/, Oct 14 2026). It fits the filed rejected verdict (~-10% day 0) and is not new since the last run.
 - Verdict: nothing new. No desk fact, no pattern, no test (0 variants), simulator not run. Beat: 3 runs, 1 useful.
 - Next run on this beat (run 4): add the FISN case to round101's list if it is ever rerun; retire the beat unless a new short report lands on our names or a free official borrow-fee source turns up.
+
+## 2026-12-09 ~21:25 UTC (run 27) - beat: power_fuel_markets (run 3, quick check, nothing new)
+- Owner questions: none open (no "from": "owner" item in state.json's research_queue).
+- Price files: linked (`python3 datarepo.py link ../swing-desk-data` OK); not read this run.
+- Beat pick: frontier_scan (1.02) ran inside 24 hours; seven beats tied at 0.789, power_fuel_markets has the oldest last run (Dec 1 ~13:45 UTC). Not a 5th run (next new beat at run 30).
+- Quick check (2 searches, 1 fetch of 3 EIA pages): the Dec 8 STEO was the new item to read, but every EIA STEO page served a stored copy (Oct 6 or Nov 10 edition). Nov 10 numbers, already in the winter calendar fact: winter Henry Hub $2.87/MMBtu, 2027 $2.88 (Oct forecast $3.16), 2026 generation +2.7%, 2027 +1.2% (https://eia.gov:443/outlooks/steo/report/natgas.php, https://www.eia.gov/outlooks/steo/report/?r=electricity). SWU/conversion: no free price history beyond EIA's annual Uranium Marketing table (https://www.eia.gov/uranium/marketing/index.php); UxC's are paid.
+- Verdict: nothing new. No desk fact, no pattern, no test (0 variants), simulator not run. Beat: 3 runs, 1 useful.
+- Data request for the bot (VM, full internet): the Dec 8 2026 STEO's Henry Hub winter/2027 forecast and PJM/ERCOT wholesale price lines (EIA API, STEO dataset), to refresh the winter fuel/power event fact (expires Jan 13).
+- Next run on this beat: if the VM saved the Dec STEO, note any change vs Nov ($2.87 winter) in the event fact; else SWU price (EIA UMAR annual weighted SWU, 1994-2025) vs LEU yearly returns is too few points to test, so check ERCOT/PJM official forward or capacity-auction dates instead.
