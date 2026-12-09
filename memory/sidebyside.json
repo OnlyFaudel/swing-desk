@@ -1093,8 +1093,8 @@
     ]
    },
    "intraday_bars": {
-    "n": 1020,
-    "ok": 1014,
+    "n": 1034,
+    "ok": 1028,
     "errors": 0,
     "examples": [
      "DNN: official has 1 of the 4 bars that ended 16+ minutes ago",
@@ -1105,33 +1105,34 @@
      "TLN: newest whole 5m bar's gap 0.00%, bar-to-bar moves within 0.3 points (or 2 cents) 88% of 8"
     ],
     "good": [
-     "NNE: newest whole 5m bar's gap 0.00%, bar-to-bar moves within 0.3 points (or 2 cents) 100% of 47",
-     "SPY: newest whole 5m bar's gap 0.00%, bar-to-bar moves within 0.3 points (or 2 cents) 100% of 47",
-     "SGOV: newest whole 5m bar's gap 0.00%, bar-to-bar moves within 0.3 points (or 2 cents) 100% of 47"
+     "NNE: newest whole 5m bar's gap 0.00%, bar-to-bar moves within 0.3 points (or 2 cents) 100% of 50",
+     "SPY: newest whole 5m bar's gap 0.00%, bar-to-bar moves within 0.3 points (or 2 cents) 100% of 50",
+     "SGOV: newest whole 5m bar's gap 0.00%, bar-to-bar moves within 0.3 points (or 2 cents) 100% of 50"
     ]
    },
    "daily_bars": {
-    "n": 172,
-    "ok": 171,
+    "n": 256,
+    "ok": 254,
     "errors": 0,
     "examples": [
+     "MOD: latest whole day's close gap 0.00%; 1 of 84 daily moves differ by more than 0.3 points (or 2 cents), the largest by 8.1 points",
      "MOD: latest whole day's close gap 0.00%; 1 of 84 daily moves differ by more than 0.3 points (or 2 cents), the largest by 8.1 points"
     ],
     "good": [
-     "URNM: latest whole day's close gap 0.00%; 0 of 250 daily moves differ by more than 0.3 points (or 2 cents), the largest by 0.0 points",
-     "NLR: latest whole day's close gap 0.00%; 0 of 250 daily moves differ by more than 0.3 points (or 2 cents), the largest by 0.0 points",
-     "SPY: latest whole day's close gap 0.00%; 0 of 250 daily moves differ by more than 0.3 points (or 2 cents), the largest by 0.0 points"
+     "BHP: latest whole day's close gap 0.00%; 0 of 84 daily moves differ by more than 0.3 points (or 2 cents), the largest by 0.0 points",
+     "RIO: latest whole day's close gap 0.00%; 0 of 84 daily moves differ by more than 0.3 points (or 2 cents), the largest by 0.0 points",
+     "MP: latest whole day's close gap 0.00%; 0 of 84 daily moves differ by more than 0.3 points (or 2 cents), the largest by 0.0 points"
     ]
    },
    "highs_lows": {
-    "n": 172,
-    "ok": 172,
+    "n": 256,
+    "ok": 256,
     "errors": 0,
     "examples": [],
     "good": [
-     "URNM: highs and lows within 0.5% on 100% of the last 20 whole days",
-     "NLR: highs and lows within 0.5% on 100% of the last 20 whole days",
-     "SPY: highs and lows within 0.5% on 100% of the last 20 whole days"
+     "BHP: highs and lows within 0.5% on 100% of the last 20 whole days",
+     "RIO: highs and lows within 0.5% on 100% of the last 20 whole days",
+     "MP: highs and lows within 0.5% on 100% of the last 20 whole days"
     ]
    },
    "vix_bars": {
@@ -1146,11 +1147,10 @@
     ]
    },
    "last_price": {
-    "n": 459,
-    "ok": 448,
+    "n": 557,
+    "ok": 544,
     "errors": 0,
     "examples": [
-     "UEC: official's newest 5m bar against Yahoo's same bar, gap 0.64%",
      "UUUU: official's newest 5m bar against Yahoo's same bar, gap 0.76%",
      "LEU: official's newest 5m bar against Yahoo's same bar, gap 1.09%",
      "SMR: official's newest 5m bar against Yahoo's same bar, gap 1.14%",
@@ -1160,12 +1160,14 @@
      "NNE: today's price in the daily bars, gap 0.57%",
      "ACM: today's price in the daily bars, gap 0.95%",
      "LEU: today's price in the daily bars, gap 0.57%",
-     "SMR: official's newest 5m bar against Yahoo's same bar, gap 1.78%"
+     "SMR: official's newest 5m bar against Yahoo's same bar, gap 1.78%",
+     "IRM: today's price in the daily bars, gap 0.65%",
+     "J: today's price in the daily bars, gap 0.50%"
     ],
     "good": [
-     "SPY: official's newest 5m bar against Yahoo's same bar, gap 0.00%",
-     "SGOV: official's newest 5m bar against Yahoo's same bar, gap 0.00%",
-     "CCJ: official's newest 5m bar against Yahoo's same bar, gap 0.03%"
+     "RIO: today's price in the daily bars, gap 0.04%",
+     "MP: today's price in the daily bars, gap 0.12%",
+     "CCJ: official's newest 5m bar against Yahoo's same bar, gap 0.06%"
     ]
    },
    "late_hours": {
@@ -1250,8 +1252,8 @@
     ]
    },
    "fresh_price": {
-    "n": 322,
-    "ok": 301,
+    "n": 336,
+    "ok": 315,
     "errors": 0,
     "examples": [
      "SGOV: official's newest 5m bar is 20 minutes behind Yahoo's",
@@ -1268,9 +1270,9 @@
      "SGOV: official's newest 5m bar is 20 minutes behind Yahoo's"
     ],
     "good": [
-     "SMR: official's newest 5m bar is 0 minutes behind Yahoo's",
      "NNE: official's newest 5m bar is 0 minutes behind Yahoo's",
-     "SPY: official's newest 5m bar is 0 minutes behind Yahoo's"
+     "SPY: official's newest 5m bar is 0 minutes behind Yahoo's",
+     "SGOV: official's newest 5m bar is 5 minutes behind Yahoo's"
     ]
    }
   }
