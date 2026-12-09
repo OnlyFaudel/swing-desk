@@ -441,3 +441,20 @@ Dec 7 JBIC/NEXI + LEU investor day, Dec 11 CR, Dec 15 PJM auction, Dec 21 EL27-1
 - Next run: thread 4 (ownership and boards). First check: stopgap outcome (Dec 9 House, Dec 11 lapse), EL27-21 order, Hazle Twp
   result, Dec 10 ERCOT audit reports and OPSB hearing, Dec 15 PJM auction close, Dec 16 EL26-67 answers, Dec 17 PUC meeting.
   Thread 4 to-do stands: verify the Energy Fuels CEO name in the map.
+
+## 2026-12-09 16:50 ET, thread 4 (ownership and boards): nothing new that moves a stock; map to-do closed
+- Quick check (3 searches, 3 pages via one reader): no new 13D, 13D/A or 13G in our names since the Dec 5 thread-4 entry. The
+  NuScale 13G in results is Goldman Sachs' (25.5M Class A, 9.0%, event Dec 31 2025, filed Jan 30 2026): old, not the Dec 1-5 one
+  still on the data-request list. Stopgap: no House result published yet for today's vote (results were the Sep 2026 stopgap).
+  Hazle Twp, EL27-21: not rechecked (searched this morning).
+- To-do closed: Energy Fuels' CEO is Ross Bhappu since Apr 15 2026 (Chalmers retired, consults two years; Mining Weekly Feb 27
+  2026, and Bhappu is quoted as President and CEO in the Nov 4 2026 release). The map entry named Chalmers; fixed. Desk facts
+  already had Bhappu. Also on file now: Jeffrey Olsen (ex-CEO Boart Longyear, ex-Rio Tinto; Dyno Nobel director) joined the UUUU
+  board Nov 4 2026 as audit-committee financial expert. Governance context, not a trade.
+- Written: map entity updated (Energy Fuels). No desk fact, no test, 0 variants. Price files linked.
+- DATA REQUESTS FOR THE VM (still open): congress.gov stopgap bill number, text and roll call (Dec 9) and Senate action on
+  H.R. 2913 (Dec 9-11); FERC eLibrary EL27-21 issuances Dec 7-10; PUCT 59399/58000 filings Dec 3-8 and Dec 3 minutes; Hazle
+  Township Dec 7 minutes; EDGAR SC 13D/13G Dec 1-5 (NuScale 13G); USAspending Gen III+ SMR awards; LDA Q4 LD-2s after Jan 20.
+- Next run: thread 5 (contracts, grants, courts, jobs, patents). First check: stopgap outcome (Dec 9 House, Dec 11 lapse),
+  EL27-21 order, Hazle Twp result, Dec 10 ERCOT audit reports and OPSB hearing, Dec 15 PJM auction close, Dec 16 EL26-67
+  answers, Dec 17 PUC meeting, NuScale lead-plaintiff deadline Jan 11.
