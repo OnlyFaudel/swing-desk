@@ -1091,22 +1091,23 @@
     ]
    },
    "intraday_bars": {
-    "n": 513,
-    "ok": 511,
+    "n": 535,
+    "ok": 532,
     "errors": 0,
     "examples": [
      "DNN: official has 1 of the 4 bars that ended 16+ minutes ago",
-     "DNN: official has 1 of the 4 bars that ended 16+ minutes ago"
+     "DNN: official has 1 of the 4 bars that ended 16+ minutes ago",
+     "DNN: official has 2 of the 5 bars that ended 16+ minutes ago"
     ],
     "good": [
-     "UUUU: newest whole 5m bar's gap 0.00%, bar-to-bar moves within 0.3 points (or 2 cents) 100% of 9",
-     "VST: newest whole 5m bar's gap 0.00%, bar-to-bar moves within 0.3 points (or 2 cents) 100% of 0",
-     "CCJ: newest whole 5m bar's gap 0.00%, bar-to-bar moves within 0.3 points (or 2 cents) 100% of 2"
+     "NNE: newest whole 5m bar's gap 0.00%, bar-to-bar moves within 0.3 points (or 2 cents) 100% of 77",
+     "SPY: newest whole 5m bar's gap 0.00%, bar-to-bar moves within 0.3 points (or 2 cents) 100% of 77",
+     "SGOV: newest whole 5m bar's gap 0.00%, bar-to-bar moves within 0.3 points (or 2 cents) 100% of 77"
     ]
    },
    "daily_bars": {
-    "n": 32,
-    "ok": 32,
+    "n": 46,
+    "ok": 46,
     "errors": 0,
     "examples": [],
     "good": [
@@ -1116,8 +1117,8 @@
     ]
    },
    "highs_lows": {
-    "n": 32,
-    "ok": 32,
+    "n": 46,
+    "ok": 46,
     "errors": 0,
     "examples": [],
     "good": [
@@ -1136,27 +1137,36 @@
     ]
    },
    "last_price": {
-    "n": 5,
-    "ok": 5,
+    "n": 6,
+    "ok": 6,
     "errors": 0,
     "examples": [],
     "good": [
-     "UUUU: official's newest 5m bar against Yahoo's same bar, gap 0.00%",
      "SPY: official's newest 5m bar against Yahoo's same bar, gap 0.00%",
-     "UUUU: official's newest 5m bar against Yahoo's same bar, gap 0.00%"
+     "UUUU: official's newest 5m bar against Yahoo's same bar, gap 0.00%",
+     "SPY: official's newest 5m bar against Yahoo's same bar, gap 0.00%"
     ]
    },
    "late_hours": {
-    "n": 5,
-    "ok": 4,
+    "n": 6,
+    "ok": 5,
     "errors": 0,
     "examples": [
      "UUUU: outside 9:30-4:00 official's newest bar is 32 minutes behind Yahoo's"
     ],
     "good": [
-     "SPY: outside 9:30-4:00 official's newest bar is 20 minutes behind Yahoo's",
      "SPY: outside 9:30-4:00 official's newest bar is 15 minutes behind Yahoo's",
-     "UUUU: outside 9:30-4:00 official's newest bar is 6 minutes behind Yahoo's"
+     "UUUU: outside 9:30-4:00 official's newest bar is 6 minutes behind Yahoo's",
+     "SPY: outside 9:30-4:00 official's newest bar is 20 minutes behind Yahoo's"
+    ]
+   },
+   "nowcast_asia": {
+    "n": 1,
+    "ok": 1,
+    "errors": 0,
+    "examples": [],
+    "good": [
+     "index closes vs ETFs: same direction for 100% of 10 stocks; CCJ -0.8/-0.5, NXE -0.9/-0.5, UEC -1.1/-0.6, DNN -0.9/-0.6"
     ]
    }
   }
