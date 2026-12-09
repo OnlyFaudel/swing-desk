@@ -1091,14 +1091,17 @@
     ]
    },
    "intraday_bars": {
-    "n": 449,
-    "ok": 449,
+    "n": 513,
+    "ok": 511,
     "errors": 0,
-    "examples": [],
+    "examples": [
+     "DNN: official has 1 of the 4 bars that ended 16+ minutes ago",
+     "DNN: official has 1 of the 4 bars that ended 16+ minutes ago"
+    ],
     "good": [
-     "SPY: newest whole 5m bar's gap 0.00%, bar-to-bar moves within 0.3 points (or 2 cents) 100% of 77",
-     "SGOV: newest whole 5m bar's gap 0.00%, bar-to-bar moves within 0.3 points (or 2 cents) 100% of 77",
-     "CCJ: newest whole 5m bar's gap 0.00%, bar-to-bar moves within 0.3 points (or 2 cents) 100% of 77"
+     "UUUU: newest whole 5m bar's gap 0.00%, bar-to-bar moves within 0.3 points (or 2 cents) 100% of 9",
+     "VST: newest whole 5m bar's gap 0.00%, bar-to-bar moves within 0.3 points (or 2 cents) 100% of 0",
+     "CCJ: newest whole 5m bar's gap 0.00%, bar-to-bar moves within 0.3 points (or 2 cents) 100% of 2"
     ]
    },
    "daily_bars": {
@@ -1130,6 +1133,30 @@
     "examples": [],
     "good": [
      "^VIX: latest whole day's gap 0.00%, level within 1% on 100% of 255 days"
+    ]
+   },
+   "last_price": {
+    "n": 5,
+    "ok": 5,
+    "errors": 0,
+    "examples": [],
+    "good": [
+     "UUUU: official's newest 5m bar against Yahoo's same bar, gap 0.00%",
+     "SPY: official's newest 5m bar against Yahoo's same bar, gap 0.00%",
+     "UUUU: official's newest 5m bar against Yahoo's same bar, gap 0.00%"
+    ]
+   },
+   "late_hours": {
+    "n": 5,
+    "ok": 4,
+    "errors": 0,
+    "examples": [
+     "UUUU: outside 9:30-4:00 official's newest bar is 32 minutes behind Yahoo's"
+    ],
+    "good": [
+     "SPY: outside 9:30-4:00 official's newest bar is 20 minutes behind Yahoo's",
+     "SPY: outside 9:30-4:00 official's newest bar is 15 minutes behind Yahoo's",
+     "UUUU: outside 9:30-4:00 official's newest bar is 6 minutes behind Yahoo's"
     ]
    }
   }
