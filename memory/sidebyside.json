@@ -1093,8 +1093,8 @@
     ]
    },
    "intraday_bars": {
-    "n": 1160,
-    "ok": 1154,
+    "n": 1175,
+    "ok": 1169,
     "errors": 0,
     "examples": [
      "DNN: official has 1 of the 4 bars that ended 16+ minutes ago",
@@ -1105,34 +1105,34 @@
      "TLN: newest whole 5m bar's gap 0.00%, bar-to-bar moves within 0.3 points (or 2 cents) 88% of 8"
     ],
     "good": [
-     "NNE: newest whole 5m bar's gap 0.00%, bar-to-bar moves within 0.3 points (or 2 cents) 100% of 69",
-     "SPY: newest whole 5m bar's gap 0.00%, bar-to-bar moves within 0.3 points (or 2 cents) 100% of 69",
-     "SGOV: newest whole 5m bar's gap 0.00%, bar-to-bar moves within 0.3 points (or 2 cents) 100% of 69"
+     "NNE: newest whole 5m bar's gap 0.00%, bar-to-bar moves within 0.3 points (or 2 cents) 100% of 71",
+     "SPY: newest whole 5m bar's gap 0.00%, bar-to-bar moves within 0.3 points (or 2 cents) 100% of 71",
+     "SGOV: newest whole 5m bar's gap 0.00%, bar-to-bar moves within 0.3 points (or 2 cents) 100% of 71"
     ]
    },
    "daily_bars": {
-    "n": 257,
-    "ok": 255,
+    "n": 454,
+    "ok": 452,
     "errors": 0,
     "examples": [
      "MOD: latest whole day's close gap 0.00%; 1 of 84 daily moves differ by more than 0.3 points (or 2 cents), the largest by 8.1 points",
      "MOD: latest whole day's close gap 0.00%; 1 of 84 daily moves differ by more than 0.3 points (or 2 cents), the largest by 8.1 points"
     ],
     "good": [
-     "RIO: latest whole day's close gap 0.00%; 0 of 84 daily moves differ by more than 0.3 points (or 2 cents), the largest by 0.0 points",
-     "MP: latest whole day's close gap 0.00%; 0 of 84 daily moves differ by more than 0.3 points (or 2 cents), the largest by 0.0 points",
-     "CCJ: latest whole day's close gap 0.00%; 0 of 3 daily moves differ by more than 0.3 points (or 2 cents), the largest by 0.0 points"
+     "WMT: latest whole day's close gap 0.00%; 0 of 41 daily moves differ by more than 0.3 points (or 2 cents), the largest by 0.0 points",
+     "XOM: latest whole day's close gap 0.00%; 0 of 41 daily moves differ by more than 0.3 points (or 2 cents), the largest by 0.0 points",
+     "ZM: latest whole day's close gap 0.00%; 0 of 41 daily moves differ by more than 0.3 points (or 2 cents), the largest by 0.0 points"
     ]
    },
    "highs_lows": {
-    "n": 256,
-    "ok": 256,
+    "n": 453,
+    "ok": 453,
     "errors": 0,
     "examples": [],
     "good": [
-     "BHP: highs and lows within 0.5% on 100% of the last 20 whole days",
-     "RIO: highs and lows within 0.5% on 100% of the last 20 whole days",
-     "MP: highs and lows within 0.5% on 100% of the last 20 whole days"
+     "WMT: highs and lows within 0.5% on 100% of the last 20 whole days",
+     "XOM: highs and lows within 0.5% on 100% of the last 20 whole days",
+     "ZM: highs and lows within 0.5% on 100% of the last 20 whole days"
     ]
    },
    "vix_bars": {
@@ -1147,11 +1147,10 @@
     ]
    },
    "last_price": {
-    "n": 684,
-    "ok": 670,
+    "n": 896,
+    "ok": 881,
     "errors": 0,
     "examples": [
-     "LEU: official's newest 5m bar against Yahoo's same bar, gap 1.09%",
      "SMR: official's newest 5m bar against Yahoo's same bar, gap 1.14%",
      "NNE: official's newest 5m bar against Yahoo's same bar, gap 0.69%",
      "NNE: official's newest 5m bar against Yahoo's same bar, gap 0.51%",
@@ -1162,12 +1161,13 @@
      "SMR: official's newest 5m bar against Yahoo's same bar, gap 1.78%",
      "IRM: today's price in the daily bars, gap 0.65%",
      "J: today's price in the daily bars, gap 0.50%",
-     "SMR: official's newest 5m bar against Yahoo's same bar, gap 0.50%"
+     "SMR: official's newest 5m bar against Yahoo's same bar, gap 0.50%",
+     "ASPI: today's price in the daily bars, gap 0.54%"
     ],
     "good": [
-     "SPY: official's newest 5m bar against Yahoo's same bar, gap 0.02%",
+     "SPY: official's newest 5m bar against Yahoo's same bar, gap 0.01%",
      "SGOV: official's newest 5m bar against Yahoo's same bar, gap 0.00%",
-     "CCJ: today's price in the daily bars, gap 0.02%"
+     "SPY: today's price in the daily bars, gap 0.08%"
     ]
    },
    "late_hours": {
@@ -1203,8 +1203,8 @@
     ]
    },
    "options": {
-    "n": 24,
-    "ok": 7,
+    "n": 38,
+    "ok": 21,
     "errors": 0,
     "examples": [
      "CCJ 2026-12-18 puts: strikes matched 100%; total open interest differs by 2%; biggest strikes agree; near the money: prices within 10% (or 5 cents) 100%, implied volatility present 100% and within 30% 0%; strike by strike, open interest within 5%: 90%; official open interest is as of 2026-12-07",
@@ -1221,9 +1221,9 @@
      "DNN 2027-01-15 calls: strikes matched 100%; total open interest differs by 0%; biggest strikes agree; near the money: prices within 10% (or 5 cents) 100%, implied volatility present 0% and within 30% 0%; strike by strike, open interest within 5%: 100%; official open interest is as of 2026-12-07"
     ],
     "good": [
-     "CEG 2027-01-08 puts: strikes matched 100%; total open interest differs by 1%; biggest strikes agree; near the money: prices within 10% (or 5 cents) 100%, implied volatility present 100% and within 30% 100%; strike by strike, open interest within 5%: 100%; official open interest is as of 2026-12-07",
-     "VST 2026-12-24 calls: strikes matched 100%; total open interest differs by 1%; biggest strikes agree; near the money: prices within 10% (or 5 cents) 100%, implied volatility present 100% and within 30% 100%; strike by strike, open interest within 5%: 61%; official open interest is as of 2026-12-07",
-     "VST 2026-12-24 puts: strikes matched 100%; total open interest differs by 0%; biggest strikes agree; near the money: prices within 10% (or 5 cents) 100%, implied volatility present 100% and within 30% 100%; strike by strike, open interest within 5%: 62%; official open interest is as of 2026-12-07"
+     "CEG 2027-01-15 puts: strikes matched 100%; total open interest differs by 1%; biggest strikes agree; near the money: prices within 10% (or 5 cents) 100%, implied volatility present 100% and within 30% 100%; strike by strike, open interest within 5%: 90%; official open interest is as of 2026-12-07",
+     "VST 2027-01-22 calls: strikes matched 100%; total open interest differs by 18% (a thin chain: not judged); biggest strikes agree; near the money: prices within 10% (or 5 cents) 100%, implied volatility present 100% and within 30% 100%; strike by strike, open interest within 5%: 100%; official open i",
+     "VST 2027-01-22 puts: strikes matched 100%; total open interest differs by 0% (a thin chain: not judged); biggest strikes agree; near the money: prices within 10% (or 5 cents) 100%, implied volatility present 100% and within 30% 100%; strike by strike, open interest within 5%: 100%; official open int"
     ]
    },
    "short_interest": {
@@ -1252,8 +1252,8 @@
     ]
    },
    "fresh_price": {
-    "n": 462,
-    "ok": 435,
+    "n": 477,
+    "ok": 450,
     "errors": 0,
     "examples": [
      "SGOV: official's newest 5m bar is 20 minutes behind Yahoo's",
@@ -1270,9 +1270,9 @@
      "SGOV: official's newest 5m bar is 20 minutes behind Yahoo's"
     ],
     "good": [
-     "SMR: official's newest 5m bar is 0 minutes behind Yahoo's",
      "NNE: official's newest 5m bar is 0 minutes behind Yahoo's",
-     "SPY: official's newest 5m bar is 0 minutes behind Yahoo's"
+     "SPY: official's newest 5m bar is 0 minutes behind Yahoo's",
+     "SGOV: official's newest 5m bar is 5 minutes behind Yahoo's"
     ]
    }
   }
