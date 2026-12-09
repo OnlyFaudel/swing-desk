@@ -1093,8 +1093,8 @@
     ]
    },
    "intraday_bars": {
-    "n": 1203,
-    "ok": 1197,
+    "n": 1206,
+    "ok": 1200,
     "errors": 0,
     "examples": [
      "DNN: official has 1 of the 4 bars that ended 16+ minutes ago",
@@ -1105,34 +1105,36 @@
      "TLN: newest whole 5m bar's gap 0.00%, bar-to-bar moves within 0.3 points (or 2 cents) 88% of 8"
     ],
     "good": [
-     "NNE: newest whole 5m bar's gap 0.00%, bar-to-bar moves within 0.3 points (or 2 cents) 100% of 76",
-     "SPY: newest whole 5m bar's gap 0.00%, bar-to-bar moves within 0.3 points (or 2 cents) 100% of 76",
-     "SGOV: newest whole 5m bar's gap 0.00%, bar-to-bar moves within 0.3 points (or 2 cents) 100% of 76"
+     "CCJ: newest whole 5m bar's gap 0.00%, bar-to-bar moves within 0.3 points (or 2 cents) 100% of 77",
+     "AEM: newest whole 5m bar's gap 0.00%, bar-to-bar moves within 0.3 points (or 2 cents) 100% of 76",
+     "TSM: newest whole 5m bar's gap 0.00%, bar-to-bar moves within 0.3 points (or 2 cents) 100% of 77"
     ]
    },
    "daily_bars": {
-    "n": 455,
-    "ok": 453,
+    "n": 654,
+    "ok": 650,
     "errors": 0,
     "examples": [
      "MOD: latest whole day's close gap 0.00%; 1 of 84 daily moves differ by more than 0.3 points (or 2 cents), the largest by 8.1 points",
-     "MOD: latest whole day's close gap 0.00%; 1 of 84 daily moves differ by more than 0.3 points (or 2 cents), the largest by 8.1 points"
+     "MOD: latest whole day's close gap 0.00%; 1 of 84 daily moves differ by more than 0.3 points (or 2 cents), the largest by 8.1 points",
+     "UUUU: latest whole day's close gap 0.53%; 1 of 292 daily moves differ by more than 0.3 points (or 2 cents), the largest by 0.5 points",
+     "MOD: latest whole day's close gap 0.00%; 1 of 292 daily moves differ by more than 0.3 points (or 2 cents), the largest by 8.1 points"
     ],
     "good": [
-     "XOM: latest whole day's close gap 0.00%; 0 of 41 daily moves differ by more than 0.3 points (or 2 cents), the largest by 0.0 points",
-     "ZM: latest whole day's close gap 0.00%; 0 of 41 daily moves differ by more than 0.3 points (or 2 cents), the largest by 0.0 points",
-     "SPY: latest whole day's close gap 0.00%; 0 of 292 daily moves differ by more than 0.3 points (or 2 cents), the largest by 0.0 points"
+     "WMT: latest whole day's close gap 0.00%; 0 of 292 daily moves differ by more than 0.3 points (or 2 cents), the largest by 0.0 points",
+     "XOM: latest whole day's close gap 0.00%; 0 of 292 daily moves differ by more than 0.3 points (or 2 cents), the largest by 0.0 points",
+     "ZM: latest whole day's close gap 0.00%; 0 of 292 daily moves differ by more than 0.3 points (or 2 cents), the largest by 0.0 points"
     ]
    },
    "highs_lows": {
-    "n": 454,
-    "ok": 454,
+    "n": 653,
+    "ok": 653,
     "errors": 0,
     "examples": [],
     "good": [
+     "WMT: highs and lows within 0.5% on 100% of the last 20 whole days",
      "XOM: highs and lows within 0.5% on 100% of the last 20 whole days",
-     "ZM: highs and lows within 0.5% on 100% of the last 20 whole days",
-     "SPY: highs and lows within 0.5% on 100% of the last 20 whole days"
+     "ZM: highs and lows within 0.5% on 100% of the last 20 whole days"
     ]
    },
    "vix_bars": {
@@ -1171,16 +1173,16 @@
     ]
    },
    "late_hours": {
-    "n": 34,
-    "ok": 33,
+    "n": 35,
+    "ok": 34,
     "errors": 0,
     "examples": [
      "UUUU: outside 9:30-4:00 official's newest bar is 32 minutes behind Yahoo's"
     ],
     "good": [
-     "NNE: outside 9:30-4:00 official's newest bar is 0 minutes behind Yahoo's",
      "SPY: outside 9:30-4:00 official's newest bar is 0 minutes behind Yahoo's",
-     "SGOV: outside 9:30-4:00 official's newest bar is 0 minutes behind Yahoo's"
+     "SGOV: outside 9:30-4:00 official's newest bar is 0 minutes behind Yahoo's",
+     "AEM: outside 9:30-4:00 official's newest bar is 0 minutes behind Yahoo's"
     ]
    },
    "nowcast_asia": {
@@ -1203,14 +1205,10 @@
     ]
    },
    "options": {
-    "n": 38,
-    "ok": 21,
+    "n": 62,
+    "ok": 41,
     "errors": 0,
     "examples": [
-     "CCJ 2026-12-18 puts: strikes matched 100%; total open interest differs by 2%; biggest strikes agree; near the money: prices within 10% (or 5 cents) 100%, implied volatility present 100% and within 30% 0%; strike by strike, open interest within 5%: 90%; official open interest is as of 2026-12-07",
-     "UEC 2026-12-11 calls: strikes matched 100%; total open interest differs by 7%; biggest strikes agree; near the money: prices within 10% (or 5 cents) 100%, implied volatility present 50% and within 30% 0%; strike by strike, open interest within 5%: 62%; official open interest is as of 2026-12-07",
-     "UEC 2026-12-11 puts: strikes matched 100%; total open interest differs by 2%; biggest strikes agree; near the money: prices within 10% (or 5 cents) 100%, implied volatility present 50% and within 30% 0%; strike by strike, open interest within 5%: 100%; official open interest is as of 2026-12-07",
-     "UEC 2026-12-24 calls: strikes matched 100%; total open interest differs by 1%; biggest strikes agree; near the money: prices within 10% (or 5 cents) 100%, implied volatility present 100% and within 30% 0%; strike by strike, open interest within 5%: 100%; official open interest is as of 2026-12-07",
      "UEC 2026-12-24 puts: strikes matched 100%; total open interest differs by 0%; biggest strikes agree; near the money: prices within 10% (or 5 cents) 100%, implied volatility present 100% and within 30% 0%; strike by strike, open interest within 5%: 100%; official open interest is as of 2026-12-07",
      "UEC 2026-12-18 calls: strikes matched 100%; total open interest differs by 4%; biggest strikes agree; near the money: prices within 10% (or 5 cents) 100%, implied volatility present 100% and within 30% 0%; strike by strike, open interest within 5%: 56%; official open interest is as of 2026-12-07",
      "UEC 2026-12-18 puts: strikes matched 100%; total open interest differs by 0%; biggest strikes agree; near the money: prices within 10% (or 5 cents) 100%, implied volatility present 100% and within 30% 0%; strike by strike, open interest within 5%: 100%; official open interest is as of 2026-12-07",
@@ -1218,12 +1216,16 @@
      "UEC 2026-12-31 puts: strikes matched 100%; total open interest differs by 0%; biggest strikes agree; near the money: prices within 10% (or 5 cents) 100%, implied volatility present 100% and within 30% 0%; strike by strike, open interest within 5%: 100%; official open interest is as of 2026-12-07",
      "UEC 2027-01-15 calls: strikes matched 100%; total open interest differs by 0%; biggest strikes agree; near the money: prices within 10% (or 5 cents) 100%, implied volatility present 100% and within 30% 0%; strike by strike, open interest within 5%: 100%; official open interest is as of 2026-12-07",
      "UEC 2027-01-15 puts: strikes matched 100%; total open interest differs by 5%; biggest strikes agree; near the money: prices within 10% (or 5 cents) 100%, implied volatility present 100% and within 30% 0%; strike by strike, open interest within 5%: 82%; official open interest is as of 2026-12-07",
-     "DNN 2027-01-15 calls: strikes matched 100%; total open interest differs by 0%; biggest strikes agree; near the money: prices within 10% (or 5 cents) 100%, implied volatility present 0% and within 30% 0%; strike by strike, open interest within 5%: 100%; official open interest is as of 2026-12-07"
+     "DNN 2027-01-15 calls: strikes matched 100%; total open interest differs by 0%; biggest strikes agree; near the money: prices within 10% (or 5 cents) 100%, implied volatility present 0% and within 30% 0%; strike by strike, open interest within 5%: 100%; official open interest is as of 2026-12-07",
+     "AEM 2028-01-21 puts: strikes matched 100%; total open interest differs by 14%; biggest strikes agree; near the money: prices within 10% (or 5 cents) 100%, implied volatility present 100% and within 30% 100%; strike by strike, open interest within 5%: 100%; official open interest is as of 2026-12-07",
+     "ALB 2027-05-21 calls: strikes matched 100%; total open interest differs by 45%; biggest strikes DIFFER; near the money: prices within 10% (or 5 cents) 100%, implied volatility present 100% and within 30% 100%; strike by strike, open interest within 5%: 92%; official open interest is as of 2026-12-07",
+     "ALB 2027-05-21 puts: strikes matched 100%; total open interest differs by 55%; biggest strikes agree; near the money: prices within 10% (or 5 cents) 100%, implied volatility present 100% and within 30% 100%; strike by strike, open interest within 5%: 78%; official open interest is as of 2026-12-07",
+     "ALB 2027-08-20 calls: strikes matched 100%; total open interest differs by 2%; biggest strikes agree; near the money: prices within 10% (or 5 cents) 75%, implied volatility present 100% and within 30% 100%; strike by strike, open interest within 5%: 100%; official open interest is as of 2026-12-07"
     ],
     "good": [
-     "CEG 2027-01-15 puts: strikes matched 100%; total open interest differs by 1%; biggest strikes agree; near the money: prices within 10% (or 5 cents) 100%, implied volatility present 100% and within 30% 100%; strike by strike, open interest within 5%: 90%; official open interest is as of 2026-12-07",
-     "VST 2027-01-22 calls: strikes matched 100%; total open interest differs by 18% (a thin chain: not judged); biggest strikes agree; near the money: prices within 10% (or 5 cents) 100%, implied volatility present 100% and within 30% 100%; strike by strike, open interest within 5%: 100%; official open i",
-     "VST 2027-01-22 puts: strikes matched 100%; total open interest differs by 0% (a thin chain: not judged); biggest strikes agree; near the money: prices within 10% (or 5 cents) 100%, implied volatility present 100% and within 30% 100%; strike by strike, open interest within 5%: 100%; official open int"
+     "ALB 2027-06-17 calls: strikes matched 100%; total open interest differs by 2%; biggest strikes agree; near the money: prices within 10% (or 5 cents) 100%, implied volatility present 100% and within 30% 100%; strike by strike, open interest within 5%: 89%; official open interest is as of 2026-12-07",
+     "ALB 2027-06-17 puts: strikes matched 100%; total open interest differs by 1%; biggest strikes agree; near the money: prices within 10% (or 5 cents) 100%, implied volatility present 100% and within 30% 100%; strike by strike, open interest within 5%: 88%; official open interest is as of 2026-12-07",
+     "ALB 2027-08-20 puts: strikes matched 100%; total open interest differs by 3%; biggest strikes agree; near the money: prices within 10% (or 5 cents) 100%, implied volatility present 100% and within 30% 100%; strike by strike, open interest within 5%: 93%; official open interest is as of 2026-12-07"
     ]
    },
    "short_interest": {
