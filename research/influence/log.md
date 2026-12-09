@@ -422,3 +422,22 @@ Dec 7 JBIC/NEXI + LEU investor day, Dec 11 CR, Dec 15 PJM auction, Dec 21 EL27-1
 - Next run: thread 3 (political money and lobbying). First check: EL27-21 order, Hazle Twp Dec 7 result, Texas PUC Dec 3
   outcomes, Dec 10 ERCOT audit reports and OPSB hearing, Dec 11 CR deadline, Dec 15 PJM auction close, Dec 21 EL27-11
   answers, Dec 22 BRA results. Thread 4 to-do stands: verify the Energy Fuels CEO name in the map.
+
+## 2026-12-09 04:50 ET, thread 3 (political money and lobbying): one dated update (stopgap vote today); nothing else new
+- Quick check (5 searches, 3 pages via one reader): no new lobbying, PAC, uranium Section 232 or nuclear-bill action since the
+  Dec 5 thread-3 entry. Hazle Twp Dec 7 vote: still no published result (newest items Nov 2025 and Jun 2026, on file).
+- NEW: the House votes today (Wed Dec 9) on a clean stopgap to Mar 19 2027 (MilCon-VA, legislative branch to Sep 30 2027),
+  reportedly under suspension (two-thirds). Senate: Thune filed cloture Dec 3 on H.R. 2913 as the vehicle for a broader package;
+  Monday's procedural vote postponed; Democrats want Iran war-funding limits. Lapse 11:59 pm Fri Dec 11. No DOE, NRC, nuclear,
+  uranium, grid or data-center provision in any of the three reports (secondary press; congress.gov not read).
+- Verdict: calendar, not a trade (round 116: past lapses and averted deadlines show nothing that holds in both eras). If the
+  stopgap passes, the next deadline is Mar 19 2027 and Centrus' HALEU cascade stays unfunded until FY2027 bills pass.
+- Written: desk fact 90 (shutdown) updated with Dec 9 status; map: Dec 9 House vote, Dec 11 lapse, Mar 19 2027 deadline added.
+  Price files linked; no test, 0 variants.
+- DATA REQUESTS FOR THE VM: (1) congress.gov API: the House stopgap's bill number, text and roll call (Dec 9), and Senate action on
+  H.R. 2913 (Dec 9-11); (2) still open: FERC eLibrary EL27-21 issuances Dec 7-9; PUCT 59399/58000 filings Dec 3-8 and Dec 3
+  minutes; Hazle Township Dec 7 minutes; H.R. 2347 public-law number; EDGAR SC 13D/13G Dec 1-5 (NuScale 13G); USAspending Gen III+
+  SMR awards; LDA Q4 LD-2s after Jan 20.
+- Next run: thread 4 (ownership and boards). First check: stopgap outcome (Dec 9 House, Dec 11 lapse), EL27-21 order, Hazle Twp
+  result, Dec 10 ERCOT audit reports and OPSB hearing, Dec 15 PJM auction close, Dec 16 EL26-67 answers, Dec 17 PUC meeting.
+  Thread 4 to-do stands: verify the Energy Fuels CEO name in the map.
