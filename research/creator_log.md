@@ -612,3 +612,12 @@ Rotation: 1 insiders/holders -> 2 government/regulators -> 3 people -> 4 idea la
   (out-of-sample for round118), PUC Comanche Peak + 4CP rule result (default approval Sat Dec 12), Dec 9 FINRA short interest,
   Dec 11 CR. Thread 1 next time: Form 4s filed Dec 7-14 from the bot's feed. Thread 4 next time: volatility-pause test once
   halts_history.csv exists; the round136 power-price stock test still needs EIA's files.
+
+## 2026-12-09 ~00:45 UTC, thread 2 (government: quick check)
+- Owner questions: none open. price files: LINKED (not read). Web: two searches, no page read.
+- nothing new: DOE results were the known $2.7B enrichment awards, HALEU rounds and the $11M HALEU-package awards; trade-rule
+  results were the known Section 232 refusal and Russian-ban waiver pages (all on file). Decision-Makers checked FERC EL27-21,
+  NRC permits, Texas PUC and Hazle Twp at 16:51 ET Dec 8 (nothing new), so not repeated. No fact, no test, 0 variants.
+- Next run: thread 3 (people). Record first: UEC results Dec 10, Dec 11 CR, Dec 11 Russell/Dec 18 S&P index days, Oracle Dec 14,
+  PJM auction close Dec 15 / results Dec 22, any EL27-21 order. Thread 4 next time: volatility-pause test once halts_history.csv
+  exists; round136 power-price test still needs EIA's files.
