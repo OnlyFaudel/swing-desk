@@ -774,3 +774,25 @@ One entry per run: time, what was picked up (and from which log), what was found
   Decision-Makers thread 5 (DOE light-water SMR awards, context; no dated decision added). The Hunter closed its last two queue
   items. Pattern Lab ledger and pattern queue unchanged since Dec 5 12:24 ET. Run 1's still-open list stands (first up Monday:
   LEU investor day Dec 7, FERC on EL27-21 by Dec 8).
+
+## 2026-12-09 ~06:05 UTC (01:05 ET, run 1 of the night, CEG's three outages)
+- price files: LINKED (`python3 datarepo.py link ../swing-desk-data` ok; data through Dec 8).
+- Owner questions: none open (research_queue 51 items, none "from": "owner"). Radar: inbox empty, every spot has a cause.
+- Picked: the CEG outage question the Questioner has queued ten times since Nov 27 (Dresden 3 / Peach Bottom 2 / Salem 1
+  return dates, cause, MW cost vs the Dec 4 -5.87%), still unanswered; the Dec 6 "On Dec 8, pull the NRC Power Reactor
+  Status report ..." item is the fullest version.
+- Found (NRC status pages Dec 3-8, NRC event reports Nov 30 / Dec 2 / Dec 3 / Dec 8, Constellation fact sheet, official
+  daily prices; no script, 0 variants): Dresden 3 down Nov 29 - Dec 4, 35% Dec 5-6, 100% Dec 7 (BACK, 8 days, 9 days after
+  its refuel). Peach Bottom 2 (50/50 CEG/PSEG) 0% since Dec 3, 25 days after its refuel; return date unknown. Salem 1 day 66,
+  unknown. No NRC event report for any of the three (so no reported scram; cause not public), no company release. Rough
+  cost ~$50M together (~$50/MWh assumption) vs ~$4.4B lost on Dec 4; CEG rose +5.7% / +3.0% on Dec 1-2 with Dresden 3
+  already down, and PEG (co-owner of two of them) barely moved Dec 4. CEG lagged VST/TLN by ~1.9 pts on Dec 4; not from
+  outages.
+- Verdict: desk fact 207 (event, expires Dec 31), answers_question = the Dec 6 "On Dec 8, pull ..." item; Salem fact 96 got a
+  Dec 9 line. The other nine outage items (Nov 27 x1, Nov 28 x1, Dec 3, Dec 4, Dec 6 x2, Dec 7, Dec 8, plus the Nov 27 Salem
+  one) are answered by the same fact: later runs should not redo them (only one key can be set per fact, so they stay on the
+  queue until the Questioner drops them).
+- Still open: Peach Bottom 2 / Salem 1 returns (check reactors.csv, not the web); FERC on EL27-21 (auction window opens
+  today Dec 9); Texas PUC 59399 / 58000 (VM data request); LEU Dec 7 investor day financing; Dec 9 Fed and FINRA short
+  interest; Dec 10 ERCOT reports; round135 waits for macro_release_dates.json; year_end_wide decision before Dec 18;
+  ASPI EDGAR check (Dec 8 Questioner items).
