@@ -1046,5 +1046,23 @@
   "plug_in": "EDGAR submissions JSON for Centrus (CIK 0001065059: https://data.sec.gov/submissions/CIK0001065059.json, no key, SEC fair-access User-Agent). On each new 8-K (form '8-K', items 7.01/8.01/2.02), read the filing index and pull exhibits 99.x: for this event ex99.2 = press release, ex99.1 = full investor-day slides. Store the text in the vault with EDGAR's acceptance time as 'seen'. Same pattern works for every core U.S. filer; history.py/insiders.py already read this API.",
   "status": "proposed",
   "found_at": "2026-12-08 19:20"
+ },
+ {
+  "for": "frontier-federal-register-history",
+  "need": "Federal Register documents (NRC, DOE, FERC rules and notices) as a dated history: when each became public, not just its printed date",
+  "source": "FederalRegister.gov API (Office of the Federal Register / GPO), no key",
+  "url": "https://www.federalregister.gov/reader-aids/developer-resources/rest-api",
+  "also": [
+   "https://www.federalregister.gov/api/v1/public-inspection-documents.json",
+   "https://www.federalregister.gov/reader-aids/using-federalregister-gov/understanding-public-inspection"
+  ],
+  "cost": "free",
+  "how": "plain HTTP JSON API, no key (docs: 'No API keys are needed')",
+  "terms_ok": true,
+  "history": "Printed documents: the whole online FR (1994 on). Public-inspection records with their filing time: 'available since November 2011' (docs page), so all of our 2016-20 and 2021-26 halves are covered.",
+  "first_public": "filed_at of the public-inspection record, e.g. 2026-04-29T12:45:00Z (= 8:45 AM ET) for a document printed 2026-04-30. Regular filings go on display at 8:45 AM ET the business day before printing; 'special filings' come at other times, sometimes several days early, and stay on display until printed. Rule: known at filed_at; a filing after 9:30 AM ET counts from the next session (as round 131 did with the Oct 22 4:15 PM filing). Only if a document has no public-inspection record, fall back to publication_date at the open.",
+  "plug_in": "Two passes, both JSON. (1) Documents: GET https://www.federalregister.gov/api/v1/documents.json with conditions[agencies][]=nuclear-regulatory-commission (also energy-department, federal-energy-regulatory-commission), conditions[publication_date][gte]/[lte] one month at a time (the API pages through at most 2000 results per search: 'use the date range filters'), fields document_number, publication_date, type, title, agencies, action, docket_ids, regulation_id_numbers, cfr_references, effective_on, html_url. (2) Filing times: GET https://www.federalregister.gov/api/v1/public-inspection-documents.json for each business day since 2016 (the docs' 'By Date' call: every document on the desk that day, since Nov 2011); keep document_number, filed_at, filing_type, publication_date, type, agencies, title, pdf_url; join on document_number and keep the EARLIEST filed_at seen. ~2,750 calls for 2016-2026, once; then one call a day. The by-date parameter name (likely conditions[available_on]=YYYY-MM-DD) and the per_page maximum were not shown in the copy of the docs read: check one response before the backfill. Save to the private repo (it is public-record text, but it sits beside price tests); the event lab's family 'Federal Register rule days for regulated owners' then reads it with known-at = filed_at.",
+  "caveats": "Use the API, not the HTML pages: federalregister.gov's /public-inspection/ and newer /documents/ pages refused our reader as disallowed by robots.txt, the JSON API did not. No rate limit is stated; go slow (1 request a second). The 'Registration for Public API' notices printed Sep-Nov 2026 (FR Doc 2026-19832, 2026-23316, 2026-17837) are a Labor Department information collection, not a key requirement for this API. Volume is mostly routine notices (meetings, licence amendments); filter to type Rule / Proposed Rule plus notices with an RIN or the words 'final rule', 'policy statement', 'Part 53/57' before testing, and count every filter as a variant.",
+  "status": "proposed"
  }
 ]
