@@ -621,3 +621,15 @@ Rotation: 1 insiders/holders -> 2 government/regulators -> 3 people -> 4 idea la
 - Next run: thread 3 (people). Record first: UEC results Dec 10, Dec 11 CR, Dec 11 Russell/Dec 18 S&P index days, Oracle Dec 14,
   PJM auction close Dec 15 / results Dec 22, any EL27-21 order. Thread 4 next time: volatility-pause test once halts_history.csv
   exists; round136 power-price test still needs EIA's files.
+
+## 2026-12-09 ~08:50 UTC, thread 3 (people)
+- Owner questions: none open. price files: LINKED (LEU/SPY closes read, percentages only). Web: three searches, three pages read
+  through the fetch helper. Hyperscaler/Sprott/Kazatomprom searches surfaced only old items (Meta Jan 2026 deals, 2025 reports).
+- Found: Centrus (LEU) Dec 7 investor day: 96 cascades by 2033 (13 years earlier), 2026 capex guidance raised to $500-650M, revenue
+  to $500-550M, CFO openly on dilution worries and "capital markets" as an option. LEU -10.7% Dec 7 vs SPY -1.0%; week before -2.3%
+  vs SPY 0.0%. Out-of-sample for round118: agrees (pre-event sag, no pop to chase).
+- Verdict: one event fact added (LEU, watch for a raise; a filing is a risk day, not a buy). Out-of-sample note appended to the
+  rejected investor-day fact. No test, 0 variants.
+- Next run: thread 4 (idea lab) only if halts_history.csv or EIA's power files exist; otherwise thread 1 (Form 4s Dec 7-14 from the
+  bot's feed; any LEU S-3/424B/convertible filing). Record first: UEC results Dec 10, Dec 11 CR, Dec 11 Russell/Dec 18 S&P index
+  days, Oracle Dec 14, PJM auction close Dec 15 / results Dec 22, any EL27-21 order.
