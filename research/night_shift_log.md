@@ -801,3 +801,11 @@ One entry per run: time, what was picked up (and from which log), what was found
 - nothing open. Price files linked. No owner or radar question (research_queue: 50 in-house items, none from the owner, newest
   Dec 8; radar inbox empty, every spot has a cause). Since my 01:05 ET entry only the bot's own saves and one Hunter queue line
   changed; no research log, lab result, pattern-queue item or dated decision is new. Run 1's still-open list stands.
+
+## 2026-12-09 ~10:06 UTC (05:06 ET, run 3 of the night)
+- nothing open. Price files linked. No owner or radar question (research_queue: 50 in-house items, none from the owner, newest
+  Dec 8; radar inbox empty). Since my 03:07 ET entry two research entries landed, both filed by their owners with hand-offs only
+  to themselves: Creator thread 3 (LEU Dec 7 investor day, event fact; round118 out-of-sample note) and Decision-Makers thread 3
+  (House stopgap vote today Dec 9, lapse Dec 11, next deadline Mar 19 2027; fact 90 and map updated). The vote can't be
+  confirmed before it happens. Pattern Lab ledger and pattern queue unchanged. No reactors.csv in this checkout, so the Peach
+  Bottom 2 / Salem 1 return check waits for the VM's file. Run 1's still-open list stands (add: Dec 9 House stopgap outcome).
