@@ -1091,5 +1091,32 @@
   "caveats": "Unmeasured density is the main risk: fund pages are captured often, WNA's table and NRC schedule pages may be captured only every few weeks before 2021. Publishers can block or exclude the Wayback Machine (the archive's own FAQ discusses it), so an empty CDX result means 'excluded or never captured', not 'unchanged'. Script-rendered tables (Global X holdings, Sprott charts) may be missing from captures. Do this on the VM, not in a chat run.",
   "status": "proposed",
   "found_at": "2026-12-09 07:12"
+ },
+ {
+  "for": "frontier-gdelt-bigquery",
+  "need": "Dated history of world news by language, to test whether local-language stories (Kazakh, Russian, French) on uranium supply shocks came before the English wires",
+  "source": "The GDELT Project 2.0 (Events, Mentions and Global Knowledge Graph), in Google BigQuery's public datasets and as raw 15-minute files",
+  "url": "https://www.gdeltproject.org/data.html",
+  "also": [
+   "https://www.gdeltproject.org/about.html",
+   "https://blog.gdeltproject.org/gdelt-2-0-our-global-world-in-realtime/",
+   "https://blog.gdeltproject.org/the-datasets-of-gdelt-as-of-february-2016/",
+   "https://blog.gdeltproject.org/?p=1369",
+   "https://blog.gdeltproject.org/translingual-2-0-now-online/",
+   "https://hackage.haskell.org/package/gdelt/docs/GDELT-V2-GKG.html",
+   "https://chengjun.github.io/mybook/03-gdelt.html",
+   "https://cloud.google.com/blog/products/data-analytics/query-without-a-credit-card-introducing-bigquery-sandbox",
+   "https://docs.cloud.google.com/bigquery/docs/sandbox?csw=1"
+  ],
+  "cost": "free (BigQuery: first 1 TiB of query a month free; sandbox needs no card but caps storage at 10 GiB and expires tables after 60 days)",
+  "how": "BigQuery SQL on the public GDELT 2.0 tables, every query capped with maximum_bytes_billed; or plain HTTP download of the 15-minute files listed on data.html",
+  "terms_ok": true,
+  "terms_note": "about.html: 'available for unlimited and unrestricted use for any academic, commercial, or governmental use of any kind without fee'; any use or redistribution must cite the GDELT Project and link gdeltproject.org. Put that citation on any report built from it. Using BigQuery on the VM's own GCP project is not a sign-up, but turning the API on there is Faudel's call (billing applies past 1 TiB/month unless capped).",
+  "history": "GDELT 2.0 (15-minute updates, 65 machine-translated languages incl. Kazakh, Russian and French) starts late morning Feb 19 2015, so all 15 dated supply events in desk_facts (2017-2026) are inside it. GDELT 1.0 events go back to 1979 but are daily and English-sourced, no use for a who-came-first test. Translingual 2.0 (more languages) from Jan 13 2022: language coverage changes mid-sample.",
+  "known_at": "Use the 15-minute batch stamp (GKG GKGRECORDID 'YYYYMMDDHHMMSS-X', '-TX' for translated records; Events DATEADDED) as the latest time a story was public; V2.1DATE is the article's own publication time (documented as such), an earlier bound. A batch after 9:30 AM ET counts for the next session.",
+  "plug_in": "VM, step 0 (~5 small queries, each capped at 2 GB): list the tables in the gdelt-bq.gdeltv2 dataset and confirm which GKG table is date-partitioned and that translated ('-T') records sit in it; count records per day for each event window to spot GDELT outages. Step 1: for each of the 15 supply events, pull GKG rows for +-3 days around the first-public date whose themes/organizations/locations hit Kazatomprom, Cameco, uranium with Kazakhstan, Niger or Saskatchewan; keep only GKGRECORDID, V2.1DATE, SourceCommonName, DocumentIdentifier, TranslationInfo (source language). Step 2: per event, earliest translated batch vs earliest English batch vs the desk's first-public time. Save the small result table to the private repo's research side (no prices in it).",
+  "prior": "Low. Kazatomprom and Cameco publish their own releases in English before the US open or after hours (10 of the 15 events), so a local-language lead is only plausible for Niger (3) and Kazakhstan unrest (1), and Round 95 found the Niger headlines did nothing to our miners on the day. Kill test as written: no lead on the events.",
+  "status": "route found; needs Faudel's OK to turn on BigQuery on the VM's project (or use the raw files); then the VM runs step 0",
+  "found": "2026-12-09"
  }
 ]
