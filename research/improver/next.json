@@ -2,6 +2,17 @@
  "about": "The Improver's queue (research/improver/next.json). Items: id, what, why, source, status (open | testing | shipped | failed | benched), family, added, updated. The 3 most important open items come first: the bot's 8:45 PM 'Before the open' post shows them as what the team is improving next.",
  "items": [
   {
+   "id": "imp-20261208-1",
+   "what": "Price files: days a stock didn't trade (volume 0) read as 0% returns in every history test. Leave them out in officialdaily.load (NaN, like days before a listing), then rerun the whole-account simulator and the islands' hold-the-field numbers",
+   "why": "73 of 676 tickers have them: TLN 1,902 days ($14 while private, Dec 2016-July 2024), SIM 769, NIO 611, ADPT 532, DO 486. TLN is one of our 10 and one of three power producers: its fake flat years pull group averages, typical moves and any 'hold the field' figure. Fixed in event cards only (Dec 8).",
+   "source": "improver review of the earnings cards, Dec 8",
+   "status": "open",
+   "family": "data_quality",
+   "added": "2026-12-08",
+   "updated": "2026-12-08",
+   "proof": "baseline vs masked: research/earned_sizing.py account return and worst drop, round 160 vs_hold for each island; check no consumer drops whole rows on NaN"
+  },
+  {
    "id": "imp-20261205-1",
    "what": "Catch-up at the close: run it through the whole-account simulator before anything is built",
    "why": "Round 155: a miner lagging the other four by 5+ points at 3:45 PM on a day they are up 2%+, bought at the close and sold at the next close, made +1.03% after costs (t 2.62, bar 2.26, both halves up, 136 days in 11 years). Proves it: the simulator's account is not worse on return and worst drop with it as a small rule; it survives without UEC and NXE; the closing-auction fill is realistic at 3:50 PM. Kills it: any of those failing, or since-2021 staying near t 1.4 with 2027 data. If it passes, it becomes a code island in shadow.",
@@ -10,6 +21,17 @@
    "family": "catch_up",
    "added": "2026-12-05",
    "updated": "2026-12-05"
+  },
+  {
+   "id": "imp-20261208-2",
+   "what": "LEU results days: a hedge or size cut when we hold LEU into its results",
+   "why": "LEU moves 11.8% close-before to close-after on 15 results days (2023-26) vs 3.8% other days, size t 4.32 over bar 3.06; direction +4.06% avg, t 1.0. 2016-20 empty, so only one half. The card's hedge check now fires automatically if we hold LEU; whether to cut size into results needs the simulator.",
+   "source": "earnings cards, Dec 8",
+   "status": "open",
+   "family": "event_cards",
+   "added": "2026-12-08",
+   "updated": "2026-12-08",
+   "proof": "simulator: skip or halve LEU entries that would hold through a results day; account return and worst drop vs research/earned_sizing.json"
   },
   {
    "id": "imp-20261204-0",
@@ -106,10 +128,11 @@
    "what": "Event cards: past earnings days per ticker from EDGAR 8-Ks and 6-Ks",
    "why": "Faudel Dec 2 open item: earnings cards need each ticker's past report days to split reactions",
    "source": "Faudel 2026-12-02",
-   "status": "open",
+   "status": "shipped",
    "family": "event_cards",
    "added": "2026-12-02",
-   "updated": "2026-12-02"
+   "updated": "2026-12-08",
+   "result": "shipped 0490d7a: per-company results days, own group, 2-session window; 13 companies, 3-24 days each, none clears on direction; LEU on size"
   },
   {
    "id": "imp-20261202-8",

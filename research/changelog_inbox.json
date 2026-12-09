@@ -390,6 +390,27 @@
    "what": "World brief Dec 6: the week turns on Wed 2 PM to Thu 8:30 AM (Fed hike into falling payrolls, Broadcom, CPI, UEC), a market-wide push on our 3x-market names rather than any nuclear headline",
    "why": "First brief: 11 graded expectations (7 facts, 4 prices; confidence 55-92%), 4 desk facts. Last week's grade: none yet (no claim graded; 4 thesis claims open, none due).",
    "family": "world_brief"
+  },
+  {
+   "id": "imp-20261208-earncards",
+   "at": "2026-12-08 19:20",
+   "by": "improver",
+   "kind": "shipped",
+   "what": "Earnings cards now test each company on its own past results days (UEC's Dec 10 card said 'no test yet, 0 past releases')",
+   "why": "UEC: 9 results days 2024-26 from SEC filings, -0.94% avg close-before to close-after, typical move 2.96% vs 3.61% other days; verdict nothing (strongest t -0.66 vs bar 3.06, 107 tests). Across 13 companies none clears the bar on direction; LEU's moves are bigger on results days (11.8% vs 3.8%, t 4.32), all since 2023. Also: TLN's 1,902 non-trading days (volume 0, $14) no longer count as 0% days on the cards. t50, 10 new checks; ALL PASSED 72.",
+   "family": "event_cards",
+   "commit": "0490d7a",
+   "for": "imp-20261202-7"
+  },
+  {
+   "id": "imp-20261208-stale",
+   "at": "2026-12-08 19:20",
+   "by": "improver",
+   "kind": "next",
+   "what": "Found: 73 of 676 tickers in the price files have days with volume 0 that read as 0% returns (TLN 1,902 days while it was private, SIM 769, NIO 611); every history test reads them as real days",
+   "why": "Fixed inside the event cards tonight; the central fix in officialdaily.load moves every baseline, so it waits for a simulator rerun (queue imp-20261208-1).",
+   "family": "data_quality",
+   "for": "imp-20261208-1"
   }
  ]
 }

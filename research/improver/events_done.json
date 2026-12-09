@@ -15,6 +15,11 @@
    "key": "agent missed its schedule: Misses Review|misses",
    "done": "2026-12-03",
    "how": "false alarm: the review ran and posted at 4:30 PM; the clock read a key nothing writes. Fixed (commit 1879f0d, tests/t66_clock_misses.py)."
+  },
+  {
+   "key": "build the test for earnings cards|earnings-2026-12-10-uec-earnings-date-announced-by-the-company",
+   "done": "2026-12-08",
+   "how": "earnings cards read each company's own results days from memory/earnings_dates.json (SEC 8-K 2.02, 10-Q/10-K, results 6-Ks); UEC's card: 9 days, verdict nothing (t -0.66 vs bar 3.06); commit 0490d7a, tests/t50_events.py; card re-requested in research/events/requests.json"
   }
  ]
 }

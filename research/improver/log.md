@@ -203,3 +203,37 @@ what's next.
   (rounds 152-154) was not re-read line by line, only their result files against the numbers reported.
 - Next: catch-up through the simulator; Monday's checks (analyst reasons, the wider sweep, the card-break count,
   first skip grades); the Postmortem's banked-jump miss.
+
+## 2026-12-08 19:07, Tuesday (weekday run; first run since my task was paused Dec 6-7)
+
+- Price files: linked. Suite: ALL PASSED 72 (the run needed requirements.txt installed first; 22 tests failed on a
+  missing feedparser before that, not on the code). Pushcheck Go.
+- Rollbacks: none since Dec 5 (memory/changelog.json: 7 starts, Dec 5-8, no rollback). Agent and job misses: none open.
+  Claim checks: 2 posts (Dec 5), 2 claims marked unverified, nobody went along; no candidate needed.
+- **Shipped: earnings cards test each company on its own results days** (0490d7a). The open request (UEC's Dec 10 card,
+  "only 0 past releases") came from past_days reading the shared seed file, which has no per-company days, while
+  memory/earnings_dates.json held 3-24 results filings per company. Now: the company's own filings (8-K 2.02,
+  10-Q/10-K, results 6-Ks, one per release), the company measured first, every group from the close before to the
+  close after (release times aren't on file), other days without overlapping windows, the bar counting each company.
+  UEC Dec 10: 9 days, -0.94% avg, typical move 2.96% vs 3.61%, verdict NOTHING (t -0.66, bar 3.06). 13 companies, 26
+  tests: none on direction; LEU on size (11.8% vs 3.8%, t 4.32, 15 days since 2023; queued imp-20261208-2). Card
+  re-requested for tonight's 8:15 PM run. tests/t50_events.py, 10 new checks, fail on the old code.
+- **Found: non-trading days read as 0% returns.** TLN's file has a $14 close at volume 0 on 1,902 days (taken private
+  Dec 2016, relisted July 2024); 73 of 676 tickers have such days (SIM 769, NIO 611, ADPT 532, DO 486). No fake jump
+  at the relisting (ret starts clean), but the power producers' group carried a flat member for 7 years. Left out of
+  the event cards tonight; the central fix (officialdaily.load) moves every baseline, so it is queued first
+  (imp-20261208-1) with the simulator rerun.
+- Review:
+  - Trades: none since Dec 4 (20 in all). Account $1,049.99 vs peak $1,069.16.
+  - Misses: ASPI +14.9% today, +78% this week, third miss in four weeks; the misses review sent it to the Hunter.
+    BWXT sold early on Thanksgiving, +13.4% since: already tested Dec 1 (30 exit rules, none better).
+  - Skipped setups: 18 graded (Nov 20-24): 13 Level skips that would have filled all hit their stops (-1.59% each),
+    3 armed ones too. Three days, one falling week: no test yet, it counts toward the skip grade (imp-20261201-2).
+  - Exits: nothing new.
+  - Sizing: no tier change (panic_rebound New, 61 bets, t 2.45). Twin -1.78% vs our book -1.22% since Dec 1.
+  - Sources: events 0 sources down; event trials 117, bar 3.09. Spend $6.64 this month.
+  - Agents: no new graded run read tonight (callskill.py's first read Dec 8: right 21% vs 25% base rate).
+  - Playbook: nothing re-tested tonight.
+- Not done: the catch-up simulator run (imp-20261205-1), no breeding child (the earnings feature isn't a
+  pattern_lab feature yet).
+- Next: volume-0 days in officialdaily.load + simulator rerun; catch-up through the simulator; LEU into results.
