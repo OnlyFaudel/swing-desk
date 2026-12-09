@@ -227,3 +227,11 @@ One entry per run: time, beat, what was found, verdict, what the next run on thi
 - Verdict: nothing new. No desk fact, no pattern, no test (0 variants), simulator not run. Beat: 1 run, 0 useful.
 - Data request for the bot (VM): first-complaint filing dates 2016-26 for the 84 and the wide set from the Stanford Securities Class Action Clearinghouse or CourtListener, saved as research/events/class_actions.json (dates, court, case number, class period end).
 - Next run on this beat: with that list (or one built from search), test 5 and 20 sessions after the first complaint vs the S&P and vs the same stocks' other 10%+ drops, 2016-20 and 2021-26, clustered by day; expect few events before 2021.
+
+## 2026-12-09 ~13:25 UTC (run 26) - beat: short_interest (run 3, quick check, nothing new)
+- Owner questions: none open (no "from": "owner" item in state.json's research_queue).
+- Price files: linked (`python3 datarepo.py link ../swing-desk-data` OK); not read this run.
+- Beat pick: frontier_scan (1.02) ran inside 24 hours; eight beats tied at 0.789, short_interest has the oldest last run (Dec 1 ~05:45 UTC). Not a 5th run (next new beat at run 30).
+- Quick check (2 searches, 1 fetch): no new activist short report on our names since Dec 1. The one case not in round101's list: Iceberg Research, "Deep Fission: A Money Pit", Sep 24 2026, on FISN (wide set, not the 84): -10.9% that day to $6.95 (IPO $16, June), four law-firm probes after (source: https://www.neimagazine.com/news/deep-fission-faces-financial-scrutiny/, Oct 14 2026). It fits the filed rejected verdict (~-10% day 0) and is not new since the last run.
+- Verdict: nothing new. No desk fact, no pattern, no test (0 variants), simulator not run. Beat: 3 runs, 1 useful.
+- Next run on this beat (run 4): add the FISN case to round101's list if it is ever rerun; retire the beat unless a new short report lands on our names or a free official borrow-fee source turns up.

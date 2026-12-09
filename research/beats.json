@@ -3,11 +3,11 @@
  "beats": {
   "short_interest": {
    "status": "active",
-   "runs": 2,
+   "runs": 3,
    "useful": 1,
    "focus": "FINRA short interest (twice a month), days to cover, short-volume ratios and any public borrow-fee data for our names; crowded shorts that could squeeze, and what squeezes did before",
-   "last_run": "2026-12-01",
-   "note": "Run 1: FINRA short interest (2018-26) and daily short volume (2009-26) tested, 202 variants: no signal (rejected fact); current crowding snapshot filed as context. Next: activist short-report event study or borrow-fee data; else retire. Run 2: 8 activist short reports 2023-26 (round101_short_reports.py, 38 variants): ~-10% vs URA on day 0, big-drop cases kept sliding (20d -9% vs URA, t -1.1, n 8), no rule; stock-specific crashes rebound like sector-wide ones (rejected fact); queued exp-20261201-1. Next: only if a new short report lands on our names (log its day-0 size) or borrow-fee data appears; otherwise retire at run 4 per the rule."
+   "last_run": "2026-12-09",
+   "note": "Run 1: FINRA short interest (2018-26) and daily short volume (2009-26) tested, 202 variants: no signal (rejected fact); current crowding snapshot filed as context. Next: activist short-report event study or borrow-fee data; else retire. Run 2: 8 activist short reports 2023-26 (round101_short_reports.py, 38 variants): ~-10% vs URA on day 0, big-drop cases kept sliding (20d -9% vs URA, t -1.1, n 8), no rule; stock-specific crashes rebound like sector-wide ones (rejected fact); queued exp-20261201-1. Next: only if a new short report lands on our names (log its day-0 size) or borrow-fee data appears; otherwise retire at run 4 per the rule. Run 3 (Dec 9): quick check (2 searches, 1 fetch), nothing new since Dec 1 on our names. Only miss found: Iceberg Research's Sep 24 2026 report on Deep Fission (FISN, wide set; -10.9% that day to $6.95, four law-firm probes after), not in round101's list; a 9th case that fits the rejected verdict, not new. Next (run 4): retire unless a new short report on our names or free borrow-fee data appears."
   },
   "etf_flows": {
    "status": "active",
