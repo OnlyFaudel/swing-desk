@@ -633,3 +633,12 @@ Rotation: 1 insiders/holders -> 2 government/regulators -> 3 people -> 4 idea la
 - Next run: thread 4 (idea lab) only if halts_history.csv or EIA's power files exist; otherwise thread 1 (Form 4s Dec 7-14 from the
   bot's feed; any LEU S-3/424B/convertible filing). Record first: UEC results Dec 10, Dec 11 CR, Dec 11 Russell/Dec 18 S&P index
   days, Oracle Dec 14, PJM auction close Dec 15 / results Dec 22, any EL27-21 order.
+
+## 2026-12-09 ~16:45 UTC, thread 1 (insiders and big holders: quick check)
+- Owner questions: none open. price files: LINKED (not read). Web: two searches, no page read.
+- nothing new: the bot's Form 4 feed (through Dec 8) adds only small items: LEU CEO Vexler option exercise + tax withholding
+  Dec 4 (no open-market trade), OKLO GC Narayanadas plan sale ~$12k Dec 4, NNE director Law plan sale ~$63k Dec 3. No insider
+  buy, no new 13D/13G (searches surfaced only the known July UUUU CEO buy and old LEU 13G pages). No fact, no test, 0 variants.
+  halts_history.csv and EIA's power files still missing, so thread 4 stays blocked.
+- Next run: thread 2 (government). Record first: UEC results Dec 10, Dec 11 CR, Dec 11 Russell/Dec 18 S&P index days, Oracle
+  Dec 14, PJM auction close Dec 15 / results Dec 22, any EL27-21 order, any LEU S-3/424B/convertible filing.
