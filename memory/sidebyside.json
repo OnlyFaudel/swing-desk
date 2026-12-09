@@ -1074,8 +1074,8 @@
   },
   "2026-12-09": {
    "still_yahoo": {
-    "n": 41,
-    "ok": 41,
+    "n": 42,
+    "ok": 42,
     "errors": 0,
     "examples": []
    },
@@ -1093,8 +1093,8 @@
     ]
    },
    "intraday_bars": {
-    "n": 1175,
-    "ok": 1169,
+    "n": 1189,
+    "ok": 1183,
     "errors": 0,
     "examples": [
      "DNN: official has 1 of the 4 bars that ended 16+ minutes ago",
@@ -1105,9 +1105,9 @@
      "TLN: newest whole 5m bar's gap 0.00%, bar-to-bar moves within 0.3 points (or 2 cents) 88% of 8"
     ],
     "good": [
-     "NNE: newest whole 5m bar's gap 0.00%, bar-to-bar moves within 0.3 points (or 2 cents) 100% of 71",
-     "SPY: newest whole 5m bar's gap 0.00%, bar-to-bar moves within 0.3 points (or 2 cents) 100% of 71",
-     "SGOV: newest whole 5m bar's gap 0.00%, bar-to-bar moves within 0.3 points (or 2 cents) 100% of 71"
+     "NNE: newest whole 5m bar's gap 0.00%, bar-to-bar moves within 0.3 points (or 2 cents) 100% of 73",
+     "SPY: newest whole 5m bar's gap 0.00%, bar-to-bar moves within 0.3 points (or 2 cents) 100% of 73",
+     "SGOV: newest whole 5m bar's gap 0.00%, bar-to-bar moves within 0.3 points (or 2 cents) 100% of 73"
     ]
    },
    "daily_bars": {
@@ -1147,8 +1147,8 @@
     ]
    },
    "last_price": {
-    "n": 897,
-    "ok": 882,
+    "n": 910,
+    "ok": 895,
     "errors": 0,
     "examples": [
      "SMR: official's newest 5m bar against Yahoo's same bar, gap 1.14%",
@@ -1165,9 +1165,9 @@
      "ASPI: today's price in the daily bars, gap 0.54%"
     ],
     "good": [
-     "SGOV: official's newest 5m bar against Yahoo's same bar, gap 0.00%",
-     "SPY: today's price in the daily bars, gap 0.08%",
-     "CCJ: official's newest 5m bar against Yahoo's same bar, gap 0.08%"
+     "NNE: official's newest 5m bar against Yahoo's same bar, gap 0.19%",
+     "SPY: official's newest 5m bar against Yahoo's same bar, gap 0.05%",
+     "SGOV: official's newest 5m bar against Yahoo's same bar, gap 0.00%"
     ]
    },
    "late_hours": {
@@ -1252,8 +1252,8 @@
     ]
    },
    "fresh_price": {
-    "n": 477,
-    "ok": 450,
+    "n": 491,
+    "ok": 464,
     "errors": 0,
     "examples": [
      "SGOV: official's newest 5m bar is 20 minutes behind Yahoo's",
@@ -1272,7 +1272,49 @@
     "good": [
      "NNE: official's newest 5m bar is 0 minutes behind Yahoo's",
      "SPY: official's newest 5m bar is 0 minutes behind Yahoo's",
-     "SGOV: official's newest 5m bar is 5 minutes behind Yahoo's"
+     "SGOV: official's newest 5m bar is 0 minutes behind Yahoo's"
+    ]
+   },
+   "long_history": {
+    "n": 8,
+    "ok": 2,
+    "errors": 0,
+    "examples": [
+     "CCJ: latest whole day's close gap 0.00%; 2 of 2748 daily moves differ by more than 0.3 points (or 2 cents), the largest by 10.1 points",
+     "NXE: latest whole day's close gap 0.00%; 6 of 2403 daily moves differ by more than 0.3 points (or 2 cents), the largest by 5.6 points",
+     "UEC: latest whole day's close gap 0.00%; 19 of 2748 daily moves differ by more than 0.3 points (or 2 cents), the largest by 3.5 points",
+     "DNN: latest whole day's close gap 0.00%; 0 of 2748 daily moves differ by more than 0.3 points (or 2 cents), the largest by 3.4 points",
+     "UUUU: latest whole day's close gap 0.00%; 23 of 2748 daily moves differ by more than 0.3 points (or 2 cents), the largest by 4.7 points",
+     "BWXT: latest whole day's close gap 0.00%; 4 of 2748 daily moves differ by more than 0.3 points (or 2 cents), the largest by 10.3 points"
+    ],
+    "good": [
+     "LEU: latest whole day's close gap 0.00%; 0 of 2748 daily moves differ by more than 0.3 points (or 2 cents), the largest by 0.7 points",
+     "CEG: latest whole day's close gap 0.00%; 0 of 1216 daily moves differ by more than 0.3 points (or 2 cents), the largest by 0.0 points"
+    ]
+   },
+   "macro_events": {
+    "n": 8,
+    "ok": 5,
+    "errors": 0,
+    "examples": [
+     "macro_dollar_up: futures 76 days, ETF 80, same day 57 (58%)",
+     "macro_gas_up: futures 240 days, ETF 167, same day 137 (51%)",
+     "macro_oil_up: futures 123 days, ETF 110, same day 87 (60%)"
+    ],
+    "good": [
+     "macro_oil_down: futures 138 days, ETF 117, same day 102 (67%)",
+     "macro_yield_down: futures 85 days, ETF 91, same day 66 (60%)",
+     "macro_yield_up: futures 102 days, ETF 93, same day 76 (64%)"
+    ]
+   },
+   "eia_macro": {
+    "n": 2,
+    "ok": 2,
+    "errors": 0,
+    "examples": [],
+    "good": [
+     "gas: Yahoo futures 446 big days since 2016, EIA 699, same day 173 (18%)",
+     "oil: Yahoo futures 261 big days since 2016, EIA 275, same day 239 (80%)"
     ]
    }
   }
