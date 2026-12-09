@@ -1,5 +1,5 @@
 {
-"trials": 19,
+"trials": 21,
 "tests": [
 {
 "date": "2026-11-30",
@@ -991,6 +991,110 @@
 },
 "hurdle_t": 2.43,
 "verdict": "flipped"
+}
+},
+{
+"date": "2026-12-09",
+"key": "nuclear|10|beats|basket_ret_5d<=-6.0&rel_5d<=-5.0&rsi14<=35.0",
+"pattern": {
+"name": "Basket washout laggard: nuclear basket down 6%+ in 5 days, stock lags it by 5+ p",
+"conditions": [
+{
+"f": "basket_ret_5d",
+"op": "<=",
+"v": -6.0
+},
+{
+"f": "rel_5d",
+"op": "<=",
+"v": -5.0
+},
+{
+"f": "rsi14",
+"op": "<=",
+"v": 35.0
+}
+],
+"horizon": 10,
+"universe": "nuclear",
+"claim": "beats",
+"why": "After a sector-wide selloff, the weakest name is where forced sellers (margin calls, fund redemptions) pile in hardest. Once that pressure ends, the stock is cheap against peers and tends to snap back. This is the opposite of the failed 'laggard in a strong basket' test, which had no forced selling.",
+"by": "hunter:reversal"
+},
+"result": {
+"trades": 89,
+"all": {
+"days": 77,
+"avg": 0.42,
+"t": 0.23,
+"won": 47
+},
+"eras": {
+"2008-18": {
+"days": 21,
+"avg": 2.54,
+"t": 0.47
+},
+"2019-26": {
+"days": 52,
+"avg": -0.29,
+"t": -0.2
+}
+},
+"hurdle_t": 2.47,
+"verdict": "flipped"
+}
+},
+{
+"date": "2026-12-09",
+"key": "related|5|beats|ret_1d<=-7.0&spy_ret_1d>=-0.3&vol_ratio>=1.5",
+"pattern": {
+"name": "Idiosyncratic drop on a calm market: stock down 7%+ in a day while the S&P is fl",
+"conditions": [
+{
+"f": "ret_1d",
+"op": "<=",
+"v": -7.0
+},
+{
+"f": "spy_ret_1d",
+"op": ">=",
+"v": -0.3
+},
+{
+"f": "vol_ratio",
+"op": ">=",
+"v": 1.5
+}
+],
+"horizon": 5,
+"universe": "related",
+"claim": "beats",
+"why": "Index and momentum funds sell mechanically on big drops, but with no market panic behind it there is often an overreaction. Using the broader related universe gives enough signals, which the 'stock-specific crash' test lacked. The risk is that real company bad news keeps drifting down, so this one m",
+"by": "hunter:reversal"
+},
+"result": {
+"trades": 360,
+"all": {
+"days": 317,
+"avg": 2.06,
+"t": 2.93,
+"won": 55
+},
+"eras": {
+"2008-18": {
+"days": 146,
+"avg": 1.37,
+"t": 2.05
+},
+"2019-26": {
+"days": 166,
+"avg": 2.69,
+"t": 2.24
+}
+},
+"hurdle_t": 2.47,
+"verdict": "promising"
 }
 }
 ]
