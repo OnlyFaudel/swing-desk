@@ -593,6 +593,27 @@ def past_days(kind, cal_history, gdp_track=None, start="2016-01-01", today=None,
     return [{"day": d} for d in sorted(days) if start <= d < end]
 
 
+def earnings_days(ticker, today=None, doc=None):
+    """A company's past results days we can stand behind: SEC 8-K item 2.02 filings, 10-Q/10-K filings and results 6-Ks
+    (earnings_dates.refresh_past, run on the VM), plus the dates it announced earlier. Filings of the same results a few
+    days apart (a press release, then the 10-Q) count once, at the first. Dec 8 2026: the earnings card read the shared
+    seed file, which has no per-company days, so every earnings card said "only 0 past releases"."""
+    import earnings_dates
+    today = today or dt.date.today()
+    doc = doc or earnings_dates._load()
+    raw = set(doc.get("past", {}).get(ticker) or []) | {r["date"] for r in (doc.get("announced", {}).get(ticker) or []) if r.get("date")}
+    days = sorted(d for d in raw if re.match(r"\d{4}-\d{2}-\d{2}$", str(d)) and "2016-01-01" <= d < str(today))
+    out = []
+    for d in days:
+        if not out or (dt.date.fromisoformat(d) - dt.date.fromisoformat(out[-1]["day"])).days > 20:
+            out.append({"day": d})
+    return out
+
+
+EARN_SPAN = 2  # sessions: the filing day and the next (release times aren't on file; an after-close release's 8-K filed
+               # after 5:30 PM is dated the next day by EDGAR), so the close before to the close after covers either timing
+
+
 def _t(x):
     n = len(x)
     if n < 3:
@@ -612,20 +633,29 @@ def _welch(a, b):
     return (ma - mb) / se if se > 0 else None
 
 
-def reactions(days, R):
-    """Per group: the event days' returns against every other day: mean, share up, typical size, and the tests."""
+def reactions(days, R, span=1, own=None):
+    """Per group: the event days' returns against every other day: mean, share up, typical size, and the tests.
+    span: sessions from the day on (2 = the day and the next, compounded; other days are measured the same way).
+    own: a ticker measured as its own group first (an earnings card's company)."""
     import pandas as pd
     out = {}
     dset = {d["day"] for d in days}
     sur = {d["day"]: d.get("surprise") for d in days if d.get("surprise") is not None}
-    for g, tk in GROUPS.items():
+    groups = ({own: [own]} if own else {})
+    groups.update(GROUPS)
+    for g, tk in groups.items():
         cols = [t for t in tk if t in R]
         if not cols:
             continue
         r = R[cols].mean(axis=1, skipna=True).dropna()
+        if span > 1:
+            g1 = 1 + r
+            r = (g1.rolling(span).apply(lambda x: x.prod(), raw=True) - 1).shift(-(span - 1)).dropna()
         usual = r.abs().rolling(260, min_periods=60).median().shift(1)
         on = r[[str(i.date()) in dset for i in r.index]]
-        off = r[[str(i.date()) not in dset for i in r.index]]
+        # other days: windows that hold none of the event days (with span 2, the day before an event is not "other")
+        near = {str(r.index[j - k].date()) for j, i in enumerate(r.index) if str(i.date()) in dset for k in range(span) if j - k >= 0}
+        off = r[[str(i.date()) not in near for i in r.index]]
         if len(on) < 3:
             out[g] = {"n": int(len(on))}
             continue
@@ -694,19 +724,24 @@ def expectation(rx, n_min=8):
             "basis": f"{n} past releases ({r.get('first')} to {r.get('last')})"}
 
 
-def trials(cal_kinds):
-    """Tests run per event kind: direction and size for each group, plus the surprise split where one exists."""
-    return sum(len(GROUPS) * (3 if k == "gdp" else 2) for k in set(cal_kinds))
+def trials(cal_kinds, earn_tickers=()):
+    """Tests run per event kind: direction and size for each group, plus the surprise split where one exists. Earnings
+    are tested per company (its own group plus the shared ones), so each company with a card adds its own tests."""
+    n = sum(len(GROUPS) * (3 if k == "gdp" else 2) for k in set(cal_kinds) if k != "earnings")
+    if "earnings" in set(cal_kinds):
+        n += (len(GROUPS) + 1) * 2 * max(1, len(set(earn_tickers)))
+    return n
 
 
 def bar_for(n):
     return max(2.0, math.sqrt(2 * math.log(n))) if n > 1 else 2.0
 
 
-def card(e, rx, bar, extra=None, held_groups=(), implied=None):
-    """The card for one upcoming event."""
+def card(e, rx, bar, extra=None, held_groups=(), implied=None, rx_odds=None):
+    """The card for one upcoming event. rx_odds: one-day reactions for the registered odds (graded on the day), when
+    the card's own test is measured over more than one session."""
     v = verdict(rx, bar, held_groups, implied)
-    x = expectation(rx)
+    x = expectation(rx_odds or rx)
     return {"id": e["id"], "event": e["title"], "kind": e["kind"], "when": e["when"], "source": e["source"],
             "expected": (extra or {}).get("expected"), "reactions": rx, "options": implied, "verdict": v, "expectation": x,
             "bar": round(bar, 2), "note": (extra or {}).get("note")}
@@ -891,17 +926,32 @@ def _line(g, r):
             if r.get("n", 0) >= 3 else f"{SHORT.get(g, g)}: too few days")
 
 
-def make_cards(cal, hist, track, R, today, events_, held_groups=(), latest_gdp=None, gdp_now=None, seed=None, nowcast=None):
+def make_cards(cal, hist, track, R, today, events_, held_groups=(), latest_gdp=None, gdp_now=None, seed=None, nowcast=None,
+               earn_doc=None):
     """Cards for these events. latest_gdp: GDPNow (date, %); gdp_now: BEA's latest estimate (quarter, %, updated);
     nowcast: the Cleveland Fed's inflation nowcast as read today (inflation_nowcast)."""
-    n = trials([e["kind"] for e in (cal.get("events") or []) + (cal.get("past") or [])])
+    evs = (cal.get("events") or []) + (cal.get("past") or []) + list(events_)
+    n = trials([e["kind"] for e in evs], {(e.get("tickers") or [""])[0] for e in evs if e["kind"] == "earnings" and e.get("tickers")})
     bar = bar_for(n)
     out = []
     for e in events_:
-        days = past_days(e["kind"], hist, track, today=today, stage=e.get("stage", ""), seed=seed)
-        rx = reactions(days, R)
+        rx_odds = None
+        own = (e.get("tickers") or [None])[0] if e["kind"] == "earnings" else None
+        if own:
+            days = earnings_days(own, today, earn_doc)
+            rx, rx_odds = reactions(days, R, span=EARN_SPAN, own=own), reactions(days, R)
+        else:
+            days = past_days(e["kind"], hist, track, today=today, stage=e.get("stage", ""), seed=seed)
+            rx = reactions(days, R)
         extra = {}
-        if e["kind"] == "gdp":
+        if own:
+            extra["expected"] = ("no free official estimate of a company's results exists (analyst consensus is paid), so the "
+                                 "card shows the size and direction of its own past results days")
+            r0 = rx.get(own) or {}
+            extra["note"] = (f"Past days: {own}'s results filings on EDGAR, close before to close after (times not on file)"
+                             + ("; none before 2021, so 2016-20 can't confirm a trade" if (r0.get("first") or "2021") >= "2021" else "")
+                             + ".")
+        elif e["kind"] == "gdp":
             adv = e.get("stage") in ("advance", "initial", "")
             if adv and latest_gdp:
                 extra["expected"] = f"GDPNow (Atlanta Fed, free and official) {latest_gdp[1]}% as of {latest_gdp[0]}"
@@ -919,8 +969,21 @@ def make_cards(cal, hist, track, R, today, events_, held_groups=(), latest_gdp=N
                 "release tonight (not read, or already released), so the card shows past days without the surprise split")
         elif e["kind"] in ("jobs", "claims", "jolts", "auction_long", "auction_bill"):
             extra["expected"] = "no free official estimate exists for this number, so the card shows the size and direction of past days only"
-        out.append(card(e, rx, bar, extra, held_groups, implied(dt.date.fromisoformat(e["when"][:10]), today)))
+        out.append(card(e, rx, bar, extra, held_groups, implied(dt.date.fromisoformat(e["when"][:10]), today), rx_odds))
     return out, n, bar
+
+
+def traded_only(od, tickers, end, start="2016-01-01"):
+    """Returns with the days a stock didn't trade left out (volume 0). Dec 8 2026: TLN's file carries a $14 close with
+    volume 0 every day from Dec 2016 (taken private) to its July 2024 relisting, 1,902 days of a 0% return that pulled
+    the power producers' typical day toward zero on every card."""
+    R = od.load(tickers, start, end, "ret")
+    try:
+        V = od.load(tickers, start, end, "volume").reindex(index=R.index, columns=R.columns)
+        R = R.mask(V == 0)
+    except Exception as e:
+        print("events volume", type(e).__name__, str(e)[:80])
+    return R
 
 
 def _load_ctx(today, fetch=_get, load_returns=None):
@@ -946,7 +1009,12 @@ def _load_ctx(today, fetch=_get, load_returns=None):
         hist = []
     if load_returns is None:
         import officialdaily as od
-        load_returns = lambda: od.load(sorted({t for g in GROUPS.values() for t in g}), "2016-01-01", str(today), "ret")
+        try:
+            import earnings_dates
+            earn = set(earnings_dates.TICKERS)
+        except Exception:
+            earn = set()
+        load_returns = lambda: traded_only(od, sorted({t for g in GROUPS.values() for t in g} | earn), str(today))
     try:
         nc, nc_err = inflation_nowcast(today, fetch), None
     except Exception as e:

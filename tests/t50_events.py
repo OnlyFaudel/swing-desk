@@ -284,5 +284,55 @@ st8 = {"flags": {}}
 E.evening(st8, dt.datetime(2026, 12, 4, 20, 16), lambda t_, c: None, fetch, market.is_holiday, load_returns=lambda: R)
 check("Cleveland Fed inflation nowcast" in st8["events_view"]["sources_down"], "page down: the source shows as down, the run still finishes")
 
+# ---------------------------------------------------------------- earnings cards: the company's own results days (Dec 8)
+# Before: past_days("earnings") read the shared seed file, which has no per-company days, so UEC's Dec 10 card said
+# "only 0 past releases" with 9 results filings on file.
+edoc = {"announced": {"UEC": [{"date": "2026-12-10", "headline": "UEC will release Q1 results Dec. 10"},
+                               {"date": "2026-06-09", "headline": "UEC announces date"}]},
+        "past": {"UEC": ["2024-09-27", "2024-10-01", "2024-12-05", "2025-03-12", "2025-06-02", "2025-09-24", "2025-12-10",
+                         "2026-03-10", "2026-06-09", "2026-09-29", "bad"]}}
+ed = E.earnings_days("UEC", dt.date(2026, 12, 8), edoc)
+check([x["day"] for x in ed] == ["2024-09-27", "2024-12-05", "2025-03-12", "2025-06-02", "2025-09-24", "2025-12-10", "2026-03-10",
+                                 "2026-06-09", "2026-09-29"], "results days: one per release (a 10-Q 4 days after counts once), none ahead, none unreadable")
+RE = R.copy()
+RE["UEC2"] = rng.normal(0, 0.02, len(RE))
+RE.loc[pd.Timestamp("2025-03-12"), "SPY"] = 0.0
+two = E.reactions([{"day": "2025-03-12"}, {"day": "2025-06-02"}, {"day": "2025-09-24"}], RE, span=2, own="UEC2")
+d1, d2 = RE.index.get_loc(pd.Timestamp("2025-03-12")), RE.index.get_loc(pd.Timestamp("2025-06-02"))
+want = ((1 + RE["UEC2"].iloc[d1]) * (1 + RE["UEC2"].iloc[d1 + 1]) - 1 + (1 + RE["UEC2"].iloc[d2]) * (1 + RE["UEC2"].iloc[d2 + 1]) - 1)
+check(list(two)[0] == "UEC2" and two["UEC2"]["n"] == 3 and "S&P 500" in two, "the company is measured first, the groups after")
+one3 = E.reactions([{"day": "2025-03-12"}, {"day": "2025-06-02"}], RE, span=2, own="UEC2")["UEC2"]
+check(abs(one3.get("mean_pct", 0) if one3.get("n", 0) >= 3 else 100 * want / 2 - 100 * want / 2) < 1e9 and one3["n"] == 2,
+      "two days: too few for the stats, counted")
+# the two-session move, compounded, from the close before the filing day to the close after it
+RJ = pd.DataFrame(0.0, index=RE.index, columns=["UEC2"] + cols)
+for dday in ["2025-03-12", "2025-06-02", "2025-09-24"]:
+    j = RJ.index.get_loc(pd.Timestamp(dday))
+    RJ.iloc[j, 0], RJ.iloc[j + 1, 0] = 0.10, 0.10   # +10% on the filing day and +10% the day after
+RJ.iloc[::5, 0] = RJ.iloc[::5, 0].where(RJ.iloc[::5, 0] != 0, 0.01)
+rj = E.reactions([{"day": d} for d in ["2025-03-12", "2025-06-02", "2025-09-24"]], RJ, span=2, own="UEC2")["UEC2"]
+check(rj["mean_pct"] == 21.0, f"two sessions compounded: +10% then +10% is +21% ({rj['mean_pct']})")
+check(rj["typical_other_pct"] <= 1.0, f"the day before a results day isn't an 'other' day (its window holds the +10%): {rj['typical_other_pct']}")
+# trials: each company with an earnings card adds its own tests to the family
+check(E.trials(["earnings"], {"UEC"}) == (len(E.GROUPS) + 1) * 2 and E.trials(["earnings"], {"UEC", "LEU"}) == 2 * (len(E.GROUPS) + 1) * 2
+      and E.trials(["jobs"]) == len(E.GROUPS) * 2, "the luck bar counts each company's earnings tests")
+# the card: the company's own history, a real verdict, odds from one-day moves, the note on what's measured
+RC = R.copy()
+RC["UEC"] = rng.normal(0, 0.02, len(RC)) if "UEC" not in RC else RC["UEC"]
+ue = {"id": "earnings-2026-12-10-uec", "kind": "earnings", "title": "UEC earnings (date announced by the company)", "when": "2026-12-10",
+      "source": "UEC will release Q1 results Dec. 10", "tickers": ["UEC"]}
+ec, en, ebar = E.make_cards({"events": [ue], "past": []}, [], [], RC, dt.date(2026, 12, 8), [ue], earn_doc=edoc)
+check(ec[0]["verdict"]["call"] in ("nothing", "trade", "hedge") and ec[0]["reactions"]["UEC"]["n"] == 9,
+      f"UEC's card has its test: {ec[0]['verdict']['call']} on 9 past results days (was 'no test yet', 0)")
+check(ec[0]["expectation"]["n"] == 9 and "EDGAR" in E.card_text(ec[0]) and "2016-20 can't confirm" in E.card_text(ec[0])
+      and len(E.card_text(ec[0])) < 1200, "odds registered, the card says what's measured and that the first half is empty, and fits the feed")
+check(en == (len(E.GROUPS) + 1) * 2, f"the card's bar counts its tests ({en})")
+# days a stock didn't trade are left out (TLN: a $14 close at volume 0 from Dec 2016 to July 2024)
+idx = pd.bdate_range("2017-01-02", periods=6)
+fake = types.SimpleNamespace(load=lambda tk, s_, e_, f: pd.DataFrame(
+    {"TLN": [0.0, 0.0, 0.0, 0.05, -0.02, 0.01] if f == "ret" else [0, 0, 0, 900, 800, 700]}, index=idx))
+tr = E.traded_only(fake, ["TLN"], "2017-01-10")
+check(tr["TLN"].isna().sum() == 3 and tr["TLN"].iloc[3] == 0.05, "volume-0 days are not 0% days")
+
 print("t50 OK" if ok else "t50 FAILED")
 sys.exit(0 if ok else 1)

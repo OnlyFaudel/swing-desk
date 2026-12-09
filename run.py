@@ -771,7 +771,7 @@ def licensing_tick(st, now):
 def held_groups(st):
     """The event-card groups we hold a position in (a hedge only makes sense for those)."""
     held = {t for t, lots in (st.get("book") or {}).get("lots", {}).items() if any((L or {}).get("qty", 0) > 1e-6 for L in lots.values())}
-    return tuple(g for g, tk in events.GROUPS.items() if held & set(tk))
+    return tuple(g for g, tk in events.GROUPS.items() if held & set(tk)) + tuple(sorted(held))  # + the companies (earnings cards)
 
 
 def events_tick(st, now):
