@@ -218,3 +218,12 @@ One entry per run: time, beat, what was found, verdict, what the next run on thi
 - Desk impact: agents.py uses ANTHROPIC_API_KEY on the Messages API and config.json caps lifetime spend at budget_total_usd $29.50. Linking that key's org adds $100 a month; the lifetime cap would then stop the bot first, so it needs a monthly cap (Improver, market closed, after Faudel links the org).
 - Verdict: ops desk fact filed (roles improver, engineer; expires 2027-03-08); frontier candidate opened (url, note, status stays needs_owner). No test, 0 variants, no pattern. Beat useful (a term that changes what we build).
 - Next run on this beat: the next never-opened candidate (gdelt-bigquery's free query allowance on Google's own BigQuery pricing page, then the Wayback Machine's terms, wikipedia-views' API limits, kaggle-gpu quota, student-deals).
+
+## 2026-12-09 ~05:25 UTC (run 25) - new beat: securities_litigation (proposed; quick check, nothing new)
+- Owner questions: none open (no "from": "owner" item in state.json's research_queue).
+- Price files: not linked this run (no price read: nothing to test yet).
+- 5th run, so proposed a new beat first: securities_litigation (class actions and law-firm notices on our names; does the release flood after a drop mark a low or a continued slide?). Checked first that nobody tests it: class actions appear only as dated items in the courts/contracts event fact; no study or rule. frontier_scan (top score) ran inside 24 hours, so worked the new beat.
+- Quick check (1 search): only firm reminders on SMR (Pomerantz Dec 5) for the Chang v. NuScale case already filed (D. Or. 3:26-cv-02483, Nov 11 2026; lead-plaintiff deadline Jan 11 2027). Nothing new for OKLO, NNE, LEU, LTBR, UEC. Source seen: https://www.placera.se/pressmeddelanden/nuscale-pomerantz-law-firm-announces-the-filing-of-a-class-action-against-nuscale-power-corporation-and-certain-officers-smr-20261205
+- Verdict: nothing new. No desk fact, no pattern, no test (0 variants), simulator not run. Beat: 1 run, 0 useful.
+- Data request for the bot (VM): first-complaint filing dates 2016-26 for the 84 and the wide set from the Stanford Securities Class Action Clearinghouse or CourtListener, saved as research/events/class_actions.json (dates, court, case number, class period end).
+- Next run on this beat: with that list (or one built from search), test 5 and 20 sessions after the first complaint vs the S&P and vs the same stocks' other 10%+ drops, 2016-20 and 2021-26, clustered by day; expect few events before 2021.
