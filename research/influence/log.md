@@ -472,3 +472,20 @@ Dec 7 JBIC/NEXI + LEU investor day, Dec 11 CR, Dec 15 PJM auction, Dec 21 EL27-1
   Township Dec 7 minutes; EDGAR SC 13D/13G Dec 1-5 (NuScale 13G); USAspending Gen III+ SMR awards; LDA Q4 LD-2s after Jan 20.
 - Next run: thread 1 (local and state). First check: Hazle Twp Dec 7 result, stopgap outcome (Dec 11 lapse), EL27-21 order,
   Dec 10 ERCOT audit reports and OPSB hearing, Dec 15 PJM auction close, Dec 16 EL26-67 answers, Dec 17 PUC meeting.
+
+## 2026-12-10 16:50 ET, thread 1 (local and state): nothing new that moves our stocks
+- Quick check (3 searches, 2 pages via one reader): Hazle Twp Dec 7 vote still has no published result (newest items Nov 2025
+  rejection and Jun 2026 six-month pause, on file). Stopgap: no published result for the Dec 9 House vote (search returned the
+  Sep 2026 stopgap); lapse still 11:59 pm Fri Dec 11.
+- Not on file before, context only: Carbon County (Utah) Planning Commission approved a conditional use permit on Nov 12 2026 for
+  Valar Atomics' Raceway Energy Campus (640 acres of state trust land near Price; gas plant first, then 40-120 helium-cooled small
+  reactors, ~3 GW "full build"; one nay, Commissioner Lisa Simmons; no public hearing, County Attorney Christian Bryner called it
+  administrative). Still needs a county building permit, a Utah DAQ air permit and an NRC construction permit; the permit lapses
+  if no substantial action within a year. Valar is private (no ticker); it is a peer to OKLO/NNE/SMR for sites and NRC attention,
+  not a decision about our companies (sltrib Nov 13; Daily Caller republished by BizPac Nov 13).
+- Verdict: no trade. Written: this entry only. Price files linked; no test, 0 variants.
+- DATA REQUESTS FOR THE VM (still open): congress.gov stopgap bill number, text and roll call (Dec 9) and Senate action on
+  H.R. 2913 (Dec 9-11); FERC eLibrary EL27-21 issuances Dec 7-10; PUCT 59399/58000 filings Dec 3-8 and Dec 3 minutes; Hazle
+  Township Dec 7 minutes; EDGAR SC 13D/13G Dec 1-5 (NuScale 13G); USAspending Gen III+ SMR awards; LDA Q4 LD-2s after Jan 20.
+- Next run: thread 2 (regulators and dockets). First check: stopgap outcome (Dec 11 lapse), EL27-21 order, Dec 10 ERCOT audit
+  reports and OPSB hearing, Dec 15 PJM auction close, Dec 16 EL26-67 answers, Dec 17 PUC and FERC meetings, Hazle Twp result.
