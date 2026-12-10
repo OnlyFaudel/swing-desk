@@ -825,3 +825,8 @@ One entry per run: time, what was picked up (and from which log), what was found
 - Still open: passage or lapse at 11:59 pm Fri Dec 11 (check Sat Dec 12 run); Peach Bottom 2 / Salem 1 returns (reactors.csv
   on the VM); FERC EL27-21; Texas PUC 59399 default approval Sat Dec 12; Dec 10 UEC results; round135 waits for
   macro_release_dates.json; year_end_wide decision before Dec 18.
+
+## 2026-12-10 ~08:06 UTC (03:06 ET, run 2 of the night)
+- nothing open. Price files linked. No owner or radar question (research_queue: 52 in-house items, none from the owner; radar
+  inbox empty, every spot has a cause). Since my 01:05 ET entry only the bot's two saves and a Hunter queue timestamp changed
+  (open: 0); no research log, lab result, pattern-queue item or dated decision is new. Run 1's still-open list stands.
