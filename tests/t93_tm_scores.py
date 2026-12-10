@@ -152,8 +152,13 @@ check(res["oracle"]["1"]["verdict"] == "skill shown" and res["oracle"]["1"]["ic"
       "a contestant that truly picks is found; a shuffle and a lean are not")
 check(res["stale"]["answers"]["broken"] == 2 * out["frames"] - sum(1 for h in ("1", "5") for day, kind, _, in [(a_, b_, c_) for a_, b_, c_ in R.frame_files(tm) if not S.sealed(a_, rd["sealed"])]
                                                                  if not json.load(open(os.path.join(tm, "outcomes", day, kind + ".json")))["h"][h])
-      and res["stale"]["1"]["ic"]["mean"] == 0 and res["absent"]["1"]["brier_gain"]["mean"] == 0 and res["absent"]["answers"]["broken"] > 0,
-      "an answer to another build of the frame, or no answer, scores as one half and is counted against the contestant")
+      and res["stale"]["1"]["ic"]["mean"] == 0 and res["stale"]["1"]["brier_gain"]["mean"] == 0,
+      "an answer to another build of the frame scores as one half and is counted against the contestant")
+check(res["absent"]["1"] == {"frames": 0, "days": 0, "verdict": "too early to tell"} and res["absent"]["answers"]["not_asked"] > 0 and res["absent"]["answers"]["broken"] == 0,
+      "a contestant nobody has asked yet has no score and no verdict: that is waiting, not failing")
+os.remove(os.path.join(tm, "answers", "oracle", days[-2], "pre.json"))
+part = R.score_round(tm, rf)["results"]["oracle"]
+check(part["1"]["verdict"] == "too early to tell" and part["answers"]["not_asked"] >= 1 and part["1"]["ic"]["mean"] > 0.6, "with one frame still unasked, even a real picker gets no verdict yet")
 try:
     R.score_round(tm, rf, exam=True)
     ran = True

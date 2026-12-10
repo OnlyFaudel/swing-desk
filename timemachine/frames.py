@@ -484,10 +484,16 @@ def write_frame(frame, out_dir):
 
 
 def the_field(root="."):
+    """The 84, exactly as pattern_lab.universe() lists them (t91 holds the two together): its NUC list, then the related
+    universe in config.json. Read from the files without importing pattern_lab, so the nightly run needs no pandas."""
+    import ast
     with open(os.path.join(root, "config.json")) as f:
         cfg = json.load(f)
-    import pattern_lab
-    return list(pattern_lab.universe(cfg)["all"])
+    with open(os.path.join(root, "pattern_lab.py")) as f:
+        tree = ast.parse(f.read())
+    nuc = next(ast.literal_eval(n.value) for n in tree.body
+               if isinstance(n, ast.Assign) and any(getattr(t, "id", None) == "NUC" for t in n.targets))
+    return list(nuc) + [t for t in (cfg.get("panic_rebound") or {}).get("related_universe", []) if t not in nuc]
 
 
 def main(argv):

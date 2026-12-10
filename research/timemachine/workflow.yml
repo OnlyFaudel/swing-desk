@@ -1,0 +1,82 @@
+# The Time Machine (Swing Desk, Blueprint v2).
+#
+# This is a copy for reading. The file that runs lives in the PRIVATE repo OnlyFaudel/swing-desk-data, at
+# .github/workflows/timemachine.yml (on `main` for the nightly schedule, on `tm` for runs started by a request file).
+#
+# It only fetches and calls. All logic is the public repo's timemachine/ code, tested there, so this file should never
+# need to change. Results go to the branch `tm`. Nothing here writes to `main`: the VM saves price files there.
+# The key is the repository secret TIME_MACHINE_API_KEY. The first step prints an HTTP status code and nothing else.
+name: Time Machine
+
+on:
+  schedule:
+    - cron: "17 8 * * *"   # 3:17 AM New York in winter, 4:17 in summer: after the VM's evening saves, before the open
+  workflow_dispatch:
+  push:
+    branches: [tm]
+    paths: ["requests/*.json"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: time-machine
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Does the key answer (status code only)
+        id: key
+        env:
+          TM_KEY: ${{ secrets.TIME_MACHINE_API_KEY }}
+        run: |
+          if [ -z "$TM_KEY" ]; then
+            s="not set"
+          else
+            s="HTTP $(curl -s -o /dev/null -m 20 -w '%{http_code}' https://api.anthropic.com/v1/models -H "x-api-key: $TM_KEY" -H 'anthropic-version: 2023-06-01' || true)"
+          fi
+          echo "key: $s"
+          echo "status=$s" >> "$GITHUB_OUTPUT"
+
+      - name: Price files (main)
+        uses: actions/checkout@v6
+        with:
+          ref: main
+          path: private
+
+      - name: Results so far (tm)
+        uses: actions/checkout@v6
+        with:
+          ref: tm
+          path: tm
+
+      - name: Code and the live saves (the public repo)
+        uses: actions/checkout@v6
+        with:
+          repository: OnlyFaudel/swing-desk
+          ref: main
+          path: code
+          fetch-depth: 0
+          filter: blob:none
+
+      - name: Run
+        env:
+          TM_KEY_STATUS: ${{ steps.key.outputs.status }}
+          TIME_MACHINE_API_KEY: ${{ secrets.TIME_MACHINE_API_KEY }}
+          XAI_API_KEY: ${{ secrets.XAI_API_KEY }}
+          PYTHONDONTWRITEBYTECODE: "1"
+        run: |
+          cd code
+          python3 -m timemachine.run actions --private ../private --tm ../tm
+
+      - name: Save to tm
+        if: always()
+        run: |
+          cd tm
+          git add -A
+          if git diff --cached --quiet; then echo "nothing new"; exit 0; fi
+          git -c user.name="time machine" -c user.email="OnlyFaudel@users.noreply.github.com" commit --quiet -m "tm $(TZ=America/New_York date '+%Y-%m-%d %H:%M')"
+          git push --quiet origin HEAD:tm || { git pull --quiet --rebase origin tm && git push --quiet origin HEAD:tm; }

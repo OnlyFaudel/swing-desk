@@ -112,6 +112,8 @@ daily, intra = sources()
 P = lambda dl=daily, it=intra: F.Prices(dl, it, OUT)
 row = lambda t, day: next(r for r in daily if r["t"] == t and r["date"] == day)
 
+import pattern_lab
+check(F.the_field() == list(pattern_lab.universe(json.load(open("config.json")))["all"]) and len(F.the_field()) == 84, "the field is the desk's own 84, read without importing pandas")
 check(F.OUTSIDE == officialdaily.AVAILABLE, "the frame's delays for outside series are the loader's own (officialdaily.AVAILABLE)")
 check(all(f"{X} {F.STAMPS[m['fill']]}" > f"{X} {m['at']}" for m in F.MOMENTS.values() if m["session"] == "same"), "every fill prints after its frame")
 

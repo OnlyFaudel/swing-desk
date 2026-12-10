@@ -110,8 +110,15 @@ not); cost per frame; its place among its own shuffled twins; skill by market co
   value that is not a probability becomes one half and is counted; an answer to another build of the frame is no answer.
 - A frame is never rebuilt in place once a round has used it. A new frame format is a new version in its own folder,
   and a new round.
+- The workflow (`research/timemachine/workflow.yml` is a reading copy; the one that runs is in the private repo) only
+  fetches and calls `python3 -m timemachine.run actions`. It runs at 3:17 AM New York and whenever a request file
+  (`requests/<name>.json`, `{"job": "build"}`) is pushed to `tm`. Its first step prints whether the key answers, as an
+  HTTP status code; `status.json` on `tm` carries that code. The old history branch is fetched only while a session
+  up to Dec 7 still lacks a frame. The run needs nothing beyond Python's standard library.
 - Whoever can push to this repo's main can run code next to the private data and the Time Machine key: the workflow
   checks out this repo's main. That is Faudel, his sessions and his scheduled runs, through the tests and pushcheck.
+- A contestant nobody has asked yet (no answer file) is waiting, not failing: it gets no verdict until every frame of
+  the round has a file. Whoever asks writes a file for every frame, a failed call included, and that one does count.
 
 ## v0 (Saturday Dec 12 2026): the minimum
 Frame compiler with its leak check; layer a frames; seven baselines (hold the field, always up, momentum rank, reversal

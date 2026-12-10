@@ -13,8 +13,10 @@ Everything is written under --tm, which the workflow commits to the private repo
 A frame is built the night after its session, once the VM's evening saves are in; never for a moment still ahead.
 """
 import datetime as dt
+import glob
 import json
 import os
+import subprocess
 import sys
 
 from . import baselines as B
@@ -23,6 +25,8 @@ from . import outcomes as O
 from . import score as S
 
 SINCE = "2026-11-20"  # layer a: the first day the desk saved what it knew
+BACKUP = "backup-public-history-20261207"  # private repo branch: the saves of state.json up to the Dec 7 rewrite
+OLD_LAST = "2026-12-07"                    # the last session whose frames need that branch
 
 
 def _read(p):
@@ -56,10 +60,10 @@ def frame_files(tm):
     return out
 
 
-def nightly(data, old, new, tm, since=SINCE, now=None, rebuild=False, field=None):
+def nightly(data, old, new, tm, since=SINCE, now=None, rebuild=False, field=None, prices=None):
     now = now or dt.datetime.now(F.NY).strftime("%Y-%m-%d %H:%M")
     field = field or F.the_field()
-    prices = F.load_prices(data, since, now[:10], names=set(field) | {"SPY"} | set(F.OUTSIDE))
+    prices = prices or F.load_prices(data, since, now[:10], names=set(field) | {"SPY"} | set(F.OUTSIDE))
     snaps = snapshots(old, new)
     did = {"ran": now, "frames_new": 0, "frames_refused": 0, "answers_new": 0}
     for day in [d for d in prices.sessions if d >= since]:
@@ -122,14 +126,20 @@ def score_round(tm, round_file, exam=False):
     bar_t = S.bar(rd.get("trials") or len(ids) * len(horizons))
     res = {}
     for cid in ids:
-        res[cid], bad = {}, {"missing": 0, "broken": 0}
+        res[cid], bad = {}, {"missing": 0, "broken": 0, "not_asked": 0}
         for h in horizons:
-            rows = []
+            rows, waiting = [], 0
             for day, kind, frame, o in used:
                 if not o["h"].get(str(h)):
                     continue
                 a = os.path.join(tm, "answers", cid, day, kind + ".json")
-                ans = _read(a) if os.path.exists(a) else None
+                if not os.path.exists(a):
+                    waiting += 1  # not asked yet. Whoever asks writes a file for every frame, a failed call included
+                    continue
+                try:
+                    ans = _read(a)
+                except ValueError:
+                    ans = None
                 if isinstance(ans, dict) and ans.get("frame") != frame["hash"]:
                     ans = None  # an answer to another build of the frame is no answer
                 p, prob = S.read_answer(ans, frame["field"], horizons)
@@ -137,13 +147,55 @@ def score_round(tm, round_file, exam=False):
                 bad["broken"] += 1 if prob["broken"] else 0
                 rows.append((day, p[h], o["h"][str(h)]))
             s = S.summarize(rows, h, twins=int(rd.get("twins", 200)), seed=int(rd.get("seed", 0))) if rows else {"frames": 0, "days": 0}
-            s["verdict"] = S.verdict(s, h, bar_t, int((rd.get("min_days") or {}).get(str(h), 20)), float(rd.get("twin_max", 0.05))) if rows else "too early to tell"
+            s["verdict"] = "too early to tell" if waiting or not rows else S.verdict(
+                s, h, bar_t, int((rd.get("min_days") or {}).get(str(h), 20)), float(rd.get("twin_max", 0.05)))
+            bad["not_asked"] += waiting
             res[cid][str(h)] = s
         res[cid]["answers"] = bad
     out = {"round": rd["id"], "exam": bool(exam), "bar": bar_t, "frames": len(used), "days": len({d for d, _, _, _ in used}),
            "days_kept_back": len(kept_back), "sealed_rule": S.rule_hash(rd["sealed"]), "results": res}
     _write(os.path.join(tm, "scores", rd["id"] + (".exam" if exam else "") + ".json"), out)
     return out
+
+
+def actions(private, tm, public="."):
+    """What the private repo's workflow runs, nightly and on request. The workflow passes the same arguments forever;
+    what happens here is decided by this repo's code and by the round files committed in it."""
+    field, data = F.the_field(public), os.path.join(private, "data")
+    now = dt.datetime.now(F.NY).strftime("%Y-%m-%d %H:%M")
+    prices = F.load_prices(data, SINCE, now[:10], names=set(field) | {"SPY"} | set(F.OUTSIDE))
+    # The old history is fetched only while a session up to Dec 7 still lacks a frame (the first run, or a new format).
+    old = None
+    if any(not os.path.exists(os.path.join(tm, "frames", d, k + ".json")) for d in prices.sessions if SINCE <= d <= OLD_LAST for k in F.MOMENTS):
+        ref = "origin/" + BACKUP
+        if subprocess.run(["git", "-C", private, "rev-parse", "--verify", "--quiet", ref + "^{commit}"], capture_output=True).returncode:
+            got = subprocess.run(["git", "-C", private, "fetch", "--quiet", "--filter=blob:none", "origin", f"+refs/heads/{BACKUP}:refs/remotes/{ref}"],
+                                 capture_output=True, text=True, timeout=1200)
+            if got.returncode:
+                raise SystemExit("cannot fetch the backup of the old public history: frames before Dec 8 would lose what the desk knew")
+        old = (private, ref)
+    did = nightly(data, old, (public, "HEAD"), tm, now=now, field=field, prices=prices)
+    did["scored"] = []
+    for rf in sorted(glob.glob(os.path.join(public, "research", "timemachine", "rounds", "round-*.json"))):
+        if not _read(rf).get("closed"):
+            did["scored"].append(score_round(tm, rf)["round"])
+    # A request is a small JSON file pushed to tm under requests/: the push starts the workflow. {"job": "build"} asks
+    # for exactly what every run does, so it is done once the run got here; anything else waits for code that knows it.
+    req = os.path.join(tm, "requests")
+    did["requests_done"], did["requests_waiting"] = [], []
+    for name in sorted(x for x in os.listdir(req) if x.endswith(".json")) if os.path.isdir(req) else []:
+        try:
+            job = (_read(os.path.join(req, name)) or {}).get("job")
+        except (ValueError, AttributeError):
+            job = "unreadable"
+        if job == "build":
+            os.makedirs(os.path.join(req, "done"), exist_ok=True)
+            os.replace(os.path.join(req, name), os.path.join(req, "done", name))
+            did["requests_done"].append(name)
+        else:
+            did["requests_waiting"].append(name)
+    _write(os.path.join(tm, "status.json"), did)
+    return did
 
 
 def main(argv):
@@ -158,12 +210,19 @@ def main(argv):
     n.add_argument("--since", default=SINCE)
     n.add_argument("--round", help="a written-down round file: score it after the build")
     n.add_argument("--rebuild", action="store_true")
+    w = sub.add_parser("actions")
+    w.add_argument("--private", required=True)
+    w.add_argument("--tm", required=True)
     s = sub.add_parser("score")
     s.add_argument("--tm", required=True)
     s.add_argument("--round", required=True)
     s.add_argument("--exam", action="store_true")
     a = ap.parse_args(argv)
     pair = lambda x: tuple(x.rsplit(":", 1)) if x else None
+    if a.cmd == "actions":
+        did = actions(a.private, a.tm)
+        print("time machine:", json.dumps(did, sort_keys=True))
+        return 1 if did["frames_refused"] else 0
     if a.cmd == "nightly":
         did = nightly(a.data, pair(a.old), pair(a.new), a.tm, a.since, rebuild=a.rebuild)
         print("nightly:", json.dumps(did, sort_keys=True))
