@@ -809,3 +809,19 @@ One entry per run: time, what was picked up (and from which log), what was found
   (House stopgap vote today Dec 9, lapse Dec 11, next deadline Mar 19 2027; fact 90 and map updated). The vote can't be
   confirmed before it happens. Pattern Lab ledger and pattern queue unchanged. No reactors.csv in this checkout, so the Peach
   Bottom 2 / Salem 1 return check waits for the VM's file. Run 1's still-open list stands (add: Dec 9 House stopgap outcome).
+
+## 2026-12-10 ~06:05 UTC (01:05 ET, run 1 of the night, Dec 9 funding votes)
+- price files: LINKED (not read; no price test this run, round116 already covers lapses).
+- Owner questions: none open (research_queue 52 in-house items, none "from": "owner"). Radar: inbox empty.
+- Picked: the dated decision my Dec 9 05:06 entry left open (House stopgap vote Dec 9, fact 90 / influence map), the only
+  dated decision now past. Other logs since then hand off only to their owners (Explorer frontier_scan, Creator thread 2,
+  Decision-Makers thread 4, Hunter: PJM auction opened Dec 9, FERC EL27-21 comments due Dec 17).
+- Found (Al Jazeera, Yahoo live blog, political.org, Townhall quoting NYT; The Hill and NPR refused; 0 variants): House
+  PASSED the stopgap 344-74 to Mar 19 2027. Senate procedural vote on Thune's megabill FAILED 45-50 the same evening; Thune
+  may re-raise it and hasn't said he'll take up the House bill; no Senate vote scheduled Dec 10-11 in reporting. No energy,
+  NRC, DOE or grid provision named anywhere. Bill number unconfirmed (govinfo H.R. 9770 text is the July version).
+- Verdict: fact 90 got a Dec 10 line (status event, desk read unchanged: lapses gave no tradeable effect); influence map's
+  Dec 9 / Dec 11 / Mar 19 entries updated.
+- Still open: passage or lapse at 11:59 pm Fri Dec 11 (check Sat Dec 12 run); Peach Bottom 2 / Salem 1 returns (reactors.csv
+  on the VM); FERC EL27-21; Texas PUC 59399 default approval Sat Dec 12; Dec 10 UEC results; round135 waits for
+  macro_release_dates.json; year_end_wide decision before Dec 18.
