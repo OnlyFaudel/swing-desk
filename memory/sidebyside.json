@@ -1349,14 +1349,14 @@
     ]
    },
    "intraday_bars": {
-    "n": 729,
-    "ok": 729,
+    "n": 743,
+    "ok": 743,
     "errors": 0,
     "examples": [],
     "good": [
-     "NNE: newest whole 5m bar's gap 0.00%, bar-to-bar moves within 0.3 points (or 2 cents) 100% of 77",
-     "SPY: newest whole 5m bar's gap 0.00%, bar-to-bar moves within 0.3 points (or 2 cents) 100% of 77",
-     "SGOV: newest whole 5m bar's gap 0.00%, bar-to-bar moves within 0.3 points (or 2 cents) 100% of 77"
+     "NNE: newest whole 5m bar's gap 0.00%, bar-to-bar moves within 0.3 points (or 2 cents) 100% of 0",
+     "SPY: newest whole 5m bar's gap 0.00%, bar-to-bar moves within 0.3 points (or 2 cents) 100% of 0",
+     "SGOV: newest whole 5m bar's gap 0.00%, bar-to-bar moves within 0.3 points (or 2 cents) 100% of 0"
     ]
    },
    "daily_bars": {
@@ -1456,25 +1456,27 @@
     ]
    },
    "last_price": {
-    "n": 29,
-    "ok": 29,
+    "n": 43,
+    "ok": 42,
     "errors": 0,
-    "examples": [],
+    "examples": [
+     "NNE: official's newest 5m bar against Yahoo's same bar, gap 1.19%"
+    ],
     "good": [
-     "SPY: official's newest 5m bar against Yahoo's same bar, gap 0.06%",
+     "SPY: official's newest 5m bar against Yahoo's same bar, gap 0.14%",
      "SGOV: official's newest 5m bar against Yahoo's same bar, gap 0.00%",
-     "CCJ: official's newest 5m bar against Yahoo's same bar, gap 0.07%"
+     "CCJ: today's price in the daily bars, gap 0.40%"
     ]
    },
    "fresh_price": {
-    "n": 14,
-    "ok": 14,
+    "n": 28,
+    "ok": 28,
     "errors": 0,
     "examples": [],
     "good": [
      "NNE: official's newest 5m bar is 5 minutes behind Yahoo's",
      "SPY: official's newest 5m bar is 0 minutes behind Yahoo's",
-     "SGOV: official's newest 5m bar is 0 minutes behind Yahoo's"
+     "SGOV: official's newest 5m bar is 10 minutes behind Yahoo's"
     ]
    }
   }
