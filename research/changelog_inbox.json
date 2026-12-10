@@ -411,6 +411,27 @@
    "why": "Fixed inside the event cards tonight; the central fix in officialdaily.load moves every baseline, so it waits for a simulator rerun (queue imp-20261208-1).",
    "family": "data_quality",
    "for": "imp-20261208-1"
+  },
+  {
+   "id": "imp-20261209-stale-mask",
+   "at": "2026-12-09 19:26",
+   "by": "improver",
+   "kind": "failed",
+   "what": "Leaving out days a stock didn't trade (volume 0) in the price loader: not shipped, it creates a fake +279% trade",
+   "why": "Whole-account simulator, today's data, old loader vs masked: 2023-26 and every worst drop identical; 2019-22 rose 40.0% -> 45.1% a year (approved sizes 16.6 -> 18.1), all from one EXE panic buy (2020-06-26) held 157 days through Chesapeake's bankruptcy gap that books +279% on 2021-02-10 (new shares chained to the stale price). Masking alone turns a hidden flat 0% into a fake gain. Next: also blank the first return after a stretch of more than 5 sessions and close a position that goes dark at its last price. A data fix, not a trading variant: no trials added.",
+   "family": "data_quality",
+   "for": "imp-20261208-1"
+  },
+  {
+   "id": "imp-20261209-stale-ship",
+   "at": "2026-12-09 19:36",
+   "by": "improver",
+   "kind": "shipped",
+   "what": "Days a stock didn't trade (volume 0) no longer read as 0% days in history tests; the first return after a long dark stretch is left out too",
+   "why": "2,110 such days in our 84 (TLN 1,902 while private, EXE 156, OKLO 28, VRT 22, LEU 2). Simulator old vs new: today's sizes 40.4% -> 39.7% a year (2019-22 40.0 -> 38.8, 2023-26 unchanged), approved sizes 18.4 -> 18.3, every worst drop unchanged; the fake +279% EXE trade from the plain mask is gone. A correction that makes history slightly worse and more honest, not an edge: no trials. Test t94 (fails on the old code), suite 75 passed.",
+   "family": "data_quality",
+   "commit": "8ae4a8164add",
+   "for": "imp-20261208-1"
   }
  ]
 }

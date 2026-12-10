@@ -237,3 +237,35 @@ what's next.
 - Not done: the catch-up simulator run (imp-20261205-1), no breeding child (the earnings feature isn't a
   pattern_lab feature yet).
 - Next: volume-0 days in officialdaily.load + simulator rerun; catch-up through the simulator; LEU into results.
+
+## 2026-12-09 19:07, Wednesday (weekday run)
+
+- Price files: linked. Suite: ALL PASSED 75 (after installing requirements.txt again: 26 tests failed on a missing
+  feedparser first, not on the code). Pushcheck Go.
+- Rollbacks: none since Dec 8 (memory/changelog.json last entry Dec 8 20:05, a start). Event, schedule and job requests:
+  none open (all 4 recent keys in events_done.json).
+- **Shipped: no-trade days (volume 0) leave officialdaily.load** (8ae4a8164add, imp-20261208-1). First try, the plain mask
+  (drop stock rows with volume 0 for every field but volume, outside series kept), **failed**: simulator on today's data
+  (pickles rebuilt with --force; a first rerun silently reused the cached pickles and came out identical) left 2023-26
+  and every worst drop identical but lifted 2019-22 from 40.0% to 45.1% a year at today's sizes, all from one fake
+  trade: an EXE (old Chesapeake) panic buy on 2020-06-26 held 157 days across the bankruptcy gap that booked +279% on
+  2021-02-10, the new shares' first day chained to the stale price. Second version also leaves out the first return
+  after more than 5 no-trade sessions (DARK_MAX): today's sizes 40.4% -> 39.7% a year (2019-22 40.0 -> 38.8, 2023-26
+  unchanged), approved sizes 18.4 -> 18.3, every worst drop unchanged. A correction, not an edge, so it ships though
+  the history gets slightly worse; no trials. Test t94 (8 checks; on the old code 4 fail and the DARK_MAX check stops
+  it). Our 84: TLN 1,902 days, EXE 156, OKLO 28, VRT 22, LEU 2; none in 2026, so live rules on our names don't change.
+  Still blind: a position held into a delisting is booked at its last traded price (EXE now -0.2%; the old shares were
+  cancelled). Queued as imp-20261209-1.
+- Review:
+  - Trades: none closed since Dec 4 (20 in all). Account $1,051.94 vs peak $1,069.16.
+  - Misses: MOD +22.7% today (6.9x its usual move, +75% this week), third such miss in four weeks; the misses review
+    sent it to the Hunter. BWXT +16.6% and VST +12.1% since the Thanksgiving sales: tested Dec 1, nothing new.
+  - Skipped setups: none logged today.
+  - Exits: nothing new.
+  - Sizing: no tier change (panic_rebound New, 61 bets, t 2.45, bar 3.03). Twin -0.61% vs our book -1.04% since Dec 1.
+  - Sources: the event calendar's last build is Dec 8 (tonight's 8:15 PM run is after this one). AI spend $7.30 of $17
+    this month.
+  - Agents: not read tonight.
+  - Playbook: nothing re-tested.
+- Not done: catch-up through the simulator (imp-20261205-1); LEU results days (imp-20261208-2); no breeding child.
+- Next: catch-up through the simulator (imp-20261205-1); dark holdings in the simulator (imp-20261209-1).

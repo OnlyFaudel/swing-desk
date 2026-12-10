@@ -2,17 +2,6 @@
  "about": "The Improver's queue (research/improver/next.json). Items: id, what, why, source, status (open | testing | shipped | failed | benched), family, added, updated. The 3 most important open items come first: the bot's 8:45 PM 'Before the open' post shows them as what the team is improving next.",
  "items": [
   {
-   "id": "imp-20261208-1",
-   "what": "Price files: days a stock didn't trade (volume 0) read as 0% returns in every history test. Leave them out in officialdaily.load (NaN, like days before a listing), then rerun the whole-account simulator and the islands' hold-the-field numbers",
-   "why": "73 of 676 tickers have them: TLN 1,902 days ($14 while private, Dec 2016-July 2024), SIM 769, NIO 611, ADPT 532, DO 486. TLN is one of our 10 and one of three power producers: its fake flat years pull group averages, typical moves and any 'hold the field' figure. Fixed in event cards only (Dec 8).",
-   "source": "improver review of the earnings cards, Dec 8",
-   "status": "open",
-   "family": "data_quality",
-   "added": "2026-12-08",
-   "updated": "2026-12-08",
-   "proof": "baseline vs masked: research/earned_sizing.py account return and worst drop, round 160 vs_hold for each island; check no consumer drops whole rows on NaN"
-  },
-  {
    "id": "imp-20261205-1",
    "what": "Catch-up at the close: run it through the whole-account simulator before anything is built",
    "why": "Round 155: a miner lagging the other four by 5+ points at 3:45 PM on a day they are up 2%+, bought at the close and sold at the next close, made +1.03% after costs (t 2.62, bar 2.26, both halves up, 136 days in 11 years). Proves it: the simulator's account is not worse on return and worst drop with it as a small rule; it survives without UEC and NXE; the closing-auction fill is realistic at 3:50 PM. Kills it: any of those failing, or since-2021 staying near t 1.4 with 2027 data. If it passes, it becomes a code island in shadow.",
@@ -21,6 +10,17 @@
    "family": "catch_up",
    "added": "2026-12-05",
    "updated": "2026-12-05"
+  },
+  {
+   "id": "imp-20261209-1",
+   "what": "Simulator: a position held into a delisting or a long dark stretch is booked at its last traded price; mark it at what the shares were really worth (or close it at the first dark day with a loss assumption) and rerun",
+   "why": "After the Dec 9 fix the EXE panic buy of 2020-06-26 (Chesapeake, bankruptcy) is held 157 days and books -0.2%: the old shares were cancelled, so the real outcome was far worse. The same blind spot hides any rule that buys a stock about to go dark.",
+   "source": "improver, Dec 9 no-trade-days test",
+   "status": "open",
+   "family": "data_quality",
+   "added": "2026-12-09",
+   "updated": "2026-12-09",
+   "proof": "count simulator trades held across a dark stretch over the whole history; rerun with them marked at a loss (e.g. -90%) and with them skipped; if the account moves more than 0.5 point a year, change the simulator"
   },
   {
    "id": "imp-20261208-2",
@@ -32,6 +32,18 @@
    "added": "2026-12-08",
    "updated": "2026-12-08",
    "proof": "simulator: skip or halve LEU entries that would hold through a results day; account return and worst drop vs research/earned_sizing.json"
+  },
+  {
+   "id": "imp-20261208-1",
+   "what": "Price files: days a stock didn't trade (volume 0) leave officialdaily.load, and so does the first return after more than 5 no-trade sessions (shipped Dec 9)",
+   "why": "Dec 9 test of the plain mask (drop volume-0 stock rows, outside series kept): 2023-26 and every worst drop unchanged, but 2019-22 rose 40.0% -> 45.1% a year (today's sizes), all from one fake trade: a panic buy of EXE (old Chesapeake) on 2020-06-26 held 157 days through the bankruptcy gap and booked +279% on 2021-02-10, when the new shares' first day is chained to the stale price. The old files hide the same hole as a flat 0%. Our 84: TLN 1,902 days, EXE 156, OKLO 28, VRT 22, LEU 2.",
+   "source": "improver review of the earnings cards, Dec 8",
+   "status": "shipped",
+   "family": "data_quality",
+   "added": "2026-12-08",
+   "updated": "2026-12-09",
+   "proof": "Masked + first return after a long stretch blanked: no simulator trade held across a gap of more than 5 sessions; account return and worst drop vs today's load in both halves; test t94 (drafted Dec 9: 7 checks, 5 fail on the old code) plus a check for the long-stretch return",
+   "commit": "8ae4a8164add"
   },
   {
    "id": "imp-20261204-0",
