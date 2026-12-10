@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09",
+ "updated": "2026-12-10",
  "facts": [
   {
    "topic": "TLN officer selling Nov 11 - Dec 3 2026 (COO Brad Berryman's Nov 17 ~$19.8M planned sale, plus Casulli, Plagens, Lebsack, Wright)",
@@ -4119,6 +4119,19 @@
     "LEU"
    ],
    "expires": "2027-03-31"
+  },
+  {
+   "topic": "Open time-series foundation models (Chronos-2, TimesFM): licences and the training-data leak for history replays (frontier: ts-foundation-models)",
+   "answer": "Read Dec 10 2026 on the makers' own pages. Chronos-2 (Amazon/AutoGluon; paper arXiv 2510.15821, Oct 17 2025): 120M parameters, Apache-2.0, GPU or CPU, univariate, multivariate and past/known-future covariates; trained on a 'Subset of Chronos Datasets', a 'Subset of GIFT-Eval Pretrain' and synthetic data (multivariate and covariate tasks entirely synthetic); its case studies are energy prices and retail sales, no stock results; no latest date of real training data is stated (https://huggingface.co/autogluon/chronos-2/blob/main/README.md, https://arxiv.org/html/2510.15821v1). Chronos-Bolt: the team says 'we are not planning to release the training data' (Oct 21 2025, https://huggingface.co/datasets/autogluon/chronos_datasets/discussions/4). TimesFM (Google, https://github.com/google-research/timesfm): code Apache-2.0; 2.5 weights Apache-2.0 (200M, 16k context, Sep 15 2025); TimesFM 3.0 (Aug 2026, multivariate and covariates) weights under 'timesfm-non-commercial-license-v1.0': self-hosted commercial use 'not permitted', commercial only through Google Cloud (BigQuery ML). The repo page does not describe 3.0's pretraining data or any cutoff.",
+   "verdict": "Chronos-2 and TimesFM 2.5 are free to build on, but since no maker lists a real-data cutoff, the Time Machine may score them only on frames after their release dates (Chronos-2 after Oct 17 2025, TimesFM 2.5 after Sep 15 2025); TimesFM 3.0 is study only.",
+   "status": "context",
+   "tickers": [],
+   "roles": [
+    "improver",
+    "engineer",
+    "hunter"
+   ],
+   "expires": "2027-06-10"
   }
  ],
  "format": "Each fact: topic, answer (full evidence), verdict (one line), status (live | practice | rejected | context | event | ops), tickers, roles, optional expires (YYYY-MM-DD). factbook.py sends each agent the full answer only for the few facts relevant to what it is looking at, one line for the rest, and the rejected ideas as a do-not-propose list."

@@ -1,6 +1,6 @@
 {
  "about": "The frontier: every source, model, server and method we could add, with its status, the test that would prove it and the result that would kill it. Blueprint v2 (https://claude.ai/artifact/SHYi5H7pzyNtQYhBocatnn) is the plan; v1 (https://claude.ai/artifact/LGUCFukGpYvPxiQbLNoTVr) holds the map this file started from. Faudel, Dec 8 2026: \"Nothing gets stored without being learned from\"; \"make the frontier scan a standing beat for the Explorer and the Hunter\"; \"Primary sources only; check terms, prices and limits yourself, since they change monthly.\" Explorer: the frontier_scan beat in research/beats.json. Hunter: research/hunt/README.md, section Frontier. 'opened' is the last day someone read the provider's OWN page (null = never: nothing is built on it until someone has); 'url' is that page. status: build | queued | save_forward | wire_small | second_wave | watch | needs_owner | skip | passed | benched.",
- "updated": "2026-12-08",
+ "updated": "2026-12-10",
  "rules": [
   "Discover on the wide set (research/official_universe.json), in both halves, against the luck bar; then check our 84 for the same sign only; trade only our 84.",
   "Collect everything lawful; nothing we collect overwrites itself. Information earns weight in decisions when the time machine shows it helped (Faudel, Dec 8 2026, reversing v1's rule that a collector needs a prediction and a kill date first). What may TRADE is still decided by proof.",
@@ -422,6 +422,20 @@
    "opened": null,
    "url": null,
    "note": "not opened on Dec 8"
+  },
+  {
+   "id": "ts-foundation-models",
+   "category": "model",
+   "what": "Frozen time-series foundation models as a numbers-only contestant: Chronos-2 (Amazon, 120M, Apache-2.0, CPU or GPU, past and known-future covariates) and TimesFM 2.5 (Google, 200M, Apache-2.0, 16k context)",
+   "chain": "zero-shot forecast of each of the 84's returns from its own price history (plus covariates) in each time-machine frame",
+   "how": "pip packages on the VM's CPU or Kaggle; no key, no API",
+   "cost": "$0",
+   "status": "queued",
+   "test": "scored only on frames after the model's release (Chronos-2 Oct 17 2025, TimesFM 2.5 Sep 15 2025): beats the luck bar and holding the field, by buy day, after costs",
+   "kill": "no edge over holding the field on post-release frames, or real-data cutoff unknowable and too few clean frames",
+   "opened": "2026-12-10",
+   "url": "https://huggingface.co/autogluon/chronos-2/blob/main/README.md",
+   "note": "Explorer Dec 10: licences OK (Apache-2.0) for Chronos-2 and TimesFM 2.5; TimesFM 3.0 (Aug 2026) weights are non-commercial (study only). No maker states a real-data cutoff; Chronos-Bolt's training data is unreleased; so frames before each release date may hold memorised series: post-release frames only."
   }
  ]
 }
