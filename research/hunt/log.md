@@ -2403,3 +2403,7 @@ One entry per run, newest at the bottom: time, item id and kind, what was found 
 ## 2026-12-09 23:11 ET: nothing open
 
 - **price files:** linked (`datarepo.py link` OK). Nothing read prices. queue.json 0 open (updated 22:03); every request is finished or waits on a later date (FERC's December Sunshine notice and UEC's results about Dec 10, Nasdaq-100 about Dec 11, Dec 14 PUCT/req-x-retest/req-conference-calendar, Dec 15-23 PJM and req-claims-log); the three second-wave frontier "dated history" candidates are done and sec-times-items is with the VM; thin cards were judged structural on Dec 9 15:09. Ended early to save the plan's usage. No searches, no approvals.
+
+## 2026-12-10 03:10 ET: nothing open
+
+- **price files:** linked (`datarepo.py link` OK). Nothing read prices. queue.json 0 open (updated 02:21); every request is finished or waits on a later date (UEC's results Thu Dec 10 before the open and FERC's December Sunshine notice about Dec 10, both not out at 3 AM; Nasdaq-100 about Dec 11; Dec 14 PUCT/req-x-retest/req-conference-calendar; Dec 15-23 PJM and req-claims-log); thin cards judged structural on Dec 9 15:09. Ended early to save the plan's usage. No searches, no approvals.
