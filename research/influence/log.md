@@ -458,3 +458,17 @@ Dec 7 JBIC/NEXI + LEU investor day, Dec 11 CR, Dec 15 PJM auction, Dec 21 EL27-1
 - Next run: thread 5 (contracts, grants, courts, jobs, patents). First check: stopgap outcome (Dec 9 House, Dec 11 lapse),
   EL27-21 order, Hazle Twp result, Dec 10 ERCOT audit reports and OPSB hearing, Dec 15 PJM auction close, Dec 16 EL26-67
   answers, Dec 17 PUC meeting, NuScale lead-plaintiff deadline Jan 11.
+
+## 2026-12-10 04:50 ET, thread 5 (contracts, grants, courts, jobs, patents): nothing new
+- Quick check (5 searches, 1 page): no new DOE/DoD award in our names since the Dec 6 thread-5 entry (results were the Jan 2026
+  $2.7B enrichment awards, the $94M light-water SMR awards and Centrus' Jul 2026 HALEU contract, all on file). Courts: the only
+  newer item, OPB's Nov 12-16 story on investors suing over executives' stock sales, is NuScale's Nov 11 securities class action
+  (D. Or.; four unnamed executives, >$3.25M of share sales alleged), already on file with the Jan 11 2027 lead-plaintiff deadline;
+  Oklo's PJM complaint is the Sep 25 FERC rejection, on file. Stopgap: no published result yet for the Dec 9 House vote (search
+  returned the Sep 2026 stopgap). Price files linked; no test, 0 variants.
+- Written: nothing beyond this entry.
+- DATA REQUESTS FOR THE VM (still open): congress.gov stopgap bill number, text and roll call (Dec 9) and Senate action on
+  H.R. 2913 (Dec 9-11); FERC eLibrary EL27-21 issuances Dec 7-10; PUCT 59399/58000 filings Dec 3-8 and Dec 3 minutes; Hazle
+  Township Dec 7 minutes; EDGAR SC 13D/13G Dec 1-5 (NuScale 13G); USAspending Gen III+ SMR awards; LDA Q4 LD-2s after Jan 20.
+- Next run: thread 1 (local and state). First check: Hazle Twp Dec 7 result, stopgap outcome (Dec 11 lapse), EL27-21 order,
+  Dec 10 ERCOT audit reports and OPSB hearing, Dec 15 PJM auction close, Dec 16 EL26-67 answers, Dec 17 PUC meeting.
