@@ -1,5 +1,5 @@
 {
-"trials": 21,
+"trials": 23,
 "tests": [
 {
 "date": "2026-11-30",
@@ -1095,6 +1095,110 @@
 },
 "hurdle_t": 2.47,
 "verdict": "promising"
+}
+},
+{
+"date": "2026-12-10",
+"key": "related|5|beats|ret_1d>=-1.0&spy_ret_1d<=-2.0&vix>=25.0",
+"pattern": {
+"name": "Market-wide panic, stock holds up: S&P down 2%+ but stock down less than 1%",
+"conditions": [
+{
+"f": "spy_ret_1d",
+"op": "<=",
+"v": -2.0
+},
+{
+"f": "ret_1d",
+"op": ">=",
+"v": -1.0
+},
+{
+"f": "vix",
+"op": ">=",
+"v": 25.0
+}
+],
+"horizon": 5,
+"universe": "related",
+"claim": "beats",
+"why": "On a forced-selling day, a stock that doesn't fall has holders who won't sell. Funds raising cash sell the winners last, so once the panic fades the strong stocks usually rebound first. This tests relative strength during a crash.",
+"by": "hunter:reversal"
+},
+"result": {
+"trades": 1492,
+"all": {
+"days": 150,
+"avg": -0.78,
+"t": -2.5,
+"won": 42
+},
+"eras": {
+"2008-18": {
+"days": 88,
+"avg": -0.37,
+"t": -0.96
+},
+"2019-26": {
+"days": 56,
+"avg": -1.32,
+"t": -2.36
+}
+},
+"hurdle_t": 2.5,
+"verdict": "weak"
+}
+},
+{
+"date": "2026-12-10",
+"key": "nuclear|10|beats|dist_50d<=-20.0&ret_5d<=-12.0&vix>=25.0",
+"pattern": {
+"name": "Deep washout below the 50-day average with weak 5-day trend and elevated VIX",
+"conditions": [
+{
+"f": "dist_50d",
+"op": "<=",
+"v": -20.0
+},
+{
+"f": "ret_5d",
+"op": "<=",
+"v": -12.0
+},
+{
+"f": "vix",
+"op": ">=",
+"v": 25.0
+}
+],
+"horizon": 10,
+"universe": "nuclear",
+"claim": "beats",
+"why": "Margin calls and fund redemptions force selling of high-beta stocks when VIX is high, whatever the stock's value. Once forced sellers finish, price tends to snap back toward the average. This differs from earlier tests because it requires both a stock-level washout and market fear.",
+"by": "hunter:reversal"
+},
+"result": {
+"trades": 63,
+"all": {
+"days": 42,
+"avg": 3.15,
+"t": 1.69,
+"won": 64
+},
+"eras": {
+"2008-18": {
+"days": 18,
+"avg": 4.2,
+"t": 1.34
+},
+"2019-26": {
+"days": 22,
+"avg": 3.62,
+"t": 1.57
+}
+},
+"hurdle_t": 2.5,
+"verdict": "weak"
 }
 }
 ]
