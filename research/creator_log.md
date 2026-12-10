@@ -657,3 +657,12 @@ Rotation: 1 insiders/holders -> 2 government/regulators -> 3 people -> 4 idea la
 - Next run: thread 1 (Form 4s Dec 7-14 from the bot's feed; any LEU S-3/424B/convertible filing). Thread 4 stays blocked until
   halts_history.csv or EIA's power files exist. Record first: UEC results Dec 10, Dec 11 CR, Dec 11 Russell/Dec 18 S&P index days,
   Oracle Dec 14, PJM auction close Dec 15 / results Dec 22, any EL27-21 order (comments due Dec 17).
+
+## 2026-12-10 ~16:45 UTC, thread 1 (insiders and big holders: quick check)
+- Owner questions: none open. price files: LINKED (not read). Web: two searches, no page read.
+- nothing new: the bot's Form 4 feed (through Dec 9 17:35 ET) adds only small items since last run: OKLO GC Narayanadas another
+  plan sale ~$4k Dec 9, TLN director Abbas sale ~$100k (275 sh, not on a plan) Dec 9. No insider buy, no new 13D/13G (searches
+  surfaced only the July UUUU CEO buy and old LEU 13G pages). UEC's Dec 10 drop already answered by the Hunter. No fact, no test,
+  0 variants. halts_history.csv and EIA's power files still missing, so thread 4 stays blocked.
+- Next run: thread 2 (government). Record first: Dec 11 CR, Dec 11 Russell/Dec 18 S&P index days, Oracle Dec 14, PJM auction close
+  Dec 15 / results Dec 22, any EL27-21 order (comments due Dec 17), any LEU S-3/424B/convertible filing.
