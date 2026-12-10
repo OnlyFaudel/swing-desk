@@ -649,3 +649,11 @@ Rotation: 1 insiders/holders -> 2 government/regulators -> 3 people -> 4 idea la
   enrichment and $11M HALEU-package awards. Hunter covered PJM auction / FERC EL27-21 at 00:12 UTC. No fact, no test, 0 variants.
 - Next run: thread 3 (people). Record first: UEC results Dec 10, Dec 11 CR, Dec 11 Russell/Dec 18 S&P index days, Oracle Dec 14,
   PJM auction close Dec 15 / results Dec 22, any EL27-21 order (comments due Dec 17), any LEU S-3/424B/convertible filing.
+
+## 2026-12-10 ~08:45 UTC, thread 3 (people: quick check)
+- Owner questions: none open. price files: LINKED (not read). Web: two searches, no page read.
+- nothing new: UEC fiscal Q1 2027 results (Dec 10) not out yet at 03:45 ET; hyperscaler search surfaced only items on file
+  (Google/Constellation 11-unit uprate Oct 6, Meta/Vistra/Oklo Jan 2026). No fact, no test, 0 variants.
+- Next run: thread 1 (Form 4s Dec 7-14 from the bot's feed; any LEU S-3/424B/convertible filing). Thread 4 stays blocked until
+  halts_history.csv or EIA's power files exist. Record first: UEC results Dec 10, Dec 11 CR, Dec 11 Russell/Dec 18 S&P index days,
+  Oracle Dec 14, PJM auction close Dec 15 / results Dec 22, any EL27-21 order (comments due Dec 17).
