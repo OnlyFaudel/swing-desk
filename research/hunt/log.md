@@ -2407,3 +2407,17 @@ One entry per run, newest at the bottom: time, item id and kind, what was found 
 ## 2026-12-10 03:10 ET: nothing open
 
 - **price files:** linked (`datarepo.py link` OK). Nothing read prices. queue.json 0 open (updated 02:21); every request is finished or waits on a later date (UEC's results Thu Dec 10 before the open and FERC's December Sunshine notice about Dec 10, both not out at 3 AM; Nasdaq-100 about Dec 11; Dec 14 PUCT/req-x-retest/req-conference-calendar; Dec 15-23 PJM and req-claims-log); thin cards judged structural on Dec 9 15:09. Ended early to save the plan's usage. No searches, no approvals.
+
+## 2026-12-10 07:09 ET: the two Dec 10 waits (req-calendar-history, request, priority 3): FERC's December Sunshine notice and UEC's Q1 FY2027 results. PARTIAL (neither out yet at 7:15 AM; left for the 11 AM run)
+
+- **price files:** linked (`datarepo.py link` OK, all 9 folders). Nothing in this run read prices.
+- **Why this one:** queue.json 0 open (31 items, updated 07:01). These were the only waits due today.
+- **Found:**
+  - **FERC:** the December 2026 Sunshine notice is not out. Search shows only November 2026's (FR Doc 2026-23359, issued Nov 12, filed Nov 13, published Nov 17, for the Nov 19 meeting; EL27-21 not on it). With the same one-week lead, December's is due about today. FERC's own site lists "December 17, 2026 Open Meeting" under Upcoming Events (sidebar of the page at ferc.gov/news-events/news/sunshine-notice-december-commission-meeting, which is itself the Dec 8 2022 notice, so the "change in date" page the row worried about looks like 2022's, though I did not read it). The event page itself asked for an approval that went unanswered; skipped, not retried. The 2026-12-17 row stays confirmed false with an UPDATE note.
+  - **UEC:** no Q1 FY2027 results release in search results at 7:10 AM (only last year's Q1 FY2026 and the date notice). Nothing to log yet.
+- **Verdict:** no change. Nothing new for the desk.
+- **Luck check:** no rule variant tested; nothing to the trial inbox.
+- **Approvals:** one fetch (FERC's Dec 17 2026 event page, an address shown on a FERC page) asked for approval and timed out; skipped. 2 searches; 2 pages read.
+- **Files:** research/hunt/calendar.json (UPDATE note on the 2026-12-17 FERC open meeting row), heartbeat.json, this log.
+- **Still open (waits):** today after about 10 AM: FERC's December Sunshine notice (read it, confirm the Dec 17 row, check whether EL27-21 is on the agenda) and UEC's results (should be out before the open); about Dec 11 the Nasdaq-100 annual results (TLN check) and the URNJ/NLR change lists after the close; Mon Dec 14 PUCT Docket 59399/Project 58000, req-x-retest, req-conference-calendar run 4; Dec 15 the PJM auction closes; Dec 17 EL27-21 comments due; Dec 19-23 req-claims-log and PJM's results (~Dec 22).
+- **Sources:** https://public-inspection.federalregister.gov/2026-23359.pdf, https://ferc.gov/news-events/news/sunshine-notice-december-commission-meeting, https://finviz.com/news/429587/uranium-energy-corp-provides-date-for-fiscal-2027-first-quarter-results-conference-call-and-webcast
