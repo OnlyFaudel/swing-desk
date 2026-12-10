@@ -20,11 +20,13 @@ import subprocess
 import sys
 
 from . import baselines as B
+from . import desk as D
 from . import frames as F
 from . import outcomes as O
 from . import score as S
 
 SINCE = "2026-11-20"  # layer a: the first day the desk saved what it knew
+ROSTER = {**B.BASELINES, **D.DESK}  # every contestant that answers from a frame alone: the nightly run answers for them
 BACKUP = "backup-public-history-20261207"  # private repo branch: the saves of state.json up to the Dec 7 rewrite
 OLD_LAST = "2026-12-07"                    # the last session whose frames need that branch
 
@@ -60,7 +62,16 @@ def frame_files(tm):
     return out
 
 
-def nightly(data, old, new, tm, since=SINCE, now=None, rebuild=False, field=None, prices=None):
+def _stored(p, key):
+    try:
+        return _read(p).get(key)
+    except (OSError, ValueError, AttributeError):
+        return None
+
+
+def nightly(data, old, new, tm, since=SINCE, now=None, rebuild=False, field=None, prices=None, core=(), frozen=False):
+    """frozen: a round has been written down, so stored frames and answers stay exactly as they are. Until then a
+    frame in an older format (its "v") is built again, and so are the answers made from it."""
     now = now or dt.datetime.now(F.NY).strftime("%Y-%m-%d %H:%M")
     field = field or F.the_field()
     prices = prices or F.load_prices(data, since, now[:10], names=set(field) | {"SPY"} | set(F.OUTSIDE))
@@ -71,9 +82,9 @@ def nightly(data, old, new, tm, since=SINCE, now=None, rebuild=False, field=None
             continue  # the night after the session, when the evening saves are in
         for kind in F.MOMENTS:
             p = os.path.join(tm, "frames", day, kind + ".json")
-            if os.path.exists(p) and not rebuild:
+            if os.path.exists(p) and not rebuild and (frozen or _stored(p, "v") == F.V):
                 continue
-            same, frame, _ = F.unchanged_by_future(day, kind, prices, snaps, field)
+            same, frame, _ = F.unchanged_by_future(day, kind, prices, snaps, field, core=core)
             if not same:
                 did["frames_refused"] += 1
                 print(f"{day} {kind}: LEAK: the future changes this frame; not written")
@@ -90,10 +101,10 @@ def nightly(data, old, new, tm, since=SINCE, now=None, rebuild=False, field=None
         _write(os.path.join(tm, "outcomes", day, kind + ".json"), o)
         for h in ripe:
             ripe[h] += 1 if o["h"][h] else 0
-        for name in B.BASELINES:
+        for name, fn in ROSTER.items():
             a = os.path.join(tm, "answers", name, day, kind + ".json")
-            if not os.path.exists(a) or rebuild:
-                _write(a, B.answer(name, frame))
+            if not os.path.exists(a) or rebuild or (not frozen and _stored(a, "frame") != frame["hash"]):
+                _write(a, B.answer(name, frame, fn=fn))
                 did["answers_new"] += 1
     did.update(frames=len(files), days=len({d for d, _, _ in files}), ripe=ripe, last_session=prices.sessions[-1] if prices.sessions else None,
                key=os.environ.get("TM_KEY_STATUS") or "not checked")
@@ -164,9 +175,13 @@ def actions(private, tm, public="."):
     field, data = F.the_field(public), os.path.join(private, "data")
     now = dt.datetime.now(F.NY).strftime("%Y-%m-%d %H:%M")
     prices = F.load_prices(data, SINCE, now[:10], names=set(field) | {"SPY"} | set(F.OUTSIDE))
+    rounds = sorted(glob.glob(os.path.join(public, "research", "timemachine", "rounds", "round-*.json")))
+    frozen = bool(rounds)  # once a round is written down, the frames it will be scored on never change
     # The old history is fetched only while a session up to Dec 7 still lacks a frame (the first run, or a new format).
     old = None
-    if any(not os.path.exists(os.path.join(tm, "frames", d, k + ".json")) for d in prices.sessions if SINCE <= d <= OLD_LAST for k in F.MOMENTS):
+    path = lambda d, k: os.path.join(tm, "frames", d, k + ".json")
+    if any(not os.path.exists(path(d, k)) or (not frozen and _stored(path(d, k), "v") != F.V)
+           for d in prices.sessions if SINCE <= d <= OLD_LAST for k in F.MOMENTS):
         ref = "origin/" + BACKUP
         if subprocess.run(["git", "-C", private, "rev-parse", "--verify", "--quiet", ref + "^{commit}"], capture_output=True).returncode:
             got = subprocess.run(["git", "-C", private, "fetch", "--quiet", "--filter=blob:none", "origin", f"+refs/heads/{BACKUP}:refs/remotes/{ref}"],
@@ -174,9 +189,9 @@ def actions(private, tm, public="."):
             if got.returncode:
                 raise SystemExit("cannot fetch the backup of the old public history: frames before Dec 8 would lose what the desk knew")
         old = (private, ref)
-    did = nightly(data, old, (public, "HEAD"), tm, now=now, field=field, prices=prices)
+    did = nightly(data, old, (public, "HEAD"), tm, now=now, field=field, prices=prices, core=F.the_core(public), frozen=frozen)
     did["scored"] = []
-    for rf in sorted(glob.glob(os.path.join(public, "research", "timemachine", "rounds", "round-*.json"))):
+    for rf in rounds:
         if not _read(rf).get("closed"):
             did["scored"].append(score_round(tm, rf)["round"])
     # A request is a small JSON file pushed to tm under requests/: the push starts the workflow. {"job": "build"} asks

@@ -93,7 +93,7 @@ check(max(rev, key=rev.get) == "T19" and 0.49 < mom["T05"] < 0.51, "reversal put
 ra, rb = B.random_ranks(fr), B.random_ranks(dict(fr, hash="cd" * 32))
 check(ra == B.random_ranks(fr) and ra != rb and sorted(ra.values()) == sorted(mom.values()), "random is a fresh shuffle per frame, the same every time for the same frame")
 a = B.answer("always_up", fr)
-check(set(a["p"]) == {"1", "5", "10"} and set(a["p"]["1"].values()) == {0.6} and a["frame"] == fr["hash"] and set(B.BASELINES) == {"hold_field", "always_up", "momentum", "reversal", "random"},
+check(set(a["p"]) == {"1", "5", "10"} and set(a["p"]["1"].values()) == {0.6} and a["frame"] == fr["hash"] and {"hold_field", "always_up", "momentum", "reversal", "random"} <= set(B.BASELINES),
       "a baseline's answer covers every name and horizon and names the frame it answered")
 
 # ---- the nightly run, on made-up files in the private repo's layout
@@ -127,8 +127,21 @@ check(did["frames"] == 3 * n_days and did["frames_new"] == 3 and did["frames_ref
 again = R.nightly(data, None, None, tm, since=since, now=f"{days[-1]} 23:59", field=FIELD)
 check(again["frames_new"] == 0 and again["answers_new"] == 0 and again["frames"] == did["frames"], "a frame is built once: running again adds nothing")
 check(did["ripe"]["1"] == 3 * n_days - 1 and did["ripe"]["1"] > did["ripe"]["5"] > did["ripe"]["10"] > 0, "outcomes ripen: every window but the last evening's has one session, fewer have five, fewer ten")
-check(all(os.path.exists(os.path.join(tm, "answers", b, days[-1], "eve.json")) for b in B.BASELINES) and json.load(open(os.path.join(tm, "status.json")))["frames"] == did["frames"],
-      "each baseline has answered every frame, and the run leaves its counts in status.json")
+check(all(os.path.exists(os.path.join(tm, "answers", b, days[-1], "eve.json")) for b in R.ROSTER) and set(R.ROSTER) >= set(B.BASELINES) | {"desk_calls", "desk_pm", "plain_rules"}
+      and json.load(open(os.path.join(tm, "status.json")))["frames"] == did["frames"],
+      "every contestant that answers from a frame alone has answered every frame, and the run leaves its counts in status.json")
+# a frame format change: rebuilt while no round is written down, left alone once one is
+day0, kind0, path0 = R.frame_files(tm)[0]
+old_frame = json.load(open(path0))
+older = dict(old_frame, v=old_frame["v"] - 1)
+older["hash"] = F.digest(older)
+json.dump(older, open(path0, "w"))
+kept = R.nightly(data, None, None, tm, since=since, now=f"{days[-1]} 23:59", field=FIELD, frozen=True)
+check(kept["frames_new"] == 0 and json.load(open(path0))["hash"] == older["hash"], "once a round is written down, a stored frame is never rebuilt, whatever its format")
+redo = R.nightly(data, None, None, tm, since=since, now=f"{days[-1]} 23:59", field=FIELD)
+check(redo["frames_new"] == 1 and json.load(open(path0))["hash"] == old_frame["hash"] and redo["answers_new"] == 0
+      and json.load(open(os.path.join(tm, "answers", "momentum", day0, kind0 + ".json")))["frame"] == old_frame["hash"],
+      "before that, a frame in an older format is built again (here back to the same frame, so its answers stand)")
 
 # a contestant that reads the answer key (to show the pipeline finds skill when it is there), and one that answers a different build
 for day, kind, path in R.frame_files(tm):
@@ -136,7 +149,7 @@ for day, kind, path in R.frame_files(tm):
     key = (o["h"]["1"] or {}).get("y") or {}
     R._write(os.path.join(tm, "answers", "oracle", day, kind + ".json"), {"frame": frame["hash"], "p": {h: {t: 0.5 + 0.2 * (key.get(t, 0.5) - 0.5) + rnd.uniform(-0.08, 0.08) for t in FIELD} for h in ("1", "5")}})
     R._write(os.path.join(tm, "answers", "stale", day, kind + ".json"), {"frame": "0" * 64, "p": {h: {t: 0.9 for t in FIELD} for h in ("1", "5")}})
-ids = list(B.BASELINES) + ["oracle", "stale", "absent"]
+ids = ["hold_field", "always_up", "momentum", "reversal", "random", "oracle", "stale", "absent"]
 rd = {"id": "round-t93", "window": {"from": since}, "horizons": [1, 5], "contestants": [{"id": c} for c in ids], "sealed": {"salt": "t93", "one_in": 3}, "min_days": {"1": 5, "5": 5}, "twins": 100, "seed": 1}
 rf = os.path.join(tmp, "round-t93.json")
 json.dump(rd, open(rf, "w"))

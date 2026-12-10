@@ -100,8 +100,17 @@ not); cost per frame; its place among its own shuffled twins; skill by market co
   `brier_gain` and a place in the best `twin_max` of its twins; "worse than a coin" is the bar the other way.
 - Sealed days: `score.sealed(day, rule)`, one day in `one_in` by a hash of the date and the round's salt. They are
   scored only by an exam the round file itself declares.
-- `timemachine/baselines.py`: hold_field, always_up, momentum (20 sessions), reversal (5 sessions), random. Still to
-  come for v0: the gradient-boosted model, the plain rules, the desk, the islands.
+- `timemachine/baselines.py`: hold_field, always_up, momentum (20 sessions), reversal (5 sessions), random; and five
+  from outside the brief: low_vol, gap_fade (9:50 only), after_hours (mornings only), news_count (the zero line for
+  reading), core_ten (the control for a fixed tilt).
+- `timemachine/desk.py` (t94), the desk replayed from a frame's desk layer: desk_calls (every seat's live calls, added
+  up by the caller's own stated edge), desk_pm (the PM's calls and stance), plain_rules (names the rules armed with the
+  agents off). A call counts from the first frame built after it was made.
+- Frame format 1 (Dec 10) adds what the replay needs: `sessions` (the finished sessions the frame knows of), `core`
+  (the ten core names), and `setup` items from the rules' own log, without price levels and without the later "would it
+  have filled". Until a round is written down, a stored frame in an older format is built again; after that, never.
+- Not from a frame alone, so not in the nightly run yet: the gradient-boosted model and the eight code islands. Their
+  answers are made by hand in a session and pushed to `tm`, until the workflow can install what they need.
 - `timemachine/run.py nightly` is the one thing the private repo's workflow calls. It writes under the `tm` branch:
   `frames/<day>/<kind>.json` (built once, the night after the session), `outcomes/...` (rewritten nightly: windows
   ripen), `answers/<contestant>/...`, `scores/<round>.json` (only with a round file: nothing is scored before its round
@@ -132,5 +141,8 @@ desk (calls and PM stances from the snapshots), the eight code islands; Haiku, S
   09:15, 09:50 and 19:05, because those are the moments with a price for all 84 to fill at; windows defined; a second
   guard added (the rebuild from cut sources). First real build: 33 frames for the 11 sessions Nov 20 to Dec 7, all 84
   names in each, none refused.
+- 2026-12-10: frame format 1; the desk replayed; five contestants from outside the brief; round 0 written down
+  (`rounds/round-000.json`). The private repo's schedule did not fire on its first night (Dec 10, 3:17 AM): runs were
+  started by hand; watched.
 - 2026-12-09: outcomes, scores, shuffled twins, five baselines and the nightly run (t92, t93). The twins are relabelled
   once per twin across all frames, not per frame (stricter: a per-frame shuffle would let a habit pass for picking).

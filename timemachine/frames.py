@@ -39,7 +39,7 @@ import sys
 from zoneinfo import ZoneInfo
 
 NY = ZoneInfo("America/New_York")
-V = 0
+V = 1  # 1 (Dec 10): the last sessions the frame knows of, and the rules' own log (setup items), for the desk's replay
 MOMENTS = {"pre": {"at": "09:15", "fill": "open", "session": "same"},
            "am": {"at": "09:50", "fill": "px1000", "session": "same"},
            "eve": {"at": "19:05", "fill": "open", "session": "next"}}
@@ -50,9 +50,10 @@ STAMPS = {"ron": "09:30", "open": "09:30", "pre_px": "09:30", "px935": "09:35", 
 BAR_AT = "16:15"      # the day's finished bar (return, volume). A half day ends at 1 PM; we wait for 4:15 anyway
 OUTSIDE_AT = "19:00"  # outside series: officialdaily.known()'s "public by about 7 PM", after the delay below
 OUTSIDE = {"^VIX": 1, "DGS3MO": 0, "DGS10": 0, "HENRYHUB": 6, "WTI": 6, "BRENT": 6}  # = officialdaily.AVAILABLE (t91)
-LOOK = {"news": 5, "post": 2, "call": 14, "event": 21, "lesson": 7}  # calendar days of each kind a frame carries
+LOOK = {"news": 5, "post": 2, "call": 21, "event": 21, "lesson": 7, "setup": 7}  # calendar days of each kind a frame carries
+SESSIONS = 15  # how many finished sessions a frame lists (a call for 10 sessions made 10 sessions ago is still countable)
 STAMP = re.compile(r"\d{4}-\d\d-\d\d \d\d:\d\d")
-TOP = {"v", "t", "tz", "day", "kind", "fill", "field", "numbers", "snapshot", "items", "dropped", "hash"}
+TOP = {"v", "t", "tz", "day", "kind", "fill", "field", "core", "sessions", "numbers", "snapshot", "items", "dropped", "hash"}
 
 
 # ---------------------------------------------------------------- small things
@@ -366,6 +367,10 @@ def items_of(st, at, T, day):
         add("call", "desk", _stamp(f"{c.get('date')} {c.get('time')}"), role=c.get("role"), ticker=c.get("ticker"),
             direction=c.get("direction"), days=c.get("days"), p=c.get("p"), vs=c.get("vs"), date=c.get("date"),
             why=clean(c.get("why"), 240), result=c.get("result"), move_pct=c.get("move_pct"))
+    for e in st.get("setup_log") or []:  # the rules' own log: what they armed, skipped or were told to pause, and why.
+        if str(e.get("date") or "") >= _back(day, LOOK["setup"]):  # Price levels and the later "would it have filled" stay out
+            add("setup", "desk", _stamp(f"{e.get('date')} {e.get('time')}"), date=e.get("date"), ticker=e.get("ticker"), setup=e.get("setup"),
+                decision=e.get("decision"), dist_to_entry_pct=e.get("dist_to_entry_pct"), reward_risk=e.get("reward_risk"), reason=clean(e.get("reason"), 200))
     book = st.get("book") or {}
     lots = {t: {s: (_f(v.get("qty")) or 0.0) * (_f(v.get("cost")) or 0.0) for s, v in by.items() if isinstance(v, dict)}
             for t, by in (book.get("lots") or {}).items() if isinstance(by, dict)}
@@ -397,13 +402,15 @@ def items_of(st, at, T, day):
 
 
 # ---------------------------------------------------------------- the frame, and its guards
-def compile_frame(day, kind, prices, snaps, field, extra=("SPY",)):
+def compile_frame(day, kind, prices, snaps, field, extra=("SPY",), core=()):
     m = MOMENTS[kind]
     T = f"{day} {m['at']}"
     names = sorted(set(field) | set(extra) | set(prices.outside))
+    known = prices.known(T, names)
+    done = sorted({b[0] for t in list(extra) + sorted(field) for b in (known["bars"].get(t) or [])[-SESSIONS:]})[-SESSIONS:]
     frame = {"v": V, "t": T, "tz": "America/New_York", "day": day, "kind": kind,
-             "fill": {"point": m["fill"], "session": m["session"]}, "field": sorted(field),
-             "numbers": numbers(prices.known(T, names), T, field, extra), "snapshot": None, "items": [], "dropped": {}}
+             "fill": {"point": m["fill"], "session": m["session"]}, "field": sorted(field), "core": sorted(set(core) & set(field)), "sessions": done,
+             "numbers": numbers(known, T, field, extra), "snapshot": None, "items": [], "dropped": {}}
     got = snaps.at(T) if snaps is not None else None
     if got:
         at, sid, st = got
@@ -445,6 +452,8 @@ def leak_check(frame):
                 walk(v, f"{where} {k}".strip())
 
     walk(frame.get("numbers") or {}, "")
+    for d in frame.get("sessions") or []:
+        before(f"{d} {BAR_AT}", f"session {d}")
     f = frame.get("fill") or {}
     if f.get("point") not in STAMPS or f.get("session") not in ("same", "next"):
         bad.append("fill: not a price we have for every name")
@@ -455,11 +464,11 @@ def leak_check(frame):
     return bad
 
 
-def unchanged_by_future(day, kind, prices, snaps, field, extra=("SPY",)):
+def unchanged_by_future(day, kind, prices, snaps, field, extra=("SPY",), core=()):
     """Build the frame from everything, then from sources with every later value removed. They must be the same frame."""
     T = f"{day} {MOMENTS[kind]['at']}"
-    a = compile_frame(day, kind, prices, snaps, field, extra)
-    b = compile_frame(day, kind, prices.cut(T), snaps.cut(T) if snaps is not None else None, field, extra)
+    a = compile_frame(day, kind, prices, snaps, field, extra, core)
+    b = compile_frame(day, kind, prices.cut(T), snaps.cut(T) if snaps is not None else None, field, extra, core)
     return a["hash"] == b["hash"], a, b
 
 
@@ -483,17 +492,22 @@ def write_frame(frame, out_dir):
     return p
 
 
-def the_field(root="."):
-    """The 84, exactly as pattern_lab.universe() lists them (t91 holds the two together): its NUC list, then the related
-    universe in config.json. Read from the files without importing pattern_lab, so the nightly run needs no pandas."""
+def the_core(root="."):
+    """The ten uranium and nuclear names the desk was built around (pattern_lab.NUC), read without importing it."""
     import ast
-    with open(os.path.join(root, "config.json")) as f:
-        cfg = json.load(f)
     with open(os.path.join(root, "pattern_lab.py")) as f:
         tree = ast.parse(f.read())
-    nuc = next(ast.literal_eval(n.value) for n in tree.body
-               if isinstance(n, ast.Assign) and any(getattr(t, "id", None) == "NUC" for t in n.targets))
-    return list(nuc) + [t for t in (cfg.get("panic_rebound") or {}).get("related_universe", []) if t not in nuc]
+    return list(next(ast.literal_eval(n.value) for n in tree.body
+                     if isinstance(n, ast.Assign) and any(getattr(t, "id", None) == "NUC" for t in n.targets)))
+
+
+def the_field(root="."):
+    """The 84, exactly as pattern_lab.universe() lists them (t91 holds the two together): the core ten, then the related
+    universe in config.json. Read from the files without importing pattern_lab, so the nightly run needs no pandas."""
+    with open(os.path.join(root, "config.json")) as f:
+        cfg = json.load(f)
+    nuc = the_core(root)
+    return nuc + [t for t in (cfg.get("panic_rebound") or {}).get("related_universe", []) if t not in nuc]
 
 
 def main(argv):
@@ -525,7 +539,7 @@ def main(argv):
     made = leaks = 0
     for day in days:
         for kind in a.kinds.split(","):
-            same, frame, _ = unchanged_by_future(day, kind, prices, snaps, field)
+            same, frame, _ = unchanged_by_future(day, kind, prices, snaps, field, core=the_core())
             if not same:
                 leaks += 1
                 print(f"{day} {kind}: LEAK: the future changes this frame; not written")

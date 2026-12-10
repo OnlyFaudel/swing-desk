@@ -85,6 +85,8 @@ def state(upto):
           "book": {"cash": 900.0, "lots": {"AAA": {"trade": {"qty": 2.0, "cost": 50.0}}}},
           "judgment": {"stance": {"date": PREV, "summary": "plain sizes", "setups": {"sharp_drop": {"mult": 1.0, "reason": "x"}}, "tickers": {}}},
           "catalysts": [{"date": days[-1], "ticker": "CCC", "what": "results", "kind": "reminder", "by": "scout"}],
+          "setup_log": [{"date": PREV, "time": "15:10", "ticker": "DDD", "setup": "patient_level", "decision": "ARM", "entry": 77.77, "stop": 70.01, "target": 99.99,
+                         "zone": 76.54, "dist_to_entry_pct": 2.5, "reward_risk": 2.1, "reason": "rules (agents off)", "would_fill": True, "would_ret_pct": 4.44}],
           "brief": {"built": f"{PREV} 09:00", "calendar": {"market_open_today": True, "earnings": {"CCC": days[-1]}}}}
     if upto >= 2:
         st["feed"].append({"t": f"{X} 09:35", "who": "level", "kind": "agent", "title": "Open", "text": "the open was quiet", "tickers": []})
@@ -141,6 +143,14 @@ check([it["layer"] for it in kinds["post"]] == ["desk", "owner", "desk"], "Faude
 check([c["seen_at"] for c in kinds["call"]] == [f"{X} 09:31", f"{X} 09:40"] or sorted(c["seen_at"] for c in kinds["call"]) == [f"{X} 09:31", f"{X} 09:40"],
       "a call with a clock time keeps it; one without is stamped with the save that held it")
 check(kinds["position"][0]["cost_share_pct"] == 10.0 and kinds["stance"][0]["setups"] == {"sharp_drop": 1.0}, "positions come as a share of the book, stances as multipliers")
+su = kinds["setup"][0]
+check(su["decision"] == "ARM" and su["seen_at"] == f"{PREV} 15:10" and su["dist_to_entry_pct"] == 2.5 and not {"entry", "stop", "target", "zone", "would_fill", "would_ret_pct"} & set(su)
+      and all(x not in text for x in ("77.77", "70.01", "99.99", "76.54", "4.44")), "the rules' log comes without price levels and without the later 'would it have filled'")
+check(am["sessions"][-1] == PREV and len(am["sessions"]) == 15 and am["sessions"] == sorted(am["sessions"]) and X not in am["sessions"],
+      "the 9:50 frame lists the sessions that have finished: yesterday is the last")
+check(any("session" in b for b in F.leak_check(dict(am, sessions=am["sessions"] + [X], hash=F.digest(dict(am, sessions=am["sessions"] + [X]))))),
+      "a session listed as finished before its close is caught")
+check(F.compile_frame(X, "am", P(), snaps(), FIELD, core=("AAA", "ZZZ"))["core"] == ["AAA"] and am["core"] == [], "the core names a frame lists are the ones in its field")
 check(any(n.get("restricted") for n in kinds["news"]) and sum(1 for n in kinds["news"] if n.get("restricted")) == 1, "a Benzinga item is marked so a free AI tier never gets it")
 
 for kind in ("pre", "am", "eve"):
@@ -154,7 +164,7 @@ pre, eve = F.compile_frame(X, "pre", P(), snaps(), FIELD), F.compile_frame(X, "e
 check(pre["snapshot"]["id"] == "s1" and "today" not in pre["numbers"]["tickers"]["AAA"] and pre["numbers"]["tickers"]["AAA"]["last"] == PREV,
       "the 9:15 frame reads last evening's save and knows nothing of today's tape")
 e = eve["numbers"]["tickers"]["AAA"]
-check(e["last"] == X and {"day", "last30", "gap"} <= set(e["today"]) and "ah" not in e and eve["fill"] == {"point": "open", "session": "next"},
+check(e["last"] == X and {"day", "last30", "gap"} <= set(e["today"]) and "ah" not in e and eve["fill"] == {"point": "open", "session": "next"} and eve["sessions"][-1] == X,
       "the evening frame has today's bar, not tonight's after-hours trades, and fills at the next open")
 check(eve["numbers"]["outside"]["^VIX"]["date"] == PREV and eve["numbers"]["outside"]["DGS10"]["date"] == X, "by 7 PM today's yields are in; today's VIX is not")
 
