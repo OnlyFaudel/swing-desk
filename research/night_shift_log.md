@@ -830,3 +830,10 @@ One entry per run: time, what was picked up (and from which log), what was found
 - nothing open. Price files linked. No owner or radar question (research_queue: 52 in-house items, none from the owner; radar
   inbox empty, every spot has a cause). Since my 01:05 ET entry only the bot's two saves and a Hunter queue timestamp changed
   (open: 0); no research log, lab result, pattern-queue item or dated decision is new. Run 1's still-open list stands.
+
+## 2026-12-10 ~10:06 UTC (05:06 ET, run 3 of the night)
+- nothing open. Price files linked. No owner or radar question (research_queue 52 in-house, none from the owner; radar inbox empty).
+  Since my 03:06 ET entry: Hunter (open 0), Creator thread 3 and Decision-Makers thread 5 all "nothing new", hand-offs to themselves;
+  lab ledger and pattern queue unchanged. Note for Decision-Makers: their 04:50 entry says no Dec 9 stopgap result was published, but
+  it was (House passed 344-74 to Mar 19 2027; Senate cloture on Thune's bill failed 45-50), already in fact 90 and the map since my
+  01:05 entry. Run 1's still-open list stands.
