@@ -2042,7 +2042,10 @@
   "nightwatch172:2026-12-10": true,
   "radarres:2026-12-10": true,
   "ahdip173:2026-12-10": true,
-  "officialdaily:2026-12-10": true
+  "officialdaily:2026-12-10": true,
+  "questioner:2026-12-10:9": true,
+  "nightwatch180:2026-12-10": true,
+  "ahdip180:2026-12-10": true
  },
  "benchmark": {
   "shares": {
@@ -23131,13 +23134,13 @@
  },
  "spend": {
   "day": "2026-12-10",
-  "day_usd": 0.70442,
+  "day_usd": 0.71669,
   "month": "2026-12",
-  "month_usd": 8.03122,
-  "total_usd": 12.32142,
+  "month_usd": 8.04349,
+  "total_usd": 12.33369,
   "by_role": {
    "macro": 0.75115,
-   "whale": 0.16928,
+   "whale": 0.17328,
    "crowd": 0.12751,
    "level": 1.48513,
    "scout": 1.25709,
@@ -23150,7 +23153,7 @@
    "postmortem": 0.04292,
    "researcher": 0.07825,
    "engineer": 0.43199,
-   "questioner": 0.66142,
+   "questioner": 0.66969,
    "radar": 0.20843,
    "hunter": 0.24083,
    "misses": 0.00688,
@@ -23260,8 +23263,8 @@
      0
     ],
     "questioner": [
-     0.37657,
-     99,
+     0.38484,
+     101,
      0
     ],
     "crowd": [
@@ -23275,8 +23278,8 @@
      0
     ],
     "whale": [
-     0.11715,
-     42,
+     0.12115,
+     43,
      0
     ],
     "level": [
@@ -23358,8 +23361,8 @@
      1141
     ],
     "questioner:questioner": [
-     0.30219,
-     78
+     0.31046,
+     80
     ],
     "engineer:event_watch": [
      0.0596,
@@ -23574,8 +23577,8 @@
      1
     ],
     "whale:questioner": [
-     0.01594,
-     4
+     0.01994,
+     5
     ],
     "researcher:questioner": [
      0.0117,
@@ -25589,7 +25592,7 @@
   "3031b491-411e-470a-a59a-3a9a8c2b0d7c"
  ],
  "broker": "alpaca-paper",
- "last_cycle": "2026-12-10 17:56 ET",
+ "last_cycle": "2026-12-10 18:00 ET",
  "ops": {
   "rejects": [
    1795639259.8065941,
@@ -86898,10 +86901,10 @@
   "251f16cad47c00a4",
   "d9966a9ece6a46d4",
   "19e5161a26d74ad6",
-  "a697d11a784e6a0e",
+  "ba830687f88c0b83",
   "636ef6abd03d8148",
   "c4799517d3a68512",
-  "ba830687f88c0b83",
+  "a697d11a784e6a0e",
   "801b088de23fdd5b",
   "7269a326a498bd44",
   "b28d01afb5ccc855",
@@ -89812,25 +89815,6 @@
   "reason": "failing: dsr, both_halves_positive, enough_days"
  },
  "chats": [
-  {
-   "id": "20261128180656818568",
-   "title": "The Questioner, Nov 28 18:06",
-   "tickers": [],
-   "kind": "research",
-   "start": "2026-11-28 18:06",
-   "msgs": [
-    {
-     "t": "18:07",
-     "who": "questioner",
-     "to": "risk",
-     "text": "The Black Friday exit, the Thanksgiving-run-up sales and the SPY halt are all resolved in the notes, so I'll focus on what's still open: the TLN jump has no confirmed source in our files, and Salem 1 is still out 52 days. Nobody has checked whether the basket gate was actually enforced in code before the Thanksgiving and panic_rebound buys, which the lessons say must come first. I'm routing that to the risk side to confirm from logs rather than memory.",
-     "outcome": false,
-     "notes": "question: The Thanksgiving run-up and panic_rebound buys both broke the basket-below-10-day-average rule. Can anyone show from the code or logs that the gate is enforced before every buy, not just written in the lessons?\nwhy it might matter: The desk's own review says the gate must come first. If it isn't enforced in code, the same mistake can repeat on the next buy, and the lesson is only words.\nask: risk\nkind: missed\nquestion: TLN jumped 9.6% on a PJM auction-delay item, but our files show no FERC ruling on the delay request and the Dec 15 auction still on the calendar. What exactly drove that move, and is there a dated source?\nwhy it might matter: If the move rests on an unconfirmed item, the stock could give it back fast, and the Dec 15 auction is a known binary event for TLN and VST.\nask: macro\nkind: unexplained\nquestion: Salem 1 has been offline 52 days. Is there any NRC event repo"
-    }
-   ],
-   "practice": false,
-   "end": "18:07"
-  },
   {
    "id": "20261128200759596364",
    "title": "The Questioner, Nov 28 20:07",
@@ -103286,19 +103270,36 @@
    ],
    "practice": false,
    "end": "17:32"
+  },
+  {
+   "id": "20261210180040222771",
+   "title": "The Questioner, Dec 10 18:00",
+   "tickers": [],
+   "kind": "research",
+   "start": "2026-12-10 18:00",
+   "msgs": [
+    {
+     "t": "18:00",
+     "who": "questioner",
+     "to": "risk",
+     "text": "UEC fell about 16% on fiscal Q1 results, and the live gate is closed, so I'm not buying the drop. Production rose 17% and Q2 guidance is up, which argues against a broken mine, but the team's own history says bad company news drifts lower more reliably than a bounce, and no seat has shown a specific edge. Agree with Risk Manager on passing; the gate and earnings-day risk both argue against adding.",
+     "outcome": false,
+     "notes": "why: I checked the live gate (closed at -4.47%, no resting orders), the UEC snapshot (-15.9% day, 17% short interest), and the desk's lessons on default-bearish calls. Nothing specific and dated beats a coin flip, so I'm making no call.\nquestion: Did anyone check the UEC short interest (17% of float, 6.8 days to cover) before the results drop, and does the squeeze watch change whether a bounce is likely versus a further slide?\nwhy it might matter: A high short base with a big gap down can produce a sharp reversal, which would change whether passing is the right call.\nask: whale\nkind: missed\ndate: 2026-12-11\nticker: UEC\nwhat: Check whether the day-after drift continues or reverses following the fiscal Q1 print; judge whether the production and guidance beat holds up.\nfiles read: UEC Snapshot, UEC Ownership and analysts, desk_lessons_from_our_mistakes, LIVE_ORDERS_RIGHT_NOW"
+    },
+    {
+     "t": "18:00",
+     "who": "whale",
+     "to": "questioner",
+     "text": "Short interest in UEC is real: 17.1% of float with about 6.8 days to cover, and it rose 10.8% in the last month, so the squeeze watch flag is on. But short interest alone has not predicted our stocks in the desk's tests, and the gate is closed, so a squeeze would be a reason to watch rather than to buy. I'd keep it as context for any future UEC bounce and not change today's pass.",
+     "outcome": false,
+     "notes": "verdict: relevant\naction: watch\nwatch date: 2026-12-10\nwhy: I checked the UEC ownership file, which shows 17.1% of float short with 6.8 days to cover and a squeeze watch flag, and the desk archive, which says short interest and crowded-short set-ups do not predict our stocks. The squeeze flag matters for judging a bounce, but it is not a buy trigger, and the basket gate is closed.\nticker: UEC\ndirection: down\ndays: 5\np: 0.52\nvs: group\nfiles read: UEC Ownership and analysts, UEC Options and big money, desk_research_archive"
+    }
+   ],
+   "practice": false,
+   "end": "18:00"
   }
  ],
  "feed": [
-  {
-   "t": "2026-11-30 11:38",
-   "who": "level",
-   "kind": "agent",
-   "title": null,
-   "text": "I'm skipping the CEG Patient Level setup. The basket is still below its 10-day average, and the desk's lessons are clear that a level buy should not open in that state, even when it looks like good support. I agree with the Macro Analyst that the gate matters more than the setup here. The volume profile shows this level sits inside the value area, but it has not been tested on heavy volume recently, so I don't see enough edge to override the gate.\n\nWhy: I checked the basket gate first, since it is the rule the desk's own lessons say must come before any setup, and the basket is below its average. I then checked the stop distance and the regime, and both argue against arming a fill this close to entry.",
-   "tickers": [],
-   "art": null,
-   "thread": null
-  },
   {
    "t": "2026-11-30 11:38",
    "who": "level",
@@ -122177,6 +122178,19 @@
     "sub": "Read from the SEC filing, 2026-12-10. 7 promises tracked"
    },
    "thread": null
+  },
+  {
+   "t": "2026-12-10 18:00",
+   "who": "questioner",
+   "kind": "learn",
+   "title": null,
+   "text": "Asked the team: Did anyone check the UEC short interest (17% of float, 6.8 days to cover) before the results drop, and does the squeeze watch change whether a bounce is likely versus a further slide? -> relevant",
+   "tickers": [],
+   "art": {
+    "big": "The Questioner",
+    "sub": "What nobody had noticed yet, checked"
+   },
+   "thread": null
   }
  ],
  "feed_people": {
@@ -125025,7 +125039,7 @@
   ]
  },
  "intel_view": {
-  "updated": "2026-12-10 17:56",
+  "updated": "2026-12-10 18:00",
   "total": 3766,
   "week": 846,
   "places": {
@@ -129819,7 +129833,7 @@
    "built": "2026-12-10 17:39"
   }
  ],
- "heartbeat": "2026-12-10 17:56",
+ "heartbeat": "2026-12-10 18:00",
  "boss_watch": {
   "BWXT": "2026-12-01",
   "TLN": "2026-12-01",
@@ -130587,8 +130601,8 @@
    "since": "2026-11-23"
   },
   "whale": {
-   "asked": 45,
-   "used": 43,
+   "asked": 46,
+   "used": 44,
    "notes": {
     "TLN Legal": 1,
     "SECTOR Uranium market": 10,
@@ -130605,7 +130619,7 @@
     "NXE Ownership and analysts": 6,
     "NXE Leadership and insiders": 5,
     "NXE Options and big money": 3,
-    "UEC Ownership and analysts": 6,
+    "UEC Ownership and analysts": 7,
     "SECTOR": 1,
     "desk_notes already_checked_facts (TLN 10b5-1 sale, officer s": 1,
     "CEG Snapshot": 3,
@@ -130624,7 +130638,7 @@
     "Desk lessons from our mistakes": 1,
     "CEG Ownership and analysts": 7,
     "CEG Leadership and insiders": 4,
-    "desk_research_archive": 9,
+    "desk_research_archive": 10,
     "VST Insider and planned sales": 1,
     "TLN Short volume": 1,
     "UUUU Ownership and analysts": 2,
@@ -130648,7 +130662,7 @@
     "CCJ Legal": 1,
     "SECTOR Desk research archive": 1,
     "UEC Snapshot": 2,
-    "UEC Options and big money": 5,
+    "UEC Options and big money": 6,
     "UEC Leadership and insiders": 3,
     "SECTOR Insider research": 1
    },
@@ -130849,8 +130863,8 @@
    "since": "2026-11-23"
   },
   "questioner": {
-   "asked": 169,
-   "used": 149,
+   "asked": 170,
+   "used": 150,
    "notes": {
     "TLN Snapshot": 55,
     "TLN News": 52,
@@ -130863,7 +130877,7 @@
     "CCJ Legal": 3,
     "TLN Legal": 11,
     "SECTOR Market regime": 1,
-    "desk_lessons_from_our_mistakes": 47,
+    "desk_lessons_from_our_mistakes": 48,
     "TLN Ownership and analysts": 4,
     "SECTOR Uranium market": 44,
     "CEG Snapshot": 67,
@@ -130873,7 +130887,7 @@
     "Reminder: Pre-Thanksgiving session (2026-11-25)": 1,
     "Reminder: Thanksgiving run-up rule": 1,
     "Basket gate note: nuclear basket -11.2% vs 10-day average": 1,
-    "LIVE_ORDERS_RIGHT_NOW": 30,
+    "LIVE_ORDERS_RIGHT_NOW": 31,
     "SECTOR Calendar": 1,
     "already_asked": 3,
     "Desk lessons": 1,
@@ -130936,9 +130950,9 @@
     "LEU Deals and contracts": 1,
     "SECTOR Power deals and fuel policy": 1,
     "UEC Deals and contracts": 1,
-    "UEC Snapshot": 3,
+    "UEC Snapshot": 4,
     "UEC News": 3,
-    "UEC Ownership and analysts": 1
+    "UEC Ownership and analysts": 2
    },
    "since": "2026-11-23"
   },
@@ -140729,6 +140743,15 @@
    "answer": "Checked the Dec 11 funding deadline against the desk files: as of Dec 4 there was no stopgap text and no scheduled vote, and the White House and Democrats are still fighting over Iran-war money and the length of any extension. A lapse would pause NRC licensing, which could push back KRONOS and Crane dates, but past lapses did not visibly hurt our stocks, so this is a real dated sector risk worth tracking rather than a reason to act now. I'm not adding to Level Analyst's point that the gate-state checks on the LEU and UUUU fills need verifying; that is a separate issue for the desk.",
    "verdict": "relevant",
    "action": "watch"
+  },
+  {
+   "t": "2026-12-10 18:00",
+   "question": "Did anyone check the UEC short interest (17% of float, 6.8 days to cover) before the results drop, and does the squeeze watch change whether a bounce is likely versus a further slide?",
+   "kind": "missed",
+   "asked": "whale",
+   "answer": "Short interest in UEC is real: 17.1% of float with about 6.8 days to cover, and it rose 10.8% in the last month, so the squeeze watch flag is on. But short interest alone has not predicted our stocks in the desk's tests, and the gate is closed, so a squeeze would be a reason to watch rather than to buy. I'd keep it as context for any future UEC bounce and not change today's pass.",
+   "verdict": "relevant",
+   "action": "watch"
   }
  ],
  "reactor_view": {
@@ -146202,7 +146225,7 @@
   "Plant report:2026-12-03": true
  },
  "watchdog_since": "2026-11-23 16:09",
- "watchdog_last": "2026-12-10 17:56",
+ "watchdog_last": "2026-12-10 18:00",
  "earnings_read": [
   "0001193125-26-439858",
   "0001062993-26-005762",
@@ -153988,33 +154011,33 @@
  "news_pending": [],
  "egress": {
   "month": "2026-12",
-  "bytes": 989283512,
-  "last_tx": 1800948618,
+  "bytes": 989940727,
+  "last_tx": 1801605833,
   "since": "2026-11-29 18:35",
   "parts": {
    "_month": "2026-12",
    "_start_bytes": 0,
    "_since": "2026-12-01 00:01",
    "fetch": [
-    375198839,
-    599346
+    375272513,
+    599470
    ],
    "fetch_new_connections": [
     0,
     2183
    ],
    "ai": [
-    96050543,
-    2868
+    96321438,
+    2871
    ],
-   "_other_bytes": 414910915,
+   "_other_bytes": 415050869,
    "git": [
-    103123215,
-    1294
+    103295907,
+    1296
    ]
   },
-  "mb": 989.3,
-  "projected_month_mb": 2795,
+  "mb": 989.9,
+  "projected_month_mb": 2796,
   "split_pct": {
    "fetch": 38,
    "ai": 10,
@@ -154023,33 +154046,33 @@
   },
   "extra_usd_month": 0.22
  },
- "source_health_at": 1796943116.1520803,
+ "source_health_at": 1796943449.4137182,
  "source_health": {
-  "at": "2026-12-10 17:51",
+  "at": "2026-12-10 17:57",
   "sites": {
    "news.google.com": {
-    "calls_24h": 23197,
-    "failed_24h": 307,
+    "calls_24h": 23304,
+    "failed_24h": 308,
     "status": "ok",
     "cool_min_left": 0,
     "last_error": "HTTP 429",
     "gone": [],
-    "last_ok": 1796943115
+    "last_ok": 1796943449
    },
    "feeds.finance.yahoo.com": {
-    "calls_24h": 14676,
+    "calls_24h": 14729,
     "failed_24h": 0,
     "status": "ok",
     "cool_min_left": 0,
     "last_error": "",
     "gone": [],
-    "last_ok": 1796943116
+    "last_ok": 1796943449
    },
    "data.sec.gov": {
-    "calls_24h": 11429,
+    "calls_24h": 11469,
     "failed_24h": 0,
     "paced": {
-     "today": 10957,
+     "today": 10997,
      "day": null,
      "hour": null,
      "minute": null,
@@ -154059,13 +154082,13 @@
     "cool_min_left": 0,
     "last_error": "",
     "gone": [],
-    "last_ok": 1796943116
+    "last_ok": 1796943449
    },
    "efts.sec.gov": {
-    "calls_24h": 1911,
+    "calls_24h": 1932,
     "failed_24h": 0,
     "paced": {
-     "today": 1827,
+     "today": 1848,
      "day": null,
      "hour": null,
      "minute": null,
@@ -154075,7 +154098,7 @@
     "cool_min_left": 0,
     "last_error": "",
     "gone": [],
-    "last_ok": 1796942299
+    "last_ok": 1796943240
    },
    "api.stocktwits.com": {
     "calls_24h": 1466,
@@ -154087,19 +154110,19 @@
     "last_ok": 1796943042
    },
    "www.cameco.com": {
-    "calls_24h": 1143,
+    "calls_24h": 1147,
     "failed_24h": 0,
     "status": "ok",
     "cool_min_left": 0,
     "last_error": "",
     "gone": [],
-    "last_ok": 1796943115
+    "last_ok": 1796943448
    },
    "data.alpaca.markets": {
-    "calls_24h": 1128,
+    "calls_24h": 1134,
     "failed_24h": 0,
     "paced": {
-     "today": 1094,
+     "today": 1100,
      "day": null,
      "hour": null,
      "minute": 180,
@@ -154109,7 +154132,7 @@
     "cool_min_left": 0,
     "last_error": "",
     "gone": [],
-    "last_ok": 1796942568
+    "last_ok": 1796943179
    },
    "api.bsky.app": {
     "calls_24h": 1075,
@@ -154130,94 +154153,94 @@
     "last_ok": 1796943035
    },
    "www.federalregister.gov": {
-    "calls_24h": 682,
+    "calls_24h": 686,
     "failed_24h": 5,
     "status": "ok",
     "cool_min_left": 0,
     "last_error": "URLError",
     "gone": [],
-    "last_ok": 1796943046
+    "last_ok": 1796943373
    },
    "www.nrc.gov": {
-    "calls_24h": 348,
+    "calls_24h": 350,
     "failed_24h": 0,
     "status": "ok",
     "cool_min_left": 0,
     "last_error": "",
     "gone": [],
-    "last_ok": 1796943046
+    "last_ok": 1796943373
    },
    "www.world-nuclear-news.org": {
-    "calls_24h": 341,
+    "calls_24h": 343,
     "failed_24h": 0,
     "status": "ok",
     "cool_min_left": 0,
     "last_error": "",
     "gone": [],
-    "last_ok": 1796943047
+    "last_ok": 1796943374
    },
    "www.ans.org": {
-    "calls_24h": 250,
+    "calls_24h": 251,
     "failed_24h": 0,
     "status": "ok",
     "cool_min_left": 0,
     "last_error": "",
     "gone": [],
-    "last_ok": 1796943046
+    "last_ok": 1796943373
    },
    "www.prnewswire.com": {
-    "calls_24h": 250,
+    "calls_24h": 251,
     "failed_24h": 0,
     "status": "ok",
     "cool_min_left": 0,
     "last_error": "",
     "gone": [],
-    "last_ok": 1796943045
+    "last_ok": 1796943373
    },
    "www.utilitydive.com": {
-    "calls_24h": 250,
+    "calls_24h": 251,
     "failed_24h": 1,
     "status": "ok",
     "cool_min_left": 0,
     "last_error": "HTTP 409",
     "gone": [],
-    "last_ok": 1796943046
+    "last_ok": 1796943373
    },
    "www.datacenterdynamics.com": {
-    "calls_24h": 250,
+    "calls_24h": 251,
     "failed_24h": 1,
     "status": "ok",
     "cool_min_left": 0,
     "last_error": "URLError",
     "gone": [],
-    "last_ok": 1796943046
+    "last_ok": 1796943373
    },
    "www.powermag.com": {
-    "calls_24h": 250,
+    "calls_24h": 251,
     "failed_24h": 0,
     "status": "ok",
     "cool_min_left": 0,
     "last_error": "",
     "gone": [],
-    "last_ok": 1796943046
+    "last_ok": 1796943373
    },
    "www.iaea.org": {
-    "calls_24h": 250,
+    "calls_24h": 251,
     "failed_24h": 3,
     "status": "ok",
     "cool_min_left": 0,
     "last_error": "URLError",
     "gone": [],
-    "last_ok": 1796943046
+    "last_ok": 1796943373
    },
    "www.cbc.ca": {
-    "calls_24h": 91,
+    "calls_24h": 92,
     "failed_24h": 0,
     "status": "ok",
     "cool_min_left": 0,
     "last_error": "",
     "gone": [],
-    "last_ok": 1796942279
+    "last_ok": 1796943218
    },
    "www.courtlistener.com": {
     "calls_24h": 81,
@@ -154230,7 +154253,7 @@
      "limit": "CourtListener's free limits (Faudel, Dec 2)"
     },
     "status": "cooling",
-    "cool_min_left": 47,
+    "cool_min_left": 41,
     "last_error": "URLError",
     "gone": [],
     "last_ok": 1796921761
@@ -154269,6 +154292,15 @@
     "gone": [],
     "last_ok": 1796941370
    },
+   "www.bloomberg.com": {
+    "calls_24h": 46,
+    "failed_24h": 0,
+    "status": "ok",
+    "cool_min_left": 0,
+    "last_error": "",
+    "gone": [],
+    "last_ok": 1796943221
+   },
    "world-nuclear-news.org": {
     "calls_24h": 46,
     "failed_24h": 0,
@@ -154277,15 +154309,6 @@
     "last_error": "",
     "gone": [],
     "last_ok": 1796941368
-   },
-   "www.bloomberg.com": {
-    "calls_24h": 45,
-    "failed_24h": 0,
-    "status": "ok",
-    "cool_min_left": 0,
-    "last_error": "",
-    "gone": [],
-    "last_ok": 1796942283
    },
    "api.eia.gov": {
     "calls_24h": 35,
@@ -154314,10 +154337,19 @@
      "limit": "GDELT DOC API: one request every 5 seconds"
     },
     "status": "cooling",
-    "cool_min_left": 31,
+    "cool_min_left": 26,
     "last_error": "HTTP 429",
     "gone": [],
     "last_ok": 1796866135
+   },
+   "www.ercot.com": {
+    "calls_24h": 23,
+    "failed_24h": 0,
+    "status": "ok",
+    "cool_min_left": 0,
+    "last_error": "",
+    "gone": [],
+    "last_ok": 1796943241
    },
    "ercotb2c.b2clogin.com": {
     "calls_24h": 23,
@@ -154327,15 +154359,6 @@
     "last_error": "",
     "gone": [],
     "last_ok": 1796941004
-   },
-   "www.ercot.com": {
-    "calls_24h": 22,
-    "failed_24h": 0,
-    "status": "ok",
-    "cool_min_left": 0,
-    "last_error": "",
-    "gone": [],
-    "last_ok": 1796939412
    },
    "paper-api.alpaca.markets": {
     "calls_24h": 19,
@@ -154432,7 +154455,7 @@
     "calls_24h": 1,
     "failed_24h": 1,
     "status": "cooling",
-    "cool_min_left": 40,
+    "cool_min_left": 34,
     "last_error": "HTTP 403",
     "gone": [],
     "last_ok": 0
@@ -157081,7 +157104,7 @@
     "TIINGO_API_KEY"
    ]
   },
-  "checked_at": "2026-12-10 17:44",
+  "checked_at": "2026-12-10 17:56",
   "coverage": {
    "covered": [
     "ALPACA_KEY",
@@ -157104,10 +157127,10 @@
    "not_hideable": []
   },
   "private_check_errors": 0,
-  "private_checked_at": "2026-12-10 17:44"
+  "private_checked_at": "2026-12-10 17:56"
  },
  "jobs_running": {
-  "at": "2026-12-10 17:56",
+  "at": "2026-12-10 18:00",
   "jobs": []
  },
  "putbook_view": {
@@ -158660,12 +158683,12 @@
   },
   "worked": {
    "scout": "2026-12-10 17:54",
-   "questioner": "2026-12-10 16:01",
+   "questioner": "2026-12-10 18:00",
    "risk": "2026-12-10 15:31",
    "engineer": "2026-12-10 15:31",
    "macro": "2026-12-10 16:01",
    "pm": "2026-12-10 15:31",
-   "whale": "2026-12-10 15:31",
+   "whale": "2026-12-10 18:00",
    "crowd": "2026-12-10 15:31",
    "level": "2026-12-10 16:01",
    "island_news": "2026-12-10 15:20",
@@ -159641,19 +159664,19 @@
    },
    "2026-12-10": {
     "exec": {
-     "checks": 503,
+     "checks": 507,
      "woke": 0
     },
     "watchdog": {
-     "checks": 503,
+     "checks": 507,
      "woke": 0
     },
     "scout": {
-     "checks": 503,
+     "checks": 507,
      "woke": 173
     },
     "postmortem": {
-     "checks": 503,
+     "checks": 507,
      "woke": 1
     },
     "radar": {
@@ -159666,7 +159689,7 @@
     },
     "questioner": {
      "checks": 6,
-     "woke": 6
+     "woke": 7
     },
     "macro": {
      "checks": 0,
@@ -159690,7 +159713,7 @@
     },
     "whale": {
      "checks": 0,
-     "woke": 6
+     "woke": 7
     },
     "investigator": {
      "checks": 1,
@@ -159913,7 +159936,7 @@
    "wakes": null,
    "trigger_only": false,
    "next": null,
-   "checked": "2026-12-10 17:55",
+   "checked": "2026-12-10 17:59",
    "posted": "2026-12-10 15:31",
    "result": "nothing to post",
    "late": null
@@ -159953,7 +159976,7 @@
    "wakes": null,
    "trigger_only": false,
    "next": null,
-   "checked": "2026-12-10 17:55",
+   "checked": "2026-12-10 17:59",
    "posted": "2026-12-03 17:30",
    "result": "nothing to post",
    "late": null
@@ -159962,7 +159985,7 @@
    "runs": "trading days 4:20-8 PM, every 20 minutes: after-hours moves",
    "wakes": null,
    "trigger_only": false,
-   "next": "Thu 6:16 PM (the after-hours checks)",
+   "next": "Thu 6:20 PM (the after-hours checks)",
    "checked": "2026-12-10 17:41",
    "posted": "2026-12-09 16:21",
    "result": "nothing to post",
@@ -160003,7 +160026,7 @@
    "wakes": "a new headline about our stocks",
    "trigger_only": false,
    "next": null,
-   "checked": "2026-12-10 17:55",
+   "checked": "2026-12-10 17:59",
    "posted": "2026-12-10 12:18",
    "result": "nothing to post",
    "late": null
@@ -160012,7 +160035,7 @@
    "runs": "daily at 6 PM: the results reader; and whenever the scout rates a headline important",
    "wakes": "an important headline or a results release",
    "trigger_only": false,
-   "next": "Thu 6:00 PM (the 6 PM results reader)",
+   "next": "Fri 6:00 PM (the 6 PM results reader)",
    "checked": "2026-12-10 17:34",
    "posted": "2026-12-10 17:32",
    "result": "nothing to post",
@@ -160092,7 +160115,7 @@
    "runs": "every 2 hours, 7 AM-9 PM, every day: asks what nobody noticed; and checks your claims before the team answers",
    "wakes": "your post (fact check)",
    "trigger_only": false,
-   "next": "Thu 7:56 PM (the 2-hourly question)",
+   "next": "Thu 8:00 PM (the 2-hourly question)",
    "checked": "2026-12-10 16:02",
    "posted": "2026-12-10 16:01",
    "result": "nothing to post",
@@ -160183,7 +160206,7 @@
    "wakes": "a closed trade",
    "trigger_only": true,
    "next": null,
-   "checked": "2026-12-10 17:55",
+   "checked": "2026-12-10 17:59",
    "posted": "2026-12-10 13:45",
    "result": "nothing to post",
    "late": null
@@ -160212,7 +160235,7 @@
    "runs": "every 15 minutes, around the clock",
    "wakes": null,
    "trigger_only": false,
-   "next": "Thu 6:11 PM (the 15-minute listen)",
+   "next": "Thu 6:15 PM (the 15-minute listen)",
    "checked": "2026-12-10 17:50",
    "posted": "2026-12-10 17:02",
    "result": "nothing to post",
@@ -160407,7 +160430,7 @@
   ],
   "kept": ".moved/20261202-2030",
   "last_save": {
-   "at": "2026-12-10 17:44",
+   "at": "2026-12-10 17:56",
    "ok": true
   },
   "fail_since": 0
@@ -160591,27 +160614,27 @@
  },
  "galapagos": {
   "sync_t": 1796942097.9563136,
-  "gate_t": 1796943307.2655628,
+  "gate_t": 1796943638.5072875,
   "gates": {
    "phase2": {
     "open": true,
     "since": "2026-12-06 03:24",
     "why": "memory meter: the lowest free memory is 211 MB over 3 days and 268 MB while the islands' run was at its heaviest (peak 108 MB); phase 2 needs 210 MB; 2 clean shadow evenings in a row",
-    "checked": "2026-12-10 17:55",
+    "checked": "2026-12-10 18:00",
     "waiting_on": null
    },
    "ai": {
     "open": false,
     "since": null,
     "why": null,
-    "checked": "2026-12-10 17:55",
+    "checked": "2026-12-10 18:00",
     "waiting_on": "3 of 5 live evenings so far"
    },
    "kraken": {
     "open": false,
     "since": null,
     "why": null,
-    "checked": "2026-12-10 17:55",
+    "checked": "2026-12-10 18:00",
     "waiting_on": "its history test didn't pass (2016-20: only 0 picks (needs 10); 2021-26: only 0 picks (needs 10)); it keeps logging and is retested monthly"
    }
   },
@@ -163077,7 +163100,7 @@
  "price_guard": {
   "blocked": [],
   "check_errors": 0,
-  "checked_at": "2026-12-10 17:44",
+  "checked_at": "2026-12-10 17:56",
   "cleaned": [
    {
     "at": "2026-12-03 21:58",
