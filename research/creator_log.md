@@ -642,3 +642,10 @@ Rotation: 1 insiders/holders -> 2 government/regulators -> 3 people -> 4 idea la
   halts_history.csv and EIA's power files still missing, so thread 4 stays blocked.
 - Next run: thread 2 (government). Record first: UEC results Dec 10, Dec 11 CR, Dec 11 Russell/Dec 18 S&P index days, Oracle
   Dec 14, PJM auction close Dec 15 / results Dec 22, any EL27-21 order, any LEU S-3/424B/convertible filing.
+
+## 2026-12-10 ~00:45 UTC, thread 2 (government: quick check)
+- Owner questions: none open. price files: LINKED (not read). Web: two searches, no page read.
+- nothing new: NRC's newest release is still 26-085 (GLE Paducah licence, Nov 30, on file); DOE results were the known $2.7B
+  enrichment and $11M HALEU-package awards. Hunter covered PJM auction / FERC EL27-21 at 00:12 UTC. No fact, no test, 0 variants.
+- Next run: thread 3 (people). Record first: UEC results Dec 10, Dec 11 CR, Dec 11 Russell/Dec 18 S&P index days, Oracle Dec 14,
+  PJM auction close Dec 15 / results Dec 22, any EL27-21 order (comments due Dec 17), any LEU S-3/424B/convertible filing.
