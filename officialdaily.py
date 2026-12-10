@@ -189,6 +189,7 @@ YIELD_URL = ("https://home.treasury.gov/resource-center/data-chart-center/intere
 #                delayed-quote pages do have it by 4:30 PM, but their notice forbids automated downloads, so we don't.
 #   DGS*      0: the Treasury posts the day's par yields that afternoon (Dec 7's were in the 5:50 PM fetch).
 #   EIA spot  6: EIA publishes its daily spot prices about once a week (Dec 7's evening file ended Dec 1).
+DARK_MAX = 5  # no-trade sessions after which the next return is not a move (load())
 AVAILABLE = {"^VIX": 1, "DGS3MO": 0, "DGS10": 0, "HENRYHUB": 6, "WTI": 6, "BRENT": 6}
 _MAC = {}
 
@@ -537,6 +538,18 @@ def load(tickers=None, start=None, end=None, field="close"):
     d = pd.concat(frames, ignore_index=True)
     d["date"] = pd.to_datetime(d["date"])
     d = d[(d["date"] >= pd.Timestamp(a)) & (d["date"] <= pd.Timestamp(b))]
+    if field != "volume":
+        # A stock row with volume 0 is a day it didn't trade (TLN's $14 while private Dec 2016-July 2024, EXE through
+        # Chesapeake's bankruptcy, OTC stretches, halts): its close is stale and its ret a fake 0%. Leave it out, like a
+        # day before a listing. After a short halt the next traded day's ret carries the real move; after more than
+        # DARK_MAX no-trade sessions it is chained to a stale price (EXE's new shares: +279% on 2021-02-10), so it goes
+        # too. Outside series (MACRO) have volume 0 by design.
+        d = d.sort_values(["t", "date"])
+        z = (d["volume"] == 0) & ~d["t"].isin(set(MACRO))
+        run = z.astype(int).groupby([d["t"], (~z).groupby(d["t"]).cumsum()]).cumsum()
+        after = ~z & (run.groupby(d["t"]).shift(1).fillna(0) > DARK_MAX)
+        d.loc[after, ["ret", "ron"]] = float("nan")
+        d = d[~z]
     if field == "day":
         d = d.assign(day=(1 + d["ret"]) / (1 + d["ron"]) - 1)
     return d.pivot_table(index="date", columns="t", values=field, aggfunc="last").sort_index()
