@@ -5148,7 +5148,8 @@
 "d0_vs_group": 6.47,
 "before_20d_vs_group": -13.72,
 "vs_group_3m": 1.57,
-"final": false,
+"vs_group_6m": -9.57,
+"final": true,
 "ticker": "UEC",
 "date": "2026-06-11",
 "firm": "National Bank",
@@ -5159,6 +5160,7 @@
 "analyst": null,
 "source": "benzinga",
 "right_3m": false,
+"right_6m": true,
 "after_a_run": true
 },
 "UUUU|2026-06-12|Goldman Sachs": {
@@ -8007,10 +8009,57 @@
 "group": "its sub-group (VST, TLN)",
 "what": "main ->, target 321.0->308.0",
 "analyst": null,
-"source": "news headline (Google News)",
+"source": "benzinga+news headline (Google News)",
+"after_a_run": true
+},
+"LEU|2026-12-09|Northland": {
+"base_day": "2026-12-09",
+"d0_vs_group": 2.45,
+"before_20d_vs_group": -23.09,
+"final": false,
+"ticker": "LEU",
+"date": "2026-12-09",
+"firm": "Northland",
+"kind": "target change",
+"dir": -1,
+"group": "the other nuclear names we follow",
+"what": "main ->, target ?->130.0",
+"analyst": null,
+"source": "news headline (Google News: \"Centrus Energy\")",
+"after_a_run": true
+},
+"CEG|2026-12-10|Citigroup": {
+"base_day": "2026-12-10",
+"d0_vs_group": 0.91,
+"before_20d_vs_group": -14.1,
+"final": false,
+"ticker": "CEG",
+"date": "2026-12-10",
+"firm": "Citigroup",
+"kind": "target change",
+"dir": 0,
+"group": "its sub-group (VST, TLN)",
+"what": "main ->, target 297.0->292.0",
+"analyst": null,
+"source": "news headline (Google News)"
+},
+"LEU|2026-12-10|H.C. Wainwright": {
+"base_day": "2026-12-10",
+"d0_vs_group": -0.98,
+"before_20d_vs_group": -20.69,
+"final": false,
+"ticker": "LEU",
+"date": "2026-12-10",
+"firm": "H.C. Wainwright",
+"kind": "target change",
+"dir": -1,
+"group": "the other nuclear names we follow",
+"what": "main ->, target 300.0->200.0",
+"analyst": null,
+"source": "news headline (Google News: \"Centrus Energy\")",
 "after_a_run": true
 }
 },
-"built": "2026-12-09 16:11",
+"built": "2026-12-10 16:10",
 "method": "Grading, the same idea as our own agents: an analyst's rating or price-target change is a call on the stock against\nits group. It is right when the stock then beats its group (or lags it, for a bearish call) over 3 months, and over 6\nmonths. Measured from the close of the action day: the first-day jump is not credited, since nobody could trade it.\n\"After a run\" = the stock had already moved 10+ points the same way vs its group in the 20 days before (chasing).\nNeutral starts (Hold, Equal-Weight) and unchanged targets are logged but not graded. A grade is final once its 6 months\nare up, and is never recomputed (so grades from Yahoo's long history survive the move to Alpaca's, which starts in 2016)."
 }
