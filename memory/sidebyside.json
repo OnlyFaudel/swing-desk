@@ -1606,36 +1606,36 @@
     ]
    },
    "intraday_bars": {
-    "n": 323,
-    "ok": 323,
+    "n": 401,
+    "ok": 401,
     "errors": 0,
     "examples": [],
     "good": [
-     "SPY: newest whole 5m bar's gap 0.00%, bar-to-bar moves within 0.3 points (or 2 cents) 100% of 77",
-     "SGOV: newest whole 5m bar's gap 0.00%, bar-to-bar moves within 0.3 points (or 2 cents) 100% of 77",
-     "CCJ: newest whole 5m bar's gap 0.06%, bar-to-bar moves within 0.3 points (or 2 cents) 100% of 77"
+     "UUUU: newest whole 5m bar's gap 0.00%, bar-to-bar moves within 0.3 points (or 2 cents) 100% of 4",
+     "VST: newest whole 5m bar's gap 0.00%, bar-to-bar moves within 0.3 points (or 2 cents) 100% of 6",
+     "CCJ: newest whole 5m bar's gap 0.00%, bar-to-bar moves within 0.3 points (or 2 cents) 100% of 2"
     ]
    },
    "daily_bars": {
-    "n": 18,
-    "ok": 18,
+    "n": 32,
+    "ok": 32,
     "errors": 0,
     "examples": [],
     "good": [
-     "URNM: latest whole day's close gap 0.00%; 0 of 250 daily moves differ by more than 0.3 points (or 2 cents), the largest by 0.0 points",
-     "NLR: latest whole day's close gap 0.00%; 0 of 250 daily moves differ by more than 0.3 points (or 2 cents), the largest by 0.0 points",
-     "SPY: latest whole day's close gap 0.00%; 0 of 250 daily moves differ by more than 0.3 points (or 2 cents), the largest by 0.0 points"
+     "NNE: latest whole day's close gap 0.00%; 0 of 500 daily moves differ by more than 0.3 points (or 2 cents), the largest by 0.0 points",
+     "SPY: latest whole day's close gap 0.00%; 0 of 500 daily moves differ by more than 0.3 points (or 2 cents), the largest by 0.0 points",
+     "SGOV: latest whole day's close gap 0.00%; 0 of 500 daily moves differ by more than 0.3 points (or 2 cents), the largest by 0.0 points"
     ]
    },
    "highs_lows": {
-    "n": 18,
-    "ok": 18,
+    "n": 32,
+    "ok": 32,
     "errors": 0,
     "examples": [],
     "good": [
-     "URNM: highs and lows within 0.5% on 100% of the last 20 whole days",
-     "NLR: highs and lows within 0.5% on 100% of the last 20 whole days",
-     "SPY: highs and lows within 0.5% on 100% of the last 20 whole days"
+     "NNE: highs and lows within 0.5% on 100% of the last 20 whole days",
+     "SPY: highs and lows within 0.5% on 100% of the last 20 whole days",
+     "SGOV: highs and lows within 0.5% on 100% of the last 20 whole days"
     ]
    },
    "vix_bars": {
@@ -1645,6 +1645,30 @@
     "examples": [],
     "good": [
      "^VIX: latest whole day's gap 0.00%, level within 1% on 100% of 254 days"
+    ]
+   },
+   "last_price": {
+    "n": 5,
+    "ok": 5,
+    "errors": 0,
+    "examples": [],
+    "good": [
+     "UEC: official's newest 5m bar against Yahoo's same bar, gap 0.00%",
+     "UUUU: official's newest 5m bar against Yahoo's same bar, gap 0.00%",
+     "VST: official's newest 5m bar against Yahoo's same bar, gap 0.00%"
+    ]
+   },
+   "late_hours": {
+    "n": 5,
+    "ok": 4,
+    "errors": 0,
+    "examples": [
+     "UEC: outside 9:30-4:00 official's newest bar is 27 minutes behind Yahoo's"
+    ],
+    "good": [
+     "SPY: outside 9:30-4:00 official's newest bar is 20 minutes behind Yahoo's",
+     "UUUU: outside 9:30-4:00 official's newest bar is 13 minutes behind Yahoo's",
+     "VST: outside 9:30-4:00 official's newest bar is 16 minutes behind Yahoo's"
     ]
    }
   }
