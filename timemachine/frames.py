@@ -479,8 +479,14 @@ def write_frame(frame, out_dir):
         raise ValueError("frame not written: " + "; ".join(bad[:5]))
     text = json.dumps(frame, sort_keys=True, separators=(",", ":"), ensure_ascii=True)
     try:
-        import secrets_guard
-        held = secrets_guard.find(text)
+        import secrets_guard as g
+        items = g.secret_items()
+        if g._env_file_names() is None:
+            # Off the VM its env file cannot be read, and the desk's guard then treats EVERY unknown variable as private.
+            # In the workflow that made the workflow's own name a secret, and the Dec 10 frames (whose posts mention the
+            # Time Machine) were refused. Off the VM, a frame is checked against variables named like a credential.
+            items = [(n, v) for n, v in items if g._NAMES.search(n)]
+        held = g.find(text, items)
     except ImportError:
         held = []
     if held:

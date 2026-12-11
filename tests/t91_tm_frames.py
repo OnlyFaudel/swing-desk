@@ -12,6 +12,7 @@ import copy, datetime as dt, json, os, random, sys, tempfile
 sys.path.insert(0, os.getcwd())
 os.environ["DESK_MOCK"] = "1"
 os.environ["TM_TEST_KEY"] = "zzGUARDED99zz"
+os.environ["GITHUB_WORKFLOW"] = "Time Machine"  # what the private repo's workflow has in its environment
 import officialdaily
 import timemachine.frames as F
 
@@ -223,5 +224,13 @@ try:
 except ValueError as ex:
     wrote = "TM_TEST_KEY" not in str(ex) or "zzGUARDED99zz" in str(ex)
 check(not wrote, "a frame holding a guarded value is refused, and the refusal names the setting, not the value")
+named = copy.deepcopy(am)
+named["items"].append({"kind": "post", "layer": "desk", "seen_at": f"{X} 09:00", "text": "the Time Machine built its frames"})
+named["hash"] = F.digest(named)
+try:
+    ok = os.path.exists(F.write_frame(named, tempfile.mkdtemp()))
+except ValueError:
+    ok = False
+check(ok, "off the VM, an ordinary variable of the environment (the workflow's own name) is not a secret: a post that mentions it is still written")
 print("ALL OK" if good else "FAILED")
 sys.exit(0 if good else 1)
