@@ -141,6 +141,11 @@ desk (calls and PM stances from the snapshots), the eight code islands; Haiku, S
   09:15, 09:50 and 19:05, because those are the moments with a price for all 84 to fill at; windows defined; a second
   guard added (the rebuild from cut sources). First real build: 33 frames for the 11 sessions Nov 20 to Dec 7, all 84
   names in each, none refused.
+- 2026-12-10, later: the islands and the gradient-boosted model built to round 0's definitions (`offline.py`, t95);
+  round 0 scored for the first time (12 open days, every verdict "too early to tell"). The 5-session numbers looked
+  spectacular for reversal and the model; ten years of the same arithmetic say such a stretch comes by itself 2.5% of
+  the time, and that the t over overlapping windows ran about 2.4 times too high at 10 days. Round 0 amended (stricter):
+  no 5-session verdict in this window. Measured on the way: one day's ic has a standard deviation of 0.25 on the 84.
 - 2026-12-10: frame format 1; the desk replayed; five contestants from outside the brief; round 0 written down
   (`rounds/round-000.json`). The private repo's schedule did not fire on its first night (Dec 10, 3:17 AM): runs were
   started by hand; watched.

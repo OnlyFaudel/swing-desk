@@ -32,7 +32,7 @@
  "sealed_note": "One day in five by sha256('<salt>|<date>') mod 5 == 0: any date, past or future. In this window: 2026-12-09, 2026-12-24, 2026-12-29, 2026-12-30, 2026-12-31. The salt was fixed before its days were worked out, with one rule stated first: take the first of the salt, salt+'-b', salt+'-c' that seals 4 to 8 of the window's 28 sessions. The first did (5). Sealed days are answered like any other and scored only by an exam a later round file declares for finalists; five days cannot prove anything alone, they can only contradict.",
  "min_days": {
   "1": 22,
-  "5": 22
+  "5": 48
  },
  "twins": 500,
  "seed": 0,
@@ -213,7 +213,15 @@
   "The 9:15 frame has no pre-market prices and the 19:05 frame no after-hours trades (the files stamp neither precisely enough).",
   "The frame's calendar item carries earnings dates as the desk's old morning brief had them (Yahoo-fed then). No contestant in this round reads it."
  ],
- "amendments": [],
+ "amendments": [
+  {
+   "date": "2026-12-10",
+   "kind": "stricter",
+   "what": "The 5-session horizon needs 48 open days for a verdict, not 22. This window has 23, so round 0 gives no 5-session verdict at all: those numbers are progress only.",
+   "why": "The first scoring run (12 open days) showed reversal at a daily ic of 0.30 with t 4.9 and the gradient-boosted model at 0.29 with t 9.4 over 5 sessions. Checked against ten years of the same arithmetic (2,685 evenings, 2016 to 2026): reversal's true average is 0.019, and a 10-day stretch averaging 0.28 or more turns up 2.5% of the time by itself. Windows that overlap make neighbouring days alike, and with this few days the Newey-West widening does not catch it: the registered t ran about 2.4 times too high at 10 days. So the 5-session t is not to be trusted in a window this short. Nothing leaked: the same code gives 0.019 over ten years.",
+   "also_measured": "One day's ic for a ranking like reversal has a standard deviation of 0.25 on these 84 names, above the 0.11 to 0.22 assumed under 'power'. Over one session the 10-day averages behave as independent days should (5% to 95%: -0.11 to +0.14). Clearing 2.75 in 23 days therefore takes a mean ic near 0.14, and an honest edge of 0.03 would need about 500 days on this field. The power for realistic edges has to come from the wide set and from rebuilt days, as 'next_classes' says."
+  }
+ ],
  "amendment_rule": "An amendment may only (a) add a contestant before any of its answers exist, raising the trial count, (b) fix how a registered contestant is built before it has a score, to the definition written here, or (c) make a test stricter. Each is dated here with its reason. Nothing else changes after this commit.",
  "next_classes": [
   "If nothing clears the bar here (expected): the same frame-only contestants on the wide set of 676 names, numbers only, where 87 days can show an ic near 0.025.",

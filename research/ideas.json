@@ -262,6 +262,33 @@
    "why": "a free, open (Apache-2.0) pattern reader trained on millions of non-market series; tells us whether a generic forecaster sees anything in our prices that our hand-made features miss, at $0 and with no text leak",
    "added": "2026-12-10",
    "test": "round 1 candidate: post-release frames only (after Oct 17 2025 for Chronos-2, Sep 15 2025 for TimesFM 2.5), since neither maker lists a real-data cutoff"
+  },
+  {
+   "id": "block-t-for-long-horizons",
+   "idea": "For horizons over one session, test on blocks of h+1 open days (block means, or one day per block) instead of every overlapping day, and ask for at least 8 blocks",
+   "origin": "invented",
+   "status": "queued",
+   "why": "round 0's first run: over 5 sessions, 10 overlapping days gave reversal t 4.9 and the model t 9.4; ten years of history say a stretch like that comes up 2.5% of the time by itself. The registered t ran about 2.4 times too high at that length. Round 0 was amended to give no 5-session verdict.",
+   "added": "2026-12-10",
+   "test": "before round 1: the new statistic on ten years of reversal must reject at its stated rate"
+  },
+  {
+   "id": "residual-target",
+   "idea": "Score against each name's move with the field's common swings taken out (market and group), not the raw move",
+   "origin": "invented",
+   "status": "queued",
+   "why": "measured Dec 10: one day's ic for a factor-like ranking has a standard deviation of 0.25 on the 84, more than twice the 0.11 that 84 unrelated names would give. Most of that is whole groups moving together. Taking it out should cut the days needed to see a real stock-picking edge by a large factor, and stops a tilt from looking like picking.",
+   "added": "2026-12-10",
+   "test": "ten years of history: does the day-to-day spread of a random ranking's ic fall toward 0.11, and do known weak signals keep their average"
+  },
+  {
+   "id": "wide-set-first",
+   "idea": "Run every frame-only contestant on the wide set of 676 names before asking the 84 for proof",
+   "origin": "invented",
+   "status": "queued",
+   "why": "measured Dec 10: an honest edge of 0.03 needs about 500 days to clear the bar on the 84. The wide set is the only place where a few months can show it.",
+   "added": "2026-12-10",
+   "test": "round 1"
   }
  ]
 }
