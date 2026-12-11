@@ -1,0 +1,225 @@
+{
+ "id": "round-000",
+ "written": "2026-12-10",
+ "written_before_any_score": "No contestant had been scored when this file was committed, and no score had been looked at. The runner refuses to score without a round file, and scores every night once one exists.",
+ "purpose": "Prove the machine on the desk's own days (layer a) and find out what is worth carrying into round 1. It cannot crown a winner: see power.",
+ "window": {
+  "from": "2026-11-20",
+  "to": "2026-12-31"
+ },
+ "frames": {
+  "format": 1,
+  "moments": "09:15 (fills at the open), 09:50 (fills at the 10:00 price), 19:05 (fills at the next open), New York",
+  "at_registration": {
+   "count": 39,
+   "through": "2026-12-09",
+   "manifest": "a3def0c5ee7dd27eb5e229827a49629dfcb08b90ffd8ed13b7c5349030dfad28"
+  },
+  "manifest_is": "sha256 of the lines '<day>/<kind>:<frame hash>', sorted, joined by newlines",
+  "frozen": "From this commit on, a stored frame is never rebuilt and an answer made from it never changes. Later days of the window are built once, the night after their session, in the same format."
+ },
+ "target": "For each of the 84: did it beat the MEDIAN move of the field from the frame's fill to the close of the h-th session, counting the fill's own. Half the field does, whatever the market did.",
+ "horizons": [
+  1,
+  5
+ ],
+ "measures": "Per frame: brier_gain, log_gain (probabilities clipped to 1%..99%), ic (rank correlation with the moves that followed), top_vs_field. A day's value is the mean of its frames. The t is on days, Newey-West with lag h-1, never narrower than the plain one. Twins: 500 relabellings, each held across all frames.",
+ "sealed": {
+  "salt": "round-000|swing-desk|2026-12-10",
+  "one_in": 5
+ },
+ "sealed_hash": "dbe9f6d68e752471d2c43e48f45cd79ee520f1c1222efbbed0ce2d4cb39e9192",
+ "sealed_note": "One day in five by sha256('<salt>|<date>') mod 5 == 0: any date, past or future. In this window: 2026-12-09, 2026-12-24, 2026-12-29, 2026-12-30, 2026-12-31. The salt was fixed before its days were worked out, with one rule stated first: take the first of the salt, salt+'-b', salt+'-c' that seals 4 to 8 of the window's 28 sessions. The first did (5). Sealed days are answered like any other and scored only by an exam a later round file declares for finalists; five days cannot prove anything alone, they can only contradict.",
+ "min_days": {
+  "1": 22,
+  "5": 22
+ },
+ "twins": 500,
+ "seed": 0,
+ "twin_max": 0.05,
+ "trials": 44,
+ "bar": 2.75,
+ "verdict": "'skill shown' needs all of: at least 22 open days; t of the daily ic at or over the bar; mean brier_gain above 0; a place in the best 5% of its twins on ic; and every frame of the window answered. 'worse than a coin' is the bar the other way. Otherwise 'no skill shown', or 'too early to tell' under 22 days. 'skill shown' here earns a place in round 1 and nothing else: no slot, no money, no weight in any decision.",
+ "one_look": "The reading that counts is the one made after the close of 2027-01-08, when every window has finished. The nightly numbers before that are progress. The window has 23 open days, so a verdict can first appear at 22: at most two looks, and the last one is the one registered.",
+ "power": "23 open days. If a contestant's daily ic has a standard deviation of 0.11 to 0.22 (the Blueprint's estimate for 84 correlated names; this round measures it), clearing a bar of 2.75 takes a mean ic of about 0.06 to 0.13. Real edges in stock ranking run 0.02 to 0.05. So this round can only confirm something several times better than realistic, and the expected result is 'no skill shown' for everyone, including anything genuinely good. The 5-session horizon has fewer independent days still.",
+ "contestants": [
+  {
+   "id": "hold_field",
+   "origin": "brief",
+   "kind": "control",
+   "does": "One half for every name: holding the field. The line every other contestant is measured from.",
+   "built": "answers from a frame alone; the nightly run answers for it"
+  },
+  {
+   "id": "always_up",
+   "origin": "brief",
+   "kind": "control",
+   "does": "0.6 for every name: the lean. It cannot tell names apart, so it cannot score.",
+   "built": "answers from a frame alone; the nightly run answers for it"
+  },
+  {
+   "id": "momentum",
+   "origin": "brief",
+   "kind": "baseline",
+   "does": "Names ranked by their last 20 finished sessions, strongest highest; probabilities spread evenly from 0.4 to 0.6.",
+   "built": "answers from a frame alone; the nightly run answers for it"
+  },
+  {
+   "id": "reversal",
+   "origin": "brief",
+   "kind": "baseline",
+   "does": "Names ranked by their last 5 finished sessions, weakest highest; 0.4 to 0.6.",
+   "built": "answers from a frame alone; the nightly run answers for it"
+  },
+  {
+   "id": "random",
+   "origin": "brief",
+   "kind": "control",
+   "does": "A fresh shuffle each frame, seeded by the frame's hash; 0.4 to 0.6. What luck alone looks like on these days. (The brief's 'random picks with the same turnover' is for paper books; for probabilities this is its counterpart.)",
+   "built": "answers from a frame alone; the nightly run answers for it"
+  },
+  {
+   "id": "gbm_numbers",
+   "origin": "brief",
+   "kind": "baseline",
+   "does": "A gradient-boosted model on the frame's numbers. Rows: every (session, name) of the 84 from 2016-01-04 to 2026-11-05 with at least 61 finished sessions; that leaves 10 sessions between the last training day and the first frame. Features, as the evening frame of that session would hold them: r1, r5, r20, r60, vol20, off_hi20, vr, each turned into its rank within the field that day on a 0..1 scale (missing = 0.5). Targets: did the name beat the field's median from the next open to the close of the 1st, and of the 5th, session. Model: scikit-learn HistGradientBoostingClassifier(max_depth=3, learning_rate=0.05, max_iter=200, l2_regularization=1.0, random_state=0), one per target, scikit-learn 1.9.1. Answer: the predicted probability from the frame's own numbers ranked the same way, clipped to 0.3..0.7; the 1-session model answers horizon 1, the 5-session model horizons 5 and 10. Morning frames use the same features (nothing from today's tape).",
+   "built": "needs pandas or scikit-learn, which the nightly run does not have: its answers are made in a session and pushed to tm, to this exact definition"
+  },
+  {
+   "id": "plain_rules",
+   "origin": "brief",
+   "kind": "desk",
+   "does": "The rules with the agents off: 0.6 for a name whose latest entry in the rules' log since the last finished session is ARM; one half otherwise (paused and skipped names included).",
+   "built": "answers from a frame alone; the nightly run answers for it"
+  },
+  {
+   "id": "desk_calls",
+   "origin": "brief",
+   "kind": "desk",
+   "does": "Every seat's graded calls except the PM's and the islands'. A call is live while fewer sessions have finished since its date than it was made for. Up moves the name above one half by the caller's stated edge (its p minus one half; 0.05 where none was given), down below; calls on one name add, to at most 0.2 either way.",
+   "built": "answers from a frame alone; the nightly run answers for it"
+  },
+  {
+   "id": "desk_pm",
+   "origin": "brief",
+   "kind": "desk",
+   "does": "The PM alone: its own calls counted the same way, plus its stance (a name it sizes down counts as one down call of 0.05, a name it sizes up as one up call).",
+   "built": "answers from a frame alone; the nightly run answers for it"
+  },
+  {
+   "id": "island_c-001",
+   "origin": "brief",
+   "kind": "code island",
+   "does": "The code island c-001 (Fear Relief Buyer), its rule exactly as in research/galapagos/species.json at commit 432f4058. Evening frame of day D: 0.6 for every name whose rule is met at D's close (islandrun.signals_on, official prices, the VIX as late as it really arrives), one half for the rest. The next session's two morning frames repeat that answer.",
+   "built": "needs pandas or scikit-learn, which the nightly run does not have: its answers are made in a session and pushed to tm, to this exact definition"
+  },
+  {
+   "id": "island_c-002",
+   "origin": "brief",
+   "kind": "code island",
+   "does": "The code island c-002 (Washout Buyer), its rule exactly as in research/galapagos/species.json at commit 432f4058. Evening frame of day D: 0.6 for every name whose rule is met at D's close (islandrun.signals_on, official prices, the VIX as late as it really arrives), one half for the rest. The next session's two morning frames repeat that answer.",
+   "built": "needs pandas or scikit-learn, which the nightly run does not have: its answers are made in a session and pushed to tm, to this exact definition"
+  },
+  {
+   "id": "island_c-003",
+   "origin": "brief",
+   "kind": "code island",
+   "does": "The code island c-003 (Breakout Rider), its rule exactly as in research/galapagos/species.json at commit 432f4058. Evening frame of day D: 0.6 for every name whose rule is met at D's close (islandrun.signals_on, official prices, the VIX as late as it really arrives), one half for the rest. The next session's two morning frames repeat that answer.",
+   "built": "needs pandas or scikit-learn, which the nightly run does not have: its answers are made in a session and pushed to tm, to this exact definition"
+  },
+  {
+   "id": "island_c-004",
+   "origin": "brief",
+   "kind": "code island",
+   "does": "The code island c-004 (Trend Joiner), its rule exactly as in research/galapagos/species.json at commit 432f4058. Evening frame of day D: 0.6 for every name whose rule is met at D's close (islandrun.signals_on, official prices, the VIX as late as it really arrives), one half for the rest. The next session's two morning frames repeat that answer.",
+   "built": "needs pandas or scikit-learn, which the nightly run does not have: its answers are made in a session and pushed to tm, to this exact definition"
+  },
+  {
+   "id": "island_c-005",
+   "origin": "brief",
+   "kind": "code island",
+   "does": "The code island c-005 (Gap Reverser), its rule exactly as in research/galapagos/species.json at commit 432f4058. Evening frame of day D: 0.6 for every name whose rule is met at D's close (islandrun.signals_on, official prices, the VIX as late as it really arrives), one half for the rest. The next session's two morning frames repeat that answer.",
+   "built": "needs pandas or scikit-learn, which the nightly run does not have: its answers are made in a session and pushed to tm, to this exact definition"
+  },
+  {
+   "id": "island_c-006",
+   "origin": "brief",
+   "kind": "code island",
+   "does": "The code island c-006 (Volume Surge Buyer), its rule exactly as in research/galapagos/species.json at commit 432f4058. Evening frame of day D: 0.6 for every name whose rule is met at D's close (islandrun.signals_on, official prices, the VIX as late as it really arrives), one half for the rest. The next session's two morning frames repeat that answer.",
+   "built": "needs pandas or scikit-learn, which the nightly run does not have: its answers are made in a session and pushed to tm, to this exact definition"
+  },
+  {
+   "id": "island_c-007",
+   "origin": "brief",
+   "kind": "code island",
+   "does": "The code island c-007 (Utility Dip Buyer), its rule exactly as in research/galapagos/species.json at commit 432f4058. Evening frame of day D: 0.6 for every name whose rule is met at D's close (islandrun.signals_on, official prices, the VIX as late as it really arrives), one half for the rest. The next session's two morning frames repeat that answer.",
+   "built": "needs pandas or scikit-learn, which the nightly run does not have: its answers are made in a session and pushed to tm, to this exact definition"
+  },
+  {
+   "id": "island_c-008",
+   "origin": "brief",
+   "kind": "code island",
+   "does": "The code island c-008 (Low Bouncer), its rule exactly as in research/galapagos/species.json at commit 432f4058. Evening frame of day D: 0.6 for every name whose rule is met at D's close (islandrun.signals_on, official prices, the VIX as late as it really arrives), one half for the rest. The next session's two morning frames repeat that answer.",
+   "built": "needs pandas or scikit-learn, which the nightly run does not have: its answers are made in a session and pushed to tm, to this exact definition"
+  },
+  {
+   "id": "low_vol",
+   "origin": "invented",
+   "kind": "baseline",
+   "does": "Names ranked by 20-session volatility, calmest highest; 0.4 to 0.6. Asks whether calm names beat the median more often.",
+   "built": "answers from a frame alone; the nightly run answers for it"
+  },
+  {
+   "id": "gap_fade",
+   "origin": "invented",
+   "kind": "baseline",
+   "does": "The 9:50 frame only: names ranked by this morning's gap, biggest gap up lowest; 0.4 to 0.6. One half at the other two moments. Asks whether the gap gives back by the close.",
+   "built": "answers from a frame alone; the nightly run answers for it"
+  },
+  {
+   "id": "after_hours",
+   "origin": "invented",
+   "kind": "baseline",
+   "does": "The two morning frames only: names ranked by last night's after-hours move, strongest highest; 0.4 to 0.6. One half in the evening. Asks whether the after-hours move carries on.",
+   "built": "answers from a frame alone; the nightly run answers for it"
+  },
+  {
+   "id": "news_count",
+   "origin": "invented",
+   "kind": "baseline",
+   "does": "Names ranked by how many public news items the frame holds about them from the last 24 hours, most highest; 0.4 to 0.6; one half everywhere when there is none. The zero line for reading: a reader that cannot beat counting has read nothing. The direction (more news, higher) was chosen without looking.",
+   "built": "answers from a frame alone; the nightly run answers for it"
+  },
+  {
+   "id": "core_ten",
+   "origin": "invented",
+   "kind": "control",
+   "does": "0.6 for the ten core uranium and nuclear names, every frame. Not a forecast: it shows what a fixed tilt scores when its corner of the market has a good or bad few weeks, which is what the day count and the bar must be able to tell from skill.",
+   "built": "answers from a frame alone; the nightly run answers for it"
+  }
+ ],
+ "outside_the_brief": "5 of 22 contestants are from outside Faudel's brief (his floor is a fifth).",
+ "not_in_this_round": [
+  "The Claude single seats (Haiku, Sonnet, Opus 5.5): the Time Machine key was not set by Dec 10. If it arrives they are added by amendment before any of their answers exist, with their pack, prompt and price written here first, and the trial count raised for everyone.",
+  "Faudel's own calls from the page: his timestamped posts have to be turned into calls first. Round 1.",
+  "The Kraken as a blender: needs contestants with something to blend. Round 1.",
+  "The 10-session horizon: too few finished windows."
+ ],
+ "disclosures": [
+  "callskill (Blueprint item 1) had already graded the seats' calls through Dec 7 against the field: right 21% of the time against a 25% base rate, edge -0.41%, t -0.45. So desk_calls is not expected to do well. Its definition here is mechanical and was not tuned to that.",
+  "The 84 were fixed on Dec 8, with the window's first 11 days already past. Scoring is within the field, so the choice cannot lift a contestant.",
+  "The eight islands were born Dec 2 to Dec 7 and chosen on history that includes this window's days before their birth.",
+  "A call the desk made at 2 PM counts from that evening's frame: 5-minute bars exist for 7 names, not 84. Late for the desk, never early.",
+  "The 9:15 frame has no pre-market prices and the 19:05 frame no after-hours trades (the files stamp neither precisely enough).",
+  "The frame's calendar item carries earnings dates as the desk's old morning brief had them (Yahoo-fed then). No contestant in this round reads it."
+ ],
+ "amendments": [],
+ "amendment_rule": "An amendment may only (a) add a contestant before any of its answers exist, raising the trial count, (b) fix how a registered contestant is built before it has a score, to the definition written here, or (c) make a test stricter. Each is dated here with its reason. Nothing else changes after this commit.",
+ "next_classes": [
+  "If nothing clears the bar here (expected): the same frame-only contestants on the wide set of 676 names, numbers only, where 87 days can show an ic near 0.025.",
+  "Rebuilt days back to each model's training cut-off (layer b), to triple the day count for the 84 with real reading."
+ ],
+ "cost": "$0 of the Time Machine credit: nothing in this round calls a paid model.",
+ "exam": false,
+ "closed": false
+}
