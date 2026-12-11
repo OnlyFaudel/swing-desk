@@ -43,12 +43,13 @@ warnings.filterwarnings("ignore")
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 CFG = json.load(open(os.path.join(ROOT, "config.json")))
 
-N = pd.read_pickle('/tmp/sz/daily_max.pkl'); C, L, V, O = N['Close'], N['Low'], N['Volume'], N['Open']
-Z = pd.read_pickle('/tmp/wide/sso.pkl'); X = pd.read_pickle('/tmp/sz/cross.pkl')['Close']
+SZ, WD = os.environ.get("ES_SZ_DIR", "/tmp/sz"), os.environ.get("ES_WIDE_DIR", "/tmp/wide")   # a test points these at small files
+N = pd.read_pickle(os.path.join(SZ, 'daily_max.pkl')); C, L, V, O = N['Close'], N['Low'], N['Volume'], N['Open']
+Z = pd.read_pickle(os.path.join(WD, 'sso.pkl')); X = pd.read_pickle(os.path.join(SZ, 'cross.pkl'))['Close']
 NUC = ["CCJ", "NXE", "UEC", "DNN", "UUUU", "LEU", "BWXT", "CEG", "VST", "TLN"]
 REL = [t for t in CFG['panic_rebound']['related_universe'] if t in C and t not in NUC]
 U = NUC + REL
-WW = pd.read_pickle('/tmp/wide/wide.pkl')
+WW = pd.read_pickle(os.path.join(WD, 'wide.pkl'))
 WIDE = [t for t in sorted(set(WW.columns.get_level_values(1))) if t not in C.columns]
 C = pd.concat([C, WW['Close'][WIDE]], axis=1); L = pd.concat([L, WW['Low'][WIDE]], axis=1)
 V = pd.concat([V, WW['Volume'][WIDE]], axis=1); O = pd.concat([O, WW['Open'][WIDE]], axis=1)
@@ -74,6 +75,8 @@ FAMILY = {"panic": "panic_day_rebound", "sharp": "strategy_sweep_2026_11", "come
           "fear": "cross_market_signals", "ai": "cross_market_signals", "yearend": "year_end_bounce", "tg": "thanksgiving_trades"}
 _LEDGER = json.load(open(os.path.join(ROOT, "research", "trial_ledger.json")))["strategies"]
 TRIALS = {k: int((_LEDGER.get(f) or {}).get("trials") or 0) for k, f in FAMILY.items()}
+DARK_MAX = 5        # same as officialdaily.DARK_MAX: no-trade sessions after which a held lot counts as gone dark
+DARK_LOSS = 0.9     # what a lot that went dark is assumed to lose from its last traded price (S['dark_loss']; None = old booking)
 BARS = {k: round(max(2.0, np.sqrt(2 * np.log(max(n, 2)))), 2) for k, n in TRIALS.items()}   # same rule as trialbox.bar()
 
 
@@ -147,7 +150,18 @@ def run(start, S, cost=0.002, brake=0.25, brake_mult=0.5, rules=ALLR):
         for p in pos:
             px = C.iat[i, p['j']]
             if np.isnan(px):
-                keep.append(p); continue
+                # a lot whose stock stops trading (bankruptcy, delisting, take-private): after DARK_MAX dark sessions it is
+                # closed at its last traded price less DARK_LOSS (the shares' real value can't be seen in the files);
+                # before this, EXE's 2020-06-26 panic buy was held 157 days and booked -0.2% (imp-20261209-1)
+                p['dark'] = p.get('dark', 0) + 1
+                if p['dark'] > DARK_MAX and S.get("dark_loss", DARK_LOSS) is not None:
+                    px = p.get('last', p['e']) * (1 - S.get("dark_loss", DARK_LOSS))
+                    cash += p['q'] * px * (1 - cost / 2); attr["costs"] += p['q'] * px * cost / 2
+                    close_lot(p, px, i, TR, bets, cost)
+                else:
+                    keep.append(p)
+                continue
+            p['dark'] = 0; p['last'] = px
             done = False
             xf = (S.get("exits") or {}).get(p['k'])
             if xf is not None:  # an exit variant under test (research/round114_rebound_exits.py): "hold" | ("sell", px) | ("part", frac)
