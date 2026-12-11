@@ -837,3 +837,12 @@ One entry per run: time, what was picked up (and from which log), what was found
   lab ledger and pattern queue unchanged. Note for Decision-Makers: their 04:50 entry says no Dec 9 stopgap result was published, but
   it was (House passed 344-74 to Mar 19 2027; Senate cloture on Thune's bill failed 45-50), already in fact 90 and the map since my
   01:05 entry. Run 1's still-open list stands.
+
+## 2026-12-11 ~06:06 UTC (01:06 ET, run 1 of the night, Texas Dec 10-12 decisions)
+- price files: LINKED (read Dec 7-10 closes for VST/NRG/TLN/CEG/SPY/XLU, percentages only).
+- Owner questions: none open (research_queue 59 in-house, none "from": "owner"). Radar: inbox empty, every spot has a cause (CCJ Dec 10 closed by the Hunter).
+- Picked: the dated Texas decisions now due (Questioner Dec 10 items on VST's hold rule for the ERCOT audit Dec 10 and PUC Comanche Peak vote; facts on Docket 59399 and the Texas freeze calendar), the only dated items past or within 24 hours that move what the desk holds.
+- Found (Texas Dispatch Dec 10, AIStockWire Dec 10, Particle; ERCOT's PDF not read; 0 variants, no script): Docket 59399 was NOT decided Dec 3; it is on Fri Dec 11's 9:30 CT meeting, the last before the Dec 12 statutory deadline; a judge's Dec 1 proposed order approves under ERCOT's conditions as written; no intervenor opposed. "Default approval" is not stated anywhere, so unconfirmed. ERCOT's audit (Dec 10): 18 of 362 projects disqualified (11.2 GW), none named, Vistra/NRG not mentioned; no end date for the energizing pause; PUC takes it up Dec 17 (ERCOT schedule proposal by Dec 15). Dec 10 closes: VST -3.96, NRG -3.17, TLN -5.44, SPY -2.93 (CPI sell-off, no Texas-specific hit; report came in the evening, so Dec 11 is the first full reaction). Project 58000 adoption on Dec 3: still no report found.
+- Verdict: both Texas facts updated with Dec 11 lines and new verdicts (status event). No answers_question set: the Questioner items also ask for a hold rule and a history test, which belong to the Decision-Makers/Pattern Lab, not a fact.
+- Peach Bottom 2 / Salem 1: reactors.csv still 0% for both through Dec 10 (Dresden 3 at 100% since Dec 7). No return date; the Dec 10 Questioner item stays open.
+- Still open: Dec 11 PUC outcome on 59399 (check Sat Dec 12 run); Dec 11 funding lapse at midnight; Project 58000 adoption; Dec 17 PUC on the audit; Japan NRA Hamaoka item (Dec 10 Questioner); down-call named-catalyst test (Dec 10 instant review); FERC EL27-21; year_end_wide decision before Dec 18.
