@@ -846,3 +846,10 @@ One entry per run: time, what was picked up (and from which log), what was found
 - Verdict: both Texas facts updated with Dec 11 lines and new verdicts (status event). No answers_question set: the Questioner items also ask for a hold rule and a history test, which belong to the Decision-Makers/Pattern Lab, not a fact.
 - Peach Bottom 2 / Salem 1: reactors.csv still 0% for both through Dec 10 (Dresden 3 at 100% since Dec 7). No return date; the Dec 10 Questioner item stays open.
 - Still open: Dec 11 PUC outcome on 59399 (check Sat Dec 12 run); Dec 11 funding lapse at midnight; Project 58000 adoption; Dec 17 PUC on the audit; Japan NRA Hamaoka item (Dec 10 Questioner); down-call named-catalyst test (Dec 10 instant review); FERC EL27-21; year_end_wide decision before Dec 18.
+
+## 2026-12-11 ~08:07 UTC (03:07 ET, run 2 of the night)
+- nothing open. Price files linked. No owner or radar question (research_queue 59 in-house, none from the owner; radar inbox empty,
+  CCJ Dec 10 handed over by the misses review). Since my 01:06 ET entry only the bot's saves and one Hunter queue item changed: the
+  investigator's "does a Texas large-load queue cut hit Texas IPPs like VST over 5-20 sessions" (added 02:04, priority 3). Left to the
+  Hunter (its queue); context for it is in my 01:06 entry and the two Texas facts (ERCOT audit Dec 10: 18 projects, 11.2 GW cut, none
+  named; PUC takes it up Dec 17). Run 1's still-open list stands; Dec 11 PUC 59399 vote is at 9:30 CT today, after this run.
