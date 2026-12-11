@@ -502,3 +502,14 @@ Dec 7 JBIC/NEXI + LEU investor day, Dec 11 CR, Dec 15 PJM auction, Dec 21 EL27-1
   (NuScale 13G); USAspending Gen III+ SMR awards; LDA Q4 LD-2s after Jan 20.
 - Next run: thread 3 (political money and lobbying). First check: stopgap outcome (lapse or law), EL27-21 order, Dec 15 PJM
   auction close, Dec 16 EL26-67 answers, Dec 17 PUC and FERC meetings, Hazle Twp result, NuScale lead-plaintiff deadline Jan 11.
+
+## 2026-12-11 16:50 ET, thread 3 (political money and lobbying): nothing new
+- Quick check (2 searches): no Senate passage of the stopgap published yet (results were the Aug 2026 stopgap); House passed it
+  344-74 on Dec 9 (on file); lapse 11:59 pm tonight. Lobbying: results were LD-2 filings already covered (Q3, due Oct 20); Q4
+  LD-2s are due Jan 20 2027. No new PAC or FEC item surfaced. Price files linked; no test, 0 variants.
+- Written: this entry only.
+- DATA REQUESTS FOR THE VM (still open): congress.gov stopgap bill number and Senate action Dec 10-11; FERC eLibrary EL27-21
+  issuances Dec 7-11; PUCT 59399/58000 filings Dec 3-8 and Dec 3 minutes; Hazle Township Dec 7 minutes; EDGAR SC 13D/13G Dec 1-5
+  (NuScale 13G); USAspending Gen III+ SMR awards; LDA Q4 LD-2s after Jan 20.
+- Next run: thread 4 (ownership and boards). First check: stopgap outcome (lapse or law over the weekend), EL27-21 order, Dec 15
+  PJM auction close, Dec 16 EL26-67 answers, Dec 17 PUC and FERC meetings, Hazle Twp result, NuScale lead-plaintiff deadline Jan 11.
