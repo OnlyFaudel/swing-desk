@@ -1334,6 +1334,12 @@
      "v": -7.64,
      "cond": "flat/nervous",
      "note": "LEU -9.6%"
+    },
+    {
+     "day": "2026-12-10",
+     "v": -0.88,
+     "cond": "flat/nervous",
+     "note": "NXE -5.7%"
     }
    ],
    "status": "bench",
@@ -1351,13 +1357,14 @@
     "LEU|2026-11-24",
     "CEG|2026-11-25",
     "TLN|2026-12-01",
-    "LEU|2026-12-02"
+    "LEU|2026-12-02",
+    "NXE|2026-12-03"
    ],
    "good_conditions": {
     "flat/nervous": {
-     "n": 5,
-     "avg": 4.638,
-     "win_share": 0.6
+     "n": 6,
+     "avg": 3.718,
+     "win_share": 0.5
     }
    }
   },
@@ -1407,6 +1414,48 @@
      "v": 5.04,
      "cond": "flat/nervous",
      "note": "KO +3.1%"
+    },
+    {
+     "day": "2026-12-10",
+     "v": 3.05,
+     "cond": "flat/nervous",
+     "note": "AAPL -1.8%"
+    },
+    {
+     "day": "2026-12-10",
+     "v": -1.72,
+     "cond": "flat/nervous",
+     "note": "ADBE -6.5%"
+    },
+    {
+     "day": "2026-12-10",
+     "v": 10.11,
+     "cond": "flat/nervous",
+     "note": "CMCSA +5.3%"
+    },
+    {
+     "day": "2026-12-10",
+     "v": 3.21,
+     "cond": "flat/nervous",
+     "note": "GILD -1.6%"
+    },
+    {
+     "day": "2026-12-10",
+     "v": 6.74,
+     "cond": "flat/nervous",
+     "note": "SCHW +1.9%"
+    },
+    {
+     "day": "2026-12-10",
+     "v": 2.71,
+     "cond": "flat/nervous",
+     "note": "SPG -2.1%"
+    },
+    {
+     "day": "2026-12-10",
+     "v": 3.48,
+     "cond": "flat/nervous",
+     "note": "WMT -1.3%"
     }
    ],
    "status": "bench",
@@ -1425,13 +1474,20 @@
     "VLO|2026-11-25",
     "MDT|2026-11-30",
     "ABBV|2026-12-01",
-    "KO|2026-12-01"
+    "KO|2026-12-01",
+    "AAPL|2026-12-03",
+    "ADBE|2026-12-03",
+    "CMCSA|2026-12-03",
+    "GILD|2026-12-03",
+    "SCHW|2026-12-03",
+    "SPG|2026-12-03",
+    "WMT|2026-12-03"
    ],
    "good_conditions": {
     "flat/nervous": {
-     "n": 6,
-     "avg": 4.15,
-     "win_share": 1.0
+     "n": 13,
+     "avg": 4.037,
+     "win_share": 0.92
     }
    }
   },
@@ -1468,6 +1524,12 @@
      "v": -89.84,
      "cond": "flat/nervous",
      "note": "value minus cost this month"
+    },
+    {
+     "day": "2026-12-11",
+     "v": -89.84,
+     "cond": "flat/nervous",
+     "note": "value minus cost this month"
     }
    ],
    "status": "bench",
@@ -1482,7 +1544,7 @@
    },
    "good_conditions": {
     "flat/nervous": {
-     "n": 4,
+     "n": 5,
      "avg": -89.84,
      "win_share": 0.0
     }
@@ -1521,6 +1583,12 @@
      "v": -455.22,
      "cond": "flat/nervous",
      "note": "value minus cost this month"
+    },
+    {
+     "day": "2026-12-11",
+     "v": -455.22,
+     "cond": "flat/nervous",
+     "note": "value minus cost this month"
     }
    ],
    "status": "bench",
@@ -1535,7 +1603,7 @@
    },
    "good_conditions": {
     "flat/nervous": {
-     "n": 4,
+     "n": 5,
      "avg": -455.22,
      "win_share": 0.0
     }
@@ -1567,8 +1635,8 @@
    "good_conditions": {},
    "score": {
     "live": {
-     "n": 0,
-     "brier": null
+     "n": 2,
+     "brier": 0.2525
     },
     "candidate": {
      "n": 0,
@@ -1576,9 +1644,42 @@
     },
     "counts": "bets"
    }
+  },
+  "strategy-838aa5422a": {
+   "id": "strategy-838aa5422a",
+   "kind": "strategy",
+   "name": "practice rule dry_rally",
+   "benched": "2026-11-25",
+   "why": "made money 2019-2026 but failed 2008-2018: paper only (recent.py)",
+   "spec": {
+    "rule": "dry_rally",
+    "where": "memory/recent_book.json"
+   },
+   "paper": [
+    {
+     "day": "2026-12-10",
+     "v": -0.21,
+     "cond": "flat/nervous",
+     "note": "PCG -2.0%"
+    }
+   ],
+   "status": "bench",
+   "history": [
+    "2026-11-25: benched: made money 2019-2026 but failed 2008-2018: paper only (recent.py)"
+   ],
+   "cond_at_bench": {
+    "uranium": "rising",
+    "market": "nervous",
+    "vix": 26.4,
+    "trend": "down"
+   },
+   "_seen": [
+    "PCG|2026-11-25"
+   ],
+   "good_conditions": {}
   }
  },
  "attempts": 1,
- "updated": "2026-12-11 15:46",
+ "updated": "2026-12-11 16:11",
  "_last_regime": "{\"uranium\": \"flat\"}"
 }
