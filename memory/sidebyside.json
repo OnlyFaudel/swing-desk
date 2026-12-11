@@ -1606,14 +1606,14 @@
     ]
    },
    "intraday_bars": {
-    "n": 401,
-    "ok": 401,
+    "n": 450,
+    "ok": 450,
     "errors": 0,
     "examples": [],
     "good": [
-     "UUUU: newest whole 5m bar's gap 0.00%, bar-to-bar moves within 0.3 points (or 2 cents) 100% of 4",
-     "VST: newest whole 5m bar's gap 0.00%, bar-to-bar moves within 0.3 points (or 2 cents) 100% of 6",
-     "CCJ: newest whole 5m bar's gap 0.00%, bar-to-bar moves within 0.3 points (or 2 cents) 100% of 2"
+     "UUUU: newest whole 5m bar's gap 0.00%, bar-to-bar moves within 0.3 points (or 2 cents) 100% of 13",
+     "VST: newest whole 5m bar's gap 0.00%, bar-to-bar moves within 0.3 points (or 2 cents) 100% of 8",
+     "CCJ: newest whole 5m bar's gap 0.00%, bar-to-bar moves within 0.3 points (or 2 cents) 100% of 3"
     ]
    },
    "daily_bars": {
@@ -1648,27 +1648,31 @@
     ]
    },
    "last_price": {
-    "n": 5,
-    "ok": 5,
+    "n": 27,
+    "ok": 26,
     "errors": 0,
-    "examples": [],
+    "examples": [
+     "VST: official's newest 5m bar against Yahoo's same bar, gap 0.65%"
+    ],
     "good": [
-     "UEC: official's newest 5m bar against Yahoo's same bar, gap 0.00%",
-     "UUUU: official's newest 5m bar against Yahoo's same bar, gap 0.00%",
-     "VST: official's newest 5m bar against Yahoo's same bar, gap 0.00%"
+     "DNN: official's newest 5m bar against Yahoo's same bar, gap 0.00%",
+     "SPY: official's newest 5m bar against Yahoo's same bar, gap 0.00%",
+     "UUUU: official's newest 5m bar against Yahoo's same bar, gap 0.00%"
     ]
    },
    "late_hours": {
-    "n": 5,
-    "ok": 4,
+    "n": 27,
+    "ok": 24,
     "errors": 0,
     "examples": [
-     "UEC: outside 9:30-4:00 official's newest bar is 27 minutes behind Yahoo's"
+     "UEC: outside 9:30-4:00 official's newest bar is 27 minutes behind Yahoo's",
+     "UUUU: outside 9:30-4:00 official's newest bar is 29 minutes behind Yahoo's",
+     "CEG: outside 9:30-4:00 official's newest bar is 37 minutes behind Yahoo's"
     ],
     "good": [
+     "DNN: outside 9:30-4:00 official's newest bar is 12 minutes behind Yahoo's",
      "SPY: outside 9:30-4:00 official's newest bar is 20 minutes behind Yahoo's",
-     "UUUU: outside 9:30-4:00 official's newest bar is 13 minutes behind Yahoo's",
-     "VST: outside 9:30-4:00 official's newest bar is 16 minutes behind Yahoo's"
+     "UUUU: outside 9:30-4:00 official's newest bar is 24 minutes behind Yahoo's"
     ]
    }
   }
