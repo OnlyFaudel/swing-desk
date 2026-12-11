@@ -1,5 +1,5 @@
 {
-"trials": 23,
+"trials": 26,
 "tests": [
 {
 "date": "2026-11-30",
@@ -1199,6 +1199,167 @@
 },
 "hurdle_t": 2.5,
 "verdict": "weak"
+}
+},
+{
+"date": "2026-12-11",
+"key": "related|10|beats|basket_ret_5d<=-6.0&dist_20d<=-3.0&vix>=20.0&vix_chg_1d<=-5.0",
+"pattern": {
+"name": "VIX turn-down after a basket flush: VIX falling 5%+ from 20+, basket down 6%+ in",
+"conditions": [
+{
+"f": "vix_chg_1d",
+"op": "<=",
+"v": -5.0
+},
+{
+"f": "vix",
+"op": ">=",
+"v": 20.0
+},
+{
+"f": "basket_ret_5d",
+"op": "<=",
+"v": -6.0
+},
+{
+"f": "dist_20d",
+"op": "<=",
+"v": -3.0
+}
+],
+"horizon": 10,
+"universe": "related",
+"claim": "beats",
+"why": "When fear peaks and starts to ease after a sector-wide flush, funds that were forced to cut risk stop selling and shorts cover. The stock is still depressed, so the rebound has room. Earlier VIX-relief tests were positive (t 2.42 at 10 days on related names), and adding the basket flush should sharp",
+"by": "hunter:regime"
+},
+"result": {
+"trades": 1613,
+"all": {
+"days": 84,
+"avg": 0.88,
+"t": 2.04,
+"won": 63
+},
+"eras": {
+"2008-18": {
+"days": 44,
+"avg": 0.75,
+"t": 1.18
+},
+"2019-26": {
+"days": 34,
+"avg": 1.13,
+"t": 1.69
+}
+},
+"hurdle_t": 2.55,
+"verdict": "weak"
+}
+},
+{
+"date": "2026-12-11",
+"key": "related|5|beats|gap<=-3.0&intraday>=1.0&vix<=22.0",
+"pattern": {
+"name": "Calm-market gap-down washout: stock gaps down 3%+ and closes up on the day while",
+"conditions": [
+{
+"f": "gap",
+"op": "<=",
+"v": -3.0
+},
+{
+"f": "intraday",
+"op": ">=",
+"v": 1.0
+},
+{
+"f": "vix",
+"op": "<=",
+"v": 22.0
+}
+],
+"horizon": 5,
+"universe": "related",
+"claim": "beats",
+"why": "With no market panic, an overnight gap down is mostly stock-specific forced selling from stop-outs. When buyers absorb it by the close, the overreaction tends to reverse. This is a looser version of the 'gap-down held' idea that was too rare, so it should fire often enough.",
+"by": "hunter:regime"
+},
+"result": {
+"trades": 702,
+"all": {
+"days": 398,
+"avg": 0.38,
+"t": 0.72,
+"won": 50
+},
+"eras": {
+"2008-18": {
+"days": 178,
+"avg": 0.32,
+"t": 0.66
+},
+"2019-26": {
+"days": 202,
+"avg": 0.48,
+"t": 0.5
+}
+},
+"hurdle_t": 2.55,
+"verdict": "weak"
+}
+},
+{
+"date": "2026-12-11",
+"key": "nuclear|5|lags|ret_5d>=8.0&spy_dist_200d<=-2.0&vix_chg_1d<=-5.0",
+"pattern": {
+"name": "Bear-market bounce exhaustion: S&P below its 200-day average, VIX falls 5%+, sto",
+"conditions": [
+{
+"f": "spy_dist_200d",
+"op": "<=",
+"v": -2.0
+},
+{
+"f": "vix_chg_1d",
+"op": "<=",
+"v": -5.0
+},
+{
+"f": "ret_5d",
+"op": ">=",
+"v": 8.0
+}
+],
+"horizon": 5,
+"universe": "nuclear",
+"claim": "lags",
+"why": "In a downtrend, sharp rallies are often short-covering that sells off again as sellers use the strength to exit. It also checks whether our buy-the-dip rules need a trend filter. If the claim holds it warns us not to chase bounces while the S&P is below its 200-day average.",
+"by": "hunter:regime"
+},
+"result": {
+"trades": 82,
+"all": {
+"days": 47,
+"avg": 1.18,
+"t": 0.86,
+"won": 53
+},
+"eras": {
+"2008-18": {
+"days": 27,
+"avg": 2.08,
+"t": 1.13
+},
+"2019-26": {
+"days": 20,
+"avg": -0.04,
+"t": -0.02
+}
+},
+"hurdle_t": 2.55,
+"verdict": "flipped"
 }
 }
 ]
