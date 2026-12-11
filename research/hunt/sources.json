@@ -606,7 +606,7 @@
   "cost": "free",
   "how": "browser lookups only; email alerts exist for 'financial disclosure documents', cease-trade orders and the disciplined list; no RSS, no API",
   "terms_ok": false,
-  "plug_in": "No scripted route. SEDAR+ terms (updated Apr 28 2023): you may not 'engage in any \u2018scraping\u2019 or the use of any automated means to use or reproduce multiple pieces of Public Information', may not 'use any or all of the Public Information to construct a database of any kind', and 'will not perform automated searches' (bots). The allowed route for 10% holders: an early-warning filer under NI 62-103 must also issue a news release, which goes out on the wires the bot already reads. Add the words 'early warning' and the three issuers' names to the news search, and 'early warning report' to the 13D/13G card's search terms. Over-5% holders of CCJ, NXE and DNN also file 13D/13G on EDGAR, which the bot already reads.",
+  "plug_in": "No scripted route. SEDAR+ terms (updated Apr 28 2023): you may not 'engage in any ‘scraping’ or the use of any automated means to use or reproduce multiple pieces of Public Information', may not 'use any or all of the Public Information to construct a database of any kind', and 'will not perform automated searches' (bots). The allowed route for 10% holders: an early-warning filer under NI 62-103 must also issue a news release, which goes out on the wires the bot already reads. Add the words 'early warning' and the three issuers' names to the news search, and 'early warning report' to the 13D/13G card's search terms. Over-5% holders of CCJ, NXE and DNN also file 13D/13G on EDGAR, which the bot already reads.",
   "status": "proposed",
   "note": "Covers 10% holders only, not directors' and officers' trades. Denison's 2025 circular says no one holds over 10%, so early-warning releases will be rare for our three names.",
   "sources": [
@@ -621,7 +621,7 @@
   "source": "OSC open data catalogue and the weekly OSC Bulletin",
   "url": "https://www.osc.ca/en/open-data",
   "cost": "free",
-  "how": "OSC open data (Open Government Licence \u2013 Ontario); OSC Bulletin PDFs weekly",
+  "how": "OSC open data (Open Government Licence – Ontario); OSC Bulletin PDFs weekly",
   "terms_ok": null,
   "plug_in": "No route found. The first 20 of the 44 OSC datasets (derivatives, exempt distributions, fund filings, service standards) hold no insider data; the other 24 weren't listed in what loaded. The OSC Bulletin's 'Insider Reporting' chapter (Chapter 7, later B.7, about 90-160 pages a week) is copyright CDS Inc., and the OSC says it is 'available in the print version' and on Thomson Reuters' paid SecuritiesSource, so it isn't an open feed. The OSC's own answer to 'Where can I find insider trading reports?' points only to the free SEDI website (manual lookups; its bot check blocks scripts). CIRO and BCSC: nothing found.",
   "status": "proposed",
@@ -778,7 +778,7 @@
   "source": "each company's own terms pages",
   "url": "https://www.microsoft.com/legal/terms-of-use",
   "cost": "free",
-  "how": "Microsoft (terms of use, updated 2022-02-07): 'the Services are for your personal and non-commercial use'; Documents such as press releases may be used 'for informational and non-commercial or personal use'; no robots or scraping clause outside the AI services. -> terms_ok true for reading the transcript page once per quarter for our own paper desk; never republish it. Alphabet/Google (Google Terms of Service, the 2024-05-22 version found by search): forbids 'using automated means to access content from any of our services in violation of the machine-readable instructions on our web pages' -> allowed where robots.txt allows; the bot should check robots.txt on blog.google and s206.q4cdn.com before its first read. NVIDIA: terms bar robots and scrapers (fetch summary, unverified) -> use the SEC copy of the CFO commentary (separate entry). Meta: investor.atmeta.com/Legal-Notices has no legal text (only navigation, '\u00a9 Meta 2025'); its 'Terms' link goes to meta.com/help. Not settled, terms_ok stays null. SpaceX: no terms of use on its IR site (Nov 30). Tesla, Amazon, Oracle: no transcript, nothing to read.",
+  "how": "Microsoft (terms of use, updated 2022-02-07): 'the Services are for your personal and non-commercial use'; Documents such as press releases may be used 'for informational and non-commercial or personal use'; no robots or scraping clause outside the AI services. -> terms_ok true for reading the transcript page once per quarter for our own paper desk; never republish it. Alphabet/Google (Google Terms of Service, the 2024-05-22 version found by search): forbids 'using automated means to access content from any of our services in violation of the machine-readable instructions on our web pages' -> allowed where robots.txt allows; the bot should check robots.txt on blog.google and s206.q4cdn.com before its first read. NVIDIA: terms bar robots and scrapers (fetch summary, unverified) -> use the SEC copy of the CFO commentary (separate entry). Meta: investor.atmeta.com/Legal-Notices has no legal text (only navigation, '© Meta 2025'); its 'Terms' link goes to meta.com/help. Not settled, terms_ok stays null. SpaceX: no terms of use on its IR site (Nov 30). Tesla, Amazon, Oracle: no transcript, nothing to read.",
   "terms_ok": null,
   "plug_in": "Per company: MSFT true; GOOGL true if robots.txt allows; NVDA via SEC only; META and SPCX unsettled (one read per quarter with the identified User-Agent at most, never republish); TSLA/AMZN/ORCL nothing to read beyond the 8-K. The bot fetches no page today without checking robots.txt (no robots check in ratekeeper.py or contact.py): suggest ratekeeper honour robots.txt for non-SEC hosts.",
   "status": "proposed",
@@ -1118,5 +1118,20 @@
   "prior": "Low. Kazatomprom and Cameco publish their own releases in English before the US open or after hours (10 of the 15 events), so a local-language lead is only plausible for Niger (3) and Kazakhstan unrest (1), and Round 95 found the Niger headlines did nothing to our miners on the day. Kill test as written: no lead on the events.",
   "status": "route found; needs Faudel's OK to turn on BigQuery on the VM's project (or use the raw files); then the VM runs step 0",
   "found": "2026-12-09"
+ },
+ {
+  "for": "data_gap-2e5e0f17c2",
+  "need": "UEC fiscal Q1 2027 results (Dec 10 2026): revenue, net loss, production and FY27 guidance",
+  "source": "Uranium Energy Corp's own release on Cision/Newswire (primary), and its 10-Q on SEC EDGAR (CIK 0001334933)",
+  "url": "https://www.newswire.ca/news-releases/uranium-energy-corp-reports-first-quarter-fiscal-2027-results-818309933.html",
+  "also": [
+   "https://www.sec.gov/Archives/edgar/data/0001334933/000143774926039279/uec20261031_10q.htm"
+  ],
+  "cost": "free",
+  "how": "EDGAR submissions JSON (data.sec.gov/submissions/CIK0001334933.json, declared User-Agent, max 10 requests/s) for the 10-Q/8-K filing time; the release text on Newswire/StockTitan as found in the Dec 10 11:09 log entry",
+  "terms_ok": true,
+  "plug_in": "The bot's earnings path already watches EDGAR: add UEC's CIK 0001334933 to the 8-K/10-Q poll (forms 8-K item 2.02 and 10-Q) and stamp the filing's acceptance time; UEC files its quarter around 6-7 weeks after Oct/Jan/Apr/Jul quarter-ends (fiscal year ends Jul 31). No web lookup needed next quarter.",
+  "status": "proposed",
+  "found_at": "2026-12-10 23:20"
  }
 ]
