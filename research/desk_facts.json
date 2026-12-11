@@ -4132,6 +4132,19 @@
     "hunter"
    ],
    "expires": "2027-06-10"
+  },
+  {
+   "topic": "StockBench (Tsinghua/BUPT, arXiv 2510.02209): published LLM trading agents vs buy-and-hold on 20 Dow stocks, Mar-Jun 2025 (frontier scout)",
+   "answer": "Read Dec 11 2026 on the project page (https://stockbench.github.io) and arXiv (https://arxiv.org/abs/2510.02209v1; v1 Oct 2 2025, v2 Mar 2 2026). Setup: top 20 DJIA stocks by weight (AAPL, AMZN, IBM, CRM, MSFT, TRV, JPM, AXP, V, GS, JNJ, PG, MCD, HD, BA, HON, CAT, AMGN, UNH, SHW), $100,000 cash, evaluation Mar 3 - Jun 30 2025 (82 trading days; the leaderboard note says Mar 1), prices plus news and fundamentals given to the agent each day, averaged over 3 runs. Results (final return / max drawdown / Sortino): passive buy-and-hold +0.4% / -15.2% / 0.0155; Kimi-K2 +1.9 / -11.8 / 0.042 (rank 1); Qwen3-235B-Think +2.5 / -14.9 / 0.031; Claude-4-Sonnet +2.2 / -14.2 / 0.025; GPT-5 +0.3 / -13.1 / 0.013; GPT-OSS-20B -2.8 / -14.4 / -0.007. The authors' own reading: 'most LLM agents struggle to outperform the simple buy-and-hold baseline'. Limits we would not accept: one 82-day window that held the April 2025 tariff crash, 20 names, 3 runs, no luck bar or significance test, best gap about 2 points; 'contamination-free' is the authors' label, the page does not show each model's training cutoff against the window. Code is linked at https://github.com/ChenYXxxx/stockbench; its licence was not read (outside this session's GitHub scope, and the project page states none), so treat it as study only until someone reads the repo's LICENSE.",
+   "verdict": "The best public LLM-agent benchmark found so far shows no proven edge over holding (a best gap of about 2 points on one 82-day window with no luck bar), which matches our rule that skill means beating holding the field; use it as a harness check, not as evidence that LLM pickers work.",
+   "status": "context",
+   "tickers": [],
+   "roles": [
+    "improver",
+    "engineer",
+    "hunter"
+   ],
+   "expires": "2027-06-11"
   }
  ],
  "format": "Each fact: topic, answer (full evidence), verdict (one line), status (live | practice | rejected | context | event | ops), tickers, roles, optional expires (YYYY-MM-DD). factbook.py sends each agent the full answer only for the few facts relevant to what it is looking at, one line for the rest, and the rejected ideas as a do-not-propose list."

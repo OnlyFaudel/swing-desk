@@ -289,6 +289,17 @@
    "why": "measured Dec 10: an honest edge of 0.03 needs about 500 days to clear the bar on the 84. The wide set is the only place where a few months can show it.",
    "added": "2026-12-10",
    "test": "round 1"
+  },
+  {
+   "id": "stockbench-harness-check",
+   "idea": "Replay StockBench's own window (20 Dow stocks, Mar 3 - Jun 30 2025, 82 sessions) through the Time Machine harness with one cheap contestant and buy-and-hold, and compare with the paper's published numbers",
+   "origin": "scout",
+   "status": "queued",
+   "why": "A published result on the same days is an outside check that our frames, costs and scoring do what we think: holding should land near the paper's +0.4%, and a contestant's spread across runs shows how much an 82-day window can swing by luck alone (the paper's best gap is about 2 points with 3 runs). Most of the 20 names should already be in the wide set.",
+   "how": "test: a harness calibration round on the wide set, written down before it runs; frames built only from what existed before each day; no trading use",
+   "added": "2026-12-11",
+   "url": "https://stockbench.github.io",
+   "test": "round after the first Time Machine round"
   }
  ]
 }
