@@ -12,15 +12,24 @@
    "updated": "2026-12-05"
   },
   {
-   "id": "imp-20261209-1",
-   "what": "Simulator: a position held into a delisting or a long dark stretch is booked at its last traded price; mark it at what the shares were really worth (or close it at the first dark day with a loss assumption) and rerun",
-   "why": "After the Dec 9 fix the EXE panic buy of 2020-06-26 (Chesapeake, bankruptcy) is held 157 days and books -0.2%: the old shares were cancelled, so the real outcome was far worse. The same blind spot hides any rule that buys a stock about to go dark.",
-   "source": "improver, Dec 9 no-trade-days test",
+   "id": "imp-20261210-1",
+   "what": "Panic rule kept buying a stock heading into bankruptcy: EXE (old Chesapeake) 11 panic buys from Jan to June 2020, the last the session before it went dark",
+   "why": "The 11 buys: -27.2, -16.7, +37.9, -15.2, -1.0, +51.9, -40.0, +23.6, +15.5, -38.5, then -90% (assumed). Test a distress filter known on the day (e.g. down more than 80% from its 1-year high, or a going-concern / Chapter 11 8-K on EDGAR before the buy) across the whole wide universe: kills it if the filter removes as many good rebounds as bad ones (both halves, after costs, simulator not worse).",
+   "source": "improver, Dec 10 dark-lots test",
    "status": "open",
-   "family": "data_quality",
-   "added": "2026-12-09",
-   "updated": "2026-12-09",
-   "proof": "count simulator trades held across a dark stretch over the whole history; rerun with them marked at a loss (e.g. -90%) and with them skipped; if the account moves more than 0.5 point a year, change the simulator"
+   "family": "panic_day_rebound",
+   "added": "2026-12-10",
+   "updated": "2026-12-10"
+  },
+  {
+   "id": "imp-20261210-2",
+   "what": "Patient-level buys: 0 wins in 5 since Dec 4 (avg -1.49%, all stopped out); what is the setup's tested record and tier?",
+   "why": "LEU -2.16, CCJ -1.64, LEU -1.63 and two more, all stop losses within 1-2 days, while the basket was falling. Proves a problem: the setup's own history (setup_log fills) below zero after costs with the basket under its 10-day average, and the live pause (added for that) not covering the entries that lost. Kills it: losses all inside the paused regime's known cost, or too few bets (graded as one bet per week).",
+   "source": "improver review Dec 10",
+   "status": "open",
+   "family": "patient_level",
+   "added": "2026-12-10",
+   "updated": "2026-12-10"
   },
   {
    "id": "imp-20261208-2",
@@ -32,6 +41,18 @@
    "added": "2026-12-08",
    "updated": "2026-12-08",
    "proof": "simulator: skip or halve LEU entries that would hold through a results day; account return and worst drop vs research/earned_sizing.json"
+  },
+  {
+   "id": "imp-20261209-1",
+   "what": "Simulator: a position held into a delisting or a long dark stretch is booked at its last traded price; mark it at what the shares were really worth (or close it at the first dark day with a loss assumption) and rerun",
+   "why": "After the Dec 9 fix the EXE panic buy of 2020-06-26 (Chesapeake, bankruptcy) is held 157 days and books -0.2%: the old shares were cancelled, so the real outcome was far worse. The same blind spot hides any rule that buys a stock about to go dark.",
+   "source": "improver, Dec 9 no-trade-days test",
+   "status": "shipped",
+   "family": "data_quality",
+   "added": "2026-12-09",
+   "updated": "2026-12-10",
+   "proof": "count simulator trades held across a dark stretch over the whole history; rerun with them marked at a loss (e.g. -90%) and with them skipped; if the account moves more than 0.5 point a year, change the simulator",
+   "result": "Dec 10: one simulator trade in the whole history is held through a dark stretch (EXE 2020-06-26, 156 of 157 sessions dark, booked -0.2%). Closing such a lot after DARK_MAX (5) dark sessions at its last price less 90%: today's sizes 39.7 -> 38.7%/yr (2019-22 38.8 -> 36.7, 2023-26 unchanged), approved 18.3 -> 18.0, every worst drop unchanged; at -50% 39.5, at -100% 38.5. Shipped with t96."
   },
   {
    "id": "imp-20261208-1",

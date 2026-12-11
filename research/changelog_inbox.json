@@ -432,6 +432,27 @@
    "family": "data_quality",
    "commit": "8ae4a8164add",
    "for": "imp-20261208-1"
+  },
+  {
+   "id": "imp-20261210-dark-ship",
+   "at": "2026-12-10 19:20",
+   "by": "improver",
+   "kind": "shipped",
+   "what": "The whole-account simulator now closes a position whose stock stops trading (after 5 dark sessions, at its last price less 90%) instead of booking it at the first price after",
+   "why": "One trade in the whole history: EXE's (old Chesapeake) panic buy of 2020-06-26, held 157 days through the bankruptcy and booked -0.2%. Today's sizes 39.7 -> 38.7% a year (2019-22 38.8 -> 36.7, 2023-26 unchanged), approved sizes 18.3 -> 18.0, worst drops unchanged; at -50% 39.5, at -100% 38.5. A correction, not an edge: no trials. panic_rebound's history record t 2.45 -> 1.99 (still New, bar 3.03, live sizes unchanged). Test t96, suite 78 passed.",
+   "family": "data_quality",
+   "commit": "ac4737186a5e",
+   "for": "imp-20261209-1"
+  },
+  {
+   "id": "imp-20261210-exe-next",
+   "at": "2026-12-10 19:20",
+   "by": "improver",
+   "kind": "next",
+   "what": "Queued: the panic rule bought EXE 11 times in the six months before its bankruptcy; test a distress filter known on the day",
+   "why": "Found while fixing the simulator: -27, -17, +38, -15, -1, +52, -40, +24, +16, -39, then -90%. Not tested yet (imp-20261210-1).",
+   "family": "panic_day_rebound",
+   "for": "imp-20261210-1"
   }
  ]
 }

@@ -269,3 +269,42 @@ what's next.
   - Playbook: nothing re-tested.
 - Not done: catch-up through the simulator (imp-20261205-1); LEU results days (imp-20261208-2); no breeding child.
 - Next: catch-up through the simulator (imp-20261205-1); dark holdings in the simulator (imp-20261209-1).
+
+## 2026-12-10 19:07, Thursday (weekday run)
+
+- Price files: linked. Pickles rebuilt with round64_data_official.py --force before every simulator run.
+- Rollbacks: none since Dec 9 (last entry Dec 9 20:06, a start). Event, schedule and job requests: none open.
+  Claim checks: still the 2 from Dec 5, nobody went along; no candidate needed.
+- **Shipped: the simulator closes a lot whose stock stops trading** (imp-20261209-1, ac4737186a5e). Over the whole
+  history exactly one simulator trade is held through a dark stretch: EXE's (old Chesapeake) panic buy of 2020-06-26,
+  156 of 157 sessions dark, booked -0.2% and marked at its entry price all the while. Now a lot whose stock hasn't
+  traded for more than DARK_MAX (5) sessions is closed at its last traded price less DARK_LOSS (90%); the real
+  value of the cancelled shares can't be seen in the files. Today's sizes 39.7 -> 38.7% a year (2019-22 38.8 -> 36.7,
+  2023-26 unchanged), approved sizes 18.3 -> 18.0, every worst drop unchanged; sensitivity: -50% gives 39.5, -100%
+  38.5. Over the 0.5-point line the item set, so it ships. A correction, not an edge: no trials. earned_sizing.json
+  and earned_records.json rebuilt (the panic record now holds that -90% bet). Test t96 (7 checks, made-up history:
+  a CCJ panic buy that goes dark 8 sessions); on the old file it fails, with DARK_LOSS off 4 checks fail. The
+  simulator's pickle folders can now be pointed elsewhere (ES_SZ_DIR, ES_WIDE_DIR; defaults unchanged).
+- Found on the way: the panic rule bought EXE 11 times from January to June 2020, the last the session before it
+  went dark (-27, -17, +38, -15, -1, +52, -40, +24, +16, -39, then the -90%). Queued a distress filter known on the
+  day (imp-20261210-1).
+- Review:
+  - Trades: LEU patient_level bought Dec 9 11:57 at $76.13, stopped Dec 10 13:45 at $74.89 (-1.63%, -$0.90 after
+    costs). 21 trades in all; account $1,042.58 vs peak $1,069.16.
+  - Misses: MOD +70.9% over 5 sessions and ASPI +15.0% (third repeat in 4 weeks, with the Hunter); CCJ -5.0% with no
+    cause on file went to the Radar Scout.
+  - Skipped setups: 50 patient_level lines today (NXE 13, VST 8, UUUU 7, TLN 7...); the level buys are paused while
+    the basket is under its 10-day average (-2.8%).
+  - Exits: patient_level is 0 for 5 (avg -1.49%, all stops within 1-2 days); thanksgiving 9 of 10, panic 3 of 3,
+    sharp 3 of 3. Queued imp-20261210-2 (too few bets to test tonight).
+  - Sizing: no tier change (panic_rebound New, 61 bets, t 2.45, bar 3.03). Twin -5.01% vs our book -1.92% since Dec 1.
+  - Sources: the event calendar's last build is Dec 9 (tonight's 8:15 PM run comes after this one).
+  - Spend: $8.05 this month, $12.34 of the $29.50 prepaid credit (budget_total_usd). At December's pace (about $0.80
+    a day) the credit runs out around Dec 31; the monthly cap ($25) is not the binding one. Adding credit is
+    Faudel's call (real money): flagged in the run summary.
+  - Agents: graded calls still lean "down" into a rising group: PM 0 of 22 right, Level 2 of 48, Macro 2 of 28,
+    Investigator 5 of 26 (imp-20261202-4 and -5 already cover it; nothing new to ship tonight).
+  - Playbook: nothing re-tested.
+- Not done: catch-up through the simulator (imp-20261205-1, needs a 3:45 PM read in the daily simulator); LEU results
+  days (imp-20261208-2); no breeding child.
+- Next: catch-up through the simulator; the panic rule's distress filter; patient_level's record.
