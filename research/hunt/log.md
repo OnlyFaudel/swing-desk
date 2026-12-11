@@ -2512,3 +2512,15 @@ One entry per run, newest at the bottom: time, item id and kind, what was found 
 - **Files:** research/hunt/calendar.json (FERC Dec 17 row UPDATE), heartbeat.json, this log.
 - **Still open (waits):** the agenda's items: next run, search for the Federal Register copy of FERC's December Sunshine notice (usually published a few days after issue) or a trade-press preview, not the PDF URL; after the close today the Nasdaq-100 annual results (TLN) and the URNJ/NLR change lists; Mon Dec 14 ERCOT notices, PUCT Docket 59399/Project 58000, req-x-retest, req-conference-calendar run 4; Dec 15 PJM auction closes; Dec 17 EL27-21 comments, the FERC meeting and the PUCT on the ERCOT audit; Dec 19-23 req-claims-log and PJM results (~Dec 22).
 - **Sources:** https://www.ferc.gov/news-events/news/sunshine-notice-december-2026-commission-meeting, https://www.ferc.gov/news-events/events/december-17-2026-open-meeting-10082025, https://www.federalregister.gov/documents/2026/12/11/2026-25258/sunshine-act-meetings
+
+## 2026-12-11 15:10 ET: the FERC step of the Dec 10 waits (req-calendar-history, request, priority 3): what is on FERC's Dec 17 agenda (EL27-21 or any PJM, co-location or large-load order)? PARTIAL (no readable copy of the agenda yet)
+
+- **price files:** linked (`datarepo.py link` OK, all 9 folders). Nothing in this run read prices.
+- **Why this one:** queue.json 0 open (updated 14:59); requests.json unchanged (its only commit today is the 05:16 history rewrite). The agenda step was left part-done at 11:09 with a plan: look for the Federal Register copy or a trade-press preview, not the PDF.
+- **Found:** 4 searches, no pages read. Not out yet: the Federal Register copy of FERC's December 2026 Sunshine notice (newest FERC one in results is still November's, 2026-23359), White & Case's "Summary of FERC Meeting Agenda for December 2026" (they have Sep, Oct, Nov 2026) and Ashurst Perkins Coie's December summary (they have Oct, Nov 2026). No trade-press preview surfaced. The agenda PDF was not tried again (it needed an approval at 11:09).
+- **Verdict:** nothing new. Dec 17 10:00 AM meeting stays confirmed; agenda items unknown.
+- **Luck check:** no rule variant tested; nothing to the trial inbox.
+- **Approvals:** none asked. 4 searches.
+- **Files:** heartbeat.json, this log.
+- **Still open (waits):** the agenda's items: next runs, search the White & Case / Ashurst December 2026 summaries (they usually come out 1-4 days after the notice) or the FR copy; after the close today the Nasdaq-100 annual results (TLN) and the URNJ/NLR change lists (run at 7 PM or later); Mon Dec 14 ERCOT notices, PUCT Docket 59399/Project 58000, req-x-retest, req-conference-calendar run 4; Dec 15 PJM auction closes; Dec 17 EL27-21 comments, the FERC meeting and the PUCT on the ERCOT audit; Dec 19-23 req-claims-log and PJM results (~Dec 22).
+- **Sources (searched, not new):** https://www.whitecase.com/insight-alert/summary-ferc-meeting-agenda-november-2026, https://www.ashurstperkinscoie.com/en/insights/ferc-meeting-agenda-summaries-for-november-2026/, https://public-inspection.federalregister.gov/2026-23359.pdf
