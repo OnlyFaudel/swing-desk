@@ -853,3 +853,6 @@ One entry per run: time, what was picked up (and from which log), what was found
   investigator's "does a Texas large-load queue cut hit Texas IPPs like VST over 5-20 sessions" (added 02:04, priority 3). Left to the
   Hunter (its queue); context for it is in my 01:06 entry and the two Texas facts (ERCOT audit Dec 10: 18 projects, 11.2 GW cut, none
   named; PUC takes it up Dec 17). Run 1's still-open list stands; Dec 11 PUC 59399 vote is at 9:30 CT today, after this run.
+
+## 2026-12-11 ~10:06 UTC (05:06 ET, run 3 of the night)
+- nothing open. Price files linked. No owner or radar question (research_queue 59 in-house, none from the owner; radar inbox empty). Since my 03:07 ET entry: Hunter closed the Texas large-load item (no usable history, thin card texas_large_load), Creator thread 3 and Decision-Makers thread 2 "nothing new"; lab ledger, pattern queue and desk facts unchanged. Dated items (PUC 59399 vote 9:30 CT, stopgap lapse 11:59 pm) fall after this run: check Sat Dec 12. Run 1's still-open list stands.
