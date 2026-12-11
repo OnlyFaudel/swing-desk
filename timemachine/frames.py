@@ -195,7 +195,7 @@ class Prices:
         return Prices(daily, intra, self.outside)
 
 
-def load_prices(data_dir, first, last, names=None, back_days=130):
+def load_prices(data_dir, first, last, names=None, back_days=130, intraday=True):
     """The monthly price files (the private repo's data/ layout) for first..last, plus the months the look-back needs."""
     a = dt.date.fromisoformat(first) - dt.timedelta(days=back_days)
     b = dt.date.fromisoformat(last)
@@ -205,7 +205,7 @@ def load_prices(data_dir, first, last, names=None, back_days=130):
     while (y, m) <= (b.year, b.month):
         for kind, name, rows in (("daily", f"{y}-{m:02d}.csv.gz", daily), ("intraday", f"{y}-{m:02d}.csv", intra)):
             p = os.path.join(data_dir, kind, name)
-            if not os.path.exists(p):
+            if not os.path.exists(p) or (kind == "intraday" and not intraday):
                 continue
             with (gzip.open(p, "rt", newline="") if p.endswith(".gz") else open(p, newline="")) as f:
                 rows.extend(r for r in csv.DictReader(f) if want is None or r["t"] in want)
