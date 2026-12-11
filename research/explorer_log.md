@@ -269,3 +269,11 @@ One entry per run: time, beat, what was found, verdict, what the next run on thi
 - Verdict: nothing new. No desk fact, no pattern, no test (0 variants), simulator not run. Beat: 1 run, 0 useful.
 - Data request for the bot (VM, EDGAR API): for the 84 and the wide set, 2016-26, every NT 10-K / NT 10-Q, 8-K with Item 3.01, 4.01 or 4.02, and CORRESP/UPLOAD release dates, saved as research/events/filing_red_flags.json (ticker, form, items, filed date and time).
 - Next run on this beat: with that list, test 5 and 20 sessions after each type vs the S&P and vs the stock's own other days, 2016-20 and 2021-26, clustered by day; expect few events in our 84, so pool the wide set and say so.
+
+## 2026-12-11 ~05:25 UTC (run 31) - beat: new_listings (run 3, quick check, nothing new)
+- Owner questions: none open (research_queue has 59 items, none with "from": "owner").
+- Price files: linked (`python3 datarepo.py link ../swing-desk-data` OK); not read this run.
+- Beat pick: frontier_scan (1.04) ran inside 24 hours (Dec 10 ~05:25 UTC); five beats tied at 0.789, new_listings has the oldest last run (Dec 2 ~05:50 UTC). Not a 5th run (next new beat at run 35).
+- Quick check (2 searches): no public Westinghouse S-1 yet (results show only the Jul 31 2026 confidential submission: https://info.westinghousenuclear.com/news/westinghouse-confidentially-submits-draft-registration-statement-for-proposed-initial-public-offering, https://www.power-eng.com/nuclear/westinghouse-electric-files-for-ipo-as-nuclear-demand-grows/); Holtec's latest item is still the September postponement (https://www.spglobal.com/market-intelligence/en/news-insights/articles/2026/9/holtec-postpones-ipo-citing-adverse-market-sentiment-106139736). With no public flip by Dec 11, no Westinghouse IPO can price in 2026.
+- Verdict: nothing new. No desk fact, no pattern, no test (0 variants), simulator not run. Beat: 3 runs, 1 useful.
+- Next run on this beat (run 4): retire unless Westinghouse flips its S-1 public or Holtec/The Nuclear Company refile.
