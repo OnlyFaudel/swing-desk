@@ -673,3 +673,12 @@ Rotation: 1 insiders/holders -> 2 government/regulators -> 3 people -> 4 idea la
   signing Dec 3 (both on file). No fact, no test, 0 variants.
 - Next run: thread 3 (people). Record first: Dec 11 CR outcome, Dec 11 Russell/Dec 18 S&P index days, Oracle Dec 14, PJM auction
   close Dec 15 / results Dec 22, any EL27-21 order (comments due Dec 17), any LEU S-3/424B/convertible filing.
+
+## 2026-12-11 ~08:45 UTC, thread 3 (people: quick check)
+- Owner questions: none open. price files: LINKED (not read). Web: two searches, one page read.
+- nothing new: hyperscaler search surfaced only items on file (Meta/Vistra/Oklo/TerraPower Jan 2026, Google/Constellation);
+  Cameco/Kazatomprom/Sprott search surfaced only old items (Cameco+Orano buying TEPCO's 5% of Cigar Lake, announced Jun 2 2026,
+  Cameco to 57.418% for ~C$115.75M, close expected Q3 2026: too small and too old to matter). No fact, no test, 0 variants.
+- Next run: thread 1 (Form 4s Dec 10-14 from the bot's feed; any LEU S-3/424B/convertible filing). Thread 4 stays blocked until
+  halts_history.csv or EIA's power files exist. Record first: Dec 11 CR outcome, Dec 11 Russell/Dec 18 S&P index days, Oracle
+  Dec 14, PJM auction close Dec 15 / results Dec 22, any EL27-21 order (comments due Dec 17).
