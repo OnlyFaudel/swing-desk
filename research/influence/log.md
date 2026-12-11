@@ -489,3 +489,16 @@ Dec 7 JBIC/NEXI + LEU investor day, Dec 11 CR, Dec 15 PJM auction, Dec 21 EL27-1
   Township Dec 7 minutes; EDGAR SC 13D/13G Dec 1-5 (NuScale 13G); USAspending Gen III+ SMR awards; LDA Q4 LD-2s after Jan 20.
 - Next run: thread 2 (regulators and dockets). First check: stopgap outcome (Dec 11 lapse), EL27-21 order, Dec 10 ERCOT audit
   reports and OPSB hearing, Dec 15 PJM auction close, Dec 16 EL26-67 answers, Dec 17 PUC and FERC meetings, Hazle Twp result.
+
+## 2026-12-11 04:50 ET, thread 2 (regulators and dockets): nothing new
+- Quick check (3 searches, 1 reader on 4 pages): FERC EL27-21 has no new order in search results (newest items are the Dec 2025
+  co-location order and the Jun 2026 rehearing order, on file). Stopgap: House 344-74 on Dec 9 to Mar 19 2027 (AP via AJC,
+  GovExec) is already on file (map upcoming 61-63, desk fact 90); no Senate passage published yet; lapse 11:59 pm tonight.
+  Energy-Water (DOE nuclear, NRC) rides the CR, not full year. ERCOT audit reports and OPSB hearing: not rechecked.
+- Written: map entity (House Energy-Water subcommittee) upcoming_decisions refreshed to the Dec 9 vote and Mar 19 cliff. No desk
+  fact, no test, 0 variants. Price files linked.
+- DATA REQUESTS FOR THE VM (still open): congress.gov stopgap bill number and Senate action Dec 10-11; FERC eLibrary EL27-21
+  issuances Dec 7-11; PUCT 59399/58000 filings Dec 3-8 and Dec 3 minutes; Hazle Township Dec 7 minutes; EDGAR SC 13D/13G Dec 1-5
+  (NuScale 13G); USAspending Gen III+ SMR awards; LDA Q4 LD-2s after Jan 20.
+- Next run: thread 3 (political money and lobbying). First check: stopgap outcome (lapse or law), EL27-21 order, Dec 15 PJM
+  auction close, Dec 16 EL26-67 answers, Dec 17 PUC and FERC meetings, Hazle Twp result, NuScale lead-plaintiff deadline Jan 11.
