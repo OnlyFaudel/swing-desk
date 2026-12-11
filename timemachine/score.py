@@ -11,6 +11,10 @@ For one contestant on one frame and horizon (the field is the 84; y is 1 for a n
 One half for every name scores exactly 0 on all four. So does any single number for every name on the last two, and
 worse than 0 on the first two: a lean cannot score.
 
+Two more numbers are reported and decide nothing (Dec 11): winner_recall, the share of the window's winners (the
+tenth of the field that moved most) that sat in the contestant's top fifth, where chance is about 20%; and
+false_alarm, the share of its top fifth that finished below the field's median, where chance is 50%.
+
 A day's value is the average over that day's frames. The t-statistic is on days, widened for windows that overlap
 (Newey-West, lag h-1) and never narrower than the plain one. A contestant is also placed among its shuffled twins: the
 same answers with the names relabelled, one relabelling per twin held across every frame, so a twin keeps the
@@ -27,6 +31,7 @@ import statistics
 
 CLIP = 0.01
 METRICS = ("brier_gain", "log_gain", "ic", "top_vs_field")
+REPORTED = ("winner_recall", "false_alarm")  # shown, never part of a verdict
 
 
 def read_answer(ans, field, horizons):
@@ -70,15 +75,20 @@ def _corr(a, b):
     return sum((x - ma) * (y - mb) for x, y in zip(a, b)) / math.sqrt(va * vb)
 
 
+def _top_share(xs, part):
+    """How much of each name is in the top 1/part by xs: 1, 0, or a share for names tied on the edge. Returns the
+    weights and how many places there are."""
+    k = math.ceil(len(xs) / part)
+    edge = sorted(xs, reverse=True)[k - 1]
+    above, tied = sum(1 for v in xs if v > edge), sum(1 for v in xs if v == edge)
+    w = (k - above) / tied
+    return [1.0 if v > edge else (w if v == edge else 0.0) for v in xs], k
+
+
 def _top_fifth(q, r):
     """Average move of the fifth of names with the highest probabilities; names tied on the edge share the last places."""
-    k = math.ceil(len(q) / 5)
-    order = sorted(range(len(q)), key=lambda i: -q[i])
-    edge = q[order[k - 1]]
-    above = [i for i in order if q[i] > edge]
-    tied = [i for i in order if q[i] == edge]
-    w = (k - len(above)) / len(tied)
-    return (sum(r[i] for i in above) + w * sum(r[i] for i in tied)) / k
+    w, k = _top_share(q, 5)
+    return sum(a * b for a, b in zip(w, r)) / k
 
 
 def frame_scores(p, o):
@@ -87,7 +97,11 @@ def frame_scores(p, o):
     q, y, r = [p[t] for t in names], [o["y"][t] for t in names], [o["r"][t] for t in names]
     qc = [min(1.0 - CLIP, max(CLIP, v)) for v in q]
     flat = len(set(q)) == 1
+    picks, k = _top_share(q, 5)
+    winners, kw = _top_share(r, 10)
     return {"n": len(names),
+            "winner_recall": sum(a * b for a, b in zip(picks, winners)) / kw,
+            "false_alarm": sum(a * (1.0 - b) for a, b in zip(picks, y)) / k,
             "brier_gain": statistics.fmean((0.5 - b) ** 2 for b in y) - statistics.fmean((a - b) ** 2 for a, b in zip(q, y)),
             "log_gain": statistics.fmean(b * math.log(a) + (1.0 - b) * math.log(1.0 - a) for a, b in zip(qc, y)) - math.log(0.5),
             "ic": 0.0 if flat else _corr(_ranks(q), _ranks(r)),
@@ -175,6 +189,10 @@ def summarize(frames, h, twins=200, seed=0):
         if xs:
             t = t_days(xs, h - 1)
             out[m] = {"mean": round(statistics.fmean(xs), 5), "t": None if t is None else round(t, 2)}
+    for m in REPORTED:
+        xs = [v for _, v in by_day([(d, s[m]) for d, s in per])]
+        if xs:
+            out[m] = {"mean": round(statistics.fmean(xs), 4)}
     out["twins"] = twin_place(frames, twins, seed) if twins else None
     return out
 

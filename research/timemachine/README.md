@@ -120,7 +120,8 @@ not); cost per frame; its place among its own shuffled twins; skill by market co
 - A frame is never rebuilt in place once a round has used it. A new frame format is a new version in its own folder,
   and a new round.
 - The workflow (`research/timemachine/workflow.yml` is a reading copy; the one that runs is in the private repo) only
-  fetches and calls `python3 -m timemachine.run actions`. It runs at 3:17 AM New York and whenever a request file
+  fetches and calls `python3 -m timemachine.run actions`. It runs on a 3:17 AM New York schedule (which GitHub has
+  fired many hours late), whenever the VM saves price files to `main`, and whenever a request file
   (`requests/<name>.json`, `{"job": "build"}`) is pushed to `tm`. Its first step prints whether the key answers, as an
   HTTP status code; `status.json` on `tm` carries that code. The old history branch is fetched only while a session
   up to Dec 7 still lacks a frame. The run needs nothing beyond Python's standard library.
@@ -141,6 +142,9 @@ desk (calls and PM stances from the snapshots), the eight code islands; Haiku, S
   09:15, 09:50 and 19:05, because those are the moments with a price for all 84 to fill at; windows defined; a second
   guard added (the rebuild from cut sources). First real build: 33 frames for the 11 sessions Nov 20 to Dec 7, all 84
   names in each, none refused.
+- 2026-12-11: winner recall and the false-alarm rate added to the score file (reported, never part of a verdict). The
+  private repo's schedule fires about 17 hours late (Dec 10's 3:17 AM run came at 8:37 PM), so the workflow now also
+  runs whenever the VM saves price files to `main`; a session's frames are still built only after 1 AM the next day.
 - 2026-12-10, later: the islands and the gradient-boosted model built to round 0's definitions (`offline.py`, t95);
   round 0 scored for the first time (12 open days, every verdict "too early to tell"). The 5-session numbers looked
   spectacular for reversal and the model; ten years of the same arithmetic say such a stretch comes by itself 2.5% of

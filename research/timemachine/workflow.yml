@@ -12,9 +12,9 @@ on:
   schedule:
     - cron: "17 8 * * *"   # 3:17 AM New York in winter, 4:17 in summer: after the VM's evening saves, before the open
   workflow_dispatch:
-  push:
-    branches: [tm]
-    paths: ["requests/*.json"]
+  push:                    # a request file pushed to tm, or the VM saving price files to main. The second was added on
+    branches: [tm, main]   # Dec 11: the schedule above fired about 17 hours late on its first two days.
+    paths: ["requests/*.json", "data/**"]
 
 permissions:
   contents: write

@@ -48,6 +48,10 @@ oracle = {t: 0.4 + 0.2 * i / 19 for i, t in enumerate(order)}
 best, worst = S.frame_scores(oracle, o), S.frame_scores({t: 1 - v for t, v in oracle.items()}, o)
 check(near(best["ic"], 1) and near(worst["ic"], -1) and best["brier_gain"] > 0 > worst["brier_gain"] and best["top_vs_field"] > 0 > worst["top_vs_field"],
       "ranking the names in the order they finished scores 1; the reverse scores -1")
+check(near(flat["winner_recall"], 4 / 20) and near(flat["false_alarm"], 0.5) and near(lean["winner_recall"], 0.2) and near(lean["false_alarm"], 0.5),
+      "an answer that cannot rank recalls winners at the chance rate (its top fifth is a fifth of everything) and is wrong half the time")
+check(near(best["winner_recall"], 1) and near(best["false_alarm"], 0) and near(worst["winner_recall"], 0) and near(worst["false_alarm"], 1),
+      "the perfect ranking has every winner in its top fifth and no pick below the median; the reverse has none and all")
 half = S.frame_scores({t: (0.6 if i < 10 else 0.4) for i, t in enumerate(FIELD)}, o)
 top = sum(r[t] for t in FIELD[:10]) * (4 / 10) / 4
 check(near(half["top_vs_field"], top - sum(r.values()) / 20), "names tied on the edge of the top fifth share its last places instead of being picked by name")
@@ -74,6 +78,7 @@ check(tw_s["ic"] <= 0.01 and tw_s["brier_gain"] <= 0.01, "a contestant that real
 check(tw_l["ic"] > 0.05 and tw_f["ic"] == 1.0, "one that guesses sits among its twins; one that says one half everywhere is tied with all of them")
 check(S.twin_place(skilled, 200, 1) == tw_s and S.twin_place([], 10) is None, "the twins are the same every time (seeded)")
 s = S.summarize(skilled, 1, twins=200, seed=1)
+check(0.2 < s["winner_recall"]["mean"] <= 1 and s["false_alarm"]["mean"] < 0.5 and "t" not in s["winner_recall"], "winner recall and false alarms are reported as plain averages by day")
 check(s["days"] == 12 and s["ic"]["t"] > S.bar(10) and S.verdict(s, 1, S.bar(10), 10) == "skill shown" and S.verdict(s, 1, S.bar(10), 20) == "too early to tell",
       "skill is called only with enough days, over the bar, and ahead of the twins")
 check(S.verdict(S.summarize(lucky, 1, twins=200, seed=1), 1, S.bar(10), 10) == "no skill shown", "guessing is called no skill")
