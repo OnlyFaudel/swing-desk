@@ -1456,6 +1456,12 @@
      "v": 3.48,
      "cond": "flat/nervous",
      "note": "WMT -1.3%"
+    },
+    {
+     "day": "2026-12-11",
+     "v": 9.66,
+     "cond": "flat/nervous",
+     "note": "NFLX +6.5%"
     }
    ],
    "status": "bench",
@@ -1481,13 +1487,14 @@
     "GILD|2026-12-03",
     "SCHW|2026-12-03",
     "SPG|2026-12-03",
-    "WMT|2026-12-03"
+    "WMT|2026-12-03",
+    "NFLX|2026-12-04"
    ],
    "good_conditions": {
     "flat/nervous": {
-     "n": 13,
-     "avg": 4.037,
-     "win_share": 0.92
+     "n": 14,
+     "avg": 4.439,
+     "win_share": 0.93
     }
    }
   },
@@ -1530,6 +1537,12 @@
      "v": -89.84,
      "cond": "flat/nervous",
      "note": "value minus cost this month"
+    },
+    {
+     "day": "2026-12-12",
+     "v": -89.84,
+     "cond": "flat/nervous",
+     "note": "value minus cost this month"
     }
    ],
    "status": "bench",
@@ -1544,7 +1557,7 @@
    },
    "good_conditions": {
     "flat/nervous": {
-     "n": 5,
+     "n": 6,
      "avg": -89.84,
      "win_share": 0.0
     }
@@ -1589,6 +1602,12 @@
      "v": -455.22,
      "cond": "flat/nervous",
      "note": "value minus cost this month"
+    },
+    {
+     "day": "2026-12-12",
+     "v": -455.22,
+     "cond": "flat/nervous",
+     "note": "value minus cost this month"
     }
    ],
    "status": "bench",
@@ -1603,7 +1622,7 @@
    },
    "good_conditions": {
     "flat/nervous": {
-     "n": 5,
+     "n": 6,
      "avg": -455.22,
      "win_share": 0.0
     }
@@ -1677,9 +1696,42 @@
     "PCG|2026-11-25"
    ],
    "good_conditions": {}
+  },
+  "strategy-03b0f046b9": {
+   "id": "strategy-03b0f046b9",
+   "kind": "strategy",
+   "name": "practice rule dry_drop",
+   "benched": "2026-11-27",
+   "why": "made money 2019-2026 but failed 2008-2018: paper only (recent.py)",
+   "spec": {
+    "rule": "dry_drop",
+    "where": "memory/recent_book.json"
+   },
+   "paper": [
+    {
+     "day": "2026-12-11",
+     "v": 5.24,
+     "cond": "flat/nervous",
+     "note": "VST +2.1%"
+    }
+   ],
+   "status": "bench",
+   "history": [
+    "2026-11-27: benched: made money 2019-2026 but failed 2008-2018: paper only (recent.py)"
+   ],
+   "cond_at_bench": {
+    "uranium": "rising",
+    "market": "nervous",
+    "vix": 26.8,
+    "trend": "down"
+   },
+   "_seen": [
+    "VST|2026-11-27"
+   ],
+   "good_conditions": {}
   }
  },
  "attempts": 1,
- "updated": "2026-12-12 10:00",
+ "updated": "2026-12-12 10:35",
  "_last_regime": "{\"uranium\": \"flat\"}"
 }

@@ -1855,8 +1855,8 @@
   },
   "2026-12-12": {
    "still_yahoo": {
-    "n": 10,
-    "ok": 10,
+    "n": 11,
+    "ok": 11,
     "errors": 0,
     "examples": []
    },
@@ -1874,8 +1874,8 @@
     ]
    },
    "intraday_bars": {
-    "n": 253,
-    "ok": 253,
+    "n": 267,
+    "ok": 267,
     "errors": 0,
     "examples": [],
     "good": [
@@ -1885,27 +1885,69 @@
     ]
    },
    "daily_bars": {
-    "n": 127,
-    "ok": 126,
+    "n": 140,
+    "ok": 139,
     "errors": 0,
     "examples": [
      "MOD: latest whole day's close gap 0.00%; 1 of 85 daily moves differ by more than 0.3 points (or 2 cents), the largest by 8.1 points"
     ],
     "good": [
-     "RIO: latest whole day's close gap 0.00%; 0 of 85 daily moves differ by more than 0.3 points (or 2 cents), the largest by 0.0 points",
-     "MP: latest whole day's close gap 0.00%; 0 of 85 daily moves differ by more than 0.3 points (or 2 cents), the largest by 0.0 points",
-     "CCJ: latest whole day's close gap 0.00%; 0 of 500 daily moves differ by more than 0.3 points (or 2 cents), the largest by 0.1 points"
+     "NNE: latest whole day's close gap 0.00%; 0 of 500 daily moves differ by more than 0.3 points (or 2 cents), the largest by 0.0 points",
+     "SPY: latest whole day's close gap 0.00%; 0 of 500 daily moves differ by more than 0.3 points (or 2 cents), the largest by 0.0 points",
+     "SGOV: latest whole day's close gap 0.00%; 0 of 500 daily moves differ by more than 0.3 points (or 2 cents), the largest by 0.0 points"
     ]
    },
    "highs_lows": {
-    "n": 126,
-    "ok": 126,
+    "n": 140,
+    "ok": 140,
     "errors": 0,
     "examples": [],
     "good": [
-     "BHP: highs and lows within 0.5% on 100% of the last 20 whole days",
-     "RIO: highs and lows within 0.5% on 100% of the last 20 whole days",
-     "MP: highs and lows within 0.5% on 100% of the last 20 whole days"
+     "NNE: highs and lows within 0.5% on 100% of the last 20 whole days",
+     "SPY: highs and lows within 0.5% on 100% of the last 20 whole days",
+     "SGOV: highs and lows within 0.5% on 100% of the last 20 whole days"
+    ]
+   },
+   "long_history": {
+    "n": 8,
+    "ok": 2,
+    "errors": 0,
+    "examples": [
+     "CCJ: latest whole day's close gap 0.00%; 2 of 2751 daily moves differ by more than 0.3 points (or 2 cents), the largest by 10.1 points",
+     "NXE: latest whole day's close gap 0.00%; 6 of 2406 daily moves differ by more than 0.3 points (or 2 cents), the largest by 5.6 points",
+     "UEC: latest whole day's close gap 0.00%; 19 of 2751 daily moves differ by more than 0.3 points (or 2 cents), the largest by 3.5 points",
+     "DNN: latest whole day's close gap 0.00%; 0 of 2751 daily moves differ by more than 0.3 points (or 2 cents), the largest by 3.4 points",
+     "UUUU: latest whole day's close gap 0.00%; 23 of 2751 daily moves differ by more than 0.3 points (or 2 cents), the largest by 4.7 points",
+     "BWXT: latest whole day's close gap 0.00%; 4 of 2751 daily moves differ by more than 0.3 points (or 2 cents), the largest by 10.3 points"
+    ],
+    "good": [
+     "LEU: latest whole day's close gap 0.00%; 0 of 2751 daily moves differ by more than 0.3 points (or 2 cents), the largest by 0.7 points",
+     "CEG: latest whole day's close gap 0.00%; 0 of 1219 daily moves differ by more than 0.3 points (or 2 cents), the largest by 0.0 points"
+    ]
+   },
+   "macro_events": {
+    "n": 8,
+    "ok": 5,
+    "errors": 0,
+    "examples": [
+     "macro_dollar_up: futures 77 days, ETF 81, same day 58 (58%)",
+     "macro_gas_up: futures 241 days, ETF 168, same day 138 (51%)",
+     "macro_oil_up: futures 123 days, ETF 110, same day 87 (60%)"
+    ],
+    "good": [
+     "macro_oil_down: futures 139 days, ETF 118, same day 103 (67%)",
+     "macro_yield_down: futures 85 days, ETF 91, same day 66 (60%)",
+     "macro_yield_up: futures 102 days, ETF 93, same day 76 (64%)"
+    ]
+   },
+   "eia_macro": {
+    "n": 2,
+    "ok": 2,
+    "errors": 0,
+    "examples": [],
+    "good": [
+     "gas: Yahoo futures 446 big days since 2016, EIA 702, same day 173 (18%)",
+     "oil: Yahoo futures 261 big days since 2016, EIA 275, same day 239 (80%)"
     ]
    }
   }
