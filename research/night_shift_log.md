@@ -864,3 +864,19 @@ One entry per run: time, what was picked up (and from which log), what was found
 - Found (RuntimeWire Dec 11 6:08 pm CT, Cutrer Labs, Second Order; NPR/KPBS, AP/FNN, Fox live blog; PUC order PDF not read; 0 variants, no script): PUC APPROVED 59399 on Dec 11 under ERCOT's conditions (30-min curtailment, no demand-response pay, capacity kept for ERCOT, review 36-60 months; load 100 MW late 2027 -> 1,200 MW fall 2031); vote count not reported. Senate passed the House stopgap 82-14 (cloture 85-14 at 12:35 pm), no lapse, DOE/NRC funded to Mar 19 2027, no nuclear provisions; Trump's signature not yet reported. Dec 11: VST -4.7%, NRG -1.5%, TLN +0.8%, CEG -3.1%, XLU -2.5%, SPY +0.3% (also the first full session after ERCOT's Dec 10 evening audit, so no read on the approval itself).
 - Verdict: fact 45 (59399) and fact 90 (funding) updated with Dec 12 lines and new verdicts, status event; influence map's Dec 3 PUCT and Dec 11 funding items marked DONE. Desk read unchanged: approval was the base case and not a buy signal; Mar 19 2027 is the next funding date.
 - Still open: Dec 17 PUC on the ERCOT energizing pause; Project 58000 adoption (deadline Dec 31); Trump's signature on the stopgap (formality); FERC EL27-21 (comments Dec 17); Peach Bottom 2 / Salem 1 returns; Japan NRA Hamaoka item; down-call named-catalyst test; year_end_wide decision before Dec 18.
+
+## 2026-12-12 ~08:06 UTC (03:06 ET, run 2 of the night, Radar question still open)
+- price files: LINKED (data/daily, read for the test; percentages only).
+- Owner questions: none open (research_queue 66, none "from": "owner"). Since my 01:06 entry only the bot's saves changed.
+- Picked: the Radar's queued question (unanswered-f189c71945, UEC-led peer drop -> CCJ/NXE/DNN over 5 sessions). The Hunter
+  answered it Dec 11 23:12 in research/hunt/answers.json but wrote no desk fact, so it stayed open on the queue (run.py keeps a
+  question until a fact carries its text in answers_question), and my 01:06 entry wrongly called it closed.
+- Independent check: research/round162_peer_led_drop_check.py, no earnings calendar (a 'peer-led' day = one miner -7%+, 4 pts worse
+  than the other four, which fall 2%+; 90 days, UEC leads 43), CCJ/NXE/DNN minus leader vs SPY after 0.2% cost, per day.
+  Next 1: -0.50% t-1.29 / -0.27% t-0.52. Next 5: +0.97% t+0.72 / +0.92% t+0.83 (non-macro +1.31 / +1.38, t<1). Next 10: +1.51 /
+  +0.77, t<0.9. Control (no leader) 5d +0.14 / +0.36. Family peer_earnings_sympathy N 13, bar 2.27: nothing clears in either half.
+  Agrees with the Hunter. Dec 10 UEC (-15.8%, macro day): peers -0.55% vs SPY on Dec 11; 5-session result lands Dec 17.
+- Verdict: desk fact added (status rejected, answers_question = the Radar's q text): a peer-led uranium drop is not a sell or short
+  signal for the others; the bot takes it off the queue. 3 variants to trials_inbox (night-20261212-round162).
+- Still open (from run 1): Dec 17 PUC on the ERCOT energizing pause; Project 58000 (deadline Dec 31); stopgap signature; FERC
+  EL27-21 (Dec 17); Peach Bottom 2 / Salem 1; Japan NRA Hamaoka; down-call named-catalyst test; year_end_wide decision before Dec 18.

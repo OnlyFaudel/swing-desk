@@ -4146,6 +4146,20 @@
     "hunter"
    ],
    "expires": "2027-06-11"
+  },
+  {
+   "topic": "Uranium peer-led drops (one miner, e.g. UEC on its results, falls hard and drags the others down): do they predict CCJ/NXE/DNN over 1-10 sessions, apart from macro-led days? (Hunter test Dec 11 + Night Shift round 162 check, Dec 12 2026)",
+   "answer": "Two independent tests on official daily prices (Alpaca, data/daily), 2016-20 and 2021-26 reported apart, entry at the drop day's close (known then), excess vs SPY after 0.2% cost, targets CCJ/NXE/DNN minus the leader averaged per day. (1) Hunter, research/hunt_peer_earnings_drop.py, built from 151 sourced miner results days: results-led drop (reporter -5%+, other miners -3%+) next 5 sessions 2016-20 +0.47% n5 t+0.13, 2021-26 -1.03% n14 t-0.72; same without a macro day (S&P down under 1%) +2.19% n3 / +0.13% n6; control (miners -3%+, no results nearby) +0.63% n101 / +0.51% n227. Only 2 UEC-led results drops (2024-06-11, 2026-06-09), both followed by peer gains (+2.3%, +6.4%). (2) Night Shift check, research/round162_peer_led_drop_check.py, no earnings calendar (catches leaders the calendar misses): a 'peer-led' day = one miner -7%+ and 4+ points worse than the other four, which still fall 2%+ (90 days; UEC leads 43). Next 1 session: -0.50% n38 t-1.29 / -0.27% n53 t-0.52. Next 5: +0.97% n38 t+0.72 / +0.92% n52 t+0.83 (S&P not down 1%: +1.31% n15 t+0.93 / +1.38% n36 t+0.95; S&P down 1%+: +0.75% n23 / -0.13% n16). Next 10: +1.51% n38 t+0.84 / +0.77% n52 t+0.57. Control (miners -3%+ with no single leader): 5 sessions +0.14% n86 / +0.36% n222. Luck bar: family peer_earnings_sympathy N 6+4+3 = 13, bar sqrt(2 ln 13) = 2.27; nothing clears it in either half, in either test. The Dec 10 2026 UEC drop (-15.8%, others -5.1%, S&P -2.9%, a macro day) is in round 162's list; peers did -0.55% vs SPY on Dec 11; its 5-session result lands Dec 17. Event study, not an island, so no vs-hold comparison applies.",
+   "verdict": "No: a drop led by one uranium peer (UEC's results included) does not predict CCJ/NXE/DNN over 1, 5 or 10 sessions in either half beyond the luck bar, macro day or not; if anything the next week drifts slightly up, so don't sell or short the peers on it.",
+   "status": "rejected",
+   "tickers": [
+    "CCJ",
+    "NXE",
+    "DNN",
+    "UEC",
+    "UUUU"
+   ],
+   "answers_question": "Radar: Test whether a UEC-led uranium-peer drop (miners falling 3%+ after a peer's own earnings miss) predicts CCJ/NXE/DNN over 5 sessions, separating it from macro-led days. Owner: Radar Scout."
   }
  ],
  "format": "Each fact: topic, answer (full evidence), verdict (one line), status (live | practice | rejected | context | event | ops), tickers, roles, optional expires (YYYY-MM-DD). factbook.py sends each agent the full answer only for the few facts relevant to what it is looking at, one line for the rest, and the rejected ideas as a do-not-propose list."
