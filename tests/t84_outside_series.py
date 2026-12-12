@@ -133,8 +133,9 @@ w, k = O.load(["AAA", "^VIX", "DGS10", "WTI"], "2026-11-16", "2026-12-07"), O.kn
 day, prev = pd.Timestamp("2026-12-07"), pd.Timestamp("2026-12-04")
 ok(k.loc[day, "^VIX"] == w.loc[prev, "^VIX"] and k.loc[day, "DGS10"] == w.loc[day, "DGS10"] and k.loc[day, "AAA"] == w.loc[day, "AAA"],
    "known(): the evening has yesterday's VIX, today's yields and today's prices")
-six = w["WTI"].reindex(w["AAA"].dropna().index).ffill().shift(6)
-ok(k.loc[pd.Timestamp("2026-12-01"), "WTI"] == six.loc[pd.Timestamp("2026-12-01")] and k.loc[pd.Timestamp("2026-12-01"), "WTI"] != w.loc[pd.Timestamp("2026-12-01"), "WTI"],
-   "known(): EIA's spot prices six sessions late")
+late = w["WTI"].reindex(w["AAA"].dropna().index).ffill().shift(O.AVAILABLE["WTI"])
+ok(k.loc[pd.Timestamp("2026-12-01"), "WTI"] == late.loc[pd.Timestamp("2026-12-01")] and k.loc[pd.Timestamp("2026-12-01"), "WTI"] != w.loc[pd.Timestamp("2026-12-01"), "WTI"]
+   and O.AVAILABLE["WTI"] == O.AVAILABLE["BRENT"] == O.AVAILABLE["HENRYHUB"] == 8,
+   "known(): EIA's spot prices eight sessions late (a weekly batch: the Dec 2 value arrived on Dec 12)")
 ok(O.AVAILABLE["^VIX"] == 1 and set(O.AVAILABLE) == set(O.MACRO), "every outside series has its delay written down")
 print("ALL OK")

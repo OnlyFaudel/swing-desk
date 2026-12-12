@@ -16,7 +16,7 @@
    "manifest": "a3def0c5ee7dd27eb5e229827a49629dfcb08b90ffd8ed13b7c5349030dfad28"
   },
   "manifest_is": "sha256 of the lines '<day>/<kind>:<frame hash>', sorted, joined by newlines",
-  "frozen": "From this commit on, a stored frame is never rebuilt and an answer made from it never changes. Later days of the window are built once, the night after their session, in the same format."
+  "frozen": "From this commit on, a stored frame is never rebuilt and an answer made from it never changes, with one exception added on Dec 12: a stored frame that fails a guard is set aside and built again (see amendments). Later days of the window are built once, the night after their session, in the same format."
  },
  "target": "For each of the 84: did it beat the MEDIAN move of the field from the frame's fill to the close of the h-th session, counting the fill's own. Half the field does, whatever the market did.",
  "horizons": [
@@ -226,6 +226,13 @@
    "kind": "report only",
    "what": "Two descriptive numbers are added to the score file: winner_recall (the share of a window's winners, the tenth of the field that moved most, that sat in the contestant's top fifth; chance is about 20%) and false_alarm (the share of its top fifth that finished below the field's median; chance is 50%). Names tied on an edge share the places.",
    "why": "Faudel's brief lists winner recall with its false-alarm rate among the scores, and the first build left them out. Their definitions were fixed here before they were computed. No verdict, threshold, frame or answer changes."
+  },
+  {
+   "date": "2026-12-12",
+   "kind": "stricter",
+   "what": "A value from an outside series (the VIX, yields, oil and gas prices) is stamped with the minute our files are recorded to have first held it, and by the cautious delay only where that was never measured. The delay for the oil and gas series rises from 6 to 8 sessions. A stored frame holding a value that the record says arrived at or after the frame's minute is set aside and built again, and every contestant answers the new build. Three frames were: the three of Dec 11. The old files are kept under frames_retired on the tm branch, each with the reason.",
+   "why": "Rebuilding all 45 frames on Dec 12 to check them showed the three Dec 11 frames holding Brent, WTI and Henry Hub prices dated Dec 2 and Dec 3. The delay table called those knowable on the evening of Dec 10. The record of arrivals says EIA's weekly batch reached our files on Dec 12 at 9:15 AM. No contestant in this round reads that part of a frame, so no answer and no score could have used it. The frames were wrong all the same, and a round does not keep a frame it knows to be wrong.",
+   "also_found": "18 of the 45 frames differ today from their stored versions. Three are the ones above. The other 15 differ by 0.01 in a few numbers, because the price files themselves are revised after the fact (a dividend adjustment moves old adjusted prices by a rounding step). Those stored frames stand: they are what the files said when the frames were built, which is the closest thing to 'as traded then' that exists. It does mean a frame is reproducible only from the files of its own day."
   }
  ],
  "amendment_rule": "An amendment may only (a) add a contestant before any of its answers exist, raising the trial count, (b) fix how a registered contestant is built before it has a score, to the definition written here, or (c) make a test stricter. Each is dated here with its reason. Nothing else changes after this commit.",

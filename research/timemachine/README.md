@@ -142,6 +142,12 @@ desk (calls and PM stances from the snapshots), the eight code islands; Haiku, S
   09:15, 09:50 and 19:05, because those are the moments with a price for all 84 to fill at; windows defined; a second
   guard added (the rebuild from cut sources). First real build: 33 frames for the 11 sessions Nov 20 to Dec 7, all 84
   names in each, none refused.
+- 2026-12-12: an outside value is stamped with its recorded arrival (`Prices.measured`, from `_arrivals.json`), and by
+  the delay table only where that was never measured; EIA's delay goes from 6 to 8 sessions (a weekly batch). A stored
+  frame that fails a guard, or holds a value the record says arrived after its minute (`arrived_late`), is set aside
+  under `frames_retired/` and built again, even in a round. Found by rebuilding all 45 frames: the three of Dec 11 held
+  oil and gas prices that reached our files the next morning. Also found: the price files are revised after the fact
+  (dividend adjustments), so a frame is reproducible only from the files of its own day.
 - 2026-12-11: winner recall and the false-alarm rate added to the score file (reported, never part of a verdict). The
   private repo's schedule fires about 17 hours late (Dec 10's 3:17 AM run came at 8:37 PM), so the workflow now also
   runs whenever the VM saves price files to `main`; a session's frames are still built only after 1 AM the next day.

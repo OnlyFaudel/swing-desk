@@ -93,17 +93,28 @@ def nightly(data, old, new, tm, since=SINCE, now=None, rebuild=False, field=None
             did["frames_new"] += 1
     ripe = {str(h): 0 for h in O.HORIZONS}
     files = frame_files(tm)
+    did["frames_repaired"] = []
     for day, kind, p in files:
         frame = _read(p)
-        if F.leak_check(frame):
-            raise SystemExit(f"{day} {kind}: a stored frame fails its leak check; stopping")
+        wrong = F.leak_check(frame) + F.arrived_late(frame, prices)
+        if wrong:
+            # A stored frame that fails a guard is set aside and built again, frozen or not: no round keeps a frame it
+            # knows to be wrong. The old file stays under frames_retired/ with the reason.
+            aside = os.path.join(tm, "frames_retired", day, f"{kind}.{str(frame.get('hash'))[:12]}.json")
+            _write(aside, {"why": wrong[:6], "set_aside": now, "frame": frame})
+            os.remove(p)
+            same, frame, _ = F.unchanged_by_future(day, kind, prices, snaps, field, core=core)
+            if not same or F.leak_check(frame) or F.arrived_late(frame, prices):
+                raise SystemExit(f"{day} {kind}: a stored frame fails its guards and cannot be built clean; stopping")
+            F.write_frame(frame, os.path.join(tm, "frames"))
+            did["frames_repaired"].append(f"{day}/{kind}")
         o = O.of_frame(prices, frame)
         _write(os.path.join(tm, "outcomes", day, kind + ".json"), o)
         for h in ripe:
             ripe[h] += 1 if o["h"][h] else 0
         for name, fn in ROSTER.items():
             a = os.path.join(tm, "answers", name, day, kind + ".json")
-            if not os.path.exists(a) or rebuild or (not frozen and _stored(a, "frame") != frame["hash"]):
+            if not os.path.exists(a) or rebuild or ((not frozen or f"{day}/{kind}" in did["frames_repaired"]) and _stored(a, "frame") != frame["hash"]):
                 _write(a, B.answer(name, frame, fn=fn))
                 did["answers_new"] += 1
     did.update(frames=len(files), days=len({d for d, _, _ in files}), ripe=ripe, last_session=prices.sessions[-1] if prices.sessions else None,

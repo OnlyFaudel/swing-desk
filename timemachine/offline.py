@@ -26,11 +26,13 @@ CLIP = (0.3, 0.7)
 
 
 def _todo(tm, cid):
-    """Frames with no answer from this contestant yet: [(day, kind, frame)]."""
+    """Frames with no answer from this contestant yet, or an answer to an earlier build of the frame (one set aside
+    and built again after failing a guard): [(day, kind, frame)]."""
     out = []
     for day, kind, p in R.frame_files(tm):
-        if not os.path.exists(os.path.join(tm, "answers", cid, day, kind + ".json")):
-            out.append((day, kind, R._read(p)))
+        frame = R._read(p)
+        if R._stored(os.path.join(tm, "answers", cid, day, kind + ".json"), "frame") != frame["hash"]:
+            out.append((day, kind, frame))
     return out
 
 

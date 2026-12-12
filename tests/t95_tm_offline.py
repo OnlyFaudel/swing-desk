@@ -56,6 +56,16 @@ check(len(rows) == len(frame["field"]) and rows[frame["field"].index("T00")] == 
 eve, pre = {"kind": "eve", "day": "2026-12-08", "sessions": ["2026-12-07", "2026-12-08"], "field": ["A", "B"]}, {"kind": "pre", "day": "2026-12-09", "sessions": ["2026-12-07", "2026-12-08"], "field": ["A", "B"]}
 check(X.island_day(eve) == "2026-12-08" and X.island_day(pre) == "2026-12-08" and X.island_day(dict(pre, kind="am")) == "2026-12-08" and X.island_answer(eve, {"B", "ZZZ"}) == {"A": 0.5, "B": 0.6},
       "an island answers the evening frame from that day's close, and the next two morning frames from the same close")
+import json, tempfile
+import timemachine.run as R
+tm = tempfile.mkdtemp()
+fr = dict(frame, hash="aa" * 32)
+R._write(os.path.join(tm, "frames", fr["day"], "eve.json"), fr)
+check([x[:2] for x in X._todo(tm, "island_c-001")] == [(fr["day"], "eve")], "a frame nobody has answered is on the list")
+X._put(tm, "island_c-001", fr, {"1": {}})
+check(X._todo(tm, "island_c-001") == [], "an answered frame is not")
+R._write(os.path.join(tm, "frames", fr["day"], "eve.json"), dict(fr, hash="bb" * 32))
+check([x[:2] for x in X._todo(tm, "island_c-001")] == [(fr["day"], "eve")], "a frame built again after failing a guard is back on the list: the old answer was to another frame")
 check(X.TRAIN_TO == "2026-11-05" and X.GBM == {"max_depth": 3, "learning_rate": 0.05, "max_iter": 200, "l2_regularization": 1.0, "random_state": 0} and X.CLIP == (0.3, 0.7)
       and X.FEATURES == ("r1", "r5", "r20", "r60", "vol20", "off_hi20", "vr") and X.ISLANDS_AT.startswith("432f4058"), "the model and the islands are the ones round 0 wrote down")
 print("ALL OK" if good else "FAILED")

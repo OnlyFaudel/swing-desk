@@ -49,10 +49,11 @@ STAMPS = {"ron": "09:30", "open": "09:30", "pre_px": "09:30", "px935": "09:35", 
           "px1530": "15:30", "close": "16:00", "ah_px": "20:00"}
 BAR_AT = "16:15"      # the day's finished bar (return, volume). A half day ends at 1 PM; we wait for 4:15 anyway
 OUTSIDE_AT = "19:00"  # outside series: officialdaily.known()'s "public by about 7 PM", after the delay below
-OUTSIDE = {"^VIX": 1, "DGS3MO": 0, "DGS10": 0, "HENRYHUB": 6, "WTI": 6, "BRENT": 6}  # = officialdaily.AVAILABLE (t91)
+OUTSIDE = {"^VIX": 1, "DGS3MO": 0, "DGS10": 0, "HENRYHUB": 8, "WTI": 8, "BRENT": 8}  # = officialdaily.AVAILABLE (t91)
 LOOK = {"news": 5, "post": 2, "call": 21, "event": 21, "lesson": 7, "setup": 7}  # calendar days of each kind a frame carries
 SESSIONS = 15  # how many finished sessions a frame lists (a call for 10 sessions made 10 sessions ago is still countable)
 STAMP = re.compile(r"\d{4}-\d\d-\d\d \d\d:\d\d")
+NEVER = "9999-12-31 00:00"  # the stamp of a value the record of arrivals says our files do not hold yet
 TOP = {"v", "t", "tz", "day", "kind", "fill", "field", "core", "sessions", "numbers", "snapshot", "items", "dropped", "hash"}
 
 
@@ -123,10 +124,14 @@ def digest(frame):
 
 # ---------------------------------------------------------------- prices, each with the minute it became knowable
 class Prices:
-    """Daily rows (t, date, ret, ron, volume; outside series: close) and data/intraday rows. Read only through known()."""
+    """Daily rows (t, date, ret, ron, volume; outside series: close) and data/intraday rows. Read only through known().
+    arrivals: {series: [(minute of a fetch, the latest date the series held then), ...]}, oldest first, from
+    data/daily/_arrivals.json. Where a value's arrival was measured, that minute is its stamp; where it was not (it was
+    already there at the first recorded fetch), the delay table is: the cautious side of what was measured."""
 
-    def __init__(self, daily=(), intraday=(), outside=None):
+    def __init__(self, daily=(), intraday=(), outside=None, arrivals=None):
         self.outside = dict(OUTSIDE if outside is None else outside)
+        self.arrivals = arrivals or {}
         self.daily, self.intra = {}, {}
         for r in daily:
             self.daily.setdefault(r["t"], {})[str(r["date"])[:10]] = r
@@ -135,9 +140,21 @@ class Prices:
         self.sessions = sorted({d for t, rows in self.daily.items() if t not in self.outside for d in rows})
 
     def _outside_at(self, name, d):
-        """When a value of an outside series dated d became knowable: 7 PM New York, its delay in sessions later."""
+        """When a value of an outside series dated d became knowable: the minute our files first held it where that was
+        recorded, else 7 PM New York its delay in sessions later."""
+        seen = self.measured(name, d)
+        if seen:
+            return seen
         i = bisect.bisect_left(self.sessions, d) + self.outside[name]
         return f"{self.sessions[i]} {OUTSIDE_AT}" if i < len(self.sessions) else None
+
+    def measured(self, name, d):
+        """The minute of the first recorded fetch that held the value dated d; None if the record cannot say (the value
+        was already there when it began); NEVER if the record runs past d and still does not hold it."""
+        checks = self.arrivals.get(name) or []
+        if not checks or d <= checks[0][1]:
+            return None
+        return next((at for at, latest in checks if latest >= d), NEVER)
 
     def known(self, T, names=None):
         """What was knowable strictly before minute T: finished bars, today's prints so far, the last after-hours
@@ -192,7 +209,7 @@ class Prices:
                 keep = {k: r.get(k) for k, at in STAMPS.items() if k != "ron" and f"{d} {at}" < T and r.get(k) not in (None, "")}
                 if keep:
                     intra.append({"t": t, "date": d, **keep})
-        return Prices(daily, intra, self.outside)
+        return Prices(daily, intra, self.outside, self.arrivals)
 
 
 def load_prices(data_dir, first, last, names=None, back_days=130, intraday=True):
@@ -210,7 +227,14 @@ def load_prices(data_dir, first, last, names=None, back_days=130, intraday=True)
             with (gzip.open(p, "rt", newline="") if p.endswith(".gz") else open(p, newline="")) as f:
                 rows.extend(r for r in csv.DictReader(f) if want is None or r["t"] in want)
         y, m = (y + 1, 1) if m == 12 else (y, m + 1)
-    return Prices(daily, intra)
+    arrivals = {}
+    try:
+        with open(os.path.join(data_dir, "daily", "_arrivals.json")) as f:
+            for name, rec in (json.load(f).get("series") or {}).items():
+                arrivals[name] = sorted((c["at"], c["latest"]) for c in rec.get("checks") or [] if _stamp(c.get("at")) and c.get("latest"))
+    except (OSError, ValueError, AttributeError):
+        pass
+    return Prices(daily, intra, arrivals=arrivals)
 
 
 def numbers(k, T, field, extra=("SPY",)):
@@ -462,6 +486,18 @@ def leak_check(frame):
     if frame.get("hash") != digest(frame):
         bad.append("hash: does not match the content")
     return bad
+
+
+def arrived_late(frame, prices):
+    """Outside values this frame holds that, by the record of arrivals, reached our files at or after its minute. Only
+    what the record proves: a value whose arrival was never measured is not listed. A frame that lists any is wrong."""
+    out = []
+    for name, v in sorted(((frame.get("numbers") or {}).get("outside") or {}).items()):
+        seen = prices.measured(name, v.get("date") or "")
+        if seen and not seen < frame["t"]:
+            when = "do not hold it yet" if seen == NEVER else f"first held it at {seen}"
+            out.append(f"{name} of {v.get('date')}: our files {when}, and the frame is from {frame['t']}")
+    return out
 
 
 def unchanged_by_future(day, kind, prices, snaps, field, extra=("SPY",), core=()):

@@ -30,7 +30,7 @@ while len(days) < 72:
 iX = len(days) - 3
 X, PREV = days[iX], days[iX - 1]
 FIELD = ["AAA", "BBB", "CCC", "DDD", "EEE", "FFF"]
-OUT = {"^VIX": 1, "DGS10": 0, "WTI": 6}
+OUT = {"^VIX": 1, "DGS10": 0, "WTI": F.OUTSIDE["WTI"]}  # oil and gas: the cautious delay, as measured (a weekly batch)
 ep = lambda day, hm: dt.datetime.fromisoformat(f"{day} {hm}").replace(tzinfo=F.NY).timestamp()
 
 def sources():
@@ -130,8 +130,25 @@ check(set(a.get("today", {})) == {"gap", "first5", "early"} and a["today"]["gap"
       "today it knows the gap and the first 15 minutes, nothing later")
 check("ah" in a and a["as_of"] == f"{X} 09:45", "it has last night's after-hours move, and says its newest number is from 9:45")
 o = am["numbers"]["outside"]
-check(o["^VIX"]["date"] == days[iX - 2] and o["DGS10"]["date"] == PREV and o["WTI"]["date"] == days[iX - 7],
-      "outside series arrive late: the VIX is two sessions old, yields one, oil seven")
+check(o["^VIX"]["date"] == days[iX - 2] and o["DGS10"]["date"] == PREV and o["WTI"]["date"] == days[iX - 1 - OUT["WTI"]] and OUT["WTI"] == 8,
+      "outside series arrive late: the VIX is two sessions old, yields one, oil nine")
+# where the arrival of a value was recorded, that minute is its stamp, not the delay table
+fresh = days[iX - 2]
+before = (f"{days[iX - 3]} 20:00", days[iX - 3])  # an earlier fetch that did not have it yet: so its arrival is measured
+early = F.Prices(daily, intra, OUT, {"WTI": [before, (f"{PREV} 20:00", fresh)]})
+noon = F.Prices(daily, intra, OUT, {"WTI": [before, (f"{X} 12:00", fresh)]})
+absent = F.Prices(daily, intra, OUT, {"WTI": [before, (f"{X} 12:00", days[iX - 3])]})
+held = F.compile_frame(X, "am", early, snaps(), FIELD)
+check(held["numbers"]["outside"]["WTI"]["date"] == fresh and held["numbers"]["outside"]["WTI"]["as_of"] == f"{PREV} 20:00" and F.leak_check(held) == []
+      and F.unchanged_by_future(X, "am", early, snaps(), FIELD)[0],
+      "a value our files are recorded to have received last evening is in this morning's frame, stamped with that minute")
+check(F.compile_frame(X, "am", noon, snaps(), FIELD)["numbers"]["outside"]["WTI"]["date"] == days[iX - 1 - OUT["WTI"]],
+      "a value recorded as arriving at noon is not in the 9:50 frame")
+check(F.arrived_late(held, noon) != [] and "12:00" in F.arrived_late(held, noon)[0] and F.arrived_late(held, early) == [] and F.arrived_late(held, P()) == [] and F.arrived_late(am, noon) == [],
+      "a stored frame holding a value that the record says arrived after its minute is named; what was never measured is not")
+check("do not hold it yet" in F.arrived_late(held, absent)[0] and early.measured("WTI", days[iX - 3]) is None and early.measured("WTI", fresh) == f"{PREV} 20:00"
+      and early.measured("WTI", X) == F.NEVER and F.compile_frame(X, "eve", early, snaps(), FIELD)["numbers"]["outside"]["WTI"]["date"] == fresh,
+      "a value the record has not seen arrive yet is not known, however old the delay table would call it")
 check(am["snapshot"]["id"] == "s2" and am["snapshot"]["at"] == f"{X} 09:40", "it reads the save from 9:40, not the one from 10:30")
 text = json.dumps(am)
 check("AFTER" not in text, "nothing written after 9:50 is in it")

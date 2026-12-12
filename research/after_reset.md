@@ -210,3 +210,9 @@ the old copies go in the one history rewrite.
   the open-interest date catches up later in the day. (c) MOD: one daily move differed by 8.1 points between Yahoo and
   Alpaca (cause unknown; MOD is the stock c-006 bought). AEE: a uniform 0.66% level gap, a dividend adjusted on
   different days. Read verdicts["2026-12-08"] in memory/sidebyside.json before touching the comparison.
+- **Dec 12, outside series:** EIA's delay in `officialdaily.AVAILABLE` goes from 6 to 8 sessions. The record of arrivals
+  (`data/daily/_arrivals.json`) shows why: Dec 7's evening file ended Dec 1, and the values for Dec 2 to Dec 8 all came
+  together between Dec 11 8:40 PM and Dec 12 9:15 AM. EIA publishes in weekly batches, so a Wednesday's value is 7
+  sessions old when it lands. Any history test that read HENRYHUB, WTI or BRENT through `known()` before today saw
+  them up to two sessions early. The Time Machine now stamps an outside value with its recorded arrival where there is
+  one (`timemachine/frames.py`), and set aside and rebuilt the three frames that held values our files did not have yet.

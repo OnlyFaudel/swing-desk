@@ -188,9 +188,11 @@ YIELD_URL = ("https://home.treasury.gov/resource-center/data-chart-center/intere
 #   ^VIX      1: Cboe's history file didn't have the day's close at 6 PM or after midnight (Dec 2 and Dec 7 2026). Cboe's
 #                delayed-quote pages do have it by 4:30 PM, but their notice forbids automated downloads, so we don't.
 #   DGS*      0: the Treasury posts the day's par yields that afternoon (Dec 7's were in the 5:50 PM fetch).
-#   EIA spot  6: EIA publishes its daily spot prices about once a week (Dec 7's evening file ended Dec 1).
+#   EIA spot  8: EIA publishes its daily spot prices in weekly batches. Dec 7's evening file ended Dec 1; the values for
+#                Dec 2 to Dec 8 all arrived together between Dec 11 8:40 PM and Dec 12 9:15 AM, so the oldest of them was
+#                7 sessions old and could first be used on the 8th. (Was 6 until Dec 12: one batch too optimistic.)
 DARK_MAX = 5  # no-trade sessions after which the next return is not a move (load())
-AVAILABLE = {"^VIX": 1, "DGS3MO": 0, "DGS10": 0, "HENRYHUB": 6, "WTI": 6, "BRENT": 6}
+AVAILABLE = {"^VIX": 1, "DGS3MO": 0, "DGS10": 0, "HENRYHUB": 8, "WTI": 8, "BRENT": 8}
 _MAC = {}
 
 

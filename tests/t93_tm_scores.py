@@ -154,6 +154,19 @@ for day, kind, path in R.frame_files(tm):
     key = (o["h"]["1"] or {}).get("y") or {}
     R._write(os.path.join(tm, "answers", "oracle", day, kind + ".json"), {"frame": frame["hash"], "p": {h: {t: 0.5 + 0.2 * (key.get(t, 0.5) - 0.5) + rnd.uniform(-0.08, 0.08) for t in FIELD} for h in ("1", "5")}})
     R._write(os.path.join(tm, "answers", "stale", day, kind + ".json"), {"frame": "0" * 64, "p": {h: {t: 0.9 for t in FIELD} for h in ("1", "5")}})
+# a stored frame that fails a guard is set aside and built again, even once a round is written down
+dayR, kindR, pathR = R.frame_files(tm)[1]
+good_frame = json.load(open(pathR))
+bad_frame = dict(good_frame, items=[{"kind": "post", "layer": "desk", "seen_at": "2099-01-01 00:00", "text": "from the future"}])
+bad_frame["hash"] = F.digest(bad_frame)
+json.dump(bad_frame, open(pathR, "w"))
+R._write(os.path.join(tm, "answers", "momentum", dayR, kindR + ".json"), B.answer("momentum", bad_frame))
+fixed = R.nightly(data, None, None, tm, since=since, now=f"{days[-1]} 23:59", field=FIELD, frozen=True)
+aside = os.path.join(tm, "frames_retired", dayR, f"{kindR}.{bad_frame['hash'][:12]}.json")
+check(fixed["frames_repaired"] == [f"{dayR}/{kindR}"] and json.load(open(pathR))["hash"] == good_frame["hash"] and os.path.exists(aside) and "seen_at" in json.load(open(aside))["why"][0]
+      and json.load(open(os.path.join(tm, "answers", "momentum", dayR, kindR + ".json")))["frame"] == good_frame["hash"],
+      "a stored frame holding something from after its minute is set aside with the reason, built again, and answered again")
+check(R.nightly(data, None, None, tm, since=since, now=f"{days[-1]} 23:59", field=FIELD, frozen=True)["frames_repaired"] == [], "a clean store needs no repair")
 ids = ["hold_field", "always_up", "momentum", "reversal", "random", "oracle", "stale", "absent"]
 rd = {"id": "round-t93", "window": {"from": since}, "horizons": [1, 5], "contestants": [{"id": c} for c in ids], "sealed": {"salt": "t93", "one_in": 3}, "min_days": {"1": 5, "5": 5}, "twins": 100, "seed": 1}
 rf = os.path.join(tmp, "round-t93.json")
