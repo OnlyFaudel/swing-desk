@@ -234,7 +234,7 @@
    "status": "testing",
    "why": "a stamp check cannot see code that reads tomorrow and files it under an old date; t91 plants exactly that and only the rebuild catches it",
    "added": "2026-12-08",
-   "test": "in use since Dec 8 (t91; every frame written is rebuilt first)"
+   "test": "in use since Dec 8 (t91; every frame written is rebuilt first): 42 frames built in the private repo by Dec 11, none refused for a leak"
   },
   {
    "id": "overnight-pair",
@@ -300,6 +300,15 @@
    "added": "2026-12-11",
    "url": "https://stockbench.github.io",
    "test": "round after the first Time Machine round"
+  },
+  {
+   "id": "small-sample-bar",
+   "idea": "Read a contestant's t against Student's distribution for the days it actually has, not against the bar as if days were plentiful",
+   "origin": "invented",
+   "status": "queued",
+   "why": "checked Dec 11 on round 0's own frames with 300 contestants that have no skill: the shuffled-twins test is right (5.7% land in the best 5%), but with 13 days 1.0% of them have a daily t over 2.75, three times what the bar assumes, and 0.7% pass both tests. At 22 days it is still about twice. Stricter and cheap.",
+   "added": "2026-12-11",
+   "test": "an amendment to round 0 before its reading on Jan 8, then the rule for every later round"
   }
  ]
 }
