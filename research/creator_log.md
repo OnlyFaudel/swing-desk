@@ -690,3 +690,10 @@ Rotation: 1 insiders/holders -> 2 government/regulators -> 3 people -> 4 idea la
   S-3/424B/convertible seen. No fact, no test, 0 variants. Thread 4 stays blocked (no halts_history.csv / EIA power files).
 - Next run: thread 2 (government). Record first: Dec 11 CR outcome, Dec 18 S&P index day, Oracle Dec 14, PJM auction close
   Dec 15 / results Dec 22, any EL27-21 order (comments due Dec 17), any LEU raise.
+
+## 2026-12-12 ~00:45 UTC, thread 2 (government: quick check)
+- Owner questions: none open. price files: LINKED (not read). Web: two searches, no page read.
+- nothing new: NRC's release list still tops out at 26-085 (GLE Paducah, on file); the FERC/PJM search surfaced no EL27-21 order
+  (only old auction releases and the EL27-11 filing). No fact, no test, 0 variants.
+- Next run: thread 3 (people). Record first: Dec 11 CR outcome, Dec 18 S&P index day, Oracle Dec 14, PJM auction close Dec 15 /
+  results Dec 22, any EL27-21 order (comments due Dec 17), any LEU raise.
