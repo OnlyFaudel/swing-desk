@@ -527,3 +527,16 @@ Dec 7 JBIC/NEXI + LEU investor day, Dec 11 CR, Dec 15 PJM auction, Dec 21 EL27-1
   EDGAR SC 13D/13G Dec 1-11 (NuScale 13G); USAspending Gen III+ SMR awards; LDA Q4 LD-2s after Jan 20.
 - Next run: thread 5 (contracts, grants, courts, jobs, patents). First check: Senate CR result (lapse or law), EL27-21 order,
   Dec 15 PJM auction close, Dec 16 EL26-67 answers, Dec 17 PUC and FERC meetings, Hazle Twp result, NuScale lead plaintiff Jan 11.
+
+## 2026-12-12 16:50 ET, thread 5 (contracts, grants, courts, jobs, patents): nothing new
+- Quick check (2 searches, 1 reader on 1 page): DOE award results were all already on file (Jan 5 2026 $2.7B HALEU/LEU
+  enrichment awards, Jul 2026 Centrus HALEU contract, the $94M SMR round). Stopgap: Bloomberg Government's shutdown tracker
+  (Dec 10, 10:00 UTC, paywalled) says only that lawmakers were "trending toward the House's preferred narrower" CR; search
+  still turns up no Senate final vote or lapse report dated Dec 11 or later. Outcome unknown.
+- Written: this entry only. Price files linked; no test, 0 variants.
+- DATA REQUESTS FOR THE VM (still open): congress.gov Senate action on the House CR Dec 11-13 (cloture and final roll calls,
+  enactment); FERC eLibrary EL27-21 issuances Dec 7-12; PUCT 59399/58000 filings Dec 3-8 and Dec 3 minutes; Hazle Township
+  Dec 7 minutes; EDGAR SC 13D/13G Dec 1-11 (NuScale 13G); USAspending Gen III+ SMR awards and DOE awards to our names Dec 1-12;
+  CourtListener NuScale securities docket (lead-plaintiff deadline Jan 11); LDA Q4 LD-2s after Jan 20.
+- Next run: thread 1 (local and state). First check: Senate CR result (lapse or law), EL27-21 order, Dec 15 PJM auction close,
+  Dec 16 EL26-67 answers, Dec 17 PUC and FERC meetings, Hazle Twp result, NuScale lead plaintiff Jan 11.
