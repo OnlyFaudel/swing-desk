@@ -18777,6 +18777,105 @@
 ]
 }
 ]
+},
+{
+"week": "2026-12-12",
+"failures_28d": 687,
+"by_kind": {
+"losing_trade": 6,
+"paper_loss": 247,
+"wrong_call": 190,
+"dead_source": 16,
+"error": 2,
+"missed_winner": 18,
+"card_broke": 130,
+"missed_mover": 66,
+"sold_early": 7,
+"page_broken": 3,
+"surprise": 2
+},
+"clusters": [
+{
+"what": "wrong_call|rising/nervous",
+"type": "kind+conditions",
+"n": 139,
+"examples": [
+"2026-11-30: scout: LEU up over 5 sessions (p=0.55) -> moved -15.6%, -14.1% vs the S&P",
+"2026-11-30: scout: VST down over 5 sessions (p=0.52) -> moved +1.9%, +3.4% vs the S&P",
+"2026-11-25: macro: TLN down over 10 sessions -> moved +2.9%, +4.7% vs the S&P"
+]
+},
+{
+"what": "paper_loss|high beta",
+"type": "kind+tag",
+"n": 71,
+"examples": [
+"2026-12-11: practice support-level buy in HOOD (high beta) at 2026-12-11 11:30 -> -1.7% by 2026-12-11 14:30",
+"2026-12-11: practice support-level buy in IONQ (high beta) at 2026-12-10 15:30 -> -2.1% by 2026-12-11 09:30",
+"2026-12-11: practice support-level buy in IONQ (high beta) at 2026-12-11 11:30 -> -1.7% by 2026-12-11 14:30"
+]
+},
+{
+"what": "paper_loss|uranium/nuclear",
+"type": "kind+tag",
+"n": 56,
+"examples": [
+"2026-12-11: practice support-level buy in CEG (uranium/nuclear) at 2026-12-11 09:30 -> -1.7% by 2026-12-11 09:30",
+"2026-12-11: practice support-level buy in VST (uranium/nuclear) at 2026-12-11 09:30 -> -1.7% by 2026-12-11 14:30",
+"2026-12-11: practice support-level buy in TLN (uranium/nuclear) at 2026-12-10 09:30 -> -1.7% by 2026-12-11 09:30"
+]
+},
+{
+"what": "missed_mover|flat/nervous",
+"type": "kind+conditions",
+"n": 54,
+"examples": [
+"2026-12-11: own GE or have a rule that catches moves like this -> +3.3% today (2.8x usual), +2.8% in 5 sessions",
+"2026-12-11: own HUBB or have a rule that catches moves like this -> +2.6% today (2.1x usual), -3.0% in 5 sessions",
+"2026-12-11: own FLR or have a rule that catches moves like this -> +3.5% today (2.0x usual), -4.8% in 5 sessions"
+]
+},
+{
+"what": "paper_loss|AI chips",
+"type": "kind+tag",
+"n": 51,
+"examples": [
+"2026-12-11: practice support-level buy in ARM (AI chips) at 2026-12-08 09:30 -> -0.1% by 2026-12-11 09:30",
+"2026-12-10: practice support-level buy in MRVL (AI chips) at 2026-12-10 12:30 -> -1.7% by 2026-12-10 15:30",
+"2026-12-10: practice support-level buy in SMH (AI chips) at 2026-12-10 10:30 -> -1.7% by 2026-12-10 15:30"
+]
+},
+{
+"what": "card_broke|rising/panicky",
+"type": "kind+conditions",
+"n": 51,
+"examples": [
+"2026-11-21: Laws and elections card: VST +1.6% vs the group over 5 days (median of 76) -> -3.2% vs the group after \"Vistra stock drops 20% amid regulatory concerns but ga",
+"2026-11-21: Data-center power deals card: VST +1.0% vs the group over 5 days (median of 111) -> -3.2% vs the group after \"Vistra stock drops 20% amid regulatory concerns but ga",
+"2026-11-26: Laws and elections card: NXE +0.6% vs the group over 5 days (median of 14) -> -2.8% vs the group after \"Federal Approval Could Be A Big Moment For NexGen Ener"
+]
+},
+{
+"what": "card_broke|rising/nervous",
+"type": "kind+conditions",
+"n": 49,
+"examples": [
+"2026-11-29: Supply cuts card: UUUU +0.7% vs the group over 5 days (median of 59) -> -2.9% vs the group after \"Energy Fuels closes $243M ASM deal to build rare-earth",
+"2026-11-29: Supply cuts card: CEG -1.4% vs the group over 5 days (median of 25) -> +3.6% vs the group after \"Key facts: CEG $11\u201312 EPS 2026, $5B; Microsoft & Meta ",
+"2026-11-29: Lawsuits and court rulings card: CEG -0.7% vs the group over 5 days (median of 5 -> +3.6% vs the group after \"The Internet Reacts To 'Grifter' Donald Trump Threaten"
+]
+},
+{
+"what": "missed_mover|day",
+"type": "kind+tag",
+"n": 45,
+"examples": [
+"2026-12-11: own GE or have a rule that catches moves like this -> +3.3% today (2.8x usual), +2.8% in 5 sessions",
+"2026-12-11: own HUBB or have a rule that catches moves like this -> +2.6% today (2.1x usual), -3.0% in 5 sessions",
+"2026-12-11: own FLR or have a rule that catches moves like this -> +3.5% today (2.0x usual), -4.8% in 5 sessions"
+]
+}
+]
 }
 ]
 }
