@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-12 03:12",
+ "updated": "2026-12-12 11:20",
  "facts": [
   {
    "topic": "TLN officer selling Nov 11 - Dec 3 2026 (COO Brad Berryman's Nov 17 ~$19.8M planned sale, plus Casulli, Plagens, Lebsack, Wright)",
@@ -4160,6 +4160,21 @@
     "UUUU"
    ],
    "answers_question": "Radar: Test whether a UEC-led uranium-peer drop (miners falling 3%+ after a peer's own earnings miss) predicts CCJ/NXE/DNN over 5 sessions, separating it from macro-led days. Owner: Radar Scout."
+  },
+  {
+   "topic": "Skip practice level buys in the weakest group (lowest 10- or 20-session return of the six practice groups, or 5+ points below the median group)?",
+   "answer": "Hunter, Dec 12 2026 (failure_pattern-abab234b88): practice Patient Levels record (10,073 hourly trades, Jan 2024-Dec 2026), group baskets from official closes known at the prior close, halves at Aug 2025, same-day difference against the other groups' buys, t on day averages. Weakest of 6 by 10 sessions: +0.12R t +1.10 / +0.19R t +1.73 (better, not worse); by 20 sessions: -0.08R t -0.82 / -0.05R t -0.46; 5+ points below the median group over 10 sessions: -0.01R t -0.09 / +0.10R t +0.83. The Nov 14-Dec 11 window did show uranium/nuclear buys worse than the rest (-0.43R, t -2.24, 19 days) as the group fell 6% in 10 sessions, but over the record the group is no different (-0.02R, t -0.31, 639 days) and group weakness before the buy does not predict it. One era of hourly data; 2016-20 could not be run.",
+   "verdict": "Don't propose a weakest-group filter for practice level buys: 3 variants, none near t 2, the 10-session one points the other way.",
+   "status": "rejected",
+   "tickers": [],
+   "roles": [
+    "level",
+    "pm",
+    "risk",
+    "researcher",
+    "strategist"
+   ],
+   "source": "research/hunt_paper_loss_uranium_dec12.py; trials: 3 in level_fill_context"
   }
  ],
  "format": "Each fact: topic, answer (full evidence), verdict (one line), status (live | practice | rejected | context | event | ops), tickers, roles, optional expires (YYYY-MM-DD). factbook.py sends each agent the full answer only for the few facts relevant to what it is looking at, one line for the rest, and the rejected ideas as a do-not-propose list."
