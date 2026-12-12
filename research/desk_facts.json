@@ -4185,6 +4185,46 @@
     "UEC"
    ],
    "expires": "2027-01-31"
+  },
+  {
+   "topic": "Volatility-managed exposure (hold less of the basket after wild weeks, fully invested after calm ones; Moreira-Muir 2017): does it beat holding? (weekly research round 163, 2026-12-12)",
+   "answer": "A family the ledger had never tested. Test: research/round163_vol_managed.py (JSON next to it), 12 variants, official daily prices 2016-26 (no earlier official source), halves 2016-20 and 2021-26. RULE: weight in the equal-weight basket = min(1, target / recent volatility), target = the trailing 252-session median of that volatility (known at the time), decided on close t and traded on close t+1 (no trade at the close it was decided on), rebalanced only on a 0.10+ weight change, 0.10% cost per unit of weight traded (0.2% round trip), cash earns the 3-month T-bill (DGS3MO via officialdaily.known()). Four measures: 21-session vol, 63-session vol, 21-session high-low (Parkinson) range vol, and the variance form. SKILL = yearly alpha over the field (regression on the field, t clustered by month), and Sharpe vs a constant mix of field + T-bills at the rule's own average weight (the fair benchmark; plain holding also shown). OUR 10 NUCLEAR NAMES (the field the rule would run on), 2016-20 / 2021-26: 21-session vol: alpha -3.92%/yr (t -0.77) / -0.64%/yr (t -0.31), Sharpe 0.70 / 0.85 vs constant mix 0.88 / 0.88 and holding 0.87 / 0.87, worst drop -32.9% / -48.9% vs holding -46.7% / -54.0%, average weight 0.88 / 0.89. 63-session: -3.24 / -1.43%/yr. Range vol: -3.42 / +0.25%/yr (t +0.16). Variance form: -5.15 / -3.13%/yr. Every measure loses risk-adjusted return to simply holding less all the time. INDEPENDENT CHECK, the other 74 of our 84: 21-session +4.56%/yr (t 1.41) / -0.03%/yr (t -0.02); variance form +5.88 (t 1.57) / +0.12. SPY (context): +4.53 (t 1.66) / +0.43; variance form +6.60 (t 1.88) / +0.74. Where it 'works' it is one event: the Feb-Mar 2020 crash in the first half; in 2021-26 it adds nothing anywhere. The drawdown cuts are real but bought by sitting partly in cash, and a constant partial weight gets the same risk-adjusted result on our names. Simulator: not run (the rule failed on its own, so it can't help the account). Trials: 12 variants recorded in research/trials_inbox.json as family vol_managed (id weekly-20261212-volmanaged).",
+   "verdict": "Rejected: cutting exposure after volatile stretches lowered drawdowns but lost return per unit of risk on our nuclear names in both halves (alpha -3.9%/yr and -0.6%/yr), and on the 74 related names and SPY it only helped through the 2020 crash; do not propose volatility targeting or inverse-volatility sizing of the basket again without new data.",
+   "status": "rejected",
+   "tickers": [
+    "CCJ",
+    "NXE",
+    "UEC",
+    "DNN",
+    "UUUU",
+    "LEU",
+    "BWXT",
+    "CEG",
+    "VST",
+    "TLN"
+   ]
+  },
+  {
+   "topic": "Weekly sector round-up, week of Dec 7 - Dec 12 2026: what changed, what did not, and the dated calendar Dec 14 - Jan 2 (weekly research, read Dec 12)",
+   "answer": "TEXAS (the week's one decision for our names): the Texas PUC approved Docket 59399, Amazon's 1.2 GW campus taking power from Vistra's Comanche Peak; final order signed Dec 11, a day before the Dec 12 default date. Terms reported: load ramps from 100 MW in late 2027 to full in fall 2031; Amazon must cut its draw within 30 minutes of an ERCOT order (10 if it opts in); the plant keeps its pre-deal capacity available to ERCOT; no demand-response payments to Amazon; a joint review in 36-60 months (runtimewire.com, Dec 2026). The 12-peak transmission cost rule (Project 58000): outcome not found; one page says final rules by Dec 31. PJM: the 2029/30 capacity auction opened Dec 9 as scheduled despite Maryland/DE/IL/PA/OH consumer-advocate requests for delay (FERC did not act; marylandmatters.org Dec 9); closes Dec 15, results Dec 22; cap $337.83/MW-day, floor $181.91 (build.inc). URANIUM: TradeTech weekly spot (week ending Dec 4) $89.95/lb (+$0.95); Nov 30 month-end $89.75 (end-Oct $93.25); mid-term $93 (was $95); TradeTech long-term $99 unchanged (note: TradeTech's series; the desk's $98.50 is another source's) (fnarena.com Dec 8). No print for the week ending Dec 11 found; a Dec 10 report says no utility signed a ten-year contract and no producer cut guidance. SPROTT TRUST (sprott.com, Dec 11): 81.70M lb held, NAV $21.54 vs price $17.55 per unit as shown, about an 18.5% discount; at a discount it cannot issue units to buy uranium, and no December purchases were found. SUPPLY: no Kazatomprom, Cameco production, Niger, Russian-waiver or Section 232 news found for Dec 7-12. NRC / DOE: no NRC action on our names or the SMR developers this week (latest remains X-energy/Dow Long Mott construction permit, Nov 9); no new DOE loan. Older item newly logged: Vistra holds a conditional DOE loan of up to $4.2B for Beaver Valley, Davis-Besse, Perry and optional Comanche Peak uprates, about 433 MW (energy.gov, Oct 5 2026). DEALS / SMRs: no new hyperscaler deal with CEG, VST or TLN. CEG named Daniel Eggers President and COO on Dec 9, effective Jan 1 2027. Romania's Nuclearelectrica dropped NuScale from the 462 MWe Doicesti project (six modules, cost estimate up to $6.5B) on Dec 9 and will seek another US SMR design; NuScale blamed site hazards and terms (powermag.com; finviz Dec 10); SMR fell about 5% Dec 10 to its lowest since Feb 2024. LEU fell about 12% Dec 7 after its investor day (2026 capex raised to $500-650M from $350-500M, revenue guidance $500-550M, up to 96 cascades by 2033, backlog about $5.4B). MACRO: the Fed raised rates 25bp to 4.00-4.25% on Dec 9, 12-0 (federalreserve.gov). Funding: the House passed a stopgap to Mar 19 on Dec 9 (344-74), the Senate cleared a test vote 85-14 Dec 11 and headlines say it passed before the deadline; the signature was not confirmed by this read. CALENDAR: Mon Dec 14 Oracle (expected); Tue Dec 15 PJM auction closes; Wed Dec 16 NexGen first concrete (company target); Thu Dec 17 FERC and Texas PUC meetings; Fri Dec 18 quad witching, S&P rebalance close, the desk's year-end bounce buy; Mon Dec 21 comments due on Exelon's PJM complaint; Tue Dec 22 PJM 2029/30 results; by Dec 31 Texas transmission cost rule (one source), DOE Piketon lease decision for Centrus, Energy Fuels' Donald decision; Jan 1 Eggers starts at CEG. No earnings reports from our names found Dec 14 - Jan 2.",
+   "verdict": "Texas approved Vistra's Comanche Peak-Amazon hookup (with curtailment conditions), NuScale lost Romania and LEU fell on a costlier buildout, while uranium stayed flat near $90 spot with the Sprott trust at a deep discount and not buying; the next dated catalyst is PJM's auction result on Dec 22.",
+   "status": "event",
+   "tickers": [
+    "CCJ",
+    "NXE",
+    "UEC",
+    "DNN",
+    "UUUU",
+    "LEU",
+    "BWXT",
+    "CEG",
+    "VST",
+    "TLN",
+    "OKLO",
+    "SMR",
+    "NNE"
+   ],
+   "expires": "2026-12-31"
   }
  ],
  "format": "Each fact: topic, answer (full evidence), verdict (one line), status (live | practice | rejected | context | event | ops), tickers, roles, optional expires (YYYY-MM-DD). factbook.py sends each agent the full answer only for the few facts relevant to what it is looking at, one line for the rest, and the rejected ideas as a do-not-propose list."
