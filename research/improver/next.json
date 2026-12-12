@@ -26,10 +26,22 @@
    "what": "Patient-level buys: 0 wins in 5 since Dec 4 (avg -1.49%, all stopped out); what is the setup's tested record and tier?",
    "why": "LEU -2.16, CCJ -1.64, LEU -1.63 and two more, all stop losses within 1-2 days, while the basket was falling. Proves a problem: the setup's own history (setup_log fills) below zero after costs with the basket under its 10-day average, and the live pause (added for that) not covering the entries that lost. Kills it: losses all inside the paused regime's known cost, or too few bets (graded as one bet per week).",
    "source": "improver review Dec 10",
-   "status": "open",
+   "status": "failed",
    "family": "patient_level",
    "added": "2026-12-10",
-   "updated": "2026-12-10"
+   "updated": "2026-12-11",
+   "result": "No change: 0 for 5 live is what a 35%-win setup does about 1 time in 9 (p 0.11). Round 161: the tested rule beats riding the field in both halves, close to close (edge +0.26%/trade t 3.66 in 2016-20, +0.30% t 3.74 in 2021-26, bar 2.80); 2021-26 is timing (t 3.79), not picking (t 1.63)."
+  },
+  {
+   "id": "imp-20261211-1",
+   "what": "Patient levels size from no history: sizing shows history_bets 0, so it sits at 1/4 size although round 161 finds an edge over the field (t 5.09 close to close, 6,804 trades)",
+   "why": "Its tier is earned from the daily simulator's weekly bets, which has no hourly level buys; the 2016-26 hourly record exists (round 147/161) but never reaches sizing",
+   "source": "improver 2026-12-11 review (sizing)",
+   "status": "open",
+   "family": "patient_levels",
+   "added": "2026-12-11",
+   "updated": "2026-12-11",
+   "proof": "Put the hourly level buys (with the live basket gate and volume filter) into a whole-account run next to the daily rules; ship a history record only if the account's return rises and its worst drop doesn't, both halves"
   },
   {
    "id": "imp-20261208-2",

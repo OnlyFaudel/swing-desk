@@ -453,6 +453,16 @@
    "why": "Found while fixing the simulator: -27, -17, +38, -15, -1, +52, -40, +24, +16, -39, then -90%. Not tested yet (imp-20261210-1).",
    "family": "panic_day_rebound",
    "for": "imp-20261210-1"
+  },
+  {
+   "id": "imp-20261211-patient-vs-field",
+   "at": "2026-12-11 19:30",
+   "by": "improver",
+   "kind": "failed",
+   "what": "Patient Level buys 0 for 5 live: checked against their record and against riding the field; no change",
+   "why": "Round 161 (live engine on official hourly bars, core 10, 0.1% costs, t by fill day): 6,804 trades; edge over riding the field +0.43% t 5.48 (2016-20), +0.33% t 4.29 (2021-26); close to close, without the in-bar fill price, +0.26% t 3.66 and +0.30% t 3.74; bar 2.80 (patient_levels N about 51). 2021-26 comes from timing (t 3.79), picking only t 1.63. Live 0 of 5 has p 0.11 at its 35% win rate. Not modelled: live volume filter, basket gate, 3:30 PM cutoff. 1 trial.",
+   "family": "patient_levels",
+   "for": "imp-20261210-2"
   }
  ]
 }

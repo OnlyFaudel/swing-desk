@@ -308,3 +308,37 @@ what's next.
 - Not done: catch-up through the simulator (imp-20261205-1, needs a 3:45 PM read in the daily simulator); LEU results
   days (imp-20261208-2); no breeding child.
 - Next: catch-up through the simulator; the panic rule's distress filter; patient_level's record.
+
+## 2026-12-11 19:07, Friday (weekday run)
+
+- Price files: linked (tests needed `pip install -r requirements.txt` first in this container; then ALL PASSED 78).
+- Rollbacks: none since Dec 10 (bot entries Dec 10 19:12, Dec 11 18:55 and 18:58 are starts). Event, schedule and
+  job requests: none open. Claim checks: nothing new since Dec 5.
+- **Tested, no change: Patient Level buys, 0 for 5 live** (imp-20261210-2, round 161). The live engine (round 147's
+  copy, official hourly bars from 15-minute candles, core 10, 0.1% costs) against riding the field, t by fill day:
+  2016-20 2,729 trades, edge +0.43%/trade t 5.48 (picking t 5.17, timing t 2.08); 2021-26 4,075 trades, edge +0.33%
+  t 4.29 (timing t 3.79, picking only t 1.63). Independent check, close to close so the touch-filled limit price
+  can't help: +0.26% t 3.66 and +0.30% t 3.74, bar 2.80. In 2016-20 the in-bar fill gives +0.16% a trade (t 3.72),
+  which a live limit order may not get; in 2021-26 it is nothing (t 0.74). Live 0 of 5 has p 0.11 at its 35% win
+  rate: not evidence the rule broke. Not modelled: the volume filter, the basket gate, the 3:30 PM cutoff. 1 trial.
+- Found: Patient levels' sizing has history_bets 0 (the daily simulator has no hourly level buys), so the setup with
+  the strongest tested edge over its field sits at 1/4 size by default. Queued imp-20261211-1 (needs the level buys in
+  a whole-account run before any size change).
+- Honest note on yesterday's ship: booking EXE's dark lot at -90% made that week -33.7% and dropped panic_rebound's
+  sizing t from 2.45 to 1.86 (2.72 without that week). The tier is New either way (bar 3.03), so no size changed;
+  the -90% is an assumption (old Chesapeake shares were cancelled), sensitivity in the Dec 10 entry.
+- Review:
+  - Trades: none closed today; 21 in all. Account $1,041.57 vs peak $1,069.16. No open positions.
+  - Misses: MOD +77% over 5 sessions (third in 4 weeks, with the Hunter); AVGO +8.7% and META one-offs, watched.
+  - Skipped setups: none logged today.
+  - Exits: nothing new (patient_level stops covered above).
+  - Sizing: no tier change; ai_power Best (t 3.76, bar 3.02), the rest New. Twin -5.8% vs our book -2.03% since
+    Dec 1 (twin won 0 of 2 weeks).
+  - Sources: event calendar last built Dec 10 (tonight's 8:15 PM run is after this one); watchdog only the old Dec 3
+    Plant report miss.
+  - Spend: $9.44 this month, $13.73 of the $29.50 prepaid credit; still on course to run out around month end (flagged
+    Dec 10; Faudel's call).
+  - Agents: not read tonight. Playbook: nothing re-tested.
+- Not done: catch-up through the simulator (imp-20261205-1); EXE distress filter (imp-20261210-1); LEU results days
+  (imp-20261208-2); no breeding child.
+- Next: catch-up through the simulator; the panic rule's distress filter; patient levels into a whole-account run.
