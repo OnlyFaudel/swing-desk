@@ -4225,6 +4225,22 @@
     "NNE"
    ],
    "expires": "2026-12-31"
+  },
+  {
+   "topic": "Missed movers (misses.py): how often they happen by definition, and whether buying them pays (Hunter, Dec 12 2026, failure_pattern-1bae1bfa56)",
+   "answer": "An up day of 2x a stock's median |daily move| (misses.py's missed_mover) happens on 12.9% of stock-days in the 86-name field since 2016: ~10.7 a day, ~213 per 20 sessions, so a weekly cluster of 54 is ordinary (every 20-session window since 2016 had 54+). Nov 13-Dec 11: 9.95 a day, normal. Buying them at the mover's close: 1 session -0.01%/-0.12% vs the field after 0.10% cost (t -0.12/-2.68 by day, 2016-20/2021-26); 5 sessions -0.04%/-0.15% (t -0.31/-1.47). Rejected as a rule. Family big_move_followthrough, 2 variants (36+2=38, bar 2.70).",
+   "source": "research/hunt_missed_mover_dec12.py on official data/daily",
+   "at": "2026-12-12 15:12",
+   "by": "hunter",
+   "for": "failure_pattern-1bae1bfa56",
+   "verdict": "rejected: following missed movers loses; 54 a month is the definition's base rate, not a blind spot",
+   "status": "rejected",
+   "tickers": [],
+   "roles": [
+    "misses",
+    "improver",
+    "hunter"
+   ]
   }
  ],
  "format": "Each fact: topic, answer (full evidence), verdict (one line), status (live | practice | rejected | context | event | ops), tickers, roles, optional expires (YYYY-MM-DD). factbook.py sends each agent the full answer only for the few facts relevant to what it is looking at, one line for the rest, and the rejected ideas as a do-not-propose list."

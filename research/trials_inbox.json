@@ -730,6 +730,16 @@
    "what": "round 163: volatility-managed basket exposure w=min(1, trailing-median vol / recent vol), 4 vol measures (21d, 63d, 21d Parkinson range, variance form) x 3 fields (our 10 nuclear, other 74 of the 84, SPY), next-close execution, 0.1% per unit traded, T-bills on cash, halves 2016-20 / 2021-26, alpha over the field month-clustered and Sharpe vs constant mix",
    "verdict": "rejected: nuclear 10 alpha -3.92%/yr (t -0.77) / -0.64%/yr (t -0.31) on 21d vol, every measure below a constant mix; related 74 and SPY positive only 2016-20 (2020 crash), flat 2021-26",
    "for": "weekly research"
+  },
+  {
+   "id": "hunt-20261212-missedmover",
+   "at": "2026-12-12 15:12",
+   "by": "hunter",
+   "family": "big_move_followthrough",
+   "n": 2,
+   "what": "buy misses.py missed_mover day-movers (up >= 2x median |move| of prior 60 sessions) at that close, hold 1 or 5 sessions, excess over the 86-name field's same-window average, 0.10% round trip, averaged by mover day, halves 2016-20/2021-26",
+   "verdict": "rejected: 1 session -0.008%/-0.123% (t -0.12/-2.68), 5 sessions -0.040%/-0.153% (t -0.31/-1.47); wrong sign, bar 2.70",
+   "for": "failure_pattern-1bae1bfa56"
   }
  ]
 }

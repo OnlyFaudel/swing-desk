@@ -606,7 +606,7 @@
   "cost": "free",
   "how": "browser lookups only; email alerts exist for 'financial disclosure documents', cease-trade orders and the disciplined list; no RSS, no API",
   "terms_ok": false,
-  "plug_in": "No scripted route. SEDAR+ terms (updated Apr 28 2023): you may not 'engage in any ‘scraping’ or the use of any automated means to use or reproduce multiple pieces of Public Information', may not 'use any or all of the Public Information to construct a database of any kind', and 'will not perform automated searches' (bots). The allowed route for 10% holders: an early-warning filer under NI 62-103 must also issue a news release, which goes out on the wires the bot already reads. Add the words 'early warning' and the three issuers' names to the news search, and 'early warning report' to the 13D/13G card's search terms. Over-5% holders of CCJ, NXE and DNN also file 13D/13G on EDGAR, which the bot already reads.",
+  "plug_in": "No scripted route. SEDAR+ terms (updated Apr 28 2023): you may not 'engage in any \u2018scraping\u2019 or the use of any automated means to use or reproduce multiple pieces of Public Information', may not 'use any or all of the Public Information to construct a database of any kind', and 'will not perform automated searches' (bots). The allowed route for 10% holders: an early-warning filer under NI 62-103 must also issue a news release, which goes out on the wires the bot already reads. Add the words 'early warning' and the three issuers' names to the news search, and 'early warning report' to the 13D/13G card's search terms. Over-5% holders of CCJ, NXE and DNN also file 13D/13G on EDGAR, which the bot already reads.",
   "status": "proposed",
   "note": "Covers 10% holders only, not directors' and officers' trades. Denison's 2025 circular says no one holds over 10%, so early-warning releases will be rare for our three names.",
   "sources": [
@@ -621,7 +621,7 @@
   "source": "OSC open data catalogue and the weekly OSC Bulletin",
   "url": "https://www.osc.ca/en/open-data",
   "cost": "free",
-  "how": "OSC open data (Open Government Licence – Ontario); OSC Bulletin PDFs weekly",
+  "how": "OSC open data (Open Government Licence \u2013 Ontario); OSC Bulletin PDFs weekly",
   "terms_ok": null,
   "plug_in": "No route found. The first 20 of the 44 OSC datasets (derivatives, exempt distributions, fund filings, service standards) hold no insider data; the other 24 weren't listed in what loaded. The OSC Bulletin's 'Insider Reporting' chapter (Chapter 7, later B.7, about 90-160 pages a week) is copyright CDS Inc., and the OSC says it is 'available in the print version' and on Thomson Reuters' paid SecuritiesSource, so it isn't an open feed. The OSC's own answer to 'Where can I find insider trading reports?' points only to the free SEDI website (manual lookups; its bot check blocks scripts). CIRO and BCSC: nothing found.",
   "status": "proposed",
@@ -778,7 +778,7 @@
   "source": "each company's own terms pages",
   "url": "https://www.microsoft.com/legal/terms-of-use",
   "cost": "free",
-  "how": "Microsoft (terms of use, updated 2022-02-07): 'the Services are for your personal and non-commercial use'; Documents such as press releases may be used 'for informational and non-commercial or personal use'; no robots or scraping clause outside the AI services. -> terms_ok true for reading the transcript page once per quarter for our own paper desk; never republish it. Alphabet/Google (Google Terms of Service, the 2024-05-22 version found by search): forbids 'using automated means to access content from any of our services in violation of the machine-readable instructions on our web pages' -> allowed where robots.txt allows; the bot should check robots.txt on blog.google and s206.q4cdn.com before its first read. NVIDIA: terms bar robots and scrapers (fetch summary, unverified) -> use the SEC copy of the CFO commentary (separate entry). Meta: investor.atmeta.com/Legal-Notices has no legal text (only navigation, '© Meta 2025'); its 'Terms' link goes to meta.com/help. Not settled, terms_ok stays null. SpaceX: no terms of use on its IR site (Nov 30). Tesla, Amazon, Oracle: no transcript, nothing to read.",
+  "how": "Microsoft (terms of use, updated 2022-02-07): 'the Services are for your personal and non-commercial use'; Documents such as press releases may be used 'for informational and non-commercial or personal use'; no robots or scraping clause outside the AI services. -> terms_ok true for reading the transcript page once per quarter for our own paper desk; never republish it. Alphabet/Google (Google Terms of Service, the 2024-05-22 version found by search): forbids 'using automated means to access content from any of our services in violation of the machine-readable instructions on our web pages' -> allowed where robots.txt allows; the bot should check robots.txt on blog.google and s206.q4cdn.com before its first read. NVIDIA: terms bar robots and scrapers (fetch summary, unverified) -> use the SEC copy of the CFO commentary (separate entry). Meta: investor.atmeta.com/Legal-Notices has no legal text (only navigation, '\u00a9 Meta 2025'); its 'Terms' link goes to meta.com/help. Not settled, terms_ok stays null. SpaceX: no terms of use on its IR site (Nov 30). Tesla, Amazon, Oracle: no transcript, nothing to read.",
   "terms_ok": null,
   "plug_in": "Per company: MSFT true; GOOGL true if robots.txt allows; NVDA via SEC only; META and SPCX unsettled (one read per quarter with the identified User-Agent at most, never republish); TSLA/AMZN/ORCL nothing to read beyond the 8-K. The bot fetches no page today without checking robots.txt (no robots check in ratekeeper.py or contact.py): suggest ratekeeper honour robots.txt for non-SEC hosts.",
   "status": "proposed",
@@ -1220,5 +1220,19 @@
   "plug_in": "Fix proposal for the bot's team, nothing changed by the Hunter, nothing changes trading: apply the Dec 5 proposals (sources.json entry for failure_pattern-f1ce4e275e): (1) failures.py line 99 and line 197: select practice trades by exit date, not with [-3000:] / [-4000:] slices of the unsorted file; (2) failures.weekly: flag a practice group only when its buys did worse than the other groups' buys on the same days (t of -2 or worse on day averages, which this one just met at -2.24) or worse than its own 90th-percentile loss rate, not at a fixed 60% that this group passes three weeks in four. Under rule (2) this item would still have been sent, correctly; under the present rule it gets sent most weeks regardless. No filter proposed: the group's relative weakness before the buy did not separate losers (3 variants rejected).",
   "status": "proposed",
   "found_at": "2026-12-12 11:20"
+ },
+ {
+  "for": [
+   "failure_pattern-1bae1bfa56"
+  ],
+  "need": "Failure cluster 'missed_mover|flat/nervous' (54 in 4 weeks): the common cause of the big up-moves we didn't own",
+  "source": "Not a missing outside source. misses.py's own definition, measured on official daily prices (data/daily) for the 86-name field. Script: research/hunt_missed_mover_dec12.py (results: research/hunt_missed_mover_dec12.json)",
+  "url": "",
+  "cost": "free",
+  "how": "the bot's own files; no site to read",
+  "terms_ok": true,
+  "answer": "The common cause is the definition, not the market or a blind spot. A missed_mover is an up day of at least 2x the median |daily move| of the prior 60 sessions (about 1.35 standard deviations) or +15% in 5 sessions; on the 86-name field that is 12.9% of stock-days since 2016: 10.7 movers a day, about 213 per 20 sessions (10th-90th percentile 136-294). Every 20-session window since 2016 has had 54 or more. The last 4 weeks were ordinary or quiet: 9.95 a day (Dec 1-11: 9.8 a day; the log kept 66 because misses.py keeps 12 a day at most and skips what we own). 'Nervous' days (VIX known at the close >= 20) run 11.9 a day against 9.8 below 20: more movers when everything moves more, nothing special. Repeat names are just the volatile ones (ASPI 21.5% of days, NNE 20.6%, OKLO 19.5%, SMR 19.4%, LEU 17.7%); a mover in the prior 20 sessions lifts the chance from 9.1% to 12.8%. Catching them after the fact loses: buying a day-mover at that close and holding 1 session made -0.01% / -0.12% a trade against the field after 0.10% cost (t -0.12 / -2.68 by mover day; 2016-20 / 2021-26), 5 sessions -0.04% / -0.15% (t -0.31 / -1.47); catching them before means forecasting a 1.35-sd up day, which big_move_precursors (19 trials, Nov 23) found comes equally with big falls. Stricter thresholds on 2021-26: 3x usual = 71 per 20 sessions (last 20: 65), 4x = 30 (34), 5x = 14 (17): nothing unusual at any level.",
+  "fix_proposal": "For the Improver (failures.py/misses.py are not the Hunter's to change): (1) failures.weekly should send a missed_mover cluster only when its 28-day count is above the field's own 90th percentile for that window (from data/daily, same definition), not on a fixed count of 3; at 2x usual this cluster will otherwise come every week forever. (2) Optional: log a missed_mover only at 4x usual (about 1.5 a day on 86 names) or +15% in 5 sessions, so the note shows rare moves. (3) No trading rule: following movers was tested again and loses.",
+  "added": "2026-12-12 15:12"
  }
 ]
