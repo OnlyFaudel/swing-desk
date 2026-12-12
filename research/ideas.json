@@ -6,10 +6,10 @@
    "id": "median-target",
    "idea": "Score 'beats the field' against the field's median, so the base rate is exactly one half",
    "origin": "invented",
-   "status": "queued",
+   "status": "testing",
    "why": "a lean can't score; the agents' calls were 85% 'down' in a rising field",
    "added": "2026-12-08",
-   "test": "Time Machine v0"
+   "test": "in use since round 0 (Dec 10): half the field beats the median in every one of 45 frames, so a lean scores nothing"
   },
   {
    "id": "wide-qualifying",
@@ -24,19 +24,19 @@
    "id": "shuffled-twins",
    "idea": "Each contestant races copies of itself with its probabilities dealt to random stocks",
    "origin": "invented",
-   "status": "queued",
+   "status": "testing",
    "why": "an empirical luck bar that keeps the contestant's own lean and turnover",
    "added": "2026-12-08",
-   "test": "Time Machine v0"
+   "test": "in use since round 0, one relabelling per twin held across all frames; checked Dec 11 against 300 contestants with no skill: 5.7% land in the best 5%"
   },
   {
    "id": "block-splits",
    "idea": "Split days in blocks of weeks with a 10-session gap; seal one future day in five by a committed rule",
    "origin": "invented",
-   "status": "queued",
+   "status": "testing",
    "why": "neighbouring days share grade windows; a hold-out inside 87 days is thin unless it grows",
    "added": "2026-12-08",
-   "test": "round 0 file"
+   "test": "the sealed days are in use since round 0 (one day in five by a committed hash); the splits into blocks with gaps wait for round 1"
   },
   {
    "id": "vintage-manuals",
@@ -159,10 +159,10 @@
    "id": "pm-stance-replay",
    "idea": "Every past PM stance replayed against no stance",
    "origin": "brief",
-   "status": "queued",
+   "status": "testing",
    "why": "if stances cost us they go to shadow",
    "added": "2026-12-08",
-   "test": "Time Machine v0"
+   "test": "the PM's calls and stance are a contestant in round 0 (desk_pm): -0.072 +/- 0.031 after 14 days, last of 22, too early to tell"
   },
   {
    "id": "x-official-accounts",
@@ -207,7 +207,7 @@
    "status": "testing",
    "why": "v1's item 1 (callskill.py): 216 calls, no skill shown yet",
    "added": "2026-12-08",
-   "test": "runs daily in shadow"
+   "test": "live since Dec 8 (callskill.py, in shadow). Dec 12: 269 calls on 14 days, right 29% against a 32% base rate, +0.15% against the field (t 0.17, bar 2.45): no skill shown yet"
   },
   {
    "id": "collector-kill-dates",
@@ -234,7 +234,7 @@
    "status": "testing",
    "why": "a stamp check cannot see code that reads tomorrow and files it under an old date; t91 plants exactly that and only the rebuild catches it",
    "added": "2026-12-08",
-   "test": "in use since Dec 8 (t91; every frame written is rebuilt first): 42 frames built in the private repo by Dec 11, none refused for a leak"
+   "test": "in use since Dec 8 (t91; every frame written is rebuilt first): 45 frames built in the private repo by Dec 12, none refused. It did not catch the Dec 12 finding (a wrong delay table is the same in both builds): the record of arrivals did"
   },
   {
    "id": "overnight-pair",
@@ -309,6 +309,15 @@
    "why": "checked Dec 11 on round 0's own frames with 300 contestants that have no skill: the shuffled-twins test is right (5.7% land in the best 5%), but with 13 days 1.0% of them have a daily t over 2.75, three times what the bar assumes, and 0.7% pass both tests. At 22 days it is still about twice. Stricter and cheap.",
    "added": "2026-12-11",
    "test": "an amendment to round 0 before its reading on Jan 8, then the rule for every later round"
+  },
+  {
+   "id": "arrival-stamps",
+   "idea": "Stamp every outside value with the minute our files are recorded to have first held it, and check stored frames against that record",
+   "origin": "invented",
+   "status": "testing",
+   "why": "Dec 12: rebuilding all 45 frames showed three holding oil and gas prices that the delay table called known and the record of arrivals says came the next morning. EIA publishes in weekly batches, so a fixed delay is wrong for most days of the week.",
+   "added": "2026-12-12",
+   "test": "in use since Dec 12 (frames.measured, arrived_late): three frames set aside and rebuilt; EIA's delay raised from 6 to 8 sessions in officialdaily.AVAILABLE"
   }
  ]
 }
