@@ -706,3 +706,14 @@ Rotation: 1 insiders/holders -> 2 government/regulators -> 3 people -> 4 idea la
 - Next run: thread 1 (Form 4s Dec 10-14 from the bot's feed; any LEU S-3/424B/convertible filing). Thread 4 stays blocked until
   halts_history.csv or EIA's power files exist. Record first: Dec 11 CR outcome, Dec 18 S&P index day, Oracle Dec 14, PJM auction
   close Dec 15 / results Dec 22, any EL27-21 order (comments due Dec 17), FERC Dec 17 co-location order (Hunter: agenda E-1).
+
+## 2026-12-12 ~16:45 UTC, thread 1 (insiders and big holders)
+- Owner questions: none open. price files: LINKED (read UEC/CCJ/URA closes only). Web: one search, no page read.
+- Found: UEC CEO Adnani ($125k at $5.00), EVP Melbye ($75k at $5.19) and CFO Man ($52k at $5.20) bought on the open market Dec 11,
+  not on plans, the day after UEC's -15.8% results drop: the first UEC open-market buys in the feed (since Nov 2025). Also only an
+  OKLO GC plan sale (~$7k). No 13D/13G, no LEU raise seen.
+- Verdict: context fact added (insider buying, clusters included, is already rejected 2008-2026; URG's post-fall buys failed too).
+  No test, 0 variants.
+- Next run: thread 2 (government). Record first: Dec 18 S&P index day, Oracle Dec 14, PJM auction close Dec 15 / results Dec 22,
+  any EL27-21 order (comments due Dec 17), FERC Dec 17 co-location order (agenda E-1). Thread 4 still blocked (no
+  halts_history.csv / EIA power files). Optional later: how UEC does vs the miners by Jan 31 after this cluster (descriptive only).
