@@ -513,3 +513,17 @@ Dec 7 JBIC/NEXI + LEU investor day, Dec 11 CR, Dec 15 PJM auction, Dec 21 EL27-1
   (NuScale 13G); USAspending Gen III+ SMR awards; LDA Q4 LD-2s after Jan 20.
 - Next run: thread 4 (ownership and boards). First check: stopgap outcome (lapse or law over the weekend), EL27-21 order, Dec 15
   PJM auction close, Dec 16 EL26-67 answers, Dec 17 PUC and FERC meetings, Hazle Twp result, NuScale lead-plaintiff deadline Jan 11.
+
+## 2026-12-12 04:50 ET, thread 4 (ownership and boards): nothing new
+- Quick check (3 searches, 1 reader on 2 pages): no new 13D/13G or activist stake in our names; the results were old pages (LEU
+  13G, Global X's Dec 2025 UEC 13G/A, the tikr Cameco holders piece), the same ones the Creator logged as old Dec 3-11. Stopgap:
+  Roll Call (Dec 10, 4:24 am) says Thune filed cloture on the House-passed CR (to Mar 19, 344-74) for a vote to advance it
+  Fri Dec 11, with the final vote possibly into the weekend without unanimous consent; the Senate's own package failed cloture
+  45-50. No source dated Dec 11 or later yet, so the Senate result and whether funding lapsed are unknown. Energy-Water is not
+  among the full-year bills in it (MilCon-VA and Legislative Branch are), consistent with desk fact 90.
+- Written: this entry only. Price files linked; no test, 0 variants.
+- DATA REQUESTS FOR THE VM (still open): congress.gov Senate action on the House CR Dec 11-13 (cloture and final roll calls);
+  FERC eLibrary EL27-21 issuances Dec 7-12; PUCT 59399/58000 filings Dec 3-8 and Dec 3 minutes; Hazle Township Dec 7 minutes;
+  EDGAR SC 13D/13G Dec 1-11 (NuScale 13G); USAspending Gen III+ SMR awards; LDA Q4 LD-2s after Jan 20.
+- Next run: thread 5 (contracts, grants, courts, jobs, patents). First check: Senate CR result (lapse or law), EL27-21 order,
+  Dec 15 PJM auction close, Dec 16 EL26-67 answers, Dec 17 PUC and FERC meetings, Hazle Twp result, NuScale lead plaintiff Jan 11.
