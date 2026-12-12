@@ -697,3 +697,12 @@ Rotation: 1 insiders/holders -> 2 government/regulators -> 3 people -> 4 idea la
   (only old auction releases and the EL27-11 filing). No fact, no test, 0 variants.
 - Next run: thread 3 (people). Record first: Dec 11 CR outcome, Dec 18 S&P index day, Oracle Dec 14, PJM auction close Dec 15 /
   results Dec 22, any EL27-21 order (comments due Dec 17), any LEU raise.
+
+## 2026-12-12 ~08:45 UTC, thread 3 (people: quick check)
+- Owner questions: none open. price files: LINKED (not read). Web: two searches, no page read.
+- nothing new: hyperscaler search surfaced only items on file (Meta/Vistra/Oklo/TerraPower Jan 2026, Google/Constellation);
+  Cameco/Kazatomprom/Sprott search surfaced only old items (2025 production figures, Cigar Lake/TEPCO stake, on file). No fact,
+  no test, 0 variants.
+- Next run: thread 1 (Form 4s Dec 10-14 from the bot's feed; any LEU S-3/424B/convertible filing). Thread 4 stays blocked until
+  halts_history.csv or EIA's power files exist. Record first: Dec 11 CR outcome, Dec 18 S&P index day, Oracle Dec 14, PJM auction
+  close Dec 15 / results Dec 22, any EL27-21 order (comments due Dec 17), FERC Dec 17 co-location order (Hunter: agenda E-1).
