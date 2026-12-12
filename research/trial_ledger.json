@@ -3,9 +3,9 @@
  "note": "Every rule variant ever backtested counts as a trial. Add to it whenever research tests something new.",
  "strategies": {
   "patient_levels": {
-   "trials": 40,
+   "trials": 41,
    "sr_var_daily": 0.0011407750552069407,
-   "source": "research_queue 2026-12-04 Mistakes review fix: Patient Level stop at the larger of the support stop or 2.5% / 1.5x the 5-day range, R:R at least 2",
+   "source": "imp-20261210-2",
    "backtest_test_half": {
     "dsr": 0.668,
     "sharpe": 1.56,
@@ -19,7 +19,7 @@
     "ann_pct": 27,
     "maxdd_pct": -10
    },
-   "verdict": "2026-12-05 03:09 night_shift: round 147: Patient Level stop rules on hourly bars from official 15-minute candles 2016-26 (today's 1.2% below the level; 2.5% below entry; 1.5x the 5-day daily range; the widest of the three) x minimum reward:risk 1.5 / 2.0, plus two exit-only versions (today's entry test, wider exit stop); core ten and three newer names, 0.1% costs, per-day clustering, best stock left out -> rejected: the queued fix (wider stop, reward:risk 2) gives 0.18R vs 0.30R per trade in 2021-26, a deeper worst run and about half the trades; the range stop is worse; a 2.5% exit-only stop earns more per trade (+0.77% / +0.60% vs +0.55% / +0.47%) with a proportionally bigger drawdown; simulator not run"
+   "verdict": "2026-12-11 19:30 improver: round 161: live Patient Level rule against riding the field (timing, picking, edge, close-to-close check), by fill day, both halves -> edge clears the bar in both halves (close to close t 3.66 / 3.74); keep as is"
   },
   "relative_value": {
    "trials": 16,
@@ -52,8 +52,9 @@
    "verdict": "2026-11-20: 174 reactor outages at CEG/VST/TLN units since listing (NRC daily power 2019-2026; outage = >=80% to <=30%). Stock vs peers on report day, +1, +5, +10 days: CEG (25 units, n=116) ~0 everywhere (p>0.19). VST n=49 / TLN n=9 show +0.5 to +4.9% but driven by VST's 2024 run vs peers and tiny TLN sample; 32 tests, nothing survives. Verdict: a single outage is not a tradable signal. Keep as context (fleet % running, open outages) and re-test when a big multi-unit or long unplanned outage happens."
   },
   "big_move_followthrough": {
-   "trials": 36,
-   "verdict": "2026-11-20: 1,094 big days (|move|>=2.5 sd or 8%) in the 10 stocks since 2019 (research/big_moves.csv), split market / sector / company-only. Company-only UP spikes fade: -0.7% next day, -1.5% over 5 days, -2.0% over 20 vs the basket (n=370, p<0.02, both halves; 7 of 10 stocks, strongest DNN/NXE/UEC/UUUU/CCJ). Use: don't buy right after a lone spike, let it come back to support. Other buckets: nothing that holds in both halves."
+   "trials": 38,
+   "verdict": "2026-12-12 15:12 hunter: buy misses.py missed_mover day-movers (up >= 2x median |move| of prior 60 sessions) at that close, hold 1 or 5 sessions, excess over the 86-name field's same-window average, 0.10% round trip, averaged by mover day, halves 2016-20/2021-26 -> rejected: 1 session -0.008%/-0.123% (t -0.12/-2.68), 5 sessions -0.040%/-0.153% (t -0.31/-1.47); wrong sign, bar 2.70",
+   "source": "failure_pattern-1bae1bfa56"
   },
   "panic_day_rebound": {
    "trials": 98,
@@ -553,8 +554,9 @@
    "verdict": "2026-11-25 04:25. Health sweep part 2: also on their own guards now: the morning meeting, manage_open (stops/targets on open trades: previously unguarded, a crash there stopped the whole rest of the cycle), the after-hours exit/bank pair, cover_negative, judgment_tick, the 4 weekly reviews (questioner, mistakes, nuclear weekly, red team: were one block), the evening after-hours dip/bank, and intel_tick (Night Watch included). Full cycle run on a copy of the live state with the simulation broker and --force-close: no rule errors. State size 5.0 MB, largest part shadow_desk 2.5 MB (capped at 20,000 trades, so bounded); chats/feeds trimmed already."
   },
   "peer_earnings_sympathy": {
-   "trials": 6,
-   "verdict": "2026-11-25 04:35 (round 31, new: earnings read-through to peers; earn_events.pkl 442 events 2010-2026). Peers in the reporter's group, vs S&P, entry at the reaction-day close, 5d, 0.2% cost; 2010-18 / 2019-26. Reporter +5%: peers same day +5.38 / +3.78, next 5d -3.39% (n 41, t -2.5) / -0.97% (n 123, t -1.4); lagging peers -3.59 / -1.48. Reporter -5%: same day -1.36 / -2.62, next 5d -1.04 (t -1.2) / -0.26. Independent check on 6 big-stock groups (epop_big 620 pops, 2008-26): peers next 5d +0.12% (n 797) / +0.46% (n 577, t 2.0); big sympathy (+3% same day) -0.13 / +1.15: NO fade outside nuclear. Consistent within nuclear but no long trade (we cannot short): fact for the agents (don't buy sympathy pops; trim held peers into them)."
+   "trials": 13,
+   "verdict": "2026-12-12 03:20 night_shift: round 162: peer-led miner drop (one miner -7%+, 4 pts worse than peers, peers -2%+), CCJ/NXE/DNN next 1/5/10 sessions vs SPY, macro split, 2016-20/2021-26 -> no edge (best t+0.95, bar 2.27)",
+   "source": "unanswered-f189c71945"
   },
   "night_round_31_2026_11_25": {
    "trials": 6,
@@ -581,9 +583,9 @@
    "verdict": "2026-11-25 04:55. supply_cut_news, selloff_leadership: both rejected. Options data still only 2 days (Nov 23-24)."
   },
   "level_fill_context": {
-   "trials": 21,
-   "verdict": "2026-12-05 19:15 hunter: practice book (9,959 hourly Patient Levels trades, Jan 2024-Dec 2026), halves at Aug 2025, t on day averages: VIX at the prior close 20/22/25+, VIX up 15%/30% in 5 sessions, hourly range 1.5/2/2.5/3%+ of price, S&P below its 10-day average (10 splits), plus high beta and AI chips against the other groups on the same buy days (2) -> rejected: no split reaches t 2 in either half and the signs flip (largest VIX 20+: t +1.90 older, -0.02 newer); high beta vs rest -0.02R, t -0.23 on the whole record; one era of hourly data, 2016-20 not available; simulator not run (nothing to adopt)",
-   "source": "failure_pattern-f1ce4e275e, failure_pattern-5e3d9b4629"
+   "trials": 24,
+   "verdict": "2026-12-12 11:20 hunter: practice Patient Levels buys in the weakest practice group (lowest 10-session or 20-session official-close basket return, or 10-session 5+ pts below the median group), known at the prior close, vs other groups' buys the same day; halves at Aug 2025, t on day averages -> rejected: best |t| 1.73 (weakest by 10 sessions, newer half, positive sign); bar max(2, sqrt(2 ln 24)) = 2.52",
+   "source": "failure_pattern-abab234b88"
   },
   "night_round_34_2026_11_25": {
    "trials": 9,
@@ -800,9 +802,9 @@
    "source": "influence thread 2"
   },
   "reactor_orders": {
-   "trials": 6,
-   "verdict": "2026-12-02 08:45 explorer: round 128: 8 dated reactor-vendor decisions 2022-26 (Westinghouse foreign wins/loss, NuScale Romania, US $80B for scale); CCJ/BWXT/SMR minus URA, 2-day headline and 20-session drift -> rejected: CCJ +1.4% vs URA on foreign wins (noise-sized), no drift; NuScale wins fade -15%",
-   "source": "explorer run 10"
+   "trials": 7,
+   "verdict": "2026-12-12 00:35 explorer: CCJ minus URA on Dec 8-9 2026 after Westinghouse's Saudi AP1000 offer (official daily), an out-of-sample check of the round 128 rejected fact -> +0.1% / -0.4%: no reaction, consistent with the rejected fact; no rule.",
+   "source": "beat reactor_orders"
   },
   "lockup_expiry": {
    "trials": 60,
@@ -922,6 +924,11 @@
   "bench_returns": {
    "trials": 1,
    "verdict": "2026-12-09: 1 attempts to bring benched ideas back; 1 returned. Latest: https://news.google.com/rss/search?q=%22Centrus+Energy%22+OR+%22LEU+stock%22+whe: passed (answered 3 checks in a row)"
+  },
+  "vol_managed": {
+   "trials": 12,
+   "verdict": "2026-12-12 13:43 weekly_research: round 163: volatility-managed basket exposure w=min(1, trailing-median vol / recent vol), 4 vol measures (21d, 63d, 21d Parkinson range, variance form) x 3 fields (our 10 nuclear, other 74 of the 84, SPY), next-close execution, 0.1% per unit traded, T-bills on cash, halves 2016-20 / 2021-26, alpha over the field month-clustered and Sharpe vs constant mix -> rejected: nuclear 10 alpha -3.92%/yr (t -0.77) / -0.64%/yr (t -0.31) on 21d vol, every measure below a constant mix; related 74 and SPY positive only 2016-20 (2020 crash), flat 2021-26",
+   "source": "weekly research"
   }
  },
  "inbox_applied": [
@@ -949,6 +956,7 @@
   "decisionmakers-2026-12-02-round133",
   "decisionmakers-20261202-state-nuclear-support",
   "exp-20261202-reactor-orders",
+  "exp-20261212-saudi",
   "explorer-2026-12-01-round101",
   "explorer-2026-12-01-round110",
   "explorer-2026-12-01-round115",
@@ -961,12 +969,16 @@
   "explorer-2026-12-05-round151-leveraged-etf-close",
   "explorer-2026-12-06-round157-drop-before-event",
   "explorer-2026-12-06-round157-pjm-run-in",
+  "hunt-20261211-peerdrop",
+  "hunt-20261212-missedmover",
+  "hunt-20261212-weakgroup",
   "hunter-2026-12-01-fuel-upgrades",
   "hunter-2026-12-01-miner-miss-drift",
   "hunter-2026-12-01-round100-second-sector",
   "hunter-2026-12-05-card-median-direction",
   "hunter-2026-12-05-paper-loss-clusters",
   "imp-20261208-earnings-own",
+  "imp-20261211-r161",
   "improver-2026-12-02-pmcalls",
   "improver-2026-12-05-level-v2-calls",
   "improver-2026-12-05-round152-leader-follow",
@@ -975,6 +987,7 @@
   "improver-2026-12-05-round154-headline-bursts",
   "improver-2026-12-05-round155-catch-up",
   "improver-2026-12-05-wake-test",
+  "night-20261212-round162",
   "night-shift-2026-12-04-round142-acquirer-drift",
   "night-shift-2026-12-06-round158-rival-enrichment",
   "nightshift-2026-12-01-round102",
@@ -991,6 +1004,7 @@
   "nightshift-20261202-tbill-parking",
   "nightshift-20261202-uranium-momentum",
   "nightshift-20261202-vix-relief",
-  "weekly-2026-12-05-round150-close-location"
+  "weekly-2026-12-05-round150-close-location",
+  "weekly-20261212-volmanaged"
  ]
 }
