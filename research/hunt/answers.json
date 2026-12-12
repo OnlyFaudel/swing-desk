@@ -633,5 +633,26 @@
   ],
   "confidence": "medium (on 'no evidence of a separate drift'); low on any direction",
   "found_at": "2026-12-11 03:13"
+ },
+ {
+  "for": "unanswered-f189c71945",
+  "question": "Radar: does a UEC-led uranium-peer drop (miners falling 3%+ after a peer's own earnings miss) predict CCJ/NXE/DNN over 5 sessions, separately from macro-led days?",
+  "answer": "No. Tested on official daily prices 2016-2026 (research/hunt_peer_earnings_drop.py): 151 sourced miner results days (memory/hunted_events.json earnings + memory/earnings_dates.json) for CCJ, NXE, DNN, UEC, UUUU; reaction day = results day or next session, whichever moved the reporter more vs SPY; entry at that close, CCJ/NXE/DNN (minus the reporter) next 5 sessions vs SPY after 0.2% cost, targets averaged per day. A) results-led drop (reporter -5%+, other miners -3%+ that day): 2016-20 +0.47% n5 t+0.13; 2021-26 -1.03% n14 t-0.72. B) same without a macro day (S&P down less than 1%): +2.19% n3 / +0.13% n6. C) control, miners -3%+ with no miner results within a session: +0.63% n101 t+0.99 / +0.51% n227 t+1.08 (macro-led, S&P -1%+: +0.72% n42 / +0.93% n74; sector-led: +0.57% n59 / +0.31% n153). Reference, every miner results reaction day: peers next 5d -0.68% n46 t-0.75 / -1.28% n89 t-2.10. Nothing clears the luck bar (family peer_earnings_sympathy, N 6+4=10, bar 2.15) in both halves; results-led drops are too rare (19 days, only 2 led by UEC: 2024-06-11 and 2026-06-09, both followed by peer gains of +2.3% and +6.4%) to tell apart from ordinary sector drops. Plain reading: after a 3%+ miner drop the next week averages slightly up whatever the cause, and results-led drops are not worse in a way the data can show. The Dec 10 2026 UEC case (-15.8%, S&P -2.9% the same day) was a macro-mixed day and is not in the sample yet (needs 5 sessions). Same direction as round 31 (reporter -5%: peers next 5d -1.04 t-1.2 / -0.26).",
+  "cause_kind": "group_move",
+  "published": "",
+  "sources": [
+   "research/hunt_peer_earnings_drop.py (official daily prices, data/daily)",
+   "memory/hunted_events.json",
+   "memory/earnings_dates.json",
+   "research/trial_ledger.json: peer_earnings_sympathy (round 31)"
+  ],
+  "checked": [
+   "5 variants on 2016-20 and 2021-26 (A, B, C plus its macro/sector split, reference)",
+   "clustered by day",
+   "0.2% cost",
+   "no look-ahead: reaction day known at its close"
+  ],
+  "confidence": "medium (the null is clear on the control; the results-led sample is only 19 days)",
+  "found_at": "2026-12-11 23:12"
  }
 ]
