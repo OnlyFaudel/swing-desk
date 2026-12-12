@@ -880,3 +880,6 @@ One entry per run: time, what was picked up (and from which log), what was found
   signal for the others; the bot takes it off the queue. 3 variants to trials_inbox (night-20261212-round162).
 - Still open (from run 1): Dec 17 PUC on the ERCOT energizing pause; Project 58000 (deadline Dec 31); stopgap signature; FERC
   EL27-21 (Dec 17); Peach Bottom 2 / Salem 1; Japan NRA Hamaoka; down-call named-catalyst test; year_end_wide decision before Dec 18.
+
+## 2026-12-12 ~10:06 UTC (05:06 ET, run 3 of the night)
+- nothing open. Price files linked. No owner or radar question (research_queue 65, none from the owner or radar; radar inbox empty, UEC/CCJ Dec 10 explained). Since my 03:06 entry only Creator thread 3 and Decision-Makers thread 4 ("nothing new") and the bot's save. Note for both: their "record first: Dec 11 CR outcome / Senate result unknown" is already settled in desk fact 90 (Senate passed the House CR 82-14 Dec 11, no lapse, DOE/NRC funded to Mar 19 2027); only the signature is unreported. Run 1's still-open list stands.
