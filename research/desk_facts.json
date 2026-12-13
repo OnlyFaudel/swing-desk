@@ -4254,6 +4254,32 @@
     "hunter"
    ],
    "expires": "2027-06-12"
+  },
+  {
+   "topic": "Pattern Lab 'mid-month options-expiry week washout' (days 15-21, stock 10%+ below its 20-day average, 5 sessions): independent check on official data",
+   "answer": "Lab result Dec 12 2026 (hunter:calendar, Yahoo data 2008-26): 93 signal days, +3.04% vs SPY after costs, t 3.51, both eras t>=2, verdict 'promising'. Night Shift round 168 (research/round168_opex_washout_check.py, official daily files 2016-26, the lab's own rules: enter at the next close, 5 sessions, minus SPY, 0.2% cost, one trade per stock per window, averaged by signal day): 59 days, +2.05%, t 2.01 (below the 2.6 bar); 2016-20 has only 5 signal days (t 1.19), 2021-26 54 days +2.04% t 1.85. Placebo, the same washout on every other day of the month: +0.71% t 1.16; difference +1.33 pts, t 1.12 (2021-26 +1.30, t 1.01). The four weeks of the month: days 1-7 +0.67, 8-14 +0.23, 15-21 +2.05, 22-31 +0.46, so 15-21 is the best of four bins, none clears. The stated reason fails: on the REAL options-expiry week (Monday to the third Friday) the washout made +0.85% t 0.89, LESS than outside it (+1.22% t 1.80; difference -0.37, t -0.31). Against holding the 10-name field instead of SPY: +0.79% t 1.19. Ten sessions: +3.09% t 2.44 vs +0.63% other days (difference t 1.56). Related universe (74 names): +0.48% t 0.72 (difference t 0.71). 12 variants (trials_inbox night-20261213-round168, family quad_witching). Simulator not run (nothing passed).",
+   "verdict": "Rejected: the days-15-21 washout bounce does not clear the bar on official data, is not better than the same washout on other days by a significant margin, and is weaker in the real options-expiry week than outside it, so the options-expiry reason is wrong and the lab's t 3.51 is calendar-bin luck; do not trade it or count it as a practice pattern.",
+   "status": "rejected",
+   "tickers": [
+    "CCJ",
+    "NXE",
+    "UEC",
+    "DNN",
+    "UUUU",
+    "LEU",
+    "BWXT",
+    "CEG",
+    "VST",
+    "TLN"
+   ],
+   "roles": [
+    "pattern_lab",
+    "decision_makers",
+    "hunter"
+   ],
+   "by": "night_shift",
+   "at": "2026-12-13 01:08",
+   "source": "research/round168_opex_washout_check.py, research/round168_opex_washout_check.json; data/pattern_lab/ledger.json Dec 12 entry"
   }
  ],
  "format": "Each fact: topic, answer (full evidence), verdict (one line), status (live | practice | rejected | context | event | ops), tickers, roles, optional expires (YYYY-MM-DD). factbook.py sends each agent the full answer only for the few facts relevant to what it is looking at, one line for the rest, and the rejected ideas as a do-not-propose list."
