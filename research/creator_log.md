@@ -726,3 +726,12 @@ Rotation: 1 insiders/holders -> 2 government/regulators -> 3 people -> 4 idea la
 - Next run: thread 3 (people). Record first: Oracle Dec 14, PJM auction close Dec 15 / results Dec 22, FERC Dec 17 open meeting
   (co-location, agenda E-1; EL27-21 comments due Dec 17), Dec 18 S&P index day. Thread 4 still blocked (no halts_history.csv /
   EIA power files).
+
+## 2026-12-13 ~08:45 UTC, thread 3 (people: quick check)
+- Owner questions: none open. price files: LINKED (not read). Web: two searches, no page read.
+- nothing new: hyperscaler/power-deal search surfaced only items on file (Constellation Q3 Peak+/uprates/Crane, Meta-Vistra-Oklo-
+  TerraPower Jan 2026, Google/Constellation, Amazon/Talen FERC); Cameco/Kazatomprom/Sprott search surfaced only 2025 items. No
+  fact, no test, 0 variants.
+- Next run: thread 1 (Form 4s Dec 11-15 from the bot's feed; follow-up on the UEC cluster; any LEU raise). Record first: Oracle
+  Dec 14, PJM auction close Dec 15 / results Dec 22, FERC Dec 17 open meeting (co-location, agenda E-1; EL27-21 comments due
+  Dec 17), Dec 18 S&P index day. Thread 4 still blocked (no halts_history.csv / EIA power files).
