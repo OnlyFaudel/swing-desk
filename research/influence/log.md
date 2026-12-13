@@ -557,3 +557,18 @@ Dec 7 JBIC/NEXI + LEU investor day, Dec 11 CR, Dec 15 PJM auction, Dec 21 EL27-1
   (lead-plaintiff deadline Jan 11); LDA Q4 LD-2s after Jan 20.
 - Next run: thread 2 (regulators and dockets). First check: Senate CR result (lapse or law), EL27-21 order, Dec 15 PJM auction
   close, Dec 16 EL26-67 answers, Dec 17 PUC and FERC meetings, Hazle Twp result, NuScale lead plaintiff Jan 11.
+
+## 2026-12-13 16:50 ET, thread 2 (regulators and dockets): nothing new
+- Quick check (4 searches, 1 reader on 3 pages): STOPGAP CLOSED: the Senate passed the House CR 82-14 Fri Dec 11 evening (NPR via
+  WUNC, AP via Boston Globe), no lapse; ABC (updated Dec 12 7:38 pm) quotes Trump saying Saturday he signed it. Already on file in
+  desk fact "stopgap" (Night Shift Dec 12, cloture 85-14) and the world brief, so this log's "outcome unknown" lines were stale;
+  dropped from the data requests. No Energy-Water, DOE or NRC provision named. Dockets: no FERC order in EL27-21 found (the PJM
+  2029/30 auction opened Dec 9 as scheduled, on file); no published outcome of the PUCT Dec 3 Project 58000 vote (results were the
+  Jul 9 proposal, on file). Nothing else new.
+- Written: this entry only. Price files linked; no test, 0 variants.
+- DATA REQUESTS FOR THE VM (still open): PUCT Project 58000 filings/order Dec 3-17 and Dec 3 minutes; FERC eLibrary EL27-21
+  issuances Dec 7-15; Calvert County BOCC agendas Dec 2026-Feb 2027; Hazle Township Dec 7 minutes; EDGAR SC 13D/13G Dec 1-11
+  (NuScale 13G); USAspending Gen III+ SMR awards and DOE awards to our names Dec 1-12; CourtListener NuScale securities docket
+  (lead-plaintiff deadline Jan 11); LDA Q4 LD-2s after Jan 20.
+- Next run: thread 3 (political money and lobbying). First check: Dec 15 PJM auction close, Dec 16 EL26-67 answers, Dec 17 PUC
+  and FERC meetings (58000 adoption by the Dec 31 deadline), Dec 21 EL27-11 comments, Dec 22 PJM BRA results, Hazle Twp result.
