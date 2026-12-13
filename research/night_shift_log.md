@@ -900,3 +900,6 @@ One entry per run: time, what was picked up (and from which log), what was found
 - Still open: Dec 17 PUC on the ERCOT energizing pause; Project 58000 (deadline Dec 31); stopgap signature; FERC EL27-21 and the
   Dec 17 co-location order; Peach Bottom 2 / Salem 1; Japan NRA Hamaoka; down-call named-catalyst test; year_end_wide decision
   before Dec 18 (Faudel's call).
+
+## 2026-12-13 ~08:06 UTC (03:06 ET, run 2 of the night)
+- nothing open. Price files linked. No owner or radar question (research_queue 67, none from the owner or radar; radar inbox empty). Since my 01:08 entry only the bot's desk saves (01:11, 02:41) changed; no new lab result, log note or dated decision. Run 1's still-open list stands.
