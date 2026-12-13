@@ -180,7 +180,7 @@ def run(start, S, cost=0.002, brake=0.25, brake_mult=0.5, rules=ALLR):
                 continue
             if p['k'] == "panic": done = px >= p['e'] * (1 + P['ptp']) or i - p['i'] >= P['phold']
             if p['k'] == "sharp": done = px >= p['e'] * (1 + P['stp']) or i - p['i'] >= P['shold']
-            if p['k'] in ("fear", "ai", "yearend", "tg"): done = i >= p['x']
+            if p['k'] in ("fear", "ai", "yearend", "tg") or p['k'] in (S.get("extra") or {}): done = i >= p['x']
             if p['k'] == "comeback":
                 stop = p['e'] * P['cstop']
                 if L.iat[i, p['j']] <= stop:
@@ -307,6 +307,13 @@ def run(start, S, cost=0.002, brake=0.25, brake_mult=0.5, rules=ALLR):
             nc = sum(1 for p in pos if p['k'] == "comeback")
             cands = [j for j, t in enumerate(COLS) if t in U and ok.iat[i, j] and j not in held and L.iat[i, j] / C.iat[i - 1, j] - 1 <= P['clow'] and C.iat[i, j] > C.iat[i - 1, j]]
             buy_idea("comeback", [(j, P['csize']) for j in cands[:max(0, 3 - nc)]])
+        for k_, fn_ in (S.get("extra") or {}).items():
+            # a rule under test (research/round165_catchup_sim.py): fn_(i, held) -> ([(j, frac)], exit index) or None;
+            # bought at today's close, sold at the close of the exit index
+            if k_ in rules:
+                got = fn_(i, held)
+                if got:
+                    buy_idea(k_, got[0], got[1])
         ex = sum(lotval(p) for p in pos)
         pc = S.get("park_cap")
         state['parked'] = max(0.0, min(cash, pc * val - ex)) if pc is not None else cash
