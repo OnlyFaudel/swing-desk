@@ -717,3 +717,12 @@ Rotation: 1 insiders/holders -> 2 government/regulators -> 3 people -> 4 idea la
 - Next run: thread 2 (government). Record first: Dec 18 S&P index day, Oracle Dec 14, PJM auction close Dec 15 / results Dec 22,
   any EL27-21 order (comments due Dec 17), FERC Dec 17 co-location order (agenda E-1). Thread 4 still blocked (no
   halts_history.csv / EIA power files). Optional later: how UEC does vs the miners by Jan 31 after this cluster (descriptive only).
+
+## 2026-12-13 ~00:45 UTC, thread 2 (government: quick check)
+- Owner questions: none open. price files: LINKED (not read). Web: two searches, no page read.
+- nothing new: NRC's release list surfaced nothing past 26-085 (GLE Paducah, on file) and the 2026 licensing-overhaul items (on
+  file); the FERC co-location search surfaced only the Dec 2025 PJM order and its law-firm write-ups, no Dec 17 2026 order yet and
+  no EL27-21 order. No fact, no test, 0 variants.
+- Next run: thread 3 (people). Record first: Oracle Dec 14, PJM auction close Dec 15 / results Dec 22, FERC Dec 17 open meeting
+  (co-location, agenda E-1; EL27-21 comments due Dec 17), Dec 18 S&P index day. Thread 4 still blocked (no halts_history.csv /
+  EIA power files).
