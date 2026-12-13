@@ -540,3 +540,20 @@ Dec 7 JBIC/NEXI + LEU investor day, Dec 11 CR, Dec 15 PJM auction, Dec 21 EL27-1
   CourtListener NuScale securities docket (lead-plaintiff deadline Jan 11); LDA Q4 LD-2s after Jan 20.
 - Next run: thread 1 (local and state). First check: Senate CR result (lapse or law), EL27-21 order, Dec 15 PJM auction close,
   Dec 16 EL26-67 answers, Dec 17 PUC and FERC meetings, Hazle Twp result, NuScale lead plaintiff Jan 11.
+
+## 2026-12-13 04:50 ET, thread 1 (local and state): one old item filed, nothing else new
+- Quick check (2 searches, 1 reader on 1 page): Senate CR result still not findable (results were the Aug 2026 stopgap); outcome
+  (lapse or law) unknown. Local: found an item missing from our files: Calvert County (MD) commissioners unanimously approved a
+  six-month data-center moratorium on Aug 18 2026 (WJLA) after Amazon dropped its on-site data centers at Calvert Cliffs in early
+  Aug; three incumbent commissioners lost June primaries to project opponents. It predates and does not touch CEG's Sep 30 grid
+  PPA with Amazon (690 MW); it matters only for a future co-located campus there. Other hits (Colleton SC, Carson County/Fermi,
+  Linn County/Duane Arnold rezoning recommendation) are not our names or are already on file (Fermi).
+- Written: map entity (Calvert County Board of County Commissioners) + upcoming decision 2027-02-18 (moratorium ends, approximate,
+  end date not published); desk fact (event, CEG, expires 2027-02-28). No test, 0 variants. Price files linked.
+- DATA REQUESTS FOR THE VM (still open): congress.gov Senate action on the House CR Dec 11-13 (cloture and final roll calls,
+  enactment); Calvert County BOCC agendas Dec 2026-Feb 2027 (moratorium extension or data-center zoning text); FERC eLibrary EL27-21
+  issuances Dec 7-12; PUCT 59399/58000 filings Dec 3-8 and Dec 3 minutes; Hazle Township Dec 7 minutes; EDGAR SC 13D/13G Dec 1-11
+  (NuScale 13G); USAspending Gen III+ SMR awards and DOE awards to our names Dec 1-12; CourtListener NuScale securities docket
+  (lead-plaintiff deadline Jan 11); LDA Q4 LD-2s after Jan 20.
+- Next run: thread 2 (regulators and dockets). First check: Senate CR result (lapse or law), EL27-21 order, Dec 15 PJM auction
+  close, Dec 16 EL26-67 answers, Dec 17 PUC and FERC meetings, Hazle Twp result, NuScale lead plaintiff Jan 11.
