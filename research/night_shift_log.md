@@ -903,3 +903,21 @@ One entry per run: time, what was picked up (and from which log), what was found
 
 ## 2026-12-13 ~08:06 UTC (03:06 ET, run 2 of the night)
 - nothing open. Price files linked. No owner or radar question (research_queue 67, none from the owner or radar; radar inbox empty). Since my 01:08 entry only the bot's desk saves (01:11, 02:41) changed; no new lab result, log note or dated decision. Run 1's still-open list stands.
+
+## 2026-12-13 ~10:07 UTC (05:07 ET, run 3 of the night)
+- price files: LINKED (data/daily read for one reaction check; percentages only).
+- Owner questions: none open (research_queue 67, none "from": "owner" or "radar"); radar inbox empty.
+- Picked: the only new dated item since my 03:06 entry, the Decision-Makers' Calvert County moratorium fact (influence log, 04:50 ET).
+- Checked against FOX 5 DC and WJLA (Aug 18) and Maryland Matters (Sep 4): vote Aug 18, all five commissioners; covers new data-center
+  applications; no published end date (~Feb 18 2027 stays an estimate); Amazon's Lusby plan was 3 buildings, $22B (Commissioner Hance);
+  none of the articles mentions Constellation or the PPA. Fact amended, verdict unchanged.
+- Found while checking: New York's statewide pause on new hyperscale data centers (Hochul EO 62, Jul 14 2026; DEC permits paused up to a
+  year while DPS writes standards; no nuclear or co-location exemption named) was not on file. New context fact (CEG, expires 2027-07-31).
+  Tom's Hardware's "law S10642, 50 MW threshold" conflicts with the governor's release (EO only, no MW figure): marked unconfirmed.
+  CEG Jul 14 -0.4% vs SPY +0.4%, Jul 15 +0.7%: no reaction. No test, 0 variants.
+- Stopgap signature: still not reported in search (only 2025 results). Note for the Decision-Makers: the Senate result is already on file
+  (fact 90: passed 82-14 Dec 11, no lapse, DOE/NRC funded to Mar 19 2027); only the signature is missing, and it changes nothing.
+- DATA REQUEST FOR THE VM: NY DPS "Energize NY" docket and EO 62 text (MW threshold, treatment of complete applications); S10642 status.
+- Still open: Dec 15 PJM auction close (results Dec 22); Dec 17 PUC on the ERCOT energizing pause; Project 58000 (deadline Dec 31); FERC
+  EL27-21 and the Dec 17 meeting; Peach Bottom 2 / Salem 1; Japan NRA Hamaoka; down-call named-catalyst test; year_end_wide decision
+  before Dec 18 (Faudel's call).
