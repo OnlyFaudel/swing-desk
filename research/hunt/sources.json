@@ -1234,5 +1234,60 @@
   "answer": "The common cause is the definition, not the market or a blind spot. A missed_mover is an up day of at least 2x the median |daily move| of the prior 60 sessions (about 1.35 standard deviations) or +15% in 5 sessions; on the 86-name field that is 12.9% of stock-days since 2016: 10.7 movers a day, about 213 per 20 sessions (10th-90th percentile 136-294). Every 20-session window since 2016 has had 54 or more. The last 4 weeks were ordinary or quiet: 9.95 a day (Dec 1-11: 9.8 a day; the log kept 66 because misses.py keeps 12 a day at most and skips what we own). 'Nervous' days (VIX known at the close >= 20) run 11.9 a day against 9.8 below 20: more movers when everything moves more, nothing special. Repeat names are just the volatile ones (ASPI 21.5% of days, NNE 20.6%, OKLO 19.5%, SMR 19.4%, LEU 17.7%); a mover in the prior 20 sessions lifts the chance from 9.1% to 12.8%. Catching them after the fact loses: buying a day-mover at that close and holding 1 session made -0.01% / -0.12% a trade against the field after 0.10% cost (t -0.12 / -2.68 by mover day; 2016-20 / 2021-26), 5 sessions -0.04% / -0.15% (t -0.31 / -1.47); catching them before means forecasting a 1.35-sd up day, which big_move_precursors (19 trials, Nov 23) found comes equally with big falls. Stricter thresholds on 2021-26: 3x usual = 71 per 20 sessions (last 20: 65), 4x = 30 (34), 5x = 14 (17): nothing unusual at any level.",
   "fix_proposal": "For the Improver (failures.py/misses.py are not the Hunter's to change): (1) failures.weekly should send a missed_mover cluster only when its 28-day count is above the field's own 90th percentile for that window (from data/daily, same definition), not on a fixed count of 3; at 2x usual this cluster will otherwise come every week forever. (2) Optional: log a missed_mover only at 4x usual (about 1.5 a day on 86 names) or +15% in 5 sessions, so the note shows rare moves. (3) No trading rule: following movers was tested again and loses.",
   "added": "2026-12-12 15:12"
+ },
+ {
+  "for": "data_gap-8acd0274c6",
+  "need": "Texas PUC Docket 59399 final order on Comanche Peak - Amazon 1,200 MW: its date, and whether it was an open-meeting vote or a default approval",
+  "source": "Primary: the final order, PUCT Interchange Docket 59399 item 106 (dated Dec 11 2026). Read through: Energy News Beat (Clark Savage, published 2026-12-12 13:06 UTC = 08:06 ET), which cites item 106 and the Dec 11 open-meeting memo; agreeing: The Circuitry brief (Dec 12), the Cutrer Labs hub headline (Dec 11: 'PUCT approves ... with a stronger dispatchable capacity condition'), the weekly research round-up (desk fact, Dec 12). Before the meeting: Texas Dispatch (Dec 10 08:00 CST) and Second Order (Dec 11) give the docket's run-up: proposed order Dec 1 (item 95), applicants' corrections Dec 4 (item 99), revised proposed order Dec 7 (item 100), open-meeting notice Dec 8 (item 101), corrections by applicants, staff and Oncor Dec 10 (item 105).",
+  "url": "https://interchange.puc.texas.gov/Documents/59399_106_1708981.PDF",
+  "also": [
+   "https://energynewsbeat.co/ai/texas-puc-approves-amazons-1200-mw-data-center-deal-at-the-comanche-peak-nuclear-plant/",
+   "https://thecircuitry.to/brief/04681bbc-932e-498d-b7ab-32274b2acfdc",
+   "https://datacenters.cutrerlabs.com/intel/2026-12-puc-59399-comanche-peak-amazon-corrections-proposed-order/",
+   "https://secondorderbytkn.substack.com/p/amazons-1200-megawatts-at-comanche",
+   "https://thetexasdispatch.com/public-utility-commission-december-11-2026-comanche-peak-amazon-net-metering/",
+   "https://ftp.puc.texas.gov/public/puct-info/agency/om/121126Final.pdf",
+   "https://interchange.puc.texas.gov/search/filings/?UtilityType=A&ControlNumber=59399&ItemMatch=Equal&DocumentType=ALL&SortOrder=Descending"
+  ],
+  "cost": "free",
+  "how": "public PDF on the PUCT Interchange (orders are filed per control number); the filings list (HTML) gives item numbers and filed times",
+  "terms_ok": false,
+  "terms_note": "State public-records site; its terms and robots file still not read by the Hunter, and the Hunter's fetch of item 106 asked for an approval (not answered, not retried). False until someone reads them; the VM's plain GET is the route.",
+  "answer": "Decided at the Dec 11 2026 open meeting, NOT by default: the final order (item 106) is dated Dec 11, one day before the Dec 12 statutory deadline (PURA 39.169(e)), listed as item 4 on that meeting's memo, and carries all five commissioners' signatures (Gleeson, Jackson, Hjaltman, Johnson, Rhode per the Dec 10 preview); it records no vote tally or dissent (Energy News Beat). Terms reported: all six ERCOT conditions kept (the applicants' offer to substitute their own commitments was rejected); Amazon fully curtails within 30 minutes of an ERCOT instruction (10 minutes if it certifies it can: one source only); Comanche Peak keeps all its available capacity, no less than before the deal, offered to ERCOT dispatch; no demand-response products for the load; review in 36-60 months; load about 100 MW from about Oct 2027 to 1,200 MW about Oct 2031; ERCOT reserve-margin cost 0.09-0.83 points through winter 2030/31. Confidence: high that it was approved on Dec 11 by the commission (four independent pages, no page reports a default); medium on the exact signature and item-number details (one secondary source; the primary PDF was not read). RuntimeWire's headline 'Texas regulators defer Amazon's nuclear power case ahead of December 12th deadline' could not be read (Pro access; the fetch returned only site metadata) and most likely refers to the Dec 3 relisting; not used.",
+  "plug_in": "VM, on each PUCT open-meeting day and the two days after: GET the 59399 (and any tracked control number's) filings list sorted descending; report new items filed on/after the meeting date whose description contains Order, Memorandum or Notice of Approval, with item number and filed time; for an order, read its last page for 'Signed at Austin, Texas the __ day of __' and the signatures. Confirm now: item 106's signing date and signatures, and its filed time (the first time the outcome was public on the PUCT's own site). Until read, the desk keeps the secondary-source answer above.",
+  "status": "proposed",
+  "found_at": "2026-12-12 19:25"
+ },
+ {
+  "for": "data_gap-604ba17766",
+  "need": "why Cameco CCJ shares fell about 5% on 2026-12-10",
+  "source": "Not a missing source: already answered by the Hunter on 2026-12-10 19:09 ET (research/hunt/answers.json, for unanswered-efef72870b; log.md entry of that time).",
+  "url": "https://www.fool.com/coverage/stock-market-today/2026/12/10/stock-market-midday-dec-10-markets-slide-on-inflation-data-and-caterpillar-falls-6/",
+  "also": [
+   "https://www.cameco.com/media/news"
+  ],
+  "cost": "free",
+  "how": "the desk's own answers.json plus official daily closes (data/daily); Cameco's own news page for company news",
+  "terms_ok": true,
+  "answer": "No Cameco story. Dec 10 was a broad sell-off (SPY -2.9%, QQQ -3.2%, SMH -5.1%; November CPI 3.7% y/y feeding worry of a January Fed hike; AI-power names under scrutiny) and the uranium group fell with it (URA -5.3%, URNM -4.6%, NXE -3.1%, DNN -4.6%, UUUU -7.6%, LEU -7.2%; UEC -15.8% on its own results, unanswered-7e7723b8f3). CCJ's betas (Jun 1-Dec 9 2026) to SPY and URNM together predict -4.9% vs -5.0% actual. Cameco's news page had nothing Dec 9-10 (a sponsorship item only).",
+  "plug_in": "Radar: before searching the web for a core name's move, read research/hunt/answers.json for that ticker and date (answers are keyed by 'for' and carry the question text with ticker and date) and the group's same-day moves from data/daily; when the name's move is within about 1 sd of its SPY+URNM beta fit, record cause_kind group_move without a web lookup. No new outside source needed.",
+  "status": "proposed",
+  "found_at": "2026-12-12 19:25"
+ },
+ {
+  "for": "data_gap-a486ed8359",
+  "need": "uranium stocks news 2026-12-09 and 2026-12-10",
+  "source": "Not a missing source: already answered by the Hunter on 2026-12-10 19:09 ET (research/hunt/answers.json, for unanswered-efef72870b; log.md entry of that time).",
+  "url": "https://www.fool.com/coverage/stock-market-today/2026/12/10/stock-market-midday-dec-10-markets-slide-on-inflation-data-and-caterpillar-falls-6/",
+  "also": [
+   "https://www.cameco.com/media/news"
+  ],
+  "cost": "free",
+  "how": "the desk's own answers.json plus official daily closes (data/daily); Cameco's own news page for company news",
+  "terms_ok": true,
+  "answer": "No Cameco story. Dec 10 was a broad sell-off (SPY -2.9%, QQQ -3.2%, SMH -5.1%; November CPI 3.7% y/y feeding worry of a January Fed hike; AI-power names under scrutiny) and the uranium group fell with it (URA -5.3%, URNM -4.6%, NXE -3.1%, DNN -4.6%, UUUU -7.6%, LEU -7.2%; UEC -15.8% on its own results, unanswered-7e7723b8f3). CCJ's betas (Jun 1-Dec 9 2026) to SPY and URNM together predict -4.9% vs -5.0% actual. Cameco's news page had nothing Dec 9-10 (a sponsorship item only).",
+  "plug_in": "Radar: before searching the web for a core name's move, read research/hunt/answers.json for that ticker and date (answers are keyed by 'for' and carry the question text with ticker and date) and the group's same-day moves from data/daily; when the name's move is within about 1 sd of its SPY+URNM beta fit, record cause_kind group_move without a web lookup. No new outside source needed.",
+  "status": "proposed",
+  "found_at": "2026-12-12 19:25"
  }
 ]
