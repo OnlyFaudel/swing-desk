@@ -463,6 +463,55 @@
    "why": "Round 161 (live engine on official hourly bars, core 10, 0.1% costs, t by fill day): 6,804 trades; edge over riding the field +0.43% t 5.48 (2016-20), +0.33% t 4.29 (2021-26); close to close, without the in-bar fill price, +0.26% t 3.66 and +0.30% t 3.74; bar 2.80 (patient_levels N about 51). 2021-26 comes from timing (t 3.79), picking only t 1.63. Live 0 of 5 has p 0.11 at its 35% win rate. Not modelled: live volume filter, basket gate, 3:30 PM cutoff. 1 trial.",
    "family": "patient_levels",
    "for": "imp-20261210-2"
+  },
+  {
+   "id": "imp-20261212-panic-distress",
+   "at": "2026-12-12 19:14",
+   "by": "improver",
+   "kind": "failed",
+   "what": "Panic rule: skipping stocks already 60-80% under their 1-year high (the EXE bankruptcy case) would have cut the best rebounds, not the bad ones; no change",
+   "why": "Round 164, every panic signal 2017-26 graded as the live rule trades it, 0.2% costs, dark lots -90%. At 80%: the 34 buys it removes averaged +10.1% vs +3.4% for the 1,101 it keeps, up in both halves; the independent check on 700 big stocks agrees (removed +7.1%, t 4.1). EXE's own 2020 buys were mostly big winners (+91%, +99%) until the last two went dark. 6 trials, bar 3.03.",
+   "family": "panic_day_rebound",
+   "for": "imp-20261210-1"
+  },
+  {
+   "id": "imp-20261212-catchup-sim",
+   "at": "2026-12-12 19:14",
+   "by": "improver",
+   "kind": "failed",
+   "what": "Catch-up at the close (a miner lagging the others on an up day): fails in the whole-account simulator; not built",
+   "why": "Round 165: round 155's edge came from sub-$3 shares. 81 of 156 laggard signals were DNN, UEC, NXE or UUUU under $3 or thin; the 56 tradeable trades averaged +0.16% (t 0.28), -0.05% without UEC and NXE. Live sizing with it at 10%: 2016-20 13.84%/yr, worst -17.7% vs 13.99% / -17.2% without; 2021-26 18.73% vs 18.57%. Account worse in one half: fails. 2 trials (catch_up N 15, bar 2.33).",
+   "family": "catch_up",
+   "for": "imp-20261205-1"
+  },
+  {
+   "id": "imp-20261212-shortint",
+   "at": "2026-12-12 19:14",
+   "by": "improver",
+   "kind": "benched",
+   "what": "Data audit: FINRA short interest doesn't predict our stocks' next two weeks (13 months saved); benched until the backfill",
+   "why": "Round 166: 27 stocks, 26 settlements, counted from 9 sessions after each settlement; rank corr with the next 10 sessions (net of the same stocks) -0.05 (t -0.99) for the change in shares short and -0.04 (t -0.77) for days to cover; bar 2.0, 2 trials. Single period only.",
+   "family": "short_interest",
+   "for": "data audit"
+  },
+  {
+   "id": "imp-20261212-sim-hook",
+   "at": "2026-12-12 19:14",
+   "by": "improver",
+   "kind": "fixed",
+   "what": "The whole-account simulator takes a rule under test without editing it (S['extra']); test t96 checks it buys at the close and sells on its exit day",
+   "why": "Needed to put round 155's catch-up next to every live rule; no change to any existing run (baseline unchanged when the hook is empty). t96 fails on the old simulator.",
+   "family": "catch_up"
+  },
+  {
+   "id": "imp-20261212-results-days",
+   "at": "2026-12-12 19:20",
+   "by": "improver",
+   "kind": "benched",
+   "what": "Cutting size into a company's results day: no case in the simulator; benched until older results dates are saved",
+   "why": "Round 167: of 160 simulator trades in our 10 names with known results dates, 10 held through results and made +12.4% avg (9 won; LEU Nov 2025 -19.0%) vs +3.0% for the rest. Skipping them would have cost about $624 of the simulator's gains. Only 10 trades from 7 buy days, all 2024-26: one half. The card's hedge check on LEU stays as is. 1 trial (event_cards).",
+   "family": "event_cards",
+   "for": "imp-20261208-2"
   }
  ]
 }

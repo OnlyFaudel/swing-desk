@@ -357,7 +357,7 @@
    "by": "chat",
    "family": "galapagos_species",
    "n": 8,
-   "what": "round 131: the Gal\u00e1pagos' first 8 code species (one definition each, no parameter search), history-tested on official prices 2016-20 and 2021-26",
+   "what": "round 131: the Galápagos' first 8 code species (one definition each, no parameter search), history-tested on official prices 2016-20 and 2021-26",
    "verdict": "8 born, 0 turned away as copies; they trade in shadow until phase 2's gate opens",
    "for": "galapagos phase 2"
   },
@@ -740,6 +740,46 @@
    "what": "buy misses.py missed_mover day-movers (up >= 2x median |move| of prior 60 sessions) at that close, hold 1 or 5 sessions, excess over the 86-name field's same-window average, 0.10% round trip, averaged by mover day, halves 2016-20/2021-26",
    "verdict": "rejected: 1 session -0.008%/-0.123% (t -0.12/-2.68), 5 sessions -0.040%/-0.153% (t -0.31/-1.47); wrong sign, bar 2.70",
    "for": "failure_pattern-1bae1bfa56"
+  },
+  {
+   "id": "imp-20261212-panic-distress",
+   "at": "2026-12-12 19:14",
+   "by": "improver",
+   "family": "panic_day_rebound",
+   "n": 6,
+   "what": "round 164: skip a panic buy when the stock is 60/70/80%+ under its 252-session high (known at the buy); every panic signal graded uncapped (close buy, +10% close or day 6, dark = -90%, 0.2%), 84-name panic universe + 700 wide big stocks as the check",
+   "verdict": "rejected: the buys it removes did BETTER than the ones it keeps. 80%: removed 34 trades +10.1% (kept 1,101 +3.4%), positive in both halves; wide check removed 67 trades +7.1% t 4.1 vs kept +1.1%. Filter would cut the best rebounds",
+   "for": "imp-20261210-1"
+  },
+  {
+   "id": "imp-20261212-catchup-sim",
+   "at": "2026-12-12 19:14",
+   "by": "improver",
+   "family": "catch_up",
+   "n": 2,
+   "what": "round 165: round 155's catch-up (miner lagging the other four by 5+ pts at 3:45 PM on a +2% day, close to next close) inside the whole-account simulator at 10% and 20% of the account, today's sizes and live sizing",
+   "verdict": "rejected: only 56 of 136 signal days are tradeable (81 of 156 laggard signals are under $3 or thin: DNN, UEC, NXE, UUUU in 2016-20); the tradeable trades +0.16% avg t 0.28, without UEC and NXE -0.05%; live sizing 2016-20 13.99%/yr worst -17.2% -> 13.84% / -17.7% (10%), 2021-26 18.57 -> 18.73%. Account worse in 2016-20",
+   "for": "imp-20261205-1"
+  },
+  {
+   "id": "imp-20261212-shortint",
+   "at": "2026-12-12 19:14",
+   "by": "improver",
+   "family": "short_interest",
+   "n": 2,
+   "what": "round 166 (data audit): FINRA short interest (27 stocks, 26 settlements Oct 2025-Nov 2026, counted from 9 sessions after settlement): rank by change in shares short / days to cover vs the next 10 sessions net of the same stocks",
+   "verdict": "rejected (single period, small): rank corr -0.047 t -0.99 and -0.044 t -0.77, top minus bottom fifth -0.58% / -1.00%, bar 2.0",
+   "for": "data audit"
+  },
+  {
+   "id": "imp-20261212-results-days",
+   "at": "2026-12-12 19:20",
+   "by": "improver",
+   "family": "event_cards",
+   "n": 1,
+   "what": "round 167: simulator trades (today's sizes) in our 10 names held over a results day (memory/earnings_dates.json past dates) vs the rest, as the case for skipping or halving entries into results",
+   "verdict": "no case to cut: 10 held-through trades +12.4% avg (9 of 10 won, worst LEU -19.0%) vs 150 others +3.0%; t of the difference +2.12 the wrong way for a cut; 7 of the 10 come from 2 buy days. One half only (2016-20 has 3 dates)",
+   "for": "imp-20261208-2"
   }
  ]
 }

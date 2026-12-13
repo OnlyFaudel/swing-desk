@@ -342,3 +342,46 @@ what's next.
 - Not done: catch-up through the simulator (imp-20261205-1); EXE distress filter (imp-20261210-1); LEU results days
   (imp-20261208-2); no breeding child.
 - Next: catch-up through the simulator; the panic rule's distress filter; patient levels into a whole-account run.
+
+## 2026-12-12 19:07, Saturday (weekend run)
+
+- Price files: linked. Rollbacks: none since Dec 11 (bot entries Dec 11 18:55, 18:58 and Dec 12 10:38 are starts).
+  Event, schedule and job requests: none open (all keys in events_done.json). Claim checks: nothing new since Dec 5.
+  Watchdog: only the old Dec 3 Plant report miss; rule_errors empty.
+- **Failed: distress filter for the panic rule** (imp-20261210-1, round 164, 6 trials, bar 3.03). Every panic signal
+  2017-26 graded as the live rule trades it (close buy, +10% close or day 6, dark lots -90%, 0.2% costs), 84-name panic
+  universe. Skipping stocks already 60/70/80%+ under their 252-session high removes the BEST buys: at 80%, 34 removed
+  trades averaged +10.1% vs +3.4% for the 1,101 kept, positive in both halves; independent check on 700 wide big
+  stocks: removed 67 trades +7.1% (t 4.1) vs kept +1.1%. EXE's 2020 buys were mostly big winners (+91%, +99%, +30%)
+  until the last two went dark. Deeply beaten stocks rebound hardest; the bankruptcy tail is rare (EXE, once in 10
+  years). No change; the -90% dark booking already prices it.
+- **Failed: catch-up at the close through the whole-account simulator** (imp-20261205-1, round 165, 2 trials, catch_up
+  N 15, bar 2.33). Round 155's edge lived in sub-$3 shares: 81 of 156 laggard signals were DNN, UEC, NXE or UUUU under
+  $3 or thin (the simulator's $3 / $5M filter). Tradeable trades: 56, +0.16% (t 0.28), without UEC and NXE -0.05%.
+  Live sizing + catch-up 10%: 2016-20 13.84%/yr worst -17.7% vs 13.99% / -17.2%; 2021-26 18.73% vs 18.57%, same worst
+  drop. Worse in one half: not built. Added a hook for rules under test to the simulator (S["extra"]), checked in t96.
+- **Data audit: short interest benched** (round 166, 2 trials, new family short_interest, bar 2.0). 27 stocks x 26
+  settlements, counted 9 sessions after settlement: rank corr with the next 10 sessions net of the same stocks -0.05
+  (t -0.99) for the change in shares short, -0.04 (t -0.77) for days to cover. Single period, 13 months: retest after
+  the FINRA backfill. Option chains and the vault still too new; 8-K item numbers not saved yet.
+- Review:
+  - Trades: none since Dec 10 (21 in all). Account $1,041.44 since Nov 20 (+4.1%, worst -2.4%) vs 1x S&P -1.5%.
+  - Misses: Friday's MOD +77% over 5 sessions (third in 4 weeks) went to the Hunter, who found missed movers are the
+    definition's base rate (Dec 12, 2 variants rejected); AVGO and META one-offs.
+  - Skipped setups: level buys still PAUSED (basket -5.5% under its 10-day average on the last log line).
+  - Exits: nothing new.
+  - Sizing: all New except ai_power; panic_rebound 60 bets t 1.86 vs bar 3.03. Twin -5.8% vs our book -2.03% since Dec 1
+    (twin 0 of 2 weeks, 12% win rate).
+  - Sources: event calendar built Dec 11; next week PPI Tue 8:30, bill auctions Mon.
+  - Spend: $9.87 this month, $14.16 of the $29.50 prepaid credit (flagged Dec 10; Faudel's call).
+  - Agents: Level 2 right of 50 graded calls, Scout 13 of 46; candidates for PM (Dec 2) and Level (Dec 5) are already on
+    the bench (imp-20261202-4/5). No new candidate tonight.
+  - Playbook: 337 card-stock pairs, 49 thin; 78 non-thin pairs went the other way in 2026 (e.g. restart and supply_cut
+    on CCJ, DNN, LEU, NXE). Cards are context only; not re-tested tonight.
+- **Benched: cutting size into results days** (imp-20261208-2, round 167, 1 trial, event_cards). Of 160 simulator
+  trades in our 10 names with known results dates, 10 held through a results day: +12.4% avg, 9 won (LEU Nov 2025
+  -19.0%), vs +3.0% for the other 150; skipping them would have cost about $624 of simulated gains. Tiny and one half
+  (7 buy days, 2024-26; 2016-20 has 3 dates): retest when 8-K item 2.02 dates back to 2016 are saved (imp-20261205-4).
+- Not done: patient levels into a whole-account run (imp-20261211-1); CPI/PCE surprise split (imp-20261203-1); no
+  breeding child (nothing new to breed around).
+- Next: patient levels' history into sizing; the CPI and PCE surprise split before January's CPI; the EDGAR 8-K dates.

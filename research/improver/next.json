@@ -2,37 +2,6 @@
  "about": "The Improver's queue (research/improver/next.json). Items: id, what, why, source, status (open | testing | shipped | failed | benched), family, added, updated. The 3 most important open items come first: the bot's 8:45 PM 'Before the open' post shows them as what the team is improving next.",
  "items": [
   {
-   "id": "imp-20261205-1",
-   "what": "Catch-up at the close: run it through the whole-account simulator before anything is built",
-   "why": "Round 155: a miner lagging the other four by 5+ points at 3:45 PM on a day they are up 2%+, bought at the close and sold at the next close, made +1.03% after costs (t 2.62, bar 2.26, both halves up, 136 days in 11 years). Proves it: the simulator's account is not worse on return and worst drop with it as a small rule; it survives without UEC and NXE; the closing-auction fill is realistic at 3:50 PM. Kills it: any of those failing, or since-2021 staying near t 1.4 with 2027 data. If it passes, it becomes a code island in shadow.",
-   "source": "round 155, Faudel Dec 3",
-   "status": "open",
-   "family": "catch_up",
-   "added": "2026-12-05",
-   "updated": "2026-12-05"
-  },
-  {
-   "id": "imp-20261210-1",
-   "what": "Panic rule kept buying a stock heading into bankruptcy: EXE (old Chesapeake) 11 panic buys from Jan to June 2020, the last the session before it went dark",
-   "why": "The 11 buys: -27.2, -16.7, +37.9, -15.2, -1.0, +51.9, -40.0, +23.6, +15.5, -38.5, then -90% (assumed). Test a distress filter known on the day (e.g. down more than 80% from its 1-year high, or a going-concern / Chapter 11 8-K on EDGAR before the buy) across the whole wide universe: kills it if the filter removes as many good rebounds as bad ones (both halves, after costs, simulator not worse).",
-   "source": "improver, Dec 10 dark-lots test",
-   "status": "open",
-   "family": "panic_day_rebound",
-   "added": "2026-12-10",
-   "updated": "2026-12-10"
-  },
-  {
-   "id": "imp-20261210-2",
-   "what": "Patient-level buys: 0 wins in 5 since Dec 4 (avg -1.49%, all stopped out); what is the setup's tested record and tier?",
-   "why": "LEU -2.16, CCJ -1.64, LEU -1.63 and two more, all stop losses within 1-2 days, while the basket was falling. Proves a problem: the setup's own history (setup_log fills) below zero after costs with the basket under its 10-day average, and the live pause (added for that) not covering the entries that lost. Kills it: losses all inside the paused regime's known cost, or too few bets (graded as one bet per week).",
-   "source": "improver review Dec 10",
-   "status": "failed",
-   "family": "patient_level",
-   "added": "2026-12-10",
-   "updated": "2026-12-11",
-   "result": "No change: 0 for 5 live is what a 35%-win setup does about 1 time in 9 (p 0.11). Round 161: the tested rule beats riding the field in both halves, close to close (edge +0.26%/trade t 3.66 in 2016-20, +0.30% t 3.74 in 2021-26, bar 2.80); 2021-26 is timing (t 3.79), not picking (t 1.63)."
-  },
-  {
    "id": "imp-20261211-1",
    "what": "Patient levels size from no history: sizing shows history_bets 0, so it sits at 1/4 size although round 161 finds an edge over the field (t 5.09 close to close, 6,804 trades)",
    "why": "Its tier is earned from the daily simulator's weekly bets, which has no hourly level buys; the 2016-26 hourly record exists (round 147/161) but never reaches sizing",
@@ -44,15 +13,69 @@
    "proof": "Put the hourly level buys (with the live basket gate and volume filter) into a whole-account run next to the daily rules; ship a history record only if the account's return rises and its worst drop doesn't, both halves"
   },
   {
+   "id": "imp-20261203-1",
+   "what": "CPI and PCE cards: build the surprise split (nowcast history)",
+   "why": "Dec 4: the reader works on the live page (Dec 3 8:15 PM run saved the day's reading; the Dec 10 CPI card shows it as Expected). Left: the split. The page shows only open months. Data request for the bot (needs a direct call from the VM): save the raw page to research/events/pages/ once, and find the official history behind the page's chart (nowcast per release since 2016) so past CPI and PCE days can be split by actual minus nowcast. Proves it: 20+ past releases per measure with a nowcast on file; test in family event_cards against the luck bar.",
+   "source": "Faudel Dec 2 (event cards) and tonight's run",
+   "status": "open",
+   "family": "event_cards",
+   "added": "2026-12-03",
+   "updated": "2026-12-04"
+  },
+  {
+   "id": "imp-20261205-4",
+   "what": "Data requests for the bot: FINRA short-interest history back to 2016, and 8-K item numbers on saved filings",
+   "why": "Data audit Dec 5: memory/short_interest.json has 13 months only, too short for both halves; saved SEC filing events carry no item numbers, so the 8-K item test can't run. Both need direct calls from the VM.",
+   "source": "data audit, Dec 5",
+   "status": "open",
+   "family": "data_audit",
+   "added": "2026-12-05",
+   "updated": "2026-12-05"
+  },
+  {
    "id": "imp-20261208-2",
    "what": "LEU results days: a hedge or size cut when we hold LEU into its results",
    "why": "LEU moves 11.8% close-before to close-after on 15 results days (2023-26) vs 3.8% other days, size t 4.32 over bar 3.06; direction +4.06% avg, t 1.0. 2016-20 empty, so only one half. The card's hedge check now fires automatically if we hold LEU; whether to cut size into results needs the simulator.",
    "source": "earnings cards, Dec 8",
-   "status": "open",
+   "status": "benched",
    "family": "event_cards",
    "added": "2026-12-08",
-   "updated": "2026-12-08",
-   "proof": "simulator: skip or halve LEU entries that would hold through a results day; account return and worst drop vs research/earned_sizing.json"
+   "updated": "2026-12-12",
+   "proof": "simulator: skip or halve LEU entries that would hold through a results day; account return and worst drop vs research/earned_sizing.json",
+   "result": "round 167: held-through-results trades +12.4% (10) vs +3.0% (150); no case to cut. Retest when 8-K item 2.02 dates back to 2016 are saved (imp-20261205-4)"
+  },
+  {
+   "id": "imp-20261205-1",
+   "what": "Catch-up at the close: run it through the whole-account simulator before anything is built",
+   "why": "Round 155: a miner lagging the other four by 5+ points at 3:45 PM on a day they are up 2%+, bought at the close and sold at the next close, made +1.03% after costs (t 2.62, bar 2.26, both halves up, 136 days in 11 years). Proves it: the simulator's account is not worse on return and worst drop with it as a small rule; it survives without UEC and NXE; the closing-auction fill is realistic at 3:50 PM. Kills it: any of those failing, or since-2021 staying near t 1.4 with 2027 data. If it passes, it becomes a code island in shadow.",
+   "source": "round 155, Faudel Dec 3",
+   "status": "failed",
+   "family": "catch_up",
+   "added": "2026-12-05",
+   "updated": "2026-12-12",
+   "result": "round 165: tradeable (>$3, liquid) trades +0.16% t 0.28, -0.05% without UEC/NXE; account worse 2016-20. Round 155 edge was sub-$3 shares"
+  },
+  {
+   "id": "imp-20261210-1",
+   "what": "Panic rule kept buying a stock heading into bankruptcy: EXE (old Chesapeake) 11 panic buys from Jan to June 2020, the last the session before it went dark",
+   "why": "The 11 buys: -27.2, -16.7, +37.9, -15.2, -1.0, +51.9, -40.0, +23.6, +15.5, -38.5, then -90% (assumed). Test a distress filter known on the day (e.g. down more than 80% from its 1-year high, or a going-concern / Chapter 11 8-K on EDGAR before the buy) across the whole wide universe: kills it if the filter removes as many good rebounds as bad ones (both halves, after costs, simulator not worse).",
+   "source": "improver, Dec 10 dark-lots test",
+   "status": "failed",
+   "family": "panic_day_rebound",
+   "added": "2026-12-10",
+   "updated": "2026-12-12",
+   "result": "round 164: removed buys did better (+10.1% vs +3.4% at 80%; wide check +7.1% t 4.1). A filing-based version (going-concern or Chapter 11 known before the buy) needs EDGAR text: not queued, EXE was the only case in 10 years"
+  },
+  {
+   "id": "imp-20261210-2",
+   "what": "Patient-level buys: 0 wins in 5 since Dec 4 (avg -1.49%, all stopped out); what is the setup's tested record and tier?",
+   "why": "LEU -2.16, CCJ -1.64, LEU -1.63 and two more, all stop losses within 1-2 days, while the basket was falling. Proves a problem: the setup's own history (setup_log fills) below zero after costs with the basket under its 10-day average, and the live pause (added for that) not covering the entries that lost. Kills it: losses all inside the paused regime's known cost, or too few bets (graded as one bet per week).",
+   "source": "improver review Dec 10",
+   "status": "failed",
+   "family": "patient_level",
+   "added": "2026-12-10",
+   "updated": "2026-12-11",
+   "result": "No change: 0 for 5 live is what a 35%-win setup does about 1 time in 9 (p 0.11). Round 161: the tested rule beats riding the field in both halves, close to close (edge +0.26%/trade t 3.66 in 2016-20, +0.30% t 3.74 in 2021-26, bar 2.80); 2021-26 is timing (t 3.79), not picking (t 1.63)."
   },
   {
    "id": "imp-20261209-1",
@@ -119,16 +142,6 @@
    "updated": "2026-12-05"
   },
   {
-   "id": "imp-20261205-4",
-   "what": "Data requests for the bot: FINRA short-interest history back to 2016, and 8-K item numbers on saved filings",
-   "why": "Data audit Dec 5: memory/short_interest.json has 13 months only, too short for both halves; saved SEC filing events carry no item numbers, so the 8-K item test can't run. Both need direct calls from the VM.",
-   "source": "data audit, Dec 5",
-   "status": "open",
-   "family": "data_audit",
-   "added": "2026-12-05",
-   "updated": "2026-12-05"
-  },
-  {
    "id": "imp-20261204-2",
    "what": "EIA's keyed check fails around 6:30 PM two evenings running: our pacing or EIA's evenings?",
    "why": "Dec 3 6:26 PM and Dec 4 6:36 PM: connection to api.eia.gov failed (max retries), and EIA prices then read 'cooling'. EIA prices were fine at 5:26 PM Dec 3. Check ratekeeper's EIA pace against what the evening jobs ask at that hour, and keyed.py's retry; if it's EIA's side, move the check's hour. Proves it: a week of keyed_health with the hour of each failure.",
@@ -146,16 +159,6 @@
    "status": "open",
    "family": "event_cards",
    "added": "2026-12-04",
-   "updated": "2026-12-04"
-  },
-  {
-   "id": "imp-20261203-1",
-   "what": "CPI and PCE cards: build the surprise split (nowcast history)",
-   "why": "Dec 4: the reader works on the live page (Dec 3 8:15 PM run saved the day's reading; the Dec 10 CPI card shows it as Expected). Left: the split. The page shows only open months. Data request for the bot (needs a direct call from the VM): save the raw page to research/events/pages/ once, and find the official history behind the page's chart (nowcast per release since 2016) so past CPI and PCE days can be split by actual minus nowcast. Proves it: 20+ past releases per measure with a nowcast on file; test in family event_cards against the luck bar.",
-   "source": "Faudel Dec 2 (event cards) and tonight's run",
-   "status": "open",
-   "family": "event_cards",
-   "added": "2026-12-03",
    "updated": "2026-12-04"
   },
   {
