@@ -2648,3 +2648,7 @@ One entry per run, newest at the bottom: time, item id and kind, what was found 
 ## 2026-12-13 23:09 ET: nothing open
 
 - **price files:** linked (`datarepo.py link` OK, all 9 folders). Nothing read prices. queue.json 0 open (updated 22:50; only its timestamp changed since 19:09); requests.json unchanged since Dec 12; every request is finished or waits on a later date (Mon Dec 14 PUCT Project 58000/ERCOT notices, req-x-retest, req-conference-calendar run 4; Dec 15 PJM auction closes; Dec 17 FERC E-1 and EL27-21; Dec 19-23 req-claims-log and PJM results; ~Dec 21 Sprott URNJ rebalance PDF); thin cards judged structural on Dec 9 15:09. Sunday night, markets closed. No plan watch (done at 19:09). Ended early to save the plan's usage. No searches, no approvals.
+
+## 2026-12-14 03:11 ET: nothing open
+
+- **price files:** linked (`datarepo.py link` OK, all 9 folders). Nothing read prices. queue.json 0 open (updated 02:59; only its timestamp changed since 23:09); requests.json unchanged since Dec 13 00:23; every request is finished or waits on a later date (today's PUCT Project 58000/ERCOT notices, req-x-retest and req-conference-calendar run 4 come out during Monday business hours; Dec 15 PJM auction closes; Dec 17 FERC E-1 and EL27-21; Dec 19-23 req-claims-log and PJM results; ~Dec 21 Sprott URNJ rebalance PDF); thin cards judged structural on Dec 9 15:09. Monday pre-market, before anything is published. No plan watch (before 6 PM). Ended early to save the plan's usage. No searches, no approvals.
