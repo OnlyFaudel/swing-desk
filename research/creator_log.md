@@ -762,3 +762,12 @@ Rotation: 1 insiders/holders -> 2 government/regulators -> 3 people -> 4 idea la
 - Next run: thread 1 (Form 4s Dec 12-15 from the bot's feed; any LEU raise). Record first: Oracle Dec 14, PJM auction close
   Dec 15 / results Dec 22, FERC Dec 17 open meeting (co-location, agenda E-1; EL27-21 comments due Dec 17), Dec 18 S&P index day.
   Thread 4 still blocked (no halts_history.csv / EIA power files).
+
+## 2026-12-14 ~16:45 UTC, thread 1 (insiders: quick check)
+- Owner questions: none open. price files: LINKED (not read). Web: one search, no page read.
+- nothing new: the bot's Form 4 feed (updated Dec 13 17:30) has nothing filed since the Dec 11 UEC cluster (Adnani, Man, Melbye)
+  and the OKLO GC sale (both on file); the search surfaced only those and the Jul 2026 UUUU Bhappu buy (on file). No 13D/13G, no
+  LEU raise. No fact, no test, 0 variants.
+- Next run: thread 2 (government). Record first: Oracle Dec 14, PJM auction close Dec 15 / results Dec 22, FERC Dec 17 open
+  meeting (co-location, agenda E-1; EL27-21 comments due Dec 17), Dec 18 S&P index day. Thread 4 still blocked (no
+  halts_history.csv / EIA power files).
