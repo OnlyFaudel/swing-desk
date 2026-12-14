@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-12",
+ "updated": "2026-12-13",
  "note": "Every rule variant ever backtested counts as a trial. Add to it whenever research tests something new.",
  "strategies": {
   "patient_levels": {
@@ -57,8 +57,9 @@
    "source": "failure_pattern-1bae1bfa56"
   },
   "panic_day_rebound": {
-   "trials": 98,
-   "verdict": "2026-11-20 PROMISING (not proven): buy at the close when the market (SPY) falls 2%+, the stock falls 3%+ and is 15%+ below its 20-day high (CCJ Nov 5 2026 type). 61 distinct days since 2019: hold 4 days +3.6% avg / +3.3% median, up 62%; hold 6 days +5.3% / +6.2%, up 70% (p=0.001 by day), positive every year. Risk: when the panic is the start of a crash (Feb-Mar 2020, May 2022) it loses 15-21% and stops don't help (gaps). Buying next morning instead of the close keeps much less (+0.9% over 2 days). ~23 variants tried, so treat as a candidate for paper testing. | 2026-11-20 filters tried (first vs repeat panic, market vs 200-day avg, market drawdown, size of market/stock drop; 10 more trials): none removes the crash days cleanly, splits are 4-15 days and flip between halves. Kept the simple rule; protection = size (15% each, 45% total, 3 names). Now trading on paper as strategy #2. | 2026-11-20 round 3 (25 more trials): which 3 to pick barely matters (deepest-under-high +6.0% vs biggest-drop +5.3%, noise); VIX 40+ days best (+9.3%, 85% up, n=13); SECTOR-only panics have no edge (+0.6%), it needs the whole market; fixed 6-day hold best avg, but sell at +10% close or day 6 = +5.0% avg, 72% up, worst -17.5% (vs -21.4%) and frees cash sooner -> adopted. Non-panic swings: best is -10% in 3 days in a calm market, +2.1% over 6d vs +1.0% for any day, steady in both halves (practice candidate only). | 2026-11-23 exits (3 trials, 153 trades on 61 days): sell at +10% on a CLOSE or day 6 = +5.8% avg (71% up) beats a resting +10% limit (+4.4%, 75% up), a +8% limit (+3.7%) and a give-back guard (+5.5%); both halves agree. Winners often run past +10%, so selling intraday cuts them. No change: keep the close rule, no stop (crash-day gaps go straight through stops). | 2026-11-23 sizing (5 trials, $1,000 compounded 2019-2026 incl. 2020 crash): 15%/45% -> $2,248 (10.8%/yr, worst drop -16.5%); 25%/75% -> $3,666 (17.9%, -26.8%); 33%/100% -> $5,023 (22.7%, -34.5%); 50%/100% -> $5,832 (25.0%, -45.2%); 100% one name -> $10,767 (35.1%, -45.5%, only 44 trades: rides on single picks). Every year positive at every size. Owner chose to compound harder: ADOPTED 33% each / 100% total on paper. Panic days are rare (75 of 1,985 sessions), so cash sits idle most days; 3-down-days as an idle-cash setup: +1.66% over 5d vs +0.84% any day, 55% up, too weak alone. | 2026-11-23 adaptive size (13 trials: VIX bands, SPY vs 200d, depth, stock drop; 2 size tables): VIX<25 +7.3% (77% up), VIX 25-40 +2-3% (weakest), VIX 40+ +11.7% (83%); stock -8%+ +7.9% vs -3-5% +3.7%. Steps 10/15/25/40/50% by VIX zone + stock drop: $1,000 -> $5,863 (25.1%/yr, worst drop -23.2%) vs flat 33% $5,018 (-34.5%). Gain is mostly in the older half (newer 1.62x vs 1.64x), so the main win is the smaller drawdown. Same data used to pick the bands: in-sample. ADOPTED with the PM allowed one step up/down after the team talks; each PM size call is scored vs the rule (pm_size_score). | 2026-11-23 intraday caps on top of the close rule (+15/+20/+25% resting sells): +5.2/+5.6/+5.8% vs +5.8% without; no gain, kept as is. Trades that touched +10% intraday but closed below (62 of 153): finished +10.7% avg, 92% up, 66% ended at +10% or more -> holding through that dip is right. | 2026-11-23 profit-lock stops (after a close at +5/+6/+8%, stop at 0/+2/+3%, gap fills at the open): avg +4.8 to +5.3% vs +5.8% without, worst trade unchanged (-27.9%: crash trades never go up first). Not adopted. | 2026-11-23 WIDER UNIVERSE (same rule, $20M+/day and $3+ filter, 0.1% cost, best 3 by depth): nuclear 10: 83 trades +3.45% avg 64% up (older -0.1, newer +6.9); ~74 related stocks: 183 trades +3.95% 66% up (older +2.5, newer +5.4), every year positive; combined 191 trades +3.96%. By group: new nuclear +8.3% (39), AI/data-center +4.3% (131), grid equipment +4.1% (90), mining +3.3% (89), nuclear utilities +2.7% (44), defense +1.6% (36), gas +1.0% (78, worst -62%), builders +0.5% (56). Compounding (adaptive size, cash idle): nuclear only $1,955 (8.9%/yr, -18.7%) vs nuclear first + related fill $2,782 (13.8%/yr, -26.3%). ADOPTED on paper: nuclear picks first, empty slots from the related list. Note: this test's liquidity filter is stricter than the first panic test, so absolute numbers are lower than the earlier 25%/yr; compare within the test."
+   "trials": 104,
+   "verdict": "2026-12-12 19:14 improver: round 164: skip a panic buy when the stock is 60/70/80%+ under its 252-session high (known at the buy); every panic signal graded uncapped (close buy, +10% close or day 6, dark = -90%, 0.2%), 84-name panic universe + 700 wide big stocks as the check -> rejected: the buys it removes did BETTER than the ones it keeps. 80%: removed 34 trades +10.1% (kept 1,101 +3.4%), positive in both halves; wide check removed 67 trades +7.1% t 4.1 vs kept +1.1%. Filter would cut the best rebounds",
+   "source": "imp-20261210-1"
   },
   "ccj_daily_reversal": {
    "trials": 9,
@@ -494,8 +495,9 @@
    "verdict": "2026-11-25 03:30 (round 25, new; first Friday of the month as the release day). Our 10 vs S&P: day +0.10/-0.13/+0.55 (normal +0.12/+0.01/+0.11, t -0.1/-0.5/+1.6); Monday after +0.24/+0.27/+0.32 (t 0.6-0.9); Thursday before +0.35/-0.08/-0.04. S&P moves 0.88% vs 0.80% normal. Rejected."
   },
   "quad_witching": {
-   "trials": 6,
-   "verdict": "2026-11-25 03:30 (round 25, new: third Friday of Mar/Jun/Sep/Dec, index rebalance + quarterly expiration). Our 10 vs S&P 00-07 / 08-18 / 19-26: witching day +0.73 (t 1.6) / +0.45 (t 1.1) / +0.31 (t 0.4); week after -0.35 vs normal +0.58 (t -1.1) / -0.11 vs +0.05 (t -0.2) / -0.65 vs +0.54 (t -1.4); related day +0.20 / +0.16 (t 2.3) / -0.08, week after -0.00 vs +0.41 / -0.04 vs +0.05 / +0.00 vs +0.18. Consistent direction, weak: fact only (next one Dec 18, 2026)."
+   "trials": 18,
+   "verdict": "2026-12-13 01:08 night_shift: round 168: independent check of the lab's Dec 12 days-15-21 washout (dist_20d<=-10, 5d) on official data 2016-26: replica, placebo other days, 4 month bins, real opex week vs not, vs field, 10d, related universe -> rejected: replica t 2.01 (<2.6), 2016-20 only 5 days; vs other days +1.33 pts t 1.12; real opex week weaker than non-opex (-0.37, t -0.31)",
+   "source": "pattern_lab nuclear|5|beats|day_of_month<=21.0&day_of_month>=15.0&dist_20d<=-10.0"
   },
   "night_round_25_2026_11_25": {
    "trials": 17,
@@ -827,9 +829,9 @@
    "source": "decision-makers thread 3"
   },
   "event_cards": {
-   "trials": 159,
-   "verdict": "119 event tests (direction, size, surprise) per kind and group",
-   "source": "events.py"
+   "trials": 160,
+   "verdict": "2026-12-12 19:20 improver: round 167: simulator trades (today's sizes) in our 10 names held over a results day (memory/earnings_dates.json past dates) vs the rest, as the case for skipping or halving entries into results -> no case to cut: 10 held-through trades +12.4% avg (9 of 10 won, worst LEU -19.0%) vs 150 others +3.0%; t of the difference +2.12 the wrong way for a cut; 7 of the 10 come from 2 buy days. One half only (2016-20 has 3 dates)",
+   "source": "imp-20261208-2"
   },
   "agent_calls": {
    "trials": 2,
@@ -912,9 +914,9 @@
    "source": "imp-20261202-1"
   },
   "catch_up": {
-   "trials": 13,
-   "verdict": "2026-12-05 19:35 improver: round 155: a miner (CCJ, NXE, UEC, DNN, UUUU) that lags the other four by 3+ / 5+ points on a day they rise 2%+. Part 1 (7): bought at the next open, held 1 / 3 sessions, plus stock-down and a control. Part 2 (6): lag read at 3:45 PM from 15-minute candles, bought at the close, sold at the next open / next close / third close. 0.2% cost, 2016-20 and 2021-26, one observation per day; checks with LEU in the group and on the power names -> next-open buys: nothing (best t 1.38, bar 2.26). At the close, lag 5+: next close +1.03% t 2.62 (halves +1.15 / +0.81, 136 days, 10 of 11 years up), third close +2.03% t 2.69; lag 3+: under the bar. Fragile: 2021-26 alone t 1.4, UEC and NXE carry it, 0.5% more cost gives t 1.35, check with LEU t 1.97, power names nothing. Passed the first bar only; simulator not run, not shipped",
-   "source": "imp-20261203-catchup"
+   "trials": 15,
+   "verdict": "2026-12-12 19:14 improver: round 165: round 155's catch-up (miner lagging the other four by 5+ pts at 3:45 PM on a +2% day, close to next close) inside the whole-account simulator at 10% and 20% of the account, today's sizes and live sizing -> rejected: only 56 of 136 signal days are tradeable (81 of 156 laggard signals are under $3 or thin: DNN, UEC, NXE, UUUU in 2016-20); the tradeable trades +0.16% avg t 0.28, without UEC and NXE -0.05%; live sizing 2016-20 13.99%/yr worst -17.2% -> 13.84% / -17.7% (10%), 2021-26 18.57 -> 18.73%. Account worse in 2016-20",
+   "source": "imp-20261205-1"
   },
   "rival_enrichment_events": {
    "trials": 20,
@@ -929,6 +931,11 @@
    "trials": 12,
    "verdict": "2026-12-12 13:43 weekly_research: round 163: volatility-managed basket exposure w=min(1, trailing-median vol / recent vol), 4 vol measures (21d, 63d, 21d Parkinson range, variance form) x 3 fields (our 10 nuclear, other 74 of the 84, SPY), next-close execution, 0.1% per unit traded, T-bills on cash, halves 2016-20 / 2021-26, alpha over the field month-clustered and Sharpe vs constant mix -> rejected: nuclear 10 alpha -3.92%/yr (t -0.77) / -0.64%/yr (t -0.31) on 21d vol, every measure below a constant mix; related 74 and SPY positive only 2016-20 (2020 crash), flat 2021-26",
    "source": "weekly research"
+  },
+  "short_interest": {
+   "trials": 2,
+   "verdict": "2026-12-12 19:14 improver: round 166 (data audit): FINRA short interest (27 stocks, 26 settlements Oct 2025-Nov 2026, counted from 9 sessions after settlement): rank by change in shares short / days to cover vs the next 10 sessions net of the same stocks -> rejected (single period, small): rank corr -0.047 t -0.99 and -0.044 t -0.77, top minus bottom fifth -0.58% / -1.00%, bar 2.0",
+   "source": "data audit"
   }
  },
  "inbox_applied": [
@@ -979,6 +986,10 @@
   "hunter-2026-12-05-paper-loss-clusters",
   "imp-20261208-earnings-own",
   "imp-20261211-r161",
+  "imp-20261212-catchup-sim",
+  "imp-20261212-panic-distress",
+  "imp-20261212-results-days",
+  "imp-20261212-shortint",
   "improver-2026-12-02-pmcalls",
   "improver-2026-12-05-level-v2-calls",
   "improver-2026-12-05-round152-leader-follow",
@@ -988,6 +999,7 @@
   "improver-2026-12-05-round155-catch-up",
   "improver-2026-12-05-wake-test",
   "night-20261212-round162",
+  "night-20261213-round168",
   "night-shift-2026-12-04-round142-acquirer-drift",
   "night-shift-2026-12-06-round158-rival-enrichment",
   "nightshift-2026-12-01-round102",
