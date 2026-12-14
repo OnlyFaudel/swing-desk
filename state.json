@@ -1,7 +1,7 @@
 {
  "created": "2026-11-20",
  "book": {
-  "cash": 104.1570243525139,
+  "cash": 114.5219425425139,
   "lots": {
    "CCJ": {
     "trade": {
@@ -53,33 +53,8 @@
      "cost": 0.0
     },
     "panic": {
-     "qty": 1.847579425,
-     "cost": 9.7699999994,
-     "setup": "panic_rebound",
-     "by": "rules",
-     "exit_on": "2026-12-18",
-     "stop": null,
-     "target": null,
-     "why": "market -2.6%, UUUU -6.6% today and -21% under its 20-day high",
-     "twin_usd": 78.25,
-     "rule_usd": 78.25,
-     "judged": 0.5,
-     "judged_why": "S&P below its 200-day average, the basket gate is closed, and the lessons say panic buys must pass that gate; I'm trimming without skipping.",
-     "sizing": {
-      "tier": "New",
-      "bets": 61,
-      "t": 2.45,
-      "bar": 3.03,
-      "rule_usd": 39.13,
-      "usd": 9.78,
-      "cuts": [
-       "New: \u00bc of the tested size"
-      ]
-     },
-     "signal_px": 5.295,
-     "opened": "2026-12-10",
-     "entry_time": "2026-12-10 15:31",
-     "entry": 5.29
+     "qty": 0.0,
+     "cost": 0.0
     },
     "auto": {
      "qty": 0.0,
@@ -726,6 +701,28 @@
     "signal_px": null,
     "realistic_cost": 0.05,
     "realistic_pnl": -0.9
+   },
+   {
+    "ticker": "UUUU",
+    "setup": "panic_rebound",
+    "by": "rules",
+    "entry_time": "2026-12-10 15:31",
+    "entry": 5.29,
+    "exit_time": "2026-12-14 09:44",
+    "exit": 5.61,
+    "dollars": 9.77,
+    "pnl": 0.59,
+    "ret": 6.09,
+    "why_in": "market -2.6%, UUUU -6.6% today and -21% under its 20-day high",
+    "why_out": "banked the jump: opened +5.7% vs yesterday's close; buying back near the close",
+    "risk_pct": null,
+    "stop": null,
+    "target": null,
+    "zone": null,
+    "entry_fill": null,
+    "signal_px": 5.295,
+    "realistic_cost": 0.03,
+    "realistic_pnl": 0.56
    }
   ],
   "equity": [
@@ -821,7 +818,12 @@
    ]
   ],
   "peak": 1069.1626521164653,
-  "unsettled": [],
+  "unsettled": [
+   [
+    10.364918190000001,
+    "2026-12-15"
+   ]
+  ],
   "weeks": [
    {
     "week": "2026-W47",
@@ -1061,9 +1063,9 @@
     "park"
    ]
   ],
-  "realized_st": 49.13,
+  "realized_st": 49.72,
   "core_w": {},
-  "realistic_costs": 2.12
+  "realistic_costs": 2.15
  },
  "flags": {
   "morning_done": "2026-12-14",
@@ -1909,7 +1911,8 @@
   "plantrep:2026-12-14": true,
   "odmacro:2026-12-14:am": true,
   "pulsehold:2026-12-14": true,
-  "gapshadow:2026-12-14": true
+  "gapshadow:2026-12-14": true,
+  "gapbank:UUUU:2026-12-14": true
  },
  "benchmark": {
   "shares": {
@@ -23313,6 +23316,16 @@
    "price": 0.0,
    "status": "pending_new",
    "note": "parked $34 idle cash in SGOV"
+  },
+  {
+   "time": "2026-12-14 09:43",
+   "symbol": "UUUU",
+   "side": "sell",
+   "kind": "market",
+   "qty": 1.847579,
+   "price": 0.0,
+   "status": "pending_new",
+   "note": "banked the jump: opened +5.7% vs yesterday's close; buying back near the close"
   }
  ],
  "active": [
@@ -23448,12 +23461,12 @@
  },
  "spend": {
   "day": "2026-12-14",
-  "day_usd": 0.12455,
+  "day_usd": 0.14077,
   "month": "2026-12",
-  "month_usd": 10.35811,
-  "total_usd": 14.6483,
+  "month_usd": 10.37433,
+  "total_usd": 14.66452,
   "by_role": {
-   "macro": 0.82337,
+   "macro": 0.82764,
    "whale": 0.19952,
    "crowd": 0.14668,
    "level": 1.50197,
@@ -23461,8 +23474,8 @@
    "review": 1.17997,
    "auditor": 0.13308,
    "strategist": 0.5258,
-   "pm": 3.60539,
-   "risk": 0.87028,
+   "pm": 3.61269,
+   "risk": 0.87493,
    "investigator": 1.53963,
    "postmortem": 0.04292,
    "researcher": 0.09485,
@@ -23573,8 +23586,8 @@
      0
     ],
     "pm": [
-     2.92605,
-     192,
+     2.93335,
+     195,
      0
     ],
     "questioner": [
@@ -23588,8 +23601,8 @@
      0
     ],
     "macro": [
-     0.50661,
-     201,
+     0.51088,
+     203,
      0
     ],
     "whale": [
@@ -23608,8 +23621,8 @@
      0
     ],
     "risk": [
-     0.49878,
-     164,
+     0.50343,
+     166,
      0
     ],
     "postmortem": [
@@ -23718,16 +23731,16 @@
      13
     ],
     "macro:huddle": [
-     0.15586,
-     79
+     0.16013,
+     81
     ],
     "risk:huddle": [
-     0.16619,
-     79
+     0.17084,
+     81
     ],
     "pm:huddle": [
-     0.20465,
-     94
+     0.21195,
+     97
     ],
     "level:huddle": [
      0.03605,
@@ -26516,6 +26529,7 @@
   "52acb40c-f7ba-416b-aa34-acd2c60bf5bb",
   "725eda94-b8eb-40d5-becf-9cefd05e26a3",
   "7cd755ad-f884-4ef0-9ab4-71974c65606b",
+  "706282d3-6fae-4d6a-8259-05846be62675",
   "3633f6dd-490a-45d0-972c-942d61021cea",
   "22f9ed61-dfff-4eb2-9fa2-87cdddcfb621",
   "bbfb399f-088c-4f95-9ee4-b1ae1c68312a",
@@ -26524,7 +26538,7 @@
   "fe248a2e-df5e-4a19-9ba2-64b984b25a41"
  ],
  "broker": "alpaca-paper",
- "last_cycle": "2026-12-14 09:41 ET",
+ "last_cycle": "2026-12-14 09:44 ET",
  "ops": {
   "rejects": [
    1795639259.8065941,
@@ -26575,24 +26589,16 @@
   ]
  },
  "brakes": {
-  "equity": 1044.75,
-  "day_pct": 0.31,
-  "week_pct": 0.31,
-  "drawdown_pct": -2.28,
+  "equity": 1044.99,
+  "day_pct": 0.33,
+  "week_pct": 0.33,
+  "drawdown_pct": -2.26,
   "no_new_today": false,
   "no_new_week": false,
   "risk_mult": 1.0,
   "killed": false
  },
  "equity_intraday": [
-  [
-   "2026-11-23 13:11",
-   1037.97
-  ],
-  [
-   "2026-11-23 13:12",
-   1037.26
-  ],
   [
    "2026-11-23 13:13",
    1037.5
@@ -42584,6 +42590,14 @@
   [
    "2026-12-14 09:41",
    1044.75
+  ],
+  [
+   "2026-12-14 09:43",
+   1044.96
+  ],
+  [
+   "2026-12-14 09:44",
+   1044.99
   ]
  ],
  "nowcast": {
@@ -88147,7 +88161,7 @@
     0.9198
    ]
   },
-  "time": "2026-12-14 09:41"
+  "time": "2026-12-14 09:44"
  },
  "gap_flags": {},
  "inbox_seen": [
@@ -91166,7 +91180,7 @@
   "0ec3c23071785cfd",
   "130a726a0051180f"
  ],
- "news_slow_at": 1797259077.720281,
+ "news_slow_at": 1797259441.565713,
  "officer": {
   "settled_cash": 104.16,
   "cash": 104.16,
@@ -91679,57 +91693,6 @@
   "reason": "failing: dsr, both_halves_positive, enough_days"
  },
  "chats": [
-  {
-   "id": "20261130154346541413",
-   "title": "News on LEU: NRC issues license for Paducah Laser Enrichment Facility - WPSD Local ",
-   "tickers": [
-    "LEU"
-   ],
-   "kind": "news",
-   "start": "2026-11-30 15:43",
-   "msgs": [
-    {
-     "t": "15:43",
-     "who": "scout",
-     "to": "team",
-     "text": "Flagging this for the team: \"NRC issues license for Paducah Laser Enrichment Facility - WPSD Local 6\" (Google News: \"uranium enrichment\" United States). No position in LEU.",
-     "outcome": false
-    },
-    {
-     "t": "15:43",
-     "who": "investigator",
-     "to": "scout",
-     "text": "News Scout, I agree this matters for the sector. But for LEU it is a competitor getting licensed, not a win for Centrus, so I see no buy signal here. Our past enrichment-news examples for LEU averaged -4.1% over the next 5 days (up only 36% of the time), and the stock is already bouncing +7.9% in 5 days on light volume.",
-     "outcome": false,
-     "notes": "The NRC licensed the Paducah Laser Enrichment Facility (Global Laser Enrichment), a new US enrichment competitor. It is good for US fuel independence, but it adds long-run competition for Centrus and does nothing for LEU's near-term problems: the unfunded DOE HALEU money and the Piketon lease.\nnovelty: partly\ndirection: neutral\ndurability: days\nconfidence: 55\nkey risk: The sector rallies on the 'domestic enrichment' theme and drags LEU up. Alternatively, DOE misses the Piketon lease extension due by Dec 31, which would hit LEU hard.\ntrade idea: none\nwhy: I used the playbook card and desk notes. I did not run a web search to confirm the license date or find the primary NRC source, so the details come from the headline only. LEU's own history after enrichment news is weak, and the headline is a rival's license, so I see no edge.\nticker: LEU\ndirection: down\ndays: 5\np: 0.55\nvs: group\ndate: 2"
-    },
-    {
-     "t": "15:43",
-     "who": "engineer",
-     "to": "investigator",
-     "text": "I agree with News Investigator that Paducah is a competitor's license, not a direct win for Centrus. The physical picture: Paducah's laser plant is a future enrichment competitor that could add SWU supply in the late 2020s, which is a slow, long-dated negative for LEU's pricing power rather than an immediate hit. Nothing here changes Centrus's 2026 output, so I see no edge for a trade.",
-     "outcome": false,
-     "notes": "real effect: Paducah laser enrichment (Global Laser Enrichment) gets a license: a potential future SWU competitor to Centrus in the late 2020s. No change to Centrus's current Piketon output or the Russian-supply waiver situation.\nlasts: years\nroutine: False\nwhy: Licensing milestones for a rival enrichment plant only matter for LEU's long-run pricing, and Centrus's own backlog and Russia-waiver exposure are the near-term drivers. Our past enrichment-news examples for LEU were negative after similar headlines.\nfiles read: LEU Business, LEU Deals and contracts, LEU Places and operations"
-    },
-    {
-     "t": "15:43",
-     "who": "pm",
-     "to": "investigator",
-     "text": "I agree with the News Investigator and Plant Engineer: Paducah's license is a competitor's milestone, so I'm skipping LEU. The only edge here would come from the desk's drop-rebound rules, and those fire by themselves. I'd only change my mind if DOE confirms the Piketon lease extension.",
-     "outcome": false,
-     "notes": "LEU: action: SKIP; size mult: 1.0; confidence: 60; conviction: 3; target pct: 10; stop pct: 8; days: 5; reason: The NRC license for Paducah laser enrichment is a rival's milestone, not a win for Centrus, and past enrichment headlines for LEU averaged -4.1% over 5 days. The stock is 25% below its 20-day h\nplan summary: No trade in LEU. Any rebound buy is left to the desk's tested rules; I see no news edge here. The next real catalyst is the DOE Piketon lease decision by Dec 31.\nwhy: I weighed the playbook card (LEU's weak record after enrichment news) and the desk notes (unfunded DOE HALEU money, lease risk) against a 5-day bounce on low volume. Nothing specific beats a coin flip, so I'm not trading.\nticker: LEU\ndirection: down\ndays: 5\np: 0.55\nvs: group\ndate: 2026-12-31\nticker: LEU\nwhat: DOE Piketon lease extension targeted before year-end; a miss means an impairment and a hard date of Oc"
-    },
-    {
-     "t": "15:43",
-     "who": "pm",
-     "to": "team",
-     "text": "Desk on LEU: SKIP (no action). The NRC license for Paducah laser enrichment is a rival's milestone, not a win for Centrus, and past enrichment headlines for LEU averaged -4.1% over 5 days. The stock is 25% below its 20-day high, but a bounce on light volume with the Piketon lease unresolved is not a reason to buy by judgment.",
-     "outcome": true
-    }
-   ],
-   "practice": false,
-   "end": "15:43"
-  },
   {
    "id": "20261130160028614317",
    "title": "The Questioner, Nov 30 16:00",
@@ -104704,29 +104667,69 @@
    ],
    "practice": false,
    "end": "09:35"
+  },
+  {
+   "id": "20261214094407343347",
+   "title": "Huddle: a trade opened or closed since the last huddle",
+   "tickers": [
+    "BWXT",
+    "CCJ",
+    "CEG",
+    "DNN",
+    "LEU",
+    "NXE",
+    "TLN",
+    "UEC",
+    "UUUU",
+    "VST"
+   ],
+   "kind": "huddle",
+   "start": "2026-12-14 09:44",
+   "msgs": [
+    {
+     "t": "09:44",
+     "who": "chief",
+     "to": "team",
+     "text": "Quick huddle. Why: a trade opened or closed since the last huddle.",
+     "outcome": false
+    },
+    {
+     "t": "09:44",
+     "who": "macro",
+     "to": "chief",
+     "text": "Macro view: the S&P is about 7% below where it was a month ago and the VIX is up 23% over the month, so this looks like a market-wide risk-off move, not a nuclear-specific problem. The desk's brakes are on: the basket is 4.1% under its 10-day average, so level buys are paused, and the S&P is below its 200-day average, which means idle cash should sit in T-bills rather than the 2x fund. I'd rather wait for the basket to recover above its 10-day average than lean on a bounce.",
+     "outcome": false,
+     "notes": "why: Checked the S&P and VIX moves over the last month against the basket gate reading (-4.14%, closed). The S&P 200-day status was not in the payload, so the parking decision rests on the S&P being down 7% on the month; I did not verify the 200-day level directly.\nfiles read: SECTOR Uranium market, SECTOR Government and laws"
+    },
+    {
+     "t": "09:44",
+     "who": "risk",
+     "to": "macro",
+     "text": "I agree with the Macro Analyst that this looks like market-wide risk-off, so I'd rather not add exposure here. My concern is that our stocks move together, so five names are really one bet, and the basket is below its 10-day average with level buys paused. Nothing new in the feed changes that; the Peach Bottom 2 outage is short and the PJM auction result is a dated event after our window.",
+     "outcome": false,
+     "notes": "why: Checked the live gate (basket -4.14% vs its 10-day average, level buys paused), the open outages (Salem 1 and Peach Bottom 2, both CEG units, Peach Bottom due back about Dec 15), and the coming-up list (PJM auction closes Dec 15, results about Dec 22). No new filing or contract in the headlines that is specific to our stocks.\ndate: 2026-12-15\nticker: CEG\nwhat: Confirm Peach Bottom 2 returns to service after its Dec 3 outage; a slip into the winter peak would matter.\ndate: 2026-12-15\nticker: VST\nwhat: PJM 2029/30 capacity auction closes; results about Dec 22 after the close. Affects VST, TLN, CEG.\nfiles read: SECTOR Uranium market, CEG Price behavior, SECTOR Plant outages"
+    },
+    {
+     "t": "09:44",
+     "who": "pm",
+     "to": "risk",
+     "text": "I agree with the Risk Manager and Macro Analyst: this is a market-wide risk-off move with the basket 4.1% under its 10-day average, so the desk's own brakes are holding level buys closed. We hold no positions and no resting orders, so there is nothing to exit or skip; the right action is to do nothing and let the rules run.",
+     "outcome": false,
+     "notes": "action: none\nreason: No open holdings, no waiting buys, and no live orders, so exit and skip have nothing to act on. The Peach Bottom 2 outage is short (8 days) and the PJM auction result is a dated event after our window, so neither justifies an exit.\nwhy: I checked the live order and holding fields (all empty) and the basket gate (closed at -4.14%). The sector moves are market-wide, not a company-specific bad-news event that would justify an exit.\ndate: 2026-12-15\nticker: TLN\nwhat: PJM 2029/30 capacity auction closes; results about Dec 22 after the close. Power-name reaction to be checked against the desk's PJM-auction notes.\ndate: 2026-12-16\nticker: CEG\nwhat: Confirm Peach Bottom 2 returns to service after its Dec 3 outage; a slip into the winter peak would matter more than the outage itself.\nfiles read: SECTOR Uranium market, CEG Snapshot, VST Snapshot"
+    },
+    {
+     "t": "09:44",
+     "who": "exec",
+     "to": "team",
+     "text": "No action. Everything stays as it is.",
+     "outcome": true
+    }
+   ],
+   "practice": false,
+   "end": "09:44"
   }
  ],
  "feed": [
-  {
-   "t": "2026-12-01 11:07",
-   "who": "level",
-   "kind": "agent",
-   "title": null,
-   "text": "I'm skipping this level. UUUU has been falling hard, is far below its averages, and the zone at $5.79 has thin volume behind it, so I don't think it's a real floor yet. I agree with the Level Analyst's caution that a falling-knife setup needs real volume to hold.\n\nWhy: I checked the volume profile (thin support, 0.63x normal), the trend (57% below the 200-day average, 24% below the 50-day), and the news flow (investigation headline, no volume follow-through), and the level looks more likely to break than hold.",
-   "tickers": [],
-   "art": null,
-   "thread": null
-  },
-  {
-   "t": "2026-12-01 11:07",
-   "who": "level",
-   "kind": "agent",
-   "title": null,
-   "text": "I'm skipping the VST setup. The buy would rest 11% below today's price, the stop sits inside one day's normal swing (about 4.6% ATR), and VST is in a downtrend below its 50-day and 200-day averages, so this zone is more likely to break than hold. Agree with the Whale analyst that there is no clear directional edge, so there's no reason to force a fill here.\n\nWhy: The zone is weak (inside the value area, not the heaviest volume node), the stop is too tight for the stock's volatility, and it sits well below the 50-day and 200-day averages. The team has only a low-conviction neutral read on VST, so nothing offsets the poor level structure.",
-   "tickers": [],
-   "art": null,
-   "thread": null
-  },
   {
    "t": "2026-12-01 11:07",
    "who": "level",
@@ -123965,6 +123968,33 @@
     "sub": "Instant review: the team learns from it right away"
    },
    "thread": null
+  },
+  {
+   "t": "2026-12-14 09:43",
+   "who": "exec",
+   "kind": "trade",
+   "title": null,
+   "text": "Banked the jump on UUUU: it opened +5.7% above yesterday's close, so I sold right after the open. Our stocks usually give back part of a big morning jump during the day and make their gains overnight. I buy it back near the close, unless the trade is due to end today or it's already +10% from where we bought.",
+   "tickers": [
+    "UUUU"
+   ],
+   "art": {
+    "big": "Banked UUUU +5.7%",
+    "sub": "Buying back near the close"
+   },
+   "thread": null
+  },
+  {
+   "t": "2026-12-14 09:44",
+   "who": "chief",
+   "kind": "alert",
+   "title": "BANKED THE JUMP UUUU",
+   "text": "Opened up big, sold at $5.61 (+6.1% on this piece). Buying back near the close unless the trade is done.",
+   "tickers": [
+    "UUUU"
+   ],
+   "art": null,
+   "thread": null
   }
  ],
  "feed_people": {
@@ -124236,14 +124266,13 @@
    "text": "Send everything: here is the intel collector's last 7 days. Read all of it, tell me what matters for our stocks, save anything with a date as a reminder, and send anything worth testing to the Research Lab."
   }
  ],
- "huddle_trade_count": 21,
+ "huddle_trade_count": 22,
  "huddle_seen": {
-  "midday check-in": 1797010231.7069716
+  "a trade opened or closed since the last huddle": 1797259447.2379427
  },
- "huddle_last": 1797010231.7069833,
+ "huddle_last": 1797259447.2379591,
  "huddle_log": [
   "2026-12-01",
-  "2026-12-01",
   "2026-12-02",
   "2026-12-02",
   "2026-12-02",
@@ -124291,7 +124320,8 @@
   "2026-12-09",
   "2026-12-10",
   "2026-12-10",
-  "2026-12-11"
+  "2026-12-11",
+  "2026-12-14"
  ],
  "event_memory": [
   {
@@ -127288,7 +127318,7 @@
   ]
  },
  "intel_view": {
-  "updated": "2026-12-14 09:42",
+  "updated": "2026-12-14 09:44",
   "total": 4518,
   "week": 992,
   "places": {
@@ -132278,7 +132308,7 @@
    "built": "2026-12-14 09:20"
   }
  ],
- "heartbeat": "2026-12-14 09:41",
+ "heartbeat": "2026-12-14 09:44",
  "boss_watch": {
   "BWXT": "2026-12-01",
   "TLN": "2026-12-01",
@@ -132832,21 +132862,21 @@
    "since": "2026-11-23"
   },
   "pm": {
-   "asked": 214,
-   "used": 203,
+   "asked": 215,
+   "used": 204,
    "notes": {
     "BWXT Deals and contracts": 5,
     "BWXT Snapshot": 15,
     "BWXT Leadership and insiders": 2,
     "TLN Snapshot": 10,
-    "SECTOR Uranium market": 126,
+    "SECTOR Uranium market": 127,
     "BWXT Discoveries": 2,
     "UEC Snapshot": 22,
     "UEC Leadership and insiders": 3,
     "TLN Deals and contracts": 4,
     "TLN Discoveries": 2,
     "SECTOR pulse": 5,
-    "CEG Snapshot": 41,
+    "CEG Snapshot": 42,
     "SECTOR Market backdrop": 1,
     "NXE Snapshot": 8,
     "SECTOR Plants now": 1,
@@ -132854,7 +132884,7 @@
     "LEU Snapshot": 55,
     "SECTOR Plants and power news": 1,
     "LEU Deals and contracts": 11,
-    "VST Snapshot": 24,
+    "VST Snapshot": 25,
     "CEG Leadership and insiders": 12,
     "CCJ Snapshot": 14,
     "desk_lessons_from_our_mistakes": 9,
@@ -133022,14 +133052,14 @@
    "since": "2026-11-23"
   },
   "macro": {
-   "asked": 268,
-   "used": 249,
+   "asked": 269,
+   "used": 250,
    "notes": {
-    "SECTOR Uranium market": 196,
+    "SECTOR Uranium market": 197,
     "BWXT Snapshot": 13,
     "CCJ Snapshot": 13,
     "UUUU Snapshot": 11,
-    "SECTOR Government and laws": 166,
+    "SECTOR Government and laws": 167,
     "TLN Snapshot": 48,
     "2026-11-30: Resting buy at $355.66 expires if not filled; ch": 1,
     "2026-12-01: Watch PJM December capacity auction delay reques": 1,
@@ -133183,13 +133213,13 @@
    "since": "2026-11-23"
   },
   "risk": {
-   "asked": 256,
-   "used": 246,
+   "asked": 257,
+   "used": 247,
    "notes": {
     "BWXT Price behavior": 3,
     "CCJ Snapshot": 11,
     "BWXT Snapshot": 7,
-    "SECTOR Uranium market": 100,
+    "SECTOR Uranium market": 101,
     "TLN Snapshot": 44,
     "TLN Legal": 7,
     "BWXT Legal": 3,
@@ -133203,7 +133233,7 @@
     "TLN Discoveries": 3,
     "TLN Leadership and insiders": 16,
     "CEG Snapshot": 30,
-    "CEG Price behavior": 31,
+    "CEG Price behavior": 32,
     "NXE Snapshot": 9,
     "NXE Legal": 7,
     "UEC Legal": 1,
@@ -133294,7 +133324,8 @@
     "SECTOR Desk rule scoreboard": 1,
     "SECTOR Desk weekly roundup": 1,
     "LEU": 1,
-    "team_lessons": 1
+    "team_lessons": 1,
+    "SECTOR Plant outages": 1
    },
    "since": "2026-11-23"
   },
@@ -149702,7 +149733,7 @@
  },
  "watchdog": {},
  "watchdog_since": "2026-11-23 16:09",
- "watchdog_last": "2026-12-14 09:41",
+ "watchdog_last": "2026-12-14 09:44",
  "earnings_read": [
   "0001193125-26-439858",
   "0001062993-26-005762",
@@ -150059,7 +150090,42 @@
   "note": "No earnings options readings have expired yet."
  },
  "nowcast_date": "2026-12-14",
- "gap_banked": {},
+ "gap_banked": {
+  "UUUU": {
+   "date": "2026-12-14",
+   "meta": {
+    "setup": "panic_rebound",
+    "by": "rules",
+    "exit_on": "2026-12-18",
+    "stop": null,
+    "target": null,
+    "why": "market -2.6%, UUUU -6.6% today and -21% under its 20-day high",
+    "twin_usd": 78.25,
+    "rule_usd": 78.25,
+    "judged": 0.5,
+    "judged_why": "S&P below its 200-day average, the basket gate is closed, and the lessons say panic buys must pass that gate; I'm trimming without skipping.",
+    "sizing": {
+     "tier": "New",
+     "bets": 61,
+     "t": 2.45,
+     "bar": 3.03,
+     "rule_usd": 39.13,
+     "usd": 9.78,
+     "cuts": [
+      "New: \u00bc of the tested size"
+     ]
+    },
+    "signal_px": 5.295,
+    "opened": "2026-12-10",
+    "entry_time": "2026-12-10 15:31",
+    "entry": 5.29
+   },
+   "anchor": 5.288,
+   "proceeds": 10.36,
+   "jump_pct": 5.7,
+   "sold_at": 5.61
+  }
+ },
  "gapdown_shadow": [
   {
    "date": "2026-11-25",
@@ -157353,33 +157419,33 @@
  "news_pending": [],
  "egress": {
   "month": "2026-12",
-  "bytes": 1257837635,
-  "last_tx": 2069502741,
+  "bytes": 1258493974,
+  "last_tx": 2070159080,
   "since": "2026-11-29 18:35",
   "parts": {
    "_month": "2026-12",
    "_start_bytes": 0,
    "_since": "2026-12-01 00:01",
    "fetch": [
-    518235080,
-    828275
+    518291846,
+    828356
    ],
    "fetch_new_connections": [
     0,
     2494
    ],
    "ai": [
-    116954171,
-    3617
+    117334514,
+    3624
    ],
-   "_other_bytes": 510743139,
+   "_other_bytes": 510921853,
    "git": [
-    111905245,
-    1604
+    111945761,
+    1606
    ]
   },
-  "mb": 1257.8,
-  "projected_month_mb": 2665,
+  "mb": 1258.5,
+  "projected_month_mb": 2666,
   "split_pct": {
    "fetch": 41,
    "ai": 9,
@@ -160853,7 +160919,7 @@
     "TIINGO_API_KEY"
    ]
   },
-  "checked_at": "2026-12-14 09:32",
+  "checked_at": "2026-12-14 09:41",
   "coverage": {
    "covered": [
     "ALPACA_KEY",
@@ -160876,10 +160942,10 @@
    "not_hideable": []
   },
   "private_check_errors": 0,
-  "private_checked_at": "2026-12-14 09:32"
+  "private_checked_at": "2026-12-14 09:41"
  },
  "jobs_running": {
-  "at": "2026-12-14 09:41",
+  "at": "2026-12-14 09:44",
   "jobs": []
  },
  "putbook_view": {
@@ -161662,8 +161728,13 @@
   "since": "2026-12-01",
   "start": 1063.01,
   "careful_start": 1063.01,
-  "cash": 312.5091892919658,
-  "unsettled": [],
+  "cash": 395.52401701196584,
+  "unsettled": [
+   [
+    83.01,
+    "2026-12-15"
+   ]
+  ],
   "lots": {
    "NNE|auto": {
     "t": "NNE",
@@ -161692,8 +161763,8 @@
    "UUUU|panic": {
     "t": "UUUU",
     "kind": "panic",
-    "qty": 14.797655,
-    "cost": 78.25,
+    "qty": 3e-06,
+    "cost": 0.0,
     "setup": "panic_rebound",
     "opened": "2026-12-10"
    },
@@ -162045,6 +162116,20 @@
     "pnl": -3.42,
     "ret": -1.63,
     "how": "stop",
+    "solo": false
+   },
+   {
+    "t": "UUUU",
+    "setup": "panic_rebound",
+    "kind": "panic",
+    "opened": "2026-12-10",
+    "closed": "2026-12-14",
+    "entry": 5.288,
+    "exit": 5.61,
+    "usd": 78.25,
+    "pnl": 4.76,
+    "ret": 6.09,
+    "how": "prg",
     "solo": false
    }
   ],
@@ -162477,17 +162562,18 @@
    "odmacro_fill_t": "2026-12-07 20:08",
    "odmacro": "2026-12-14 09:16",
    "sbs_move_day": "2026-12-07 21:16",
-   "panic_check": "2026-12-11 15:39"
+   "panic_check": "2026-12-11 15:39",
+   "gapbank": "2026-12-14 09:44"
   },
   "since": "2026-12-02 17:45",
   "alerted": {},
   "worked": {
    "scout": "2026-12-14 09:39",
    "questioner": "2026-12-14 08:00",
-   "risk": "2026-12-13 20:18",
+   "risk": "2026-12-14 09:44",
    "engineer": "2026-12-14 08:36",
-   "macro": "2026-12-14 09:01",
-   "pm": "2026-12-14 07:06",
+   "macro": "2026-12-14 09:44",
+   "pm": "2026-12-14 09:44",
    "whale": "2026-12-14 09:01",
    "crowd": "2026-12-14 09:01",
    "level": "2026-12-11 14:02",
@@ -163918,27 +164004,27 @@
    },
    "2026-12-14": {
     "social": {
-     "checks": 37,
+     "checks": 38,
      "woke": 0
     },
     "exec": {
-     "checks": 127,
+     "checks": 129,
      "woke": 0
     },
     "watchdog": {
-     "checks": 127,
+     "checks": 129,
      "woke": 0
     },
     "scout": {
-     "checks": 127,
+     "checks": 129,
      "woke": 109
     },
     "postmortem": {
-     "checks": 127,
+     "checks": 129,
      "woke": 0
     },
     "radar": {
-     "checks": 55,
+     "checks": 56,
      "woke": 0
     },
     "engineer": {
@@ -163951,11 +164037,11 @@
     },
     "macro": {
      "checks": 0,
-     "woke": 2
+     "woke": 3
     },
     "pm": {
      "checks": 0,
-     "woke": 1
+     "woke": 2
     },
     "chief": {
      "checks": 1,
@@ -163978,6 +164064,10 @@
      "woke": 1
     },
     "review": {
+     "checks": 0,
+     "woke": 1
+    },
+    "risk": {
      "checks": 0,
      "woke": 1
     }
@@ -164107,7 +164197,8 @@
    "sbs_move_day": 1,
    "callskill": 1,
    "callskill_post": 1,
-   "panic_check": 1
+   "panic_check": 1,
+   "gapbank": 1
   }
  },
  "agent_schedule": {
@@ -164126,9 +164217,9 @@
    "wakes": null,
    "trigger_only": false,
    "next": null,
-   "checked": "2026-12-14 09:40",
-   "posted": "2026-12-11 15:52",
-   "result": "nothing to post",
+   "checked": "2026-12-14 09:43",
+   "posted": "2026-12-14 09:43",
+   "result": "posted",
    "late": null
   },
   "officer": {
@@ -164166,7 +164257,7 @@
    "wakes": null,
    "trigger_only": false,
    "next": null,
-   "checked": "2026-12-14 09:40",
+   "checked": "2026-12-14 09:43",
    "posted": "2026-12-03 17:30",
    "result": "nothing to post",
    "late": null
@@ -164216,7 +164307,7 @@
    "wakes": "a new headline about our stocks",
    "trigger_only": false,
    "next": null,
-   "checked": "2026-12-14 09:40",
+   "checked": "2026-12-14 09:43",
    "posted": "2026-12-14 07:06",
    "result": "nothing to post",
    "late": null
@@ -164305,7 +164396,7 @@
    "runs": "every 2 hours, 7 AM-9 PM, every day: asks what nobody noticed; and checks your claims before the team answers",
    "wakes": "your post (fact check)",
    "trigger_only": false,
-   "next": "Mon 11:41 AM (the 2-hourly question)",
+   "next": "Mon 11:44 AM (the 2-hourly question)",
    "checked": "2026-12-14 08:02",
    "posted": "2026-12-14 08:00",
    "result": "nothing to post",
@@ -164396,7 +164487,7 @@
    "wakes": "a closed trade",
    "trigger_only": true,
    "next": null,
-   "checked": "2026-12-14 09:40",
+   "checked": "2026-12-14 09:43",
    "posted": "2026-12-10 13:45",
    "result": "nothing to post",
    "late": null
@@ -164425,8 +164516,8 @@
    "runs": "every 15 minutes, around the clock",
    "wakes": null,
    "trigger_only": false,
-   "next": "Mon 9:56 AM (the 15-minute listen)",
-   "checked": "2026-12-14 09:25",
+   "next": "Mon 9:59 AM (the 15-minute listen)",
+   "checked": "2026-12-14 09:41",
    "posted": "2026-12-11 00:09",
    "result": "nothing to post",
    "late": null
@@ -164436,7 +164527,7 @@
    "wakes": "a big move nothing in our news explains (6% or 2.5x its usual gap to the S&P): our 10 stocks live, plus OKLO, SMR, NNE, LTBR and ASPI at the 4:20 PM sweep; and any surprise the misses review hands over",
    "trigger_only": true,
    "next": "Mon 4:20 PM (the 4:20 PM sweep)",
-   "checked": "2026-12-14 09:35",
+   "checked": "2026-12-14 09:42",
    "posted": "2026-12-11 16:20",
    "result": "nothing to post",
    "late": null
@@ -164620,7 +164711,7 @@
   ],
   "kept": ".moved/20261202-2030",
   "last_save": {
-   "at": "2026-12-14 09:32",
+   "at": "2026-12-14 09:41",
    "ok": true
   },
   "fail_since": 0
@@ -164810,27 +164901,27 @@
  },
  "galapagos": {
   "sync_t": 1797259075.9606287,
-  "gate_t": 1797259011.5070465,
+  "gate_t": 1797259438.431781,
   "gates": {
    "phase2": {
     "open": true,
     "since": "2026-12-06 03:24",
     "why": "memory meter: the lowest free memory is 211 MB over 3 days and 268 MB while the islands' run was at its heaviest (peak 108 MB); phase 2 needs 210 MB; 2 clean shadow evenings in a row",
-    "checked": "2026-12-14 09:36",
+    "checked": "2026-12-14 09:43",
     "waiting_on": null
    },
    "ai": {
     "open": true,
     "since": "2026-12-11 19:20",
     "why": "5 clean live evenings in a row",
-    "checked": "2026-12-14 09:36",
+    "checked": "2026-12-14 09:43",
     "waiting_on": null
    },
    "kraken": {
     "open": false,
     "since": null,
     "why": null,
-    "checked": "2026-12-14 09:36",
+    "checked": "2026-12-14 09:43",
     "waiting_on": "its history test didn't pass (2016-20: only 0 picks (needs 10); 2021-26: only 0 picks (needs 10)); it keeps logging and is retested monthly"
    }
   },
@@ -167409,7 +167500,7 @@
  "price_guard": {
   "blocked": [],
   "check_errors": 0,
-  "checked_at": "2026-12-14 09:32",
+  "checked_at": "2026-12-14 09:41",
   "cleaned": [
    {
     "at": "2026-12-03 21:58",
@@ -167577,10 +167668,10 @@
     ],
     [
      "2026-12-14",
-     -2.76
+     -2.52
     ]
    ],
-   "day_pct": 0.58
+   "day_pct": 0.83
   },
   "CCJ": {
    "spark_pct": [
@@ -167702,10 +167793,10 @@
     ],
     [
      "2026-12-14",
-     -11.56
+     -11.42
     ]
    ],
-   "day_pct": 1.89
+   "day_pct": 2.05
   },
   "CEG": {
    "spark_pct": [
@@ -167827,10 +167918,10 @@
     ],
     [
      "2026-12-14",
-     -9.23
+     -9.71
     ]
    ],
-   "day_pct": 3.2
+   "day_pct": 2.66
   },
   "DNN": {
    "spark_pct": [
@@ -167952,10 +168043,10 @@
     ],
     [
      "2026-12-14",
-     -10.8
+     -10.33
     ]
    ],
-   "day_pct": 2.7
+   "day_pct": 3.24
   },
   "LEU": {
    "spark_pct": [
@@ -168077,10 +168168,10 @@
     ],
     [
      "2026-12-14",
-     -23.77
+     -23.23
     ]
    ],
-   "day_pct": 1.97
+   "day_pct": 2.69
   },
   "NNE": {
    "spark_pct": [
@@ -168202,10 +168293,10 @@
     ],
     [
      "2026-12-14",
-     -34.22
+     -34.12
     ]
    ],
-   "day_pct": 4.19
+   "day_pct": 4.34
   },
   "NXE": {
    "spark_pct": [
@@ -168327,10 +168418,10 @@
     ],
     [
      "2026-12-14",
-     -7.98
+     -7.73
     ]
    ],
-   "day_pct": 1.68
+   "day_pct": 1.96
   },
   "SMR": {
    "spark_pct": [
@@ -168452,10 +168543,10 @@
     ],
     [
      "2026-12-14",
-     -45.98
+     -46.17
     ]
    ],
-   "day_pct": 5.47
+   "day_pct": 5.11
   },
   "TLN": {
    "spark_pct": [
@@ -168577,10 +168668,10 @@
     ],
     [
      "2026-12-14",
-     11.21
+     11.59
     ]
    ],
-   "day_pct": 2.64
+   "day_pct": 2.99
   },
   "UEC": {
    "spark_pct": [
@@ -168827,10 +168918,10 @@
     ],
     [
      "2026-12-14",
-     -24.63
+     -24.09
     ]
    ],
-   "day_pct": 4.9
+   "day_pct": 5.65
   },
   "VST": {
    "spark_pct": [
@@ -168952,20 +169043,19 @@
     ],
     [
      "2026-12-14",
-     -4.24
+     -5.01
     ]
    ],
-   "day_pct": 2.75
+   "day_pct": 1.92
   }
  },
  "marks": {
-  "UUUU": 5.57,
-  "NNE": 7.21,
-  "SGOV": 100.56,
-  "LEU": 72.34,
-  "SMR": 2.89
+  "LEU": 72.85,
+  "NNE": 7.22,
+  "SMR": 2.88,
+  "SGOV": 100.56
  },
- "benchmark_now": 992.43,
+ "benchmark_now": 991.98,
  "team_lessons": [
   {
    "date": "2026-12-04",
@@ -169436,7 +169526,7 @@
  "owner_tries": {},
  "bench_shadow_used": {
   "day": "2026-12-14",
-  "pm-v2-calls": 1
+  "pm-v2-calls": 2
  },
  "owner_replayed": [
   "replay:qNWdCK31iAo5",
