@@ -1966,7 +1966,8 @@
   "optmark:2026-12-14": true,
   "jackpot_trade:2026-12-14": true,
   "options_full:2026-12-14": true,
-  "park:2026-12-14": true
+  "park:2026-12-14": true,
+  "questioner:2026-12-14:8": true
  },
  "benchmark": {
   "shares": {
@@ -23466,16 +23467,16 @@
  },
  "spend": {
   "day": "2026-12-14",
-  "day_usd": 0.67175,
+  "day_usd": 0.67697,
   "month": "2026-12",
-  "month_usd": 10.90531,
-  "total_usd": 15.1955,
+  "month_usd": 10.91053,
+  "total_usd": 15.20072,
   "by_role": {
    "macro": 0.8471,
    "whale": 0.2039,
    "crowd": 0.15343,
    "level": 1.51374,
-   "scout": 1.6406,
+   "scout": 1.64167,
    "review": 1.17997,
    "auditor": 0.13308,
    "strategist": 0.5258,
@@ -23485,7 +23486,7 @@
    "postmortem": 0.04292,
    "researcher": 0.09889,
    "engineer": 0.51517,
-   "questioner": 0.86895,
+   "questioner": 0.8731,
    "radar": 0.23435,
    "hunter": 0.29981,
    "misses": 0.00755,
@@ -23576,8 +23577,8 @@
    },
    "2026-12": {
     "scout": [
-     1.24089,
-     2119,
+     1.24196,
+     2121,
      0
     ],
     "investigator": [
@@ -23596,8 +23597,8 @@
      0
     ],
     "questioner": [
-     0.5841,
-     148,
+     0.58825,
+     149,
      0
     ],
     "crowd": [
@@ -23700,12 +23701,12 @@
   "month_by_site": {
    "2026-12": {
     "scout:scout<handle_news": [
-     1.05408,
-     1793
+     1.05515,
+     1795
     ],
     "questioner:questioner": [
-     0.50972,
-     127
+     0.51387,
+     128
     ],
     "engineer:event_watch": [
      0.06861,
@@ -26770,7 +26771,7 @@
   "fe248a2e-df5e-4a19-9ba2-64b984b25a41"
  ],
  "broker": "alpaca-paper",
- "last_cycle": "2026-12-14 15:57 ET",
+ "last_cycle": "2026-12-14 16:00 ET",
  "ops": {
   "rejects": [
    1795639259.8065941,
@@ -26821,10 +26822,10 @@
   ]
  },
  "brakes": {
-  "equity": 1042.68,
-  "day_pct": 0.11,
-  "week_pct": 0.11,
-  "drawdown_pct": -2.48,
+  "equity": 1042.45,
+  "day_pct": 0.09,
+  "week_pct": 0.09,
+  "drawdown_pct": -2.5,
   "no_new_today": false,
   "no_new_week": false,
   "risk_mult": 1.0,
@@ -88411,7 +88412,6 @@
   "replay:qNWdCK31iAo5-2"
  ],
  "seen_news": [
-  "56a8a894c293b4c9",
   "8eeb0a827e900ad9",
   "efdd644e10c11f48",
   "c9bf7f0a5bccdaee",
@@ -91410,9 +91410,10 @@
   "fe808fea77078dbb",
   "813ce322cba7c1e5",
   "0ec3c23071785cfd",
-  "130a726a0051180f"
+  "130a726a0051180f",
+  "56a8a894c293b4c9"
  ],
- "news_slow_at": 1797281585.8296463,
+ "news_slow_at": 1797281933.976398,
  "officer": {
   "settled_cash": 104.16,
   "cash": 104.16,
@@ -91925,25 +91926,6 @@
   "reason": "failing: dsr, both_halves_positive, enough_days"
  },
  "chats": [
-  {
-   "id": "20261130180142360501",
-   "title": "The Questioner, Nov 30 18:01",
-   "tickers": [],
-   "kind": "research",
-   "start": "2026-11-30 18:01",
-   "msgs": [
-    {
-     "t": "18:01",
-     "who": "questioner",
-     "to": "risk",
-     "text": "Something doesn't add up on the stop side: the desk's own lesson says the basket-below-10-day-average gate must run before every buy, but the Thanksgiving and panic buys both broke it, and nobody has shown from code that the gate covers all entry paths. Before any new buy opens, someone needs to confirm that in code rather than trust the rule's name. I also want the stale BWXT and TLN reminders out of coming_up so no one re-enters a canceled level from memory.",
-     "outcome": false,
-     "notes": "question: Can someone show, from the actual code path (not the rule description), that the basket-below-10-day-average gate runs before every entry: level buys, panic rebounds, sharp-drop rebounds, Thanksgiving and year-end? Which of these, if any, skip it?\nwhy it might matter: The desk already broke this rule twice; if the gate only covers level buys, every other rule is trading unprotected in weak tape.\nask: risk\nkind: unexplained\nquestion: Has someone deleted the coming_up reminders for the canceled BWXT and TLN buys, so no one re-enters those levels from memory?\nwhy it might matter: Both orders were canceled and nothing is resting, so a leftover reminder is the only thing that could bring them back.\nask: level\nkind: maybe_irrelevant\nwhy: The lessons file says the gate is the first check and the research shows the rebound rules fire mostly on weak-basket days, so whether the gate is a"
-    }
-   ],
-   "practice": false,
-   "end": "18:01"
-  },
   {
    "id": "20261130200636784708",
    "title": "The Questioner, Nov 30 20:05",
@@ -105130,6 +105112,25 @@
    ],
    "practice": false,
    "end": "15:38"
+  },
+  {
+   "id": "20261214160006017405",
+   "title": "The Questioner, Dec 14 16:00",
+   "tickers": [],
+   "kind": "research",
+   "start": "2026-12-14 16:00",
+   "msgs": [
+    {
+     "t": "16:00",
+     "who": "questioner",
+     "to": "engineer",
+     "text": "Checking the feed before anything else: the Sprott discount, the Middle East burst, and the Comanche Peak order date all still lack an official source, and I won't treat them as settled. The one thing I can add is a clean question about Peach Bottom 2's return date, since an 8-day outage running into winter peak is the kind of quiet number that moves CEG if it slips.",
+     "outcome": false,
+     "notes": "question: Peach Bottom 2 (CEG) has been out since Dec 3 and is now 11 days open. Has anyone confirmed the return-to-service date from the plant or NRC event report, or is it still unknown?\nwhy it might matter: An outage that runs into the winter peak costs more than a spring one, and CEG's fleet is the one holding our power names up. A confirmed date either way changes how much weight the power names deserve this week.\nask: engineer\nkind: unexplained\nquestion: The Sprott trust's -18.7% discount is dated Dec 10 and flagged stale. Has the desk pulled a fresh NAV and unit price for Dec 14, or is the discount still a week-old reading?\nwhy it might matter: If the discount is live and wide, it means investors are leaving uranium, which argues against a miner bounce. If it is stale, it should not be used in any call.\nask: macro\nkind: missed\nquestion: The Middle East story count is 23 against a "
+    }
+   ],
+   "practice": false,
+   "end": "16:00"
   }
  ],
  "feed": [
@@ -127873,7 +127874,7 @@
   ]
  },
  "intel_view": {
-  "updated": "2026-12-14 15:57",
+  "updated": "2026-12-14 16:00",
   "total": 4604,
   "week": 1010,
   "places": {
@@ -132917,7 +132918,7 @@
    "built": "2026-12-14 15:30"
   }
  ],
- "heartbeat": "2026-12-14 15:57",
+ "heartbeat": "2026-12-14 16:00",
  "boss_watch": {
   "BWXT": "2026-12-01",
   "TLN": "2026-12-01",
@@ -133167,15 +133168,15 @@
  },
  "notes_audit": {
   "scout": {
-   "asked": 2857,
-   "used": 2777,
+   "asked": 2859,
+   "used": 2779,
    "notes": {
     "TLN Deals and contracts": 89,
     "CCJ Deals and contracts": 477,
     "BWXT Deals and contracts": 224,
-    "SECTOR Government and laws": 1246,
+    "SECTOR Government and laws": 1248,
     "UUUU Deals and contracts": 140,
-    "SECTOR Countries": 1003,
+    "SECTOR Countries": 1005,
     "CEG Deals and contracts": 471,
     "NXE Legal": 69,
     "NXE Deals and contracts": 63,
@@ -134002,8 +134003,8 @@
    "since": "2026-11-23"
   },
   "questioner": {
-   "asked": 200,
-   "used": 173,
+   "asked": 201,
+   "used": 174,
    "notes": {
     "TLN Snapshot": 55,
     "TLN News": 52,
@@ -134018,8 +134019,8 @@
     "SECTOR Market regime": 1,
     "desk_lessons_from_our_mistakes": 57,
     "TLN Ownership and analysts": 4,
-    "SECTOR Uranium market": 52,
-    "CEG Snapshot": 68,
+    "SECTOR Uranium market": 53,
+    "CEG Snapshot": 69,
     "uranium_price": 1,
     "PJM capacity auction": 1,
     "PJM auction": 1,
@@ -134052,14 +134053,14 @@
     "SECTOR Desk history": 1,
     "SECTOR Halt status": 1,
     "SECTOR Plant outages": 1,
-    "CEG Legal": 3,
-    "CEG News": 19,
+    "CEG Legal": 4,
+    "CEG News": 20,
     "SECTOR Power auction": 1,
     "plant_news_this_week": 1,
     "SECTOR Power plants": 1,
     "SECTOR Operations": 2,
     "SECTOR Government and laws": 1,
-    "desk_research_archive": 39,
+    "desk_research_archive": 40,
     "dated_events_to_watch": 1,
     "Q: Who has authority to lift the SPY parking halt (already a": 1,
     "Research round 86 basket gate": 1,
@@ -134103,7 +134104,8 @@
     "VST Regulatory": 1,
     "team_lessons": 1,
     "UUUU Ownership and analysts": 1,
-    "SPUT Snapshot": 1
+    "SPUT Snapshot": 1,
+    "Sprott Uranium Trust": 1
    },
    "since": "2026-11-23"
   },
@@ -150780,7 +150782,7 @@
  },
  "watchdog": {},
  "watchdog_since": "2026-11-23 16:09",
- "watchdog_last": "2026-12-14 15:57",
+ "watchdog_last": "2026-12-14 16:00",
  "earnings_read": [
   "0001193125-26-439858",
   "0001062993-26-005762",
@@ -158627,33 +158629,33 @@
  "news_pending": [],
  "egress": {
   "month": "2026-12",
-  "bytes": 1294949635,
-  "last_tx": 2106614741,
+  "bytes": 1295623045,
+  "last_tx": 2107288151,
   "since": "2026-11-29 18:35",
   "parts": {
    "_month": "2026-12",
    "_start_bytes": 0,
    "_since": "2026-12-01 00:01",
    "fetch": [
-    527719154,
-    843554
+    527803465,
+    843697
    ],
    "fetch_new_connections": [
     0,
     2504
    ],
    "ai": [
-    122946505,
-    3814
+    123061229,
+    3817
    ],
-   "_other_bytes": 531100396,
+   "_other_bytes": 531543003,
    "git": [
-    113183580,
-    1680
+    113215348,
+    1682
    ]
   },
-  "mb": 1294.9,
-  "projected_month_mb": 2696,
+  "mb": 1295.6,
+  "projected_month_mb": 2697,
   "split_pct": {
    "fetch": 41,
    "ai": 9,
@@ -158662,33 +158664,33 @@
   },
   "extra_usd_month": 0.2
  },
- "source_health_at": 1797281595.0536938,
+ "source_health_at": 1797281942.325546,
  "source_health": {
-  "at": "2026-12-14 15:53",
+  "at": "2026-12-14 15:58",
   "sites": {
    "news.google.com": {
-    "calls_24h": 23730,
+    "calls_24h": 23838,
     "failed_24h": 320,
     "status": "ok",
     "cool_min_left": 0,
     "last_error": "HTTP 429",
     "gone": [],
-    "last_ok": 1797281592
+    "last_ok": 1797281939
    },
    "feeds.finance.yahoo.com": {
-    "calls_24h": 15085,
+    "calls_24h": 15148,
     "failed_24h": 0,
     "status": "ok",
     "cool_min_left": 0,
     "last_error": "",
     "gone": [],
-    "last_ok": 1797281592
+    "last_ok": 1797281939
    },
    "data.sec.gov": {
-    "calls_24h": 11780,
+    "calls_24h": 11830,
     "failed_24h": 0,
     "paced": {
-     "today": 10270,
+     "today": 10320,
      "day": null,
      "hour": null,
      "minute": null,
@@ -158698,7 +158700,7 @@
     "cool_min_left": 0,
     "last_error": "",
     "gone": [],
-    "last_ok": 1797281592
+    "last_ok": 1797281940
    },
    "efts.sec.gov": {
     "calls_24h": 1911,
@@ -158726,13 +158728,13 @@
     "last_ok": 1797281175
    },
    "www.cameco.com": {
-    "calls_24h": 1177,
+    "calls_24h": 1182,
     "failed_24h": 0,
     "status": "ok",
     "cool_min_left": 0,
     "last_error": "",
     "gone": [],
-    "last_ok": 1797281586
+    "last_ok": 1797281934
    },
    "api.bsky.app": {
     "calls_24h": 1092,
@@ -158744,10 +158746,10 @@
     "last_ok": 1797281178
    },
    "data.alpaca.markets": {
-    "calls_24h": 864,
+    "calls_24h": 870,
     "failed_24h": 0,
     "paced": {
-     "today": 828,
+     "today": 834,
      "day": null,
      "hour": null,
      "minute": 180,
@@ -158757,7 +158759,7 @@
     "cool_min_left": 0,
     "last_error": "",
     "gone": [],
-    "last_ok": 1797281585
+    "last_ok": 1797281658
    },
    "apewisdom.io": {
     "calls_24h": 788,
@@ -158769,85 +158771,85 @@
     "last_ok": 1797281167
    },
    "www.federalregister.gov": {
-    "calls_24h": 692,
+    "calls_24h": 694,
     "failed_24h": 1,
     "status": "ok",
     "cool_min_left": 0,
     "last_error": "URLError",
     "gone": [],
-    "last_ok": 1797281586
+    "last_ok": 1797281934
    },
    "www.world-nuclear-news.org": {
-    "calls_24h": 346,
+    "calls_24h": 347,
     "failed_24h": 0,
     "status": "ok",
     "cool_min_left": 0,
     "last_error": "",
     "gone": [],
-    "last_ok": 1797281587
+    "last_ok": 1797281935
    },
    "www.nrc.gov": {
-    "calls_24h": 346,
+    "calls_24h": 347,
     "failed_24h": 0,
     "status": "ok",
     "cool_min_left": 0,
     "last_error": "",
     "gone": [],
-    "last_ok": 1797281586
+    "last_ok": 1797281934
    },
    "www.ans.org": {
-    "calls_24h": 255,
+    "calls_24h": 256,
     "failed_24h": 0,
     "status": "ok",
     "cool_min_left": 0,
     "last_error": "",
     "gone": [],
-    "last_ok": 1797281586
+    "last_ok": 1797281934
    },
    "www.prnewswire.com": {
-    "calls_24h": 255,
+    "calls_24h": 256,
     "failed_24h": 0,
     "status": "ok",
     "cool_min_left": 0,
     "last_error": "",
     "gone": [],
-    "last_ok": 1797281586
+    "last_ok": 1797281934
    },
    "www.utilitydive.com": {
-    "calls_24h": 255,
+    "calls_24h": 256,
     "failed_24h": 1,
     "status": "ok",
     "cool_min_left": 0,
     "last_error": "URLError",
     "gone": [],
-    "last_ok": 1797281586
+    "last_ok": 1797281934
    },
    "www.datacenterdynamics.com": {
-    "calls_24h": 255,
+    "calls_24h": 256,
     "failed_24h": 1,
     "status": "ok",
     "cool_min_left": 0,
     "last_error": "URLError",
     "gone": [],
-    "last_ok": 1797281586
+    "last_ok": 1797281934
    },
    "www.powermag.com": {
-    "calls_24h": 255,
+    "calls_24h": 256,
     "failed_24h": 1,
     "status": "ok",
     "cool_min_left": 0,
     "last_error": "URLError",
     "gone": [],
-    "last_ok": 1797281586
+    "last_ok": 1797281934
    },
    "www.iaea.org": {
-    "calls_24h": 255,
+    "calls_24h": 256,
     "failed_24h": 7,
     "status": "ok",
     "cool_min_left": 0,
     "last_error": "URLError",
     "gone": [],
-    "last_ok": 1797281586
+    "last_ok": 1797281934
    },
    "www.cbc.ca": {
     "calls_24h": 91,
@@ -158875,10 +158877,10 @@
     "last_ok": 1797281241
    },
    "api.ercot.com": {
-    "calls_24h": 53,
+    "calls_24h": 55,
     "failed_24h": 0,
     "paced": {
-     "today": 47,
+     "today": 49,
      "day": null,
      "hour": null,
      "minute": 28,
@@ -158888,7 +158890,23 @@
     "cool_min_left": 0,
     "last_error": "",
     "gone": [],
-    "last_ok": 1797278011
+    "last_ok": 1797281664
+   },
+   "api.eia.gov": {
+    "calls_24h": 48,
+    "failed_24h": 12,
+    "paced": {
+     "today": 40,
+     "day": null,
+     "hour": 8000,
+     "minute": null,
+     "limit": "EIA: under about 9,000 an hour, bursts under 5 a second"
+    },
+    "status": "ok",
+    "cool_min_left": 0,
+    "last_error": "URLError",
+    "gone": [],
+    "last_ok": 1797278009
    },
    "www.canarymedia.com": {
     "calls_24h": 47,
@@ -158917,22 +158935,6 @@
     "gone": [],
     "last_ok": 1797281206
    },
-   "api.eia.gov": {
-    "calls_24h": 47,
-    "failed_24h": 11,
-    "paced": {
-     "today": 39,
-     "day": null,
-     "hour": 8000,
-     "minute": null,
-     "limit": "EIA: under about 9,000 an hour, bursts under 5 a second"
-    },
-    "status": "ok",
-    "cool_min_left": 0,
-    "last_error": "URLError",
-    "gone": [],
-    "last_ok": 1797278009
-   },
    "www.bloomberg.com": {
     "calls_24h": 44,
     "failed_24h": 0,
@@ -158953,10 +158955,19 @@
      "limit": "GDELT DOC API: one request every 5 seconds"
     },
     "status": "cooling",
-    "cool_min_left": 54,
+    "cool_min_left": 48,
     "last_error": "HTTP 429",
     "gone": [],
     "last_ok": 1797272667
+   },
+   "ercotb2c.b2clogin.com": {
+    "calls_24h": 24,
+    "failed_24h": 0,
+    "status": "ok",
+    "cool_min_left": 0,
+    "last_error": "",
+    "gone": [],
+    "last_ok": 1797281664
    },
    "www.ercot.com": {
     "calls_24h": 23,
@@ -158966,15 +158977,6 @@
     "last_error": "",
     "gone": [],
     "last_ok": 1797280248
-   },
-   "ercotb2c.b2clogin.com": {
-    "calls_24h": 23,
-    "failed_24h": 0,
-    "status": "ok",
-    "cool_min_left": 0,
-    "last_error": "",
-    "gone": [],
-    "last_ok": 1797278010
    },
    "paper-api.alpaca.markets": {
     "calls_24h": 17,
@@ -162183,7 +162185,7 @@
     "TIINGO_API_KEY"
    ]
   },
-  "checked_at": "2026-12-14 15:46",
+  "checked_at": "2026-12-14 15:57",
   "coverage": {
    "covered": [
     "ALPACA_KEY",
@@ -162206,10 +162208,10 @@
    "not_hideable": []
   },
   "private_check_errors": 0,
-  "private_checked_at": "2026-12-14 15:46"
+  "private_checked_at": "2026-12-14 15:57"
  },
  "jobs_running": {
-  "at": "2026-12-14 15:57",
+  "at": "2026-12-14 16:00",
   "jobs": []
  },
  "putbook_view": {
@@ -163832,8 +163834,8 @@
   "since": "2026-12-02 17:45",
   "alerted": {},
   "worked": {
-   "scout": "2026-12-14 15:54",
-   "questioner": "2026-12-14 14:00",
+   "scout": "2026-12-14 16:00",
+   "questioner": "2026-12-14 16:00",
    "risk": "2026-12-14 15:38",
    "engineer": "2026-12-14 14:01",
    "macro": "2026-12-14 15:38",
@@ -165272,19 +165274,19 @@
      "woke": 0
     },
     "exec": {
-     "checks": 424,
+     "checks": 426,
      "woke": 0
     },
     "watchdog": {
-     "checks": 424,
+     "checks": 426,
      "woke": 0
     },
     "scout": {
-     "checks": 424,
-     "woke": 223
+     "checks": 426,
+     "woke": 225
     },
     "postmortem": {
-     "checks": 424,
+     "checks": 426,
      "woke": 0
     },
     "radar": {
@@ -165297,7 +165299,7 @@
     },
     "questioner": {
      "checks": 5,
-     "woke": 5
+     "woke": 6
     },
     "macro": {
      "checks": 0,
@@ -165513,7 +165515,7 @@
    "wakes": null,
    "trigger_only": false,
    "next": null,
-   "checked": "2026-12-14 15:56",
+   "checked": "2026-12-14 15:58",
    "posted": "2026-12-14 15:46",
    "result": "nothing to post",
    "late": null
@@ -165553,7 +165555,7 @@
    "wakes": null,
    "trigger_only": false,
    "next": null,
-   "checked": "2026-12-14 15:56",
+   "checked": "2026-12-14 15:58",
    "posted": "2026-12-03 17:30",
    "result": "nothing to post",
    "late": null
@@ -165603,7 +165605,7 @@
    "wakes": "a new headline about our stocks",
    "trigger_only": false,
    "next": null,
-   "checked": "2026-12-14 15:56",
+   "checked": "2026-12-14 15:59",
    "posted": "2026-12-14 12:48",
    "result": "nothing to post",
    "late": null
@@ -165692,7 +165694,7 @@
    "runs": "every 2 hours, 7 AM-9 PM, every day: asks what nobody noticed; and checks your claims before the team answers",
    "wakes": "your post (fact check)",
    "trigger_only": false,
-   "next": "Mon 5:57 PM (the 2-hourly question)",
+   "next": "Mon 6:00 PM (the 2-hourly question)",
    "checked": "2026-12-14 14:03",
    "posted": "2026-12-14 14:01",
    "result": "nothing to post",
@@ -165783,7 +165785,7 @@
    "wakes": "a closed trade",
    "trigger_only": true,
    "next": null,
-   "checked": "2026-12-14 15:56",
+   "checked": "2026-12-14 15:58",
    "posted": "2026-12-10 13:45",
    "result": "nothing to post",
    "late": null
@@ -165812,7 +165814,7 @@
    "runs": "every 15 minutes, around the clock",
    "wakes": null,
    "trigger_only": false,
-   "next": "Mon 4:12 PM (the 15-minute listen)",
+   "next": "Mon 4:15 PM (the 15-minute listen)",
    "checked": "2026-12-14 15:46",
    "posted": "2026-12-11 00:09",
    "result": "nothing to post",
@@ -166007,7 +166009,7 @@
   ],
   "kept": ".moved/20261202-2030",
   "last_save": {
-   "at": "2026-12-14 15:46",
+   "at": "2026-12-14 15:57",
    "ok": true
   },
   "fail_since": 0
@@ -166226,7 +166228,7 @@
    "day": "2026-12-11",
    "n": 1
   },
-  "view_t": 1797281389.9993553,
+  "view_t": 1797282004.162378,
   "view": {
    "islands": [
     {
@@ -168209,7 +168211,7 @@
      "open": false,
      "since": null,
      "why": null,
-     "checked": "2026-12-14 15:49",
+     "checked": "2026-12-14 15:55",
      "waiting_on": "its history test didn't pass (2016-20: only 0 picks (needs 10); 2021-26: only 0 picks (needs 10)); it keeps logging and is retested monthly"
     }
    },
@@ -168353,10 +168355,10 @@
    ],
    "mem": {
     "now": {
-     "avail": 349.1,
+     "avail": 349.0,
      "total": 953.5,
      "swap": 284.2,
-     "rss": 334.0,
+     "rss": 334.3,
      "swap_total": 2048.0
     },
     "since": "2026-12-02 22:18",
@@ -168551,21 +168553,21 @@
      "open": true,
      "since": "2026-12-06 03:24",
      "why": "memory meter: the lowest free memory is 211 MB over 3 days and 268 MB while the islands' run was at its heaviest (peak 108 MB); phase 2 needs 210 MB; 2 clean shadow evenings in a row",
-     "checked": "2026-12-14 15:49",
+     "checked": "2026-12-14 15:55",
      "waiting_on": null
     },
     "ai": {
      "open": true,
      "since": "2026-12-11 19:20",
      "why": "5 clean live evenings in a row",
-     "checked": "2026-12-14 15:49",
+     "checked": "2026-12-14 15:55",
      "waiting_on": null
     },
     "kraken": {
      "open": false,
      "since": null,
      "why": null,
-     "checked": "2026-12-14 15:49",
+     "checked": "2026-12-14 15:55",
      "waiting_on": "its history test didn't pass (2016-20: only 0 picks (needs 10); 2021-26: only 0 picks (needs 10)); it keeps logging and is retested monthly"
     }
    },
@@ -168580,7 +168582,7 @@
      "to": "c-005"
     }
    ],
-   "updated": "2026-12-14 15:49"
+   "updated": "2026-12-14 16:00"
   },
   "ai_slots": {
    "a-news": "2026-12-14 15:20",
@@ -168818,7 +168820,7 @@
  "price_guard": {
   "blocked": [],
   "check_errors": 0,
-  "checked_at": "2026-12-14 15:46",
+  "checked_at": "2026-12-14 15:57",
   "cleaned": [
    {
     "at": "2026-12-03 21:58",
@@ -168986,10 +168988,10 @@
     ],
     [
      "2026-12-14",
-     -1.56
+     -1.8
     ]
    ],
-   "day_pct": 1.82
+   "day_pct": 1.57
   },
   "CCJ": {
    "spark_pct": [
@@ -169111,10 +169113,10 @@
     ],
     [
      "2026-12-14",
-     -13.01
+     -13.1
     ]
    ],
-   "day_pct": 0.22
+   "day_pct": 0.11
   },
   "CEG": {
    "spark_pct": [
@@ -169236,10 +169238,10 @@
     ],
     [
      "2026-12-14",
-     -8.05
+     -8.18
     ]
    ],
-   "day_pct": 4.53
+   "day_pct": 4.39
   },
   "DNN": {
    "spark_pct": [
@@ -169486,10 +169488,10 @@
     ],
     [
      "2026-12-14",
-     -24.46
+     -24.81
     ]
    ],
-   "day_pct": 1.06
+   "day_pct": 0.59
   },
   "NNE": {
    "spark_pct": [
@@ -169736,10 +169738,10 @@
     ],
     [
      "2026-12-14",
-     -9.0
+     -9.25
     ]
    ],
-   "day_pct": 0.56
+   "day_pct": 0.28
   },
   "SMR": {
    "spark_pct": [
@@ -169861,10 +169863,10 @@
     ],
     [
      "2026-12-14",
-     -47.85
+     -48.22
     ]
    ],
-   "day_pct": 1.82
+   "day_pct": 1.09
   },
   "TLN": {
    "spark_pct": [
@@ -169986,10 +169988,10 @@
     ],
     [
      "2026-12-14",
-     10.81
+     10.66
     ]
    ],
-   "day_pct": 2.27
+   "day_pct": 2.13
   },
   "UEC": {
    "spark_pct": [
@@ -170111,10 +170113,10 @@
     ],
     [
      "2026-12-14",
-     -28.89
+     -29.16
     ]
    ],
-   "day_pct": 3.49
+   "day_pct": 3.1
   },
   "UUUU": {
    "spark_pct": [
@@ -170236,10 +170238,10 @@
     ],
     [
      "2026-12-14",
-     -25.98
+     -26.25
     ]
    ],
-   "day_pct": 3.01
+   "day_pct": 2.64
   },
   "VST": {
    "spark_pct": [
@@ -170361,20 +170363,20 @@
     ],
     [
      "2026-12-14",
-     -5.0
+     -5.07
     ]
    ],
-   "day_pct": 1.94
+   "day_pct": 1.87
   }
  },
  "marks": {
-  "UUUU": 5.47,
+  "UUUU": 5.45,
   "NNE": 6.96,
   "SGOV": 100.56,
-  "LEU": 71.69,
-  "SMR": 2.79
+  "LEU": 71.36,
+  "SMR": 2.77
  },
- "benchmark_now": 976.19,
+ "benchmark_now": 974.32,
  "team_lessons": [
   {
    "date": "2026-12-04",
