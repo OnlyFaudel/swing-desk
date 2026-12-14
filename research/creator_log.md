@@ -744,3 +744,12 @@ Rotation: 1 insiders/holders -> 2 government/regulators -> 3 people -> 4 idea la
 - Next run: thread 2 (government). Record first: Oracle Dec 14, PJM auction close Dec 15 / results Dec 22, FERC Dec 17 open
   meeting (co-location, agenda E-1; EL27-21 comments due Dec 17), Dec 18 S&P index day. Thread 4 still blocked (no
   halts_history.csv / EIA power files).
+
+## 2026-12-14 ~00:45 UTC, thread 2 (government: quick check)
+- Owner questions: none open. price files: LINKED (not read). Web: two searches, no page read.
+- nothing new: NRC's release list still tops out at 26-085 (GLE Paducah, on file) plus the 2026 licensing items on file; the FERC
+  co-location search surfaced only the Dec 2025 PJM order and its write-ups (no Dec 17 2026 order yet, no EL27-21 order). No fact,
+  no test, 0 variants.
+- Next run: thread 3 (people). Record first: Oracle Dec 14, PJM auction close Dec 15 / results Dec 22, FERC Dec 17 open meeting
+  (co-location, agenda E-1; EL27-21 comments due Dec 17), Dec 18 S&P index day. Thread 4 still blocked (no halts_history.csv /
+  EIA power files).
