@@ -584,3 +584,18 @@ Dec 7 JBIC/NEXI + LEU investor day, Dec 11 CR, Dec 15 PJM auction, Dec 21 EL27-1
   (lead-plaintiff deadline Jan 11); LDA Q4 LD-2s after Jan 20.
 - Next run: thread 4 (ownership and boards). First check: Dec 15 PJM auction close, Dec 16 EL26-67 answers, Dec 17 PUC and FERC
   meetings (58000 adoption by the Dec 31 deadline), Dec 21 EL27-11 comments, Dec 22 PJM BRA results, Hazle Twp result.
+
+## 2026-12-14 16:50 ET, thread 4 (ownership and boards): nothing new
+- Quick check (2 searches, 1 reader on 1 page): no new 13D/13G or activist stake in our names (results were the old LEU and UUUU
+  13Gs, tikr Cameco holders). One item missing from our files, not new: Centrus added Kevin Graney to its board Nov 10 2026
+  (ex-President of General Dynamics Electric Boat 2019-24 and NASSCO 2017-19, ex-Navy submarine officer and Bechtel nuclear
+  engineer; the chairman cited centrifuge manufacturing scale-up). Committees and board size not stated. Another naval-nuclear
+  supply-chain link (with Donald/HII and BWXT's Class B). Governance context, not a trade.
+- Written: map entity updated (Centrus board). No desk fact, no test, 0 variants. Price files linked.
+- DATA REQUESTS FOR THE VM (still open): PUCT Project 58000 filings/order Dec 3-17 and Dec 3 minutes; FERC eLibrary EL27-21
+  issuances Dec 7-15; Calvert County BOCC agendas Dec 2026-Feb 2027; Hazle Township Dec 7 minutes; EDGAR SC 13D/13G Dec 1-14
+  (NuScale 13G); USAspending Gen III+ SMR awards and DOE awards to our names Dec 1-12; CourtListener NuScale securities docket
+  (lead-plaintiff deadline Jan 11); LDA Q4 LD-2s after Jan 20.
+- Next run: thread 5 (contracts, grants, courts, jobs, patents). First check: Dec 15 PJM auction close, Dec 16 EL26-67 answers,
+  Dec 17 PUC and FERC meetings (58000 adoption by the Dec 31 deadline), Dec 21 EL27-11 comments, Dec 22 PJM BRA results, Hazle
+  Twp result, Centrus Piketon lease extension (DOE target Dec 31).
