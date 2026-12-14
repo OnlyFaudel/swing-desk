@@ -1,6 +1,6 @@
 # X test: would reading X beat our sources? (for: req-x-test)
 
-Status: DONE (run 1: 2026-11-29 22:40 ET; run 2: 2026-11-29 23:40 ET). 12 cases, 6 inside the 8-week window; verdict at the bottom.
+Status: DONE (run 1: 2026-11-29 22:40 ET; run 2: 2026-11-29 23:40 ET; re-test for req-x-retest: 2026-12-14 07:20 ET). 12 cases, 6 inside the 8-week window, plus 1 in the re-test window; verdict at the bottom.
 
 ## Method
 
@@ -57,4 +57,27 @@ Beats per account (all 12): @StockSavvyShay 1 (relay of an earnings call), Chris
 
 An officials-only X list: the Energy Secretary, DOE, NRC, the White House and the Interior Secretary, plus @StockSavvyShay as a fast call relay. That's about 6 accounts at about 8 posts a day, so about 1,400 posts a month, or **about $7 a month** at $0.005 a post. The handles need confirming from DOE/NRC/White House pages, not from X. It would have caught 1 of the 3 market-moving official posts we found (Wright), and none of the Truth Social ones. Money rule: needs Faudel's yes.
 
-VERDICT: not worth paying for yet. No X account beat our sources 3+ times in 12 cases (6 in the window); the one time X was first in the window it was relaying a SpaceX earnings call. Shortlist: none qualifies. The only version worth considering is an officials-only list (Energy Secretary, DOE, NRC, White House, Interior, plus @StockSavvyShay), about 6 accounts and ~45 posts/day, about $7/month. Fix first, free: Truth Social coverage and megacap earnings-call remarks (see sources.json). Re-test after Dec 13 with the vault's seen times.
+Nov 29 verdict (superseded by the line at the bottom): not worth paying for yet. No X account beat our sources 3+ times in 12 cases (6 in the window); the one time X was first in the window it was relaying a SpaceX earnings call. Shortlist: none qualifies. The only version worth considering is an officials-only list (Energy Secretary, DOE, NRC, White House, Interior, plus @StockSavvyShay), about 6 accounts and ~45 posts/day, about $7/month. Fix first, free: Truth Social coverage and megacap earnings-call remarks (see sources.json). Re-test after Dec 13 with the vault's seen times.
+
+## Re-test with the vault's seen times (for: req-x-retest, 2026-12-14 07:20 ET)
+
+Window: Nov 29 - Dec 13 2026, the span `data/vault/*.jsonl.gz` covers (25,878 items, minute `seen` stamps). X was not opened. One thing changed since Nov 29: search engines now return x.com post pages (title = post text, URL = post ID), so post times can be read from IDs in search results without opening X. Window IDs run from about 2127000000000000000 (Nov 29 11:21 UTC) to 2132700000000000000 (Dec 14).
+
+Officials list searched: Energy Secretary (@SecretaryWright), DOE (@ENERGY), NRC (@NRCgov), Interior (@SecretaryBurgum), and the White House/President (Truth Social, relayed by news). These handles surfaced as the accounts' own x.com profile pages in search results; they are **not yet confirmed from DOE, NRC, Interior or White House pages** (no agency page came up in search, and addresses aren't typed by hand). 7 searches, 2 pages read.
+
+| # | Story | Post (account, time) | Our first record (vault seen) | Who was first | Price |
+|---|-------|----------------------|-------------------------------|---------------|-------|
+| 13 | Trump signs the permitting law (BAAJA) at Interior; "Make America Build Again ... That changes today" | @SecretaryBurgum, **2026-12-03 20:24:57 UTC** (15:24 ET), post ID 2128586306238423203 from a search result | 21:35 UTC (PBS "WATCH: Trump signs ...", published 20:36 UTC) | **X, by 71 minutes**, but the signing was scheduled: our vault had "Trump to sign energy permitting bill on Thursday, White House official says" at 15:47 UTC on Dec 2, and the House passage from 05:49 UTC Dec 2 | 15-minute bars over 15:15-15:45 ET: SMR -0.64%, +0.77%, -0.64%; OKLO -0.54%, +0.45%, -1.00%; CCJ, CEG, VST, UEC within ±0.7%. Noise. Day: CCJ +1.3%, SMR +1.8%, VST -0.3% |
+
+Checked, no X post behind the move or the statement:
+- Wright's window statements came by TV and speech, not X: the NewsNation interview of Dec 5 (gsmglobalnews.com, published 2026-12-07 17:43 UTC, video credited to DOE, no X link) and the FastBull story "Wright says U.S. will expand uranium reserve" (speech at an IAEA event per the page; no date or time shown on the page, no X link). Neither turned up in the vault under "uranium reserve" or Wright; that gap is a TV/speech-transcript gap, not an X gap.
+- The Dec 4 drop (OKLO -13.0%, SMR -9.0%, CEG -5.9%) was analyst target cuts (Stocktwits "analyst slashes price targets", Piper Sandler split ratings), not a post. Dec 10 (UEC -15.8%) was UEC's results day, already answered in log.md.
+- Trump on Truth Social in the window: search found Trump Media's fusion merger and the federal-land-for-data-centers story (Dec 10, an administration plan, not a post). Our vault's "Truth Social: power and nuclear" Google News layer (675 items) is now catching relays.
+
+Tally for the re-test window: 1 official X post found that came before our sources (Burgum, 71 minutes), and it repeated a signing announced the day before with no price reaction. No official X post moved our stocks. Combined with the first run: across 13 cases, no account first 3+ times; the only X-first cases with a real move are still Wright on Jul 14 2025 (original) and the SpaceX call relay on Oct 20-21.
+
+Price (docs.x.com pricing page, read 2026-12-14 via a stored copy): unchanged at **$0.005 per post read**, $0.010 per user lookup, pay-per-use with no subscriptions, deduplicated per UTC day; the page no longer states a monthly read cap and offers up to 20% back in xAI credits from $200/month of spend. Officials-only list (5 official accounts + @StockSavvyShay, about 8 posts a day each, ~1,440 posts a month): **about $7.20 a month**. Money rule: needs Faudel's yes; nothing signed up for.
+
+Limits of this re-test: two weeks is short, the sample is one case, and search results for x.com are a patchy index (they return older posts more often than this month's). A wider test would need the posts themselves, which means paying.
+
+VERDICT (2026-12-14 re-test): still not worth paying for. In Nov 29 - Dec 13 the only official X post that beat our sources (Burgum on the permitting signing, 71 minutes ahead of the vault) repeated a pre-announced event and moved nothing; Wright's market-relevant remarks came by TV and speech, and the window's big drops (Dec 4, Dec 10) came from analysts and results. The officials-only list would cost about $7.20/month (5 officials + @StockSavvyShay, $0.005/post); keep it as an option for Faudel, not a recommendation. Free route found: search results now carry x.com post IDs, so future checks can time official posts without paying or opening X. Next re-test: mid-January with a month of vault times.
