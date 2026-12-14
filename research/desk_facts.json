@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-13",
+ "updated": "2026-12-14",
  "facts": [
   {
    "topic": "TLN officer selling Nov 11 - Dec 3 2026 (COO Brad Berryman's Nov 17 ~$19.8M planned sale, plus Casulli, Plagens, Lebsack, Wright)",
@@ -4397,6 +4397,39 @@
     "scout"
    ],
    "expires": "2027-01-03"
+  },
+  {
+   "topic": "AI build-out debt selloff (Nov-Dec 2026): data-center and neocloud bonds reprice far more than Big Tech; what it means for our power and reactor names (Explorer beat ai_financing)",
+   "answer": "Read 2026-12-14 from secondary pages citing LSEG/Reuters and the BIS (originals not opened): LSEG set of 110 AI-linked bonds maturing 2029-33, 3-month change in median spread: data-center project bonds +118 bp, chipmakers +30 bp, hyperscalers ~+15-18 bp; Oracle bonds +178 bp; CoreWeave's four unsecured bonds +557 bp, yields ~17.5%; Galaxy's Helios bonds (leased to CoreWeave) +290 bp; Black Pearl Compute (leased to Amazon) +61 bp (political.org 2026-12-01, https://political.org/2026/12/01/ai-debt-selloff-splits-market-as-data-center-and-neocloud-bonds-reprice-far-more-sharply-than-big-tech-debt/; advalorem 2026-12-03, https://gp.advalorem.io/insights/2026-12-03-ai-data-center-debt-selloff-bifurcation-private-credit-stress.html). CDS (undated levels): CoreWeave 5y ~1,314 bp, Oracle 5y ~356 bp; BIS: median 5y CDS rose ~36 bp for hyperscalers and ~64 bp for other AI firms Jun 1 - Oct 21 2026, vs ~3 bp for other corporates (disruptionbanking 2026-12-09, https://www.disruptionbanking.com/2026/12/09/why-are-ai-credit-markets-pricing-hyperscaler-and-chipmaker-default-risk-so-differently/). CoreWeave says it will avoid new unsecured debt at these yields through 2027 and move to chip-secured loans (~7-7.5%). Oracle sold $10B of bonds in Nov. AI-related issuance >$500B in 2026 (hyperscalers $279B, 2.5x 2025). S&P: private-credit fundraising +25% y/y but originations -26%. None of the pages names a power or nuclear company; the BIS-cited analysis finds electricity suppliers' spreads unrelated to the AI stress. Link to our names: the weakest part of the demand chain (neoclouds and project-financed data centers, the tenants behind some power deals) is where financing is tightening; hyperscaler-signed nuclear PPAs (CEG, TLN) sit with the strongest borrowers. Dated next: Oracle reports Mon Dec 14 after the close (already on the desk's AI-bellwether fact). Tested whether an ORCL drop day predicts our names (separate rejected fact, round 170): it does not.",
+   "verdict": "AI-financing stress is real but concentrated in neoclouds and project-financed data centers, not the hyperscalers that sign our nuclear deals; treat it as background risk to the AI-power story, not a trading signal.",
+   "status": "context",
+   "tickers": [
+    "VST",
+    "CEG",
+    "TLN",
+    "OKLO",
+    "SMR",
+    "NNE",
+    "CCJ"
+   ],
+   "expires": "2027-03-14"
+  },
+  {
+   "topic": "Does a big Oracle down day (AI-financing stress proxy) predict our power/nuclear names over the next 1 or 5 sessions? (Explorer round 170, 2026-12-14)",
+   "answer": "research/round170_ai_credit_shock.py, official daily data 2016-01 to 2026-12-11. Signal: ORCL close-to-close return <= -4% or <= -6% on day D; enter at D's close (no look-ahead); outcome = equal-weight mean of VST, CEG, TLN, OKLO, SMR, CCJ, BWXT, LEU (those listed at the time) minus SPY over the next 1 or 5 sessions, 0.2% round trip deducted, one observation per signal day. Results (excess %, t): <=-4%, 5 days: 2016-20 n=22 -1.19 (t -1.45), 2021-26 n=76 -0.07 (t -0.10); <=-4%, 1 day: -0.44 (t -1.00) / -0.09 (t -0.25); <=-6%, 5 days: 2016-20 n=6 -2.98 (t -1.25), 2021-26 n=24 +1.69 (t 1.18); <=-6%, 1 day: -1.48 / +0.72. The sign flips between halves at the -6% cut and nothing clears t 2 anywhere; the all-days baseline is +0.28/+0.34 for 5 days. 4 variants, logged in trials_inbox (family ai_credit_shock). Not an island test, so no vs_hold; simulator not run (no rule survived).",
+   "verdict": "An Oracle sell-off says nothing reliable about our names in the next 1-5 sessions (signs flip between halves, no t above 2): do not build a short, avoid or buy-the-dip rule on it.",
+   "status": "rejected",
+   "tickers": [
+    "VST",
+    "CEG",
+    "TLN",
+    "OKLO",
+    "SMR",
+    "CCJ",
+    "BWXT",
+    "LEU"
+   ],
+   "expires": "2027-12-31"
   }
  ],
  "format": "Each fact: topic, answer (full evidence), verdict (one line), status (live | practice | rejected | context | event | ops), tickers, roles, optional expires (YYYY-MM-DD). factbook.py sends each agent the full answer only for the few facts relevant to what it is looking at, one line for the rest, and the rejected ideas as a do-not-propose list."
