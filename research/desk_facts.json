@@ -4431,6 +4431,19 @@
     "LEU"
    ],
    "expires": "2027-12-31"
+  },
+  {
+   "topic": "Licences and data sources of TradingAgents, Qlib and FinRL (frontier scout, Dec 14 2026)",
+   "answer": "TradingAgents (TauricResearch, https://github.com/TauricResearch/TradingAgents, read via stored copy Nov 10 2026): Apache-2.0, no added clause; 'designed for research purposes', 'not intended as financial, investment, or trading advice'; v0.7.1 (Oct 2026). Data: US statements from SEC EDGAR, other statements and markets via Yahoo Finance ('works with any market Yahoo Finance covers'), optional Alpha Vantage and FRED keys, sentiment from StockTwits and Reddit. README reports no backtest; the paper is arXiv 2412.20138 (not opened). Qlib (Microsoft, https://github.com/microsoft/qlib/blob/main/README.md): licence NOT verified (the LICENSE page and repo page were refused, not retried); last release listed v0.9.0 Dec 9 2022; data collected from Yahoo Finance and 'the official dataset is disabled temporarily' (points to a community dataset). FinRL (read via the fork https://github.com/wavebyrd/FinRL, upstream not confirmed): MIT, with no right to the FinRL name; 'Nothing herein is financial advice'; last release in its history 0.3.5 (Jun 25 2022); 14 data sources listed incl. Yahoo and Alpaca, none marked default.",
+   "verdict": "TradingAgents (Apache-2.0) can be run on our frames once its Yahoo readers are swapped for frame readers (EDGAR part is already official); Qlib's licence is still unverified and its data path is Yahoo, so only its feature list is usable for now; FinRL is MIT but stale since 2022.",
+   "status": "context",
+   "tickers": [],
+   "roles": [
+    "improver",
+    "hunter",
+    "timemachine"
+   ],
+   "expires": "2027-06-14"
   }
  ],
  "format": "Each fact: topic, answer (full evidence), verdict (one line), status (live | practice | rejected | context | event | ops), tickers, roles, optional expires (YYYY-MM-DD). factbook.py sends each agent the full answer only for the few facts relevant to what it is looking at, one line for the rest, and the rejected ideas as a do-not-propose list."
