@@ -937,3 +937,6 @@ One entry per run: time, what was picked up (and from which log), what was found
 - Still open: Oracle reports Mon Dec 14 after the close; Dec 15 PJM auction close (results Dec 22); Dec 16 NexGen first concrete;
   Dec 17 PUC on the ERCOT energizing pause and FERC meeting (EL27-21, co-location); Project 58000 (deadline Dec 31); Peach Bottom 2 /
   Salem 1; Japan NRA Hamaoka; down-call named-catalyst test; year_end_wide decision before Dec 18 (Faudel's call).
+
+## 2026-12-14 ~08:07 UTC (03:07 ET, run 2 of the night)
+- nothing open. Price files linked. No owner or radar question (research_queue 71, none "from": "owner" or "radar" open); radar inbox empty. Since my 01:06 entry only the bot's desk saves (01:55, 02:59) changed; no new lab result, log note or dated decision. Run 1's still-open list stands.
