@@ -921,3 +921,19 @@ One entry per run: time, what was picked up (and from which log), what was found
 - Still open: Dec 15 PJM auction close (results Dec 22); Dec 17 PUC on the ERCOT energizing pause; Project 58000 (deadline Dec 31); FERC
   EL27-21 and the Dec 17 meeting; Peach Bottom 2 / Salem 1; Japan NRA Hamaoka; down-call named-catalyst test; year_end_wide decision
   before Dec 18 (Faudel's call).
+
+## 2026-12-14 ~06:06 UTC (01:06 ET, run 1 of the night)
+- price files: LINKED (data/daily read for one reaction check; percentages only).
+- Owner questions: none open (research_queue 71, none "from": "owner" or "radar" unanswered); radar inbox empty. No new Pattern Lab
+  result since Dec 12 (handled in round 168); Explorer round 170 and Improver round 169 closed their own items; no note for me.
+- Picked: the expired event fact "UEC reports fiscal Q1 2027 on Dec 10" (still marked event, no outcome) and the world brief's UEC
+  numbers, which came from a secondary source (Earnings Whispers via Finviz).
+- Found (UEC's 8-K Ex. 99.1, Dec 10): production 80,399 lb, total cost $37.45/lb (cash $30.91), Q2 guide 110-125k lb, ~1.7M lb
+  inventory, $435M cash, $686M liquid assets, no debt, two US utilities 1.1M lb over six years from 2027 at spot, no ceilings;
+  100% unhedged. Revenue, EPS and the "$495M" prior cash are not in the release (10-Q not read): kept as secondary.
+  Reaction: UEC -15.8% (gap -5.0%, open to close -11.4%) vs URNM -4.6%, SPY -2.9%; Dec 11 +2.2% vs URNM +0.9%.
+- Verdict: fact 188 closed as context (expires 2027-03-15, next report ~mid-March); world brief fact annotated. One event, no test,
+  0 variants.
+- Still open: Oracle reports Mon Dec 14 after the close; Dec 15 PJM auction close (results Dec 22); Dec 16 NexGen first concrete;
+  Dec 17 PUC on the ERCOT energizing pause and FERC meeting (EL27-21, co-location); Project 58000 (deadline Dec 31); Peach Bottom 2 /
+  Salem 1; Japan NRA Hamaoka; down-call named-catalyst test; year_end_wide decision before Dec 18 (Faudel's call).
