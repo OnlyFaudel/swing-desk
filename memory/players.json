@@ -1,5 +1,5 @@
 {
-"built": "2026-12-12 10:35",
+"built": "2026-12-14 16:11",
 "about": "The players: who the big money in our sector is, what forces their hand, and whether they turn out right (Faudel,\nNov 29 2026: \"I want the bot to understand how the big money in our sector thinks and decides... Grade the people too...\nWe follow more of the ones who are right and early, and the rest go to the bench.\" Plan, approved 9:27 PM:\nhttps://claude.ai/artifact/14NDJAzhfmwyaj2LAQZuxw).",
 "how_graded": "Grading, the same idea as our own agents: an analyst's rating or price-target change is a call on the stock against\nits group. It is right when the stock then beats its group (or lags it, for a bearish call) over 3 months, and over 6\nmonths. Measured from the close of the action day: the first-day jump is not credited, since nobody could trade it.\n\"After a run\" = the stock had already moved 10+ points the same way vs its group in the 20 days before (chasing).\nNeutral starts (Hold, Equal-Weight) and unchanged targets are logged but not graded. A grade is final once its 6 months\nare up, and is never recomputed (so grades from Yahoo's long history survive the move to Alpaca's, which starts in 2016).",
 "follow_bench_rule": "Follow / bench (players with 10+ graded calls). The luck check is the bot's own (pattern_lab's hurdle, discovery's\nhalves): with many players graded, a few look great by chance, so a record counts as skill only when its hit rate beats\nluck by z >= max(2, sqrt(2 ln N)), N = every player of that kind ever graded (68 banks -> 2.9), AND it holds in both\nits older and newer half. Every record shows how sure it is: how often luck alone does this well, and how many of the\nN would by chance. Follow = right 60%+ with a 2+ point average edge AND past the luck check (its items go to the front\nof the news queue). Bench = right half the time or less, or no average edge (its rating headlines stop reaching the\nagents unless we hold the stock or have a buy waiting; still logged and graded; back only by being right on new\ncalls). In between, including good records luck could explain -> watch. Under 10 -> new.",
@@ -5870,7 +5870,7 @@
 "id": "firm:rbc-capital",
 "name": "RBC Capital",
 "kind": "bank analyst",
-"role": "covers CCJ, CEG, TLN, UEC, VST",
+"role": "covers CCJ, CEG, DNN, TLN, UEC, VST",
 "news": [
 "RBC Capital",
 "RBC"
@@ -5879,6 +5879,7 @@
 "tickers": [
 "CCJ",
 "CEG",
+"DNN",
 "TLN",
 "UEC",
 "VST"
@@ -5899,7 +5900,7 @@
 "avg_edge_6m_pts": 13.1,
 "halves_agree": false,
 "status": "watch",
-"calls_logged": 14,
+"calls_logged": 16,
 "by_kind": {
 "new coverage": {
 "n": 3,
@@ -5973,6 +5974,10 @@
 "halves_agree": null,
 "status": "new"
 },
+"DNN": {
+"n": 0,
+"status": "new"
+},
 "TLN": {
 "n": 1,
 "right_3m": 1,
@@ -6009,6 +6014,7 @@
 "covers": [
 "CCJ",
 "CEG",
+"DNN",
 "TLN",
 "UEC",
 "VST"
@@ -7009,13 +7015,13 @@
 "makes_money_from": "its bank's trading and underwriting",
 "forced_moves": "ratings cluster around earnings and deals; a bank that just underwrote an offering usually starts or keeps a Buy",
 "record": {
-"n": 3,
-"right_3m": 1,
-"avg_edge_3m_pts": 5.6,
-"median_edge_3m_pts": -5.8,
+"n": 4,
+"right_3m": 2,
+"avg_edge_3m_pts": 8.1,
+"median_edge_3m_pts": 4.8,
 "after_a_run": 2,
 "first": "2021-03-17",
-"last": "2024-09-04",
+"last": "2026-09-15",
 "n_6m": 3,
 "right_6m": 1,
 "avg_edge_6m_pts": 16.2,
@@ -7024,13 +7030,13 @@
 "calls_logged": 6,
 "by_kind": {
 "new coverage": {
-"n": 1,
-"right_3m": 0,
-"avg_edge_3m_pts": -19.8,
-"median_edge_3m_pts": -19.8,
+"n": 2,
+"right_3m": 1,
+"avg_edge_3m_pts": -2.2,
+"median_edge_3m_pts": -2.2,
 "after_a_run": 1,
 "first": "2024-09-04",
-"last": "2024-09-04",
+"last": "2026-09-15",
 "n_6m": 1,
 "right_6m": 0,
 "avg_edge_6m_pts": -12.9,
@@ -7058,7 +7064,14 @@
 },
 "by_stock": {
 "BWXT": {
-"n": 0,
+"n": 1,
+"right_3m": 1,
+"avg_edge_3m_pts": 15.3,
+"median_edge_3m_pts": 15.3,
+"after_a_run": 0,
+"first": "2026-09-15",
+"last": "2026-09-15",
+"halves_agree": null,
 "status": "new"
 },
 "CEG": {
@@ -7116,12 +7129,12 @@
 "VST"
 ],
 "analysts": [],
-"p_luck": 0.875,
-"z": -1.15,
+"p_luck": 0.6875,
+"z": -0.49,
 "hurdle_z": 2.87,
 "graded_in_family": 62,
 "family": "banks",
-"lucky_expected": 54.2,
+"lucky_expected": 42.6,
 "beats_luck": false
 },
 "status": "confirmed",
@@ -8935,7 +8948,7 @@
 "avg_edge_6m_pts": -39.9,
 "halves_agree": null,
 "status": "new",
-"calls_logged": 5,
+"calls_logged": 6,
 "by_kind": {
 "new coverage": {
 "n": 1,

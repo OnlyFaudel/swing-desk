@@ -5188,7 +5188,8 @@
 "d0_vs_group": -2.98,
 "before_20d_vs_group": -6.56,
 "vs_group_3m": -11.56,
-"final": false,
+"vs_group_6m": -22.86,
+"final": true,
 "ticker": "UUUU",
 "date": "2026-06-15",
 "firm": "B. Riley",
@@ -6427,6 +6428,7 @@
 "base_day": "2026-09-15",
 "d0_vs_group": 0.27,
 "before_20d_vs_group": -2.55,
+"vs_group_3m": 15.34,
 "final": false,
 "ticker": "BWXT",
 "date": "2026-09-15",
@@ -6437,6 +6439,7 @@
 "what": "init ->Buy, target ?->192.0",
 "analyst": null,
 "source": "benzinga+yahoo",
+"right_3m": true,
 "after_a_run": false
 },
 "CEG|2026-09-18|Morgan Stanley": {
@@ -8155,8 +8158,56 @@
 "analyst": null,
 "source": "news headline (Google News: Vistra)",
 "after_a_run": false
+},
+"DNN|2026-12-14|RBC Capital": {
+"base_day": "2026-12-14",
+"d0_vs_group": 1.89,
+"before_20d_vs_group": 4.77,
+"final": false,
+"ticker": "DNN",
+"date": "2026-12-14",
+"firm": "RBC Capital",
+"kind": "target change",
+"dir": 1,
+"group": "its sub-group (CCJ, NXE, UEC, UUUU)",
+"what": "main ->",
+"analyst": null,
+"source": "news headline (Google News: \"Denison Mines\")",
+"after_a_run": false
+},
+"LEU|2026-12-14|Needham": {
+"base_day": "2026-12-14",
+"d0_vs_group": -1.28,
+"before_20d_vs_group": -19.68,
+"final": false,
+"ticker": "LEU",
+"date": "2026-12-14",
+"firm": "Needham",
+"kind": "target change",
+"dir": -1,
+"group": "the other nuclear names we follow",
+"what": "main ->, target 206.0->125.0",
+"analyst": null,
+"source": "news headline (Google News: \"Centrus Energy\")",
+"after_a_run": true
+},
+"UEC|2026-12-14|RBC Capital": {
+"base_day": "2026-12-14",
+"d0_vs_group": 1.61,
+"before_20d_vs_group": -11.02,
+"final": false,
+"ticker": "UEC",
+"date": "2026-12-14",
+"firm": "RBC Capital",
+"kind": "target change",
+"dir": -1,
+"group": "its sub-group (CCJ, NXE, DNN, UUUU)",
+"what": "main ->, target 8.0->7.0",
+"analyst": null,
+"source": "news headline (Google News)",
+"after_a_run": true
 }
 },
-"built": "2026-12-12 10:34",
+"built": "2026-12-14 16:11",
 "method": "Grading, the same idea as our own agents: an analyst's rating or price-target change is a call on the stock against\nits group. It is right when the stock then beats its group (or lags it, for a bearish call) over 3 months, and over 6\nmonths. Measured from the close of the action day: the first-day jump is not credited, since nobody could trade it.\n\"After a run\" = the stock had already moved 10+ points the same way vs its group in the 20 days before (chasing).\nNeutral starts (Hold, Equal-Weight) and unchanged targets are logged but not graded. A grade is final once its 6 months\nare up, and is never recomputed (so grades from Yahoo's long history survive the move to Alpaca's, which starts in 2016)."
 }
