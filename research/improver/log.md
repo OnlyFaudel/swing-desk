@@ -385,3 +385,35 @@ what's next.
 - Not done: patient levels into a whole-account run (imp-20261211-1); CPI/PCE surprise split (imp-20261203-1); no
   breeding child (nothing new to breed around).
 - Next: patient levels' history into sizing; the CPI and PCE surprise split before January's CPI; the EDGAR 8-K dates.
+
+## 2026-12-13 19:07, Sunday (weekend run)
+
+- Price files: linked. Rollbacks: none since Dec 12 (bot entries are starts only). Event, schedule and job requests:
+  none open (all keys in events_done.json). Claim checks: nothing new since Dec 5. Watchdog: only the old Dec 3 Plant
+  report miss; rule_errors empty.
+- **Benched: Patient Levels' history into sizing** (imp-20261211-1, round 169, 3 trials, patient_levels N 44, bar 2.74).
+  3,806 hourly level trades 2016-26 (core 10, live engine, now with the live basket gate and volume filter: 36,951 armings
+  stopped by the gate, 4,084 by the volume filter) run through the whole-account simulator at their own fill and exit
+  prices (new hook, checked in t96). Trades alone: +0.47% avg, t 6.72 by day (2016-20 t 5.62, 2021-26 t 4.31). In the
+  account at 0.2% round trip with the live tiers: 2016-20 14.25%/yr worst -17.15% vs 13.99 / -17.24; 2021-26 19.58 / -9.29
+  vs 18.57 / -10.05; weekly record 395 bets +0.35% t 3.30 (it would sit at Proven/Best). Holds without LEU (t 3.38) and
+  with a fill that must trade 0.1% through the limit (t 3.15). But it turns on cost: at 0.4% round trip the record is
+  t 1.45 and both halves' return falls; with the stricter fill at 0.3%, t 2.27 (under the bar) and 2021-26 17.62% vs
+  18.17%. 2016-20's record alone is t 1.05 (128 bets), and the 4 live level trades paid 0.09-0.30 pt more than their
+  paper P&L. Not shipped: sizing it up 3-4x on an edge that one realistic cost assumption erases is not proof. Queued
+  imp-20261213-3: measure the real cost from 20 live level trades, then rerun round 169.
+- Review:
+  - Trades: none closed since Dec 10 (21 in all). Account $1,041.57 vs peak $1,069.16. Open: panic UUUU and LEU (Dec 10,
+    out Dec 18), sharp drop LEU, NNE (out Dec 21), SMR (Dec 22).
+  - Misses: no new review since Friday's (MOD +77%, with the Hunter; AVGO and META one-offs).
+  - Skipped setups: level buys still PAUSED on Friday (NXE 15:16 setup paused by the basket gate).
+  - Exits: nothing new.
+  - Sizing: all New except ai_power; panic t 2.45 vs bar 3.03, sharp drop t 2.30 vs 2.88. Twin -5.8% vs our book -2.03%
+    since Dec 1 (0 of 2 weeks).
+  - Sources: event calendar built Dec 12; next: bill auctions Mon 11:30, PPI Tue 8:30.
+  - Spend: $10.21 this month, $14.50 of the $29.50 prepaid credit (flagged Dec 10; Faudel's call).
+  - Agents: no new graded calls read tonight; candidates for PM and Level still on the bench.
+  - Playbook: not re-tested tonight.
+- Not done (time): data audit dataset this weekend (short interest done Saturday); the CPI/PCE surprise split (before
+  January's CPI); no breeding child (nothing new to breed around).
+- Next: CPI and PCE surprise split; the EDGAR 8-K dates data request; EIA Electric Power Monthly history.

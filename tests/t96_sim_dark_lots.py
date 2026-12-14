@@ -5,7 +5,8 @@ EXE's (old Chesapeake) panic buy of 2020-06-26 was held 157 days through the ban
 at its entry price all the while. Now, after more than DARK_MAX (5) dark sessions, the lot is closed at its last traded
 price less DARK_LOSS (90%). A made-up history: CCJ falls 17% on a day SPY falls 2.5% (a panic buy), then doesn't trade
 for 8 sessions. Fails on the old simulator (the lot is still open, or booked at 0%).
-Dec 12: also checks the hook for a rule under test (S["extra"], research/round165_catchup_sim.py)."""
+Dec 12: also checks the hook for a rule under test (S["extra"], research/round165_catchup_sim.py).
+Dec 13: and a fill price inside the day for such a rule, sold through S["exits"] (research/round169_patient_levels_sim.py)."""
 import os, sys, subprocess, tempfile, json
 import numpy as np, pandas as pd
 
@@ -41,6 +42,9 @@ for name, dl in (("default", "x"), ("old booking", None)):
                      open=[o['tk'] for o in r['open_lots']], dark_max=getattr(es, 'DARK_MAX', None), dark_loss=getattr(es, 'DARK_LOSS', None))
 r = es.run("2020-01-02", dict(es.BASE, _used={}, extra={"x": lambda i, held: ([(es.CI["CCJ"], 0.1)], i + 1) if i == 10 else None}), rules=("x",))
 out["extra"] = [(str(t.entry.date()), str(t.exit.date()), t.tk, t.rule) for t in r['trades'].itertuples()]
+r = es.run("2020-01-02", dict(es.BASE, _used={}, extra={"y": lambda i, held: ([(es.CI["CCJ"], 0.1, 50.0)], i + 1) if i == 10 else None},
+                              exits={"y": lambda p, i: ("sell", 55.0) if i > p['i'] else "hold"}), rules=("y",))
+out["fill_price"] = [(str(t.entry.date()), str(t.exit.date()), round(t.ret, 5)) for t in r['trades'].itertuples()]
 print(json.dumps(out))
 """
 env = dict(os.environ, ES_SZ_DIR=os.path.join(tmp, "sz"), ES_WIDE_DIR=os.path.join(tmp, "wide"))
@@ -67,5 +71,7 @@ old_ccj = [t for t in old["trades"] if t[3] == "CCJ" and t[0] == buy]
 check("dark_loss=None keeps the old booking (no close while dark)", not old_ccj or old_ccj[0][1] > str(idx[d0 + 8].date()))
 check("a rule under test (S['extra']) buys at the close and sells at its exit day's close (round 165)",
       out.get("extra") == [[str(idx[10].date()), str(idx[11].date()), "CCJ", "x"]])
+check("a rule under test may carry its own fill price, and S['exits'] its exit price (round 169)",
+      out.get("fill_price") == [[str(idx[10].date()), str(idx[11].date()), round(55.0 * 0.999 / (50.0 * 1.001) - 1, 5)]])
 print("ALL OK" if ok else "FAILED")
 sys.exit(0 if ok else 1)

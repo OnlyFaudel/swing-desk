@@ -2,17 +2,6 @@
  "about": "The Improver's queue (research/improver/next.json). Items: id, what, why, source, status (open | testing | shipped | failed | benched), family, added, updated. The 3 most important open items come first: the bot's 8:45 PM 'Before the open' post shows them as what the team is improving next.",
  "items": [
   {
-   "id": "imp-20261211-1",
-   "what": "Patient levels size from no history: sizing shows history_bets 0, so it sits at 1/4 size although round 161 finds an edge over the field (t 5.09 close to close, 6,804 trades)",
-   "why": "Its tier is earned from the daily simulator's weekly bets, which has no hourly level buys; the 2016-26 hourly record exists (round 147/161) but never reaches sizing",
-   "source": "improver 2026-12-11 review (sizing)",
-   "status": "open",
-   "family": "patient_levels",
-   "added": "2026-12-11",
-   "updated": "2026-12-11",
-   "proof": "Put the hourly level buys (with the live basket gate and volume filter) into a whole-account run next to the daily rules; ship a history record only if the account's return rises and its worst drop doesn't, both halves"
-  },
-  {
    "id": "imp-20261203-1",
    "what": "CPI and PCE cards: build the surprise split (nowcast history)",
    "why": "Dec 4: the reader works on the live page (Dec 3 8:15 PM run saved the day's reading; the Dec 10 CPI card shows it as Expected). Left: the split. The page shows only open months. Data request for the bot (needs a direct call from the VM): save the raw page to research/events/pages/ once, and find the official history behind the page's chart (nowcast per release since 2016) so past CPI and PCE days can be split by actual minus nowcast. Proves it: 20+ past releases per measure with a nowcast on file; test in family event_cards against the luck bar.",
@@ -31,6 +20,39 @@
    "family": "data_audit",
    "added": "2026-12-05",
    "updated": "2026-12-05"
+  },
+  {
+   "id": "imp-20261202-8",
+   "what": "Event cards: EIA Electric Power Monthly release history",
+   "why": "Faudel Dec 2 open item: past release days for the power-names card",
+   "source": "Faudel 2026-12-02",
+   "status": "open",
+   "family": "event_cards",
+   "added": "2026-12-02",
+   "updated": "2026-12-02"
+  },
+  {
+   "id": "imp-20261213-3",
+   "what": "Measure the real cost of Patient Level trades from the live book (realistic_pnl vs paper fill) once 20 are closed, then rerun round 169 at that cost",
+   "why": "Round 169's verdict turns on cost: passes at 0.2% round trip, fails at 0.3%. 4 live level trades so far paid 0.09-0.30 pt more than their paper P&L.",
+   "source": "improver 2026-12-13 round 169",
+   "status": "open",
+   "family": "patient_levels",
+   "added": "2026-12-13",
+   "updated": "2026-12-13",
+   "proof": "20+ closed live patient_level trades; if the measured round trip is <= 0.2%, rerun research/round169_patient_levels_sim.py and ship the record into earned_records.json"
+  },
+  {
+   "id": "imp-20261211-1",
+   "what": "Patient levels size from no history: sizing shows history_bets 0, so it sits at 1/4 size although round 161 finds an edge over the field (t 5.09 close to close, 6,804 trades)",
+   "why": "Its tier is earned from the daily simulator's weekly bets, which has no hourly level buys; the 2016-26 hourly record exists (round 147/161) but never reaches sizing",
+   "source": "improver 2026-12-11 review (sizing)",
+   "status": "benched",
+   "family": "patient_levels",
+   "added": "2026-12-11",
+   "updated": "2026-12-13",
+   "proof": "Put the hourly level buys (with the live basket gate and volume filter) into a whole-account run next to the daily rules; ship a history record only if the account's return rises and its worst drop doesn't, both halves",
+   "result": "Round 169: passes at 0.2% round trip (account better both halves, record t 3.30 vs bar 2.74) but fails at realistic costs (0.3% with a through-fill: t 2.27; 0.4%: t 1.45) and 2016-20's record alone is t 1.05. Retest when 20+ live level trades give a measured cost (state book trades realistic_pnl vs pnl)."
   },
   {
    "id": "imp-20261208-2",
@@ -181,16 +203,6 @@
    "added": "2026-12-02",
    "updated": "2026-12-08",
    "result": "shipped 0490d7a: per-company results days, own group, 2-session window; 13 companies, 3-24 days each, none clears on direction; LEU on size"
-  },
-  {
-   "id": "imp-20261202-8",
-   "what": "Event cards: EIA Electric Power Monthly release history",
-   "why": "Faudel Dec 2 open item: past release days for the power-names card",
-   "source": "Faudel 2026-12-02",
-   "status": "open",
-   "family": "event_cards",
-   "added": "2026-12-02",
-   "updated": "2026-12-02"
   },
   {
    "id": "imp-20261202-2",

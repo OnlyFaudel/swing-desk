@@ -222,7 +222,8 @@ def run(start, S, cost=0.002, brake=0.25, brake_mult=0.5, rules=ALLR):
                 r_ = min(r_, S["ovn"] * val - sum(lotval(p) for p in pos) + extra_free)
             return r_
 
-        def buy(j, frac, k, x=None, limit=np.inf):
+        def buy(j, frac, k, x=None, limit=np.inf, at=None):
+            """at: a fill price inside the day for a rule under test (research/round169_patient_levels_sim.py); default the close"""
             nonlocal cash
             if earned and S.get("tiermode") == "mult":
                 frac = frac * S["mult"][tier(k, i)]
@@ -231,8 +232,9 @@ def run(start, S, cost=0.002, brake=0.25, brake_mult=0.5, rules=ALLR):
             amt = min(want, avail)
             if amt < 5:
                 return 0.0
-            px = C.iat[i, j] * (1 + cost / 2); key = (k, wk(i))
-            pos.append(dict(j=j, q=amt / px, e=C.iat[i, j], e0=C.iat[i, j], i=i, k=k, x=x, key=key, cost=amt))
+            p0 = C.iat[i, j] if at is None else at
+            px = p0 * (1 + cost / 2); key = (k, wk(i))
+            pos.append(dict(j=j, q=amt / px, e=p0, e0=p0, i=i, k=k, x=x, key=key, cost=amt))
             cash -= amt; held.add(j); attr["costs"] += amt * (cost / 2) / (1 + cost / 2)
             b = bets.setdefault(key, dict(cost=0.0, pnl=0.0, open=0, last_i=i, final=False))
             b['cost'] += amt; b['open'] += 1
@@ -244,11 +246,11 @@ def run(start, S, cost=0.002, brake=0.25, brake_mult=0.5, rules=ALLR):
             """items: [(j, frac)] in the rule's own order; one idea, one bet; the rule's weights split what the tier allows"""
             if not items:
                 return
-            tot = sum(f for _, f in items) * val * bk * (S["mult"][tier(k, i)] if (earned and S.get("tiermode") == "mult") else 1)
+            tot = sum(it[1] for it in items) * val * bk * (S["mult"][tier(k, i)] if (earned and S.get("tiermode") == "mult") else 1)
             r_ = room(k)
             scale = 1.0 if (not np.isfinite(r_) or tot <= r_) else max(0.0, r_) / tot
-            for j, f in items:
-                buy(j, f * scale, k, x)
+            for it in items:   # (j, frac) or (j, frac, fill price)
+                buy(it[0], it[1] * scale, k, x, at=it[2] if len(it) > 2 else None)
 
         if "fear" in rules and i > 2 and vix.iloc[i] > P['fvix'] and vix.iloc[i] < vix.iloc[i - 1] < vix.iloc[i - 2] and i - state.get('lastfear', -99) >= 20:
             state['lastfear'] = i

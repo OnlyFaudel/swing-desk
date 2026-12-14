@@ -521,6 +521,26 @@
    "what": "World brief Dec 13: the Fed's 2027 forecast (median 4.6%, two more hikes) is what hit our money-losing names this week (SMR -23%, NNE -19%, LEU -15%), not any nuclear headline; Oracle Mon night and PJM's Dec 22 result are next",
    "why": "8 graded expectations (5 facts, 3 prices; confidence 55-68%), 4 desk facts. Last week's grade: 3 fact claims graded, 3 right (Fed hike 92%, 2027 median above 4.125% 70%, Nov CPI 0.2% or less 58%), Brier 0.091 vs 0.25 coin flip; 3 claims is too few to judge calibration.",
    "family": "world_brief"
+  },
+  {
+   "id": "imp-20261213-1",
+   "at": "2026-12-13 19:50",
+   "by": "improver",
+   "kind": "benched",
+   "what": "Patient Levels keeps its 1/4 size: its 2016-26 record is not fed to sizing, because the edge does not survive realistic costs",
+   "why": "Round 169, 3 trials, bar 2.74 (patient_levels N 44). 3,806 hourly level trades with the live basket gate and volume filter, run through the whole-account simulator at their own fill and exit prices. At 0.2% round trip: live sizing better in both halves (2016-20 14.25%/yr, worst -17.15% vs 13.99/-17.24; 2021-26 19.58/-9.29 vs 18.57/-10.05); weekly record 395 bets +0.35% t 3.30; survives dropping LEU (t 3.38) and a stricter fill (t 3.15). Fails at 0.4% (record t 1.45, both halves' return lower) and with the stricter fill at 0.3% (t 2.27, 2021-26 17.62% vs 18.17%). 2016-20's record alone: t 1.05. Live level trades paid 0.09-0.30 pt more than their paper P&L (4 trades). Retest when 20+ live level trades measure the real cost.",
+   "family": "patient_levels",
+   "for": "imp-20261211-1"
+  },
+  {
+   "id": "imp-20261213-2",
+   "at": "2026-12-13 19:50",
+   "by": "improver",
+   "kind": "tried",
+   "what": "The whole-account simulator can now test rules that buy inside the day at their own fill price (research only, no live change)",
+   "why": "earned_sizing.buy takes a fill price for a rule under test; checked in t96 (fails without the hook, passes with it)",
+   "family": "patient_levels",
+   "for": "imp-20261211-1"
   }
  ]
 }
