@@ -771,3 +771,11 @@ Rotation: 1 insiders/holders -> 2 government/regulators -> 3 people -> 4 idea la
 - Next run: thread 2 (government). Record first: Oracle Dec 14, PJM auction close Dec 15 / results Dec 22, FERC Dec 17 open
   meeting (co-location, agenda E-1; EL27-21 comments due Dec 17), Dec 18 S&P index day. Thread 4 still blocked (no
   halts_history.csv / EIA power files).
+
+## 2026-12-15 ~00:45 UTC, thread 2 (government: quick check)
+- Owner questions: none open. price files: LINKED (not read). Web: two searches, no page read.
+- nothing new: NRC's 2026 release list still tops out at 26-085 (GLE Paducah) plus licensing items on file (Clinch River SMR,
+  Long Mott HTGR permit, DOE/DoW-authorized designs rule, Part 50/53 overhaul); DOE search surfaced only on-file items ($2.7B
+  enrichment awards, HALEU program, reactor pilot). No fact, no test, 0 variants.
+- Next run: thread 3 (people). Record first: PJM auction close Dec 15 / results Dec 22, FERC Dec 17 open meeting (co-location,
+  agenda E-1; EL27-21 comments due Dec 17), Dec 18 S&P index day. Thread 4 still blocked (no halts_history.csv / EIA power files).
