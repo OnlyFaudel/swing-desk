@@ -739,9 +739,9 @@
    "source": "unanswered-fd4918a971"
   },
   "team_calls": {
-   "trials": 122,
-   "verdict": "2026-12-05 01:08 night_shift: round 146: down calls from state alone (stock below its 200-day average, basket below its 10-day average, both, neither, any day) plus two price breaks (first close below the 200-day, new 20-day low) x 3/5/10 sessions, on the core ten and on the five newer names; official prices 2016-26, non-overlapping windows, per-day clustering, short vs SPY net of 0.2% -> rejected: state-only down calls right 45-52% on the core ten (any day 48-50%), stock up on average afterwards; new 20-day low right 43-47% then a bounce (t 2.2-3.2 in 2021-26); short vs SPY loses after costs in 41 of 42 core cells; simulator not run",
-   "source": "research_queue 2026-12-04 Instant review fix (wrong_calls): down calls need a named catalyst"
+   "trials": 125,
+   "verdict": "2026-12-15 01:08 night_shift: round 171: archived graded down calls (Nov 23-Dec 10 2026) split by reason: named catalyst vs none, dated vs undated; Brier with p capped at 0.55 -> rejected: catalyst calls 27% right by day vs 53% state-only; both set by month direction (Nov all wrong, Dec mostly right); cap changes Brier by 0.001",
+   "source": "research_queue 2026-12-14 Instant review fix (wrong_calls): dated catalyst + p 0.55 cap"
   },
   "contract_awards": {
    "trials": 6,
@@ -941,6 +941,11 @@
    "trials": 4,
    "verdict": "2026-12-14 00:25 explorer: round 170: after ORCL close-to-close <= -4% / -6%, our 8 power/nuclear names minus SPY over the next 1 / 5 sessions, 2016-20 and 2021-26 -> rejected: signs flip between halves, no t above 2 (best 2021-26 <=-6% 5d +1.69% t 1.18, 2016-20 same -2.98% t -1.25)",
    "source": "explorer run 40"
+  },
+  "event_reactions": {
+   "trials": 1,
+   "verdict": "2026-12-15 16:30 explorer: federal award days (BWXT x3 Navy/NNSA, LEU DOE Jan 5 2026) vs SPY/URA, day0 and next 5 sessions -> context: BWXT awards noise; LEU one event +4.6% beyond URA inside a sector rally; no rule",
+   "source": "beat federal_contracts run 1"
   }
  },
  "inbox_applied": [
@@ -970,6 +975,7 @@
   "exp-20261202-reactor-orders",
   "exp-20261212-saudi",
   "exp-20261214-round170",
+  "exp-20261215-fedawards",
   "explorer-2026-12-01-round101",
   "explorer-2026-12-01-round110",
   "explorer-2026-12-01-round115",
@@ -1023,6 +1029,7 @@
   "nightshift-20261202-tbill-parking",
   "nightshift-20261202-uranium-momentum",
   "nightshift-20261202-vix-relief",
+  "ns-20261215-round171",
   "weekly-2026-12-05-round150-close-location",
   "weekly-20261212-volmanaged"
  ]
