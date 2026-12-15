@@ -599,3 +599,16 @@ Dec 7 JBIC/NEXI + LEU investor day, Dec 11 CR, Dec 15 PJM auction, Dec 21 EL27-1
 - Next run: thread 5 (contracts, grants, courts, jobs, patents). First check: Dec 15 PJM auction close, Dec 16 EL26-67 answers,
   Dec 17 PUC and FERC meetings (58000 adoption by the Dec 31 deadline), Dec 21 EL27-11 comments, Dec 22 PJM BRA results, Hazle
   Twp result, Centrus Piketon lease extension (DOE target Dec 31).
+
+## 2026-12-15 04:50 ET, thread 5 (contracts, grants, courts, jobs, patents): nothing new
+- Quick check (2 searches): DOE award results were the Jan 2026 $2.7B HALEU/LEU enrichment awards and Centrus' Jul 2026 $900M
+  HALEU contract, both already in desk facts (Centrus/DOE dated decisions). No new DOE/DoD award, Piketon lease extension
+  notice or court docket for our names surfaced. Piketon lease extension (DOE target Dec 31) still open.
+- Written: this entry only. Price files linked; no test, 0 variants.
+- DATA REQUESTS FOR THE VM (still open): PUCT Project 58000 filings/order Dec 3-17 and Dec 3 minutes; FERC eLibrary EL27-21
+  issuances Dec 7-15; Calvert County BOCC agendas Dec 2026-Feb 2027; Hazle Township Dec 7 minutes; EDGAR SC 13D/13G Dec 1-14
+  (NuScale 13G); USAspending Gen III+ SMR awards and DOE awards to our names Dec 1-14; CourtListener NuScale securities docket
+  (lead-plaintiff deadline Jan 11); LDA Q4 LD-2s after Jan 20.
+- Next run: thread 1 (local and state). First check: Dec 15 PJM auction close, Dec 16 EL26-67 answers, Dec 17 PUC and FERC
+  meetings (58000 adoption by the Dec 31 deadline), Dec 21 EL27-11 comments, Dec 22 PJM BRA results, Hazle Twp result,
+  Centrus Piketon lease extension (DOE target Dec 31).
