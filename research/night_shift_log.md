@@ -960,3 +960,6 @@ One entry per run: time, what was picked up (and from which log), what was found
 - Still open: Dec 15 PJM auction close (results Dec 22); Dec 16 NexGen first concrete; Dec 17 PUC (ERCOT energizing pause), FERC meeting
   (EL27-21); Project 58000 (deadline Dec 31); Peach Bottom 2 / Salem 1; Japan NRA Hamaoka; year_end_wide decision before Dec 18 (Faudel's
   call). The Dec 7-10 wrong_calls items asking for a 2016-26 history test stay answered by round 146 in substance (no headline history).
+
+## 2026-12-15 ~08:07 UTC (03:07 ET, run 2 of the night)
+- nothing open. Price files linked. No owner or radar question (research_queue 71, none "from": "owner" or "radar" open); radar inbox empty (the three old "cause not found" spots are the known duplicates). Since my 01:08 entry only the bot's desk saves (01:17, 01:59, 03:03) changed; the Hunter queue closed its two data gaps itself; no new lab result, log note or dated decision. Run 1's still-open list stands.
