@@ -788,3 +788,13 @@ Rotation: 1 insiders/holders -> 2 government/regulators -> 3 people -> 4 idea la
 - Next run: thread 1 (Form 4s Dec 12-15 from the bot's feed; any LEU raise). Record first: PJM auction close Dec 15 / results
   Dec 22, FERC Dec 17 open meeting (co-location, agenda E-1; EL27-21 comments due Dec 17), Dec 18 S&P index day. Thread 4 still
   blocked (no halts_history.csv / EIA power files).
+
+## 2026-12-15 ~16:45 UTC, thread 1 (insiders: quick check)
+- Owner questions: none open. price files: LINKED (not read). Web: one search, no page read.
+- Found: the bot's Form 4 feed (updated Dec 14 17:33) adds Oklo founders' Dec 10 forms (filed Dec 14): a 632,750-share gift
+  (code G) plus paired J transfers between their own entities, same year-end pattern as Dec 2025. No P or S, so not a signal
+  for our insider tests. Wrote a context fact so agents don't read it as founder selling. Nothing else new since the Dec 11 UEC
+  buy cluster; no 13D/13G, no LEU raise in the search. No test, 0 variants.
+- Next run: thread 2 (government). Record first: PJM auction results Dec 22, FERC Dec 17 open meeting (co-location, agenda E-1;
+  EL27-21 comments due Dec 17), Dec 18 S&P index day, Oklo founders' 10b5-1 plan from Jan 12. Thread 4 still blocked (no
+  halts_history.csv / EIA power files).
