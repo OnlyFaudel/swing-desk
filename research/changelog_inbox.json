@@ -541,6 +541,16 @@
    "why": "earned_sizing.buy takes a fill price for a rule under test; checked in t96 (fails without the hook, passes with it)",
    "family": "patient_levels",
    "for": "imp-20261211-1"
+  },
+  {
+   "id": "imp-20261203-1",
+   "at": "2026-12-14 19:35",
+   "by": "improver",
+   "kind": "shipped",
+   "what": "The evening nowcast read now keeps the data and chart addresses the Cleveland Fed page itself references, so the CPI/PCE surprise split can find the nowcast's history without a guessed address",
+   "why": "The page links no download (its user guide: history only through the chart tool, which loads from addresses written in the page). The Dec 4 request to save the page sat 10 days: nothing on the VM acts on data requests in next.json (only preopen.py reads it, for display). No extra fetch: same page, same once-a-day read. Checked in t50 (fails without, passes with); suite ALL PASSED 78. A build, not a rule test: no trial.",
+   "family": "event_cards",
+   "commit": "eadd142f9d54"
   }
  ]
 }

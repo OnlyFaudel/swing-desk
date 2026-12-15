@@ -4,12 +4,33 @@
   {
    "id": "imp-20261203-1",
    "what": "CPI and PCE cards: build the surprise split (nowcast history)",
-   "why": "Dec 4: the reader works on the live page (Dec 3 8:15 PM run saved the day's reading; the Dec 10 CPI card shows it as Expected). Left: the split. The page shows only open months. Data request for the bot (needs a direct call from the VM): save the raw page to research/events/pages/ once, and find the official history behind the page's chart (nowcast per release since 2016) so past CPI and PCE days can be split by actual minus nowcast. Proves it: 20+ past releases per measure with a nowcast on file; test in family event_cards against the luck bar.",
+   "why": "Dec 4: the reader works on the live page (Dec 3 8:15 PM run saved the day's reading; the Dec 10 CPI card shows it as Expected). Left: the split. The page shows only open months. Data request for the bot (needs a direct call from the VM): save the raw page to research/events/pages/ once, and find the official history behind the page's chart (nowcast per release since 2016) so past CPI and PCE days can be split by actual minus nowcast. Proves it: 20+ past releases per measure with a nowcast on file; test in family event_cards against the luck bar. Dec 14: the page has no download; the history sits behind its chart. The evening read now records every data/chart address the page references (memory/cleveland_nowcast.json \"links\"). Next run: read those links, have the VM read the history file they name, then split past CPI/PCE days by actual minus final nowcast (20+ per measure) and test in event_cards.",
    "source": "Faudel Dec 2 (event cards) and tonight's run",
-   "status": "open",
+   "status": "testing",
    "family": "event_cards",
    "added": "2026-12-03",
-   "updated": "2026-12-04"
+   "updated": "2026-12-14"
+  },
+  {
+   "id": "imp-20261214-1",
+   "what": "Give the bot's data requests a reader: a file the VM works through each evening (fetch an address that appeared on an official page, save it, mark done)",
+   "why": "Dec 14: data requests written into next.json (Cleveland nowcast page Dec 4, ERCOT history in econ.py, FINRA short interest and 8-K items imp-20261205-4) are read by nothing on the VM; only preopen.py displays next.json. Proves it: a request filed one evening is fetched and saved by the next morning, checked by a test with the fake network.",
+   "source": "Improver Dec 14 review",
+   "status": "open",
+   "family": "sources",
+   "added": "2026-12-14",
+   "updated": "2026-12-14"
+  },
+  {
+   "id": "imp-20261213-3",
+   "what": "Measure the real cost of Patient Level trades from the live book (realistic_pnl vs paper fill) once 20 are closed, then rerun round 169 at that cost",
+   "why": "Round 169's verdict turns on cost: passes at 0.2% round trip, fails at 0.3%. 4 live level trades so far paid 0.09-0.30 pt more than their paper P&L.",
+   "source": "improver 2026-12-13 round 169",
+   "status": "open",
+   "family": "patient_levels",
+   "added": "2026-12-13",
+   "updated": "2026-12-13",
+   "proof": "20+ closed live patient_level trades; if the measured round trip is <= 0.2%, rerun research/round169_patient_levels_sim.py and ship the record into earned_records.json"
   },
   {
    "id": "imp-20261205-4",
@@ -30,17 +51,6 @@
    "family": "event_cards",
    "added": "2026-12-02",
    "updated": "2026-12-02"
-  },
-  {
-   "id": "imp-20261213-3",
-   "what": "Measure the real cost of Patient Level trades from the live book (realistic_pnl vs paper fill) once 20 are closed, then rerun round 169 at that cost",
-   "why": "Round 169's verdict turns on cost: passes at 0.2% round trip, fails at 0.3%. 4 live level trades so far paid 0.09-0.30 pt more than their paper P&L.",
-   "source": "improver 2026-12-13 round 169",
-   "status": "open",
-   "family": "patient_levels",
-   "added": "2026-12-13",
-   "updated": "2026-12-13",
-   "proof": "20+ closed live patient_level trades; if the measured round trip is <= 0.2%, rerun research/round169_patient_levels_sim.py and ship the record into earned_records.json"
   },
   {
    "id": "imp-20261211-1",

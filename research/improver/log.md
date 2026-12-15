@@ -417,3 +417,29 @@ what's next.
 - Not done (time): data audit dataset this weekend (short interest done Saturday); the CPI/PCE surprise split (before
   January's CPI); no breeding child (nothing new to breed around).
 - Next: CPI and PCE surprise split; the EDGAR 8-K dates data request; EIA Electric Power Monthly history.
+
+## 2026-12-14 19:07, Monday
+
+- Price files: linked. Rollbacks: none since Dec 13 (bot entries are starts only; last new code Dec 12). Event, schedule
+  and job requests: none open (all keys in events_done.json). Watchdog and rule_errors empty. Claim checks: nothing new.
+- **Shipped: the nowcast read keeps the page's data addresses** (imp-20261203-1, a build, no trial). The Cleveland Fed's
+  page and user guide link no download: past nowcasts exist only in the page's chart, which loads them from addresses
+  written in the page. The evening read (same fetch, once a day) now keeps those addresses in
+  memory/cleveland_nowcast.json "links". t50 fails without it; suite ALL PASSED 78.
+- **Finding: data requests are a dead letter.** Nothing on the VM acts on requests written in next.json (only preopen.py
+  reads it, to show the top items). The Dec 4 "save the nowcast page" request sat 10 days; the FINRA/8-K requests
+  (imp-20261205-4) and econ.py's ERCOT request are in the same state. Queued imp-20261214-1: a request file the VM works.
+- Review:
+  - Trades: 22 closed (1 new): UUUU panic_rebound in Dec 10 15:31 at 5.29, banked the jump at 5.61 today 9:44, +6.09%
+    (realistic +$0.56 on $9.77). Last 3 Patient Level trades all stopped out (-2.16, -1.64, -1.63).
+  - Misses: MOD +33.8% over 5 sessions (with the Hunter, base rate per Dec 12); PCG +6.2% one-off; BWXT level setup
+    skipped 10x by the basket pause, would have closed +1.2% (one day; the gate has rounds 86/104/120/137 behind it).
+  - Skipped setups: level buys still paused (NXE, UUUU, BWXT, VST, TLN setups at 15:15).
+  - Exits: the banked jump worked on UUUU; nothing new to test.
+  - Sizing: all New except ai_power; panic_rebound 60 bets t 1.86 vs bar 3.05. Twin -4.83% vs our book -1.92% since
+    Dec 1 (1 of 3 weeks, win rate 22%).
+  - Sources: Cleveland nowcast read daily (11 days on file); data-request channel broken (above).
+  - Spend: $11.04 this month (total $15.33).
+  - Agents and playbook: nothing new tonight.
+- Not done (time): the cost check for Patient Levels needs 20 live trades (has 5); no breeding child.
+- Next: read the nowcast page's links after tonight's 8:15 PM run and build the split; the data-request reader.
