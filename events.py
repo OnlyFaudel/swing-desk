@@ -461,8 +461,31 @@ def parse_inflation_nowcast(text, today):
     return out
 
 
+def page_data_links(text, base="https://www.clevelandfed.org"):
+    """The data and chart-script addresses a page itself references (src, href, data-* and quoted strings): files ending
+    in .json, .csv, .xls, .xlsx or .txt, and any address naming a nowcast or a chart, on the page's own site. The
+    nowcast page's chart holds the history (each day's nowcast for every past month), but the page links no download:
+    these are the addresses the chart loads from, so the history's address is read off the page, never guessed."""
+    host = re.sub(r"^https?://", "", base).split("/")[0]
+    out = set()
+    for u in re.findall(r"""["'(]((?:https?://[^\s"'()<>]+)|(?:/[^\s"'()<>]+))["')]""", text or ""):
+        u = u.replace("&amp;", "&")
+        if u.startswith("//"):
+            u = "https:" + u
+        elif u.startswith("/"):
+            u = base.rstrip("/") + u
+        if re.sub(r"^https?://", "", u).split("/")[0] != host or u.split("?")[0].rstrip("/") == NOWCAST_PAGE:
+            continue
+        path_ = u.split("?")[0].lower()
+        if re.search(r"\.(json|csv|xlsx?|txt)$", path_) or re.search(r"nowcast|webchart|chart", path_) and not re.search(
+                r"\.(png|jpe?g|gif|svg|css|woff2?|ico|pdf)$", path_):
+            out.add(u)
+    return sorted(out)
+
+
 def inflation_nowcast(today, fetch=_get, path=None):
-    """Today's reading of the nowcast (read once a day, every reading kept in memory/cleveland_nowcast.json)."""
+    """Today's reading of the nowcast (read once a day, every reading kept in memory/cleveland_nowcast.json). Also keeps,
+    in "links", every data or chart address the page references, with the day first seen (page_data_links)."""
     path = path or NOWCAST_LOG
     try:
         log = json.load(open(path))
@@ -471,7 +494,10 @@ def inflation_nowcast(today, fetch=_get, path=None):
                         "Kept because the page has no history: nowcast vs actual is the surprise split for CPI and PCE cards.",
                "source": NOWCAST_PAGE, "days": {}}
     if str(today) not in log["days"]:
-        log["days"][str(today)] = parse_inflation_nowcast(fetch(NOWCAST_PAGE), today)
+        page = fetch(NOWCAST_PAGE)
+        log["days"][str(today)] = parse_inflation_nowcast(page, today)
+        for u in page_data_links(page):
+            log.setdefault("links", {}).setdefault(u, str(today))
         os.makedirs(os.path.dirname(path), exist_ok=True)
         json.dump(log, open(path + ".tmp", "w"), indent=1)
         os.replace(path + ".tmp", path)

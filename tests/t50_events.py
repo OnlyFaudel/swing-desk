@@ -269,6 +269,22 @@ PAGES[E.NOWCAST_PAGE] = "changed later the same day"
 check(got["mom"]["2026-11"] == want_nov and E.inflation_nowcast(D3, fetch) == got and list(json.load(open(E.NOWCAST_LOG))["days"]) == ["2026-12-03"],
       "read once a day, every day's reading kept (the page has no history, so this file becomes the surprise record)")
 PAGES[E.NOWCAST_PAGE] = nc_html()
+# Dec 14: the page links no download; its chart loads the history from addresses written in the page. Each evening's read
+# keeps them (the Dec 4 request to "save the page" sat 10 days because nothing on the VM reads next.json requests).
+LINKED = ('<script src="/-/media/project/clevelandfedtenant/clevelandfedsite/indicators-and-data/inflation-nowcasting/chart.js?v=3">'
+          '</script><div data-url="https://www.clevelandfed.org/api/InflationNowcasting/GetData?series=cpi&amp;freq=m"></div>'
+          '<a href="https://www.bls.gov/cpi/data.json">BLS</a><img src="/-/media/nowcast-chart.png"><link href="/styles/site.css">'
+          '<a href="/indicators-and-data/inflation-nowcasting">this page</a><script>var hist = "/-/media/files/history.csv";</script>')
+check(E.page_data_links(LINKED) == ["https://www.clevelandfed.org/-/media/files/history.csv",
+                                    "https://www.clevelandfed.org/-/media/project/clevelandfedtenant/clevelandfedsite/indicators-and-data/inflation-nowcasting/chart.js?v=3",
+                                    "https://www.clevelandfed.org/api/InflationNowcasting/GetData?series=cpi&freq=m"],
+      "the page's own data and chart addresses are kept (not images, styles, the page itself or another site)")
+PAGES[E.NOWCAST_PAGE] = nc_html().replace("</body>", LINKED + "</body>")
+E.inflation_nowcast(dt.date(2026, 12, 4), fetch)
+lk = json.load(open(E.NOWCAST_LOG)).get("links") or {}
+check(len(lk) == 3 and set(lk.values()) == {"2026-12-04"} and list(json.load(open(E.NOWCAST_LOG))["days"]) == ["2026-12-03", "2026-12-04"],
+      "the evening read keeps the page's data addresses with the day first seen, beside the day's reading")
+PAGES[E.NOWCAST_PAGE] = nc_html()
 cpi_e = {"id": "cpi-2026-12-10t08-30-cpi", "kind": "cpi", "title": "CPI inflation (BLS)", "when": "2026-12-10T08:30", "source": "FRED release calendar (BLS dates)"}
 cc, _, _ = E.make_cards({"events": [cpi_e], "past": []}, [], [], R, dt.date(2026, 12, 7), [cpi_e], nowcast=got)
 check("CPI -0.06% on the month" in (cc[0].get("expected") or "") and "CPI -0.06% on the month" in E.card_text(cc[0]),
