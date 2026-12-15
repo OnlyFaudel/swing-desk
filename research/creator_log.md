@@ -779,3 +779,12 @@ Rotation: 1 insiders/holders -> 2 government/regulators -> 3 people -> 4 idea la
   enrichment awards, HALEU program, reactor pilot). No fact, no test, 0 variants.
 - Next run: thread 3 (people). Record first: PJM auction close Dec 15 / results Dec 22, FERC Dec 17 open meeting (co-location,
   agenda E-1; EL27-21 comments due Dec 17), Dec 18 S&P index day. Thread 4 still blocked (no halts_history.csv / EIA power files).
+
+## 2026-12-15 ~08:45 UTC, thread 3 (people: quick check)
+- Owner questions: none open. price files: LINKED (not read). Web: two searches, no page read.
+- nothing new: hyperscaler search surfaced only items on file (Google/Constellation 20-yr deal, Meta-Vistra-Oklo-TerraPower
+  Jan 2026); Cameco/Kazatomprom/Sprott search surfaced only 2025 production figures and the Dec 2025 Sprott report. No fact,
+  no test, 0 variants.
+- Next run: thread 1 (Form 4s Dec 12-15 from the bot's feed; any LEU raise). Record first: PJM auction close Dec 15 / results
+  Dec 22, FERC Dec 17 open meeting (co-location, agenda E-1; EL27-21 comments due Dec 17), Dec 18 S&P index day. Thread 4 still
+  blocked (no halts_history.csv / EIA power files).
