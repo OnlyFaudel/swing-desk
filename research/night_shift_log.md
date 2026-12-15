@@ -963,3 +963,6 @@ One entry per run: time, what was picked up (and from which log), what was found
 
 ## 2026-12-15 ~08:07 UTC (03:07 ET, run 2 of the night)
 - nothing open. Price files linked. No owner or radar question (research_queue 71, none "from": "owner" or "radar" open); radar inbox empty (the three old "cause not found" spots are the known duplicates). Since my 01:08 entry only the bot's desk saves (01:17, 01:59, 03:03) changed; the Hunter queue closed its two data gaps itself; no new lab result, log note or dated decision. Run 1's still-open list stands.
+
+## 2026-12-15 ~10:07 UTC (05:07 ET, run 3 of the night)
+- nothing open. Price files linked. No owner or radar question (research_queue 71, none "from": "owner" or "radar" open); radar inbox empty. Since my 03:07 entry only the Hunter (nothing open), Creator and Decision-Makers (both "nothing new"; thread 5 found no new award or docket) and the 04:07 desk save changed; no new lab result, pattern queue item, desk fact or dated decision. Run 1's still-open list stands (PJM auction closes today, results Dec 22).
