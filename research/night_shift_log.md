@@ -943,3 +943,20 @@ One entry per run: time, what was picked up (and from which log), what was found
 
 ## 2026-12-14 ~10:06 UTC (05:06 ET, run 3 of the night)
 - nothing open. Price files linked. No owner or radar question (research_queue 71, none "from": "owner" or "radar" open); radar inbox empty. Since my 03:07 entry only the Hunter (nothing open), Creator and Decision-Makers (both "nothing new") and the desk save changed; no new lab result, pattern queue item, desk fact or dated decision. Run 1's still-open list stands (Oracle reports after today's close).
+
+## 2026-12-15 ~06:08 UTC (01:08 ET, run 1 of the night)
+- price files: LINKED (not read: the test uses the grades and moves already saved in the calls).
+- Owner questions: none open (research_queue 74, none "from": "owner" or "radar" unanswered); radar inbox empty, every spot has a cause.
+  Since my last entry: Explorer run 43 (Oracle Q2 FY27, its own beat), Hunter (Centrus award dated), Improver (nowcast links), Creator and
+  Decision-Makers "nothing new"; lab's Dec 14 result is "flipped" (no check needed).
+- Picked: the down-call named-catalyst test, on my still-open list since Dec 10 and re-queued by the instant review six times (Dec 7-14);
+  the Dec 14 version asks for a test on the archived down calls before adopting a "dated catalyst or p <= 0.55" rule.
+- Test: research/round171_down_call_catalyst_archive.py. 232 graded down calls (Nov 23 - Dec 10), reasons sorted by keyword, one bet per
+  stock-day, t across days. Catalyst calls right 27% by day (t -2.5), dated catalyst 29%, state-only 53%. By month: Nov rally 5% vs 11%,
+  Dec sell-off 52% vs 78%; the month's direction decided nearly everything. The p 0.55 cap is already in effect for 97% of uncatalysed
+  calls (Brier 0.2268 -> 0.2279). 167 of 232 calls claimed an absolute move, i.e. market bets.
+- Verdict: two rejected facts (answering the Dec 14 and Dec 11 queue items): don't require a catalyst, don't block state-only down calls;
+  grade down calls vs the group. 17 days, two regimes: too few for any rule. 3 variants to trials_inbox (team_calls).
+- Still open: Dec 15 PJM auction close (results Dec 22); Dec 16 NexGen first concrete; Dec 17 PUC (ERCOT energizing pause), FERC meeting
+  (EL27-21); Project 58000 (deadline Dec 31); Peach Bottom 2 / Salem 1; Japan NRA Hamaoka; year_end_wide decision before Dec 18 (Faudel's
+  call). The Dec 7-10 wrong_calls items asking for a 2016-26 history test stay answered by round 146 in substance (no headline history).

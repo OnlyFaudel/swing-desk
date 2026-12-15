@@ -4444,6 +4444,44 @@
     "timemachine"
    ],
    "expires": "2027-06-14"
+  },
+  {
+   "topic": "Down calls with vs without a named, dated catalyst, on the team's own graded calls (Nov 23 - Dec 10 2026), and the p 0.55 cap",
+   "answer": "Test: research/round171_down_call_catalyst_archive.py (JSON next to it). Data: every graded down call in the team's own record (state.json 'calls', graded by grading.py on official closes, claim as made): 232 calls, Nov 23 to Dec 10 2026 (calls due later are not graded yet). Each call's saved reason (cut at ~230 characters) was sorted by keywords into CATALYST (names an event, filing, vote, results, outage, rule, deal; 'dated' if it also names a date) and NO CATALYST (only basket / average / gate / trend / VIX words, or other). A herd of agents on one stock-day counts once; t-stats across days. RESULT, all months: catalyst calls right 27% by day (120 calls, 59 stock-days, 15 days; t -2.5 below a coin flip), dated catalyst 29% (24 calls); no-catalyst calls right 45% (112 calls, 74 stock-days, 16 days), state-only 53%. Stock vs the S&P in the called direction: catalyst -1.6%, no catalyst -1.0% (t under 1). BY MONTH (the real story): Nov 23-30, prices rose after Thanksgiving and EVERY kind of down call failed: catalyst 5% right, no catalyst 11% (stocks beat the S&P by 6.8% against the call in both). Dec 1-10, prices fell and every kind worked: catalyst 52% right (+4.2% vs the S&P in the called direction), no catalyst 78% (+4.7%). Against the stock's own group (only Dec has the saved group prices): catalyst calls 60% right (+4.8%, 15 stock-days), no catalyst 61% (+2.6%, 31). Naming a catalyst did not raise the hit rate in either month; the month's market direction decided almost everything. P CAP AT 0.55: of the 39 no-catalyst down calls that carry a probability, 97% are already at 0.55 or below (leans since the Dec 2 grading fix), so the cap changes the Brier score from 0.2268 to 0.2279: nothing. Caveats: 17 call days in two regimes is far too few for a rule either way; the keyword sort is rough (many reasons name an event only to dismiss it: 'the headline is old, not chasing'); 167 of the 232 calls claimed an absolute move, so they were market bets by construction. History side (round 146, fact 'state-only down calls', 2016-26): no state reason beats a coin flip, and a new 20-day low is a worse reason. Headlines and filings have no dated 2016-26 history to replay, so this archive is the only test possible until the news archive is long enough. Trials: 3 variants (catalyst vs none, dated vs undated, p cap) in trials_inbox, family team_calls.",
+   "verdict": "Don't adopt: in the archive a named catalyst did not make down calls more often right (Nov: 5% vs 11%; Dec: 52% vs 78%), the market's direction decided them, and the 0.55 cap is already in effect for 97% of uncatalysed calls; grade down calls against the group, not the absolute move.",
+   "status": "rejected",
+   "tickers": [
+    "CCJ",
+    "NXE",
+    "UEC",
+    "DNN",
+    "UUUU",
+    "LEU",
+    "BWXT",
+    "CEG",
+    "VST",
+    "TLN"
+   ],
+   "answers_question": "Instant review fix (wrong_calls): Require every down call to name a dated catalyst (filing, vote, auction, or deadline) from an official source, and cap any down call without one at p 0.55; test this against the archived down calls before adopting it."
+  },
+  {
+   "topic": "Blocking down calls made only from gate state or drawdown depth (paper test on the archived calls, round 171)",
+   "answer": "Same test and data as the fact 'Down calls with vs without a named, dated catalyst' (research/round171_down_call_catalyst_archive.py): 96 state-only down calls (basket / gate / average / trend words, no event) on 65 stock-days, 14 days, Nov 23 - Dec 10 2026. They were right 53% by day overall: 11% in the Nov 23-30 rally, 78% in the Dec 1-10 sell-off, versus 5% and 52% for down calls that named a catalyst. A block would have removed the calls that did best in December and kept the ones that did worst in both months. History (round 146, 2016-26): state-only reasons are a coin flip, drawdown depth (new 20-day low) worse than a coin flip. So the reason type is not what separates good down calls; the market's direction is. 17 days is too few for any rule.",
+   "verdict": "Don't block state-only down calls: on the archive they did no worse than catalyst-backed ones (53% vs 27% right by day), and neither kind beats a coin flip once the month's market direction is set aside.",
+   "status": "rejected",
+   "tickers": [
+    "CCJ",
+    "NXE",
+    "UEC",
+    "DNN",
+    "UUUU",
+    "LEU",
+    "BWXT",
+    "CEG",
+    "VST",
+    "TLN"
+   ],
+   "answers_question": "Instant review fix (wrong_calls): Require every down call to name one dated catalyst with a confirmed source, and paper-test a rule that blocks down calls based only on gate state or drawdown depth."
   }
  ],
  "format": "Each fact: topic, answer (full evidence), verdict (one line), status (live | practice | rejected | context | event | ops), tickers, roles, optional expires (YYYY-MM-DD). factbook.py sends each agent the full answer only for the few facts relevant to what it is looking at, one line for the rest, and the rejected ideas as a do-not-propose list."
