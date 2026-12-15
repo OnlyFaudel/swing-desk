@@ -1289,5 +1289,24 @@
   "plug_in": "Radar: before searching the web for a core name's move, read research/hunt/answers.json for that ticker and date (answers are keyed by 'for' and carry the question text with ticker and date) and the group's same-day moves from data/daily; when the name's move is within about 1 sd of its SPY+URNM beta fit, record cause_kind group_move without a web lookup. No new outside source needed.",
   "status": "proposed",
   "found_at": "2026-12-12 19:25"
+ },
+ {
+  "for": "data_gap-46a4f81131",
+  "need": "Centrus 8-K or press release date for the $900M DOE task order (first announced Dec 7, or a new Dec 14 award?)",
+  "source": "Centrus filings on SEC EDGAR (CIK 0001065059) and Centrus press releases; ANS Nuclear Newswire for dating",
+  "url": "https://www.ans.org/news/2026-07-06/article-8180/doe-contract-boosts-centruss-haleu-goals-as-urenco-continues-leu-expansion/",
+  "also": [
+   "https://nam.org/centrus-energy-gets-900-million-doe-investment-for-uranium-enrichment/",
+   "https://www.ans.org/news/2026-01-06/article-7652/doe-awards-27b-for-haleu-and-leu-enrichment/",
+   "https://www.morningstar.com/news/dow-jones/202607018172/centrus-signs-900-million-doe-contract-to-expand-haleu-production",
+   "https://www.sec.gov/Archives/edgar/data/0001065059/000162828026077542/ex992_12072026finalpress.htm"
+  ],
+  "cost": "free",
+  "terms_ok": true,
+  "answer": "Neither. The $900M task order (up to $1.07B with $170M of DOE-discretion HALEU purchase options) is old news: DOE's selection was announced in early January 2026 (NAM, Jan 22 2026: 'announced earlier this month'; ANS Jan 6 2026 'DOE awards $2.7B for HALEU and LEU enrichment', search listing only, so the exact day is not confirmed), and Centrus signed the contract finalizing its terms around Jul 1 2026 (Dow Jones headline dated 2026-07-01 in its URL, page not readable; ANS Jul 6 2026 calls it 'the new DOE award'). Centrus's Dec 7 2026 investor-day release (8-K ex99.2) does NOT mention the award at all: it raised 2026 revenue guidance to $500-550M from $450-500M. The award appears on Dec 7 only in the investor-day slides (ex99.1, slide 72: first milestone reached Q4 2026). So the Dec 14 'Weekly Recap' headline bundles the Dec 7 guidance raise with a months-old award; there is no new Dec 14 DOE award. Do not treat it as a Dec 14 event.",
+  "how": "for any 'award' headline from a recap or aggregator, date it from the company's own 8-K/press release before counting it as news",
+  "plug_in": "Already proposed (data_gap-62c1da1eb1, Dec 8): EDGAR submissions JSON for CIK 0001065059, each new 8-K's exhibits 99.x with EDGAR acceptance time as 'seen'. Add one rule for the investigator: headlines containing 'Weekly Recap' or 'week in review' are summaries; match their claims against the vault's earlier items for the same ticker (last 10 sessions, and the company's 8-K list) and mark them repeat, not new.",
+  "status": "proposed",
+  "found_at": "2026-12-14 19:20"
  }
 ]
