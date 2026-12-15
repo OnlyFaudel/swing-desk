@@ -606,7 +606,7 @@
   "cost": "free",
   "how": "browser lookups only; email alerts exist for 'financial disclosure documents', cease-trade orders and the disciplined list; no RSS, no API",
   "terms_ok": false,
-  "plug_in": "No scripted route. SEDAR+ terms (updated Apr 28 2023): you may not 'engage in any \u2018scraping\u2019 or the use of any automated means to use or reproduce multiple pieces of Public Information', may not 'use any or all of the Public Information to construct a database of any kind', and 'will not perform automated searches' (bots). The allowed route for 10% holders: an early-warning filer under NI 62-103 must also issue a news release, which goes out on the wires the bot already reads. Add the words 'early warning' and the three issuers' names to the news search, and 'early warning report' to the 13D/13G card's search terms. Over-5% holders of CCJ, NXE and DNN also file 13D/13G on EDGAR, which the bot already reads.",
+  "plug_in": "No scripted route. SEDAR+ terms (updated Apr 28 2023): you may not 'engage in any ‘scraping’ or the use of any automated means to use or reproduce multiple pieces of Public Information', may not 'use any or all of the Public Information to construct a database of any kind', and 'will not perform automated searches' (bots). The allowed route for 10% holders: an early-warning filer under NI 62-103 must also issue a news release, which goes out on the wires the bot already reads. Add the words 'early warning' and the three issuers' names to the news search, and 'early warning report' to the 13D/13G card's search terms. Over-5% holders of CCJ, NXE and DNN also file 13D/13G on EDGAR, which the bot already reads.",
   "status": "proposed",
   "note": "Covers 10% holders only, not directors' and officers' trades. Denison's 2025 circular says no one holds over 10%, so early-warning releases will be rare for our three names.",
   "sources": [
@@ -621,7 +621,7 @@
   "source": "OSC open data catalogue and the weekly OSC Bulletin",
   "url": "https://www.osc.ca/en/open-data",
   "cost": "free",
-  "how": "OSC open data (Open Government Licence \u2013 Ontario); OSC Bulletin PDFs weekly",
+  "how": "OSC open data (Open Government Licence – Ontario); OSC Bulletin PDFs weekly",
   "terms_ok": null,
   "plug_in": "No route found. The first 20 of the 44 OSC datasets (derivatives, exempt distributions, fund filings, service standards) hold no insider data; the other 24 weren't listed in what loaded. The OSC Bulletin's 'Insider Reporting' chapter (Chapter 7, later B.7, about 90-160 pages a week) is copyright CDS Inc., and the OSC says it is 'available in the print version' and on Thomson Reuters' paid SecuritiesSource, so it isn't an open feed. The OSC's own answer to 'Where can I find insider trading reports?' points only to the free SEDI website (manual lookups; its bot check blocks scripts). CIRO and BCSC: nothing found.",
   "status": "proposed",
@@ -778,7 +778,7 @@
   "source": "each company's own terms pages",
   "url": "https://www.microsoft.com/legal/terms-of-use",
   "cost": "free",
-  "how": "Microsoft (terms of use, updated 2022-02-07): 'the Services are for your personal and non-commercial use'; Documents such as press releases may be used 'for informational and non-commercial or personal use'; no robots or scraping clause outside the AI services. -> terms_ok true for reading the transcript page once per quarter for our own paper desk; never republish it. Alphabet/Google (Google Terms of Service, the 2024-05-22 version found by search): forbids 'using automated means to access content from any of our services in violation of the machine-readable instructions on our web pages' -> allowed where robots.txt allows; the bot should check robots.txt on blog.google and s206.q4cdn.com before its first read. NVIDIA: terms bar robots and scrapers (fetch summary, unverified) -> use the SEC copy of the CFO commentary (separate entry). Meta: investor.atmeta.com/Legal-Notices has no legal text (only navigation, '\u00a9 Meta 2025'); its 'Terms' link goes to meta.com/help. Not settled, terms_ok stays null. SpaceX: no terms of use on its IR site (Nov 30). Tesla, Amazon, Oracle: no transcript, nothing to read.",
+  "how": "Microsoft (terms of use, updated 2022-02-07): 'the Services are for your personal and non-commercial use'; Documents such as press releases may be used 'for informational and non-commercial or personal use'; no robots or scraping clause outside the AI services. -> terms_ok true for reading the transcript page once per quarter for our own paper desk; never republish it. Alphabet/Google (Google Terms of Service, the 2024-05-22 version found by search): forbids 'using automated means to access content from any of our services in violation of the machine-readable instructions on our web pages' -> allowed where robots.txt allows; the bot should check robots.txt on blog.google and s206.q4cdn.com before its first read. NVIDIA: terms bar robots and scrapers (fetch summary, unverified) -> use the SEC copy of the CFO commentary (separate entry). Meta: investor.atmeta.com/Legal-Notices has no legal text (only navigation, '© Meta 2025'); its 'Terms' link goes to meta.com/help. Not settled, terms_ok stays null. SpaceX: no terms of use on its IR site (Nov 30). Tesla, Amazon, Oracle: no transcript, nothing to read.",
   "terms_ok": null,
   "plug_in": "Per company: MSFT true; GOOGL true if robots.txt allows; NVDA via SEC only; META and SPCX unsettled (one read per quarter with the identified User-Agent at most, never republish); TSLA/AMZN/ORCL nothing to read beyond the 8-K. The bot fetches no page today without checking robots.txt (no robots check in ratekeeper.py or contact.py): suggest ratekeeper honour robots.txt for non-SEC hosts.",
   "status": "proposed",
@@ -1308,5 +1308,40 @@
   "plug_in": "Already proposed (data_gap-62c1da1eb1, Dec 8): EDGAR submissions JSON for CIK 0001065059, each new 8-K's exhibits 99.x with EDGAR acceptance time as 'seen'. Add one rule for the investigator: headlines containing 'Weekly Recap' or 'week in review' are summaries; match their claims against the vault's earlier items for the same ticker (last 10 sessions, and the company's 8-K list) and mark them repeat, not new.",
   "status": "proposed",
   "found_at": "2026-12-14 19:20"
+ },
+ {
+  "for": "data_gap-e72c38a309",
+  "need": "ERCOT market notice M-A121026-01 / press release: exact MW and counterparty list for the 18 disqualified projects, and whether any were Vistra-linked",
+  "source": "Same as data_gap-1cf527ad93 / -d00706eb99 / -6d349b7ed9 (answered Dec 11): ERCOT Batch Zero Verification and Audit Report, Dec 10 2026, filed with the PUCT the same day. Re-checked Dec 14: no later source names any of the 18.",
+  "url": "https://www.ercot.com/files/docs/2026/12/10/Batch_Zero_Verification_and_Audit_Report_2026-12-10-.pdf",
+  "also": [
+   "https://www.ercot.com/services/comm/mkt_notices/archives",
+   "https://unusualwhales.com/news/ercot-disqualifies-18-data-center-projects-texas-audit",
+   "https://cryptobriefing.com/texas-ercot-data-center-audit-no-customers/"
+  ],
+  "cost": "free",
+  "how": "public PDF + ERCOT market-notices archive (already in sources.json)",
+  "terms_ok": true,
+  "plug_in": "Nothing new to plug in: the counterparty list does not exist publicly. ERCOT reports totals only (18 disqualified, 11,237 MW: 12 base loads 7,589 MW + 6 studied loads 3,648 MW), by design under Protocol 1.3.1.1(1)(r). The net-metering-with-existing-generation pathway had one 1,200 MW load and it QUALIFIED (matches Comanche Peak-Amazon, Docket 59399; inference, high confidence). The headline this gap came from (Unusual Whales, 2026-12-11 21:56 UTC) names no project and cites Bloomberg and the Dec 10 PUCT filing; it lists Vistra (VST) only as a stock to watch, not as linked to any disqualified load. Cryptobriefing (2026-12-11 13:10 ET) also names none. So: no source links Vistra to the 18. Bot action unchanged from the Dec 11 row: add 'Batch Zero|verification and audit' to the ERCOT market-notice subject match; watch only for a company 8-K or a PUCT appeal docket naming itself. Proposal: when an investigator sees a ticker in a 'stocks to watch' list, treat it as commentary, not as a link to the event.",
+  "status": "proposed",
+  "found_at": "2026-12-14 23:20"
+ },
+ {
+  "for": "data_gap-ffed72aadd",
+  "need": "Official PUCT final order text for Docket 59399 confirming the approval date and any curtailment conditions",
+  "source": "Same as data_gap-8acd0274c6 (answered Dec 12): final order, PUCT Interchange Docket 59399 item 106, signed and filed Dec 11 2026 at the open meeting, one day before the Dec 12 statutory deadline. Confirmed again Dec 14 by RuntimeWire (published 2026-12-11 18:08 CT), which also names compliance Docket 60524 for after-action reports.",
+  "url": "https://interchange.puc.texas.gov/Documents/59399_106_1708981.PDF",
+  "also": [
+   "https://runtimewire.com/article/texas-clears-amazon-to-draw-roughly-half-of-comanche-peak-s-nuclear-output",
+   "https://energynewsbeat.co/ai/texas-puc-approves-amazons-1200-mw-data-center-deal-at-the-comanche-peak-nuclear-plant/",
+   "https://interchange.puc.texas.gov/search/filings/?UtilityType=A&ControlNumber=59399&ItemMatch=Equal&DocumentType=ALL&SortOrder=Descending"
+  ],
+  "cost": "free",
+  "how": "public PDF on the PUCT Interchange; the filings list (HTML) gives item numbers and filed times",
+  "terms_ok": false,
+  "terms_note": "Unchanged from the Dec 12 row: Interchange terms not read by the Hunter; the VM's plain GET is the route.",
+  "plug_in": "Conditions per two independent read-throughs (RuntimeWire, Energy News Beat; the order PDF itself not read by the Hunter): ERCOT may direct curtailment to avoid or mitigate an actual or anticipated transmission emergency or EEA; Amazon cuts the campus draw completely within 30 minutes (10 if it opts in in writing); ERCOT gives at least 60 minutes' notice when practicable and alone decides re-energizing; Comanche Peak makes at least as much dispatchable capacity available as before and offers all available capacity to economic dispatch unless on outage; no demand-response payments for the load; joint review application 36-60 months after Dec 11 2026. No vote tally, dissent or rehearing motion reported. Bot: keep the Dec 3/Dec 12 plug-in (GET the 59399 filings list on meeting days and two days after; flag Order/Memorandum/Notice of Approval and any 'Motion for Rehearing'); add control number 60524 (after-action compliance reports: each one is an actual curtailment event at Comanche Peak's load, a dated VST datapoint). A RuntimeWire headline 'Texas regulators defer Amazon's nuclear power case' could not be read (served an API descriptor) and is superseded by the Dec 11 order; what it refers to is not known.",
+  "status": "proposed",
+  "found_at": "2026-12-14 23:20"
  }
 ]
