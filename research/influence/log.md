@@ -612,3 +612,15 @@ Dec 7 JBIC/NEXI + LEU investor day, Dec 11 CR, Dec 15 PJM auction, Dec 21 EL27-1
 - Next run: thread 1 (local and state). First check: Dec 15 PJM auction close, Dec 16 EL26-67 answers, Dec 17 PUC and FERC
   meetings (58000 adoption by the Dec 31 deadline), Dec 21 EL27-11 comments, Dec 22 PJM BRA results, Hazle Twp result,
   Centrus Piketon lease extension (DOE target Dec 31).
+
+## 2026-12-15 16:50 ET, thread 1 (local and state): nothing new
+- Quick check (2 searches): local/state results were items already on file (Carbon County UT permit Nov 12, Linn County Duane
+  Arnold rezoning, Coweta/Spartanburg/Wyoming County data-center votes, Baltimore County moratorium). PJM 2029/30 BRA: only the
+  planning-parameters report and the Jul 14 2028/29 results surfaced; 2029/30 results still due Dec 22 (on file).
+- Written: this entry only. Price files linked; no test, 0 variants.
+- DATA REQUESTS FOR THE VM (still open): PUCT Project 58000 filings/order Dec 3-17 and Dec 3 minutes; FERC eLibrary EL27-21
+  issuances Dec 7-15; Calvert County BOCC agendas Dec 2026-Feb 2027; Hazle Township Dec 7 minutes; EDGAR SC 13D/13G Dec 1-15
+  (NuScale 13G); USAspending Gen III+ SMR awards and DOE awards to our names Dec 1-15; CourtListener NuScale securities docket
+  (lead-plaintiff deadline Jan 11); LDA Q4 LD-2s after Jan 20.
+- Next run: thread 2 (regulators and dockets). First check: Dec 16 EL26-67 answers, Dec 17 PUCT and FERC open meetings (58000
+  adoption by the Dec 31 deadline), Dec 21 EL27-11 comments, Dec 22 PJM BRA results, Hazle Twp result, Piketon lease (Dec 31).
