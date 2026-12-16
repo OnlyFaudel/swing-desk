@@ -637,3 +637,16 @@ Dec 7 JBIC/NEXI + LEU investor day, Dec 11 CR, Dec 15 PJM auction, Dec 21 EL27-1
   CourtListener NuScale securities docket (lead-plaintiff deadline Jan 11); LDA Q4 LD-2s after Jan 20.
 - Next run: thread 3 (political money and lobbying). First check: Dec 17 PUCT and FERC open-meeting outcomes (58000 adoption by
   the Dec 31 deadline, energizing pause), Dec 21 EL27-11 comments, Dec 22 PJM BRA results, Hazle Twp result, Piketon lease (Dec 31).
+
+## 2026-12-16 16:50 ET, thread 3 (political money and lobbying): nothing new
+- Quick check (2 searches): results were BAAJA's House/Senate passage and Dec 3 signing, the Nov post-election nuclear bills, and
+  the 2026 House E&C / Science nuclear hearings (Jan, Apr, Sep), all already in desk facts (BAAJA is law; Federal nuclear
+  calendar after the Nov 2026 midterms). No new LDA filing, PAC/FEC item or nuclear hearing dated after Dec 14 surfaced; Q4
+  LD-2s are due Jan 20 2027 and the new Congress's committee rosters come in January.
+- Written: this entry only. Price files linked; no test, 0 variants.
+- DATA REQUESTS FOR THE VM (still open): PUCT Project 58000 filings/order Dec 3-17 and Dec 3 minutes; FERC eLibrary EL27-21
+  issuances Dec 7-16 and EL26-67 answers due Dec 16; Calvert County BOCC agendas Dec 2026-Feb 2027; Hazle Township Dec 7
+  minutes; EDGAR SC 13D/13G Dec 1-16 (NuScale 13G); USAspending Gen III+ SMR awards and DOE awards to our names Dec 1-16;
+  CourtListener NuScale securities docket (lead-plaintiff deadline Jan 11); LDA Q4 LD-2s after Jan 20.
+- Next run: thread 4 (ownership and boards). First check: Dec 17 PUCT and FERC open-meeting outcomes (58000 adoption by the
+  Dec 31 deadline, energizing pause), Dec 21 EL27-11 comments, Dec 22 PJM BRA results, Hazle Twp result, Piketon lease (Dec 31).
