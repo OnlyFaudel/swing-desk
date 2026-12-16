@@ -1,6 +1,6 @@
 {
  "about": "The frontier: every source, model, server and method we could add, with its status, the test that would prove it and the result that would kill it. Blueprint v2 (https://claude.ai/artifact/SHYi5H7pzyNtQYhBocatnn) is the plan; v1 (https://claude.ai/artifact/LGUCFukGpYvPxiQbLNoTVr) holds the map this file started from. Faudel, Dec 8 2026: \"Nothing gets stored without being learned from\"; \"make the frontier scan a standing beat for the Explorer and the Hunter\"; \"Primary sources only; check terms, prices and limits yourself, since they change monthly.\" Explorer: the frontier_scan beat in research/beats.json. Hunter: research/hunt/README.md, section Frontier. 'opened' is the last day someone read the provider's OWN page (null = never: nothing is built on it until someone has); 'url' is that page. status: build | queued | save_forward | wire_small | second_wave | watch | needs_owner | skip | passed | benched.",
- "updated": "2026-12-10",
+ "updated": "2026-12-16",
  "rules": [
   "Discover on the wide set (research/official_universe.json), in both halves, against the luck bar; then check our 84 for the same sign only; trade only our 84.",
   "Collect everything lawful; nothing we collect overwrites itself. Information earns weight in decisions when the time machine shows it helped (Faudel, Dec 8 2026, reversing v1's rule that a collector needs a prediction and a kill date first). What may TRADE is still decided by proof.",
@@ -262,8 +262,9 @@
    "status": "second_wave",
    "test": "one wide-set family in the event lab, then stop",
    "kill": "no effect on the wide set (bursts were already rejected twice on our names)",
-   "opened": null,
-   "url": null
+   "opened": "2026-12-16",
+   "url": "https://doc.wikimedia.org/generated-data-platform/aqs/analytics-api/documentation/access-policy.html",
+   "note": "Explorer Dec 16: Analytics API data CC0 1.0, User-Agent required (no UA may be blocked without notice), access page still says 'no fixed limit'; but Wikimedia announced global API rate limits (Phabricator T418997, Wikitech-l Mar 2 2026): low limits for anonymous and browser requests from early March 2026, higher limits for identified/authenticated traffic from early April 2026; no numbers found (the Rate_limits page did not load). round83 already sends a named UA with contact; a wide-set pull is ~1 request per article for the whole history (~700 requests), so the limits don't change the build. If the VM sees 429s, add OAuth 2.0 or ask bot-traffic@wikimedia.org."
   },
   {
    "id": "option-implied-move",
