@@ -819,3 +819,13 @@ Rotation: 1 insiders/holders -> 2 government/regulators -> 3 people -> 4 idea la
   (co-location, agenda E-1; EL27-21 comments due Dec 17), Dec 18 S&P index day, PJM auction results Dec 22, AP1000 renewal
   reissue (FR 2026-24698, data request), Oklo founders' 10b5-1 plan from Jan 12. Thread 4 still blocked (no halts_history.csv /
   EIA power files).
+
+## 2026-12-16 ~16:45 UTC, thread 1 (insiders: quick check)
+- Owner questions: none open. price files: LINKED (not read). Web: one search, no page read.
+- Found: the bot's Form 4 feed (updated Dec 15 17:32) adds two Oklo officer forms filed Dec 15: CPO Renner and Chief of Staff
+  Hanson each had a small award settle Dec 13 (code M) and sold ~500 shares Dec 14 at $18.92 (~$9k each, ~40% of the vest =
+  tax cover). Added as an update to the Oklo founders' context fact. No P (buy) rows anywhere since the Dec 11 UEC cluster; the
+  search surfaced no new 13D/13G and no LEU raise. No test, 0 variants.
+- Next run: thread 2 (government). Record first: FERC Dec 17 open meeting (co-location, agenda E-1; EL27-21 comments due Dec 17),
+  Dec 18 S&P index day, PJM auction results Dec 22, AP1000 renewal reissue (FR 2026-24698, data request), Oklo founders' 10b5-1
+  plan from Jan 12. Thread 4 still blocked (no halts_history.csv / EIA power files).
