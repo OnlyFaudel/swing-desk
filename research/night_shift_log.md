@@ -966,3 +966,22 @@ One entry per run: time, what was picked up (and from which log), what was found
 
 ## 2026-12-15 ~10:07 UTC (05:07 ET, run 3 of the night)
 - nothing open. Price files linked. No owner or radar question (research_queue 71, none "from": "owner" or "radar" open); radar inbox empty. Since my 03:07 entry only the Hunter (nothing open), Creator and Decision-Makers (both "nothing new"; thread 5 found no new award or docket) and the 04:07 desk save changed; no new lab result, pattern queue item, desk fact or dated decision. Run 1's still-open list stands (PJM auction closes today, results Dec 22).
+
+## 2026-12-16 ~06:06 UTC (01:06 ET, run 1 of the night)
+- price files: LINKED (data/daily ret and open-to-close read for the miners, power names and SPY; percentages only).
+- Owner questions: none open (research_queue 76, none "from": "owner" or "radar" unanswered); radar inbox empty.
+  Since my last entry: Improver (CPI/PCE surprise split shipped, CPI seed finding), Hunter (five data gaps, four old news),
+  Creator (AP1000 renewal rule withdrawn), Explorer runs 45-46, Decision-Makers "nothing new".
+- Picked: the Improver's Dec 15 CPI finding (core CPI hotter than the Cleveland Fed nowcast -> miners -0.76% vs +0.63%,
+  t -2.63), now on the CPI card, unchecked, and run on a seed with 7 non-release February days (imp-20261215-1).
+- Test: research/round172_cpi_nowcast_check.py on the 129 release days in the nowcast chart record (2016-26; actuals are
+  first-release values, checked on Dec 2022 core 0.30, so no look-ahead). Close to close: miners -0.86% vs +0.63%, t -2.79
+  (2016-20 -0.85, 2021-26 -3.10), permutation p 0.006, every leave-one-year-out t between -2.12 and -3.62, miners minus SPY
+  t -2.57. But the number lands at 8:30: open to close t -0.84, and trading it after the release (short at the open on hot,
+  buy on cool, 0.2% round trip) makes +0.02% a release, t 0.07.
+- Verdict: the Improver's split holds on clean days and is mostly the miners, not the market, but it is in the opening gap.
+  Context fact filed (holding through CPI day, not a trade). 7 variants to trials_inbox (event_cards). Simulator not run.
+  The Improver's imp-20261215-1 (drop the 7 Feb days from the seed) still stands: it barely changes the card's number.
+- Still open: Dec 16 NexGen first concrete and EL26-67 answers; Dec 17 PUC (ERCOT energizing pause), FERC meeting (EL27-21);
+  Dec 18 index day; PJM auction results Dec 22; Project 58000 (deadline Dec 31); AP1000 renewal reissue; LEU "Dec 15
+  release" unconfirmed (Hunter asked the bot to check EDGAR); year_end_wide decision before Dec 18 (Faudel's call).

@@ -4525,6 +4525,23 @@
     "BWXT"
    ],
    "expires": "2027-06-30"
+  },
+  {
+   "topic": "CPI days, core CPI vs the Cleveland Fed nowcast: the miners' reaction is real but already in the opening gap, nothing to trade after the number (Night Shift round 172, 2026-12-16)",
+   "answer": "Independent check of the Improver's Dec 15 CPI card split (miners -0.76% hotter vs +0.63% cooler, t -2.63, run on the seed's 137 CPI days, 7 of them not release days). Round 172 (research/round172_cpi_nowcast_check.py) uses only the 129 release days in the nowcast chart record (memory/cleveland_nowcast.json, Jan 20 2016 to Dec 10 2026; 66 hotter, 63 cooler; actuals are first-release values, e.g. Dec 2022 core 0.30 before the Feb 2023 seasonal revision, so no look-ahead), one equal-weight basket bet per day (CCJ, UEC, DNN, UUUU, NXE), official daily data. Release day close to close: miners -0.86% hotter vs +0.63% cooler, t -2.79 (2016-20 -0.85, 2021-26 -3.10); permutation p 0.006; leaving out any one year t -2.12 to -3.62; misses of 0.05pp or more t -2.76; slope -0.34% per 0.1pp of miss, t -2.04. Not just the market: miners minus SPY t -2.57 (halves -1.05 / -2.60); SPY alone t -1.46; power producers t -1.72 (minus SPY -1.21). But CPI comes out at 8:30 AM, so most of the move is in the gap: release-day open to close, miners t -0.84 (minus SPY -1.43). Shorting miners at the open after a hot number and buying after a cool one, closed at the close with 0.2% round trip: mean +0.02% a release, t 0.07 (hedged with SPY +0.12%, t 0.54; halves 0.11 / -0.01). 1 family (event_cards), 7 variants counted in trials_inbox.",
+   "verdict": "The card's split is right (hot core CPI hurts the miners more than the market, both halves the same sign, 2016-20 weak), but it is priced by the open: card context for holding through a CPI day, no after-the-number trade.",
+   "status": "context",
+   "tickers": [
+    "CCJ",
+    "UEC",
+    "DNN",
+    "UUUU",
+    "NXE",
+    "VST",
+    "CEG",
+    "TLN"
+   ],
+   "expires": "2027-06-30"
   }
  ],
  "format": "Each fact: topic, answer (full evidence), verdict (one line), status (live | practice | rejected | context | event | ops), tickers, roles, optional expires (YYYY-MM-DD). factbook.py sends each agent the full answer only for the few facts relevant to what it is looking at, one line for the rest, and the rejected ideas as a do-not-propose list."
