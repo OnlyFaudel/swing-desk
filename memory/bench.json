@@ -1288,8 +1288,8 @@
      "brier": 0.2025
     },
     "candidate": {
-     "n": 0,
-     "brier": null
+     "n": 1,
+     "brier": 0.2025
     },
     "counts": "bets"
    }
@@ -1517,6 +1517,66 @@
      "v": 4.05,
      "cond": "flat/nervous",
      "note": "SNAP +0.7%"
+    },
+    {
+     "day": "2026-12-15",
+     "v": -1.87,
+     "cond": "flat/nervous",
+     "note": "AEE -6.8%"
+    },
+    {
+     "day": "2026-12-15",
+     "v": -3.26,
+     "cond": "flat/nervous",
+     "note": "C -8.2%"
+    },
+    {
+     "day": "2026-12-15",
+     "v": 3.79,
+     "cond": "flat/nervous",
+     "note": "HUM -1.1%"
+    },
+    {
+     "day": "2026-12-15",
+     "v": -2.04,
+     "cond": "flat/nervous",
+     "note": "JPM -7.0%"
+    },
+    {
+     "day": "2026-12-15",
+     "v": -4.41,
+     "cond": "flat/nervous",
+     "note": "PNC -9.3%"
+    },
+    {
+     "day": "2026-12-15",
+     "v": -7.21,
+     "cond": "flat/nervous",
+     "note": "PRU -12.2%"
+    },
+    {
+     "day": "2026-12-15",
+     "v": -0.46,
+     "cond": "flat/nervous",
+     "note": "SBUX -5.4%"
+    },
+    {
+     "day": "2026-12-15",
+     "v": -2.91,
+     "cond": "flat/nervous",
+     "note": "UBER -7.8%"
+    },
+    {
+     "day": "2026-12-15",
+     "v": -5.11,
+     "cond": "flat/nervous",
+     "note": "USB -10.1%"
+    },
+    {
+     "day": "2026-12-15",
+     "v": -3.03,
+     "cond": "flat/nervous",
+     "note": "WFC -8.0%"
     }
    ],
    "status": "bench",
@@ -1551,13 +1611,23 @@
     "BAC|2026-12-07",
     "CRM|2026-12-07",
     "MS|2026-12-07",
-    "SNAP|2026-12-07"
+    "SNAP|2026-12-07",
+    "AEE|2026-12-08",
+    "C|2026-12-08",
+    "HUM|2026-12-08",
+    "JPM|2026-12-08",
+    "PNC|2026-12-08",
+    "PRU|2026-12-08",
+    "SBUX|2026-12-08",
+    "UBER|2026-12-08",
+    "USB|2026-12-08",
+    "WFC|2026-12-08"
    ],
    "good_conditions": {
     "flat/nervous": {
-     "n": 22,
-     "avg": 1.953,
-     "win_share": 0.68
+     "n": 32,
+     "avg": 0.514,
+     "win_share": 0.5
     }
    }
   },
@@ -1618,6 +1688,12 @@
      "v": -121.7,
      "cond": "flat/nervous",
      "note": "value minus cost this month"
+    },
+    {
+     "day": "2026-12-16",
+     "v": -121.7,
+     "cond": "flat/nervous",
+     "note": "value minus cost this month"
     }
    ],
    "status": "bench",
@@ -1632,8 +1708,8 @@
    },
    "good_conditions": {
     "flat/nervous": {
-     "n": 8,
-     "avg": -97.805,
+     "n": 9,
+     "avg": -100.46,
      "win_share": 0.0
     }
    }
@@ -1695,6 +1771,12 @@
      "v": -477.11,
      "cond": "flat/nervous",
      "note": "value minus cost this month"
+    },
+    {
+     "day": "2026-12-16",
+     "v": -477.11,
+     "cond": "flat/nervous",
+     "note": "value minus cost this month"
     }
    ],
    "status": "bench",
@@ -1709,8 +1791,8 @@
    },
    "good_conditions": {
     "flat/nervous": {
-     "n": 8,
-     "avg": -460.692,
+     "n": 9,
+     "avg": -462.517,
      "win_share": 0.0
     }
    }
@@ -1876,9 +1958,42 @@
      "win_share": 0.25
     }
    }
+  },
+  "strategy-5c69c8c5fc": {
+   "id": "strategy-5c69c8c5fc",
+   "kind": "strategy",
+   "name": "practice rule rsi2_dip",
+   "benched": "2026-12-11",
+   "why": "made money 2019-2026 but failed 2008-2018: paper only (recent.py)",
+   "spec": {
+    "rule": "rsi2_dip",
+    "where": "memory/recent_book.json"
+   },
+   "paper": [
+    {
+     "day": "2026-12-15",
+     "v": 9.42,
+     "cond": "flat/nervous",
+     "note": "CEG +7.0%"
+    }
+   ],
+   "status": "bench",
+   "history": [
+    "2026-12-11: benched: made money 2019-2026 but failed 2008-2018: paper only (recent.py)"
+   ],
+   "cond_at_bench": {
+    "uranium": "flat",
+    "market": "nervous",
+    "vix": 26.2,
+    "trend": "down"
+   },
+   "_seen": [
+    "CEG|2026-12-11"
+   ],
+   "good_conditions": {}
   }
  },
  "attempts": 1,
- "updated": "2026-12-16 15:47",
+ "updated": "2026-12-16 16:11",
  "_last_regime": "{\"uranium\": \"flat\"}"
 }

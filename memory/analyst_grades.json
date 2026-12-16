@@ -5245,7 +5245,8 @@
 "d0_vs_group": -0.78,
 "before_20d_vs_group": -18.39,
 "vs_group_3m": 17.72,
-"final": false,
+"vs_group_6m": 7.21,
+"final": true,
 "ticker": "CEG",
 "date": "2026-06-17",
 "firm": "Bernstein",
@@ -5256,6 +5257,7 @@
 "analyst": null,
 "source": "benzinga+yahoo",
 "right_3m": true,
+"right_6m": true,
 "after_a_run": false
 },
 "BWXT|2026-06-18|BTIG": {
@@ -7724,7 +7726,7 @@
 "base_day": "2026-09-16",
 "d0_vs_group": -0.7,
 "before_20d_vs_group": 5.95,
-"vs_group_3m": -16.2,
+"vs_group_3m": -16.21,
 "final": false,
 "ticker": "CEG",
 "date": "2026-09-16",
@@ -7742,6 +7744,7 @@
 "base_day": "2026-09-17",
 "d0_vs_group": 0.64,
 "before_20d_vs_group": 6.01,
+"vs_group_3m": -20.42,
 "final": false,
 "ticker": "VST",
 "date": "2026-09-17",
@@ -8231,7 +8234,7 @@
 },
 "BWXT|2026-12-15|Seaport": {
 "base_day": "2026-12-15",
-"d0_vs_group": -0.75,
+"d0_vs_group": -0.67,
 "before_20d_vs_group": 17.06,
 "final": false,
 "ticker": "BWXT",
@@ -8247,7 +8250,7 @@
 },
 "CEG|2026-12-15|Morgan Stanley": {
 "base_day": "2026-12-15",
-"d0_vs_group": 1.49,
+"d0_vs_group": 1.48,
 "before_20d_vs_group": -12.76,
 "final": false,
 "ticker": "CEG",
@@ -8262,7 +8265,7 @@
 },
 "LEU|2026-12-15|Rothschild & Co": {
 "base_day": "2026-12-15",
-"d0_vs_group": -2.0,
+"d0_vs_group": -1.92,
 "before_20d_vs_group": -22.38,
 "final": false,
 "ticker": "LEU",
@@ -8277,7 +8280,7 @@
 },
 "LEU|2026-12-15|UBS": {
 "base_day": "2026-12-15",
-"d0_vs_group": -2.0,
+"d0_vs_group": -1.92,
 "before_20d_vs_group": -22.38,
 "final": false,
 "ticker": "LEU",
@@ -8293,7 +8296,7 @@
 },
 "VST|2026-12-15|Jefferies": {
 "base_day": "2026-12-15",
-"d0_vs_group": -0.58,
+"d0_vs_group": -0.56,
 "before_20d_vs_group": 4.97,
 "final": false,
 "ticker": "VST",
@@ -8305,8 +8308,24 @@
 "what": "main ->, target 166.0->163.0",
 "analyst": null,
 "source": "news headline (Google News)"
+},
+"CEG|2026-12-16|Scotiabank": {
+"base_day": "2026-12-16",
+"d0_vs_group": 3.31,
+"before_20d_vs_group": -14.35,
+"final": false,
+"ticker": "CEG",
+"date": "2026-12-16",
+"firm": "Scotiabank",
+"kind": "target change",
+"dir": 1,
+"group": "its sub-group (VST, TLN)",
+"what": "main ->, target 355.0->367.0",
+"analyst": null,
+"source": "news headline (Google News)",
+"after_a_run": false
 }
 },
-"built": "2026-12-15 16:12",
+"built": "2026-12-16 16:10",
 "method": "Grading, the same idea as our own agents: an analyst's rating or price-target change is a call on the stock against\nits group. It is right when the stock then beats its group (or lags it, for a bearish call) over 3 months, and over 6\nmonths. Measured from the close of the action day: the first-day jump is not credited, since nobody could trade it.\n\"After a run\" = the stock had already moved 10+ points the same way vs its group in the 20 days before (chasing).\nNeutral starts (Hold, Equal-Weight) and unchanged targets are logged but not graded. A grade is final once its 6 months\nare up, and is never recomputed (so grades from Yahoo's long history survive the move to Alpaca's, which starts in 2016)."
 }
