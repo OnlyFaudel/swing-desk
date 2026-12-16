@@ -4542,6 +4542,26 @@
     "TLN"
    ],
    "expires": "2027-06-30"
+  },
+  {
+   "topic": "Rising 10-year yields vs our cash-burning names (LTBR UEC DNN UUUU, plus OKLO SMR NNE ASPI once listed) and the contracted power names (CEG VST TLN), on the Treasury's own DGS10, 2016-26",
+   "answer": "Round 173 (research/round173_yield_burners.py, Explorer credit_macro beat, Dec 16 2026). Reads the Treasury's DGS10 with officialdaily.known() (delay 0 sessions) against official adjusted daily returns, each basket minus SPY, t-stats on one number per calendar month. Same day, 10-year up 8bp or more: cash burners -0.56% vs SPY in 2016-20 (36 days, t -1.0) and +0.07% in 2021-26 (150 days, t 0.5); on days the 10-year FELL 8bp or more the burners did worse, -1.01% in 2021-26 (125 days, t -2.2). Power trio on yield-up days -0.21% (2016-20) and +0.35% (2021-26, t 1.8). Predictive: after the 10-year rose 30bp+ over 20 sessions, the burners' next 10 sessions (entered at close t+1, 0.2% costs) were -0.33% vs their era average in 2016-20 (t -2.6, only 9 months) and -0.34% in 2021-26 (t 0.05, 33 months): the halves agree in sign but the recent half is pure noise. Power: -0.29% (t -0.3) and +1.28% (t 1.1). 6 variants, logged in trials_inbox. State on Dec 15: 10-year 4.84%, DOWN 28bp over 20 sessions, so no yield-jump signal is live anyway. Not an island or child, so no vs_hold; simulator not run (no rule).",
+   "verdict": "Rejected as a rule and as a sizing reason: on the Treasury's own 10-year series our cash-burning names did not fall harder than the market on yield-up days (2021-26 they did worse on yield-DOWN days), and a 30bp yield jump predicts nothing in 2021-26, so the world brief's 'rate pressure falls hardest on the money-losing names' is a story, not a measured effect.",
+   "status": "rejected",
+   "tickers": [
+    "LTBR",
+    "UEC",
+    "DNN",
+    "UUUU",
+    "OKLO",
+    "SMR",
+    "NNE",
+    "ASPI",
+    "CEG",
+    "VST",
+    "TLN"
+   ],
+   "expires": "2027-12-31"
   }
  ],
  "format": "Each fact: topic, answer (full evidence), verdict (one line), status (live | practice | rejected | context | event | ops), tickers, roles, optional expires (YYYY-MM-DD). factbook.py sends each agent the full answer only for the few facts relevant to what it is looking at, one line for the rest, and the rejected ideas as a do-not-propose list."
