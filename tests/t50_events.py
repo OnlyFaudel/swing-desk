@@ -23,6 +23,7 @@ def check(cond, what):
 d0 = tempfile.mkdtemp()
 for k in ("OUT", "CARDS", "EXPECT", "GDPNOW_CACHE", "HISTORY", "VM_REQUESTS", "IMPROVER_REQ", "REQUESTS", "SEED", "NOWCAST_LOG"):
     setattr(E, k, os.path.join(d0, k.lower() + ".json"))
+E.NOWCAST_CHARTS = os.path.join(d0, "nowcast_charts")
 
 # ---------------------------------------------------------------- the sources, from copies of their real pages
 ICS = "\r\n".join([
@@ -182,9 +183,9 @@ check(rid and E.register_claim("too late", "2026-12-01", 0.6, today=today) is No
 # ---------------------------------------------------------------- Faudel's questions
 check(E.kinds_in("you guys are taking into account the gdp tmr right?") == ["gdp"], "'the gdp tmr' is a GDP question")
 check(E.kinds_in("what did the fed minutes say") == ["fomc_minutes", "fomc"] and E.kinds_in("I'm fed up") == [], "Fed words, not 'fed up'")
-c, t_ = E.card_for("gdp", today, load_returns=lambda: R)
+c, t_ = E.card_for("gdp", today, fetch=fetch, load_returns=lambda: R)
 check(c and c["when"] == "2026-12-23T08:30" and "Verdict:" in t_, "on demand: the next GDP card from the calendar")
-c2, why = E.card_for("ppi", today, load_returns=lambda: R)
+c2, why = E.card_for("ppi", today, fetch=fetch, load_returns=lambda: R)
 check(c2 is None and "no ppi event" in why, "no PPI on the calendar (FRED returned nothing): said so, nothing invented")
 E.ask("cpi", "CPI next week?", today)
 check([r["kind"] for r in E.requests_due({"flags": {}})] == ["gdp", "cpi"], "his question is logged for the evening run")
@@ -284,6 +285,48 @@ E.inflation_nowcast(dt.date(2026, 12, 4), fetch)
 lk = json.load(open(E.NOWCAST_LOG)).get("links") or {}
 check(len(lk) == 3 and set(lk.values()) == {"2026-12-04"} and list(json.load(open(E.NOWCAST_LOG))["days"]) == ["2026-12-03", "2026-12-04"],
       "the evening read keeps the page's data addresses with the day first seen, beside the day's reading")
+# Dec 15: the chart's data files (read off the page) are fetched with the same read and kept, a dated copy only when
+# they change; a non-JSON answer or a failed fetch is noted and the day's reading still lands.
+MONTH = "https://www.clevelandfed.org/-/media/files/webcharts/inflationnowcasting/nowcast_month.json?sc_lang=en"
+YEAR = "https://www.clevelandfed.org/-/media/files/webcharts/inflationnowcasting/nowcast_year.json?sc_lang=en"
+QTR = "https://www.clevelandfed.org/-/media/files/webcharts/inflationnowcasting/nowcast_quarter.json?sc_lang=en"
+CH = "".join(f'<script>load("{u}")</script>' for u in (MONTH, YEAR, QTR))
+PAGES[E.NOWCAST_PAGE] = nc_html().replace("</body>", CH + "</body>")
+PAGES[MONTH] = '[{"chart": {"subcaption": "November 2026"}, "dataset": [{"seriesname": "CPI", "data": [{"value": "0.2"}]}]}]'
+PAGES[YEAR] = "<html>Page not found</html>"
+E.inflation_nowcast(dt.date(2026, 12, 7), fetch)
+lg = json.load(open(E.NOWCAST_LOG)); chd = E.NOWCAST_CHARTS
+import gzip
+check(lg["charts"][MONTH]["saved"][0]["file"] == "nowcast_month.json.2026-12-07.gz" and json.loads(gzip.open(os.path.join(
+    chd, "nowcast_month.json.2026-12-07.gz"), "rt").read()) == json.loads(PAGES[MONTH]) and "error" in lg["charts"][YEAR]
+      and not lg["charts"][YEAR]["saved"] and "offline" in lg["charts"][QTR]["error"] and "2026-12-07" in lg["days"],
+      "the chart's data files are kept from the page's own addresses; an error page or a failed fetch is noted, the reading lands")
+E.inflation_nowcast(dt.date(2026, 12, 8), fetch)
+PAGES[MONTH] = PAGES[MONTH].replace('"0.2"', '"0.3"')
+E.inflation_nowcast(dt.date(2026, 12, 9), fetch)
+sv = json.load(open(E.NOWCAST_LOG))["charts"][MONTH]["saved"]
+check([x["day"] for x in sv] == ["2026-12-07", "2026-12-09"] and sorted(os.listdir(chd)) == [
+    "nowcast_month.json.2026-12-07.gz", "nowcast_month.json.2026-12-09.gz"], "a new dated copy only when the file changed, none overwritten")
+# The month file parsed (a trimmed copy of the real nowcast_month.json, Dec 15 2026: October 2026 around its CPI and PCE
+# releases, December 2026 still open): the last nowcast before the release day, the actual where it first shows.
+FX = '[{"chart":{"subcaption":"2026-10"},"categories":[{"category":[{"label":"CPI Sep","vline":"true"},{"label":"PCE Sep","vline":"true"},{"label":"11/09"},{"label":"11/10"},{"label":"CPI Oct","vline":"true"},{"label":"11/24"},{"label":"11/25"}]}],"dataset":[{"seriesname":"CPI Inflation","data":[{"value":"0.242106165709167"},{"value":""},{"value":""},{"value":""}]},{"seriesname":"Core CPI Inflation","data":[{"value":"0.211437433436468"},{"value":""},{"value":""},{"value":""}]},{"seriesname":"PCE Inflation","data":[{"value":"0.26522733807117"},{"value":"0.305122016244831"},{"value":"0.305122016244831"},{"value":""}]},{"seriesname":"Core PCE Inflation","data":[{"value":"0.256482490833176"},{"value":"0.266892604972387"},{"value":"0.266892604972387"},{"value":""}]},{"seriesname":"Actual CPI Inflation","data":[{"value":""},{"value":"0.350284569042936"},{"value":""},{"value":""}]},{"seriesname":"Actual Core CPI Inflation","data":[{"value":""},{"value":"0.296256078560964"},{"value":""},{"value":""}]},{"seriesname":"Actual PCE Inflation","data":[{"value":""},{"value":""},{"value":""},{"value":"0.31750111503368"}]},{"seriesname":"Actual Core PCE Inflation","data":[{"value":""},{"value":""},{"value":""},{"value":"0.29252495627401"}]}]},{"chart":{"subcaption":"2026-12"},"categories":[{"category":[{"label":"CPI Nov","vline":"true"},{"label":"12/14"},{"label":"12/15"}]}],"dataset":[{"seriesname":"CPI Inflation","data":[{"value":"0.0854236855209708"},{"value":"0.0526314524144134"}]},{"seriesname":"Core CPI Inflation","data":[{"value":"0.240733183865268"},{"value":"0.240733183865268"}]},{"seriesname":"PCE Inflation","data":[{"value":"0.178795055098855"},{"value":"0.16021713307546"}]},{"seriesname":"Core PCE Inflation","data":[{"value":"0.275726927777756"},{"value":"0.275726927777756"}]},{"seriesname":"Actual CPI Inflation","data":[{"value":""},{"value":""}]},{"seriesname":"Actual Core CPI Inflation","data":[{"value":""},{"value":""}]},{"seriesname":"Actual PCE Inflation","data":[{"value":""},{"value":""}]},{"seriesname":"Actual Core PCE Inflation","data":[{"value":""},{"value":""}]}]}]'
+hx = E.parse_nowcast_chart(FX)
+check(hx["2026-10"]["core_cpi"] == {"nowcast": 0.2114, "nowcast_day": "2026-11-09", "actual": 0.2963, "released": "2026-11-10"}
+      and hx["2026-10"]["core_pce"] == {"nowcast": 0.2669, "nowcast_day": "2026-11-24", "actual": 0.2925, "released": "2026-11-25"}
+      and hx["2026-12"]["cpi"] == {"nowcast": 0.0526, "nowcast_day": "2026-12-15", "actual": None, "released": None},
+      "nowcast chart: final nowcast before the release (never the release day's own point), the actual and its day; open months stay open")
+check(E.parse_nowcast_chart(FX.replace('"label":"12/15"', '"label":"01/13"'))["2026-12"]["cpi"]["nowcast_day"] == "2027-01-13",
+      "a December month's January days keep the next year")
+PAGES[MONTH] = FX
+E.inflation_nowcast(dt.date(2026, 12, 10), fetch)
+lg = json.load(open(E.NOWCAST_LOG))
+check(lg["history"]["2026-10"]["core_cpi"]["actual"] == 0.2963 and E.nowcast_surprises("cpi") == [
+    {"release": "2026-11-10", "month": "2026-10", "nowcast": 0.2114, "actual": 0.2963, "surprise": 0.0849}]
+      and E.nowcast_surprises("pce")[0]["surprise"] == 0.0256, "the saved month file feeds the record: core CPI and core PCE surprises")
+pd_ = E.past_days("cpi", [], today=dt.date(2026, 12, 15), seed={"kinds": {"cpi": ["2026-10-14", "2026-11-10"]}})
+check(pd_ == [{"day": "2026-10-14"}, {"day": "2026-11-10", "surprise": 0.0849}], "CPI past days carry the nowcast surprise where the record has it")
+for u in (MONTH, YEAR):
+    del PAGES[u]
 PAGES[E.NOWCAST_PAGE] = nc_html()
 cpi_e = {"id": "cpi-2026-12-10t08-30-cpi", "kind": "cpi", "title": "CPI inflation (BLS)", "when": "2026-12-10T08:30", "source": "FRED release calendar (BLS dates)"}
 cc, _, _ = E.make_cards({"events": [cpi_e], "past": []}, [], [], R, dt.date(2026, 12, 7), [cpi_e], nowcast=got)

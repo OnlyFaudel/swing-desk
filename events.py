@@ -34,6 +34,10 @@ NOWCAST_LOG = os.path.join(ROOT, "memory", "cleveland_nowcast.json")  # each day
 # The Cleveland Fed's inflation nowcast: CPI, core CPI, PCE and core PCE for the months not yet released, updated each
 # business day. The page shows only the open months, no history, so the desk keeps its own record from Dec 3 2026.
 NOWCAST_PAGE = "https://www.clevelandfed.org/indicators-and-data/inflation-nowcasting"
+# The chart data files the page references (nowcast_month.json: every day's nowcast for every month since 2013-07, with
+# the actual at its release): raw copies on the VM's disk only (bigdata/ is not committed; ~7 MB a copy), the parsed
+# record of final nowcast vs actual in NOWCAST_LOG "history".
+NOWCAST_CHARTS = os.path.join(ROOT, "bigdata", "cleveland_nowcast_charts")
 
 BEA_ICS = "https://www.bea.gov/news/schedule/ics/online-calendar-subscription.ics"
 BEA_PAGE = "https://www.bea.gov/news/schedule"
@@ -483,6 +487,112 @@ def page_data_links(text, base="https://www.clevelandfed.org"):
     return sorted(out)
 
 
+NOWCAST_SERIES = {"CPI Inflation": "cpi", "Core CPI Inflation": "core_cpi", "PCE Inflation": "pce", "Core PCE Inflation": "core_pce"}
+
+
+def parse_nowcast_chart(text):
+    """{"YYYY-MM": {"cpi"|"core_cpi"|"pce"|"core_pce": {"nowcast", "nowcast_day", "actual", "released"}}} from the
+    Cleveland Fed's nowcast_month.json (a list of charts, one per target month, "subcaption" "2013-7"; "categories" hold a
+    label MM/DD per business day plus release markers (vline, no data point); each series has one point per day, and its
+    "Actual ..." twin has the actual only at the release day). nowcast = the last nowcast published before the release
+    day (what was known before 8:30 AM), released = the day the actual first shows. Months not yet released have actual
+    None and the latest nowcast. Month-over-month percent, unrounded (BLS and BEA publish to one decimal)."""
+    out = {}
+    for ch in json.loads(text):
+        sub = str((ch.get("chart") or {}).get("subcaption") or "")
+        m_ = re.match(r"^(\d{4})-(\d{1,2})$", sub)
+        if not m_:
+            continue
+        y, mo = int(m_.group(1)), int(m_.group(2))
+        labels = [c.get("label", "") for c in ((ch.get("categories") or [{}])[0].get("category") or []) if not c.get("vline")]
+        days = []
+        for lb in labels:
+            mm = re.match(r"^(\d{2})/(\d{2})$", lb)
+            if not mm:
+                days.append(None)
+                continue
+            lm = int(mm.group(1))
+            days.append(f"{y + (1 if lm < mo - 6 else 0)}-{lm:02d}-{int(mm.group(2)):02d}")
+        ser = {d.get("seriesname"): d.get("data") or [] for d in ch.get("dataset") or []}
+        row = {}
+        for name, key in NOWCAST_SERIES.items():
+            nc, ac = ser.get(name) or [], ser.get("Actual " + name) or []
+            num = lambda pts, i: (float(pts[i]["value"]) if i < len(pts) and str(pts[i].get("value", "")).strip() not in ("", "None")
+                                  else None)
+            rel = next((i for i in range(min(len(ac), len(days))) if num(ac, i) is not None), None)
+            upto = rel if rel is not None else min(len(nc), len(days))
+            last = next((i for i in range(upto - 1, -1, -1) if num(nc, i) is not None), None)
+            if last is None and rel is None:
+                continue
+            row[key] = {"nowcast": None if last is None else round(num(nc, last), 4), "nowcast_day": None if last is None else days[last],
+                        "actual": None if rel is None else round(num(ac, rel), 4), "released": None if rel is None else days[rel]}
+        if row:
+            out[f"{y}-{mo:02d}"] = row
+    return out
+
+
+def nowcast_surprises(kind, log=None, measure=None):
+    """[{"release", "month", "nowcast", "actual", "surprise"}] for CPI or PCE releases: actual minus the Cleveland Fed's
+    last nowcast before the release (core by default: the number the market reads first), from NOWCAST_LOG "history"."""
+    if log is None:
+        try:
+            log = json.load(open(NOWCAST_LOG))
+        except Exception:
+            return []
+    measure = measure or {"cpi": "core_cpi", "pce": "core_pce"}.get(kind)
+    out = []
+    for m, row in sorted((log.get("history") or {}).items()):
+        v = row.get(measure) or {}
+        if v.get("actual") is not None and v.get("nowcast") is not None and v.get("released"):
+            out.append({"release": v["released"], "month": m, "nowcast": v["nowcast"], "actual": v["actual"],
+                        "surprise": round(v["actual"] - v["nowcast"], 4)})
+    return out
+
+
+CHART_MAX_BYTES = 40_000_000
+
+
+def save_nowcast_charts(log, links, today, fetch, folder):
+    """The chart data files the nowcast page itself references (a .json, .csv or .txt address on its site naming the
+    nowcast, e.g. .../webcharts/inflationnowcasting/nowcast_month.json, read off the page Dec 14): fetched with the same
+    evening read and kept gzipped in memory/cleveland_nowcast_charts/, a new dated copy only when the file changed (nothing
+    collected overwrites itself). They hold each day's nowcast for past months, the history the CPI and PCE surprise split
+    needs; the parser is written from the saved copy. A failed fetch is noted and never stops the day's reading."""
+    import gzip, hashlib
+    charts = log.setdefault("charts", {})
+    for u in links:
+        path_ = u.split("?")[0].lower()
+        if not (re.search(r"\.(json|csv|txt)$", path_) and "nowcast" in path_):
+            continue
+        rec = charts.setdefault(u, {"saved": []})
+        rec["last_check"] = str(today)
+        try:
+            body = fetch(u)
+            body = body.decode("utf-8", "ignore") if isinstance(body, bytes) else (body or "")
+            if not body.strip() or len(body) > CHART_MAX_BYTES:
+                raise ValueError(f"empty or too large ({len(body)} chars)")
+            if path_.endswith(".json"):
+                json.loads(body)  # a chart file that isn't JSON (an error page) is not kept
+            sha = hashlib.sha256(body.encode()).hexdigest()[:16]
+            rec.pop("error", None)
+            if rec["saved"] and rec["saved"][-1]["sha"] == sha:
+                continue
+            os.makedirs(folder, exist_ok=True)
+            name = re.sub(r"[^a-z0-9_.-]", "_", path_.rsplit("/", 1)[-1]) + f".{today}.gz"
+            with gzip.open(os.path.join(folder, name), "wt") as f:
+                f.write(body)
+            rec["saved"].append({"day": str(today), "file": name, "chars": len(body), "sha": sha})
+            if path_.endswith("nowcast_month.json"):
+                hist = log.setdefault("history", {})
+                for m, row in parse_nowcast_chart(body).items():
+                    for meas, v in row.items():
+                        old = hist.setdefault(m, {}).get(meas)
+                        if not (old and old.get("actual") is not None):  # a released month's record is kept as first read
+                            hist[m][meas] = v
+        except Exception as e:
+            rec["error"] = f"{type(e).__name__}: {e}"[:200]
+
+
 def inflation_nowcast(today, fetch=_get, path=None):
     """Today's reading of the nowcast (read once a day, every reading kept in memory/cleveland_nowcast.json). Also keeps,
     in "links", every data or chart address the page references, with the day first seen (page_data_links)."""
@@ -498,6 +608,7 @@ def inflation_nowcast(today, fetch=_get, path=None):
         log["days"][str(today)] = parse_inflation_nowcast(page, today)
         for u in page_data_links(page):
             log.setdefault("links", {}).setdefault(u, str(today))
+        save_nowcast_charts(log, page_data_links(page), today, fetch, NOWCAST_CHARTS)
         os.makedirs(os.path.dirname(path), exist_ok=True)
         json.dump(log, open(path + ".tmp", "w"), indent=1)
         os.replace(path + ".tmp", path)
@@ -519,7 +630,10 @@ def nowcast_expected(kind, when, nc):
         line += f" ({yoy[a]:.2f}% on the year)"
     if mom.get(b) is not None:
         line += f", core {mom[b]:+.2f}%"
-    return line + f", as of {mom['updated'][5:]}; no surprise split yet (the desk's record of nowcast vs actual starts Dec 3)"
+    n = len(nowcast_surprises(kind))
+    return line + f", as of {mom['updated'][5:]}; " + (
+        f"past days are split by the nowcast's miss on core ({n} releases since 2013, the Cleveland Fed's chart record)" if n
+        else "no surprise split yet (the nowcast chart's record isn't saved yet)")
 
 
 def _seed(path=None):
@@ -616,6 +730,9 @@ def past_days(kind, cal_history, gdp_track=None, start="2016-01-01", today=None,
     if kind in RULE_NOTE:
         return [{"day": d, "approx": True} for d in sorted(set(_rule_days(kind, start, today)) | hist) if start <= d < end]
     days = set((seed.get("kinds") or {}).get(kind) or []) | hist
+    if kind in ("cpi", "pce"):  # Dec 15: the Cleveland Fed's final nowcast vs the actual (core), from the chart's record
+        sur = {x["release"]: x["surprise"] for x in nowcast_surprises(kind)}
+        return [dict(day=d, **({"surprise": sur[d]} if d in sur else {})) for d in sorted(days) if start <= d < end]
     return [{"day": d} for d in sorted(days) if start <= d < end]
 
 
