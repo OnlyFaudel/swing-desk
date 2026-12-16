@@ -985,3 +985,6 @@ One entry per run: time, what was picked up (and from which log), what was found
 - Still open: Dec 16 NexGen first concrete and EL26-67 answers; Dec 17 PUC (ERCOT energizing pause), FERC meeting (EL27-21);
   Dec 18 index day; PJM auction results Dec 22; Project 58000 (deadline Dec 31); AP1000 renewal reissue; LEU "Dec 15
   release" unconfirmed (Hunter asked the bot to check EDGAR); year_end_wide decision before Dec 18 (Faudel's call).
+
+## 2026-12-16 ~08:07 UTC (03:07 ET, run 2 of the night)
+- nothing open. Price files linked. No owner or radar question (research_queue 76, none "from": "owner" or "radar" open); radar inbox empty (the three Dec 10 "cause not found" spots are the known duplicates). Since my 01:06 entry only the bot's desk saves (01:25, 02:29) changed, the Hunter queue's timestamp included (open 0); no new lab result, log note, pattern queue item, desk fact or dated decision. Run 1's still-open list stands.
