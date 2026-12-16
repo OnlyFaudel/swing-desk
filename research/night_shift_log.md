@@ -988,3 +988,6 @@ One entry per run: time, what was picked up (and from which log), what was found
 
 ## 2026-12-16 ~08:07 UTC (03:07 ET, run 2 of the night)
 - nothing open. Price files linked. No owner or radar question (research_queue 76, none "from": "owner" or "radar" open); radar inbox empty (the three Dec 10 "cause not found" spots are the known duplicates). Since my 01:06 entry only the bot's desk saves (01:25, 02:29) changed, the Hunter queue's timestamp included (open 0); no new lab result, log note, pattern queue item, desk fact or dated decision. Run 1's still-open list stands.
+
+## 2026-12-16 ~10:07 UTC (05:07 ET, run 3 of the night)
+- nothing open. Price files linked. No owner or radar question (research_queue 76, none "from": "owner" or "radar" open); radar inbox empty. Since my 03:07 entry: Hunter (03:09, Texas Tribune Dec 14 confirms the Project 58000 final vote is set for Dec 17, not adopted Dec 3; already in calendar.json), Creator and Decision-Makers ("nothing new") and the bot's desk saves; no new lab result, pattern queue item, desk fact, "next run should do" note for me, or dated decision to confirm before Dec 17. Run 1's still-open list stands.
