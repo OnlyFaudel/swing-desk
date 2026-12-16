@@ -2759,3 +2759,7 @@ One entry per run, newest at the bottom: time, item id and kind, what was found 
 - **Approvals:** one fetch approval request raised (PUCT open-meetings page), unanswered, not retried. 2 searches, 3 pages read.
 - **Still open (waits):** **Dec 17 afternoon or Dec 18: the Project 58000 outcome** (Tribune, Texas Dispatch, the PUCT filings read on the VM), plus FERC E-1 and EL27-21; Dec 19-23 PJM auction results and req-claims-log; ~Dec 21 Sprott URNJ rebalance PDF; Dec 21-Jan 15 req-conference-calendar run 5; Jan 5-28 req-bigtech-transcripts results-date notices.
 - **Sources:** https://www.texastribune.org/2026/12/14/data-centers-transmission-fees-electricity-residential-bills/, https://www.ercot.com/calendar/12172026-PUCT-Meeting, https://puc.texas.gov/agency/calendar/default.aspx
+
+## 2026-12-16 07:09 ET: nothing open
+
+- **price files:** linked (`datarepo.py link` OK, all 9 folders). Nothing read prices. queue.json 54 items, 0 open (updated 06:48); requests.json unchanged since Dec 15 15:09; every request is finished or waits on a later date (**Dec 17 afternoon or Dec 18: the PUCT Project 58000 vote outcome**, plus FERC E-1 and EL27-21; Dec 19-23 PJM auction results and req-claims-log; ~Dec 21 Sprott URNJ rebalance PDF; Dec 21-Jan 15 req-conference-calendar run 5; Jan 5-28 req-bigtech-transcripts); thin cards judged structural on Dec 9 15:09. No plan watch (before 6 PM). Ended early. No searches, no approvals.
