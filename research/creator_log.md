@@ -809,3 +809,13 @@ Rotation: 1 insiders/holders -> 2 government/regulators -> 3 people -> 4 idea la
 - Next run: thread 3 (people). Record first: FERC Dec 17 open meeting (co-location, agenda E-1; EL27-21 comments due Dec 17),
   Dec 18 S&P index day, PJM auction results Dec 22, AP1000 renewal reissue (read FR 2026-24698 if the bot can fetch it: data
   request), Oklo founders' 10b5-1 plan from Jan 12. Thread 4 still blocked (no halts_history.csv / EIA power files).
+
+## 2026-12-16 ~08:45 UTC, thread 3 (people: quick check)
+- Owner questions: none open. price files: LINKED (not read). Web: two searches, no page read.
+- nothing new: hyperscaler search surfaced only the Jan 2026 Meta-Vistra-Oklo-TerraPower deals and Meta-Constellation (on file);
+  Cameco/Kazatomprom/Sprott search surfaced only 2025 figures, the Dec 2025 Sprott report and the Cigar Lake TEPCO stake (on
+  file). No fact, no test, 0 variants.
+- Next run: thread 1 (Form 4s Dec 15-16 from the bot's feed; any LEU raise). Record first: FERC Dec 17 open meeting
+  (co-location, agenda E-1; EL27-21 comments due Dec 17), Dec 18 S&P index day, PJM auction results Dec 22, AP1000 renewal
+  reissue (FR 2026-24698, data request), Oklo founders' 10b5-1 plan from Jan 12. Thread 4 still blocked (no halts_history.csv /
+  EIA power files).
