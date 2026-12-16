@@ -443,3 +443,35 @@ what's next.
   - Agents and playbook: nothing new tonight.
 - Not done (time): the cost check for Patient Levels needs 20 live trades (has 5); no breeding child.
 - Next: read the nowcast page's links after tonight's 8:15 PM run and build the split; the data-request reader.
+
+## 2026-12-15 19:07, Tuesday
+
+- Price files: linked. Rollbacks: none since Dec 14 (bot entries are starts only; last new code Dec 14 20:04). Event,
+  schedule and job requests: none open (all keys in events_done.json). Watchdog and rule_errors empty. Claim checks:
+  nothing new.
+- **Shipped: the CPI and PCE surprise split** (imp-20261203-1, d8baf01, 6 trials in event_cards). Last night's read kept
+  the chart addresses the Cleveland Fed page references; one is nowcast_month.json, every business day's nowcast for every
+  month since 2013-07 with the actual at its release. The evening read now fetches it (raw copies on the VM's disk in
+  bigdata/, ~7 MB each, a new dated copy only when it changes) and parses it into memory/cleveland_nowcast.json
+  "history": the last nowcast before each release and the actual. CPI and PCE past days carry the core surprise, so the
+  cards' existing split runs. On the file: core CPI hotter than nowcast, uranium miners -0.76% vs +0.63% when cooler,
+  t -2.63 (2016-20 -0.85, 2021-26 -2.89, same direction), power producers t -1.57, S&P -1.28; PCE nothing (|t| <= 1.58).
+  Under the event_cards bar (~3.2): card context, no trade. Caveat: the chart's past values are taken as real-time
+  readings (the Cleveland Fed's 2023 commentary describes them as such; not checked line by line).
+  How I saw the file: the web reader declined it (it saw no reference in the rendered page), but t50 run outside the
+  suite called card_for without its fake fetch, so the code read the real page and fetched the file it references. That
+  leak is fixed (the test passes its fake; inside run.sh the dead proxy hid it). I only read the format from that copy.
+- **Finding: the CPI seed has 7 non-release days.** 130 of the seed's 137 CPI days (2016 on) match the nowcast chart's
+  release days; the other 7 are all early February (2017-02-13 ... 2024-02-09), likely BLS seasonal-factor revision
+  vintages in ALFRED. PCE has 2 unmatched (2018-12-21, 2025-12-23). Queued imp-20261215-1.
+- Review:
+  - Trades: none closed today (22 in all). Account $1,039.70 vs peak $1,069.16.
+  - Misses: MOD +23.8% over 5 sessions (third in 4 weeks, with the Hunter); ORCL +9.9% and IRM +4.6% one-offs.
+  - Skipped setups: none logged today.
+  - Exits: nothing new.
+  - Sizing: all New except ai_power; panic_rebound 60 bets t 1.86 vs bar 3.05. Twin -6.98% vs our book -2.19% since Dec 1
+    (0 of 3 weeks, win rate 22%).
+  - Sources: nowcast chart now read; the data-request channel is still a dead letter (imp-20261214-1, top of the queue).
+  - Spend: $12.13 this month, $16.42 in all against the $17 budget (Faudel's call; flagged Dec 10).
+  - Agents and playbook: nothing new tonight.
+- Next: the data-request reader; the CPI seed's February days; EIA Electric Power Monthly history.

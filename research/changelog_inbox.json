@@ -551,6 +551,26 @@
    "why": "The page links no download (its user guide: history only through the chart tool, which loads from addresses written in the page). The Dec 4 request to save the page sat 10 days: nothing on the VM acts on data requests in next.json (only preopen.py reads it, for display). No extra fetch: same page, same once-a-day read. Checked in t50 (fails without, passes with); suite ALL PASSED 78. A build, not a rule test: no trial.",
    "family": "event_cards",
    "commit": "eadd142f9d54"
+  },
+  {
+   "id": "imp-20261203-1-dec15",
+   "at": "2026-12-15 19:16",
+   "by": "improver",
+   "kind": "shipped",
+   "what": "CPI and PCE cards now split past release days by how far the actual missed the Cleveland Fed's last nowcast (core), from the nowcast chart's own record since 2013",
+   "why": "159 CPI and 158 PCE releases parsed; core CPI hotter than nowcast: uranium miners -0.76% vs +0.63% cooler, t -2.63 (2016-20 -0.85, 2021-26 -2.89), under the bar ~3.2: shown on the card, no trade",
+   "family": "event_cards",
+   "commit": "d8baf01"
+  },
+  {
+   "id": "imp-20261215-t50fetch",
+   "at": "2026-12-15 19:16",
+   "by": "improver",
+   "kind": "fixed",
+   "what": "t50's two card_for calls reached the real network when run outside tests/run.sh (no fake fetch passed); they now use the test's fake",
+   "why": "found when a test run outside the suite fetched the real nowcast page; inside run.sh the dead proxy hid it",
+   "family": "event_cards",
+   "commit": "d8baf01"
   }
  ]
 }
