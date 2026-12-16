@@ -798,3 +798,14 @@ Rotation: 1 insiders/holders -> 2 government/regulators -> 3 people -> 4 idea la
 - Next run: thread 2 (government). Record first: PJM auction results Dec 22, FERC Dec 17 open meeting (co-location, agenda E-1;
   EL27-21 comments due Dec 17), Dec 18 S&P index day, Oklo founders' 10b5-1 plan from Jan 12. Thread 4 still blocked (no
   halts_history.csv / EIA power files).
+
+## 2026-12-16 ~00:45 UTC, thread 2 (government: quick check)
+- Owner questions: none open. price files: LINKED (not read). Web: two searches, one page read (ANS index; article and Federal
+  Register notice blocked).
+- Found: the NRC WITHDREW the AP1000 design-certification renewal direct final rule (FR Dec 4 2026, doc 2026-24698) after a
+  significant adverse comment (7 comments); it was due to take effect Dec 28. Procedural delay, not a denial; no new date.
+  Corrected the federal-calendar fact that said "renewed Oct 14" and added a context fact (CCJ, BWXT). NRC releases otherwise
+  still top out at 26-085; FERC co-location search surfaced only the Dec 2025 order (on file). No test, 0 variants.
+- Next run: thread 3 (people). Record first: FERC Dec 17 open meeting (co-location, agenda E-1; EL27-21 comments due Dec 17),
+  Dec 18 S&P index day, PJM auction results Dec 22, AP1000 renewal reissue (read FR 2026-24698 if the bot can fetch it: data
+  request), Oklo founders' 10b5-1 plan from Jan 12. Thread 4 still blocked (no halts_history.csv / EIA power files).
