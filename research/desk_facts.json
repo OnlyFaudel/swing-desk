@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16",
+ "updated": "2026-12-17",
  "facts": [
   {
    "topic": "TLN officer selling Nov 11 - Dec 3 2026 (COO Brad Berryman's Nov 17 ~$19.8M planned sale, plus Casulli, Plagens, Lebsack, Wright)",
@@ -4561,6 +4561,14 @@
     "VST",
     "TLN"
    ],
+   "expires": "2027-12-31"
+  },
+  {
+   "topic": "Unusual pre-market volume (5x or 10x a stock's own 20-session median, from the bot's minute summaries) as a signal for the day or the next 5 sessions, our 84 names, 2016-26 (Explorer anomaly_hunter round 174, 2026-12-17)",
+   "answer": "Round 174 (research/round174_premarket_volume.py, Explorer anomaly_hunter run 2, Dec 17 2026). Data: data/intraday monthly minute summaries (85 tickers, 214k stock-days, 2016-Nov 2026). Signal known before 9:30 on day D: pre_vol >= 5x or 10x its median of the previous 20 sessions, split by the pre-market price vs the previous close (up 2%+, flat, down 2%+). Outcomes: 9:35 to close vs SPY with 0.2% cost, and close D to close D+5 vs SPY with 0.2% cost; t on one number per day. 12 variants. Day trade, buy 9:35 sell close: flat pre-market with 5x volume -0.27% (2016-20, 831 days, t -4.6) / -0.18% (2021-26, t -4.3) - that is the 0.2% cost, raw about zero; down 2%+ with 5x volume -0.50% (t -1.7) / -0.47% (t -2.5), raw about -0.3% vs SPY, i.e. a small same-day continuation of a heavy-volume pre-market drop; up 2%+ nothing (-0.21% / -0.07%). Five sessions: up 2%+ with 10x volume +0.84% (t 1.1) / +1.00% (t 1.8), 5x +1.03% (t 1.9) / +0.32% (t 0.8): positive in both halves after cost but never significant in both; flat and down cases nothing. Pre-market volume is not a Pattern Lab feature, so nothing can be queued; the bot is long-only, so the down-day continuation is not a trade.",
+   "verdict": "Unusual pre-market volume is not a rule: the only consistent effect (a heavy-volume pre-market drop of 2%+ keeps lagging the S&P by about 0.3% from 9:35 to the close) is smaller than a round trip and can only be used as a 'don't buy that open' caution, and the 5-session drift after heavy-volume pre-market gaps up is not significant in both halves; don't propose a pre-market-volume rule.",
+   "status": "rejected",
+   "tickers": [],
    "expires": "2027-12-31"
   }
  ],
