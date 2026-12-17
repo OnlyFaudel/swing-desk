@@ -849,9 +849,9 @@
    "source": "kraken gate"
   },
   "anomaly_scan": {
-   "trials": 89,
-   "verdict": "2026-12-05 00:24 explorer: round 145: days when the nuclear basket lost 3%+ or 4%+ more than the S&P while the Nasdaq-100 fund fell 2%+ (2 thresholds) x next 5/10/20 sessions vs SPY (3 horizons); official prices 2016-26, entry at the signal close, 0.2% cost, overlapping events dropped -> rejected: 21 days, 20 since 2021 (two-era bar cannot be met); next 5 sessions +0.1% (median -2.5%), next 10 +2.1% (t 0.9), next 20 +1.7% (median -3.5%, 38% up); no bounce or continuation edge; simulator not run",
-   "source": "explorer social_web beat, run 1"
+   "trials": 101,
+   "verdict": "2026-12-17 00:33 explorer: pre_vol >=5x/10x own 20-session median x pre-market direction (up 2%+, flat, down 2%+) x outcome (9:35-close, close-to-close 5 sessions) vs SPY, 0.2% cost, day-clustered, 2016-20 vs 2021-26 -> no rule: pm-down heavy volume lags ~0.3% raw intraday (t -1.7/-2.5), pm-up 5-session +0.8-1.0% not significant in both halves: rejected",
+   "source": "anomaly_hunter beat"
   },
   "agency_meeting_days": {
    "trials": 24,
@@ -946,6 +946,11 @@
    "trials": 1,
    "verdict": "2026-12-15 16:30 explorer: federal award days (BWXT x3 Navy/NNSA, LEU DOE Jan 5 2026) vs SPY/URA, day0 and next 5 sessions -> context: BWXT awards noise; LEU one event +4.6% beyond URA inside a sector rally; no rule",
    "source": "beat federal_contracts run 1"
+  },
+  "seasonal_calendar": {
+   "trials": 12,
+   "verdict": "2026-12-17 08:33 explorer: year's losers (YTD<=-30%, bottom fifth) at the last close on/before Dec 15 x window (to Dec 31, Dec 31 to 10th Jan session, both) x universe (our 84, wide set) vs SPY, 0.2% cost, year-clustered, 2016-20 vs 2021-25; winners as control -> no rule: losers' January bounce matched or trailed winners' in 2021-25 (ours spread -4.9%, wide -2.2%): rejected",
+   "source": "year_end_flows beat"
   }
  },
  "inbox_applied": [
@@ -977,6 +982,8 @@
   "exp-20261214-round170",
   "exp-20261215-fedawards",
   "exp-20261216-yield-burners",
+  "exp-20261217-premarket-volume",
+  "exp-20261217-tax-loss-turn",
   "explorer-2026-12-01-round101",
   "explorer-2026-12-01-round110",
   "explorer-2026-12-01-round115",
