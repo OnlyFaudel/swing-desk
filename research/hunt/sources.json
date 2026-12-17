@@ -606,7 +606,7 @@
   "cost": "free",
   "how": "browser lookups only; email alerts exist for 'financial disclosure documents', cease-trade orders and the disciplined list; no RSS, no API",
   "terms_ok": false,
-  "plug_in": "No scripted route. SEDAR+ terms (updated Apr 28 2023): you may not 'engage in any ‘scraping’ or the use of any automated means to use or reproduce multiple pieces of Public Information', may not 'use any or all of the Public Information to construct a database of any kind', and 'will not perform automated searches' (bots). The allowed route for 10% holders: an early-warning filer under NI 62-103 must also issue a news release, which goes out on the wires the bot already reads. Add the words 'early warning' and the three issuers' names to the news search, and 'early warning report' to the 13D/13G card's search terms. Over-5% holders of CCJ, NXE and DNN also file 13D/13G on EDGAR, which the bot already reads.",
+  "plug_in": "No scripted route. SEDAR+ terms (updated Apr 28 2023): you may not 'engage in any \u2018scraping\u2019 or the use of any automated means to use or reproduce multiple pieces of Public Information', may not 'use any or all of the Public Information to construct a database of any kind', and 'will not perform automated searches' (bots). The allowed route for 10% holders: an early-warning filer under NI 62-103 must also issue a news release, which goes out on the wires the bot already reads. Add the words 'early warning' and the three issuers' names to the news search, and 'early warning report' to the 13D/13G card's search terms. Over-5% holders of CCJ, NXE and DNN also file 13D/13G on EDGAR, which the bot already reads.",
   "status": "proposed",
   "note": "Covers 10% holders only, not directors' and officers' trades. Denison's 2025 circular says no one holds over 10%, so early-warning releases will be rare for our three names.",
   "sources": [
@@ -621,7 +621,7 @@
   "source": "OSC open data catalogue and the weekly OSC Bulletin",
   "url": "https://www.osc.ca/en/open-data",
   "cost": "free",
-  "how": "OSC open data (Open Government Licence – Ontario); OSC Bulletin PDFs weekly",
+  "how": "OSC open data (Open Government Licence \u2013 Ontario); OSC Bulletin PDFs weekly",
   "terms_ok": null,
   "plug_in": "No route found. The first 20 of the 44 OSC datasets (derivatives, exempt distributions, fund filings, service standards) hold no insider data; the other 24 weren't listed in what loaded. The OSC Bulletin's 'Insider Reporting' chapter (Chapter 7, later B.7, about 90-160 pages a week) is copyright CDS Inc., and the OSC says it is 'available in the print version' and on Thomson Reuters' paid SecuritiesSource, so it isn't an open feed. The OSC's own answer to 'Where can I find insider trading reports?' points only to the free SEDI website (manual lookups; its bot check blocks scripts). CIRO and BCSC: nothing found.",
   "status": "proposed",
@@ -778,7 +778,7 @@
   "source": "each company's own terms pages",
   "url": "https://www.microsoft.com/legal/terms-of-use",
   "cost": "free",
-  "how": "Microsoft (terms of use, updated 2022-02-07): 'the Services are for your personal and non-commercial use'; Documents such as press releases may be used 'for informational and non-commercial or personal use'; no robots or scraping clause outside the AI services. -> terms_ok true for reading the transcript page once per quarter for our own paper desk; never republish it. Alphabet/Google (Google Terms of Service, the 2024-05-22 version found by search): forbids 'using automated means to access content from any of our services in violation of the machine-readable instructions on our web pages' -> allowed where robots.txt allows; the bot should check robots.txt on blog.google and s206.q4cdn.com before its first read. NVIDIA: terms bar robots and scrapers (fetch summary, unverified) -> use the SEC copy of the CFO commentary (separate entry). Meta: investor.atmeta.com/Legal-Notices has no legal text (only navigation, '© Meta 2025'); its 'Terms' link goes to meta.com/help. Not settled, terms_ok stays null. SpaceX: no terms of use on its IR site (Nov 30). Tesla, Amazon, Oracle: no transcript, nothing to read.",
+  "how": "Microsoft (terms of use, updated 2022-02-07): 'the Services are for your personal and non-commercial use'; Documents such as press releases may be used 'for informational and non-commercial or personal use'; no robots or scraping clause outside the AI services. -> terms_ok true for reading the transcript page once per quarter for our own paper desk; never republish it. Alphabet/Google (Google Terms of Service, the 2024-05-22 version found by search): forbids 'using automated means to access content from any of our services in violation of the machine-readable instructions on our web pages' -> allowed where robots.txt allows; the bot should check robots.txt on blog.google and s206.q4cdn.com before its first read. NVIDIA: terms bar robots and scrapers (fetch summary, unverified) -> use the SEC copy of the CFO commentary (separate entry). Meta: investor.atmeta.com/Legal-Notices has no legal text (only navigation, '\u00a9 Meta 2025'); its 'Terms' link goes to meta.com/help. Not settled, terms_ok stays null. SpaceX: no terms of use on its IR site (Nov 30). Tesla, Amazon, Oracle: no transcript, nothing to read.",
   "terms_ok": null,
   "plug_in": "Per company: MSFT true; GOOGL true if robots.txt allows; NVDA via SEC only; META and SPCX unsettled (one read per quarter with the identified User-Agent at most, never republish); TSLA/AMZN/ORCL nothing to read beyond the 8-K. The bot fetches no page today without checking robots.txt (no robots check in ratekeeper.py or contact.py): suggest ratekeeper honour robots.txt for non-SEC hosts.",
   "status": "proposed",
@@ -1425,5 +1425,18 @@
   "plug_in": "Curtailment and review terms as in the Dec 14 row (full curtailment within 30 min of an ERCOT directive, 10 if Amazon opts in; joint review 36-60 months after Dec 11 2026; no demand-response pay). Cost allocation: not described by the read-throughs; read the order PDF on the VM. Bot: this is the third gap on the same order; dedupe 'PUCT approves Amazon/Comanche Peak' headlines to the Dec 11 item.",
   "status": "proposed",
   "found_at": "2026-12-15 19:31"
+ },
+ {
+  "for": "data_gap-0724614720",
+  "need": "LEU price reaction to the Dec 15 2026 Centrus Tennessee (Oak Ridge) supplier-chain release, same day and next day",
+  "source": "Prices: our own official files (data/daily fields ret, ron, day, volume for LEU and URA; data/candles5/2026-12.csv.gz for the first hour). The cause and its time: Centrus press release 'Centrus Energy's Tennessee Expansion Drives U.S. Manufacturing Supply Chain', PR Newswire, dateline OAK RIDGE, Tenn., Dec. 15, 2026, page metadata 2026-12-15T12:00:00Z = 07:00 ET (before the open, so day 0 = the Dec 15 session). Reprints: Investing.com 07:12 AM Dec 15 ('draws 50+ US suppliers'); Construction Review Online Dec 16.",
+  "url": "https://www.prnewswire.com/news-releases/centrus-energys-tennessee-expansion-drives-us-manufacturing-supply-chain-302967077.html",
+  "cost": "free",
+  "how": "no web lookup needed for the prices: the VM already holds them",
+  "terms_ok": true,
+  "terms_note": "Prices are Alpaca data in the private repo; only percentages are written here.",
+  "plug_in": "Bot: compute it from data/daily, not the web. Hunter's read (percent only): Dec 15 LEU ret -2.5% (overnight gap -2.9%, open-to-close +0.4%) vs URA -0.4%, CCJ +0.4%; first 30 min high was just under the Dec 14 close; volume was the week's lowest. Dec 16 LEU -0.8% (gap +1.9%, open-to-close -2.7%) vs URA +0.1%. No positive reaction on either day. What the release is: a PROGRESS update on the $560M Oak Ridge expansion announced Jan 23 2026 (50+ suppliers and contractors, orders for 150,000+ parts, ~430 jobs over several years, first new centrifuge shipped in October). It names no new contract, award, customer or supplier, and no money beyond the January figure. Card: company_progress_update / restatement, not a new contract. This also closes data_gap-db42fc1bb0 (Dec 15: 'Dec 15 release / 50+ suppliers' was unconfirmed then; it is real, PR Newswire 07:00 ET).",
+  "status": "proposed",
+  "found_at": "2026-12-16 19:11"
  }
 ]
