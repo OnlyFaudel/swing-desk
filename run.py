@@ -789,7 +789,13 @@ def events_tick(st, now):
     def post(txt, c):
         tk = [t for t in T if c and t in (c.get("event") or "")]
         feed.post("events", txt, tk, kind="learn", title="Event card" if c else "Event calendar")
-    return events.evening(st, now, post, is_holiday=market.is_holiday, held_groups=held_groups(st), force=True)
+    res = events.evening(st, now, post, is_holiday=market.is_holiday, held_groups=held_groups(st), force=True)
+    try:  # the agents' data requests (datareq.py, Dec 16): fetched with the VM's network, saved on its disk only
+        import datareq
+        datareq.work(today, post=lambda txt: feed.post("events", txt, [], kind="learn", title="Data requests"))
+    except Exception as e:
+        print("datareq", type(e).__name__, secrets_guard.scrub(str(e))[:160])
+    return res
 
 
 def _bg(args, log):
