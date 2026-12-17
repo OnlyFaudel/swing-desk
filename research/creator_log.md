@@ -849,3 +849,14 @@ Rotation: 1 insiders/holders -> 2 government/regulators -> 3 people -> 4 idea la
   agenda E-1; EL27-21 comments due Dec 17), Dec 18 S&P index day, PJM auction results Dec 22, AP1000 renewal reissue
   (FR 2026-24698, data request), Oklo founders' 10b5-1 plan from Jan 12. Thread 4 still blocked (no halts_history.csv / EIA
   power files).
+
+## 2026-12-17 ~16:50 UTC, thread 1 (insiders: quick check)
+- Owner questions: none open. price files: LINKED (not read). Web: two searches, two pages read (via one fetch).
+- nothing new: the bot's Form 4 feed (updated Dec 16 17:33) has nothing filed after Dec 15 (the Oklo tax-cover sales, on file);
+  no P rows since the Dec 11 UEC cluster (Adnani, Man, Melbye; on file); search surfaced no new 13D/13G or LEU raise.
+  FERC Dec 17 meeting: no order found yet at 11:45 ET; White & Case's Dec 14 agenda summary confirms E-1 = EL25-49-000/-003,
+  AD24-11-002, Constellation v. PJM EL25-20-002, ER26-1088/ER26-1479 ("may be an order on the compliance filings and
+  requests for rehearing"); ER27-531 is NOT on the agenda. No fact, no test, 0 variants.
+- Next run: thread 2 (government). Record first: FERC Dec 17 E-1 outcome (EL25-49 / EL25-20 order text), Dec 18 S&P index
+  day, PJM auction results Dec 22, Exelon EL27-11 comments Dec 21, AP1000 renewal reissue (FR 2026-24698, data request),
+  Oklo founders' 10b5-1 plan from Jan 12. Thread 4 still blocked (no halts_history.csv / EIA power files).
