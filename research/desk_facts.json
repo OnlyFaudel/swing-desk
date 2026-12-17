@@ -4590,6 +4590,25 @@
    "expires": "2027-01-15",
    "source": "memory/intel/reactors.csv and memory/intel/reactor_status.json (the bot's daily copies of the NRC Power Reactor Status Reports, through Dec 16 2026); NRC Event Notification Reports read Dec 9 (see the CEG three-units fact); web search Dec 17 (no 2026 statement); official daily prices (data/daily)",
    "answers_question": "Questioner: Pull the NRC Event Notification report for the Dec 3 Peach Bottom 2 trip and any Constellation press or investor statement on restart timing; update the plant tracker with the quoted return date (or confirm none is published) before the winter-peak check."
+  },
+  {
+   "topic": "Kazatomprom signs a multi-year natural-uranium supply deal with Kairos Power (private SMR developer), Dec 15 2026 (Creator, 2026-12-17)",
+   "answer": "Investing News (Dec 15 2026, published 19:13 UTC): Kazatomprom agreed a 'multi-year agreement' to supply natural uranium to Kairos Power, signed during the Kazakh president's visit to the G20 summit in Miami; the US and Kazakhstan also signed an SMR technology/training memorandum there. No volumes, form (U3O8/UF6) or price disclosed; conversion and enrichment not mentioned. Kairos's VP of fuels Micah Hackett: the uranium 'will be sufficient to fuel our first 500 MW of capacity through 2037' (Hermes 2, 50 MW to TVA from 2030; Google deal for up to 500 MW by 2035). Kazatomprom 2026 guidance 27,500-29,000 tU (100% basis), sulfuric-acid limited. Sprott end-October spot cited: $92.74/lb, long-term $97. No listed name among ours is a party (Cameco, LEU, BWXT, UEC, UUUU, DNN, NXE not mentioned). Size: 500 MW of reactors needs very roughly 0.1-0.2 Mlb U3O8 a year, a rounding error next to ~180 Mlb annual world demand. Source: https://investingnews.com/kazatomprom-to-supply-uranium-kairos/",
+   "verdict": "Context only: a small, unpriced Kazakh supply deal with a private US SMR developer; it shows Kazatomprom courting US buyers that US miners (UEC, UUUU, CCJ) also want, but it is too small to move the uranium price or any of our stocks.",
+   "status": "context",
+   "tickers": [
+    "CCJ",
+    "UEC",
+    "UUUU",
+    "DNN",
+    "NXE",
+    "LEU"
+   ],
+   "roles": [
+    "researcher",
+    "strategist",
+    "macro"
+   ]
   }
  ],
  "format": "Each fact: topic, answer (full evidence), verdict (one line), status (live | practice | rejected | context | event | ops), tickers, roles, optional expires (YYYY-MM-DD). factbook.py sends each agent the full answer only for the few facts relevant to what it is looking at, one line for the rest, and the rejected ideas as a do-not-propose list."

@@ -838,3 +838,14 @@ Rotation: 1 insiders/holders -> 2 government/regulators -> 3 people -> 4 idea la
 - Next run: thread 3 (people). Record first: FERC Dec 17 open meeting outcome (co-location, agenda E-1; EL27-21 comments due
   Dec 17), Dec 18 S&P index day, PJM auction results Dec 22, AP1000 renewal reissue (FR 2026-24698, data request), Oklo
   founders' 10b5-1 plan from Jan 12. Thread 4 still blocked (no halts_history.csv / EIA power files).
+
+## 2026-12-17 ~08:50 UTC, thread 3 (people: quick check)
+- Owner questions: none open. price files: LINKED (not read). Web: two searches, two pages read.
+- Found: Kazatomprom signed a multi-year natural-uranium supply deal with Kairos Power (private) on Dec 15 at the G20 in Miami;
+  no volumes or price; Kairos says it covers its first 500 MW through 2037 (~0.1-0.2 Mlb/yr, tiny). Added as a context fact
+  (CCJ, UEC, UUUU, DNN, NXE, LEU). Hyperscaler search: nothing new (Meta/Google/Constellation deals on file). A Trading
+  Economics "6-week high" item carries a Dec 2025 date: stale, ignored. No test, 0 variants.
+- Next run: thread 1 (Form 4s Dec 16-17 from the bot's feed). Record first: FERC Dec 17 open meeting outcome (co-location,
+  agenda E-1; EL27-21 comments due Dec 17), Dec 18 S&P index day, PJM auction results Dec 22, AP1000 renewal reissue
+  (FR 2026-24698, data request), Oklo founders' 10b5-1 plan from Jan 12. Thread 4 still blocked (no halts_history.csv / EIA
+  power files).
