@@ -1012,3 +1012,6 @@ One entry per run: time, what was picked up (and from which log), what was found
   request for the bot). Fact 155 and the rejected unit-issuance fact 70 are the closest work.
 - Still open: Dec 17 PUC (Project 58000 vote, ERCOT energizing pause) and FERC open meeting (EL27-21); Dec 18 index day;
   Salem 1 return; PJM auction results Dec 22; AP1000 renewal reissue; year_end_wide decision before Dec 18 (Faudel's call).
+
+## 2026-12-17 ~08:08 UTC (03:08 ET, run 2 of the night)
+- nothing open. Price files linked. No owner or radar question (research_queue 80, none "from": "owner" or "radar" open); radar inbox empty. Since my 01:15 entry only the bot's desk saves (01:21, 02:26) changed, the Hunter queue's timestamp included (open 0); no new lab result, log note, pattern queue item, desk fact or dated decision. Today's PUC vote and FERC meeting happen in daytime; run 1's still-open list stands.
