@@ -475,3 +475,28 @@ what's next.
   - Spend: $12.13 this month, $16.42 in all against the $17 budget (Faudel's call; flagged Dec 10).
   - Agents and playbook: nothing new tonight.
 - Next: the data-request reader; the CPI seed's February days; EIA Electric Power Monthly history.
+
+## 2026-12-16 19:07, Wednesday
+
+- Price files: linked. Rollbacks: none since Dec 15 (bot entries are starts only; last new code Dec 15 20:04). Event,
+  schedule and job requests: none open (all 4 keys in events_done.json). Watchdog and rule_errors empty. Claim checks:
+  nothing new (2 items, both Dec 5).
+- **Shipped: the data-request reader** (imp-20261214-1, a build, no trial). datareq.py: agents append {id, url, found_on,
+  why} to research/data_requests.json; after the 8:15 PM calendar the VM fetches open ones (https on official hosts only,
+  the address must appear on its found_on page, redirects off official hosts refused, 60 MB a file, 5 a night, 3 tries),
+  saves the file in bigdata/requests/ (VM disk only) and records status, bytes, sha256 and a scrubbed text head in
+  memory/data_requests.json. t97 fails without it; suite ALL PASSED 79 (this container needed requirements.txt
+  installed first: feedparser was missing, which failed 26 tests at HEAD too). The file starts empty: FINRA's and
+  ERCOT's addresses still have to be found on their official pages before they can be filed (imp-20261205-4).
+- Review:
+  - Trades: none closed today (22 in all); nothing open.
+  - Misses: AMD +9.3%, GEV +8.6%, POWL +8.4% (POWL a repeat per the review, routed to a test there); no MOD tonight.
+  - Skipped setups: level setups logged (DNN, UUUU, BWXT, CEG, VST, TLN), none taken (basket pause).
+  - Exits: nothing new.
+  - Sizing: all New except ai_power; panic_rebound 60 bets t 1.86 vs bar 3.05; sharp_drop 316 bets t 2.32 vs 2.88. Twin
+    -7.65% vs our book -2.29% since Dec 1 (0 of 3 weeks, win rate 20%).
+  - Sources: the data-request channel now has a reader (above).
+  - Spend: total $17.19, past the $17 budget ($12.90 this month; pm $4.61, scout $2.07). Queued imp-20261216-1 (trim the
+    calls that add least, by test); the prepaid credit itself stays Faudel's.
+  - Agents and playbook: nothing new tonight.
+- Next: the CPI seed's February days (before January's CPI card); the spend trim; EIA Electric Power Monthly history.

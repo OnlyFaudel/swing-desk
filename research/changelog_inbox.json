@@ -571,6 +571,17 @@
    "why": "found when a test run outside the suite fetched the real nowcast page; inside run.sh the dead proxy hid it",
    "family": "event_cards",
    "commit": "d8baf01"
+  },
+  {
+   "id": "imp-20261216-datareq",
+   "at": "2026-12-16 19:30",
+   "by": "improver",
+   "kind": "shipped",
+   "what": "The agents' data requests now have a reader: the VM fetches each request in research/data_requests.json after the 8:15 PM calendar and records the outcome",
+   "why": "next.json requests sat unread for days (Cleveland Fed page Dec 4-14; FINRA short interest, ERCOT history still open). Official https hosts only, the address must appear on its official page, 5 a night, 60 MB a file; raw files stay on the VM. A build, no trial; t97_datareq, suite ALL PASSED 79",
+   "family": "sources",
+   "commit": "f6eef9e",
+   "for": "imp-20261214-1"
   }
  ]
 }

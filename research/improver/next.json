@@ -2,16 +2,6 @@
  "about": "The Improver's queue (research/improver/next.json). Items: id, what, why, source, status (open | testing | shipped | failed | benched), family, added, updated. The 3 most important open items come first: the bot's 8:45 PM 'Before the open' post shows them as what the team is improving next.",
  "items": [
   {
-   "id": "imp-20261214-1",
-   "what": "Give the bot's data requests a reader: a file the VM works through each evening (fetch an address that appeared on an official page, save it, mark done)",
-   "why": "Dec 14: data requests written into next.json (Cleveland nowcast page Dec 4, ERCOT history in econ.py, FINRA short interest and 8-K items imp-20261205-4) are read by nothing on the VM; only preopen.py displays next.json. Proves it: a request filed one evening is fetched and saved by the next morning, checked by a test with the fake network.",
-   "source": "Improver Dec 14 review",
-   "status": "open",
-   "family": "sources",
-   "added": "2026-12-14",
-   "updated": "2026-12-14"
-  },
-  {
    "id": "imp-20261215-1",
    "what": "CPI and PCE past days: the seed file has 7 February CPI days that aren't CPI releases (2017-02-13, 2019-02-11, 2020-02-11, 2021-02-08, 2022-02-08, 2023-02-10, 2024-02-09: likely BLS seasonal-factor revision vintages in ALFRED) and PCE 2018-12-21 / 2025-12-23 not in the Cleveland Fed's release record",
    "why": "130 of 137 seed CPI days match the nowcast chart's release days; the 7 extra Feb days dilute the CPI card's test with non-release days",
@@ -23,6 +13,17 @@
    "proof": "check each against BLS's release schedule archive; drop non-release days in events.build_seed (or past_days) with a t50 check; rerun the CPI card"
   },
   {
+   "id": "imp-20261216-1",
+   "what": "Spend: the bot's AI spend passed its $17 budget (total $17.19 on Dec 16, $12.90 this month; pm $4.61 and scout $2.07 the biggest roles)",
+   "why": "The house rule says nothing may push spend past $17; the prepaid credit question is Faudel's (flagged Dec 10). For the Improver: find which roles' calls add least to graded outcomes and test trimming them, so the desk runs inside the budget without his decision.",
+   "source": "Improver Dec 16 review",
+   "status": "open",
+   "family": "agents",
+   "added": "2026-12-16",
+   "updated": "2026-12-16",
+   "proof": "per role: calls and cost vs graded calls (state calls/track); a cut passes if no graded call the desk acted on came from the trimmed calls in the last 30 days"
+  },
+  {
    "id": "imp-20261202-8",
    "what": "Event cards: EIA Electric Power Monthly release history",
    "why": "Faudel Dec 2 open item: past release days for the power-names card",
@@ -31,6 +32,17 @@
    "family": "event_cards",
    "added": "2026-12-02",
    "updated": "2026-12-02"
+  },
+  {
+   "id": "imp-20261214-1",
+   "what": "Give the bot's data requests a reader: a file the VM works through each evening (fetch an address that appeared on an official page, save it, mark done)",
+   "why": "Dec 14: data requests written into next.json (Cleveland nowcast page Dec 4, ERCOT history in econ.py, FINRA short interest and 8-K items imp-20261205-4) are read by nothing on the VM; only preopen.py displays next.json. Proves it: a request filed one evening is fetched and saved by the next morning, checked by a test with the fake network.",
+   "source": "Improver Dec 14 review",
+   "status": "shipped",
+   "family": "sources",
+   "added": "2026-12-14",
+   "updated": "2026-12-16",
+   "commit": "f6eef9e"
   },
   {
    "id": "imp-20261203-1",
@@ -57,12 +69,12 @@
   {
    "id": "imp-20261205-4",
    "what": "Data requests for the bot: FINRA short-interest history back to 2016, and 8-K item numbers on saved filings",
-   "why": "Data audit Dec 5: memory/short_interest.json has 13 months only, too short for both halves; saved SEC filing events carry no item numbers, so the 8-K item test can't run. Both need direct calls from the VM.",
+   "why": "Data audit Dec 5: memory/short_interest.json has 13 months only, too short for both halves; saved SEC filing events carry no item numbers, so the 8-K item test can't run. Both need direct calls from the VM. Dec 16: the reader exists (datareq.py); next step is filing each file's address from the official page it appears on in research/data_requests.json.",
    "source": "data audit, Dec 5",
    "status": "open",
    "family": "data_audit",
    "added": "2026-12-05",
-   "updated": "2026-12-05"
+   "updated": "2026-12-16"
   },
   {
    "id": "imp-20261211-1",
