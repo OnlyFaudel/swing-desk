@@ -829,3 +829,12 @@ Rotation: 1 insiders/holders -> 2 government/regulators -> 3 people -> 4 idea la
 - Next run: thread 2 (government). Record first: FERC Dec 17 open meeting (co-location, agenda E-1; EL27-21 comments due Dec 17),
   Dec 18 S&P index day, PJM auction results Dec 22, AP1000 renewal reissue (FR 2026-24698, data request), Oklo founders' 10b5-1
   plan from Jan 12. Thread 4 still blocked (no halts_history.csv / EIA power files).
+
+## 2026-12-17 ~00:45 UTC, thread 2 (government: quick check)
+- Owner questions: none open. price files: LINKED (not read). Web: two searches, no page read.
+- nothing new: NRC releases still top out at 26-085 (laser enrichment license, on file); FERC search surfaced only the Dec 2025
+  PJM co-location order and its 2026 follow-ups (on file). The Dec 17 FERC open meeting had not happened yet at run time
+  (19:40 ET Dec 16). No fact, no test, 0 variants.
+- Next run: thread 3 (people). Record first: FERC Dec 17 open meeting outcome (co-location, agenda E-1; EL27-21 comments due
+  Dec 17), Dec 18 S&P index day, PJM auction results Dec 22, AP1000 renewal reissue (FR 2026-24698, data request), Oklo
+  founders' 10b5-1 plan from Jan 12. Thread 4 still blocked (no halts_history.csv / EIA power files).
