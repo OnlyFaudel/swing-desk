@@ -663,3 +663,19 @@ Dec 7 JBIC/NEXI + LEU investor day, Dec 11 CR, Dec 15 PJM auction, Dec 21 EL27-1
 - Next run: thread 5 (contracts, grants, courts, jobs, patents). First check: Dec 17 PUCT and FERC open-meeting outcomes (58000
   adoption by the Dec 31 deadline, energizing pause), Dec 21 EL27-11 comments, Dec 22 PJM BRA results, Hazle Twp result,
   Piketon lease (Dec 31).
+
+## 2026-12-17 16:50 ET, thread 5 (contracts, grants, courts, jobs, patents): one Texas item, nothing new in thread 5
+- Quick check (2 searches): DOE award results were the Jan 6 2026 $2.7B enrichment awards and the Jul 2026 Centrus HALEU
+  contract (on file); no new DOE/DoD award, court docket or hiring signal for our names after Dec 14. Dec 17 PUCT check turned
+  up one item not on file: Project 59999, the Standard Large Load Interconnection Agreement (staff draft Nov 5, comments closed
+  Dec 14, no vote date; Troutman Nov 23). The ERCOT calendar page for today's PUC meeting has no agenda; Project 58000 outcome
+  still not found.
+- Written: desk fact (Project 59999, event, expires 2027-03-31); map.json PUCT entry updated and a Jan 14 2027 upcoming
+  decision. Verdict: context for VST/NRG/CEG, no trade signal. Price files linked; no test, 0 variants.
+- DATA REQUESTS FOR THE VM (still open): PUCT Project 58000 order and Dec 17 open-meeting minutes; Project 59999 filings
+  (comments Dec 14, any proposal for adoption); FERC eLibrary EL27-21 issuances Dec 7-17 and EL26-67 answers; Calvert County
+  BOCC agendas Dec 2026-Feb 2027; Hazle Township Dec 7 minutes; EDGAR SC 13D/13G Dec 1-17 (NuScale 13G); USAspending Gen III+
+  SMR awards and DOE awards to our names Dec 1-17; CourtListener NuScale securities docket (lead-plaintiff deadline Jan 11);
+  LDA Q4 LD-2s after Jan 20.
+- Next run: thread 1 (local and state). First check: Dec 17 PUCT outcome (58000 by Dec 31), Dec 21 EL27-11 comments, Dec 22
+  PJM BRA results, Hazle Twp result, Piketon lease (Dec 31).
