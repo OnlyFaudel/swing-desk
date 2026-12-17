@@ -4609,6 +4609,23 @@
     "strategist",
     "macro"
    ]
+  },
+  {
+   "topic": "Tax-loss selling and the January rebound: do the year's losers among our names bounce from mid-December? (Explorer round 175, 2026-12-17)",
+   "answer": "Test (research/round175_tax_loss_turn.py, official Alpaca adjusted daily ret, no look-ahead): decision close = last session on or before Dec 15; YTD known at that close; groups = YTD <= -30%, bottom fifth, top fifth; windows from that close: to Dec 31 ('late'), Dec 31 to the 10th January session ('jan'), both; equal weight minus SPY, 0.2% cost; one number per year (n=5 per half, low power). OURS (84 tradable names), bottom fifth, Dec 15 -> 10th Jan session: +3.6%/yr vs SPY 2016-20 (t 1.8, 4 of 5 years up), +1.1% 2021-25 (t 0.7, 3 of 5). But the WINNERS (top fifth) did +0.9% and +6.0% in the same windows, so losers minus winners = +2.7% (2016-20) and -4.9% (2021-25): the bounce is the whole field's January beta, not a loser effect. Late-December leg (Dec 15-31): our bottom fifth -1.7% vs SPY 2021-25 (t -3.5, 0 of 5 years up) but +0.3% 2016-20; names YTD <= -30% only had 2 qualifying years in 2021-25 (2022 +5.1%, 2023 -40% on one name). WIDE SET (discovery, ~675 names): YTD <= -30% did +10.0% vs SPY 2016-20 (t 3.9, 5/5) but +2.8% 2021-25 (t 0.6, 3/5); top fifth +5.3%/+5.0%, so the loser-minus-winner spread was +4.7% then -2.2%: the classic effect is gone after 2020. 2026 context (YTD through Dec 16): SMR -81%, LTBR -77%, OKLO -74%, NNE -73%, LEU -71%, UUUU -65%, UEC -56%, ASPI -50% (plus ORCL -42%, MP -36%, NRG -34%, NVDA -34%): heavy tax-loss candidates, but history does not say they bounce more than the field. Simulator not run (no rule passed). 12 variants logged in trials_inbox (family seasonal_calendar).",
+   "verdict": "Rejected as a rule: 'buy the year's losers in mid-December for the January rebound' did not beat buying the winners in 2021-25 in our names or the wide set, so don't size up OKLO/SMR/NNE/LEU on tax-loss-rebound logic this year.",
+   "status": "rejected",
+   "tickers": [
+    "SMR",
+    "LTBR",
+    "OKLO",
+    "NNE",
+    "LEU",
+    "UUUU",
+    "UEC",
+    "ASPI"
+   ],
+   "expires": "2027-02-15"
   }
  ],
  "format": "Each fact: topic, answer (full evidence), verdict (one line), status (live | practice | rejected | context | event | ops), tickers, roles, optional expires (YYYY-MM-DD). factbook.py sends each agent the full answer only for the few facts relevant to what it is looking at, one line for the rest, and the rejected ideas as a do-not-propose list."
