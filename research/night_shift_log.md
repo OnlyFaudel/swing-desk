@@ -991,3 +991,24 @@ One entry per run: time, what was picked up (and from which log), what was found
 
 ## 2026-12-16 ~10:07 UTC (05:07 ET, run 3 of the night)
 - nothing open. Price files linked. No owner or radar question (research_queue 76, none "from": "owner" or "radar" open); radar inbox empty. Since my 03:07 entry: Hunter (03:09, Texas Tribune Dec 14 confirms the Project 58000 final vote is set for Dec 17, not adopted Dec 3; already in calendar.json), Creator and Decision-Makers ("nothing new") and the bot's desk saves; no new lab result, pattern queue item, desk fact, "next run should do" note for me, or dated decision to confirm before Dec 17. Run 1's still-open list stands.
+
+## 2026-12-17 ~06:15 UTC (01:15 ET, run 1 of the night)
+- price files: LINKED (data/daily ret read for CEG, PEG, VST, TLN, XLU, SPY, Dec 8-16; percentages only).
+- Owner questions: none open (research_queue 81, none "from": "owner" or "radar" unanswered); radar inbox empty (the four
+  Oct 30 - Nov 6 "cause not found" spots are old). Since my last entry: Explorer runs 48-49 (rounds 173-174, both rejected),
+  Improver (datareq.py), Hunter (LEU Dec 15 release: no reaction), Creator and Decision-Makers "nothing new"; no lab result.
+- Picked: the two Dec 16 Questioner items on Peach Bottom 2 (the newest of 12 near-identical Peach Bottom/Dresden/Salem
+  items queued Dec 4-16), on my still-open list since Dec 9 (fact on CEG's three units).
+- Found: NRC Power Reactor Status Reports (bot's reactors.csv): Peach Bottom 2 0% Dec 3-11, 40% Dec 12, 75% Dec 13-14,
+  87% Dec 15, 100% Dec 16: back. ~10.2 full-power days lost, ~162 GWh CEG share, ~$8M. No cause, no return date and no NRC
+  event report ever published (one search Dec 17: no 2026 Constellation/PSEG statement). Salem 1 still 0%, day 74 (2020
+  precedent ~Dec 22). CEG Dec 14-16 +11.5% vs VST +3.8%, TLN +4.0%, PEG -0.1%, S&P -1.3%: not the restart (~$0.8M/day; PEG,
+  the co-owner, flat).
+- Verdict: event fact filed (answers the Dec 16 "update the plant tracker" item, expires Jan 15); the CEG three-units fact
+  updated. No test, 0 variants, simulator not run (no rule). The other 11 Peach Bottom items are answered in substance by
+  these two facts; the queue can only close one per fact, so the Questioner may keep re-asking (worth a dedupe by the Improver).
+- Not picked: two Dec 16 Questioner items on the Sprott trust's discount (2+ point widening -> miners): only 3 weeks of
+  premium history exist (memory/intel/sput.json from Nov 23); a history test needs Sprott's daily NAV series since 2021 (data
+  request for the bot). Fact 155 and the rejected unit-issuance fact 70 are the closest work.
+- Still open: Dec 17 PUC (Project 58000 vote, ERCOT energizing pause) and FERC open meeting (EL27-21); Dec 18 index day;
+  Salem 1 return; PJM auction results Dec 22; AP1000 renewal reissue; year_end_wide decision before Dec 18 (Faudel's call).
