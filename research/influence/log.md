@@ -679,3 +679,16 @@ Dec 7 JBIC/NEXI + LEU investor day, Dec 11 CR, Dec 15 PJM auction, Dec 21 EL27-1
   LDA Q4 LD-2s after Jan 20.
 - Next run: thread 1 (local and state). First check: Dec 17 PUCT outcome (58000 by Dec 31), Dec 21 EL27-11 comments, Dec 22
   PJM BRA results, Hazle Twp result, Piketon lease (Dec 31).
+
+## 2026-12-18 04:50 ET, thread 1 (local and state): nothing new
+- Quick check (2 searches): PUCT results were still the Jul 9 Project 58000 adoption and the Dec 17 ERCOT calendar page (no
+  outcome posted yet); local results were out-of-universe or on file (Callaway County Dec 2 incentives, Ameren; Linn County /
+  Duane Arnold rezoning, NextEra; Carson County / Fermi abatement). No council, zoning, permit or state-bill decision for our
+  names' sites dated after Dec 14.
+- Written: this entry only. Price files linked; no test, 0 variants.
+- DATA REQUESTS FOR THE VM (still open): PUCT Project 58000 order and Dec 17 open-meeting minutes; Project 59999 filings;
+  FERC eLibrary EL27-21 issuances Dec 7-18 and EL26-67 answers; Calvert County BOCC agendas Dec 2026-Feb 2027; Hazle Township
+  Dec 7 minutes; EDGAR SC 13D/13G Dec 1-18 (NuScale 13G); USAspending Gen III+ SMR awards and DOE awards to our names Dec 1-18;
+  CourtListener NuScale securities docket (lead-plaintiff deadline Jan 11); LDA Q4 LD-2s after Jan 20.
+- Next run: thread 2 (regulators and dockets). First check: Dec 17 PUCT and FERC open-meeting outcomes (58000 by Dec 31),
+  Dec 21 EL27-11 comments, Dec 22 PJM BRA results, Hazle Twp result, Piketon lease (Dec 31).
