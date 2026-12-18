@@ -870,3 +870,12 @@ Rotation: 1 insiders/holders -> 2 government/regulators -> 3 people -> 4 idea la
   bot if only ferc.gov has it), Dec 18 S&P index day, PJM auction results Dec 22, Exelon EL27-11 comments Dec 21, AP1000 renewal
   reissue (FR 2026-24698, data request), Oklo founders' 10b5-1 plan from Jan 12. Thread 4 still blocked (no halts_history.csv /
   EIA power files).
+
+## 2026-12-18 ~08:50 UTC, thread 3 (people: quick check)
+- Owner questions: none open. price files: LINKED (not read). Web: three searches, no fetch.
+- nothing new: the FERC Dec 17 PJM co-location order (EL25-49-003) is already on file (FERC/PJM rule calendar fact); the
+  Google-Constellation 3.6 GW / 890 MW uprate deal surfacing in search is the Oct 2026 deal already on file; no new
+  hyperscaler, CEO, Sprott or Kazatomprom item. No fact, no test, 0 variants.
+- Next run: thread 1 (insiders: Form 4s Dec 17-18 from the bot's feed). Record first: Dec 18 S&P index day outcome, PJM
+  auction results Dec 22, Exelon EL27-11 comments Dec 21, AP1000 renewal reissue (FR 2026-24698, data request), Oklo founders'
+  10b5-1 plan from Jan 12. Thread 4 still blocked (no halts_history.csv / EIA power files).
