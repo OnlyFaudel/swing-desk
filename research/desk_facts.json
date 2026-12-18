@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17",
+ "updated": "2026-12-18",
  "facts": [
   {
    "topic": "TLN officer selling Nov 11 - Dec 3 2026 (COO Brad Berryman's Nov 17 ~$19.8M planned sale, plus Casulli, Plagens, Lebsack, Wright)",
@@ -4642,6 +4642,19 @@
     "https://www.troutman.com/insights/puct-staff-proposes-a-standard-large-load-interconnection-agreement-what-data-center-developers-utilities-and-investors-need-to-know/",
     "https://www.ercot.com/calendar/12172026-PUCT-Meeting"
    ]
+  },
+  {
+   "topic": "'Lazy Prices': changed 10-K text predicts lagging returns (frontier scout, Dec 18 2026)",
+   "answer": "Cohen, Malloy & Nguyen, 'Lazy Prices', NBER w25084 (2018), J. Finance 75(3) 2020 pp. 1371-1415 (https://www.nber.org/papers/w25084, abstract page read Dec 18 2026; full paper not read, so the model behind the alpha and its t-stat are unverified). Sample: all US 10-K and 10-Q filings 1995-2014. Firms that change the language or construction of their reports go on to worse operations; a portfolio short 'changers' and long 'non-changers' earned up to 188 bp a month in alpha (the page says over 22% a year). Changes about the CEO/CFO team, litigation and risk factors are the most informative. Changes also predict earnings, profitability, news and bankruptcies. There is no announcement effect: the return arrives over the following months when the news comes out. For us: our 2016-26 history is entirely after their sample (a clean out-of-sample test), the text is public EDGAR (fine for free model tiers), and the horizon matches swing holds. Against: published anomalies usually shrink after publication, 'up to' is the best of their specifications, it is cross-sectional on thousands of names while we trade 84, and most of our small nuclear names rewrite their 10-Ks heavily every year as they grow, so 'changer' may just flag the story stocks we already hold. Nothing tested: 0 variants. Queued as idea lazy-prices-text-change (ideas.json); frontier candidate document-changes opened.",
+   "verdict": "A published, plausible lag signal from free official text that fits our holding horizon; untested on our period, so it is a queued idea for a VM text job before the Feb-Mar 2027 10-K season, not a rule.",
+   "status": "context",
+   "tickers": [],
+   "roles": [
+    "improver",
+    "hunter",
+    "timemachine"
+   ],
+   "expires": "2027-06-18"
   }
  ],
  "format": "Each fact: topic, answer (full evidence), verdict (one line), status (live | practice | rejected | context | event | ops), tickers, roles, optional expires (YYYY-MM-DD). factbook.py sends each agent the full answer only for the few facts relevant to what it is looking at, one line for the rest, and the rejected ideas as a do-not-propose list."

@@ -1,6 +1,6 @@
 {
  "about": "The one ideas file (Faudel, Dec 8 2026: 'every idea you have or find, with its status (queued, testing, proven, benched) and why. Benched ideas stay on the bench, never deleted, and get retested when new data arrives.'). origin: brief (his), scout (found outside), invented (ours). Anything that might help enters the time machine within a week as a contestant, a pack or a test; write the day it entered in 'test'. Append; change a status only with its reason. The Saturday report's 'Beyond the brief' reads the next queued ideas from here.",
- "updated": "2026-12-10",
+ "updated": "2026-12-18",
  "ideas": [
   {
    "id": "median-target",
@@ -318,6 +318,15 @@
    "why": "Dec 12: rebuilding all 45 frames showed three holding oil and gas prices that the delay table called known and the record of arrivals says came the next morning. EIA publishes in weekly batches, so a fixed delay is wrong for most days of the week.",
    "added": "2026-12-12",
    "test": "in use since Dec 12 (frames.measured, arrived_late): three frames set aside and rebuilt; EIA's delay raised from 6 to 8 sessions in officialdaily.AVAILABLE"
+  },
+  {
+   "id": "lazy-prices-text-change",
+   "idea": "Score each 10-K (and 10-Q) by how much its text changed from the same company's previous one (risk factors, legal proceedings, officers sections first), dated at EDGAR acceptance time; test the low-similarity 'changers' as a lag signal on the wide set, then use it on our 84 only as a hold/veto lean",
+   "origin": "scout",
+   "status": "queued",
+   "why": "Cohen, Malloy & Nguyen (J. Finance 2020, NBER w25084): 1995-2014, non-changers minus changers earned up to 188 bp a month, with no filing-day move and the return arriving over the following months as news and earnings come out. That horizon fits a weeks-to-months swing book, the source is public EDGAR text (licence-safe for any model tier), and 2016-26 is entirely after their sample, so a pass here is real out-of-sample evidence. Expect decay: it is a published, well-known anomaly, and 'up to' is their best specification.",
+   "added": "2026-12-18",
+   "test": "not entered yet. Plan: the VM pulls 10-K/10-Q full text for the wide set from EDGAR (heavy reading = VM job, not a chat); similarity per section vs the prior same-form filing; families (all text, risk factors, legal) written in research/eventlab before the first run; next 20/60 sessions vs the field from the acceptance time, both halves, luck bar, vs_hold. Kill: no lag effect on the wide set in either half. Timely: 10-K season late Feb-Mar 2027 gives fresh scores for OKLO, SMR, NNE, LEU and the miners."
   }
  ]
 }
