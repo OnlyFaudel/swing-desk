@@ -860,3 +860,13 @@ Rotation: 1 insiders/holders -> 2 government/regulators -> 3 people -> 4 idea la
 - Next run: thread 2 (government). Record first: FERC Dec 17 E-1 outcome (EL25-49 / EL25-20 order text), Dec 18 S&P index
   day, PJM auction results Dec 22, Exelon EL27-11 comments Dec 21, AP1000 renewal reissue (FR 2026-24698, data request),
   Oklo founders' 10b5-1 plan from Jan 12. Thread 4 still blocked (no halts_history.csv / EIA power files).
+
+## 2026-12-18 ~00:45 UTC, thread 2 (government: quick check)
+- Owner questions: none open. price files: LINKED (not read). Web: three searches, one fetch (FERC page refused, NRC list read).
+- nothing new: FERC's December 2026 meeting summaries page exists but the fetch was refused, and no search result yet reports
+  the Dec 17 E-1 outcome (EL25-49 / EL25-20 PJM co-location); NRC's 2026 release list (stored copy Dec 17) still tops out at
+  26-085 (Nov 30). No fact, no test, 0 variants.
+- Next run: thread 3 (people). Record first: FERC Dec 17 E-1 outcome (a press account or the order text; data request for the
+  bot if only ferc.gov has it), Dec 18 S&P index day, PJM auction results Dec 22, Exelon EL27-11 comments Dec 21, AP1000 renewal
+  reissue (FR 2026-24698, data request), Oklo founders' 10b5-1 plan from Jan 12. Thread 4 still blocked (no halts_history.csv /
+  EIA power files).
