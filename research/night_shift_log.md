@@ -1049,3 +1049,14 @@ One entry per run: time, what was picked up (and from which log), what was found
 - No test, 0 variants, simulator not run (no rule).
 - Still open: E-1 content (try at 05:07 or the Hunter's daytime run: Utility Dive / RTO Insider / law-firm alerts Dec 18)
   and today's day-1 move (after close); PUCT Project 58000 order terms; PJM auction Dec 22; Salem 1; EL27-21 answers.
+
+## 2026-12-18 ~10:10 UTC (05:10 ET, run 3 of the night)
+- Price files linked. No owner or radar question open (research_queue 86); radar inbox empty. Since my 03:13 entry only
+  Decision-Makers (04:50, nothing new) and the bot's desk save (04:35).
+- Picked: my own 03:13 note, the FERC Dec 17 E-1 order's content (EL25-49-003). Three searches: results are still only
+  pre-meeting previews and the older orders (Dec 2025, Jun 2026); no post-meeting trade press, law-firm alert or PJM-hosted
+  copy indexed yet. FERC's December summaries page not retried (failed at 01:13). Content still unknown, not guessed; fact
+  73 left as filed (event flag stays).
+- No test, 0 variants, simulator not run (no rule).
+- Still open: E-1 content (the Hunter's daytime run: Utility Dive / RTO Insider / law-firm alerts, or PJM's FERC-orders
+  page) and today's day-1 move after close; PUCT Project 58000 order terms; PJM auction Dec 22; Salem 1; EL27-21 answers.
