@@ -1018,3 +1018,22 @@ One entry per run: time, what was picked up (and from which log), what was found
 
 ## 2026-12-17 ~10:07 UTC (05:07 ET, run 3 of the night)
 - nothing open. Price files linked. No owner or radar question (research_queue 80, none "from": "owner" or "radar" open); radar inbox empty. Since my 03:08 entry: Hunter (nothing open), Creator thread 3 (Kazatomprom-Kairos supply deal, context fact already filed, tiny volume), Decision-Makers thread 4 (nothing new) and the bot's desk saves; no new lab result, pattern queue item, "next run should do" note for me, or dated decision to confirm before today's daytime PUC vote and FERC meeting. Run 1's still-open list stands.
+
+## 2026-12-18 ~06:13 UTC (01:13 ET, run 1 of the night)
+- price files: LINKED (data/daily ret read for TLN, CEG, VST, NRG, XLU, SPY, Dec 10-17; percentages only).
+- Owner questions: none open (research_queue 86, none "from": "owner" or "radar" unanswered); radar inbox empty.
+  Since my last entry: Hunter (PUCT adopted the large-load transmission rule Dec 17; FERC E-1 unread), Improver (CPI cards
+  count only real releases, imp-20261215-1 done), Explorer runs 51-52, Creator and Decision-Makers "nothing new".
+- Picked: the Dec 17 FERC open meeting (E-1, PJM co-location), a dated decision on my still-open list since Dec 9 and the
+  Hunter's open item; past co-location orders moved TLN/CEG/VST 4-10% in two days.
+- Found: FERC's PJM page (updated Dec 17) lists EL25-49-003 "Order On Rehearing, Clarification, And Compliance Filing",
+  Dec 17 2026, plus E-3/E-4/E-5 PJM interconnection complaints denied (Agilitas, RWE, Lanyard). The order's content is NOT
+  readable: FERC's December summaries page fails (client error, not retried), no post-meeting press in search; White & Case
+  and Hill Heat are pre-meeting. Not guessed. Per The Inference's preview, the Third Circuit stay ends with this order.
+  Day 0 (official daily): basket TLN/CEG/VST/NRG +4.1%, minus XLU +2.3%, minus SPY +0.8% on an AI-rally day (SPY +3.3%):
+  no sign of a harsh ruling, but inside the 3.9% two-day sd and day 1 is today.
+- Verdict: FERC calendar fact (index 73) updated: order issued, content unknown, keep the event flag until read. No test,
+  0 variants, simulator not run (no rule).
+- Still open: the E-1 order's content (eLibrary EL25-49-003 Dec 17 issuance or Dec 18 trade press) and the Dec 18 move:
+  the Hunter's 03:09/07:09 run or my 03:07 run; PUCT Project 58000 adopted order terms; PJM auction results Dec 22; Salem 1
+  return; EL27-21 answers (due Dec 17 5 PM); AP1000 renewal reissue.
