@@ -1,5 +1,5 @@
 {
-"trials": 37,
+"trials": 39,
 "tests": [
 {
 "date": "2026-11-30",
@@ -1952,6 +1952,110 @@
 },
 "hurdle_t": 2.69,
 "verdict": "too rare"
+}
+},
+{
+"date": "2026-12-18",
+"key": "nuclear|10|beats|basket_ret_5d>=8.0&off_high_20d>=-3.0&vix<=22.0",
+"pattern": {
+"name": "Sector thrust with S&P above trend: basket up 8%+ in 5 days, stock still within ",
+"conditions": [
+{
+"f": "basket_ret_5d",
+"op": ">=",
+"v": 8.0
+},
+{
+"f": "off_high_20d",
+"op": ">=",
+"v": -3.0
+},
+{
+"f": "vix",
+"op": "<=",
+"v": 22.0
+}
+],
+"horizon": 10,
+"universe": "nuclear",
+"claim": "beats",
+"why": "After a sector-wide thrust, slow funds and thematic ETFs keep adding for days, and stocks still near their highs are the ones they buy. Calm VIX means no forced de-risking. It could fail if retail chasing reverses, like the buzz spikes did.",
+"by": "hunter:momentum"
+},
+"result": {
+"trades": 411,
+"all": {
+"days": 159,
+"avg": 0.2,
+"t": 0.26,
+"won": 48
+},
+"eras": {
+"2008-18": {
+"days": 58,
+"avg": 0.38,
+"t": 0.36
+},
+"2019-26": {
+"days": 91,
+"avg": 0.39,
+"t": 0.33
+}
+},
+"hurdle_t": 2.71,
+"verdict": "weak"
+}
+},
+{
+"date": "2026-12-18",
+"key": "nuclear|5|beats|rel_5d>=5.0&rsi14<=70.0&spy_dist_200d>=0.0",
+"pattern": {
+"name": "Relative-strength leader holds: stock beats basket by 5+ points over 5 days yet ",
+"conditions": [
+{
+"f": "rel_5d",
+"op": ">=",
+"v": 5.0
+},
+{
+"f": "rsi14",
+"op": "<=",
+"v": 70.0
+},
+{
+"f": "spy_dist_200d",
+"op": ">=",
+"v": 0.0
+}
+],
+"horizon": 5,
+"universe": "nuclear",
+"claim": "beats",
+"why": "A stock outrunning its group without being overbought suggests real buyers, such as an upgrade or contract, that analysts and funds chase slowly. RSI under 70 filters out exhausted spikes, which have flipped in earlier tests.",
+"by": "hunter:momentum"
+},
+"result": {
+"trades": 639,
+"all": {
+"days": 554,
+"avg": -0.57,
+"t": -1.85,
+"won": 46
+},
+"eras": {
+"2008-18": {
+"days": 196,
+"avg": -0.43,
+"t": -1.09
+},
+"2019-26": {
+"days": 357,
+"avg": -0.66,
+"t": -1.55
+}
+},
+"hurdle_t": 2.71,
+"verdict": "weak"
 }
 }
 ]
