@@ -729,7 +729,16 @@ def past_days(kind, cal_history, gdp_track=None, start="2016-01-01", today=None,
         return [dict(day=d, **({"surprise": sur[d]} if d in sur else {})) for d in sorted(days) if start <= d < end]
     if kind in RULE_NOTE:
         return [{"day": d, "approx": True} for d in sorted(set(_rule_days(kind, start, today)) | hist) if start <= d < end]
-    days = set((seed.get("kinds") or {}).get(kind) or []) | hist
+    sdays = (seed.get("kinds") or {}).get(kind) or []
+    if kind == "cpi":
+        # Dec 17: ALFRED's CPIAUCSL also has a vintage on the day BLS publishes revised seasonal factors (early February,
+        # a few days before January's CPI). CPI comes out at most once a month, so the last vintage of a month is the
+        # release: this drops exactly the 7 February revision days 2017-24, and every release in the Cleveland Fed's record stays.
+        last = {}
+        for d in sorted(sdays):
+            last[d[:7]] = d
+        sdays = list(last.values())
+    days = set(sdays) | hist
     if kind in ("cpi", "pce"):  # Dec 15: the Cleveland Fed's final nowcast vs the actual (core), from the chart's record
         sur = {x["release"]: x["surprise"] for x in nowcast_surprises(kind)}
         return [dict(day=d, **({"surprise": sur[d]} if d in sur else {})) for d in sorted(days) if start <= d < end]

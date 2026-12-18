@@ -325,6 +325,11 @@ check(lg["history"]["2026-10"]["core_cpi"]["actual"] == 0.2963 and E.nowcast_sur
       and E.nowcast_surprises("pce")[0]["surprise"] == 0.0256, "the saved month file feeds the record: core CPI and core PCE surprises")
 pd_ = E.past_days("cpi", [], today=dt.date(2026, 12, 15), seed={"kinds": {"cpi": ["2026-10-14", "2026-11-10"]}})
 check(pd_ == [{"day": "2026-10-14"}, {"day": "2026-11-10", "surprise": 0.0849}], "CPI past days carry the nowcast surprise where the record has it")
+# Dec 17: the seed's CPI days are ALFRED vintages; BLS's early-February seasonal-factor revision is a vintage but no release
+pf = E.past_days("cpi", [], today=dt.date(2026, 12, 15), seed={"kinds": {"cpi": ["2024-01-11", "2024-02-09", "2024-02-13", "2024-03-12"]}})
+check([d["day"] for d in pf] == ["2024-01-11", "2024-02-13", "2024-03-12"], "CPI: the February seasonal-factor vintage is not a release day")
+pp = E.past_days("pce", [], today=dt.date(2026, 12, 15), seed={"kinds": {"pce": ["2025-12-05", "2025-12-23"]}})
+check([d["day"] for d in pp] == ["2025-12-05", "2025-12-23"], "PCE days are left as the seed has them")
 for u in (MONTH, YEAR):
     del PAGES[u]
 PAGES[E.NOWCAST_PAGE] = nc_html()
