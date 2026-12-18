@@ -500,3 +500,35 @@ what's next.
     calls that add least, by test); the prepaid credit itself stays Faudel's.
   - Agents and playbook: nothing new tonight.
 - Next: the CPI seed's February days (before January's CPI card); the spend trim; EIA Electric Power Monthly history.
+
+## 2026-12-17 19:07, Thursday
+
+- Price files: linked. Rollbacks: none since Dec 16 (bot entries are starts only; last new code Dec 16 20:05). Event,
+  schedule and job requests: none open (all 4 keys in events_done.json). Watchdog and rule_errors empty. Claim checks:
+  nothing new.
+- **Shipped: CPI cards count only real CPI releases** (imp-20261215-1, 3 trials in event_cards). The seed's CPI days are
+  ALFRED vintages of CPIAUCSL, which also gets a vintage when BLS publishes revised seasonal factors in early February.
+  Keeping the last vintage of each month drops exactly the 7 February revision days and loses no release: all 130 match
+  the Cleveland Fed's release record. Card on clean days: miners t +0.25 -> -0.28, power producers 1.75 -> 1.52
+  (2016-20 -0.38, 2021-26 2.02), S&P 0.48 -> 0.25. The nowcast surprise split doesn't change (those days had no
+  nowcast; miners t -2.63). Verdict still nothing. PCE left as the seed has it: 2018-12-21 was a real BEA release (the
+  chart dates it 12-24); 2025-12-23 not checked, 1 day of 130. t50 fails without the fix; suite ALL PASSED 79
+  (requirements.txt had to be installed in this container again).
+- **Correction: the spend item was wrong** (imp-20261216-1 benched). Dec 15 and 16 I compared the bot's all-time AI
+  spend with a $17 monthly budget. The approved budget is $25 a month since Dec 2 (Faudel; config research_budget), and
+  each part pauses alone at its cap. December so far: $13.88; the islands' own $10 is separate. The real limit is the
+  prepaid credit: $18.17 of $29.50 used (62%) at about $0.94 a day, so the 80% alert to Faudel comes around Dec 23 and
+  the credit runs out about Dec 29 unless he adds some. That's his call (money), and the ledger already stops the
+  agents while the rules keep trading.
+- Review:
+  - Trades: 1 closed: LEU panic_rebound -1.96% (Dec 10 to Dec 17 9:36 AM; sold into an open +6.2% vs yesterday's
+    close, still under the entry). 23 in all; nothing open. Account $1,044.37 vs peak $1,069.16.
+  - Misses: LTBR +20.9% (ours, a one-off so far), NVDA +11.8%, AMD +11.6% (third in 4 weeks, sent to the Hunter by
+    the review).
+  - Skipped setups: CEG patient level skipped at 15:15 (entry 11.7% under the price after +5.8% today); right call.
+  - Exits: the LEU open-jump exit sold at a loss (the jump came after a fall below entry); one trade, nothing to test.
+  - Sizing: nothing new. Twin -3.95% vs our book -1.75% since Dec 1 (1 of 3 weeks, win rate 18%).
+  - Sources: nothing new.
+  - Agents and playbook: nothing new tonight.
+- Next: EIA Electric Power Monthly release history (top); Patient Levels cost check (5 of 20 live trades);
+  FINRA/ERCOT addresses for the data-request file.

@@ -2,28 +2,6 @@
  "about": "The Improver's queue (research/improver/next.json). Items: id, what, why, source, status (open | testing | shipped | failed | benched), family, added, updated. The 3 most important open items come first: the bot's 8:45 PM 'Before the open' post shows them as what the team is improving next.",
  "items": [
   {
-   "id": "imp-20261215-1",
-   "what": "CPI and PCE past days: the seed file has 7 February CPI days that aren't CPI releases (2017-02-13, 2019-02-11, 2020-02-11, 2021-02-08, 2022-02-08, 2023-02-10, 2024-02-09: likely BLS seasonal-factor revision vintages in ALFRED) and PCE 2018-12-21 / 2025-12-23 not in the Cleveland Fed's release record",
-   "why": "130 of 137 seed CPI days match the nowcast chart's release days; the 7 extra Feb days dilute the CPI card's test with non-release days",
-   "source": "Improver Dec 15 (nowcast chart parse vs history_seed.json)",
-   "status": "open",
-   "family": "event_cards",
-   "added": "2026-12-15",
-   "updated": "2026-12-15",
-   "proof": "check each against BLS's release schedule archive; drop non-release days in events.build_seed (or past_days) with a t50 check; rerun the CPI card"
-  },
-  {
-   "id": "imp-20261216-1",
-   "what": "Spend: the bot's AI spend passed its $17 budget (total $17.19 on Dec 16, $12.90 this month; pm $4.61 and scout $2.07 the biggest roles)",
-   "why": "The house rule says nothing may push spend past $17; the prepaid credit question is Faudel's (flagged Dec 10). For the Improver: find which roles' calls add least to graded outcomes and test trimming them, so the desk runs inside the budget without his decision.",
-   "source": "Improver Dec 16 review",
-   "status": "open",
-   "family": "agents",
-   "added": "2026-12-16",
-   "updated": "2026-12-16",
-   "proof": "per role: calls and cost vs graded calls (state calls/track); a cut passes if no graded call the desk acted on came from the trimmed calls in the last 30 days"
-  },
-  {
    "id": "imp-20261202-8",
    "what": "Event cards: EIA Electric Power Monthly release history",
    "why": "Faudel Dec 2 open item: past release days for the power-names card",
@@ -32,6 +10,51 @@
    "family": "event_cards",
    "added": "2026-12-02",
    "updated": "2026-12-02"
+  },
+  {
+   "id": "imp-20261213-3",
+   "what": "Measure the real cost of Patient Level trades from the live book (realistic_pnl vs paper fill) once 20 are closed, then rerun round 169 at that cost",
+   "why": "Round 169's verdict turns on cost: passes at 0.2% round trip, fails at 0.3%. 4 live level trades so far paid 0.09-0.30 pt more than their paper P&L.",
+   "source": "improver 2026-12-13 round 169",
+   "status": "open",
+   "family": "patient_levels",
+   "added": "2026-12-13",
+   "updated": "2026-12-13",
+   "proof": "20+ closed live patient_level trades; if the measured round trip is <= 0.2%, rerun research/round169_patient_levels_sim.py and ship the record into earned_records.json"
+  },
+  {
+   "id": "imp-20261205-4",
+   "what": "Data requests for the bot: FINRA short-interest history back to 2016, and 8-K item numbers on saved filings",
+   "why": "Data audit Dec 5: memory/short_interest.json has 13 months only, too short for both halves; saved SEC filing events carry no item numbers, so the 8-K item test can't run. Both need direct calls from the VM. Dec 16: the reader exists (datareq.py); next step is filing each file's address from the official page it appears on in research/data_requests.json.",
+   "source": "data audit, Dec 5",
+   "status": "open",
+   "family": "data_audit",
+   "added": "2026-12-05",
+   "updated": "2026-12-16"
+  },
+  {
+   "id": "imp-20261215-1",
+   "what": "CPI and PCE past days: the seed file has 7 February CPI days that aren't CPI releases (2017-02-13, 2019-02-11, 2020-02-11, 2021-02-08, 2022-02-08, 2023-02-10, 2024-02-09: likely BLS seasonal-factor revision vintages in ALFRED) and PCE 2018-12-21 / 2025-12-23 not in the Cleveland Fed's release record",
+   "why": "130 of 137 seed CPI days match the nowcast chart's release days; the 7 extra Feb days dilute the CPI card's test with non-release days",
+   "source": "Improver Dec 15 (nowcast chart parse vs history_seed.json)",
+   "status": "shipped",
+   "family": "event_cards",
+   "added": "2026-12-15",
+   "updated": "2026-12-17",
+   "proof": "check each against BLS's release schedule archive; drop non-release days in events.build_seed (or past_days) with a t50 check; rerun the CPI card",
+   "result": "fixed Dec 17: last vintage of a month; 130 days, all match the nowcast record. PCE's 2 left as is: 2018-12-21 was a real BEA release (the chart dates it 12-24); 2025-12-23 unverified, 1 day of 130"
+  },
+  {
+   "id": "imp-20261216-1",
+   "what": "Spend: the bot's AI spend passed its $17 budget (total $17.19 on Dec 16, $12.90 this month; pm $4.61 and scout $2.07 the biggest roles)",
+   "why": "The house rule says nothing may push spend past $17; the prepaid credit question is Faudel's (flagged Dec 10). For the Improver: find which roles' calls add least to graded outcomes and test trimming them, so the desk runs inside the budget without his decision.",
+   "source": "Improver Dec 16 review",
+   "status": "benched",
+   "family": "agents",
+   "added": "2026-12-16",
+   "updated": "2026-12-17",
+   "proof": "per role: calls and cost vs graded calls (state calls/track); a cut passes if no graded call the desk acted on came from the trimmed calls in the last 30 days",
+   "result": "premise wrong: all-time spend vs the monthly budget ($25 since Dec 2). Credit runway (about Dec 29 at $0.94/day) is Faudel's; the 80% alert covers it"
   },
   {
    "id": "imp-20261214-1",
@@ -54,27 +77,6 @@
    "added": "2026-12-03",
    "updated": "2026-12-15",
    "result": "Dec 15: the nowcast page's own chart file (nowcast_month.json, read off the page Dec 14) is fetched with the evening read, raw copies kept on the VM's disk, parsed into memory/cleveland_nowcast.json 'history': final nowcast before each release vs actual, 2013-07 on. CPI and PCE cards now split past days by the core miss. Core CPI hotter than nowcast: uranium miners -0.76% vs +0.63% cooler, t -2.63 (2016-20 -0.85, 2021-26 -2.89), under the event_cards bar ~3.2: shown on the card, no trade."
-  },
-  {
-   "id": "imp-20261213-3",
-   "what": "Measure the real cost of Patient Level trades from the live book (realistic_pnl vs paper fill) once 20 are closed, then rerun round 169 at that cost",
-   "why": "Round 169's verdict turns on cost: passes at 0.2% round trip, fails at 0.3%. 4 live level trades so far paid 0.09-0.30 pt more than their paper P&L.",
-   "source": "improver 2026-12-13 round 169",
-   "status": "open",
-   "family": "patient_levels",
-   "added": "2026-12-13",
-   "updated": "2026-12-13",
-   "proof": "20+ closed live patient_level trades; if the measured round trip is <= 0.2%, rerun research/round169_patient_levels_sim.py and ship the record into earned_records.json"
-  },
-  {
-   "id": "imp-20261205-4",
-   "what": "Data requests for the bot: FINRA short-interest history back to 2016, and 8-K item numbers on saved filings",
-   "why": "Data audit Dec 5: memory/short_interest.json has 13 months only, too short for both halves; saved SEC filing events carry no item numbers, so the 8-K item test can't run. Both need direct calls from the VM. Dec 16: the reader exists (datareq.py); next step is filing each file's address from the official page it appears on in research/data_requests.json.",
-   "source": "data audit, Dec 5",
-   "status": "open",
-   "family": "data_audit",
-   "added": "2026-12-05",
-   "updated": "2026-12-16"
   },
   {
    "id": "imp-20261211-1",

@@ -582,6 +582,25 @@
    "family": "sources",
    "commit": "f6eef9e",
    "for": "imp-20261214-1"
+  },
+  {
+   "id": "imp-20261215-1",
+   "at": "2026-12-17 19:31",
+   "by": "improver",
+   "kind": "fixed",
+   "what": "CPI cards no longer count BLS's early-February seasonal-factor revision days as CPI releases (the last ALFRED vintage of a month is the release)",
+   "why": "7 of the seed's 137 CPI days (2017-02-13 ... 2024-02-09) weren't releases; after the fix all 130 match the Cleveland Fed's release record and none is lost. Card on clean days: miners t +0.25 -> -0.28, power producers 1.75 -> 1.52, S&P 0.48 -> 0.25; the nowcast surprise split is unchanged (t -2.63); verdict still nothing. 3 trials, event_cards. t50 checks it.",
+   "family": "event_cards",
+   "commit": "097e188"
+  },
+  {
+   "id": "imp-20261216-1",
+   "at": "2026-12-17 19:31",
+   "by": "improver",
+   "kind": "benched",
+   "what": "Spend trim benched: its premise was wrong. I compared the bot's all-time AI spend ($17.19) with a monthly budget",
+   "why": "The approved budget is $25 a month (Faudel, Dec 2; config research_budget) with each part pausing alone at its cap. December so far $13.88, islands' own $10 apart. The real limit is the prepaid credit: $18.17 of $29.50 used (62%) at about $0.94 a day, so the 80% alert to Faudel comes around Dec 23 and the credit runs out about Dec 29 unless he adds some. That is his call; the ledger already stops the agents and the rules keep trading.",
+   "family": "agents"
   }
  ]
 }
