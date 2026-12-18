@@ -879,3 +879,12 @@ Rotation: 1 insiders/holders -> 2 government/regulators -> 3 people -> 4 idea la
 - Next run: thread 1 (insiders: Form 4s Dec 17-18 from the bot's feed). Record first: Dec 18 S&P index day outcome, PJM
   auction results Dec 22, Exelon EL27-11 comments Dec 21, AP1000 renewal reissue (FR 2026-24698, data request), Oklo founders'
   10b5-1 plan from Jan 12. Thread 4 still blocked (no halts_history.csv / EIA power files).
+
+## 2026-12-18 ~16:45 UTC, thread 1 (insiders: quick check)
+- Owner questions: none open. price files: LINKED (not read). Web: two searches, one page read.
+- nothing new: the bot's Form 4 feed (updated Dec 17 17:35) has nothing filed after Dec 15 (Oklo tax-cover sales, on file); last
+  P rows are still the Dec 11 UEC cluster. A Stocktwits "Energy Fuels leadership buys" item is from Jul 10 2026 (Bhappu 74,000 sh
+  at $13.08 Jul 7, Hansen 4,000 at $12.695 Jul 8; already in the feed). Search surfaced no new 13D/13G. No fact, no test, 0 variants.
+- Next run: thread 2 (government). Record first: Dec 18 S&P index day outcome, PJM auction results Dec 22, Exelon EL27-11
+  comments Dec 21, AP1000 renewal reissue (FR 2026-24698, data request), Oklo founders' 10b5-1 plan from Jan 12. Thread 4 still
+  blocked (no halts_history.csv / EIA power files).
