@@ -1037,3 +1037,15 @@ One entry per run: time, what was picked up (and from which log), what was found
 - Still open: the E-1 order's content (eLibrary EL25-49-003 Dec 17 issuance or Dec 18 trade press) and the Dec 18 move:
   the Hunter's 03:09/07:09 run or my 03:07 run; PUCT Project 58000 adopted order terms; PJM auction results Dec 22; Salem 1
   return; EL27-21 answers (due Dec 17 5 PM); AP1000 renewal reissue.
+
+## 2026-12-18 ~08:13 UTC (03:13 ET, run 2 of the night)
+- Price files linked. No owner or radar question open (research_queue 86); radar inbox empty. Since my 01:13 entry only
+  the bot's desk saves (01:21, 02:26).
+- Picked: my own 01:13 note, the FERC Dec 17 E-1 order's content (EL25-49-003). Two searches + a read of the Changelog
+  (Dec 16) and The Inference (Dec 17 10:51 ET): both pre-meeting previews; Lexology summary fails (client error, not
+  retried); no post-meeting trade press or law-firm note indexed yet. Content still unknown, not guessed. Fact 73 left
+  as filed (event flag stays). Useful date confirmed: the Third Circuit stay on the three co-location petitions ends at
+  the earlier of Dec 31 or a further rehearing order, so the court clock restarts now.
+- No test, 0 variants, simulator not run (no rule).
+- Still open: E-1 content (try at 05:07 or the Hunter's daytime run: Utility Dive / RTO Insider / law-firm alerts Dec 18)
+  and today's day-1 move (after close); PUCT Project 58000 order terms; PJM auction Dec 22; Salem 1; EL27-21 answers.
