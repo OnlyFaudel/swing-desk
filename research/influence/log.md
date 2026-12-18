@@ -692,3 +692,19 @@ Dec 7 JBIC/NEXI + LEU investor day, Dec 11 CR, Dec 15 PJM auction, Dec 21 EL27-1
   CourtListener NuScale securities docket (lead-plaintiff deadline Jan 11); LDA Q4 LD-2s after Jan 20.
 - Next run: thread 2 (regulators and dockets). First check: Dec 17 PUCT and FERC open-meeting outcomes (58000 by Dec 31),
   Dec 21 EL27-11 comments, Dec 22 PJM BRA results, Hazle Twp result, Piketon lease (Dec 31).
+
+## 2026-12-18 16:50 ET, thread 2 (regulators and dockets): one Texas item, Dec 17 PUC outcome still unverified
+- Quick check (3 searches, 1 fetch round): FERC results were the Dec 18 2025 co-location order and its 2026 follow-ups (on file).
+  Texas turned up one item not on file: ERCOT told the PUC on Dec 7 it wants to quickly energize nine Batch Zero data centers
+  (~5 GW peak; Build.inc Dec 8 citing RTO Insider), a request with no approval, date or named project. The Dec 17 outcome is
+  still unconfirmed: only an event listing (hulicalendar) says energization resumes for qualifying base-load data centers and
+  the wider queue study slips to an October 2027 report. The FourWeekMBA "182 days" page would not load.
+- Written: UPDATE on the "Texas data-center freeze: the decision calendar" desk fact; map.json ERCOT entry. Verdict: context
+  for VST/NRG/CEG, no trade signal; the Jan 19 moratorium is still the main Texas risk. Price files linked; no test, 0 variants.
+- DATA REQUESTS FOR THE VM (still open): PUCT Dec 17 open-meeting minutes and Project 59142 filings Dec 7-18 (ERCOT's
+  nine-load request, any PUC action); Project 58000 order; Project 59999 filings; FERC eLibrary EL27-21 issuances Dec 7-18 and
+  EL26-67 answers; Calvert County BOCC agendas Dec 2026-Feb 2027; Hazle Township Dec 7 minutes; EDGAR SC 13D/13G Dec 1-18
+  (NuScale 13G); USAspending DOE awards to our names Dec 1-18; CourtListener NuScale securities docket (lead-plaintiff
+  deadline Jan 11); LDA Q4 LD-2s after Jan 20.
+- Next run: thread 3 (political money and lobbying). First check: Dec 17 PUC outcome / Project 59142, Dec 21 EL27-11 comments,
+  Dec 22 PJM BRA results, Hazle Twp result, Piketon lease (Dec 31).
