@@ -229,8 +229,24 @@ def dated(days=45, today=None):
         if d < today:
             continue
         tk = (m.get("tickers") or m.get("readthrough") or [""])[0]
-        out.append({"date": m["date"], "ticker": tk, "what": f"{m['project']}: {m['what']} ({m.get('label')})", "kind": "license"})
+        out.append({"date": m["date"], "ticker": tk, "what": f"{m['project']}: {m['what']} ({m.get('label')})", "kind": "license",
+                    "lkind": m.get("kind")})
     return out
+
+
+PAST = os.path.join(os.path.dirname(os.path.abspath(__file__)), "research", "licensing", "past_actions.json")
+
+
+def past_action_days(kind, today=None, past=None, cal=None):
+    """Past days the agency finished an action of this licensing kind, since 2016: research/licensing/past_actions.json
+    (official pages, hand-kept) plus the calendar's track_record actual dates. Dec 18 2026: license cards found no past
+    days at all (the shared seed has none), so every one said "no test yet"."""
+    today = today or dt.date.today()
+    past = _load_json(PAST, {}) if past is None else past
+    cal = calendar() if cal is None else cal
+    days = {a["date"] for a in past.get("actions") or [] if a.get("kind") == kind and a.get("date")}
+    days |= {t["actual"] for t in cal.get("track_record") or [] if t.get("kind") == kind and t.get("actual")}
+    return [{"day": d} for d in sorted(days) if "2016-01-01" <= d < str(today)]
 
 
 def checkpoints(mid, reach=None):

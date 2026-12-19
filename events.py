@@ -321,7 +321,7 @@ def ours(today, days=45):
         import licenses
         for m in licenses.dated(days, today):
             out.append({"kind": "license", "title": m["what"][:140], "when": m["date"], "source": "research/licensing/calendar.json",
-                        "tickers": [m["ticker"]] if m.get("ticker") else []})
+                        "tickers": [m["ticker"]] if m.get("ticker") else [], "lkind": m.get("lkind")})
     except Exception as e:
         out.append({"kind": "error", "title": f"licensing calendar unreadable ({type(e).__name__})", "when": str(today), "source": ""})
     return out
@@ -1092,6 +1092,10 @@ def make_cards(cal, hist, track, R, today, events_, held_groups=(), latest_gdp=N
         if own:
             days = earnings_days(own, today, earn_doc)
             rx, rx_odds = reactions(days, R, span=EARN_SPAN, own=own), reactions(days, R)
+        elif e["kind"] == "license" and e.get("lkind"):
+            import licenses  # Dec 18: past actions of the same licensing kind (NRC's own records), close before to close after
+            days = licenses.past_action_days(e["lkind"], today)
+            rx, rx_odds = reactions(days, R, span=EARN_SPAN), reactions(days, R)
         else:
             days = past_days(e["kind"], hist, track, today=today, stage=e.get("stage", ""), seed=seed)
             rx = reactions(days, R)
@@ -1102,6 +1106,13 @@ def make_cards(cal, hist, track, R, today, events_, held_groups=(), latest_gdp=N
             r0 = rx.get(own) or {}
             extra["note"] = (f"Past days: {own}'s results filings on EDGAR, close before to close after (times not on file)"
                              + ("; none before 2021, so 2016-20 can't confirm a trade" if (r0.get("first") or "2021") >= "2021" else "")
+                             + ".")
+        elif e["kind"] == "license" and e.get("lkind"):
+            extra["expected"] = "a licensing action has no number to beat; the card shows past actions of the same kind"
+            extra["note"] = (f"Past days: the agency's finished {e['lkind'].replace('_', ' ')} actions on file "
+                             f"(research/licensing/past_actions.json, from the NRC's own records), close before to close after; "
+                             f"other companies' plants, so this measures the sector's reaction, not the company's"
+                             + ("; under 3 before 2021, so 2016-20 can't confirm a trade" if sum(1 for d in days if d["day"] < "2021") < 3 else "")
                              + ".")
         elif e["kind"] == "gdp":
             adv = e.get("stage") in ("advance", "initial", "")

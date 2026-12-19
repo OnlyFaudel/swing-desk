@@ -532,3 +532,30 @@ what's next.
   - Agents and playbook: nothing new tonight.
 - Next: EIA Electric Power Monthly release history (top); Patient Levels cost check (5 of 20 live trades);
   FINRA/ERCOT addresses for the data-request file.
+
+## 2026-12-18 19:07, Friday
+
+- Price files: linked. Rollbacks: none since Dec 17 (bot entries are starts only; last new code Dec 17 20:05). Watchdog
+  and rule_errors empty. Claim checks: nothing new. One open event request: "build the test for license cards"
+  (Duane Arnold's final EA, queued Dec 17, 0 past releases).
+- **Shipped: license cards get a past-days test** (imp-20261218-1, 6 trials in event_cards). License cards read no past
+  days at all (the shared seed has none). Now an operating-licensing milestone is measured on the 13 subsequent licence
+  renewals the NRC issued 2019-2026, from its own Completed Applications table (research/licensing/past_actions.json,
+  each row sourced to nrc.gov), plus the calendar's track_record dates of the same kind (Palisades' Apr 5 2026 relief
+  requests, a Sunday, so it drops out). Two sessions, close before to close after: miners -1.81% avg, up 23% (t -1.25,
+  size t 1.39); power -1.12% (t -0.92, size t 1.68); S&P -0.37%; all under the card's bar 2.00 -> nothing. Only 2 days
+  fall in 2016-20, and the card says so. Caveat in the card: other companies' plants, so it measures the sector, not
+  NEE. Duane Arnold's milestone is no longer in licenses.dated as of tonight (its date or status moved in the log), so
+  the re-requested card posts for the next operating-licensing milestone. t50 fails without it (no past_action_days);
+  suite ALL PASSED 79 (requirements.txt installed again in this container).
+- Review:
+  - Trades: 2 closed, both panic_rebound after 6 sessions: LEU +6.7% (73.79 -> 78.73), UUUU +5.96%. 25 in all.
+  - Misses: URG +11.5% (2.6x usual), AMD (third in 4 weeks, with the Hunter), GEV; nothing new to test here.
+  - Skipped setups: none logged today.
+  - Exits: both 6-session time exits sold winners; nothing new to test on two trades.
+  - Sizing: panic_rebound still New (60 bets, t 1.86 vs 2.92). Twin +1.76% vs our book -0.59% since Dec 1 (1 of 3
+    weeks, twin worst drop -9.2% vs ours -2.6%).
+  - Sources: the NRC's SLR table is a new official source (hand-kept rows, no parser yet).
+  - Agents and playbook: nothing new tonight.
+- Next: past actions for the other licensing kinds (new reactors, fuel facilities, CNSC; Belews Creek's draft EIS card
+  is due Dec 31); EIA Electric Power Monthly history; Patient Levels cost check.

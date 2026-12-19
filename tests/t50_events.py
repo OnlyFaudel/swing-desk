@@ -398,5 +398,30 @@ fake = types.SimpleNamespace(load=lambda tk, s_, e_, f: pd.DataFrame(
 tr = E.traded_only(fake, ["TLN"], "2017-01-10")
 check(tr["TLN"].isna().sum() == 3 and tr["TLN"].iloc[3] == 0.05, "volume-0 days are not 0% days")
 
+# license cards (Dec 18, imp-20261218-1): past actions of the same licensing kind from the NRC's own table, not "no test yet"
+import licenses as L
+pa = {"actions": [{"kind": "nrc_operating_licensing", "date": d} for d in
+      ["2019-12-04", "2020-03-05", "2021-05-04", "2024-08-28", "2024-12-30", "2025-03-31", "2025-06-30", "2025-09-29",
+       "2025-12-11", "2025-12-16", "2026-04-23", "2026-04-28", "2026-06-11"]] + [{"kind": "nrc_new_reactor", "date": "2024-09-16"}]}
+ld = L.past_action_days("nrc_operating_licensing", dt.date(2026, 12, 18), pa, {"track_record": [
+    {"kind": "nrc_operating_licensing", "actual": "2026-04-05"}, {"kind": "nrc_operating_licensing", "actual": None},
+    {"kind": "nrc_operating_licensing", "actual": "2027-01-05"}]})
+check(len(ld) == 14 and ld[0]["day"] == "2019-12-04" and "2026-04-05" in {x["day"] for x in ld} and "2024-09-16" not in {x["day"] for x in ld},
+      f"a kind's past actions: the file's rows and the track record's past actual dates, nothing of another kind or future ({len(ld)})")
+real = L.past_action_days("nrc_operating_licensing", dt.date(2026, 12, 18))
+check(len(real) >= 13 and all(a.get("source", "").startswith("https://www.nrc.gov/") for a in L._load_json(L.PAST, {})["actions"]),
+      f"the file on disk has the NRC's 13 subsequent renewals, each sourced to nrc.gov ({len(real)})")
+_orig = L.past_action_days
+L.past_action_days = lambda kind, today=None: ld if kind == "nrc_operating_licensing" else []
+RL = R.copy()
+le = {"id": "license-2026-12-21-duane-arnold", "kind": "license", "title": "NextEra Duane Arnold restart: NRC final EA", "when": "2026-12-21",
+      "source": "research/licensing/calendar.json", "tickers": ["NEE"], "lkind": "nrc_operating_licensing"}
+lc, _, _ = E.make_cards({"events": [le], "past": []}, [], [], RL, dt.date(2026, 12, 18), [le])
+L.past_action_days = _orig
+lt = E.card_text(lc[0])
+check(lc[0]["verdict"]["call"] in ("nothing", "trade", "hedge") and max(r.get("n", 0) for r in lc[0]["reactions"].values()) >= 8,
+      f"the Duane Arnold card has its test ({lc[0]['verdict']['call']}; was 'no test yet', 0 past releases)")
+check("past_actions.json" in lt and "2016-20 can't confirm" in lt and len(lt) < 1300, "the card says what's measured and that 2016-20 is thin")
+
 print("t50 OK" if ok else "t50 FAILED")
 sys.exit(0 if ok else 1)
