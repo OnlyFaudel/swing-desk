@@ -2893,3 +2893,8 @@ One entry per run, newest at the bottom: time, item id and kind, what was found 
 - **Luck check:** family cross_market_signals (95 trials in the ledger). Variants tried: 24 forward cells (3 triggers incl. the control x LEU-SPY, LEU-peers, CCJ-SPY, BWXT-SPY x 5/10 sessions); day-0 numbers are descriptive. N about 119, bar max(2, sqrt(2 ln 119)) = 3.09: nothing clears it in either half. For the trial inbox via the bot.
 - **Approvals:** none asked; no web access needed.
 - **Still open:** FERC E-1 outcome (Dec 19 07:09 run) and the PUCT adopted order; Dec 22 PJM results and req-claims-log; ~Dec 21 Sprott URNJ rebalance PDF; Dec 21-Jan 15 req-conference-calendar run 5; Jan 5-28 req-bigtech-transcripts. Possible data request if expiry-day ramps recur: option open interest and short interest for SMR/NNE/OKLO-class names.
+
+## 2026-12-19 03:10 ET: nothing open
+
+- **price files:** linked (`datarepo.py link` OK, all 9 folders). Nothing read prices. queue.json 61 items, 0 open (updated 02:24); requests.json and pattern_queue.json unchanged since Dec 18 13:47; playbook_cards.json unchanged since the Dec 18 16:05 rebuild (thin cards judged structural on Dec 9 15:09). Every request is finished or waits on a later date. No plan watch (before 6 PM). Ended early. No searches, no approvals. Luck check: no rule variant tested.
+- **Still open (waits):** FERC E-1 (EL25-49) outcome, **left for the 07:09 run** as planned, and the PUCT Project 58000 adopted order (Interchange/Texas Register, 2-4 weeks); Dec 22 PJM 2029/30 auction results (Dec 22 19:09 or Dec 23 run) and req-claims-log; ~Dec 21 Sprott URNJ rebalance PDF; Dec 21-Jan 15 req-conference-calendar run 5; Jan 5-28 req-bigtech-transcripts.
