@@ -908,3 +908,12 @@ Rotation: 1 insiders/holders -> 2 government/regulators -> 3 people -> 4 idea la
 - Next run: thread 1 (insiders: Form 4s Dec 17-19 from the bot's feed, NNE chairman's 10b5-1 sales from ~Dec 23). Record first:
   PJM auction results Dec 22, Exelon EL27-11 comments Dec 21, AP1000 renewal reissue (FR 2026-24698, data request), Oklo founders'
   10b5-1 plan from Jan 12, any NRC release after 26-085. Thread 4 still blocked (no halts_history.csv / EIA power files).
+
+## 2026-12-19 ~16:45 UTC, thread 1 (insiders: quick check)
+- Owner questions: none open. price files: LINKED (not read). Web: two searches, no fetch.
+- nothing new: the bot's Form 4 feed (updated Dec 18 17:32) still has nothing filed after Dec 15 (Oklo tax-cover sales, on file);
+  last P rows are the Dec 11 UEC cluster (Melbye, Man; on file). Searches surfaced no new insider buy and no dated new 13D/13G
+  in our names. No fact, no test, 0 variants.
+- Next run: thread 2 (government). Record first: Exelon EL27-11 comments Dec 21, PJM auction results Dec 22, NNE chairman's 10b5-1
+  sales from ~Dec 23, AP1000 renewal reissue (FR 2026-24698, data request), Oklo founders' 10b5-1 plan from Jan 12, any NRC release
+  after 26-085. Thread 4 still blocked (no halts_history.csv / EIA power files).
