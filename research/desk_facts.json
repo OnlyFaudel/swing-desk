@@ -4699,6 +4699,47 @@
    ],
    "answers_question": "Radar: Test whether a broad AI-chip rally day (Nvidia up 6%+ with the S&P up 2%+) lifts LEU more than peers like CCJ and BWXT, and whether those gains hold 5 sessions later. The desk's AI-power rule already covers power names; this checks the fuel chain.",
    "source": "research/hunt/log.md 2026-12-18 23:09 ET; research/hunt/radar_leu_nvda_test.py; research/round177_leu_chip_rally_check.py; official daily prices to 2026-12-18"
+  },
+  {
+   "topic": "Turn-of-the-month effect (month-end pension/payroll money: hold the basket only from the month's last session through the first 2-3 of the next, and avoid the 'dash for cash' days before it), our names and the wide set (weekly research round 178, 2026-12-19)",
+   "answer": "A family the ledger had never tested (no turn-of-month entry; month_of_quarter and holidays_quarters_earnings are different calendars). Test: research/round178_turn_of_month.py (JSON next to it), official daily prices 2016-26 (no earlier official source), halves 2016-20 and 2021-26, 0.2% round-trip cost, 130 month ends. Calendar-only rule, known years ahead (no look-ahead): buy at the close of the session before the window, sell at the window's last close. WINDOWS: W1 -1..+3 (classic Lakonishok-Smidt), W2 -1..+2, W3 -3..+3, W4 +1..+3, W5 -6..-2 (Etula et al. 2020 'dash for cash' weakness, an avoid rule). UNIVERSES: core 10, our 84 (core + related), and the wide set (every other stock in data/daily, price > $3 and $5M/day traded at entry) as the independent check; SPY as reference. Each window is one observation (clustered by window). TIMING (edge over holding the field = mean daily return inside the window minus the same stocks' mean daily return on the month's other days), 2016-20 / 2021-26: W1 core 10 +31.9 bp/day (t 1.43) / +12.8 (t 0.59); W2 core 10 +28.5 (t 1.29) / +33.5 (t 1.36), all years t 1.86; W1 our 84 +10.5 (t 1.06) / +3.7 (t 0.45); W1 wide +7.7 (t 0.76) / +6.8 (t 0.76); W4 wide +14.7 (t 1.28) / +10.7 (t 0.95); SPY W1 +3.0 (t 0.39) / +2.3 (t 0.37). Bar for 15 trials: t 2.33. No cell clears it in either half. VS SPY after cost: W1 core 10 +0.95% (t 1.75) / +0.31% (t 0.45) per window; our 84 and the wide set about 0. Luck bar: the W1 window beat only 54% of same-length blocks elsewhere in the month for the core 10 (50% = luck). Dash for cash (W5): core 10 -1.07% vs SPY (t -2.98) in 2016-20 but +0.36% in 2021-26: the halves flip, not a rule. WHOLE-ACCOUNT SIMULATOR (round64_darwin_sweep, WIDE=1 RES=0.1 SLOTSWAP=sharp GMIN=0.06, from 2016-10-17; core 10 bought at the close of session -2, sold at +3): baseline 37.5%/yr (16-20 29.5, 21-26 43.9), worst -34.4%; at 15% of the account 38.6 (29.1 / 46.2), worst -34.5; at 30% 39.0 (30.1 / 46.3), worst -34.7. But the month-end trades themselves made about 0% after costs (+0.09% / +0.03% per trade at 15%; +0.01% / -0.02% at 30%; medians -0.24% to -0.27% in 2021-26): the account's change comes from the other rules' trades shifting (fewer AI-day and panic buys). A mid-month placebo (same 4-session hold around the 15th) moved the account the other way, 35.0%/yr at 15% and 33.3% at 30%: that path shuffling alone swings the account 2-4 points a year, so the +1 to +1.5 is not evidence for the rule. Trials: 17 (15 cells + 2 simulator sizes; the 2 placebos are controls) recorded in research/trials_inbox.json as family turn_of_month (id weekly-20261219-turnofmonth).",
+   "verdict": "Rejected: our stocks do slightly better around month ends, but no window clears the luck bar in either half (best t 1.36 vs 2.33), the wide set and SPY show almost nothing in 2016-26, and inside the account the month-end trades made about 0% after costs.",
+   "status": "rejected",
+   "tickers": [
+    "CCJ",
+    "NXE",
+    "UEC",
+    "DNN",
+    "UUUU",
+    "LEU",
+    "BWXT",
+    "CEG",
+    "VST",
+    "TLN"
+   ]
+  },
+  {
+   "topic": "Weekly sector round-up, week of Dec 14 - Dec 19 2026: what changed, what did not, and the dated calendar Dec 21 - Jan 15 (weekly research, read Dec 19)",
+   "answer": "URANIUM: flat. MeltValue's 5 PM New York reference price $89.85/lb on Dec 17 and Dec 18 (week +0.11% from $89.75 on Dec 11; month to date -0.33% from $90.15 on Nov 30; year to date +10.1% from $81.62; 52-week range $78.04-$93.42) (meltvalue.com). Term price: an analyst note of Dec 9 (Asymmetric Research via zerohedge) cites UxC term at a new nominal high of $98/lb in November. No TradeTech or UxC weekly print readable (uranium.info needs a login). SPROTT TRUST: sprott.com could not be read this week (fetch refused); last read Dec 11: ~18.5% discount, 81.70M lb, no purchases. Data request for the bot: SPUT's daily NAV, price and pounds from sprott.com. SUPPLY: no new Kazatomprom or Cameco production news this week; the Nov 23-26 Kazatomprom management shake-up (see its own fact) still has guidance unchanged; the Dec 9 analyst note recalls that the 2022 management exodus was followed by a guidance cut in early 2024, a watch item for Kazatomprom's next operations update (usually early February; date not confirmed). Kazatomprom-Kairos supply deal Dec 15 (own fact). SMRs AND FUEL: Rothschild & Co Redburn started coverage Dec 15: NuScale Sell ($1.60 target), Oklo Sell ($12), Centrus Neutral ($66.50), X-Energy Buy ($12); Oklo fell about 5% that day (247wallst, leprivatebanker Dec 18). Oklo and Lightbridge (LTBR) expanded their fuel MOU on Dec 17 (fuel supply, recycling, isotopes, through Dec 31 2029, feasibility studies in 2027, no binding commitment); Oklo ended up about 12% on the week ($20.69 midday Dec 18) but still -71% year to date (247wallst Dec 18). Year to date as of Dec 16: NuScale -81% ($2.65), Oklo -75%, Centrus -72% ($67.68), Constellation -29% ($247.64) (leprivatebanker Dec 18). Earlier: Bank of America cut Oklo's target $80 -> $40 and NuScale's $12 -> $4 on Dec 1 (first Aurora start now assumed 2029). NRC / DOE: no NRC news release in December (latest Nov 30: GLE Paducah laser enrichment licence); no new DOE loan this week (latest: Constellation up to $5B Oct 27, Vistra up to $4.2B Oct 2026; $17.5B AP1000 supply-chain loans Jun 23) (nrc.gov, energy.gov). DEALS: no new hyperscaler deal with CEG, VST or TLN found. Not read (fetch refused, skipped): sprott.com, Interfax Dec 15, a Seeking Alpha sector wrap. CALENDAR: Mon Dec 21 S&P rebalance effective (none of ours) and comments due on Exelon's PJM complaint; Tue Dec 22 PJM 2029/30 capacity-auction results (cap $337.83/MW-day); Thu Dec 24 half day, Fri Dec 25 closed; Mon Dec 28 KHNP uranium tender bids; by Dec 31 Texas transmission cost rule (one source), DOE Piketon decision for Centrus, Energy Fuels' Donald decision; Fri Jan 1 closed, Eggers starts as CEG President/COO, Oklo founders' 10b5-1 sales may start; Jan 8-11 China rare-earth pause ends (UUUU); Jan 14 Texas PUC meeting. No earnings from our names found before late January.",
+   "verdict": "A quiet week for our core names: uranium flat at about $90, no NRC or DOE action, no new power deal; the moves were in the SMR names (a Sell initiation on Oklo and NuScale, then an Oklo bounce on a non-binding Lightbridge fuel MOU), and the next dated catalyst is PJM's auction result on Tue Dec 22.",
+   "status": "event",
+   "tickers": [
+    "CCJ",
+    "NXE",
+    "UEC",
+    "DNN",
+    "UUUU",
+    "LEU",
+    "BWXT",
+    "CEG",
+    "VST",
+    "TLN",
+    "OKLO",
+    "SMR",
+    "NNE",
+    "LTBR"
+   ],
+   "expires": "2027-01-15"
   }
  ],
  "format": "Each fact: topic, answer (full evidence), verdict (one line), status (live | practice | rejected | context | event | ops), tickers, roles, optional expires (YYYY-MM-DD). factbook.py sends each agent the full answer only for the few facts relevant to what it is looking at, one line for the rest, and the rejected ideas as a do-not-propose list."
