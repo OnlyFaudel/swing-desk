@@ -1060,3 +1060,21 @@ One entry per run: time, what was picked up (and from which log), what was found
 - No test, 0 variants, simulator not run (no rule).
 - Still open: E-1 content (the Hunter's daytime run: Utility Dive / RTO Insider / law-firm alerts, or PJM's FERC-orders
   page) and today's day-1 move after close; PUCT Project 58000 order terms; PJM auction Dec 22; Salem 1; EL27-21 answers.
+
+## 2026-12-19 ~08:07 UTC (03:07 ET, run 2 of the night)
+- Price files linked. Owner questions: none open (research_queue 93). One radar question open: "Test whether a broad
+  AI-chip rally day (Nvidia up 6%+ with the S&P up 2%+) lifts LEU more than CCJ and BWXT..." (Dec 18). The Hunter tested
+  it at 23:09 ET (answers.json, rejected) but filed no desk fact, so the queue still showed it open and its 24 variants
+  were not in the trial inbox.
+- Picked: that radar question, as an independent check plus the desk fact that closes it.
+- Found (research/round177_leu_chip_rally_check.py, official daily, 2016-20 / 2021-26, different design: SMH +4% and
+  S&P +2%, de-overlapped, beta-adjusted, peers CCJ/BWXT/URA, control and loose triggers): day-0 LEU beta-residual +2.54%
+  (t 0.6) / -0.26% (t -0.3): the jump is beta, as the Hunter found. Next 5 sessions LEU beta-adjusted -3.17% (t -0.7) /
+  -3.72% (t -1.6) vs +0.60% / +0.78% normal; gone by 10 sessions (-0.75% / -0.18%); the loose trigger (SMH +3%, S&P
+  +1.5%, 49 days in 2021-26) shows no give-back (+0.56%). Nothing near the ~3.1 luck bar.
+- Verdict: rejected desk fact filed with answers_question = the radar text (no fuel-chain rule; don't chase LEU at the
+  close of a chip-rally day; AI-power rule unchanged). Trial inbox: Hunter 24 + mine 18 (cross_market_signals).
+  Simulator not run (no rule).
+- Still open: FERC Dec 17 E-1 order content (Hunter's 07:09 run); PUCT Project 58000 order terms; PJM auction results
+  Dec 22; Salem 1 return; Sprott NAV-history data request. Note for the Hunter: answers.json alone doesn't close a queue
+  item; the bot needs a desk fact with answers_question.

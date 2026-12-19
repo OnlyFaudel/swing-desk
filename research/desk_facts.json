@@ -4680,6 +4680,25 @@
     "UUUU"
    ],
    "expires": "2027-01-20"
+  },
+  {
+   "topic": "AI-chip rally days and LEU (the fuel chain): does LEU jump more than CCJ/BWXT, and does it hold 5 sessions? (Radar question Dec 18; Hunter test + Night Shift independent check, Dec 19 2026)",
+   "answer": "Official daily prices, 2016-20 and 2021-26 (no official source before 2016), entry at the rally-day close, 0.2% cost, one point per day. HUNTER (research/hunt/radar_leu_nvda_test.py, Nvidia +6% and S&P +2%, 9 / 14 days, latest Dec 17 2026): day 0 LEU minus the CCJ/BWXT average -0.22% / +3.88% (t 2.3), but after each stock's 60-day beta to the S&P LEU's excess is +0.82% (t 0.3) / -0.03% (t 0.0), and plain S&P +2% days with Nvidia under +3% give LEU the same raw lead (+4.38% / +1.87%). Next 5 sessions LEU minus S&P after cost -3.71% (t -0.9) / -2.00% (t -0.6) against +1.53% / +0.77% for holding LEU any 5 sessions. NIGHT SHIFT CHECK (research/round177_leu_chip_rally_check.py, a different design: chip fund SMH +4% and S&P +2%, peers CCJ/BWXT/URA, triggers within 5 sessions of each other dropped, beta-adjusted forward returns, 10 / 21 days): day 0 LEU beta-residual +2.54% (t 0.6) / -0.26% (t -0.3), so again beta, not an AI fuel-chain effect; next 5 sessions LEU beta-adjusted -3.17% (t -0.7, up 33%) / -3.72% (t -1.6, up 30%), LEU minus peers -0.99% / -2.92% (t -1.6), against +0.60% / +0.78% for holding LEU any 5 sessions beta-adjusted; by 10 sessions the gap is gone (-0.75% / -0.18%). A looser trigger (SMH +3%, S&P +1.5%, 21 / 49 days) shows no give-back at all (+0.56% beta-adjusted over 5 sessions in 2021-26). Nothing clears the luck bar (about 3.1 at ~160 trials in cross_market_signals; best t 1.6).",
+   "verdict": "LEU's bigger jump on AI-chip rally days is just its higher market beta, and it tends to give the extra back over the next week (-2% to -4%, not significant, gone by 10 sessions and absent on milder rallies), so there is no fuel-chain rule: don't chase LEU at the close of a chip-rally day, and the AI-power rule stays on CEG/VST/TLN.",
+   "status": "rejected",
+   "tickers": [
+    "LEU",
+    "CCJ",
+    "BWXT"
+   ],
+   "roles": [
+    "researcher",
+    "strategist",
+    "pm",
+    "level"
+   ],
+   "answers_question": "Radar: Test whether a broad AI-chip rally day (Nvidia up 6%+ with the S&P up 2%+) lifts LEU more than peers like CCJ and BWXT, and whether those gains hold 5 sessions later. The desk's AI-power rule already covers power names; this checks the fuel chain.",
+   "source": "research/hunt/log.md 2026-12-18 23:09 ET; research/hunt/radar_leu_nvda_test.py; research/round177_leu_chip_rally_check.py; official daily prices to 2026-12-18"
   }
  ],
  "format": "Each fact: topic, answer (full evidence), verdict (one line), status (live | practice | rejected | context | event | ops), tickers, roles, optional expires (YYYY-MM-DD). factbook.py sends each agent the full answer only for the few facts relevant to what it is looking at, one line for the rest, and the rejected ideas as a do-not-propose list."
