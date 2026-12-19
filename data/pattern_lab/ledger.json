@@ -1,5 +1,5 @@
 {
-"trials": 39,
+"trials": 42,
 "tests": [
 {
 "date": "2026-11-30",
@@ -2056,6 +2056,167 @@
 },
 "hurdle_t": 2.71,
 "verdict": "weak"
+}
+},
+{
+"date": "2026-12-19",
+"key": "related|5|beats|dist_50d<=-15.0&ret_1d<=-5.0&spy_ret_1d>=-0.3&vol_ratio>=2.0",
+"pattern": {
+"name": "Calm-tape heavy-volume dump, deep below 50-day average",
+"conditions": [
+{
+"f": "ret_1d",
+"op": "<=",
+"v": -5.0
+},
+{
+"f": "vol_ratio",
+"op": ">=",
+"v": 2.0
+},
+{
+"f": "spy_ret_1d",
+"op": ">=",
+"v": -0.3
+},
+{
+"f": "dist_50d",
+"op": "<=",
+"v": -15.0
+}
+],
+"horizon": 5,
+"universe": "related",
+"claim": "beats",
+"why": "The market is calm, so the drop is stock-specific. Heavy volume suggests forced sellers, such as funds cutting positions or margin calls. Once they are done, price tends to snap back. This extends the calm-market drop pattern that passed (t 2.93) by adding the deep-below-trend condition.",
+"by": "hunter:reversal"
+},
+"result": {
+"trades": 108,
+"all": {
+"days": 94,
+"avg": 2.12,
+"t": 1.17,
+"won": 60
+},
+"eras": {
+"2008-18": {
+"days": 56,
+"avg": 2.27,
+"t": 1.74
+},
+"2019-26": {
+"days": 35,
+"avg": 1.63,
+"t": 0.37
+}
+},
+"hurdle_t": 2.73,
+"verdict": "weak"
+}
+},
+{
+"date": "2026-12-19",
+"key": "nuclear|10|beats|basket_ret_1d>=2.0&rel_5d<=-8.0&rsi14<=40.0",
+"pattern": {
+"name": "Basket-flush laggard bounce with VIX easing",
+"conditions": [
+{
+"f": "basket_ret_1d",
+"op": ">=",
+"v": 2.0
+},
+{
+"f": "rel_5d",
+"op": "<=",
+"v": -8.0
+},
+{
+"f": "rsi14",
+"op": "<=",
+"v": 40.0
+}
+],
+"horizon": 10,
+"universe": "nuclear",
+"claim": "beats",
+"why": "When the group rallies hard but one stock has lagged badly, sector buyers rotating in and shorts covering often catch the laggard up. The test is whether laggards catch up when the group is strong. An earlier laggard test (basket up 5%+) was weak, so this one demands an oversold RSI.",
+"by": "hunter:reversal"
+},
+"result": {
+"trades": 83,
+"all": {
+"days": 77,
+"avg": 0.89,
+"t": 0.68,
+"won": 53
+},
+"eras": {
+"2008-18": {
+"days": 27,
+"avg": -0.46,
+"t": -0.18
+},
+"2019-26": {
+"days": 47,
+"avg": 1.98,
+"t": 1.33
+}
+},
+"hurdle_t": 2.73,
+"verdict": "flipped"
+}
+},
+{
+"date": "2026-12-19",
+"key": "all|5|beats|off_low_252d<=25.0&ret_1d<=-6.0&vix>=30.0",
+"pattern": {
+"name": "Capitulation close in the lower range with extreme fear",
+"conditions": [
+{
+"f": "ret_1d",
+"op": "<=",
+"v": -6.0
+},
+{
+"f": "vix",
+"op": ">=",
+"v": 30.0
+},
+{
+"f": "off_low_252d",
+"op": "<=",
+"v": 25.0
+}
+],
+"horizon": 5,
+"universe": "all",
+"claim": "beats",
+"why": "At extreme VIX levels, forced liquidation and margin calls push stocks near their 52-week lows past fair value. Buyers who can wait are paid for providing liquidity. Past 'too rare' tests narrowed too much, so this one uses only 3 loose conditions across all 84 names to get enough signals.",
+"by": "hunter:reversal"
+},
+"result": {
+"trades": 728,
+"all": {
+"days": 133,
+"avg": 0.96,
+"t": 1.39,
+"won": 57
+},
+"eras": {
+"2008-18": {
+"days": 85,
+"avg": 1.42,
+"t": 1.5
+},
+"2019-26": {
+"days": 46,
+"avg": -0.04,
+"t": -0.04
+}
+},
+"hurdle_t": 2.73,
+"verdict": "flipped"
 }
 }
 ]
