@@ -1,5 +1,5 @@
 {
-"built": "2026-12-18 16:11",
+"built": "2026-12-19 10:11",
 "about": "The players: who the big money in our sector is, what forces their hand, and whether they turn out right (Faudel,\nNov 29 2026: \"I want the bot to understand how the big money in our sector thinks and decides... Grade the people too...\nWe follow more of the ones who are right and early, and the rest go to the bench.\" Plan, approved 9:27 PM:\nhttps://claude.ai/artifact/14NDJAzhfmwyaj2LAQZuxw).",
 "how_graded": "Grading, the same idea as our own agents: an analyst's rating or price-target change is a call on the stock against\nits group. It is right when the stock then beats its group (or lags it, for a bearish call) over 3 months, and over 6\nmonths. Measured from the close of the action day: the first-day jump is not credited, since nobody could trade it.\n\"After a run\" = the stock had already moved 10+ points the same way vs its group in the 20 days before (chasing).\nNeutral starts (Hold, Equal-Weight) and unchanged targets are logged but not graded. A grade is final once its 6 months\nare up, and is never recomputed (so grades from Yahoo's long history survive the move to Alpaca's, which starts in 2016).",
 "follow_bench_rule": "Follow / bench (players with 10+ graded calls). The luck check is the bot's own (pattern_lab's hurdle, discovery's\nhalves): with many players graded, a few look great by chance, so a record counts as skill only when its hit rate beats\nluck by z >= max(2, sqrt(2 ln N)), N = every player of that kind ever graded (68 banks -> 2.9), AND it holds in both\nits older and newer half. Every record shows how sure it is: how often luck alone does this well, and how many of the\nN would by chance. Follow = right 60%+ with a 2+ point average edge AND past the luck check (its items go to the front\nof the news queue). Bench = right half the time or less, or no average edge (its rating headlines stop reaching the\nagents unless we hold the stock or have a buy waiting; still logged and graded; back only by being right on new\ncalls). In between, including good records luck could explain -> watch. Under 10 -> new.",
@@ -36,19 +36,20 @@
 "UEC": 0.0664,
 "DNN": 0.0676,
 "CCJ": 0.0353,
-"EU (13F share)": 0.1419,
-"CCJ (13F share)": 0.0563,
-"UEC (13F share)": 0.0842,
-"NXE (13F share)": 0.1308,
-"DNN (13F share)": 0.1267,
-"SMR (13F share)": 0.0522,
-"OKLO (13F share)": 0.1077,
-"UUUU (13F share)": 0.0948,
-"URA (13F share)": 0.0416,
-"NNE (13F share)": 0.1326,
-"LEU (13F share)": 0.0841,
-"URG (13F share)": 0.0943,
-"UROY (13F share)": 0.2565
+"SMR (13F share)": 0.0948,
+"URA (13F share)": 0.0442,
+"CCJ (13F share)": 0.0572,
+"OKLO (13F share)": 0.1161,
+"DNN (13F share)": 0.1258,
+"UEC (13F share)": 0.0863,
+"LEU (13F share)": 0.0742,
+"EU (13F share)": 0.1687,
+"UUUU (13F share)": 0.0923,
+"IMSR (13F share)": 0.1776,
+"URG (13F share)": 0.095,
+"LTBR (13F share)": 0.1511,
+"NNE (13F share)": 0.121,
+"NXE (13F share)": 0.125
 },
 "source": "seed"
 },
@@ -84,18 +85,17 @@
 "UEC": 0.0501,
 "DNN": 0.0869,
 "CCJ": 0.0173,
-"EU (13F share)": 0.1622,
-"CCJ (13F share)": 0.0273,
-"UEC (13F share)": 0.0705,
-"NXE (13F share)": 0.12,
-"DNN (13F share)": 0.1706,
-"BWXT (13F share)": 0.0184,
-"SMR (13F share)": 0.13,
-"OKLO (13F share)": 0.0954,
-"UUUU (13F share)": 0.1078,
-"NNE (13F share)": 0.1659,
-"LEU (13F share)": 0.1105,
-"URG (13F share)": 0.0844
+"SMR (13F share)": 0.1128,
+"CCJ (13F share)": 0.028,
+"OKLO (13F share)": 0.097,
+"DNN (13F share)": 0.1619,
+"UEC (13F share)": 0.0651,
+"LEU (13F share)": 0.0767,
+"UUUU (13F share)": 0.1024,
+"URG (13F share)": 0.0804,
+"NNE (13F share)": 0.1224,
+"BWXT (13F share)": 0.0208,
+"NXE (13F share)": 0.1154
 },
 "source": "seed"
 },
@@ -155,12 +155,11 @@
 "UUUU": 0.0418,
 "UEC": 0.0227,
 "DNN": 0.0548,
-"UEC (13F share)": 0.0239,
-"NXE (13F share)": 0.0743,
-"DNN (13F share)": 0.0952,
-"UUUU (13F share)": 0.0537,
-"URG (13F share)": 0.192,
-"UROY (13F share)": 0.0447
+"DNN (13F share)": 0.1021,
+"UEC (13F share)": 0.0295,
+"UUUU (13F share)": 0.0604,
+"URG (13F share)": 0.2008,
+"NXE (13F share)": 0.0831
 },
 "source": "seed",
 "tickers": [
@@ -321,22 +320,22 @@
 "UUUU": 0.0598,
 "UEC": 0.0786,
 "VST": 0.0847,
-"CEG (13F share)": 0.0852,
-"EU (13F share)": 0.1216,
-"TLN (13F share)": 0.0896,
-"UEC (13F share)": 0.0986,
-"VST (13F share)": 0.1021,
-"BWXT (13F share)": 0.1432,
-"SMR (13F share)": 0.1146,
-"OKLO (13F share)": 0.0882,
-"UUUU (13F share)": 0.0866,
-"FRMI (13F share)": 0.026,
-"NNE (13F share)": 0.1517,
-"LEU (13F share)": 0.1035,
-"URG (13F share)": 0.1031,
-"ASPI (13F share)": 0.1409,
-"IMSR (13F share)": 0.0498,
-"LTBR (13F share)": 0.1744
+"CEG (13F share)": 0.0899,
+"SMR (13F share)": 0.1114,
+"VST (13F share)": 0.1073,
+"TLN (13F share)": 0.0883,
+"OKLO (13F share)": 0.0933,
+"UEC (13F share)": 0.1021,
+"ASPI (13F share)": 0.173,
+"LEU (13F share)": 0.1518,
+"EU (13F share)": 0.1449,
+"UUUU (13F share)": 0.0864,
+"FRMI (13F share)": 0.0476,
+"IMSR (13F share)": 0.0428,
+"URG (13F share)": 0.1104,
+"LTBR (13F share)": 0.1612,
+"NNE (13F share)": 0.1415,
+"BWXT (13F share)": 0.1345
 },
 "source": "seed"
 },
@@ -372,25 +371,25 @@
 "DNN": 0.0289,
 "VST": 0.0629,
 "CCJ": 0.0278,
-"CEG (13F share)": 0.073,
-"EU (13F share)": 0.0653,
-"TLN (13F share)": 0.0446,
-"CCJ (13F share)": 0.0435,
-"UEC (13F share)": 0.0582,
-"VST (13F share)": 0.0752,
-"NXE (13F share)": 0.054,
-"DNN (13F share)": 0.051,
-"BWXT (13F share)": 0.0562,
-"SMR (13F share)": 0.0672,
-"OKLO (13F share)": 0.0788,
-"UUUU (13F share)": 0.0823,
-"FRMI (13F share)": 0.0238,
-"NNE (13F share)": 0.0746,
-"LEU (13F share)": 0.0541,
-"URG (13F share)": 0.0565,
-"ASPI (13F share)": 0.0762,
-"IMSR (13F share)": 0.1584,
-"LTBR (13F share)": 0.1015
+"CEG (13F share)": 0.0758,
+"SMR (13F share)": 0.0743,
+"VST (13F share)": 0.0796,
+"TLN (13F share)": 0.0458,
+"CCJ (13F share)": 0.045,
+"OKLO (13F share)": 0.0819,
+"DNN (13F share)": 0.0539,
+"UEC (13F share)": 0.0613,
+"ASPI (13F share)": 0.0971,
+"LEU (13F share)": 0.0496,
+"EU (13F share)": 0.0788,
+"UUUU (13F share)": 0.0855,
+"FRMI (13F share)": 0.0533,
+"IMSR (13F share)": 0.1363,
+"URG (13F share)": 0.0588,
+"LTBR (13F share)": 0.095,
+"NNE (13F share)": 0.0834,
+"BWXT (13F share)": 0.0563,
+"NXE (13F share)": 0.0536
 },
 "source": "seed"
 },
@@ -422,20 +421,21 @@
 "BWXT": 0.0434,
 "UEC": 0.0634,
 "VST": 0.051,
-"CEG (13F share)": 0.0674,
-"EU (13F share)": 0.0362,
-"TLN (13F share)": 0.0284,
-"UEC (13F share)": 0.0765,
-"VST (13F share)": 0.0592,
-"BWXT (13F share)": 0.0449,
-"SMR (13F share)": 0.0295,
-"OKLO (13F share)": 0.0287,
-"UUUU (13F share)": 0.0229,
-"NNE (13F share)": 0.0449,
-"LEU (13F share)": 0.1096,
-"URG (13F share)": 0.0951,
-"ASPI (13F share)": 0.0397,
-"LTBR (13F share)": 0.1921
+"CEG (13F share)": 0.0709,
+"SMR (13F share)": 0.0335,
+"VST (13F share)": 0.0646,
+"TLN (13F share)": 0.0282,
+"OKLO (13F share)": 0.0306,
+"UEC (13F share)": 0.0823,
+"ASPI (13F share)": 0.0463,
+"LEU (13F share)": 0.0857,
+"EU (13F share)": 0.0437,
+"UUUU (13F share)": 0.0232,
+"FRMI (13F share)": 0.0281,
+"URG (13F share)": 0.0862,
+"LTBR (13F share)": 0.0465,
+"NNE (13F share)": 0.0428,
+"BWXT (13F share)": 0.0478
 },
 "source": "seed"
 },
@@ -467,22 +467,23 @@
 "UEC": 0.0249,
 "VST": 0.0267,
 "CCJ": 0.0126,
-"CEG (13F share)": 0.0261,
-"EU (13F share)": 0.0301,
-"TLN (13F share)": 0.0196,
-"CCJ (13F share)": 0.0175,
-"UEC (13F share)": 0.0301,
-"VST (13F share)": 0.0317,
-"BWXT (13F share)": 0.022,
-"SMR (13F share)": 0.0303,
-"OKLO (13F share)": 0.0285,
-"UUUU (13F share)": 0.0217,
-"NNE (13F share)": 0.0479,
-"LEU (13F share)": 0.0318,
-"URG (13F share)": 0.0336,
-"ASPI (13F share)": 0.045,
-"IMSR (13F share)": 0.0322,
-"LTBR (13F share)": 0.0595
+"CEG (13F share)": 0.0272,
+"SMR (13F share)": 0.0371,
+"VST (13F share)": 0.0339,
+"TLN (13F share)": 0.0186,
+"CCJ (13F share)": 0.0204,
+"OKLO (13F share)": 0.0299,
+"UEC (13F share)": 0.0323,
+"ASPI (13F share)": 0.0587,
+"LEU (13F share)": 0.0277,
+"EU (13F share)": 0.0359,
+"UUUU (13F share)": 0.0203,
+"FRMI (13F share)": 0.022,
+"IMSR (13F share)": 0.0271,
+"URG (13F share)": 0.0355,
+"LTBR (13F share)": 0.0603,
+"NNE (13F share)": 0.0442,
+"BWXT (13F share)": 0.0221
 },
 "source": "seed"
 },
@@ -561,8 +562,8 @@
 "holds": {
 "CEG": 0.041,
 "CCJ": 0.0296,
-"CEG (13F share)": 0.0439,
-"CCJ (13F share)": 0.0484
+"CEG (13F share)": 0.0501,
+"CCJ (13F share)": 0.048
 },
 "source": "seed",
 "record": {
@@ -612,7 +613,7 @@
 "status": "confirmed",
 "holds": {
 "TLN": 0.061,
-"TLN (13F share)": 0.0741
+"TLN (13F share)": 0.0738
 },
 "source": "seed",
 "record": {
@@ -661,7 +662,7 @@
 "status": "confirmed",
 "holds": {
 "TLN": 0.055,
-"TLN (13F share)": 0.0617
+"TLN (13F share)": 0.0666
 },
 "source": "seed",
 "record": {
@@ -722,13 +723,13 @@
 "status": "confirmed",
 "holds": {
 "NXE": 0.0288,
-"NXE (13F share)": 0.0273
+"NXE (13F share)": 0.0575
 },
 "source": "seed",
 "record": {
 "n": 0,
 "status": "new",
-"note": "graded once its calls are logged (claims log; 13F adds and cuts)"
+"graded_on": "its 13F adds and cuts in our stocks"
 },
 "follow": "new"
 },
@@ -758,14 +759,7 @@
 "NXE": 0.012,
 "UEC": 0.0353,
 "DNN": 0.013,
-"VST": 0.0171,
-"CCJ (13F share)": 0.0185,
-"UEC (13F share)": 0.0425,
-"VST (13F share)": 0.0204,
-"NXE (13F share)": 0.0243,
-"DNN (13F share)": 0.023,
-"OKLO (13F share)": 0.0212,
-"UUUU (13F share)": 0.018
+"VST": 0.0171
 },
 "source": "seed"
 },
@@ -790,8 +784,7 @@
 "status": "confirmed",
 "holds": {
 "DNN": 0.0112,
-"SMR (13F share)": 0.0517,
-"LEU (13F share)": 0.0157
+"DNN (13F share)": 0.0208
 },
 "source": "seed",
 "record": {
@@ -839,7 +832,7 @@
 "status": "confirmed",
 "holds": {
 "BWXT": 0.0192,
-"BWXT (13F share)": 0.0201
+"BWXT (13F share)": 0.0211
 },
 "source": "seed",
 "record": {
@@ -888,7 +881,7 @@
 "status": "confirmed",
 "holds": {
 "NXE": 0.0119,
-"NXE (13F share)": 0.0229
+"NXE (13F share)": 0.0238
 },
 "source": "seed",
 "record": {
@@ -920,7 +913,7 @@
 "status": "confirmed",
 "holds": {
 "TLN": 0.0301,
-"TLN (13F share)": 0.0318
+"TLN (13F share)": 0.0364
 },
 "source": "seed",
 "record": {
@@ -968,7 +961,7 @@
 "status": "confirmed",
 "holds": {
 "TLN": 0.0244,
-"TLN (13F share)": 0.0304
+"TLN (13F share)": 0.0295
 },
 "source": "seed",
 "record": {
@@ -1796,10 +1789,11 @@
 "id": "fund:0001273087",
 "name": "Millennium Management Llc",
 "kind": "fund (13F)",
-"role": "13F filer holding CCJ, DNN, NXE, TLN, UEC, VST",
+"role": "13F filer holding BWXT, CCJ, DNN, NXE, TLN, UEC",
 "news": [],
 "symbols": [],
 "tickers": [
+"BWXT",
 "CCJ",
 "DNN",
 "NXE",
@@ -1823,6 +1817,7 @@
 "status": "bench",
 "name": "MILLENNIUM MANAGEMENT LLC",
 "covers": [
+"BWXT",
 "CCJ",
 "DNN",
 "NXE",
@@ -1831,6 +1826,10 @@
 "VST"
 ],
 "by_stock": {
+"BWXT": {
+"n": 0,
+"status": "new"
+},
 "CCJ": {
 "n": 1,
 "right_3m": 0,
@@ -2128,7 +2127,7 @@
 "id": "fund:0001009207",
 "name": "D. E. Shaw & Co., Inc.",
 "kind": "fund (13F)",
-"role": "13F filer holding CCJ, DNN, LEU, NXE, UUUU",
+"role": "13F filer holding CCJ, DNN, LEU, NXE, UEC, UUUU",
 "news": [],
 "symbols": [],
 "tickers": [
@@ -2136,6 +2135,7 @@
 "DNN",
 "LEU",
 "NXE",
+"UEC",
 "UUUU"
 ],
 "graded": true,
@@ -2158,6 +2158,7 @@
 "DNN",
 "LEU",
 "NXE",
+"UEC",
 "UUUU"
 ],
 "by_stock": {
@@ -2217,6 +2218,10 @@
 "halves_agree": null,
 "status": "new"
 },
+"UEC": {
+"n": 0,
+"status": "new"
+},
 "UUUU": {
 "n": 2,
 "right_3m": 1,
@@ -2270,13 +2275,14 @@
 "id": "fund:0001423053",
 "name": "Citadel Advisors Llc",
 "kind": "fund (13F)",
-"role": "13F filer holding DNN, LEU, NXE, UEC, UUUU, VST",
+"role": "13F filer holding DNN, LEU, NXE, TLN, UEC, UUUU",
 "news": [],
 "symbols": [],
 "tickers": [
 "DNN",
 "LEU",
 "NXE",
+"TLN",
 "UEC",
 "UUUU",
 "VST"
@@ -2300,6 +2306,7 @@
 "DNN",
 "LEU",
 "NXE",
+"TLN",
 "UEC",
 "UUUU",
 "VST"
@@ -2345,6 +2352,10 @@
 "right_6m": 0,
 "avg_edge_6m_pts": -17.4,
 "halves_agree": null,
+"status": "new"
+},
+"TLN": {
+"n": 0,
 "status": "new"
 },
 "UEC": {
@@ -2428,10 +2439,11 @@
 "id": "fund:0000315066",
 "name": "Fmr Llc",
 "kind": "fund (13F)",
-"role": "13F filer holding CCJ, CEG, LEU, TLN, UEC",
+"role": "13F filer holding BWXT, CCJ, CEG, LEU, TLN, UEC",
 "news": [],
 "symbols": [],
 "tickers": [
+"BWXT",
 "CCJ",
 "CEG",
 "LEU",
@@ -2454,6 +2466,7 @@
 "status": "new",
 "name": "FMR LLC",
 "covers": [
+"BWXT",
 "CCJ",
 "CEG",
 "LEU",
@@ -2461,6 +2474,10 @@
 "UEC"
 ],
 "by_stock": {
+"BWXT": {
+"n": 0,
+"status": "new"
+},
 "CCJ": {
 "n": 1,
 "right_3m": 0,
@@ -7299,7 +7316,7 @@
 "last": "2026-08-24",
 "halves_agree": null,
 "status": "new",
-"calls_logged": 4,
+"calls_logged": 5,
 "by_kind": {
 "new coverage": {
 "n": 2,
