@@ -721,3 +721,20 @@ Dec 7 JBIC/NEXI + LEU investor day, Dec 11 CR, Dec 15 PJM auction, Dec 21 EL27-1
   CourtListener NuScale securities docket (lead-plaintiff deadline Jan 11); LDA Q4 LD-2s after Jan 20.
 - Next run: thread 4 (ownership and boards). First check: Dec 17 PUC outcome / Project 59142, Dec 21 EL27-11 comments, Dec 22
   PJM BRA results, Hazle Twp result, Piketon lease (Dec 31).
+
+## 2026-12-19 16:50 ET, thread 4 (ownership and boards): no new 13D/13G; one Texas schedule item
+- Quick check (2 searches, 1 fetch round): 13G results for SMR (Goldman 9.0%, filed Jan 30 2026), LEU (VanEck 5.13%, Feb 13
+  2026) and UUUU (VanEck 5.17%, Feb 13 2026) are all year-end-2025 passive filings, nothing dated after Dec 14; no activist
+  13D or board change found. Texas: LetsDataScience (Dec 17) reports ERCOT's Dec 16 schedule to the PUC: Batch Zero studies
+  Apr-Oct 2027, report Oct 8 2027, withdraw/reduce deadline Jan 29 2027, contested cases decided ~Mar 31 2027, commitment
+  deadline Dec 7 2027. No PUC vote on it reported at Dec 17. Partial restart for a few base loads still unverified.
+- Written: UPDATE on the Texas freeze calendar desk fact; new event fact "ERCOT Batch Zero 2027 study schedule" (expires
+  2027-10-08); map.json upcoming_decisions Jan 29, Mar 31, Oct 8 2027. Verdict: context for VST/NRG/CEG, no trade signal.
+  Price files linked; no test, 0 variants.
+- DATA REQUESTS FOR THE VM (still open): ERCOT's Dec 16 Batch Zero schedule filing (Project 59142) and PUCT Dec 17 minutes;
+  Project 58000 order; Project 59999 filings; FERC eLibrary EL27-21 issuances Dec 7-19 and EL26-67 answers; Calvert County
+  BOCC agendas Dec 2026-Feb 2027; Hazle Township Dec 7 minutes; EDGAR SC 13D/13G Dec 1-19 (any 13G/A on our names; the
+  "NuScale 13G" request is Goldman's Jan 30 2026 filing, 9.0%, already old); USAspending DOE awards to our names Dec 1-19;
+  CourtListener NuScale securities docket (lead-plaintiff deadline Jan 11); LDA Q4 LD-2s after Jan 20.
+- Next run: thread 5 (contracts, grants, courts, jobs, patents). First check: Dec 21 EL27-11 comments, Dec 22 PJM BRA results,
+  Project 58000 by Dec 31, Piketon lease (Dec 31), NuScale lead-plaintiff deadline Jan 11.
