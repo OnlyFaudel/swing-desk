@@ -897,3 +897,14 @@ Rotation: 1 insiders/holders -> 2 government/regulators -> 3 people -> 4 idea la
 - Next run: thread 3 (people). Record first: PJM auction results Dec 22, Exelon EL27-11 comments Dec 21, AP1000 renewal reissue
   (FR 2026-24698, data request), Oklo founders' 10b5-1 plan from Jan 12, any NRC release after 26-085. Thread 4 still blocked
   (no halts_history.csv / EIA power files).
+
+## 2026-12-19 ~08:45 UTC, thread 3 (people: quick check)
+- Owner questions: none open. price files: LINKED (not read). Web: three searches, one page read.
+- nothing new that matters: Kazatomprom-Kairos supply deal (Dec 15) and the Uranium One contract vote (Dec 10) are on file. Only new
+  item: Oklo and Lightbridge amended their non-binding Jan 2025 MOU to run through Dec 31 2029 (InvestorsHub via Finviz, Dec 17
+  08:23): fuel-source evaluation, Lightbridge Fuel tests at Groves-1, 2027 recycling feasibility studies, possible co-located fuel
+  plant at an Oklo Idaho site; no money, volumes or obligations. Partnership-headline fade fact already covers it. No fact, no test,
+  0 variants.
+- Next run: thread 1 (insiders: Form 4s Dec 17-19 from the bot's feed, NNE chairman's 10b5-1 sales from ~Dec 23). Record first:
+  PJM auction results Dec 22, Exelon EL27-11 comments Dec 21, AP1000 renewal reissue (FR 2026-24698, data request), Oklo founders'
+  10b5-1 plan from Jan 12, any NRC release after 26-085. Thread 4 still blocked (no halts_history.csv / EIA power files).
