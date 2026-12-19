@@ -1488,5 +1488,45 @@
   "status": "proposed (internal fix; no outside source)",
   "note": "Counts from memory/failures.json only; no prices read, no rule variant tested.",
   "found_at": "2026-12-19 11:11"
+ },
+ {
+  "for": [
+   "data_gap-3d969e0054",
+   "data_gap-816e24cf1d"
+  ],
+  "need": "Operator and primary source for 'Cyber breach halts operations at Wyoming uranium field' (Mining Journal op-ed, Dec 19, tagged UEC/CCJ)",
+  "source": "Peninsula Energy Ltd (ASX: PEN), through its US subsidiary Strata Energy, operator of the Lance ISR project in Wyoming. Not UEC and not a UEC site. Primary: PEN's ASX announcements (25 Nov 2026 09:19 AEST 'Update on Lance Cyber Security Incident and Recovery Program', price-sensitive, 2 pages; 30 Nov 2026 restart announcement). Relayed by World Nuclear News (26 Nov 12:02; 2 Dec 10:31) and ANS Nuclear Newswire (30 Nov 16:19)",
+  "url": "https://www.marketindex.com.au/asx/pen/announcements/update-on-lance-cyber-security-incident-and-recovery-program-6A1356841",
+  "other_urls": [
+   "https://world-nuclear-news.org/articles/lance-operations-suspended-after-cybersecurity-incident",
+   "https://world-nuclear-news.org/articles/lance-restarts-operations-as-cybersecurity-incident-contained",
+   "https://ans.org/news/article-8624/lance-isr-operations-to-resume-following-cyberattack/",
+   "https://northernminer.com/news/cyberattack-hits-peninsulas-wyoming-uranium-mine/1003898172/"
+  ],
+  "cost": "free",
+  "how": "ASX company announcements (listing page per ticker on Market Index; the announcement body did not come through in a text fetch, so the PDF is the source of record); WNN article pages",
+  "terms_ok": null,
+  "answer": "Incident identified by Strata Energy on the morning of 20 Nov 2026 (the 'November 20 cyberattack' on the project's operating server); mining and processing halted; reported to US authorities and federal law enforcement. 25 Nov ASX update: suspended until recovery and verification are done; CY2027 guidance impact not yet assessable. 30 Nov announcement: 'fully contained', no evidence of data theft; wellfield extraction and ion-exchange restart within 3-5 days, full operations in 4-6 weeks (so about early-to-mid January 2027); CY2027 guidance of 500,000-600,000 lb U3O8 unchanged. No attacker or ransom named. A separate 12-17 Nov outage was said not to be a cyberattack. Secondary sources (Cowboy State Daily, SQ Magazine) report a PEN trading halt; its dates were not read from an ASX primary source today. No page mentions UEC, Cameco or the Wyoming DEQ. The Dec 19 Mining Journal piece is an op-ed on a month-old event, not news. For our names: Lance is a small ISR producer (0.5-0.6 Mlb a year guided), so no supply effect worth trading; UEC's Wyoming hub is a separate operation.",
+  "plug_in": "Nothing new to fetch: the bot already had this story (desk_events: WNN 'Lance operations suspended...' Nov 26 on CCJ, 'Peninsula Energy says cyber incident halted Wyoming uranium operations' Nov 27 on UEC, Industrial Cyber Dec 1). The gap is linking: when an intel headline names a place but no company ('Wyoming uranium field'), the investigator should first search the desk's own intel and desk_events for the place in the last 60 days before the web. Optional: add PEN.AX-type peers' ASX announcement feeds (Peninsula, Boss Energy) to research/frontier.json as a candidate source; check ASX/Market Index terms before any automated read.",
+  "status": "answered (no missing outside source; an internal linking fix proposed)",
+  "note": "Event-tagging fix: the Nov 23-27 rows tag this to UEC and CCJ, but neither is the operator; the moves on those days (UEC +10.2% Nov 23) are not caused by it and should not be read as a cyber-event reaction. No prices read, no rule variant tested.",
+  "found_at": "2026-12-19 15:14"
+ },
+ {
+  "for": [
+   "data_gap-95130b2831",
+   "data_gap-69d667da4e",
+   "data_gap-d87949348e"
+  ],
+  "need": "Why SMR (+15.7%) and NNE (+14.6%) rose on 2026-12-18",
+  "source": "Already answered by the Hunter on 2026-12-18 19:09 ET (answers.json, unanswered-58cf076c0c, -914534480c, -7a64877b0c): quad-witching speculative-group rally with an extra small-reactor leg; no company, NRC, DOE or Congress story",
+  "url": "",
+  "cost": "free",
+  "how": "the desk's own answers.json; no site to read",
+  "terms_ok": true,
+  "answer": "cause_kind group_move, confidence medium that there was no company news, low on the mechanism (expiry-day gamma or short covering fits the last-hour ramp but is unproven). The radar queued these at 10:11 on Dec 19, after the answer was written: it should check answers.json for the same ticker and date before asking.",
+  "plug_in": "Real missing data behind the mechanism question: option open interest by strike for SMR, NNE, OKLO (data/options doesn't cover them) and short interest. Free official routes to look at next if these expiry-day ramps recur: FINRA's twice-monthly short-interest data; Cboe/OCC open-interest files. Not checked today; no URL given.",
+  "status": "answered (repeat of an answered item)",
+  "found_at": "2026-12-19 15:14"
  }
 ]
