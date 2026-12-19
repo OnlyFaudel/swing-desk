@@ -888,3 +888,12 @@ Rotation: 1 insiders/holders -> 2 government/regulators -> 3 people -> 4 idea la
 - Next run: thread 2 (government). Record first: Dec 18 S&P index day outcome, PJM auction results Dec 22, Exelon EL27-11
   comments Dec 21, AP1000 renewal reissue (FR 2026-24698, data request), Oklo founders' 10b5-1 plan from Jan 12. Thread 4 still
   blocked (no halts_history.csv / EIA power files).
+
+## 2026-12-19 ~00:45 UTC, thread 2 (government: quick check)
+- Owner questions: none open. price files: LINKED (not read). Web: two searches, one fetch (two DOE pages).
+- nothing new: the DOE HALEU items that surfaced are old (third HALEU round to NASA/Radiant Jul 22 2026; $11M HALEU transport
+  package awards incl. Westinghouse and Centrus's American Centrifuge Operating, Dec 8 2025). NRC search shows only on-file items
+  (Long Mott CP, Crane EA). No fact, no test, 0 variants.
+- Next run: thread 3 (people). Record first: PJM auction results Dec 22, Exelon EL27-11 comments Dec 21, AP1000 renewal reissue
+  (FR 2026-24698, data request), Oklo founders' 10b5-1 plan from Jan 12, any NRC release after 26-085. Thread 4 still blocked
+  (no halts_history.csv / EIA power files).
