@@ -1456,5 +1456,37 @@
   "plug_in": "news.py already sees each 8-K's form and item numbers from data.sec.gov/submissions/CIK0001385849.json. Missing piece: the text. When a core-name 8-K carries Item 1.01, 2.01, 2.03, 3.02 or 8.01, fetch its filing index (Archives/edgar/data/<cik>/<accession-no-dashes>/), read the primary document and any EX-99.x/EX-2.1 exhibit, and hand the investigator the consideration, financing, conditions and outside-date paragraphs (keyword windows around 'consideration', 'cash', 'shares', 'outside date', 'closing'). SEC fair-access rules: declared User-Agent with contact email, at most 10 requests a second. Re-check Energy Fuels' filings for a Item 2.01 (completion) 8-K from Jan 2027.",
   "status": "proposed",
   "found_at": "2026-12-18 03:12"
+ },
+ {
+  "for": [
+   "failure_pattern-0f325fe897"
+  ],
+  "need": "Failure cluster 'wrong_call|flat/nervous' (58 in 4 weeks): the common cause",
+  "source": "Not a missing outside source. The bot's own files: state.json 'calls' (grade, p, role, direction), memory/failures.json, grading.py (LEAN_P = 0.55, is_lean, bet_key)",
+  "url": "",
+  "cost": "free",
+  "how": "the bot's own files; no site to read",
+  "terms_ok": true,
+  "answer": "Not a pattern: every one of the 58 failures is a lean (p 0.52 or 0.55), which grading.py does not count as a forecast (LEAN_P 0.55). failures.sync still logs leans, so this is the Dec 5 fix (1) not yet made. 'flat/nervous' is simply the label on most days since Dec 1, so it holds the most calls; it is the condition with the LOWEST wrong rate: graded calls in state.json, 53 of 121 wrong (44%) in flat/nervous against 139 of 167 (83%) in rising/nervous (the Nov 23-30 down calls, answered Dec 5) and 28 of 38 (74%) in rising/panicky. Down and up calls go wrong at the same rate there (30/70, 23/51). The 121 flat/nervous calls are 85 distinct calls (same date, ticker, direction, horizon) once copies across roles are merged (14 calls made twice, 6 three times, 3 four or five times; the UEC Dec 10 example is the level and engineer roles making one call). Merged and averaged by call day (9 days), 51.1% right, t 0.14 against a coin flip: the leans are coin flips, as their p says, not worse than chance. The 10 non-lean calls graded since Dec 1 were all right (too few to mean anything; counts only).",
+  "fix_proposal": "For the Improver (failures.py is not the Hunter's to change; none of this changes trading). (1) failures.sync: skip leans (grading.is_lean) and log one failure per grading.bet_key bet, as proposed Dec 5; this alone removes all 58 items in this cluster. (2) failures.weekly: send a wrong_call cluster only when its wrong rate beats the kind's own wrong rate over the same 28 days (denominator from state.json calls), with failures on 5 or more days, as proposed Dec 5. (3) Same for missed_mover (Dec 12 proposal): only when the 28-day count is above the field's 90th percentile. These three proposals are 1-2 weeks old and unmade; until they land the queue keeps sending the same clusters under new keys (missed_mover|day today is the Dec 12 missed_mover|flat/nervous answer again). No pattern queued: nothing to test.",
+  "status": "proposed (internal fix; no outside source)",
+  "note": "Counts only, from state.json and memory/failures.json on Dec 19; no prices read, no rule variant tested.",
+  "found_at": "2026-12-19 11:11"
+ },
+ {
+  "for": [
+   "failure_pattern-f9b7ce559e"
+  ],
+  "need": "Failure cluster 'missed_mover|day' (85 in 4 weeks)",
+  "source": "Not a missing outside source. Same cluster as failure_pattern-1bae1bfa56 (answered 2026-12-12 15:09, research/hunt_missed_mover_dec12.py and .json), now keyed by its 'day' tag instead of its conditions",
+  "url": "",
+  "cost": "free",
+  "how": "the bot's own files; no site to read",
+  "terms_ok": true,
+  "answer": "The definition's base rate, as found on Dec 12: a 2x-usual up day is about 13% of stock-days on the field, about 10.7 a day, 213 per 20 sessions (10th-90th percentile 136-294); misses.py keeps at most 12 a day, and 6 of the 14 logged days in this window hit exactly 12. 85 'day' movers plus 25 'week' movers in 4 weeks is below the field's normal count, not above it. Following movers after the fact was tested Dec 12 and loses (2 variants, rejected). Not re-tested today; the three examples (FLR, MSFT, KBR on Dec 18, 2.2-2.4x usual) are ordinary 2x days on a broad up day.",
+  "fix_proposal": "See the failure_pattern-0f325fe897 entry of today: the Dec 12 percentile gate in failures.weekly is still unmade, so this cluster will return every week.",
+  "status": "proposed (internal fix; no outside source)",
+  "note": "Counts from memory/failures.json only; no prices read, no rule variant tested.",
+  "found_at": "2026-12-19 11:11"
  }
 ]
