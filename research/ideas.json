@@ -1,6 +1,6 @@
 {
  "about": "The one ideas file (Faudel, Dec 8 2026: 'every idea you have or find, with its status (queued, testing, proven, benched) and why. Benched ideas stay on the bench, never deleted, and get retested when new data arrives.'). origin: brief (his), scout (found outside), invented (ours). Anything that might help enters the time machine within a week as a contestant, a pack or a test; write the day it entered in 'test'. Append; change a status only with its reason. The Saturday report's 'Beyond the brief' reads the next queued ideas from here.",
- "updated": "2026-12-18",
+ "updated": "2026-12-19",
  "ideas": [
   {
    "id": "median-target",
@@ -327,6 +327,15 @@
    "why": "Cohen, Malloy & Nguyen (J. Finance 2020, NBER w25084): 1995-2014, non-changers minus changers earned up to 188 bp a month, with no filing-day move and the return arriving over the following months as news and earnings come out. That horizon fits a weeks-to-months swing book, the source is public EDGAR text (licence-safe for any model tier), and 2016-26 is entirely after their sample, so a pass here is real out-of-sample evidence. Expect decay: it is a published, well-known anomaly, and 'up to' is their best specification.",
    "added": "2026-12-18",
    "test": "not entered yet. Plan: the VM pulls 10-K/10-Q full text for the wide set from EDGAR (heavy reading = VM job, not a chat); similarity per section vs the prior same-form filing; families (all text, risk factors, legal) written in research/eventlab before the first run; next 20/60 sessions vs the field from the acceptance time, both halves, luck bar, vs_hold. Kill: no lag effect on the wide set in either half. Timely: 10-K season late Feb-Mar 2027 gives fresh scores for OKLO, SMR, NNE, LEU and the miners."
+  },
+  {
+   "id": "edgar-bulk-submissions",
+   "idea": "Build the dated filing-event history for the whole wide set (8-K item numbers 1.01, 2.02, 5.02, 8.01, 3.02; 424B5 offerings; S-3/S-1; NT 10-K) from SEC's nightly bulk submissions.zip instead of per-company calls, keeping each filing's acceptance time and the 5:30 pm ET dissemination cutoff",
+   "origin": "scout",
+   "status": "queued",
+   "why": "SEC's own API page (read Dec 19 2026): submissions.zip holds the public EDGAR filing history for all filers, recompiled nightly, no key. One download covers ~670 names and both test halves (2016-20, 2021-26) where per-company calls would need hundreds of paginated requests under the 10/s cap. It feeds sec-times-items, the event lab's 8-K families and lazy-prices-text-change (which needs the accession list before fetching text). Public-record data, safe for any model tier.",
+   "added": "2026-12-19",
+   "test": "not entered yet. VM job: download submissions.zip weekly (and on demand), extract form, items, filingDate, acceptanceDateTime per accession for the wide set's CIKs into the private repo; check it matches the per-company JSON for CCJ, SMR, OKLO on 20 filings; then one event-lab family per item type, written before the run, both halves, luck bar, vs_hold. Kill: the bulk file lacks items or acceptance times for older filings (then fall back to per-company 'files')."
   }
  ]
 }

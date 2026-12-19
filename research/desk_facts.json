@@ -4740,6 +4740,18 @@
     "LTBR"
    ],
    "expires": "2027-01-15"
+  },
+  {
+   "topic": "SEC EDGAR as the source for dated filing events (8-K items, acceptance times): what SEC's own pages promise (read Dec 19 2026)",
+   "answer": "Read on SEC's own pages Dec 19 2026 (sec.gov/search-filings/edgar-application-programming-interfaces; sec.gov/os/accessing-edgar-data, last reviewed Nov 20 2026; sec.gov/developer). (1) No key: 'These APIs do not require any authentication or API keys.' (2) Submissions API data.sec.gov/submissions/CIK##########.json holds at least one year or 1,000 of the most recent filings (whichever is more); older filings sit in extra JSON files listed in its 'files' array with their date ranges. Updated in real time as filings are disseminated, typical delay under a second (XBRL APIs under a minute; longer at peak times). (3) Bulk: https://www.sec.gov/Archives/edgar/daily-index/bulkdata/submissions.zip 'contains the public EDGAR filing history for all filers from the Submissions API'; bulk ZIPs are 'recompiled nightly' (the page says about 3:00 a.m. ET). companyfacts.zip holds all XBRL company facts. (4) Fair access: max 10 requests/second per user 'regardless of the number of machines used', declare a User-Agent with a contact e-mail; SEC may limit rates or block IPs that submit excessive requests. data.sec.gov has no CORS (a browser page cannot call it; the VM can). (5) Hours: EDGAR accepts filings 6:00 a.m.-10:00 p.m. ET on business days; submissions that begin after 5:30 p.m. ET (10 p.m. for Forms 3/4/5) are disseminated the next business day. Indexes cover 1994Q3 to now; the daily index is rebuilt nightly from about 10 p.m. ET; full/quarterly indexes weekly early Saturday. The pages name no field list (acceptanceDateTime and items are in the JSON itself, as our scripts already read them since round 111). What this changes: our EDGAR readers (history.py, earnings_dates.py, peers.py, rounds 74/78/111) fetch per company; for the wide set (~670 names) and both test halves, one nightly submissions.zip download gives every filing's form, item numbers and acceptance time in one request, instead of hundreds of paginated calls under the 10/s cap. For day 0 in any event test: an 8-K accepted after 5:30 p.m. ET reaches the public the next business day; 'first 4 pm close after acceptance' already handles that except for a Friday-evening filing, whose day 0 is Monday's close either way.",
+   "verdict": "SEC's submissions.zip is the cheap, key-free way to build the dated 8-K item history for the whole wide set (sec-times-items); per-company calls stay for live checks, and a filing accepted after 5:30 pm ET is public only the next business day.",
+   "status": "ops",
+   "tickers": [],
+   "roles": [
+    "improver",
+    "hunter",
+    "explorer"
+   ]
   }
  ],
  "format": "Each fact: topic, answer (full evidence), verdict (one line), status (live | practice | rejected | context | event | ops), tickers, roles, optional expires (YYYY-MM-DD). factbook.py sends each agent the full answer only for the few facts relevant to what it is looking at, one line for the rest, and the rejected ideas as a do-not-propose list."
