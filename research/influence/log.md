@@ -708,3 +708,16 @@ Dec 7 JBIC/NEXI + LEU investor day, Dec 11 CR, Dec 15 PJM auction, Dec 21 EL27-1
   deadline Jan 11); LDA Q4 LD-2s after Jan 20.
 - Next run: thread 3 (political money and lobbying). First check: Dec 17 PUC outcome / Project 59142, Dec 21 EL27-11 comments,
   Dec 22 PJM BRA results, Hazle Twp result, Piketon lease (Dec 31).
+
+## 2026-12-19 04:50 ET, thread 3 (political money and lobbying): nothing new
+- Quick check (2 searches, 1 fetch round): lobbying results were Constellation's Q3 2026 LD-2 ($60k, energy tax and budget
+  provisions; Quiver Oct 15) and older LDA prints and hearings; Texas results were ERCOT's Dec 10 Batch Zero audit and community
+  impact filings (on file) and Abbott's Jul 24 PUC/ERCOT ratepayer release (old). No new LDA, PAC/FEC item, hearing or bill for
+  our names dated after Dec 14; Dec 17 PUC outcome still not posted (ERCOT calendar page only).
+- Written: this entry only. Price files linked; no test, 0 variants.
+- DATA REQUESTS FOR THE VM (still open): PUCT Dec 17 open-meeting minutes and Project 59142 filings Dec 7-19; Project 58000 order;
+  Project 59999 filings; FERC eLibrary EL27-21 issuances Dec 7-19 and EL26-67 answers; Calvert County BOCC agendas Dec 2026-Feb
+  2027; Hazle Township Dec 7 minutes; EDGAR SC 13D/13G Dec 1-19 (NuScale 13G); USAspending DOE awards to our names Dec 1-19;
+  CourtListener NuScale securities docket (lead-plaintiff deadline Jan 11); LDA Q4 LD-2s after Jan 20.
+- Next run: thread 4 (ownership and boards). First check: Dec 17 PUC outcome / Project 59142, Dec 21 EL27-11 comments, Dec 22
+  PJM BRA results, Hazle Twp result, Piketon lease (Dec 31).
