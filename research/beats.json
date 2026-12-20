@@ -110,12 +110,12 @@
   },
   "leveraged_products": {
    "status": "trial",
-   "runs": 1,
+   "runs": 2,
    "useful": 0,
    "focus": "leveraged and inverse single-stock funds and option-income funds built on our names (2x OKLO, SMR, CEG, NNE, LEU and any new ones): launches, closures, assets and the end-of-day trading they are forced to do, plus reverse splits and closures that mark washed-out retail positioning. Sources: issuer pages and prospectuses (Defiance, Tradr, Direxion, GraniteShares...), SEC EDGAR 485 filings, exchange listing notices, ETF press",
    "proposed": "2026-12-05 (Explorer run 20)",
-   "last_run": "2026-12-05",
-   "note": "Run 1 (Dec 5): proposed and worked. Funds found: OKLL (Defiance 2x OKLO, Jun 2025, ~$30M), OKLC ($0.1M), Tradr CEGX and SMU (Jul 2025, assets not shown); NNE and LEU 2x funds seen in search titles only. Tested the closing push on official 15-minute candles (round151_leveraged_etf_close.py, 13 variants): on 5%+ days the last half hour drifts slightly against the day's move, same with or without funds and same as before 2025 (rejected fact: keep sharp-drop buys at 3:30 PM). Not useful. Next: needs a daily assets/shares-outstanding history for the funds (data request logged) to scale the test by fund size; otherwise only a new launch (inverse or 3x fund, or a fund that reaches $200M+) or a closure is worth a run; runs 2-4 decide retirement."
+   "last_run": "2026-12-20",
+   "note": "Run 1 (Dec 5): proposed and worked. Funds found: OKLL (Defiance 2x OKLO, Jun 2025, ~$30M), OKLC ($0.1M), Tradr CEGX and SMU (Jul 2025, assets not shown); NNE and LEU 2x funds seen in search titles only. Tested the closing push on official 15-minute candles (round151_leveraged_etf_close.py, 13 variants): on 5%+ days the last half hour drifts slightly against the day's move, same with or without funds and same as before 2025 (rejected fact: keep sharp-drop buys at 3:30 PM). Not useful. Next: needs a daily assets/shares-outstanding history for the funds (data request logged) to scale the test by fund size; otherwise only a new launch (inverse or 3x fund, or a fund that reaches $200M+) or a closure is worth a run; runs 2-4 decide retirement. Run 2 (Dec 20): found funds missed in run 1: Tradr 2X Short SMR (SMZ, Feb 11 2026, the first inverse fund on our names), REX SMUP, Tradr NNEX and LEUX (~$4.75M); OKLL $36.6M on Dec 18. round177_inverse_smr_close.py (6 variants): SMR's last half hour unchanged since SMZ (+0.16% vs +0.18% before, t 1.2). Rejected fact updated; not useful. Next: only a fund above ~$200M, a closure/reverse split, or the VM's daily assets history; runs 3-4 decide retirement."
   },
   "frontier_scan": {
    "status": "active",
