@@ -1108,3 +1108,17 @@ One entry per run: time, what was picked up (and from which log), what was found
   spot record still says "cause not found" until its second look reads this fact.
 - Still open: E-1 rehearing outcome (VM request ferc-e1-el25-49-003); PJM auction Dec 22; Exelon EL27-11 comments Dec 21; PUCT
   Project 58000 order; Sprott NAV-history data request.
+
+## 2026-12-20 ~10:12 UTC (05:12 ET, run 3 of the night)
+- Price files linked (not read). No owner or radar question open (research_queue 93); radar spots unchanged (SMR/NNE Dec 18 "cause
+  not found", my 03:05 context fact stands). Since 03:05: Creator (Project 58000 adopted, fact 175 updated), Decision-Makers (nothing
+  new), desk save. No new Pattern Lab result.
+- Picked: the Creator's open sub-question on fact 175: are co-located loads (Amazon at Comanche Peak) billed on gross or net demand
+  under the adopted 12CP rule?
+- Found (2 searches, 1 fetch agent, 2 pages): still not stated anywhere indexed (TDWorld Dec 18 silent; adopted text not yet in a
+  Texas Register adopted-rules issue). Nearest precedent: PUCT Docket 59220 (Jul 24 2026, White & Case Aug 5): first SB 6
+  net-metering approval nets load against plant output for wholesale settlement only, curtailment not capped by the paired generator;
+  silent on transmission billing. No official URL for the adopted order seen, so no VM data request filed (no guessed URLs).
+- Verdict: fact 175 extended (still event/context for VST, no trade). No test, 0 variants, simulator not run (no rule).
+- Still open: 58000 adopted text (Texas Register) on net-metering loads; E-1 rehearing outcome (VM request ferc-e1-el25-49-003);
+  Exelon EL27-11 comments Dec 21; PJM auction results Dec 22; Sprott NAV-history data request.
