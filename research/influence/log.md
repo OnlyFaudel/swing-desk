@@ -738,3 +738,17 @@ Dec 7 JBIC/NEXI + LEU investor day, Dec 11 CR, Dec 15 PJM auction, Dec 21 EL27-1
   CourtListener NuScale securities docket (lead-plaintiff deadline Jan 11); LDA Q4 LD-2s after Jan 20.
 - Next run: thread 5 (contracts, grants, courts, jobs, patents). First check: Dec 21 EL27-11 comments, Dec 22 PJM BRA results,
   Project 58000 by Dec 31, Piketon lease (Dec 31), NuScale lead-plaintiff deadline Jan 11.
+
+## 2026-12-20 04:50 ET, thread 5 (contracts, grants, courts, jobs, patents): nothing new
+- Quick check (2 searches, 1 fetch): DOE award results were on file: the Jan 5 2026 $2.7B HALEU/LEU enrichment awards, the May
+  2026 "$94M" Gen III+ SMR round 2, and Centrus' $900M HALEU task order (ANS Jul 6 2026, options to $1.07B; already in map.json).
+  NuScale securities-suit results were the Feb 2026 filings (Pomerantz, Robbins Geller, DJS); no new docket item dated after
+  Dec 14. No new contract, grant, court ruling, hiring surge or patent for our names.
+- Written: this entry only. Price files linked; no test, 0 variants.
+- DATA REQUESTS FOR THE VM (still open): ERCOT's Dec 16 Batch Zero schedule filing (Project 59142) and PUCT Dec 17 minutes;
+  Project 59999 filings; FERC eLibrary EL27-21 issuances Dec 7-20 and EL26-67 answers; Calvert County BOCC agendas Dec 2026-Feb
+  2027; Hazle Township Dec 7 minutes; EDGAR SC 13D/13G Dec 1-20 (any 13G/A on our names); USAspending DOE awards to our names
+  Dec 1-20; CourtListener NuScale securities docket (lead-plaintiff deadline Jan 11); LDA Q4 LD-2s after Jan 20.
+  (Project 58000 dropped from the list: the Creator logged its adoption Dec 20.)
+- Next run: thread 1 (local and state). First check: Dec 21 EL27-11 comments, Dec 22 PJM BRA results, Hazle Twp result,
+  Piketon lease (Dec 31), NuScale lead-plaintiff deadline Jan 11.
