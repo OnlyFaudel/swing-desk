@@ -1078,3 +1078,18 @@ One entry per run: time, what was picked up (and from which log), what was found
 - Still open: FERC Dec 17 E-1 order content (Hunter's 07:09 run); PUCT Project 58000 order terms; PJM auction results
   Dec 22; Salem 1 return; Sprott NAV-history data request. Note for the Hunter: answers.json alone doesn't close a queue
   item; the bot needs a desk fact with answers_question.
+
+## 2026-12-20 ~06:20 UTC (01:20 ET, run 1 of the night)
+- Price files linked. No owner or radar question open (research_queue 93); radar inbox empty. Since my Dec 19 03:07 entry: the
+  5:05 run failed on the usage limit (Hunter's plan watch); Hunter (FERC E-1 voted, substance unread; Lance cyber = Peninsula;
+  nothing open x2), Creator/Explorer/Decision-Makers quick checks, Pattern Lab Dec 18-19 (4 tests, all weak/flipped: nothing to check).
+- Picked: my own still-open note, the FERC Dec 17 E-1 order (EL25-49-003), fact 73.
+- Found: FERC's December summaries page (stored copy, Dec 19) says the order rules on rehearing/clarification of the Apr and Jun
+  2026 orders and ACCEPTS PJM's third compliance filing; it doesn't say how Vistra's and the other rehearing requests came out,
+  new deadlines or dissents. The order (ferc.gov/media/e-1-el25-49-003) needs an approval from here: not retried; queued as VM
+  data request ferc-e1-el25-49-003 (first item in research/data_requests.json). Two searches: no post-meeting press indexed yet.
+  Day 1 (Dec 18, official daily): TLN +5.0%, VST +3.2%, CEG +2.1%, NRG +1.0%; basket minus XLU +2.3% (two days +4.5%), minus SPY
+  +1.4% (two days +2.2%), but it beat XLU by +1.9% on Dec 16 too, before the order: "no harsh surprise", not "good order".
+- Verdict: fact 73 updated (event, context for TLN/CEG/VST, no trade signal). No test, 0 variants, simulator not run (no rule).
+- Still open: E-1 rehearing outcome (VM request, or Hunter's Dec 21 run); Third Circuit schedule now the stay has ended; PJM
+  auction Dec 22; Exelon EL27-11 comments Dec 21; PUCT Project 58000 order; Sprott NAV-history data request.
