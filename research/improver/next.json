@@ -2,14 +2,14 @@
  "about": "The Improver's queue (research/improver/next.json). Items: id, what, why, source, status (open | testing | shipped | failed | benched), family, added, updated. The 3 most important open items come first: the bot's 8:45 PM 'Before the open' post shows them as what the team is improving next.",
  "items": [
   {
-   "id": "imp-20261218-2",
-   "what": "License cards for the other licensing kinds: past NRC new-reactor actions (construction permits, safety evaluations), fuel-facility licences and CNSC decisions, dated from the agencies' own pages, into research/licensing/past_actions.json",
-   "why": "tonight only nrc_operating_licensing has 8+ past days; nrc_new_reactor has 6 in the track record, cnsc_decision 3, so those cards still say 'no test yet' (Belews Creek's draft EIS card is due Dec 31)",
-   "source": "improver review Dec 18",
+   "id": "imp-20261219-2",
+   "what": "Agent bench: score a rewrite's abstention as a 50/50 forecast, so the rewrite and the live agent are compared on the same occasions",
+   "why": "level-v2-calls and pm-v2-calls run their 4 shadow tries a day (bench_shadow_used) but rarely give a call: 3 graded shadow calls since Dec 5 vs 17+ live Level calls and 5 PM calls. bench.agent_versions needs 15 bets each, so at this rate neither decides for months, and it compares different calls. Prove: record each shadow run (call or none) with the live agent's call on the same prompt; Brier on matched runs. Kill: if matched runs are under 15 after 2 weeks too.",
+   "source": "improver weekend review Dec 19",
    "status": "open",
-   "family": "event_cards",
-   "added": "2026-12-18",
-   "updated": "2026-12-18"
+   "family": "agent_versions",
+   "added": "2026-12-19",
+   "updated": "2026-12-19"
   },
   {
    "id": "imp-20261202-8",
@@ -33,14 +33,14 @@
    "proof": "20+ closed live patient_level trades; if the measured round trip is <= 0.2%, rerun research/round169_patient_levels_sim.py and ship the record into earned_records.json"
   },
   {
-   "id": "imp-20261205-4",
-   "what": "Data requests for the bot: FINRA short-interest history back to 2016, and 8-K item numbers on saved filings",
-   "why": "Data audit Dec 5: memory/short_interest.json has 13 months only, too short for both halves; saved SEC filing events carry no item numbers, so the 8-K item test can't run. Both need direct calls from the VM. Dec 16: the reader exists (datareq.py); next step is filing each file's address from the official page it appears on in research/data_requests.json.",
-   "source": "data audit, Dec 5",
+   "id": "imp-20261219-3",
+   "what": "License cards: past NRC fuel-facility actions and CNSC decisions from the agencies' own pages",
+   "why": "nrc_fuel_facility has 2 past days, cnsc_decision 3; their cards will say 'no test yet' until 8 are on file",
+   "source": "imp-20261218-2 remainder",
    "status": "open",
-   "family": "data_audit",
-   "added": "2026-12-05",
-   "updated": "2026-12-16"
+   "family": "event_cards",
+   "added": "2026-12-19",
+   "updated": "2026-12-19"
   },
   {
    "id": "imp-20261204-0",
@@ -171,6 +171,66 @@
    "family": "desk_reminders",
    "what": "Dated reminders: fold the near-copies. memory/watch.json holds 500 reminders and most are copies of a few events (on Dec 5: 31 for Dec 7, 23 of them 'Centrus Investor Day'; 47 for Dec 8; 66 for Dec 15, 50 of them 'PJM 2029/30 capacity auction closes'). Each copy becomes its own page post on its morning.",
    "why": "Every agent's 'watch' output is saved (agents.py), and desk_memory.watch_add only folds copies with the same ticker and 35% shared words. Tried on the Dec 5 file: comparing the event named before the first ; : ( . , (half the words shared, or one name inside the other) gives 31 -> 6, 33 -> 9 and 66 -> 9 groups, but it wrongly folds the Investigator's 'Did CCJ deliver? They promised ...' reminders (22 different promises on Dec 31), so those need their own rule. Fold when a reminder is written and when the morning post is built. Faudel's own reminders (owner: true, since Dec 5) stay separate and first. No trading rule reads this list; the agents see the next 7 days of it."
+  },
+  {
+   "id": "imp-20261202-4",
+   "what": "PM: stop turning 'don't buy' into 'down' calls (0 of 12 right, all 21 calls 'down')",
+   "why": "Faudel, Dec 2: 'If the 16% is real, find the pattern the agents keep getting wrong and have the Improver fix it, the PM first.' The grading is right (re-graded from daily prices: 116 of 121 match). The PM's calls restate inaction (gate closed, no order, 'nothing requires an exit', 'no edge') as 'down' forecasts, after drops, while the group rebounded +9%. Rewrite its call instructions and test on the bench: fewer calls, no gate-driven 'down' calls, its skip/hold decisions unchanged. Keep the rules as they are. | Dec 2 evening: rewrite pm-v2-calls is on the bench (research/hunt/agent_candidates.json): calls only, decisions unchanged. Watch: if it makes under 15 bets in 3 weeks (a stricter PM calls less), grade it on what it declined too.",
+   "source": "research/improver/calls_audit_2026-12-02.md",
+   "status": "testing",
+   "family": "agent_calls",
+   "added": "2026-12-02",
+   "updated": "2026-12-02"
+  },
+  {
+   "id": "imp-20261201-4",
+   "what": "Deep-drawdown press for Sharp drop",
+   "why": "its deep-drawdown bets average +4.7% vs +1.1% (t 1.57, bar 2.92); live bets add evidence",
+   "source": "research/round117_moment_conditions.json",
+   "status": "testing",
+   "family": "moment_conditions",
+   "added": "2026-12-01",
+   "updated": "2026-12-01"
+  },
+  {
+   "source": "Faudel, Dec 3 4:23 PM (seen for two weeks, may be noise: the history decides)",
+   "status": "testing",
+   "added": "2026-12-03",
+   "updated": "2026-12-05",
+   "id": "imp-20261203-catchup",
+   "family": "catch_up",
+   "what": "Catch-up: a uranium stock that lags its group on a day the group rises (LEU fell while the rest rose, then caught up next day): does it catch up over the next 1-3 sessions?",
+   "why": "Use econ.py's split into market, group and stock-specific moves, and test within sub-groups (miners with miners; LEU is an enricher with its own news). Close to the pairs test rejected after costs: say what's different before testing, and count the trials. House rules: both halves (2016-20, 2021-26), after costs, the luck bar for the family's N, no look-ahead. A pass becomes a code island (and an input the AI islands can use) so the Kraken judges it live. Normal runs, no extra budget. | Dec 5: round 155, 13 variants, bar 2.26. Next-open buys fail. Lag of 5+ points read at 3:45 PM, bought at the close, sold at the next close: +1.03% t 2.62, both halves up, 136 days; fragile (see imp-20261205-1). Not a pass until the simulator says the account is not worse."
+  },
+  {
+   "id": "imp-20261219-1",
+   "what": "Event cards' size test: other days from the event days' own span, each move against its usual size",
+   "why": "the 13- and 26-week bill cards said hedge (t 3.23) only because the bill record covers one year; matched and scaled t 0.27. Commit 196e96b.",
+   "source": "memory/improver_requests.json (walk-forward test of the hedge)",
+   "status": "shipped",
+   "family": "event_cards",
+   "added": "2026-12-19",
+   "updated": "2026-12-19"
+  },
+  {
+   "id": "imp-20261218-2",
+   "what": "License cards for the other licensing kinds: past NRC new-reactor actions (construction permits, safety evaluations), fuel-facility licences and CNSC decisions, dated from the agencies' own pages, into research/licensing/past_actions.json",
+   "why": "tonight only nrc_operating_licensing has 8+ past days; nrc_new_reactor has 6 in the track record, cnsc_decision 3, so those cards still say 'no test yet' (Belews Creek's draft EIS card is due Dec 31) Dec 19: new-reactor kind done (13 NRC actions added, 18 session days; Belews Creek's card: nothing, commit c32268a). Fuel facilities and CNSC moved to imp-20261219-3.",
+   "source": "improver review Dec 18",
+   "status": "shipped",
+   "family": "event_cards",
+   "added": "2026-12-18",
+   "updated": "2026-12-19"
+  },
+  {
+   "id": "imp-20261205-4",
+   "what": "Data requests for the bot: FINRA short-interest history back to 2016, and 8-K item numbers on saved filings",
+   "why": "Data audit Dec 5: memory/short_interest.json has 13 months only, too short for both halves; saved SEC filing events carry no item numbers, so the 8-K item test can't run. Both need direct calls from the VM. Dec 16: the reader exists (datareq.py); next step is filing each file's address from the official page it appears on in research/data_requests.json. Dec 19: FINRA's files page says the archive before its five rolling years is OTC stocks only, so 2016-20 short interest can't come from FINRA; shortint.py now keeps every settlement and backfills the five years once (commit 02cdde8, t98). 8-K items: the Explorer's idea edgar-bulk-submissions (SEC submissions.zip) covers it; not duplicated here.",
+   "source": "data audit, Dec 5",
+   "status": "shipped",
+   "family": "data_audit",
+   "added": "2026-12-05",
+   "updated": "2026-12-19"
   },
   {
    "id": "imp-20261218-1",
@@ -310,16 +370,6 @@
    "commit": "8ae4a8164add"
   },
   {
-   "id": "imp-20261202-4",
-   "what": "PM: stop turning 'don't buy' into 'down' calls (0 of 12 right, all 21 calls 'down')",
-   "why": "Faudel, Dec 2: 'If the 16% is real, find the pattern the agents keep getting wrong and have the Improver fix it, the PM first.' The grading is right (re-graded from daily prices: 116 of 121 match). The PM's calls restate inaction (gate closed, no order, 'nothing requires an exit', 'no edge') as 'down' forecasts, after drops, while the group rebounded +9%. Rewrite its call instructions and test on the bench: fewer calls, no gate-driven 'down' calls, its skip/hold decisions unchanged. Keep the rules as they are. | Dec 2 evening: rewrite pm-v2-calls is on the bench (research/hunt/agent_candidates.json): calls only, decisions unchanged. Watch: if it makes under 15 bets in 3 weeks (a stricter PM calls less), grade it on what it declined too.",
-   "source": "research/improver/calls_audit_2026-12-02.md",
-   "status": "testing",
-   "family": "agent_calls",
-   "added": "2026-12-02",
-   "updated": "2026-12-02"
-  },
-  {
    "id": "imp-20261202-7",
    "what": "Event cards: past earnings days per ticker from EDGAR 8-Ks and 6-Ks",
    "why": "Faudel Dec 2 open item: earnings cards need each ticker's past report days to split reactions",
@@ -329,26 +379,6 @@
    "added": "2026-12-02",
    "updated": "2026-12-08",
    "result": "shipped 0490d7a: per-company results days, own group, 2-session window; 13 companies, 3-24 days each, none clears on direction; LEU on size"
-  },
-  {
-   "id": "imp-20261201-4",
-   "what": "Deep-drawdown press for Sharp drop",
-   "why": "its deep-drawdown bets average +4.7% vs +1.1% (t 1.57, bar 2.92); live bets add evidence",
-   "source": "research/round117_moment_conditions.json",
-   "status": "testing",
-   "family": "moment_conditions",
-   "added": "2026-12-01",
-   "updated": "2026-12-01"
-  },
-  {
-   "source": "Faudel, Dec 3 4:23 PM (seen for two weeks, may be noise: the history decides)",
-   "status": "testing",
-   "added": "2026-12-03",
-   "updated": "2026-12-05",
-   "id": "imp-20261203-catchup",
-   "family": "catch_up",
-   "what": "Catch-up: a uranium stock that lags its group on a day the group rises (LEU fell while the rest rose, then caught up next day): does it catch up over the next 1-3 sessions?",
-   "why": "Use econ.py's split into market, group and stock-specific moves, and test within sub-groups (miners with miners; LEU is an enricher with its own news). Close to the pairs test rejected after costs: say what's different before testing, and count the trials. House rules: both halves (2016-20, 2021-26), after costs, the luck bar for the family's N, no look-ahead. A pass becomes a code island (and an input the AI islands can use) so the Kraken judges it live. Normal runs, no extra budget. | Dec 5: round 155, 13 variants, bar 2.26. Next-open buys fail. Lag of 5+ points read at 3:45 PM, bought at the close, sold at the next close: +1.03% t 2.62, both halves up, 136 days; fragile (see imp-20261205-1). Not a pass until the simulator says the account is not worse."
   },
   {
    "id": "imp-20261202-1",

@@ -559,3 +559,44 @@ what's next.
   - Agents and playbook: nothing new tonight.
 - Next: past actions for the other licensing kinds (new reactors, fuel facilities, CNSC; Belews Creek's draft EIS card
   is due Dec 31); EIA Electric Power Monthly history; Patient Levels cost check.
+
+## 2026-12-19 19:07, Saturday
+
+- Price files: linked. Rollbacks: none since Dec 18 (bot entries are starts only; last new code Dec 18 20:06). Watchdog
+  and rule_errors empty. Claim checks: nothing new. Missed schedules: none open. Three event requests open: two
+  "walk-forward test of the hedge" (Monday's 13- and 26-week bill auctions) and Belews Creek's license card.
+- **Fixed: the bill-auction "hedge" was a test artifact** (imp-20261219-1, 6 trials in event_cards). TreasuryDirect
+  lists only the last 250 bill auctions (68 days, Dec 2025-Dec 2026); the size test compared them with every day since
+  2016, when power producers moved far less (1.16% typical vs 2.03%, t 3.23 vs bar 3.09). Other days now come from the
+  event days' own span and each move is divided by its trailing usual size: bill auctions t 0.27, notes and bonds (record
+  dense only from 2021) 3.03 -> 0.67, CPI 0.35 -> 0.20. No kind reaches the bar; no hedge anywhere. No walk-forward
+  needed. t50 fails on the old code (t 8.26); a real 3x event-day move is still a hedge. Commit 196e96b.
+- **Shipped: new-reactor license cards get their test** (imp-20261218-2, 6 trials). 13 NRC actions 2016-2024 from
+  nrc.gov (COLs for South Texas, Levy, Lee, North Anna, Turkey Point; PSEG and Clinch River ESPs, Clinch River's draft
+  and final EIS and final SE; the Kairos Hermes and Hermes 2 permits) plus the track record: 18 session days, 11 in
+  2016-20. Belews Creek's draft EIS card: nothing (S&P +0.44% t 1.84, power +0.89% t 1.63, miners +0.12% t 0.15, bar
+  2.00). Checked by hand: the event days really are quiet (11 of 18 miner moves under 1%). Commit c32268a.
+- **Shipped: short interest keeps every settlement and backfills five years** (imp-20261205-4). FINRA's files page says
+  the archive before its five rolling years is OTC stocks only: a 2016 backfill for our listed names can't come from
+  FINRA, so round 166's retest will be 2021-26 only. shortint.py kept the last 30 settlements; now it keeps all and asks
+  for 1,830 days once at the next settlement run. t98 (new) fails on the old code. Commit 02cdde8. 8-K items: the
+  Explorer's edgar-bulk-submissions idea covers them.
+- Review:
+  - Trades: none since Friday (weekend). 25 closed in all; nothing open. Account $1,056.70 (+5.67% since Nov 20) vs
+    holding the S&P +1.61%; worst drop -2.6% vs -6.9%.
+  - Misses: nothing new since Friday's review (URG, AMD with the Hunter, GEV).
+  - Skipped setups: none logged.
+  - Exits: nothing new.
+  - Sizing: panic_rebound still New (61 bets, t 1.91 vs bar 3.05). Twin +1.76% vs our book -0.59% since Dec 1.
+  - Sources: new official source on file: the NRC's new-reactor pages (hand-kept rows). FINRA's archive limits noted.
+  - Agents: every agent's probability score is about a coin flip (Brier 0.23-0.27, at most 23 bets each), too few
+    to single one out. Finding: the bench is starved. level-v2-calls and pm-v2-calls use their 4 shadow tries a day
+    but rarely give a call (3 graded shadow calls since Dec 5 vs 17+ live Level calls), so the 15-bet takeover test
+    can't decide for months. Queued imp-20261219-2: score an abstention as 50/50 on matched runs.
+  - Playbook: tax-loss selling (timely) was tested Dec 17 by the Explorer (gone after 2020); the thin cards (insider,
+    13D/G, index, acquisitions) have no new data. Nothing to re-test.
+  - Event expectations: 32 graded, Brier 0.249 (just under 0.25); many share a day, so imp-20261204-3 still stands.
+- Data audit: licensing (tested through the cards: nothing), short interest (backfill shipped, retest waits), nowcast
+  row brought up to date.
+- Next: the bench's abstentions (imp-20261219-2); EIA Electric Power Monthly history; Patient Levels cost check;
+  fuel-facility and CNSC past actions (imp-20261219-3).

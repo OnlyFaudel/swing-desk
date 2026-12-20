@@ -610,6 +610,49 @@
    "what": "License cards get a past-days test: an NRC operating-licensing milestone (Duane Arnold's final environmental assessment) is now measured against the 13 subsequent licence renewals the NRC issued 2019-2026, from its own table",
    "why": "every license card said 'no test yet' (0 past releases). On the 13 days: miners -1.81% avg over two sessions (t -1.25), power -1.12% (t -0.92), S&P -0.37%; size t 1.39 and 1.68; all under the card's bar 2.00, so the verdict is nothing. Only 2 days fall in 2016-20, so that half can't confirm anything. 6 trials in event_cards.",
    "family": "event_cards"
+  },
+  {
+   "id": "imp-20261219-1",
+   "at": "2026-12-19 19:15",
+   "by": "improver",
+   "kind": "fixed",
+   "what": "Event cards' size test now compares event days with other days of the same span, each move against its usual size: Monday's bill-auction cards lose a false 'hedge'",
+   "why": "TreasuryDirect lists only the last 250 bill auctions (68 days, Dec 2025-Dec 2026) and the test compared them with every day since 2016. Power producers 2.03% vs 1.16% (t 3.23 vs bar 3.09) -> matched and scaled t 0.27; notes and bonds 3.03 -> 0.67; CPI 0.35 -> 0.20; no kind reaches the bar. t50 fails on the old code (t 8.26). 6 trials",
+   "family": "event_cards",
+   "commit": "196e96b",
+   "for": "walk-forward test of the hedge on Treasury 13-Week bill auction"
+  },
+  {
+   "id": "imp-20261219-2b",
+   "at": "2026-12-19 19:16",
+   "by": "improver",
+   "kind": "shipped",
+   "what": "License cards for NRC new-reactor milestones get their test: 13 past NRC actions added from nrc.gov; Belews Creek's draft EIS card (Dec 31) says nothing",
+   "why": "18 session days 2016-26 (11 in 2016-20): S&P +0.44% (t 1.84), power +0.89% (t 1.63), miners +0.12% (t 0.15), bar 2.00; event days quieter than usual, so no hedge. t50 fails without the rows. 6 trials",
+   "family": "event_cards",
+   "commit": "c32268a",
+   "for": "imp-20261218-2"
+  },
+  {
+   "id": "imp-20261219-shortint",
+   "at": "2026-12-19 19:17",
+   "by": "improver",
+   "kind": "shipped",
+   "what": "Short interest keeps every FINRA settlement and backfills FINRA's five-year window once (was the last 30)",
+   "why": "FINRA's files page: archives before its five rolling years are OTC stocks only, so a 2016 backfill for listed stocks is impossible from FINRA; the benched test (round 166) can grow from 13 months to 5 years, 2021-26 only. t98 fails on the old code",
+   "family": "data_audit",
+   "commit": "02cdde8",
+   "for": "imp-20261205-4"
+  },
+  {
+   "id": "imp-20261219-bench",
+   "at": "2026-12-19 19:20",
+   "by": "improver",
+   "kind": "next",
+   "what": "The agents' bench is starved: the Level and PM rewrites gave 3 graded calls in two weeks, so neither can be judged; queued scoring abstentions as 50/50 on matched runs",
+   "why": "bench needs 15 bets each; live Level 17+ calls since Dec 7, rewrites 3 in all",
+   "family": "agent_versions",
+   "for": "imp-20261219-2"
   }
  ]
 }
