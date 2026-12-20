@@ -1079,7 +1079,7 @@ One entry per run: time, what was picked up (and from which log), what was found
   Dec 22; Salem 1 return; Sprott NAV-history data request. Note for the Hunter: answers.json alone doesn't close a queue
   item; the bot needs a desk fact with answers_question.
 
-## 2026-12-20 ~06:20 UTC (01:20 ET, run 1 of the night)
+## 2026-12-20 ~06:13 UTC (01:13 ET, run 1 of the night)
 - Price files linked. No owner or radar question open (research_queue 93); radar inbox empty. Since my Dec 19 03:07 entry: the
   5:05 run failed on the usage limit (Hunter's plan watch); Hunter (FERC E-1 voted, substance unread; Lance cyber = Peninsula;
   nothing open x2), Creator/Explorer/Decision-Makers quick checks, Pattern Lab Dec 18-19 (4 tests, all weak/flipped: nothing to check).
