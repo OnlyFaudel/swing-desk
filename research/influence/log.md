@@ -752,3 +752,16 @@ Dec 7 JBIC/NEXI + LEU investor day, Dec 11 CR, Dec 15 PJM auction, Dec 21 EL27-1
   (Project 58000 dropped from the list: the Creator logged its adoption Dec 20.)
 - Next run: thread 1 (local and state). First check: Dec 21 EL27-11 comments, Dec 22 PJM BRA results, Hazle Twp result,
   Piketon lease (Dec 31), NuScale lead-plaintiff deadline Jan 11.
+
+## 2026-12-20 16:50 ET, thread 1 (local and state): nothing new
+- Quick check (2 searches, 1 fetch): Hazle Township results were older items: the Nov 2025 rejection of NorthPoint's land-
+  development application (NewsBytes Oct 5 2026), the Jun 2026 six-month data-center pause, and the Feb 2026 DEP hearing. None
+  give the Dec 7 2026 vote outcome. County data-center votes in December (Cochise AZ, Dec 10) are not near our assets. No new
+  local or state decision for our names dated after Dec 14.
+- Written: this entry only. Price files linked; no test, 0 variants.
+- DATA REQUESTS FOR THE VM (still open): Hazle Township Dec 7 2026 minutes (Project Hazelnut); ERCOT's Dec 16 Batch Zero schedule
+  filing (Project 59142) and PUCT Dec 17 minutes; Project 59999 filings; FERC eLibrary EL27-21 issuances Dec 7-20 and EL26-67
+  answers; Calvert County BOCC agendas Dec 2026-Feb 2027; EDGAR SC 13D/13G Dec 1-20 (any 13G/A on our names); USAspending DOE
+  awards to our names Dec 1-20; CourtListener NuScale securities docket (lead-plaintiff deadline Jan 11); LDA Q4 LD-2s after Jan 20.
+- Next run: thread 2 (regulators and dockets). First check: Dec 21 EL27-11 comments, Dec 22 PJM BRA results, PUCT Dec 17
+  outcome, Piketon lease (Dec 31), NuScale lead-plaintiff deadline Jan 11.
