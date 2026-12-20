@@ -35,6 +35,11 @@
    "key": "walk-forward test of the hedge on Treasury 26-Week bill auction|auction-bill-2026-12-21t11-30-treasury-26-week-bill-auction",
    "done": "2026-12-19",
    "how": "no walk-forward needed: the hedge was a test artifact. TreasuryDirect lists only the last 250 bill auctions (68 days, Dec 2025-Dec 2026) and the size test compared them with every other day since 2016, when power producers moved 0.65-1.16% a day. Against other days of the same span, each move divided by its trailing usual size: t 0.27 vs bar 3.09 -> nothing. events.reactions fixed, tests/t50_events.py (fails before: t 8.26); card re-requested in research/events/requests.json."
+  },
+  {
+   "key": "build the test for license cards|license-2026-12-31-duke-energy-belews-creek-early-site-permit-draft-environmental-impact-s",
+   "done": "2026-12-19",
+   "how": "research/licensing/past_actions.json gets 13 NRC new-reactor actions 2016-2024 (South Texas, Levy, Lee, North Anna, Turkey Point COLs; PSEG and Clinch River ESPs, Clinch River draft/final EIS and final SE; Kairos Hermes and Hermes 2 permits), each sourced to its nrc.gov page; with the track record, 18 session days (11 in 2016-20). Belews Creek's card: nothing (S&P t 1.84, power 1.63, miners 0.15 vs bar 2.00). tests/t50_events.py (fails before: 6 days); card re-requested."
   }
  ]
 }

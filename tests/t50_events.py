@@ -426,6 +426,13 @@ check(len(ld) == 14 and ld[0]["day"] == "2019-12-04" and "2026-04-05" in {x["day
 real = L.past_action_days("nrc_operating_licensing", dt.date(2026, 12, 18))
 check(len(real) >= 13 and all(a.get("source", "").startswith("https://www.nrc.gov/") for a in L._load_json(L.PAST, {})["actions"]),
       f"the file on disk has the NRC's 13 subsequent renewals, each sourced to nrc.gov ({len(real)})")
+# Dec 19 (Belews Creek's draft EIS card said "only 5 past releases"): NRC new-reactor actions 2016-26 from the NRC's
+# COL-holder, early-site-permit, Turkey Point and Kairos pages, enough for the test in both halves
+nr = L.past_action_days("nrc_new_reactor", dt.date(2026, 12, 19))
+nrows = [a for a in L._load_json(L.PAST, {})["actions"] if a["kind"] == "nrc_new_reactor"]
+check(len(nr) >= 15 and sum(1 for x in nr if x["day"] < "2021") >= 8 and len(nrows) >= 13
+      and all(a.get("source", "").startswith("https://www.nrc.gov/") for a in nrows),
+      f"new-reactor cards have past NRC actions in both halves, each sourced to nrc.gov ({len(nr)})")
 _orig = L.past_action_days
 L.past_action_days = lambda kind, today=None: ld if kind == "nrc_operating_licensing" else []
 RL = R.copy()
