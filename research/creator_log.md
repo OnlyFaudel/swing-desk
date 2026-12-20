@@ -937,3 +937,12 @@ Rotation: 1 insiders/holders -> 2 government/regulators -> 3 people -> 4 idea la
 - Next run: thread 1 (insiders: Form 4s Dec 18-23, NNE chairman's 10b5-1 sales from ~Dec 23). Record first: Exelon EL27-11 comments
   Dec 21, PJM auction results Dec 22, Project 58000 adopted text (net-metering loads gross vs net), AP1000 renewal reissue (FR
   2026-24698, data request), Oklo founders' 10b5-1 plan from Jan 12, any NRC release after 26-085. Thread 4 still blocked.
+
+## 2026-12-20 ~16:50 UTC, thread 1 (insiders: quick check)
+- Owner questions: none open. price files: LINKED (not read). Web: two searches, one page read (a second fetch, quantisnow.com,
+  stalled on an approval; skipped, don't use that site).
+- nothing new: the bot's Form 4 feed (updated Dec 19 17:30) still has nothing filed after Dec 15. Searches turned up only old
+  items: Goldman's SMR 13G (9.0%, event Dec 31 2025, filed Jan 30 2026, StockTitan), already stale. No fact, no test, 0 variants.
+- Next run: thread 2 (government). Record first: Exelon EL27-11 comments Dec 21, PJM auction results Dec 22, NNE chairman's 10b5-1
+  sales from ~Dec 23, Project 58000 adopted text (gross vs net co-located loads), AP1000 renewal reissue (FR 2026-24698, data
+  request), Oklo founders' 10b5-1 plan from Jan 12, any NRC release after 26-085. Thread 4 still blocked.
