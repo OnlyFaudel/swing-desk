@@ -1093,3 +1093,18 @@ One entry per run: time, what was picked up (and from which log), what was found
 - Verdict: fact 73 updated (event, context for TLN/CEG/VST, no trade signal). No test, 0 variants, simulator not run (no rule).
 - Still open: E-1 rehearing outcome (VM request, or Hunter's Dec 21 run); Third Circuit schedule now the stay has ended; PJM
   auction Dec 22; Exelon EL27-11 comments Dec 21; PUCT Project 58000 order; Sprott NAV-history data request.
+
+## 2026-12-20 ~08:05 UTC (03:05 ET, run 2 of the night)
+- Price files linked. No owner or radar question open (research_queue 93); radar inbox empty; nothing new since 01:13 but the
+  02:01 desk commit. The FERC E-1 text waits on the VM data request.
+- Picked: the Radar's open blind spot, SMR +15.7% / NNE +14.2% on Fri Dec 18 ("cause not found", state.json news_radar spots).
+- Found (research/round179_dec18_smr_nne_spot.py, official daily + 5-minute bars): every name gapped DOWN at the open (SMR -3.4%)
+  and climbed all day with volume x2.4; same day RGTI +17%, QBTS +12%, IONQ +11%, LUNR +16%, BKSY +15%; 37 high-beta names median
+  +8.3% vs +0.9% overall; quad-witching Friday. SMR/NNE beat a quantum factor by +5.8%/+4.3% (OKLO/LEU -1.9%). Candidate news, both
+  Thu Dec 17 after the close (primary sources read): DOE proposed rulemaking to phase ALARA out of DOE rules (DOE-only), MARVEL
+  criticality 7:46 PM ET (INL; no listed company of ours). Only an automated Finexus piece links them to SMR; no company news.
+- Verdict: context desk fact added (speculative tape; DOE items a plausible but unproven reason for SMR/NNE's extra ~5%; no signal).
+  No test, 0 variants, simulator not run (no rule). The fact has no answers_question (there is no queue item to answer); the radar's
+  spot record still says "cause not found" until its second look reads this fact.
+- Still open: E-1 rehearing outcome (VM request ferc-e1-el25-49-003); PJM auction Dec 22; Exelon EL27-11 comments Dec 21; PUCT
+  Project 58000 order; Sprott NAV-history data request.
