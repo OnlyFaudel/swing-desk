@@ -917,3 +917,12 @@ Rotation: 1 insiders/holders -> 2 government/regulators -> 3 people -> 4 idea la
 - Next run: thread 2 (government). Record first: Exelon EL27-11 comments Dec 21, PJM auction results Dec 22, NNE chairman's 10b5-1
   sales from ~Dec 23, AP1000 renewal reissue (FR 2026-24698, data request), Oklo founders' 10b5-1 plan from Jan 12, any NRC release
   after 26-085. Thread 4 still blocked (no halts_history.csv / EIA power files).
+
+## 2026-12-20 ~00:45 UTC, thread 2 (government: quick check)
+- Owner questions: none open. price files: LINKED (not read). Web: two searches, no fetch.
+- nothing new: NRC results are on file (26-083/26-085, Long Mott CP, AP1000 renewal withdrawal); only new item is an NRC
+  subsequent-license-renewal application for Prairie Island (Xcel, not in our names) and a Columbia CGEP commentary (Dec 14) on NRC
+  licensing record (opinion, no event). No DOE/EO action dated this week. No fact, no test, 0 variants.
+- Next run: thread 3 (people). Record first: Exelon EL27-11 comments Dec 21, PJM auction results Dec 22, NNE chairman's 10b5-1
+  sales from ~Dec 23, AP1000 renewal reissue (FR 2026-24698, data request), Oklo founders' 10b5-1 plan from Jan 12, any NRC
+  release after 26-085. Thread 4 still blocked (no halts_history.csv / EIA power files).
