@@ -926,3 +926,14 @@ Rotation: 1 insiders/holders -> 2 government/regulators -> 3 people -> 4 idea la
 - Next run: thread 3 (people). Record first: Exelon EL27-11 comments Dec 21, PJM auction results Dec 22, NNE chairman's 10b5-1
   sales from ~Dec 23, AP1000 renewal reissue (FR 2026-24698, data request), Oklo founders' 10b5-1 plan from Jan 12, any NRC
   release after 26-085. Thread 4 still blocked (no halts_history.csv / EIA power files).
+
+## 2026-12-20 ~08:50 UTC, thread 3 (people: quick check)
+- Owner questions: none open. price files: LINKED (read VST/NRG/CEG/SPY Dec 8-18). Web: three searches, two pages read.
+- Found: Texas PUC adopted Project 58000 (~Thu Dec 17, per TDWorld Dec 18): 12CP replaces 4CP; take-or-pay floor cut to 15 years
+  (180 payments at 85% of contracted peak or 12CP demand); cash-paid upgrades + security. Gross vs net billing of co-located loads
+  (Comanche Peak-Amazon) not stated. VST/NRG no reaction beyond SPY on Dec 17-18. Updated the Project 58000 fact (verdict, expires
+  2027-06-01). Comanche Peak-Amazon approval (Dec 11, ANS Dec 18) already on file. No executive quotes or new hyperscaler deal found.
+  No test, 0 variants.
+- Next run: thread 1 (insiders: Form 4s Dec 18-23, NNE chairman's 10b5-1 sales from ~Dec 23). Record first: Exelon EL27-11 comments
+  Dec 21, PJM auction results Dec 22, Project 58000 adopted text (net-metering loads gross vs net), AP1000 renewal reissue (FR
+  2026-24698, data request), Oklo founders' 10b5-1 plan from Jan 12, any NRC release after 26-085. Thread 4 still blocked.
