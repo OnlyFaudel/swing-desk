@@ -14,7 +14,7 @@ short numbers once the bot switches off Yahoo (fundamentals.info), and is checke
 - Short interest was already tested as a trading signal and rejected (desk fact, round 73): this feeds the dossiers, the
   squeeze watch and the risk notes, not a rule.
 
-memory/short_interest.json   per ticker: the last year of settlements (newest last)
+memory/short_interest.json   per ticker: every settlement since FINRA's five-year window (newest last)
 """
 import datetime as dt
 import json
@@ -27,7 +27,10 @@ URL = "https://api.finra.org/data/group/otcMarket/name/consolidatedShortInterest
 NAMES = ["CCJ", "NXE", "UEC", "DNN", "UUUU", "LEU", "BWXT", "CEG", "VST", "TLN", "OKLO", "SMR", "NNE", "LTBR", "ASPI",
          "EU", "UROY", "URG", "FRMI", "IMSR", "GEV", "NRG", "PEG", "EXC", "ETN", "VRT", "PWR"]
 US_ONLY = {"CCJ", "NXE", "DNN", "UROY", "EU", "URG", "FRMI"}  # also listed in Toronto (or London): FINRA counts US short positions only
-KEEP = 30         # settlements kept per stock (about 15 months)
+# Dec 19 2026: every settlement is kept ("collect everything", Dec 8), and the first update asks for FINRA's whole
+# window once: its API and grid hold five rolling years for listed stocks; the archive files before that are OTC only
+# (finra.org's Equity Short Interest Files page), so 2016-20 can't come from FINRA. Was: the last 30 settlements.
+BACKFILL_DAYS = 1830
 WAIT_DAYS = 18    # a new settlement can be out this long after the last one we have
 
 
@@ -84,6 +87,9 @@ def update(force=False, names=None, days=400):
     if not force and not due(doc, today):
         return {"skipped": "not due", "latest_settlement": doc.get("latest_settlement")}
     names = list(names or NAMES)
+    backfill = not doc.get("backfilled")
+    if backfill:
+        days = max(days, BACKFILL_DAYS)
     rows = _post({"limit": 5000, "domainFilters": [{"fieldName": "symbolCode", "values": names}],
                   "dateRangeFilters": [{"fieldName": "settlementDate", "startDate": str(today - dt.timedelta(days=days)),
                                         "endDate": str(today)}]})
@@ -95,9 +101,12 @@ def update(force=False, names=None, days=400):
             continue
         cur = {x["date"]: x for x in by.get(t, [])}
         cur[r["settlementDate"]] = _slim(r)  # a revised record replaces the old one for the same date
-        by[t] = sorted(cur.values(), key=lambda x: x["date"])[-KEEP:]
+        by[t] = sorted(cur.values(), key=lambda x: x["date"])
     dates = [x[-1]["date"] for x in by.values() if x]
     doc["latest_settlement"] = max(dates) if dates else old_latest
+    if backfill and rows:
+        doc["backfilled"] = {"on": str(today), "from": min(r["settlementDate"] for r in rows if r.get("settlementDate")),
+                             "rows": len(rows)}
     doc["checked"] = str(today)
     doc["updated"] = dt.datetime.now().strftime("%Y-%m-%d %H:%M")
     doc["source"] = "FINRA consolidated short interest (api.finra.org); % short uses SEC shares outstanding"
