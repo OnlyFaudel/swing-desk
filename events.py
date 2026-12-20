@@ -785,6 +785,14 @@ def _welch(a, b):
     return (ma - mb) / se if se > 0 else None
 
 
+def _t_size(on, off, usual):
+    """Event days' moves against other days', each move divided by its trailing usual size (so a busier era isn't an event effect)."""
+    sa = [abs(float(x)) / float(usual[i]) for i, x in on.items() if usual.get(i) == usual.get(i) and usual[i] > 0]
+    sb = [abs(float(x)) / float(usual[i]) for i, x in off.items() if usual.get(i) == usual.get(i) and usual[i] > 0]
+    w = _welch(sa, sb)
+    return None if w is None else round(w, 2)
+
+
 def reactions(days, R, span=1, own=None):
     """Per group: the event days' returns against every other day: mean, share up, typical size, and the tests.
     span: sessions from the day on (2 = the day and the next, compounded; other days are measured the same way).
@@ -807,10 +815,15 @@ def reactions(days, R, span=1, own=None):
         on = r[[str(i.date()) in dset for i in r.index]]
         # other days: windows that hold none of the event days (with span 2, the day before an event is not "other")
         near = {str(r.index[j - k].date()) for j, i in enumerate(r.index) if str(i.date()) in dset for k in range(span) if j - k >= 0}
-        off = r[[str(i.date()) not in near for i in r.index]]
+        # Dec 19: other days come from the event days' own span, and the size test compares each day's move with its
+        # trailing usual size. TreasuryDirect lists only the last 250 bill auctions (a year) and the note record starts in
+        # 2021, so against 2016-26 every quiet early year counted as "other days": power producers' bill-auction days
+        # moved 2.03% vs 1.16% (t 3.23, a hedge) only because 2026 is busier than 2016; same span, scaled: t 0.27.
         if len(on) < 3:
             out[g] = {"n": int(len(on))}
             continue
+        lo, hi = min(on.index), max(on.index)
+        off = r[[str(i.date()) not in near and lo <= i <= hi for i in r.index]]
         a, b = [float(x) for x in on], [float(x) for x in off]
         half = [float(x) for i, x in on.items() if i.year <= 2020], [float(x) for i, x in on.items() if i.year > 2020]
         res = {"n": len(a), "mean_pct": round(100 * sum(a) / len(a), 2), "up_pct": round(100 * sum(1 for x in a if x > 0) / len(a)),
@@ -819,7 +832,7 @@ def reactions(days, R, span=1, own=None):
                "big_pct": round(100 * sum(1 for i, x in on.items() if usual.get(i) == usual.get(i) and abs(x) > 1.5 * usual[i])
                                 / max(1, sum(1 for i in on.index if usual.get(i) == usual.get(i)))),
                "t_direction": None if _t(a) is None else round(_t(a), 2),
-               "t_size": None if _welch([abs(x) for x in a], [abs(x) for x in b]) is None else round(_welch([abs(x) for x in a], [abs(x) for x in b]), 2),
+               "t_size": _t_size(on, off, usual),
                "t_2016_20": None if _t(half[0]) is None else round(_t(half[0]), 2),
                "t_2021_26": None if _t(half[1]) is None else round(_t(half[1]), 2),
                "first": str(on.index[0].date()), "last": str(on.index[-1].date())}

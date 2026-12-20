@@ -141,6 +141,21 @@ v2 = E.verdict(E.reactions(evd, R2), bar)
 check(v2["call"] == "trade" and "uranium miners rise" in v2["why"], f"a real effect, in both halves: trade ({v2['why'][:80]})")
 v3 = E.verdict(E.reactions(evd[:5], R), bar)
 check(v3["call"] == "no test yet" and "5 past releases" in v3["why"], "5 releases: no test yet, and it says when the test runs")
+# Dec 19: a record that covers only the last year (TreasuryDirect's last 250 bill auctions) is measured against other days
+# of the same span, each move against its usual size: a busier year is not an event effect; a real size effect still is.
+RB = pd.DataFrame(rng.normal(0, 0.008, (len(days), len(cols))), index=days, columns=cols)
+late = days[days >= "2025-12-01"]
+RB.loc[late, :] = rng.normal(0, 0.03, (len(late), len(cols)))
+bd = [{"day": str(d.date())} for d in late if d.weekday() in (0, 2)]
+rb = E.reactions(bd, RB)["power producers"]
+vb = E.verdict(E.reactions(bd, RB), bar, held_groups=("power producers",))
+check(abs(rb["t_size"] or 0) < bar and vb["call"] == "nothing",
+      f"a recent-only record in a busier year: no hedge (size t {rb['t_size']}; against 2016-26 it read t > 5 and a hedge)")
+RB2 = RB.copy()
+for d in bd:
+    RB2.loc[pd.Timestamp(d["day"]), E.GROUPS["power producers"]] *= 3
+vb2 = E.verdict(E.reactions(bd, RB2), bar, held_groups=("power producers",))
+check(vb2["call"] == "hedge", f"event days that really move 3x more than their own year: still a hedge ({vb2['why'][:70]})")
 x = E.expectation(rx)
 check(0 < x["p_up"] < 1 and 0 < x["p_big"] < 1 and x["n"] == len(evd), "registered odds from the history")
 

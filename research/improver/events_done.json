@@ -25,6 +25,16 @@
    "key": "build the test for license cards|license-2026-12-20-nextera-duane-arnold-restart-iowa-nrc-final-environmental-assessment-an",
    "done": "2026-12-18",
    "how": "license cards read past actions of the same licensing kind: research/licensing/past_actions.json (the NRC's 13 issued subsequent renewals, 2019-2026) plus the calendar's track_record dates; Duane Arnold's card: 13 days, verdict nothing (miners t -1.25 vs bar 2.00); tests/t50_events.py; card re-requested in research/events/requests.json. Other licensing kinds still need their own past actions on file."
+  },
+  {
+   "key": "walk-forward test of the hedge on Treasury 13-Week bill auction|auction-bill-2026-12-21t11-30-treasury-13-week-bill-auction",
+   "done": "2026-12-19",
+   "how": "no walk-forward needed: the hedge was a test artifact. TreasuryDirect lists only the last 250 bill auctions (68 days, Dec 2025-Dec 2026) and the size test compared them with every other day since 2016, when power producers moved 0.65-1.16% a day. Against other days of the same span, each move divided by its trailing usual size: t 0.27 vs bar 3.09 -> nothing. events.reactions fixed, tests/t50_events.py (fails before: t 8.26); card re-requested in research/events/requests.json."
+  },
+  {
+   "key": "walk-forward test of the hedge on Treasury 26-Week bill auction|auction-bill-2026-12-21t11-30-treasury-26-week-bill-auction",
+   "done": "2026-12-19",
+   "how": "no walk-forward needed: the hedge was a test artifact. TreasuryDirect lists only the last 250 bill auctions (68 days, Dec 2025-Dec 2026) and the size test compared them with every other day since 2016, when power producers moved 0.65-1.16% a day. Against other days of the same span, each move divided by its trailing usual size: t 0.27 vs bar 3.09 -> nothing. events.reactions fixed, tests/t50_events.py (fails before: t 8.26); card re-requested in research/events/requests.json."
   }
  ]
 }
