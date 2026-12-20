@@ -2954,3 +2954,8 @@ One entry per run, newest at the bottom: time, item id and kind, what was found 
 
 - **price files:** linked (`datarepo.py link` OK, all 9 folders). Nothing read prices. queue.json 68 items, 0 open, all done (updated 10:13); requests.json, pattern_queue.json and playbook_cards.json unchanged since Dec 19 11:08 and every request is finished or waits on a later date; thin cards judged structural (Dec 9 15:09). No plan watch (before 6 PM). Ended early: no searches, no approvals. Luck check: no rule variant tested.
 - **Still open (waits):** FERC E-1 order substance (Dec 21 07:09 or 11:09 run, after the VM's order-text fetch); PUCT Project 58000 adopted order; Dec 22 PJM 2029/30 results (Dec 22 19:09 or Dec 23 run) and req-claims-log; ~Dec 21 Sprott URNJ rebalance PDF; Dec 21-Jan 15 req-conference-calendar run 5; Jan 5-28 req-bigtech-transcripts.
+
+## 2026-12-20 15:12 ET: nothing open
+
+- **price files:** linked (`datarepo.py link` OK, all 9 folders). Nothing read prices. queue.json 68 items, 0 open, all done (updated 14:28); requests.json, pattern_queue.json and playbook_cards.json unchanged since Dec 19 and every request is finished or waits on a later date; thin cards judged structural (Dec 9 15:09). No plan watch (before 6 PM). Ended early: no searches, no approvals. Luck check: no rule variant tested.
+- **Still open (waits):** FERC E-1 order substance (Dec 21 07:09 or 11:09 run, after the VM's order-text fetch); PUCT Project 58000 adopted order; Dec 22 PJM 2029/30 results (Dec 22 19:09 or Dec 23 run) and req-claims-log; ~Dec 21 Sprott URNJ rebalance PDF; Dec 21-Jan 15 req-conference-calendar run 5; Jan 5-28 req-bigtech-transcripts.
