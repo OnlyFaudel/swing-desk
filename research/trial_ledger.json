@@ -3,9 +3,9 @@
  "note": "Every rule variant ever backtested counts as a trial. Add to it whenever research tests something new.",
  "strategies": {
   "patient_levels": {
-   "trials": 44,
+   "trials": 50,
    "sr_var_daily": 0.0011407750552069407,
-   "source": "imp-20261211-1",
+   "source": "mistakes review idea 2026-12-11",
    "backtest_test_half": {
     "dsr": 0.668,
     "sharpe": 1.56,
@@ -19,7 +19,7 @@
     "ann_pct": 27,
     "maxdd_pct": -10
    },
-   "verdict": "2026-12-13 19:50 improver: round 169: Patient Levels (hourly, core 10, live basket gate + volume filter) inside the whole-account simulator at 20% and 10% tested size, plus a through-fill variant (limit must trade 0.1% through) -> benched: at 0.2% round trip the account is better in both halves (live sizing 2016-20 14.25%/yr worst -17.15% vs 13.99/-17.24; 2021-26 19.58/-9.29 vs 18.57/-10.05), record 395 weekly bets +0.35% t 3.30 vs bar 2.74; but 2016-20's record alone t 1.05, and at 0.3% round trip (live level trades paid ~0.15 pt more than paper) the through-fill record is t 2.27 under the bar and 2021-26 return falls (17.62 vs 18.17)"
+   "verdict": "2026-12-21 05:12 night_shift: round184: Patient Levels with live gate and volume filter: skip fills opening under support, sell if the fill hour closes under support, arm only if the stop is 1.5x / 0.5x ATR away, 1.5x ATR stop at equal dollar risk, skip + ATR stop; official candles 2016-26, per trade and whole account -> rejected: R per trade 0.43/0.29 today vs 0.35/0.28 (skip), 0.40/0.25 (sell), 0.13/0.10 (ATR stop); 1.5x ATR filter leaves 1 trade; 0.5x flips between eras"
   },
   "relative_value": {
    "trials": 16,
@@ -166,8 +166,9 @@
    "source": "deals.py HISTORY (alerts and agent context)"
   },
   "group_exposure_caps": {
-   "trials": 9,
-   "verdict": "2026-11-23 (panic rule as live: nuclear first + related fill, VIX/drop sizing, +10% close exit or 6 sessions, Jan 2019-Nov 2026, 192 trades): baseline $1,000 -> $5,942, 25.3%/yr, worst drop -34.7% (Aug 2019-Mar 12 2020; the other 20%+ drop was 2022 Q2). Total caps 75/60/50%: 20.8/17.4/14.6%/yr with worst drops -30.6/-26.4/-23.4%: return per unit of drop gets worse (0.73 -> 0.68/0.66/0.62). Max 1 per group: 19.3%/yr, -36.2%; max 2 per group: 23.5%/yr, -34.9%. Correlation-triggered caps (picks' 60-day correlation 0.6-0.7+ -> 40-60%): 19.6-23.5%/yr, worst drop unchanged at -34.7%. The big drops are market-wide crashes where everything falls together, not picks that resemble each other, so diversifying picks doesn't help. Not adopted; VIX-based sizing stays the protection."
+   "trials": 17,
+   "verdict": "2026-12-21 01:15 night_shift: round182: combined cap on CEG/VST/TLN/SMR/NNE (and plus OKLO) at 10/15/20/30% of the account, live-settings account simulator, Oct 2016-Dec 2026 -> rejected: 20% acts on 2 days in ten years, no change in worst-5% 5-day outcomes; 10% costs 0.95 points a year in 2021-26 for 0.05 points of tail",
+   "source": "red team protection idea 2026-12-20"
   },
   "pop_dip_rebound_3to6": {
    "trials": 8,
@@ -211,8 +212,9 @@
    "source": "creator thread 1"
   },
   "gap_bank_panic": {
-   "trials": 12,
-   "verdict": "2026-11-23 (owner's idea: take profit on a morning jump and re-enter). Panic trades as live; on a day a held stock opens X%+ above yesterday's close: sell at the open (0.4-0.6% for 9:35 slippage + costs), buy back at the close unless the rule would end the trade that day (+10% from the original buy, or the sell date). First version peeked at the exit day (wrongly showed +1%/trade everywhere); corrected, no peeking: X=2%: 2008-18 +0.79 -> +2.85%/trade, 2019-26 +5.09 -> +4.23%; X=3%: +3.18% / +4.66%; X=5%: +3.16% (halves +2.71/+3.61 vs -1.23/+2.81) / +5.05% (halves +4.74/+5.35 vs +4.82/+5.37), since 2023 +7.33 -> +7.80% (46 trades). Background: open-to-close after a 2%+ gap-up in our stocks averaged -0.44% 2008-2026 but about 0 since 2021 (last 60 days +0.46%). ADOPTED X=5% for panic trades (gap_bank_pct): big help in bad years, free in good ones."
+   "trials": 17,
+   "verdict": "2026-12-21 03:14 night_shift: round183: panic-rebound morning-jump sale at never/3%/8%/10% instead of 5%, and the live code's 9:35-10:15 window as coded; official prices Oct 2016-Dec 2026, per trade, whole account, 5-minute fills -> rejected: 8% +0.07/+0.29 points a trade (t 1.0/0.9), worst drop deeper; keep 5%. Late touches inside the window look slightly worse (t -1.9 in 2021-26), not proven",
+   "source": "mistakes review idea 2026-12-18"
   },
   "strategy_sweep_2026_11": {
    "trials": 64,
@@ -905,8 +907,8 @@
    "source": "imp-20261203-swing"
   },
   "data_audit": {
-   "trials": 14,
-   "verdict": "2026-12-05 19:35 improver: round 154: headline bursts in the news archive 2016-26 (stand-in for the vault, which starts Nov 29 2026): burst / on an up day / on a down day x hold 1/5 -> benched: all six negative, t -0.41 to -1.45, bar 2.0; 2016-20 has only 24 burst days",
+   "trials": 17,
+   "verdict": "2026-12-20 19:45 improver: after-close option summaries (data/options_summary, 14 days): front ATM implied move vs 20-day realized for next-day |move| (error, rank) and put/call volume vs next-day direction, research/improver/round_20261220_options_next_day.py -> nothing: error t -1.22, rank IV worse than realized (t -2.34), put/call t -0.36, bar 2.38",
    "source": "imp-20261201-1"
   },
   "agent_wakes": {
@@ -944,9 +946,9 @@
    "source": "explorer run 40"
   },
   "event_reactions": {
-   "trials": 17,
-   "verdict": "2026-12-20 16:30 explorer: China State Council reactor-approval days (8 events 2020-26): basket/URA/CCJ/LEU excess vs SPY on day -1, day 0, days +1..+5, round180_china_approvals.py -> nothing: basket day 0 +1.31% (random-draw share 0.15), fades -1.62% over +1..+5",
-   "source": "world_fleet run 1"
+   "trials": 30,
+   "verdict": "2026-12-21 00:30 explorer: round181: tech company picks a rival reactor vendor, 4 cases 2024-26; SMR/OKLO/NNE basket day 0, +1..5, +1..20 vs URA and SPY (6), plus 7 single names read (SMR, OKLO, NNE, XE, AEP, LEU, VST) -> no rule: the pooled lift is one overlapping October 2024 boom; the two cases since gave no day-0 lift; n 4, no both-halves check",
+   "source": "datacenter_buildout run 8"
   },
   "seasonal_calendar": {
    "trials": 12,
@@ -1005,6 +1007,7 @@
   "explorer-2026-12-05-round151-leveraged-etf-close",
   "explorer-2026-12-06-round157-drop-before-event",
   "explorer-2026-12-06-round157-pjm-run-in",
+  "explorer-2026-12-21-round181",
   "hunt-20261211-peerdrop",
   "hunt-20261212-missedmover",
   "hunt-20261212-weakgroup",
@@ -1026,6 +1029,7 @@
   "imp-20261218-license-oplic",
   "imp-20261219-1",
   "imp-20261219-2",
+  "imp-20261220-optnext",
   "improver-2026-12-02-pmcalls",
   "improver-2026-12-05-level-v2-calls",
   "improver-2026-12-05-round152-leader-follow",
@@ -1038,6 +1042,9 @@
   "night-20261213-round168",
   "night-shift-2026-12-04-round142-acquirer-drift",
   "night-shift-2026-12-06-round158-rival-enrichment",
+  "night-shift-2026-12-21-round182",
+  "night-shift-2026-12-21-round183",
+  "night-shift-2026-12-21-round184",
   "nightshift-2026-12-01-round102",
   "nightshift-2026-12-01-round104",
   "nightshift-2026-12-01-round105",
