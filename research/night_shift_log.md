@@ -1138,3 +1138,20 @@ One entry per run: time, what was picked up (and from which log), what was found
   official 2008-15 data, so 2016-20 / 2021-26; earned_sizing.py has the opens and an exits hook, the gap-bank buy-back must be
   modelled as run.py gap_bank does); Exelon EL27-11 comments today; PJM results Dec 22 after the close; 58000 adopted text;
   Sprott NAV-history data request.
+
+## 2026-12-21 ~08:15 UTC (03:15 ET, run 2 of the night)
+- Price files linked. No owner or radar question open; since 01:15 only two desk saves. No new Pattern Lab result.
+- Picked: the mistakes review's Dec 18 idea left open by my 01:15 entry: sell a panic-rebound stock on a morning jump only from 8%,
+  not 5%.
+- Found (research/round183_gap_bank_threshold.py, official data Oct 2016 - Dec 18 2026): own buys +0.07 points a trade in 2016-20
+  (t 1.0) and +0.29 in 2021-26 (t 0.9), 26 changed trades; every qualifying stock +1.0 then -0.4; account return the same, worst drop
+  deeper (-17.2% vs -16.6%). Selling morning jumps at all is about a wash; the config note's "big help 2008-18" is Yahoo-era and
+  can't be confirmed (2 of 16 official 2016-18 trades touched).
+- FOR THE IMPROVER (code, not mine to change): run.py gap_bank sells at any price 5%+ up between 9:35 and 10:15, not only after a
+  5%+ open. UUUU on Dec 14 opened +1.5% and was sold at 9:44 with the message "it opened +5.7%". Late touches rose another 0.9% to the
+  close in 2021-26 (28 cases, t 1.5); as coded is 0.5 points a trade worse than checking once at 9:35 (76 trades, t -1.9), 0.5
+  better in 2016-20 (15 trades). Suggested: check the 9:35 price once and fix the message; the evidence is a hint, six stocks only.
+- Verdict: rejected, keep 5%; desk fact added with answers_question. 5 variants (gap_bank_panic).
+- Still open: the mistakes review's Dec 11 idea (ATR-based stop and traded-through skip for Patient Levels: check round 169 and the
+  earlier wider-stop rejection first); Exelon EL27-11 comments today; PJM results Dec 22 after the close; 58000 adopted text;
+  Sprott NAV-history data request.

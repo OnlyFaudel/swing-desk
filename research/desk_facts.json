@@ -4926,6 +4926,35 @@
    ],
    "answers_question": "Red team protection idea: Test on history a rule of one combined cap on the power trio plus SMR and NNE (the AI-power bet), say 20% of the account, measured against the worst 5% of 5-day outcomes. Check the cost: capping can block good bets. Separately, any open limit order older than a week gets a re-check against the live price.",
    "source": "research/round182_ai_power_cap.py, research/round182_ai_power_cap.json; research/earned_sizing.py; state.json book Dec 18 2026; broker.py order time-in-force"
+  },
+  {
+   "topic": "Panic rebound trades: should a held stock that opens up 5-8% be kept instead of sold in the morning (raise gap_bank_pct from 5 to 8)? (mistakes review idea Dec 18; Night Shift round 183, Dec 21 2026)",
+   "answer": "Official daily prices Oct 2016 - Dec 18 2026, 0.2% round-trip costs on every buy and sale. The two rules differ only on days a held panic lot opens up 5-8%. THE RULE'S OWN BUYS: 2016-20 (66 trades, 27 buy days) today's 5% made +1.35% a trade, the 8% idea +1.42% (t 1.0 by buy day); 2021-26 (94 trades, 36 days) +4.46% vs +4.75% (t 0.9). Only 26 trades changed, and in 2021-26 the gain is two trades (UUUU Aug 2022, NNE Oct 2025). EVERY STOCK THAT QUALIFIED: 8% was better in 2016-20 (+1.94% vs +0.95%) and worse in 2021-26 (+6.12% vs +6.53%). WHOLE ACCOUNT, live settings: yearly return 14.2% vs 14.4% (2016-20) and 19.0% vs 18.9% (2021-26); worst drop deeper with 8% (-17.2% vs -16.6%), so it fails the idea's own bar. LARGER CHECK: after a 5-8% gap-up on any day, our stocks moved -0.56% from open to close in 2021-26 (672 cases, t -2.5) and +0.41% in 2016-20 (304 cases, by-day average negative, t -1.4). SELLING MORNING JUMPS AT ALL IS ABOUT A WASH: never selling made +2.62% and +4.64% a trade against +1.35% and +4.46%; without the one biggest trade (EXE, Mar 2020) the 2016-20 gap is 0.1 points. The config note's 'big help in 2008-18' came from Yahoo data; in official 2016-18 only 2 of 16 trades were touched, so that claim is unconfirmed (no official prices before 2016). WHAT THE LIVE CODE DOES: run.py gap_bank sells at any price 5%+ above yesterday's close between 9:35 and 10:15, not only after a 5%+ open. On Dec 14 UUUU opened +1.5% ($5.39 vs $5.31), climbed, and was sold at $5.61 at 9:44 with the message 'it opened +5.7%'. On 5-minute bars (BWXT, CCJ, CEG, LEU, OKLO, VST and SPY only) those late sales came before a further rise: +0.9% to the close in 2021-26 (28 cases, 64% up, t 1.5), and selling as coded made 0.5 points a trade less than selling only when the 9:35 price is already 5%+ up (76 trades, t -1.9); in 2016-20 it was 0.5 better (15 trades). A hint, not proof. LIVE RECORD: three morning sales: UUUU Nov 27 sold $5.47, closed $5.71 (not bought back, the trade was due to end); UUUU Dec 14 sold $5.61, bought back $5.57; LEU Dec 17 sold $73.29, bought back $73.79. LIMITS: the 2008-15 part the idea asked for has no official prices. 5 variants, family gap_bank_panic. Script: research/round183_gap_bank_threshold.py.",
+   "verdict": "Keep selling panic-rebound stocks after a 5%+ morning jump: waiting for 8% didn't pass (tiny gains from a few trades, a deeper worst drop); separately, the live code also sells stocks that only reach +5% after the open, which was never tested and looks slightly worse, so the Improver should make code and message match the tested rule.",
+   "status": "rejected",
+   "tickers": [
+    "UUUU",
+    "LEU",
+    "CCJ",
+    "NXE",
+    "UEC",
+    "DNN",
+    "BWXT",
+    "CEG",
+    "VST",
+    "TLN",
+    "NNE",
+    "SMR",
+    "OKLO"
+   ],
+   "roles": [
+    "pm",
+    "risk",
+    "strategist",
+    "researcher"
+   ],
+   "answers_question": "Mistakes review fix: For panic_rebound trades, replace the 'sell at the open if it gaps up 5%+' exit with the standard exit (+10% or 6 sessions) when the gap-up is less than 8%. Keep selling at the open only for bigger gaps. Test: Backtest on 2008-2026 data in both eras (2008-18 and 2019-26), after costs, across every panic_rebound trade. Adopt only if the average return per trade is higher in both eras and the worst drawdown is no worse. If it is not, keep the current exit.",
+   "source": "Night Shift round 183, research/round183_gap_bank_threshold.py; run.py gap_bank; state.json trades"
   }
  ],
  "format": "Each fact: topic, answer (full evidence), verdict (one line), status (live | practice | rejected | context | event | ops), tickers, roles, optional expires (YYYY-MM-DD). factbook.py sends each agent the full answer only for the few facts relevant to what it is looking at, one line for the rest, and the rejected ideas as a do-not-propose list."
