@@ -554,6 +554,12 @@ class Desk:
         used = self.state.setdefault("bench_shadow_used", {})
         if used.get("day") != day:
             used.clear(); used["day"] = day
+        lc = (live_out or {}).get("call")
+        live_t = None  # the live agent's call on this same prompt, if it recorded one (matched runs, imp-20261219-2)
+        if isinstance(lc, dict) and str(lc.get("direction", "")).lower() in ("up", "down"):
+            lt = str(lc.get("ticker", "")).upper()
+            if any(x.get("role") == role and x.get("ticker") == lt and x.get("date") == day for x in self.state.get("calls") or []):
+                live_t = lt
         for it in cands[:2]:
             ver = it["spec"]["version"]
             if used.get(ver, 0) >= quota:
@@ -566,6 +572,10 @@ class Desk:
             self._charge(role, kw["model"], resp.usage, 0)
             o = parse_json("".join(b.text for b in resp.content if getattr(b, "type", "") == "text"))
             c = o.get("call")
+            run_rec = {"role": role, "ver": ver, "day": day, "time": dt.datetime.now().strftime("%H:%M"), "live": live_t, "cand": None}
+            runs = self.state.setdefault("bench_runs", [])
+            runs.append(run_rec)
+            del runs[:-800]
             if isinstance(c, dict) and str(c.get("direction", "")).lower() in ("up", "down"):
                 t = str(c.get("ticker", "")).upper()
                 lp = self.state.get("last_prices") or {}
@@ -581,6 +591,7 @@ class Desk:
                     except (TypeError, ValueError):
                         pass
                     self.state.setdefault("calls", []).append(rec)
+                    run_rec["cand"] = t
 
     # ---------------- our data first, web search last (Faudel, Dec 2)
     def tickers(self):

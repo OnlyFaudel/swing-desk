@@ -18,7 +18,8 @@ What runs on paper, and how it can come back (all on data from AFTER it was benc
   agent_part     an AI part whose cost beat its value (the money rule moves its budget to its floor); its scored calls
                  keep counting and it comes back when its value beats its cost again
   agent_version  a rewritten agent (from the Hunter) runs beside the live one on a few calls a day; it takes over only by
-                 beating the live version's probability score on the same new calls (15+ graded each)
+                 beating the live version's probability score on the same prompts (15+ matched runs, a side with
+                 no call scores 0.25, day-clustered paired t of -2 or better; Dec 20, imp-20261219-2)
   signal/strategy  tracked by the code that owns it (signals registry, practice book, Shadow Desk), tagged here
 """
 import datetime as dt
@@ -304,8 +305,56 @@ def live_override(role):
     return None
 
 
-def agent_versions(st, today=None, min_n=15, margin=0.01):
-    """A rewritten agent takes over only by beating the live version's probability score on the same new calls."""
+ABSTAIN = 0.25  # no call scores like a call at 50%: p is floored at 0.5, so a 50/50 call and no call are the same forecast
+
+
+def matched(st, role, ver):
+    """The rewrite and the live agent on the same prompts (imp-20261219-2): each shadow run in state "bench_runs" holds the
+    ticker each side called (or None). A run where neither called says nothing and is skipped; a side with no call scores
+    0.25; a run whose call isn't graded yet waits. Returns [{day, live, cand}] in Brier, lower is better."""
+    calls = st.get("calls") or []
+    out = []
+    for r in st.get("bench_runs") or []:
+        if r.get("role") != role or r.get("ver") != ver or not (r.get("live") or r.get("cand")):
+            continue
+        sc = {}
+        for side, who in (("live", role), ("cand", f"{role}@{ver}")):
+            t = r.get(side)
+            if not t:
+                sc[side] = ABSTAIN
+                continue
+            c = next((x for x in calls if x.get("role") == who and x.get("ticker") == t and x.get("date") == r.get("day")), None)
+            if c is None:
+                sc[side] = ABSTAIN  # the call was never recorded (no price): the team never saw it
+            elif c.get("result") is None or c.get("brier") is None:
+                sc = None
+                break
+            else:
+                sc[side] = float(c["brier"])
+        if sc is not None:
+            out.append({"day": r.get("day"), "live": sc["live"], "cand": sc["cand"]})
+    return out
+
+
+def paired(rows):
+    """Candidate minus live, one mean per day (runs on one day share the market), with the t across days."""
+    by = {}
+    for x in rows:
+        by.setdefault(x["day"], []).append(x["cand"] - x["live"])
+    m = [sum(v) / len(v) for v in by.values()]
+    k = len(m)
+    if k < 2:
+        return {"runs": len(rows), "days": k, "diff": round(m[0], 4) if m else None, "t": None}
+    mu = sum(m) / k
+    sd = (sum((v - mu) ** 2 for v in m) / (k - 1)) ** 0.5
+    t = mu / (sd / k ** 0.5) if sd > 0 else (-99.0 if mu < 0 else 99.0 if mu > 0 else 0.0)
+    return {"runs": len(rows), "days": k, "diff": round(mu, 4), "t": round(t, 2)}
+
+
+def agent_versions(st, today=None, min_n=15, margin=0.01, min_days=5, bar=2.0):
+    """A rewritten agent takes over only by beating the live version's probability score on the same prompts: 15+ matched
+    runs over 5+ days, at least 0.01 better per day on average, and a day-clustered paired t of -2 or better (stricter
+    than the old 0.01 margin alone). 45 matched runs without that and it goes back to the bench."""
     today = today or dt.date.today()
     d = _load()
     calls = st.get("calls") or []
@@ -318,21 +367,25 @@ def agent_versions(st, today=None, min_n=15, margin=0.01):
         import grading  # bets, not calls: one agent's calls on the same day, group and direction count once (Dec 2 audit)
         live = grading.bets([c for c in calls if c.get("role") == role and c.get("date", "") >= since])
         cand = grading.bets([c for c in calls if c.get("role") == f"{role}@{ver}"])
+        rows = matched(st, role, ver)
+        pr = paired(rows)
         it["score"] = {"live": {"n": len(live), "brier": round(sum(b["brier"] for b in live) / len(live), 4) if live else None},
                        "candidate": {"n": len(cand), "brier": round(sum(b["brier"] for b in cand) / len(cand), 4) if cand else None},
-                       "counts": "bets"}
-        if len(live) >= min_n and len(cand) >= min_n:
-            lb, cb = it["score"]["live"]["brier"], it["score"]["candidate"]["brier"]
-            passed = cb < lb - margin
-            _attempt(d, it, passed, f"candidate {cb:.3f} vs live {lb:.3f} probability score on {len(cand)}/{len(live)} new bets", today)
+                       "counts": "bets", "matched": pr}
+        if pr["runs"] >= min_n and pr["days"] >= min_days:
+            lb = sum(x["live"] for x in rows) / len(rows)
+            cb = sum(x["cand"] for x in rows) / len(rows)
+            passed = pr["diff"] < -margin and pr["t"] is not None and pr["t"] <= -bar
+            _attempt(d, it, passed, f"candidate {cb:.3f} vs live {lb:.3f} probability score on {pr['runs']} matched runs over "
+                                    f"{pr['days']} days (no call = 0.25), t {pr['t']} vs bar {bar}", today)
             if passed:
                 for other in d["items"].values():  # the old live version goes to the bench
                     if other["kind"] == "agent_version" and other.get("status") == "live" and other["spec"].get("role") == role:
                         other["status"] = "bench"; other["history"].append(f"{today}: replaced by {ver}")
                 it["status"] = "live"; it["history"].append(f"{today}: took over ({cb:.3f} vs {lb:.3f})")
                 changed.append((role, ver, "took over"))
-            elif len(cand) >= 3 * min_n:
-                it["status"] = "bench"; it["history"].append(f"{today}: did not beat the live version after {len(cand)} calls")
+            elif pr["runs"] >= 3 * min_n:
+                it["status"] = "bench"; it["history"].append(f"{today}: did not beat the live version after {pr['runs']} matched runs")
                 changed.append((role, ver, "benched"))
     _save(d)
     return changed
