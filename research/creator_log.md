@@ -960,3 +960,20 @@ Rotation: 1 insiders/holders -> 2 government/regulators -> 3 people -> 4 idea la
   chairman's 10b5-1 sales from ~Dec 23, Project 58000 adopted text in the Texas Register "Adopted Rules" (16 TAC 25.192/25.193/
   25.252), AP1000 renewal reissue (FR 2026-24698, data request), Oklo founders' 10b5-1 plan from Jan 12, any NRC release after
   26-085. Thread 4 still blocked (no halts_history.csv / EIA power files).
+
+## 2026-12-21 ~08:55 UTC, thread 3 (people: Sprott-Yellow Cake)
+- Owner questions: none open. price files: LINKED (read Dec 10-18 2026 and Apr-Nov 2021). Web: eight searches, about 15 pages read.
+- Found (missed by the Dec 19 round-up and our Dec 19-20 runs): Sprott's uranium trust confirmed on Dec 18 it is in advanced talks to
+  take over Yellow Cake plc, all in units, about GBP1.46bn, firm offer or walk away by Jan 15 2027. No new pounds bought, and SPUT still
+  can't issue at a ~16% discount. CCJ and URNM flat that day. One precedent (Uranium Participation Corp 2021): the announcement pop
+  faded within 60 sessions. New event fact: don't buy the miners on it.
+- Beaver Valley (Explorer's fact): still unconfirmed, all three companies declined to comment; added that the reports disagree on the
+  source document (state regulator filing vs a document Bloomberg saw) and nobody names the agency.
+- PJM rule calendar fact updated: backstop procurement refiled Nov 9 (ER27-454, effective dates asked Jan 29 / Feb 28 2027),
+  ER27-522 (Jan 16 2027). Exelon EL27-11 comments: due today, none readable yet.
+- 0 variants (the 2021 precedent is n=1, descriptive only).
+- Data request for the bot (still open from the Dec 19 round-up): SPUT's daily NAV, price and pounds from sprott.com.
+- Next run: thread 1 (insiders: Form 4s Dec 18-23, NNE chairman's 10b5-1 sales from ~Dec 23). Record first: VST's Dec 21 reaction and
+  any Vistra 8-K on Beaver Valley, EL27-11 comments filed Dec 21, PJM auction results Dec 22 (after the close), Sprott-Yellow Cake
+  Jan 15 deadline, Project 58000 adopted text, AP1000 renewal reissue (FR 2026-24698, data request), Oklo founders' 10b5-1 plan from
+  Jan 12, any NRC release after 26-085. Thread 4 still blocked (no halts_history.csv / EIA power files).
