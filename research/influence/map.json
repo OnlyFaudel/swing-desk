@@ -27,7 +27,7 @@
    "name": "ERCOT (Electric Reliability Council of Texas)",
    "type": "grid operator",
    "public_role": "Runs the Texas grid; studies co-location deals and the 'Batch Zero' large-load study; running Gov. Abbott's data-center audit.",
-   "why_it_matters": "Its Oct 13 study set the conditions on Comanche Peak-Amazon; its Dec 10 audit reports decide which data centers stay in the queue; energization of new large data centers is paused until then. Dec 7 2026: asked the PUC to quickly energize nine Batch Zero data centers (~5 GW), not yet approved; the Dec 10 audit report sits in PUC Project 59142. Dec 17 PUC outcome unverified (a listing says energization resumes for qualifying base-load data centers and the wider queue study slips to Oct 2027).",
+   "why_it_matters": "Its Oct 13 study set the conditions on Comanche Peak-Amazon; its Dec 10 audit qualified 344 large loads (~180 GW) and cut 18 (11.2 GW). Dec 17 2026: energization approvals resume for base loads (208, ~73 GW requested), project by project; 136 studied loads (~107 GW) wait for the Oct 8 2027 study report.",
    "tickers": [
     "VST",
     "NRG",
@@ -36,9 +36,10 @@
    "sources": [
     "https://www.gibsondunn.com/texas-data-center-critical-dates-and-procedures-following-the-2026-elections/",
     "https://interchange.puc.texas.gov/Search/Filings?ControlNumber=59399",
-    "https://build.inc/insights/ercot-energize-nine-batch-zero-data-centers"
+    "https://build.inc/insights/ercot-energize-nine-batch-zero-data-centers",
+    "https://www.ercot.com/files/docs/2026/12/17/ERCOT_Batch_Zero_Verification_PUC_OM_2026-12-17.pdf"
    ],
-   "updated": "2026-12-18"
+   "updated": "2026-12-21"
   },
   {
    "name": "Gina Hinojosa, Governor-elect of Texas",
@@ -1503,6 +1504,24 @@
     "https://wjla.com/news/local/story/calvert-county-board-commissioners-hearing-vote-six-month-data-center-moratorium-amazon-abandons-build-cliffs-nuclear-power-plant-community-concerns-political-shift-maryland"
    ],
    "added": "2026-12-13"
+  },
+  {
+   "name": "DOE emergency orders under Federal Power Act 202(c) (Energy Secretary Chris Wright) and the D.C. Circuit that reviews them",
+   "type": "agency and court",
+   "public_role": "The Secretary orders retiring plants to stay available for 90 days at a time; the D.C. Circuit hears most of the challenges (Michigan v. DOE, No. 25-1159).",
+   "why_it_matters": "Keeps Constellation's Eddystone 3-4 (760 MW, PJM) open to Feb 18 2027. The court voided the first Campbell order Sep 11 2026 and refused rehearing Dec 4; DOE keeps issuing new orders. Eddystone did not count as PJM capacity under the May 2026 order, so the auction effect is nil.",
+   "tickers": [
+    "CEG",
+    "TLN",
+    "VST",
+    "NRG"
+   ],
+   "sources": [
+    "https://energyinfrastructurepulse.sidley.com/2026/12/07/d-c-circuit-wont-revisit-decision-condemning-does-use-of-202c-emergency-orders/",
+    "https://www.energy.gov/documents/doe-emergency-order-202-26-24",
+    "https://energynewsbeat.co/coal/after-the-court-loss-doe-keeps-six-coal-plants-on-emergency-orders-and-campbells-net-tab-is-303-million/"
+   ],
+   "updated": "2026-12-21"
   }
  ],
  "upcoming_decisions": [
@@ -1621,19 +1640,19 @@
   },
   {
    "date": "2026-12-17",
-   "what": "Texas PUC open meeting on the ERCOT audit reports (TCEQ air permits already resumed Nov 16; what is still paused is ERCOT energizing new large loads, see desk fact 46)",
+   "what": "DONE Dec 17: ERCOT presented the audit at the Texas PUC and said energization approvals resume for base loads (208, ~73 GW requested), project by project; no PUC vote on it found. Was: Texas PUC open meeting on the ERCOT audit reports (TCEQ air permits already resumed Nov 16; what is still paused is ERCOT energizing new large loads, see desk fact 46)",
    "who": "PUCT",
    "tickers": [
     "VST",
     "NRG",
     "CEG"
    ],
-   "expected": "uncertain",
-   "source": "https://www.gibsondunn.com/texas-data-center-critical-dates-and-procedures-following-the-2026-elections/"
+   "expected": "done",
+   "source": "https://www.ercot.com/files/docs/2026/12/17/ERCOT_Batch_Zero_Verification_PUC_OM_2026-12-17.pdf"
   },
   {
    "date": "2026-12-17",
-   "what": "FERC December open meeting (third-Thursday rule; date unverified)",
+   "what": "DONE Dec 17: FERC issued the PJM co-location rehearing order (EL25-49-003, 197 FERC 61,193), keeping June's rules; nothing on ER27-531, EL27-11 or EL27-21",
    "who": "FERC",
    "tickers": [
     "TLN",
@@ -1641,8 +1660,8 @@
     "VST",
     "NRG"
    ],
-   "expected": "no ER27-531 order yet (comment period still open)",
-   "source": "https://ferc.gov/news-events/news/ferc-announces-2026-commission-meeting-schedule"
+   "expected": "done",
+   "source": "https://ferc.gov/news-events/news/summaries-december-2026-commission-meeting"
   },
   {
    "date": "2026-12-31",
@@ -2352,7 +2371,31 @@
    ],
    "expected": "new large loads beyond a few base loads not studied until then",
    "source": "https://letsdatascience.com/news/ercot-pushes-batch-zero-data-center-studies-to-april-report-1ecd0c7d"
+  },
+  {
+   "date": "2027-02-18",
+   "what": "DOE's emergency order for Constellation's Eddystone Units 3-4 (760 MW, PJM) runs out unless renewed (date from Nov 2026 headlines)",
+   "who": "Energy Secretary (DOE)",
+   "tickers": [
+    "CEG",
+    "TLN",
+    "VST"
+   ],
+   "expected": "renewed again; not a PJM capacity event",
+   "source": "https://gsmglobalnews.com/article/d20261120-doeeddystone1.html"
+  },
+  {
+   "date": "2027-03-04",
+   "what": "Approximate last day for DOE to ask the Supreme Court to review Michigan v. DOE (our count: 90 days from the Dec 4 2026 rehearing denial; extensions possible)",
+   "who": "DOE / Solicitor General",
+   "tickers": [
+    "CEG",
+    "TLN",
+    "VST"
+   ],
+   "expected": "unknown; small for our names",
+   "source": "https://energyinfrastructurepulse.sidley.com/2026/12/07/d-c-circuit-wont-revisit-decision-condemning-does-use-of-202c-emergency-orders/"
   }
  ],
- "updated": "2026-12-19"
+ "updated": "2026-12-21"
 }

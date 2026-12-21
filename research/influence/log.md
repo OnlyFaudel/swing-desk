@@ -765,3 +765,26 @@ Dec 7 JBIC/NEXI + LEU investor day, Dec 11 CR, Dec 15 PJM auction, Dec 21 EL27-1
   awards to our names Dec 1-20; CourtListener NuScale securities docket (lead-plaintiff deadline Jan 11); LDA Q4 LD-2s after Jan 20.
 - Next run: thread 2 (regulators and dockets). First check: Dec 21 EL27-11 comments, Dec 22 PJM BRA results, PUCT Dec 17
   outcome, Piketon lease (Dec 31), NuScale lead-plaintiff deadline Jan 11.
+
+## 2026-12-21 04:50 ET, thread 2 (regulators and dockets): Texas restart confirmed; DOE stay-open orders lose again in court
+- Texas: ERCOT's own Dec 17 slides (read) say energization "resumes for Large Loads classified as Base Load", "Starting now", checked
+  project by project: 208 projects, ~73 GW requested (slide 6 says 204 / 66.4 GW). 136 studied loads (~107 GW) wait for the Oct 8
+  2027 report. No PUC vote on it found, no Vistra/NRG/Constellation project named. Dec 17: VST +4.0%, NRG +2.2%, TLN +3.8%, SPY +3.3%,
+  so no Texas-specific move. The "unverified" wording in the desk facts and map is replaced.
+- New to the desk: D.C. Circuit voided DOE's first Campbell 202(c) order (Sep 11) and refused rehearing Dec 4. DOE keeps issuing new
+  ones; Constellation's Eddystone 3-4 (760 MW, PJM) runs to Feb 18 2027 (headlines only). DOE's May 2026 order says the units are not
+  capacity resources, so no PJM auction effect.
+- FERC Dec 17: only the co-location order (EL25-49-003, on file) touches our names; EL27-11, EL27-21, ER27-531 not acted on; the
+  order leaves ER27-531 and ER27-520 to "subsequent order(s)". EL27-11 comments (due today) not readable yet.
+- Lead, one source, not in the facts: TDWorld (Dec 18) mentions a PUC draft, Project 58847, that would require PUC certification for
+  computing loads of 25 MW and up.
+- Written: 2 desk facts updated, 1 new event fact (202(c), expires 2027-03-31); map.json: ERCOT entry, new DOE/D.C. Circuit entry, two
+  Dec 17 decisions closed, Feb 18 and ~Mar 4 2027 added. Verdict: context, no trade signal. Price files linked; no test, 0 variants.
+- Couldn't read: voltgridnews.com and lexology.com (site errors).
+- DATA REQUESTS FOR THE VM (still open): DOE's current Eddystone order (Nov 2026) and any Dec 18 renewal for Schahfer/Culley; PUC Project
+  58847 draft; ERCOT market notice on base-load energization; PUCT Dec 17 minutes; Hazle Township Dec 7 minutes; Project 59999 filings;
+  FERC eLibrary EL27-11 comments (Dec 21), EL27-21 issuances, EL26-67 answers; Calvert County BOCC agendas Dec 2026-Feb 2027; EDGAR
+  SC 13D/13G Dec 1-21; USAspending DOE awards to our names Dec 1-21; CourtListener NuScale docket (lead-plaintiff deadline Jan 11);
+  LDA Q4 LD-2s after Jan 20.
+- Next run: thread 3 (political money and lobbying). First check: EL27-11 comments (who sided with Exelon), Dec 22 PJM BRA results,
+  Piketon lease (Dec 31), Project 58847, NuScale lead-plaintiff deadline Jan 11.
