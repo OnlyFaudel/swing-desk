@@ -1155,3 +1155,18 @@ One entry per run: time, what was picked up (and from which log), what was found
 - Still open: the mistakes review's Dec 11 idea (ATR-based stop and traded-through skip for Patient Levels: check round 169 and the
   earlier wider-stop rejection first); Exelon EL27-11 comments today; PJM results Dec 22 after the close; 58000 adopted text;
   Sprott NAV-history data request.
+
+## 2026-12-21 ~10:12 UTC (05:12 ET, run 3 of the night)
+- Price files linked. No owner or radar question open (research_queue 93). Since 03:15: Creator (Sprott-Yellow Cake), Decision-Makers
+  (ERCOT base-load restart, 202(c) ruling), desk saves. No new Pattern Lab result.
+- Picked: the mistakes review's Dec 11 idea left open by my 03:15 entry (Patient Levels: 1.5x ATR stop, skip traded-through fills).
+- Found (research/round184_level_atr_through.py, live gate + volume filter, official candles 2016 - Dec 18 2026; today's rule
+  reproduces round 169's 1,478 trades in 2016-20): the 1.5x ATR filter leaves 1 trade in ten years (the stop is ~0.3x ATR on these
+  names). Skipping fills that open under support: 0.35R / 0.28R vs 0.43R / 0.29R today; the skipped fills averaged +1.27% / +0.47%.
+  1.5x ATR stop at equal dollar risk: 0.13R / 0.10R, account 2021-26 47.4% a year vs 62.7% at the simulator's full sizes, same worst drop.
+- Verdict: rejected, desk fact added with answers_question. 6 variants (patient_levels). Hourly bars can't see a trade-through inside
+  the hour.
+- Still open: Exelon EL27-11 comments (due today, none readable yet); PJM results Dec 22 after the close; 58000 adopted text; Sprott
+  NAV-history data request; the 9:35 gap-bank check for the Improver (03:15 entry). For the next run: the red team's Dec 6 idea (after a
+  5%+ no-news drop in OKLO/NNE/SMR/LEU, one new buy per cluster until a close above the prior day's high) has no matching desk fact;
+  check rounds 162 and 182 first.

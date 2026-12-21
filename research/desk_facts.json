@@ -4986,6 +4986,25 @@
     "NRG"
    ],
    "source": "https://energyinfrastructurepulse.sidley.com/2026/12/07/d-c-circuit-wont-revisit-decision-condemning-does-use-of-202c-emergency-orders/"
+  },
+  {
+   "topic": "Patient Level buys: skip when the stop is under 1.5x the daily range (ATR) or when the price is already through support, or widen the stop to 1.5x ATR at the same dollar risk? (Night Shift round 184, 2026-12-21)",
+   "answer": "Test: research/round184_level_atr_through.py (JSON next to it). The live level engine with its basket gate and volume filter, hourly bars from official 15-minute candles, core ten, 0.1% round trip, 2016-20 and 2021-26 (to Dec 18 2026), t-stats by entry day. 6 variants, each part of the idea on its own. TODAY'S RULE: 1,478 / 2,331 trades, +0.43R / +0.29R, +0.56% / +0.41% a trade (t 5.6 / 4.3), 53% / 58% stopped out the same or next day. (1) SKIP WHEN THE STOP IS UNDER 1.5x ATR: leaves 1 trade in ten years. The stop is always about 1.6% below entry and these stocks move about 5% a day (the stop is typically 0.3x ATR), so this filter switches the strategy off. At 0.5x ATR 227 / 239 trades remain and the result flips: +0.22R in 2016-20 (worse), +0.41R in 2021-26 (better). (2) SKIP 'TRADED THROUGH' FILLS (the bar opens already under support): R falls slightly, +0.35R / +0.28R, and quick stop-outs barely move (52% / 57%). The 76 / 95 skipped fills were not bad trades: +1.27% / +0.47% a trade (t 1.6 / 1.5), though 74% / 79% of them were stopped out. Selling instead when the fill hour closes under support: +0.40R / +0.25R, worse in both eras. (3) STOP AT 1.5x ATR, SIZED DOWN FOR THE SAME DOLLAR RISK: quick stop-outs drop to 4% / 6%, but the stop sits about 8% below entry, so the position is about a fifth as big and each dollar risked earns far less: +0.13R / +0.10R. The higher +1.15% / +0.70% a trade is on that much smaller position. (2)+(3) together: +0.13R / +0.11R. WHOLE ACCOUNT (simulator at full test sizes, not the bot's smaller live sizes; yearly return and worst drop): today 27.5% / 62.7%, -32.9% / -25.7%; skip traded-through 29.1% / 62.8%, -35.2% / -25.3%; ATR stop 29.2% / 47.4%, -32.9% / -25.9%; both 29.2% / 47.9%. So the ATR stop gives up about 15 points a year in 2021-26 for no smaller drop. Independent check, leaving out each era's best stock (UEC, then LEU): same order. Weak spots: the engine sees hourly bars, so a fill that trades through support inside an hour is only seen at that hour's close; agents, the earnings blackout and the 15:30 cut-off are not modelled; nothing before 2016. Agrees with round 147 (wider stop at reward:risk 2, rejected). WHY IT LOOKS TEMPTING: more than half of level buys stop out within a day by design; the few that reach the target pay for them.",
+   "verdict": "Rejected: keep the level stop as it is. The 1.5x ATR filter would leave no trades, fills already through support were not worse than the rest, and a 1.5x ATR stop at equal dollar risk earns about a third as much per dollar risked.",
+   "status": "rejected",
+   "tickers": [
+    "CCJ",
+    "NXE",
+    "UEC",
+    "DNN",
+    "UUUU",
+    "LEU",
+    "BWXT",
+    "CEG",
+    "VST",
+    "TLN"
+   ],
+   "answers_question": "Mistakes review fix: Patient Levels entry filter: skip a level buy when the stop is under 1.5x the stock's average daily range (ATR) below entry, or when the fill is 'traded through' the zone (price already under the support level). Otherwise widen the stop to 1.5x ATR and size down so the dollar risk stays the same. Test: Backtest on 2016-2026 official candles across the 10 core names, split 2016-20 vs 2021-26. It passes if R per trade rises (baseline +0.27R) and the share of trades stopped out within 1 day falls in both eras, with no loss in account return. The desk already rejected a wider stop at reward:risk 2, so the test must isolate the ATR-based stop and the traded-through skip separately."
   }
  ],
  "format": "Each fact: topic, answer (full evidence), verdict (one line), status (live | practice | rejected | context | event | ops), tickers, roles, optional expires (YYYY-MM-DD). factbook.py sends each agent the full answer only for the few facts relevant to what it is looking at, one line for the rest, and the rejected ideas as a do-not-propose list."
