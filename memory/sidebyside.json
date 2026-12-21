@@ -2779,8 +2779,8 @@
   },
   "2026-12-21": {
    "still_yahoo": {
-    "n": 86,
-    "ok": 86,
+    "n": 93,
+    "ok": 93,
     "errors": 0,
     "examples": []
    },
@@ -2874,8 +2874,8 @@
     ]
    },
    "options": {
-    "n": 19,
-    "ok": 12,
+    "n": 39,
+    "ok": 32,
     "errors": 0,
     "examples": [
      "UEC 2027-01-22 calls: strikes matched 100%; total open interest differs by 0%; biggest strikes agree; near the money: prices within 10% (or 5 cents) 100%, implied volatility present 100% and within 30% 0%; strike by strike, open interest within 5%: 100%; official open interest is as of 2026-12-17",
@@ -2887,9 +2887,34 @@
      "CEG 2026-12-24 calls: strikes matched 100%; total open interest differs by 3%; biggest strikes agree; near the money: prices within 10% (or 5 cents) 100%, implied volatility present 100% and within 30% 0%; strike by strike, open interest within 5%: 77%; official open interest is as of 2026-12-17"
     ],
     "good": [
-     "TLN 2027-01-15 calls: strikes matched 100%; total open interest differs by 2%; biggest strikes agree; near the money: prices within 10% (or 5 cents) 100%, implied volatility present 100% and within 30% 100%; strike by strike, open interest within 5%: 96%; official open interest is as of 2026-12-17",
-     "TLN 2027-01-15 puts: strikes matched 100%; total open interest differs by 0%; biggest strikes agree; near the money: prices within 10% (or 5 cents) 100%, implied volatility present 100% and within 30% 100%; strike by strike, open interest within 5%: 95%; official open interest is as of 2026-12-17",
-     "CCJ 2027-01-08 calls: strikes matched 100%; total open interest differs by 3%; biggest strikes agree; near the money: prices within 10% (or 5 cents) 100%, implied volatility present 100% and within 30% 100%; strike by strike, open interest within 5%: 75%; official open interest is as of 2026-12-17"
+     "VST 2027-01-08 puts: strikes matched 100%; total open interest differs by 0%; biggest strikes agree; near the money: prices within 10% (or 5 cents) 100%, implied volatility present 100% and within 30% 100%; strike by strike, open interest within 5%: 100%; official open interest is as of 2026-12-17",
+     "VST 2027-01-15 calls: strikes matched 100%; total open interest differs by 2%; biggest strikes agree; near the money: prices within 10% (or 5 cents) 100%, implied volatility present 100% and within 30% 100%; strike by strike, open interest within 5%: 98%; official open interest is as of 2026-12-17",
+     "VST 2027-01-15 puts: strikes matched 100%; total open interest differs by 1%; biggest strikes agree; near the money: prices within 10% (or 5 cents) 100%, implied volatility present 100% and within 30% 100%; strike by strike, open interest within 5%: 91%; official open interest is as of 2026-12-17"
+    ]
+   },
+   "macro_events": {
+    "n": 8,
+    "ok": 5,
+    "errors": 0,
+    "examples": [
+     "macro_gas_up: futures 241 days, ETF 169, same day 139 (51%)",
+     "macro_oil_up: futures 124 days, ETF 110, same day 87 (59%)",
+     "macro_yield_down: futures 85 days, ETF 92, same day 66 (59%)"
+    ],
+    "good": [
+     "macro_gas_down: futures 207 days, ETF 165, same day 146 (65%)",
+     "macro_oil_down: futures 139 days, ETF 118, same day 103 (67%)",
+     "macro_yield_up: futures 102 days, ETF 94, same day 77 (65%)"
+    ]
+   },
+   "eia_macro": {
+    "n": 2,
+    "ok": 2,
+    "errors": 0,
+    "examples": [],
+    "good": [
+     "gas: Yahoo futures 447 big days since 2016, EIA 704, same day 173 (18%)",
+     "oil: Yahoo futures 262 big days since 2016, EIA 276, same day 240 (81%)"
     ]
    }
   }
