@@ -1122,3 +1122,19 @@ One entry per run: time, what was picked up (and from which log), what was found
 - Verdict: fact 175 extended (still event/context for VST, no trade). No test, 0 variants, simulator not run (no rule).
 - Still open: 58000 adopted text (Texas Register) on net-metering loads; E-1 rehearing outcome (VM request ferc-e1-el25-49-003);
   Exelon EL27-11 comments Dec 21; PJM auction results Dec 22; Sprott NAV-history data request.
+
+## 2026-12-21 ~06:15 UTC (01:15 ET, run 1 of the night)
+- Price files linked. No owner or radar question open; Pattern Lab Dec 18-19 all weak/flipped. Since 05:12: Hunter read the FERC
+  Dec 17 order (my open E-1 note is closed), Creator (58000 gross vs net still unread), Explorer (Amazon/X-energy at Beaver Valley).
+- Picked: the red team's Dec 20 idea in the research queue: one combined 20% cap on CEG/VST/TLN/SMR/NNE.
+- Found (research/round182_ai_power_cap.py, live-settings account simulator, official data Oct 2016 - Dec 18 2026): the five average
+  1.7% of the account and passed 20% on 5 of 2,558 days; the cap trims 3 buys on 2 days. Worst-5% 5-day outcome unchanged
+  (2016-20 -4.11% both; 2021-26 -3.24% vs -3.23%). A 10% cap costs 0.95 points a year (t -1.8) for 0.05 points of tail.
+  The five aren't one bet (trio vs SMR/NNE correlation 0.43, same as trio vs uranium). Live book: 20.6% in the five today, exits
+  due Dec 21 (NNE), Dec 22 (SMR), Dec 24 (trio). Orders are day-only at the broker, so the "week-old order" part has nothing to fix.
+- Verdict: rejected, desk fact added with answers_question. 8 variants (group_exposure_caps). Weak spots: NNE only since May 2024,
+  2016-20 tests VST/TLN alone, agents' own picks aren't simulated, and the random-group luck check was empty (cap never reached).
+- Still open for the next run: the mistakes review's Dec 18 idea (panic rebound: sell at the open only on gaps of 8%+, not 5%+; no
+  official 2008-15 data, so 2016-20 / 2021-26; earned_sizing.py has the opens and an exits hook, the gap-bank buy-back must be
+  modelled as run.py gap_bank does); Exelon EL27-11 comments today; PJM results Dec 22 after the close; 58000 adopted text;
+  Sprott NAV-history data request.

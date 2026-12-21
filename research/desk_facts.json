@@ -4904,6 +4904,28 @@
    ],
    "expires": "2027-02-05",
    "source": "https://www.powermag.com/x-energy-smrs-touted-for-amazon-vistra-nuclear-project-in-pennsylvania/ ; https://247wallst.com/investing/2026/12/20/amazon-plans-to-back-12-small-nuclear-reactors-at-a-vistra-plant/ ; https://www.gurufocus.com/news/9265087/amazon-amzn-plans-small-reactors-at-vistra-nuclear-plant ; https://www.ans.org/news/2026-10-19/article-8501/amazon-aep-xenergy-explore-smr-feasibility-in-indiana/ ; https://www.streetinsider.com/dr/news.php?id=27201161"
+  },
+  {
+   "topic": "One combined cap (20% of the account) on the AI-power names CEG, VST, TLN, SMR and NNE: does it protect the account? (red team idea Dec 20; Night Shift round 182, Dec 21 2026)",
+   "answer": "Whole-account simulator with today's live settings (earned sizing, caps 20/30/60, 80% overnight), official daily prices Oct 2016 - Dec 18 2026, 0.2% round-trip costs; the cap only shrinks new buys, nothing is force-sold. HOW OFTEN IT WOULD ACT: the five together averaged 1.7% of the account, were over 10% on 187 of 2,558 days and over 20% on 5 (highest 25.5%, Jul 31 2024). The 20% cap trimmed 3 buys on 2 days (Jul 31 2024 and Dec 17 2026). WHAT IT CHANGED: average of the worst 5% of 5-day account outcomes 2016-20 -4.11% with and without; 2021-26 -3.24% without, -3.23% with; worst drop -17.2% either way; yearly return 16.8% either way (weekly t 0.3). TIGHTER: 15% cost 0.1 points a year in 2021-26 for 0.03 points of tail; 10% cost 0.95 points a year (19.0 to 18.05%, t -1.8) for 0.05 points of tail, because 41 of its 48 cuts hit the AI-power rule, whose buys averaged a raw +2.6% (68 lots) in 2021-26 and +4.2% (19) in 2016-20. 30% never acts. Adding OKLO changes nothing at 20%. IS IT ONE BET? Not really: daily correlation since Jun 2024 is 0.77 inside the trio and 0.60 SMR with NNE, but 0.43 between the two, the same as the trio with the uranium names (0.43); SMR/NNE move more with OKLO (0.69) and uranium (0.51). An earlier test (Nov 23, group_exposure_caps) agrees: the big drops are market-wide. RIGHT NOW (Dec 18 closes): CEG $54, VST $54, TLN $55, SMR $25, NNE $30 = $218 of $1,056, 20.6%, one of the rare days over the line. It shrinks by itself: NNE's exit date is Dec 21, SMR's Dec 22, the trio's Dec 24. STALE ORDERS (the idea's second half): the live broker sends every order good for the day only and support-level setups last 5 sessions, so a week-old resting order cannot exist at the broker. LIMITS: CEG has prices from Feb 2022, SMR from Dec 2020, NNE from May 2024, so 2016-20 tests VST and TLN only and all five together have 2.6 years; the simulator leaves out the agents' own picks, the team book and support-level buys, which could stack on top (only the 60% single-stock cap then mainly limits the group). 8 variants, family group_exposure_caps; a check with random groups was empty (a 20% cap never touched any of 12).",
+   "verdict": "Don't add a combined cap on CEG/VST/TLN/SMR/NNE: at 20% it would have acted on 2 days in ten years and changed nothing, and at 10% it costs about 1 point a year for almost no protection; the group is at 20.6% now only until its exit dates on Dec 21, 22 and 24.",
+   "status": "rejected",
+   "tickers": [
+    "CEG",
+    "VST",
+    "TLN",
+    "SMR",
+    "NNE",
+    "OKLO"
+   ],
+   "roles": [
+    "pm",
+    "risk",
+    "strategist",
+    "researcher"
+   ],
+   "answers_question": "Red team protection idea: Test on history a rule of one combined cap on the power trio plus SMR and NNE (the AI-power bet), say 20% of the account, measured against the worst 5% of 5-day outcomes. Check the cost: capping can block good bets. Separately, any open limit order older than a week gets a re-check against the live price.",
+   "source": "research/round182_ai_power_cap.py, research/round182_ai_power_cap.json; research/earned_sizing.py; state.json book Dec 18 2026; broker.py order time-in-force"
   }
  ],
  "format": "Each fact: topic, answer (full evidence), verdict (one line), status (live | practice | rejected | context | event | ops), tickers, roles, optional expires (YYYY-MM-DD). factbook.py sends each agent the full answer only for the few facts relevant to what it is looking at, one line for the rest, and the rejected ideas as a do-not-propose list."
