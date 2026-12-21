@@ -600,3 +600,33 @@ what's next.
   row brought up to date.
 - Next: the bench's abstentions (imp-20261219-2); EIA Electric Power Monthly history; Patient Levels cost check;
   fuel-facility and CNSC past actions (imp-20261219-3).
+
+## 2026-12-20 19:07, Sunday
+
+- Price files: linked. Rollbacks: none (the bot's only entry since Friday is Dec 19's start of 02cdde8). Watchdog and
+  rule_errors empty, no source down in events health, no open improver requests (all 8 done), claim checks: nothing new.
+- **Shipped: the agents' bench judges a rewrite on the same prompts** (imp-20261219-2, commit 00c5fc8). Since Dec 5
+  level-v2-calls had 0 graded bets and pm-v2-calls 1, against live 8 and 2: the 15-bets-each rule couldn't decide for
+  months, and it compared different calls. Now every shadow run goes into state "bench_runs" with the live agent's call
+  on that prompt; no call scores 0.25 (p is floored at 0.5, so no call = a 50/50 call); runs where neither called are
+  skipped. Takeover needs 15+ matched runs over 5+ days, 0.01 better and a day-clustered paired t of -2 or better
+  (stricter than the old margin alone); 45 matched runs without that sends it back to the bench. t99 fails on the old
+  code; suite ALL PASSED 81. Check Jan 3: matched runs still under 15 means the quota (4 a day) is the bottleneck.
+- **Benched: EIA Electric Power Monthly history** (imp-20261202-8). EIA's back-issues page lists editions 2004-2026 by
+  month only, with no release day, and our reader can't open the PDFs (robots). A "around the 24th" rule would put the
+  test on wrong days, so the card waits on the calendar's own record (Nov 24 kept, Dec 23 next) until 8 days.
+- **Failed (data audit): option chains don't size the next day better than recent moves** (3 trials, bar 2.38). 14 days,
+  54 tickers, 716 stock-days: implied-move error vs 20-day realized t -1.22; ranking, implied 0.28 vs realized 0.37
+  (implied worse, t -2.34); put/call volume vs next-day direction t -0.36. 2021-26 only (chains start Nov 2026).
+- Review:
+  - Trades: none since Friday (weekend); 25 closed, nothing open.
+  - Misses: nothing new since Friday's review.
+  - Skipped setups: none new (last: UEC patient_level skipped Dec 18, zone too close to entry).
+  - Exits: nothing new.
+  - Sizing: panic_rebound New (61 bets, t 1.91 vs bar 3.05); sharp_drop New (316, t 2.32). Twin +1.76% vs book -0.59%
+    since Dec 1 (twin worst -9.2% vs ours -2.6%).
+  - Sources: EIA's EPM archive has months only (above); no source down.
+  - Agents: bench fixed (above). AI spend $16.07 of $17 this month with 11 days left ($0.16 today): watch it.
+  - Playbook: nothing re-testable on new data.
+- Next: fuel-facility and CNSC past actions (imp-20261219-3); Patient Level cost check (needs 20 closed); postmortem for a
+  banked jump never bought back.

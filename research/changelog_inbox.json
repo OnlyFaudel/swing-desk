@@ -662,6 +662,37 @@
    "what": "World brief 2026-12-20: Oracle's 'fully funded' $90-95B capex answered the AI financing scare and our names ran 12-21% while the 10-year rose to 4.98%, so last week's rates story lost; PJM results Tue Dec 22 are the next test for CEG, TLN, VST",
    "why": "9 new expectations (7 facts, 2 prices); graded 3 facts (3 right: no shutdown, Oracle capex, NOAA January warm); all graded 7, 6 right (86%), Brier 0.140 vs 0.25 coin flip; the three open rate-based price claims are losing",
    "family": "world_brief"
+  },
+  {
+   "id": "imp-20261220-bench",
+   "at": "2026-12-20 19:45",
+   "by": "improver",
+   "kind": "shipped",
+   "what": "A rewritten agent on the bench is now judged on the same prompts as the live one: every shadow run is recorded, no call scores 0.25",
+   "why": "since Dec 5 level-v2-calls had 0 graded bets and pm-v2-calls 1 vs live 8 and 2, so the 15-bets-each rule could not decide for months and compared different calls. Takeover now: 15+ matched runs over 5+ days, 0.01 better and a day-clustered paired t of -2 or better (stricter than the margin alone); benched after 45. t99 fails on the old code; suite ALL PASSED 81",
+   "family": "agent_versions",
+   "commit": "00c5fc8",
+   "for": "imp-20261219-2"
+  },
+  {
+   "id": "imp-20261220-epm",
+   "at": "2026-12-20 19:45",
+   "by": "improver",
+   "kind": "benched",
+   "what": "EIA Electric Power Monthly release history: EIA archives the editions by month only, with no release day, so the power-monthly card's test waits on our own calendar record",
+   "why": "eia.gov/electricity/monthly/backissues.php lists 2004-2026 editions by month only; the PDFs are closed to our web reader (robots). The calendar has kept Nov 24 2026; next release Dec 23. A day rule (about the 24th) would put the test on the wrong days, so none is used. The test runs once 8 real days are on file",
+   "family": "event_cards",
+   "for": "imp-20261202-8"
+  },
+  {
+   "id": "imp-20261220-optnext",
+   "at": "2026-12-20 19:45",
+   "by": "improver",
+   "kind": "failed",
+   "what": "Data audit: the after-close option prices don't predict the next day's move size better than the stock's own last 20 days, and put/call volume doesn't predict direction",
+   "why": "14 days (Nov 30-Dec 18 2026), 54 tickers, 716 stock-days, clustered by day: implied-move error vs realized t -1.22; ranking which stock moves most, implied 0.28 vs realized 0.37 (implied worse, t -2.34); put/call vs next-day fall t -0.36; bar 2.38 (data_audit, 17 trials). 2021-26 only (the chains start Nov 2026). Benched; retest in March with 3 months",
+   "family": "data_audit",
+   "for": "imp-20261201-1"
   }
  ]
 }

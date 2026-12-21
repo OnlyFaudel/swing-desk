@@ -23,6 +23,12 @@ from Dec 18: neither kind moves our groups past the bar (nothing). Short interes
 rolling years is OTC stocks only, so 2016-20 can't come from FINRA; shortint.py now keeps every settlement and backfills
 five years once (the retest gets 2021-26 only). 8-K items: covered by the Explorer's idea edgar-bulk-submissions.
 
+Dec 20 2026: option chains tested (14 days of data/options_summary, 54 tickers, 716 stock-days, 3 trials, bar 2.38):
+the front-month implied move is no better than the last 20 days' realized moves at sizing the next day (error t -1.22)
+and worse at ranking which stock moves most (t -2.34 the wrong way); put/call volume doesn't call the next day's direction
+(t -0.36). Benched, retest in March with three months (research/improver/round_20261220_options_next_day.py). Event cards
+keep showing the priced move as context; nothing should lean on it as a better estimate.
+
 | Dataset | Where it lives | Reads it today | Decision use | This week's test | Verdict |
 |---|---|---|---|---|---|
 | News and filings vault | data/vault/ (from Nov 29 2026; news.py, radar.py, social.py, pages.py, bench.py save into it) | agents.py looks up the last 14 days for the agents' context (vault.lookup); vault.stats for the page | agents' context only | Stand-in tested Dec 5 on the news archive 2016-26: after a burst of headlines about one stock (2+ that day, 3x its 60-day average; 223 days) it lagged our other names: 1 session -0.21% (t -1.15), 5 sessions -0.44% (t -1.17), bar 2.0; 2016-20 has only 24 burst days. The vault itself: first look after 60 sessions (late Feb 2027); it can never cover 2016-20 | benched (stand-in); vault itself too new |

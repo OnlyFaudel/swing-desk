@@ -2,24 +2,14 @@
  "about": "The Improver's queue (research/improver/next.json). Items: id, what, why, source, status (open | testing | shipped | failed | benched), family, added, updated. The 3 most important open items come first: the bot's 8:45 PM 'Before the open' post shows them as what the team is improving next.",
  "items": [
   {
-   "id": "imp-20261219-2",
-   "what": "Agent bench: score a rewrite's abstention as a 50/50 forecast, so the rewrite and the live agent are compared on the same occasions",
-   "why": "level-v2-calls and pm-v2-calls run their 4 shadow tries a day (bench_shadow_used) but rarely give a call: 3 graded shadow calls since Dec 5 vs 17+ live Level calls and 5 PM calls. bench.agent_versions needs 15 bets each, so at this rate neither decides for months, and it compares different calls. Prove: record each shadow run (call or none) with the live agent's call on the same prompt; Brier on matched runs. Kill: if matched runs are under 15 after 2 weeks too.",
-   "source": "improver weekend review Dec 19",
-   "status": "open",
-   "family": "agent_versions",
-   "added": "2026-12-19",
-   "updated": "2026-12-19"
-  },
-  {
-   "id": "imp-20261202-8",
-   "what": "Event cards: EIA Electric Power Monthly release history",
-   "why": "Faudel Dec 2 open item: past release days for the power-names card",
-   "source": "Faudel 2026-12-02",
+   "id": "imp-20261219-3",
+   "what": "License cards: past NRC fuel-facility actions and CNSC decisions from the agencies' own pages",
+   "why": "nrc_fuel_facility has 2 past days, cnsc_decision 3; their cards will say 'no test yet' until 8 are on file",
+   "source": "imp-20261218-2 remainder",
    "status": "open",
    "family": "event_cards",
-   "added": "2026-12-02",
-   "updated": "2026-12-02"
+   "added": "2026-12-19",
+   "updated": "2026-12-19"
   },
   {
    "id": "imp-20261213-3",
@@ -33,14 +23,34 @@
    "proof": "20+ closed live patient_level trades; if the measured round trip is <= 0.2%, rerun research/round169_patient_levels_sim.py and ship the record into earned_records.json"
   },
   {
-   "id": "imp-20261219-3",
-   "what": "License cards: past NRC fuel-facility actions and CNSC decisions from the agencies' own pages",
-   "why": "nrc_fuel_facility has 2 past days, cnsc_decision 3; their cards will say 'no test yet' until 8 are on file",
-   "source": "imp-20261218-2 remainder",
+   "id": "imp-20261205-2",
+   "what": "Postmortem for a banked jump that is never bought back",
+   "why": "Wake test: 19 of 20 closed trades got a postmortem; the one without is the biggest winner (UUUU panic rebound +$16.09, Nov 27 9:53 AM). run.py's fill handler drops the record for a 'prg' sale (it expects a buy-back near the close) and nothing picks it up when no buy-back follows. Fix: when the day ends with a banked jump and no buy-back, run its postmortem. Test: every record in book.trades has one.",
+   "source": "wake test, Dec 5",
    "status": "open",
-   "family": "event_cards",
+   "family": null,
+   "added": "2026-12-05",
+   "updated": "2026-12-05"
+  },
+  {
+   "id": "imp-20261219-2",
+   "what": "Agent bench: score a rewrite's abstention as a 50/50 forecast, so the rewrite and the live agent are compared on the same occasions (shipped Dec 20, commit 00c5fc8; check Jan 3: if matched runs are still under 15, kill or raise the shadow quota)",
+   "why": "level-v2-calls and pm-v2-calls run their 4 shadow tries a day (bench_shadow_used) but rarely give a call: 3 graded shadow calls since Dec 5 vs 17+ live Level calls and 5 PM calls. bench.agent_versions needs 15 bets each, so at this rate neither decides for months, and it compares different calls. Prove: record each shadow run (call or none) with the live agent's call on the same prompt; Brier on matched runs. Kill: if matched runs are under 15 after 2 weeks too.",
+   "source": "improver weekend review Dec 19",
+   "status": "testing",
+   "family": "agent_versions",
    "added": "2026-12-19",
-   "updated": "2026-12-19"
+   "updated": "2026-12-20"
+  },
+  {
+   "id": "imp-20261202-8",
+   "what": "Event cards: EIA Electric Power Monthly release history",
+   "why": "Faudel Dec 2 open item: past release days for the power-names card. Dec 20: EIA archives editions by month only (backissues.php), no release day; the test waits on our calendar record (Nov 24, Dec 23 ...) until 8 days",
+   "source": "Faudel 2026-12-02",
+   "status": "benched",
+   "family": "event_cards",
+   "added": "2026-12-02",
+   "updated": "2026-12-20"
   },
   {
    "id": "imp-20261204-0",
@@ -50,16 +60,6 @@
    "status": "open",
    "family": null,
    "added": "2026-12-04",
-   "updated": "2026-12-05"
-  },
-  {
-   "id": "imp-20261205-2",
-   "what": "Postmortem for a banked jump that is never bought back",
-   "why": "Wake test: 19 of 20 closed trades got a postmortem; the one without is the biggest winner (UUUU panic rebound +$16.09, Nov 27 9:53 AM). run.py's fill handler drops the record for a 'prg' sale (it expects a buy-back near the close) and nothing picks it up when no buy-back follows. Fix: when the day ends with a banked jump and no buy-back, run its postmortem. Test: every record in book.trades has one.",
-   "source": "wake test, Dec 5",
-   "status": "open",
-   "family": null,
-   "added": "2026-12-05",
    "updated": "2026-12-05"
   },
   {
