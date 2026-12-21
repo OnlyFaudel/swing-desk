@@ -946,3 +946,17 @@ Rotation: 1 insiders/holders -> 2 government/regulators -> 3 people -> 4 idea la
 - Next run: thread 2 (government). Record first: Exelon EL27-11 comments Dec 21, PJM auction results Dec 22, NNE chairman's 10b5-1
   sales from ~Dec 23, Project 58000 adopted text (gross vs net co-located loads), AP1000 renewal reissue (FR 2026-24698, data
   request), Oklo founders' 10b5-1 plan from Jan 12, any NRC release after 26-085. Thread 4 still blocked.
+
+## 2026-12-21 ~00:50 UTC, thread 2 (government: one item)
+- Owner questions: none open. price files: LINKED (not read). Web: three searches, seven pages read; the adopted PUC order
+  (interchange.puc.texas.gov, docket 58000 item 89) stalled on an approval, skipped: don't fetch that site from a run.
+- Found (Project 58000, gross vs net billing of co-located loads): before the Dec 17 vote, PUC staff declined BOTH the generators'
+  net-billing request and the public power group's gross-metering request (Load Factor News, Dec 12, trade press), so no carve-out
+  for plant-site loads in the draft. Whether the adopted text changed that is still unread. Vote date Dec 17 confirmed (NBC 5).
+  Fact updated: don't assume Comanche Peak-Amazon is exempt. Context, not a trade. No test, 0 variants.
+- No data request filed for the order: datareq.py needs the link to appear on an official page, and we only have it from TDWorld.
+- No new NRC/DOE/executive-order item found this week.
+- Next run: thread 3 (people). Record first: Exelon EL27-11 comments Dec 21, PJM auction results Dec 22 (after the close), NNE
+  chairman's 10b5-1 sales from ~Dec 23, Project 58000 adopted text in the Texas Register "Adopted Rules" (16 TAC 25.192/25.193/
+  25.252), AP1000 renewal reissue (FR 2026-24698, data request), Oklo founders' 10b5-1 plan from Jan 12, any NRC release after
+  26-085. Thread 4 still blocked (no halts_history.csv / EIA power files).
