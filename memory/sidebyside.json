@@ -2779,8 +2779,8 @@
   },
   "2026-12-21": {
    "still_yahoo": {
-    "n": 11,
-    "ok": 11,
+    "n": 57,
+    "ok": 57,
     "errors": 0,
     "examples": []
    },
@@ -2795,6 +2795,61 @@
      "BWXT: Yahoo 2027-02-22, ours 2027-02-22 (estimate)",
      "VST: Yahoo 2027-02-25, ours 2027-02-25 (estimate)",
      "TLN: Yahoo 2027-02-25, ours 2027-02-25 (estimate)"
+    ]
+   },
+   "short_interest": {
+    "n": 10,
+    "ok": 10,
+    "errors": 0,
+    "examples": [],
+    "good": [
+     "CEG 2026-11-30: Yahoo 11,485,943 short, FINRA 11,485,943",
+     "VST 2026-11-30: Yahoo 9,185,153 short, FINRA 9,185,153",
+     "TLN 2026-11-30: Yahoo 3,467,482 short, FINRA 3,467,482"
+    ]
+   },
+   "company_info": {
+    "n": 19,
+    "ok": 17,
+    "errors": 0,
+    "examples": [
+     "DNN totalRevenue: ours is +20% against Yahoo's",
+     "LEU marketCap: ours is -40% against Yahoo's"
+    ],
+    "good": [
+     "VST totalRevenue: ours is +0% against Yahoo's",
+     "TLN marketCap: ours is -10% against Yahoo's",
+     "TLN totalRevenue: ours is -12% against Yahoo's"
+    ]
+   },
+   "analyst_actions": {
+    "n": 10,
+    "ok": 2,
+    "errors": 0,
+    "examples": [
+     "CCJ: official feed has 0 of Yahoo's 3 actions in 90 days",
+     "UEC: official feed has 1 of Yahoo's 2 actions in 90 days",
+     "UUUU: official feed has 0 of Yahoo's 2 actions in 90 days",
+     "LEU: official feed has 3 of Yahoo's 12 actions in 90 days",
+     "BWXT: official feed has 3 of Yahoo's 7 actions in 90 days",
+     "CEG: official feed has 3 of Yahoo's 9 actions in 90 days",
+     "VST: official feed has 4 of Yahoo's 12 actions in 90 days",
+     "TLN: official feed has 0 of Yahoo's 8 actions in 90 days"
+    ],
+    "good": [
+     "NXE: official feed has 1 of Yahoo's 1 actions in 90 days",
+     "DNN: official feed has 0 of Yahoo's 0 actions in 90 days"
+    ]
+   },
+   "insider_trades": {
+    "n": 7,
+    "ok": 7,
+    "errors": 0,
+    "examples": [],
+    "good": [
+     "CEG: Yahoo 0 sales in 90 days, SEC Form 4 0",
+     "VST: Yahoo 2 sales in 90 days, SEC Form 4 2",
+     "TLN: Yahoo 7 sales in 90 days, SEC Form 4 37"
     ]
    }
   }
