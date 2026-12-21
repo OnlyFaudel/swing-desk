@@ -1,12 +1,18 @@
 {
- "written": "2026-12-19",
+ "written": "2026-12-20",
  "all": {
-  "graded": 4,
-  "right": 3,
-  "share_right_pct": 75,
-  "brier": 0.144
+  "graded": 7,
+  "right": 6,
+  "share_right_pct": 86,
+  "brier": 0.14
  },
  "by_topic": {
+  "policy": {
+   "graded": 1,
+   "right": 1,
+   "share_right_pct": 100,
+   "brier": 0.122
+  },
   "economy": {
    "graded": 3,
    "right": 3,
@@ -14,13 +20,19 @@
    "brier": 0.091
   },
   "weather": {
+   "graded": 2,
+   "right": 1,
+   "share_right_pct": 50,
+   "brier": 0.231
+  },
+  "ai_spending": {
    "graded": 1,
-   "right": 0,
-   "share_right_pct": 0,
-   "brier": 0.303
+   "right": 1,
+   "share_right_pct": 100,
+   "brier": 0.122
   }
  },
- "open": 19,
+ "open": 25,
  "rows": [
   {
    "id": "thesis-2026-12-02-01",
@@ -90,7 +102,9 @@
    "topic": "policy",
    "claim": "No lapse in federal appropriations begins on Dec 12 2026: Congress passes and the President signs a stopgap by the Dec 11 deadline (or within hours, with no shutdown procedures ordered).",
    "confidence": 0.65,
-   "kind": "fact"
+   "kind": "fact",
+   "right": true,
+   "source": "AP via WABE, Dec 12 2026, 'Trump signs bill that keeps the government open and averts shutdown. The next deadline is in March': Senate passed the stopgap Friday night Dec 11 hours before the midnight deadline, the President signed it Saturday Dec 12; most agencies funded through Mar 19 2027. https://www.wabe.org/trump-signs-bill-that-keeps-the-government-open-and-averts-shutdown-the-next-deadline-is-in-march/ (no OMB shutdown order found)"
   },
   {
    "id": "wb-2026-12-06-05",
@@ -182,7 +196,9 @@
    "topic": "ai_spending",
    "claim": "Oracle keeps its fiscal 2027 capital spending plan at $90 billion or more in its Dec 14 2026 results, despite Nvidia's warning that data-center builders struggle to get financing and power.",
    "confidence": 0.65,
-   "kind": "fact"
+   "kind": "fact",
+   "right": true,
+   "source": "Oracle press release Dec 14 2026 (Q2 FY27): Oracle 'reaffirms its full-year fiscal 2027 capital expenditures guidance of $90 to $95 billion and net cash outlay for capital expenditures of approximately $70 billion'. https://investor.oracle.com/investor-news/news-details/2026/Oracle-announces-Strong-Q2-Results-beating-revenue-guidance-by-nearly-1-billion"
   },
   {
    "id": "wb-2026-12-13-05",
@@ -214,7 +230,81 @@
    "topic": "weather",
    "claim": "NOAA's January 2027 monthly outlook (issued Dec 17) favours above-normal temperatures for most of Pennsylvania.",
    "confidence": 0.6,
+   "kind": "fact",
+   "right": true,
+   "source": "NOAA CPC 30-day outlook discussion for January 2027, issued 830 AM EST Thu Dec 17 2026: 'strong agreement on above-normal temperatures across the northern tier of the CONUS (extending southward into much of the West Coast, Ohio Valley, and Middle Atlantic)', 'particularly high probabilities from the Upper and Lower Great Lakes into the Northeast'. Graded from the text (Pennsylvania lies inside every region named); the state-level map was not read. https://tgftp.ncep.noaa.gov/data/raw/fx/fxus07.kwbc.pmd.30d.txt"
+  },
+  {
+   "id": "wb-2026-12-20-01",
+   "made": "2026-12-20",
+   "topic": "power",
+   "claim": "PJM's 2029/30 capacity auction (results due Dec 22 2026) procures less capacity than PJM's reliability requirement for the RTO, as the last two auctions did.",
+   "confidence": 0.72,
    "kind": "fact"
+  },
+  {
+   "id": "wb-2026-12-20-02",
+   "made": "2026-12-20",
+   "topic": "economy",
+   "claim": "December 2026 payrolls, as first published by BLS on Jan 8 2027, are positive (above zero): jobless claims at a 57-year low say November's -6,000 was not the start of a slide.",
+   "confidence": 0.58,
+   "kind": "fact"
+  },
+  {
+   "id": "wb-2026-12-20-03",
+   "made": "2026-12-20",
+   "topic": "economy",
+   "claim": "The 10-year Treasury yield closes at or above 5.05% on at least one day from Dec 21 2026 to Jan 15 2027 (it was 4.98% on Dec 18, with the ECB hiking and US claims at a 57-year low).",
+   "confidence": 0.55,
+   "kind": "fact"
+  },
+  {
+   "id": "wb-2026-12-20-04",
+   "made": "2026-12-20",
+   "topic": "policy",
+   "claim": "The US does not formally ease export limits on Nvidia AI chips to China (a Commerce rule, licence policy or announced approval) by Jan 31 2027, despite the President's signals reported on Dec 17.",
+   "confidence": 0.65,
+   "kind": "fact"
+  },
+  {
+   "id": "wb-2026-12-20-05",
+   "made": "2026-12-20",
+   "topic": "ai_spending",
+   "claim": "No new power supply deal between a hyperscaler (Microsoft, Alphabet/Google, Amazon, Meta, Oracle) and Constellation, Vistra or Talen is announced from Dec 21 2026 to Jan 31 2027.",
+   "confidence": 0.6,
+   "kind": "fact"
+  },
+  {
+   "id": "wb-2026-12-20-06",
+   "made": "2026-12-20",
+   "topic": "weather",
+   "claim": "NOAA's updated January 2027 outlook (issued Dec 31) still favours above-normal temperatures for most of Pennsylvania.",
+   "confidence": 0.72,
+   "kind": "fact"
+  },
+  {
+   "id": "wb-2026-12-20-07",
+   "made": "2026-12-20",
+   "topic": "uranium_countries",
+   "claim": "Kazatomprom's Q4 2026 trading update reports 2026 production (100% basis) inside its 27,500-29,000 tU guidance.",
+   "confidence": 0.72,
+   "kind": "fact"
+  },
+  {
+   "id": "wb-2026-12-20-08",
+   "made": "2026-12-20",
+   "topic": "other",
+   "claim": "NuScale (SMR) lags the S&P 500 (SPY) over the next 10 sessions: its +13% week came from the tape (quad witching, a market-wide speculative day) and no company news.",
+   "confidence": 0.55,
+   "kind": "price"
+  },
+  {
+   "id": "wb-2026-12-20-09",
+   "made": "2026-12-20",
+   "topic": "power",
+   "claim": "Constellation (CEG) lags the S&P 500 (SPY) over the next 10 sessions: after +21% in a week, a PJM result at the cap is priced and auction pops have faded in the desk's tests.",
+   "confidence": 0.55,
+   "kind": "price"
   }
  ]
 }
