@@ -2684,58 +2684,6 @@
  "setup_log": [
   {
    "date": "2026-12-09",
-   "time": "14:10",
-   "ticker": "UUUU",
-   "setup": "patient_level",
-   "zone": 5.51,
-   "entry": 5.54,
-   "stop": 5.45,
-   "target": 5.72,
-   "reward_risk": 2.07,
-   "dist_to_entry_pct": 1.95,
-   "max_days": 3,
-   "valid_sessions": 5,
-   "volume": {
-    "value_low": 4.9,
-    "value_high": 6.52,
-    "heaviest_price": 5.95,
-    "position": "inside value",
-    "node": "thick",
-    "node_ratio": 1.64,
-    "skip": "False"
-   },
-   "decision": "PAUSED",
-   "reason": "level buys are paused while the basket is below its 10-day average (-0.9%)",
-   "evaluated": false
-  },
-  {
-   "date": "2026-12-09",
-   "time": "14:10",
-   "ticker": "TLN",
-   "setup": "patient_level",
-   "zone": 361.88,
-   "entry": 363.33,
-   "stop": 357.54,
-   "target": 384.49,
-   "reward_risk": 3.65,
-   "dist_to_entry_pct": 2.7,
-   "max_days": 3,
-   "valid_sessions": 5,
-   "volume": {
-    "value_low": 349.06,
-    "value_high": 389.24,
-    "heaviest_price": 363.41,
-    "position": "at the heaviest price",
-    "node": "thick",
-    "node_ratio": 2.51,
-    "skip": "False"
-   },
-   "decision": "PAUSED",
-   "reason": "level buys are paused while the basket is below its 10-day average (-0.9%)",
-   "evaluated": false
-  },
-  {
-   "date": "2026-12-09",
    "time": "14:38",
    "ticker": "NXE",
    "setup": "patient_level",
@@ -15764,6 +15712,59 @@
    "reason": "The zone at 71.28 is well below the 79.77 live price, and the entry at 71.56 sits about 11.5% under the stock. The stock is down 76% from its 1-year high and 50% from its 200-day average, so this is a",
    "evaluated": false,
    "reused": true
+  },
+  {
+   "date": "2026-12-21",
+   "time": "11:09",
+   "ticker": "UEC",
+   "setup": "patient_level",
+   "zone": 4.97,
+   "entry": 4.99,
+   "stop": 4.91,
+   "target": 5.87,
+   "reward_risk": 11.07,
+   "dist_to_entry_pct": 13.73,
+   "max_days": 3,
+   "valid_sessions": 5,
+   "volume": {
+    "value_low": 5.0,
+    "value_high": 6.34,
+    "heaviest_price": 5.15,
+    "position": "at value low",
+    "node": "normal",
+    "node_ratio": 0.59,
+    "skip": "False"
+   },
+   "decision": "SKIP",
+   "reason": "The 4.97 zone sits only about 1.4% below the 4.99 entry, with a stop at 4.91, so ordinary intraday noise will likely trigger the stop before the level is tested. The stock is 16% under its 50-day aver",
+   "evaluated": false,
+   "reused": true
+  },
+  {
+   "date": "2026-12-21",
+   "time": "11:09",
+   "ticker": "LEU",
+   "setup": "patient_level",
+   "zone": 71.28,
+   "entry": 71.56,
+   "stop": 70.42,
+   "target": 82.62,
+   "reward_risk": 9.7,
+   "dist_to_entry_pct": 12.49,
+   "max_days": 3,
+   "valid_sessions": 5,
+   "volume": {
+    "value_low": 69.35,
+    "value_high": 89.34,
+    "heaviest_price": 74.52,
+    "position": "inside value",
+    "node": "normal",
+    "node_ratio": 1.14,
+    "skip": "False"
+   },
+   "decision": "SKIP",
+   "reason": "Entry at 71.56 sits only 0.4% above the 71.28 zone on a stock down 49% over the quarter and 76% under its 1-year high, with the zone just a few cents from the stop region. Volume shows the zone is ins",
+   "evaluated": false
   }
  ],
  "cooldown": {
@@ -15777,19 +15778,6 @@
   "UUUU": 1797458959.491725
  },
  "news_feed": [
-  {
-   "ticker": "TLN",
-   "source": "Google News: \"Talen Energy\"",
-   "title": "Will Faster Nuclear Power Sales to AWS Boost Talen Energy's FCF? - Zacks Investment Research",
-   "link": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxPMHkwV2c5cmNKZDZ0RjVpdlBacDZiSmF2UzRxc1p4bE9jNmcwYlBrcWZxTDliTVZ4dFRFTzRkNmpGZFNhb2lNRlFiYTc0TWZvVzdvNG51VXVnLU5ZVzQ2c1lJUkE1V2o1VnNhZndLNkdQZ3hkQldEOW13N1FWaTJHUEhRRTkzQnNCU092azl3aHF4SmVya1VYR0k5U2FiYnN4V29QazlQS2ZKYTNjcEs5aXBQMEkzLW9sd1lybm5uLTVQWVFCWGRodFRteXdTVzNfSjFSQXBlZTlXell6UkJGa1ZDRkpIOWc?oc=5",
-   "ts": 1797601950,
-   "seen": 1797602555,
-   "materiality": 4,
-   "novelty": "follow_up",
-   "direction": "up",
-   "event_type": "contract_deal",
-   "why": "Zacks analysis of the AWS deal's cash-flow effect; already known via Dec 16 expansion"
-  },
   {
    "ticker": "CEG",
    "source": "Yahoo Finance",
@@ -20976,6 +20964,19 @@
    "direction": "neutral",
    "event_type": "other",
    "why": "Generic index-focus piece on Energy Fuels' TSX listing, not new company news."
+  },
+  {
+   "ticker": "UUUU",
+   "source": "Yahoo Finance",
+   "title": "UUUU Secures Monazite Supply: Can It Strengthen Its Rare Earth Business?",
+   "link": "https://finance.yahoo.com/energy/articles/uuuu-secures-monazite-supply-strengthen-150700033.html?.tsrc=rss",
+   "ts": 1797865620,
+   "seen": 1797869442,
+   "materiality": 4,
+   "novelty": "new",
+   "direction": "neutral",
+   "event_type": "contract_deal",
+   "why": "Monazite purchase is real but small and rare-earth focused; Energy Fuels' desk history shows fading after such deals."
   }
  ],
  "reviews": [
@@ -24746,16 +24747,16 @@
  },
  "spend": {
   "day": "2026-12-21",
-  "day_usd": 0.70133,
+  "day_usd": 0.70626,
   "month": "2026-12",
-  "month_usd": 16.79172,
-  "total_usd": 21.08196,
+  "month_usd": 16.79665,
+  "total_usd": 21.08689,
   "by_role": {
    "macro": 1.0285,
    "whale": 0.25842,
    "crowd": 0.19335,
-   "level": 1.94887,
-   "scout": 2.63395,
+   "level": 1.95187,
+   "scout": 2.63588,
    "review": 1.68552,
    "auditor": 0.1805,
    "strategist": 0.71194,
@@ -24856,8 +24857,8 @@
    },
    "2026-12": {
     "scout": [
-     2.23424,
-     3799,
+     2.23617,
+     3802,
      0
     ],
     "investigator": [
@@ -24896,8 +24897,8 @@
      0
     ],
     "level": [
-     1.28432,
-     499,
+     1.28732,
+     500,
      0
     ],
     "review": [
@@ -24980,8 +24981,8 @@
   "month_by_site": {
    "2026-12": {
     "scout:scout<handle_news": [
-     2.04743,
-     3473
+     2.04936,
+     3476
     ],
     "questioner:questioner": [
      0.75538,
@@ -25236,8 +25237,8 @@
      3
     ],
     "level:level_trader<refresh_candidates": [
-     0.58395,
-     208
+     0.58695,
+     209
     ],
     "investigator:read_results": [
      0.00325,
@@ -29482,7 +29483,7 @@
   "52a65d76-5515-4439-b011-8e870458e532"
  ],
  "broker": "alpaca-paper",
- "last_cycle": "2026-12-21 11:04 ET",
+ "last_cycle": "2026-12-21 11:15 ET",
  "ops": {
   "rejects": [
    1795639259.8065941,
@@ -29536,52 +29537,16 @@
   ]
  },
  "brakes": {
-  "equity": 1064.07,
-  "day_pct": 0.69,
-  "week_pct": 0.69,
-  "drawdown_pct": -0.49,
+  "equity": 1063.73,
+  "day_pct": 0.66,
+  "week_pct": 0.66,
+  "drawdown_pct": -0.52,
   "no_new_today": false,
   "no_new_week": false,
   "risk_mult": 1.0,
   "killed": false
  },
  "equity_intraday": [
-  [
-   "2026-12-01 15:29",
-   1062.83
-  ],
-  [
-   "2026-12-01 15:30",
-   1063.01
-  ],
-  [
-   "2026-12-01 15:32",
-   1063.39
-  ],
-  [
-   "2026-12-01 15:33",
-   1063.35
-  ],
-  [
-   "2026-12-01 15:34",
-   1063.28
-  ],
-  [
-   "2026-12-01 15:37",
-   1063.23
-  ],
-  [
-   "2026-12-01 15:38",
-   1063.22
-  ],
-  [
-   "2026-12-01 15:39",
-   1063.22
-  ],
-  [
-   "2026-12-01 15:40",
-   1063.22
-  ],
   [
    "2026-12-01 15:42",
    1063.22
@@ -45545,6 +45510,42 @@
   [
    "2026-12-21 11:04",
    1064.07
+  ],
+  [
+   "2026-12-21 11:06",
+   1063.91
+  ],
+  [
+   "2026-12-21 11:07",
+   1064.11
+  ],
+  [
+   "2026-12-21 11:08",
+   1063.95
+  ],
+  [
+   "2026-12-21 11:09",
+   1063.61
+  ],
+  [
+   "2026-12-21 11:10",
+   1063.61
+  ],
+  [
+   "2026-12-21 11:11",
+   1063.68
+  ],
+  [
+   "2026-12-21 11:12",
+   1063.63
+  ],
+  [
+   "2026-12-21 11:13",
+   1063.62
+  ],
+  [
+   "2026-12-21 11:15",
+   1063.73
   ]
  ],
  "nowcast": {},
@@ -89840,26 +89841,26 @@
  },
  "last_scan": {
   "DNN": 1797865667.4657419,
-  "BWXT": 1797867500.7475135,
-  "CEG": 1797867500.7476807,
-  "VST": 1797867500.7478201,
-  "UEC": 1797867500.7469451,
+  "BWXT": 1797869373.8704815,
+  "CEG": 1797869373.8709629,
+  "VST": 1797869373.8834531,
+  "UEC": 1797869370.1484416,
   "CCJ": 1797865663.8999026,
   "NXE": 1797610054.6989057,
   "UUUU": 1797602531.0344982,
-  "LEU": 1797867500.7473476,
-  "TLN": 1797867500.7479703
+  "LEU": 1797869370.390506,
+  "TLN": 1797869373.8953018
  },
  "setup_status": {
   "CCJ": "setup found",
   "NXE": "setup found",
-  "UEC": "not enough recent price history yet",
+  "UEC": "the Level Analyst skipped the setup: The 4.97 zone sits only about 1.4% below the 4.99 entry, with a stop at 4.91, so ordinary intraday noise will likely trigger the stop before the level is tested. T",
   "DNN": "setup found",
   "UUUU": "setup found",
-  "LEU": "not enough recent price history yet",
+  "LEU": "the Level Analyst skipped the setup: Entry at 71.56 sits only 0.4% above the 71.28 zone on a stock down 49% over the quarter and 76% under its 1-year high, with the zone just a few cents from the stop",
   "BWXT": "not enough recent price history yet",
-  "CEG": "not enough recent price history yet",
-  "VST": "not enough recent price history yet",
+  "CEG": "no resistance level above to aim for",
+  "VST": "no resistance level above to aim for",
   "TLN": "not enough recent price history yet"
  },
  "sync": {
@@ -91607,7 +91608,7 @@
     1.0816
    ]
   },
-  "time": "2026-12-21 11:04"
+  "time": "2026-12-21 11:15"
  },
  "gap_flags": {},
  "inbox_seen": [
@@ -91625,9 +91626,7 @@
   "replay:qNWdCK31iAo5-2"
  ],
  "seen_news": [
-  "1a06250416fe248e",
-  "f9380c896fac4b98",
-  "98254137294b157b",
+  "5e31aac9224a30c7",
   "8866736e5726198a",
   "128a41f3ba04879c",
   "49312d190865c2da",
@@ -92229,10 +92228,10 @@
   "756e2a495abb8771",
   "2b8ac242c7c5754f",
   "c8e1dbb3ba7b73b3",
-  "e8314e5f69056db0",
   "39a69660ea5a0a3a",
-  "96dc2602440f358a",
+  "e8314e5f69056db0",
   "f3806224b3405bfb",
+  "96dc2602440f358a",
   "bd89cde76a0adbdb",
   "dcf09c8974682d66",
   "77cba75cd313fc15",
@@ -93201,6 +93200,7 @@
   "f294704c968ca90d",
   "1e64fcaaf9ecb5d1",
   "35b592540bee453b",
+  "8981a2d444bc7859",
   "eb9d42776383c86d",
   "9c03c516c4b71d0a",
   "1146825267d355e7",
@@ -93238,6 +93238,7 @@
   "97880f46020750b8",
   "72e1125ce787e749",
   "138a8701d54afeb1",
+  "3ac1ba7dbb05159d",
   "5526a5ee45afbfa1",
   "8c608f49f7dadee2",
   "92228d088ce875e8",
@@ -93247,6 +93248,7 @@
   "3268cbd2f78e630b",
   "2756eb0d14f83f20",
   "9cd5f827ff39e8aa",
+  "78dd9a2c4ba53050",
   "0dfe9a5a30085c1c",
   "db00e158aa56fca8",
   "e85fbd3b3b7e2474",
@@ -93630,6 +93632,7 @@
   "b4f8a91a6a05fea2",
   "f1942f64df47a79c",
   "0e04a1b858afcd0c",
+  "ff9d99ca0479ad06",
   "f271cee6ed8185ff",
   "c1721f6d3a0201c9",
   "b4b85b6bcef3f773",
@@ -94622,11 +94625,9 @@
   "c62e070bf12ecf40",
   "25e7a7e309ca9f64",
   "b6147ad9281237d0",
-  "f5de3767d3f1b3c9",
-  "3ac1ba7dbb05159d",
-  "8981a2d444bc7859"
+  "f5de3767d3f1b3c9"
  ],
- "news_slow_at": 1797868958.6593068,
+ "news_slow_at": 1797869634.6858273,
  "officer": {
   "settled_cash": 150.52,
   "cash": 171.7,
@@ -107785,19 +107786,6 @@
   }
  ],
  "feed": [
-  {
-   "t": "2026-12-08 13:20",
-   "who": "social",
-   "kind": "data",
-   "title": null,
-   "text": "Chatter spike: ASPI StockTwits chatter 24.1x its normal; OKLO StockTwits chatter 4.1x its normal. Retail buzz surges have tended to reverse over 5-20 days, so this is a don't-chase flag unless real news explains it.",
-   "tickers": [
-    "ASPI",
-    "OKLO"
-   ],
-   "art": null,
-   "thread": null
-  },
   {
    "t": "2026-12-08 13:36",
    "who": "social",
@@ -127618,6 +127606,16 @@
    ],
    "art": null,
    "thread": null
+  },
+  {
+   "t": "2026-12-21 11:09",
+   "who": "level",
+   "kind": "agent",
+   "title": null,
+   "text": "I agree with the Level Trader rules' own lessons: this LEU level is too thin. Entry is 0.4% above a zone on a stock still down about half over the quarter, and the stop is only about 1 percent below entry on a name that moves about 8% a day. I skip it, though the broader team could revisit if the zone holds on a closing basis.\n\nWhy: I checked the setup's distance to the zone, the stop width against LEU's typical daily move, and the stock's long downtrend. The desk's own lessons on thin-cushion Patient Level buys in falling names decide it.",
+   "tickers": [],
+   "art": null,
+   "thread": null
   }
  ],
  "feed_people": {
@@ -132590,16 +132588,16 @@
   ]
  },
  "intel_view": {
-  "updated": "2026-12-21 11:04",
+  "updated": "2026-12-21 11:15",
   "total": 5926,
-  "week": 922,
+  "week": 920,
   "places": {
    "South Korea": 108,
    "Uranium price": 67,
    "Comanche Peak": 58,
    "ERCOT grid": 56,
    "Workers and jobs": 46,
-   "PJM grid": 36,
+   "PJM grid": 35,
    "Rare earths (Energy Fuels)": 34,
    "Trump on nuclear and uranium": 28,
    "Piketon": 26,
@@ -133366,8 +133364,8 @@
   "2f1a32b857d71c63",
   "5d7f365d0c77bd31",
   "6aa3997dd9235c52",
-  "5c4d24188bf5ce53",
   "38f0d0f54a98462d",
+  "5c4d24188bf5ce53",
   "51b075c72a966d41",
   "3204b01e8cd5743b",
   "4e2347493e5024c9",
@@ -133434,9 +133432,9 @@
   "38d326870f86784b",
   "b4e69e5193a5687d",
   "0dc03d3bc16eea15",
-  "2d6cd019b00546cd",
-  "ca87fe1cda8a918d",
   "e0539728b6ab4964",
+  "ca87fe1cda8a918d",
+  "2d6cd019b00546cd",
   "f94514f32bf4c1bf",
   "7626724581f16a7c",
   "78f4749dc01e55d0",
@@ -133458,6 +133456,7 @@
   "419ec3dc638cbc86",
   "9448b22b675756f9",
   "8705da4d7a9b0561",
+  "1546435466e23c8f",
   "1a79e36b6138abfc",
   "2f48ddf27a38670b",
   "06c0ff00fa161dd2",
@@ -133648,13 +133647,13 @@
   "b5c8edd72a47ef1a",
   "96a86555ccae9511",
   "bd355247fbd59c9f",
-  "c0b6664f52f5e60a",
   "6624c94c2f71c549",
+  "c0b6664f52f5e60a",
   "4b47038d4f40ed71",
-  "97e5a70ea6902e58",
+  "2de67813e93fcafb",
   "a46c4f0fa6a15cf3",
   "e87f8eba404b7872",
-  "2de67813e93fcafb",
+  "97e5a70ea6902e58",
   "53627f4c0e7162ee",
   "ca60f421faef01e2",
   "594dee7aa1676956",
@@ -133715,7 +133714,6 @@
   "7ba235a2dfd4b4b4",
   "2bb761d982b3a7f5",
   "21f82ecada6221ca",
-  "afd08b38b9523cba",
   "fc5eef7583557b0b",
   "30a860e8617961c8",
   "426dae13e17dc060",
@@ -134547,7 +134545,7 @@
   "5b83027a0cf1a496",
   "90d390cf02354dfe",
   "35e9e87a9ab38f32",
-  "1546435466e23c8f",
+  "afd08b38b9523cba",
   "96322060931c8675",
   "e7a28da3db059604",
   "32a905db7bd9457a",
@@ -138077,7 +138075,7 @@
    "built": "2026-12-21 10:50"
   }
  ],
- "heartbeat": "2026-12-21 11:04",
+ "heartbeat": "2026-12-21 11:15",
  "boss_watch": {
   "BWXT": "2026-12-01",
   "TLN": "2026-12-01",
@@ -138322,21 +138320,21 @@
   "BWXT": 122.66999816894531,
   "TLN": 381.05499267578125,
   "CEG": 243.1999969482422,
-  "LEU": 81.02,
+  "LEU": 80.555,
   "VST": 129.0399932861328,
   "SPY": 723.955
  },
  "notes_audit": {
   "scout": {
-   "asked": 4537,
-   "used": 4446,
+   "asked": 4540,
+   "used": 4449,
    "notes": {
     "TLN Deals and contracts": 124,
     "CCJ Deals and contracts": 721,
     "BWXT Deals and contracts": 288,
-    "SECTOR Government and laws": 2289,
-    "UUUU Deals and contracts": 221,
-    "SECTOR Countries": 1974,
+    "SECTOR Government and laws": 2291,
+    "UUUU Deals and contracts": 222,
+    "SECTOR Countries": 1976,
     "CEG Deals and contracts": 652,
     "NXE Legal": 76,
     "NXE Deals and contracts": 70,
@@ -138344,7 +138342,7 @@
     "BWXT Legal": 16,
     "LEU Deals and contracts": 247,
     "UEC Deals and contracts": 140,
-    "UUUU Legal": 177,
+    "UUUU Legal": 178,
     "SECTOR Uranium market": 27,
     "CCJ Legal": 73,
     "CEG Legal": 119,
@@ -138371,8 +138369,8 @@
    "since": "2026-11-23"
   },
   "level": {
-   "asked": 707,
-   "used": 681,
+   "asked": 708,
+   "used": 682,
    "notes": {
     "TLN Snapshot": 85,
     "TLN Price behavior": 70,
@@ -138400,7 +138398,7 @@
     "CEG What history says": 27,
     "CEG Discoveries": 7,
     "SECTOR Government and laws": 20,
-    "desk_lessons_from_our_mistakes": 100,
+    "desk_lessons_from_our_mistakes": 101,
     "CCJ Snapshot": 62,
     "CCJ Options and big money": 15,
     "UUUU Snapshot": 66,
@@ -138448,7 +138446,7 @@
     "open_positions": 1,
     "desk_notes already_checked_facts": 4,
     "UEC What history says": 25,
-    "LEU Snapshot": 60,
+    "LEU Snapshot": 61,
     "LEU Price behavior": 59,
     "desk_notes already_checked_facts (Patient Levels fills and 2": 6,
     "desk_notes already_checked_facts (Patient Levels fills and t": 2,
@@ -138482,7 +138480,7 @@
     "desk_research_archive: basket gate": 1,
     "DNN What history says": 6,
     "SECTOR Macro context": 1,
-    "LEU Our trades": 33,
+    "LEU Our trades": 34,
     "Basket gate for EVERY rule": 26,
     "desk_research_archive: Basket gate": 1,
     "Basket gate for EVERY rule: block all new buys while the 10-": 1,
@@ -149784,6 +149782,32 @@
    "time": "10:07",
    "p": 0.55,
    "vs": "group"
+  },
+  {
+   "role": "level",
+   "ticker": "LEU",
+   "direction": "down",
+   "days": 3,
+   "date": "2026-12-21",
+   "price": 80.61,
+   "result": null,
+   "why": "I checked the setup's distance to the zone, the stop width against LEU's typical daily move, and the stock's long downtrend. The desk's own lessons on thin-cushion Patient Level buys in falling names ",
+   "spy": 732.22,
+   "bk": {
+    "CCJ": 67.75,
+    "NXE": 7.51,
+    "UEC": 5.66,
+    "DNN": 2.02,
+    "UUUU": 5.99,
+    "LEU": 80.61,
+    "BWXT": 138.71,
+    "CEG": 282.46,
+    "VST": 149.0,
+    "TLN": 415.65
+   },
+   "time": "11:09",
+   "p": 0.55,
+   "vs": "abs"
   }
  ],
  "after_sale": [
@@ -158913,7 +158937,7 @@
  },
  "watchdog": {},
  "watchdog_since": "2026-11-23 16:09",
- "watchdog_last": "2026-12-21 11:04",
+ "watchdog_last": "2026-12-21 11:15",
  "earnings_read": [
   "0001193125-26-439858",
   "0001062993-26-005762",
@@ -160895,6 +160919,21 @@
       }
      ],
      "down": [],
+     "data": []
+    },
+    "LEU": {
+     "up": [],
+     "down": [
+      {
+       "role": "level",
+       "why": "I checked the setup's distance to the zone, the stop width against LEU's typical daily move, and the stock's long downtrend. The desk's own lessons on thin-cushion Patient Level buys in falling names ",
+       "days": 3,
+       "time": "11:09",
+       "price": 80.61,
+       "p": 0.55,
+       "vs": "abs"
+      }
+     ],
      "data": []
     }
    }
@@ -167442,33 +167481,33 @@
  "news_pending": [],
  "egress": {
   "month": "2026-12",
-  "bytes": 1856798200,
-  "last_tx": 2668463306,
+  "bytes": 1857694885,
+  "last_tx": 2669359991,
   "since": "2026-11-29 18:35",
   "parts": {
    "_month": "2026-12",
    "_start_bytes": 0,
    "_since": "2026-12-01 00:01",
    "fetch": [
-    815984945,
-    1277795
+    816345792,
+    1278305
    ],
    "fetch_new_connections": [
     0,
     3023
    ],
    "ai": [
-    187700466,
-    6210
+    187806677,
+    6214
    ],
-   "_other_bytes": 715366861,
+   "_other_bytes": 715771024,
    "git": [
-    137745928,
-    2508
+    137771392,
+    2510
    ]
   },
-  "mb": 1856.8,
-  "projected_month_mb": 2654,
+  "mb": 1857.7,
+  "projected_month_mb": 2655,
   "split_pct": {
    "fetch": 44,
    "ai": 10,
@@ -167477,33 +167516,33 @@
   },
   "extra_usd_month": 0.2
  },
- "source_health_at": 1797868962.9052026,
+ "source_health_at": 1797869643.9617836,
  "source_health": {
-  "at": "2026-12-21 11:01",
+  "at": "2026-12-21 11:13",
   "sites": {
    "news.google.com": {
-    "calls_24h": 22800,
+    "calls_24h": 23012,
     "failed_24h": 305,
-    "status": "cooling",
-    "cool_min_left": 1,
+    "status": "ok",
+    "cool_min_left": 0,
     "last_error": "HTTP 429",
     "gone": [],
-    "last_ok": 1797868916
+    "last_ok": 1797869641
    },
    "feeds.finance.yahoo.com": {
-    "calls_24h": 14667,
+    "calls_24h": 14793,
     "failed_24h": 0,
     "status": "ok",
     "cool_min_left": 0,
     "last_error": "",
     "gone": [],
-    "last_ok": 1797868960
+    "last_ok": 1797869641
    },
    "data.sec.gov": {
-    "calls_24h": 11440,
+    "calls_24h": 11540,
     "failed_24h": 0,
     "paced": {
-     "today": 7940,
+     "today": 8040,
      "day": null,
      "hour": null,
      "minute": null,
@@ -167513,7 +167552,23 @@
     "cool_min_left": 0,
     "last_error": "",
     "gone": [],
-    "last_ok": 1797868960
+    "last_ok": 1797869641
+   },
+   "data.alpaca.markets": {
+    "calls_24h": 1887,
+    "failed_24h": 0,
+    "paced": {
+     "today": 1810,
+     "day": null,
+     "hour": null,
+     "minute": 180,
+     "limit": "Alpaca free market data: 200 a minute"
+    },
+    "status": "ok",
+    "cool_min_left": 0,
+    "last_error": "",
+    "gone": [],
+    "last_ok": 1797869633
    },
    "efts.sec.gov": {
     "calls_24h": 1848,
@@ -167531,22 +167586,6 @@
     "gone": [],
     "last_ok": 1797868955
    },
-   "data.alpaca.markets": {
-    "calls_24h": 1817,
-    "failed_24h": 0,
-    "paced": {
-     "today": 1740,
-     "day": null,
-     "hour": null,
-     "minute": 180,
-     "limit": "Alpaca free market data: 200 a minute"
-    },
-    "status": "ok",
-    "cool_min_left": 0,
-    "last_error": "",
-    "gone": [],
-    "last_ok": 1797868899
-   },
    "api.stocktwits.com": {
     "calls_24h": 1418,
     "failed_24h": 0,
@@ -167557,13 +167596,13 @@
     "last_ok": 1797868908
    },
    "www.cameco.com": {
-    "calls_24h": 1143,
+    "calls_24h": 1153,
     "failed_24h": 0,
     "status": "ok",
     "cool_min_left": 0,
     "last_error": "",
     "gone": [],
-    "last_ok": 1797868959
+    "last_ok": 1797869635
    },
    "api.bsky.app": {
     "calls_24h": 1045,
@@ -167584,85 +167623,85 @@
     "last_ok": 1797868901
    },
    "www.federalregister.gov": {
-    "calls_24h": 674,
+    "calls_24h": 678,
     "failed_24h": 0,
     "status": "ok",
     "cool_min_left": 0,
     "last_error": "",
     "gone": [],
-    "last_ok": 1797868959
+    "last_ok": 1797869635
    },
    "www.world-nuclear-news.org": {
-    "calls_24h": 337,
+    "calls_24h": 339,
     "failed_24h": 0,
     "status": "ok",
     "cool_min_left": 0,
     "last_error": "",
     "gone": [],
-    "last_ok": 1797868959
+    "last_ok": 1797869636
    },
    "www.nrc.gov": {
-    "calls_24h": 337,
+    "calls_24h": 339,
     "failed_24h": 1,
     "status": "ok",
     "cool_min_left": 0,
     "last_error": "URLError",
     "gone": [],
-    "last_ok": 1797868959
+    "last_ok": 1797869635
    },
    "www.ans.org": {
-    "calls_24h": 249,
+    "calls_24h": 251,
     "failed_24h": 0,
     "status": "ok",
     "cool_min_left": 0,
     "last_error": "",
     "gone": [],
-    "last_ok": 1797868959
+    "last_ok": 1797869635
    },
    "www.prnewswire.com": {
-    "calls_24h": 249,
+    "calls_24h": 251,
     "failed_24h": 0,
     "status": "ok",
     "cool_min_left": 0,
     "last_error": "",
     "gone": [],
-    "last_ok": 1797868959
+    "last_ok": 1797869635
    },
    "www.utilitydive.com": {
-    "calls_24h": 249,
+    "calls_24h": 251,
     "failed_24h": 0,
     "status": "ok",
     "cool_min_left": 0,
     "last_error": "",
     "gone": [],
-    "last_ok": 1797868959
+    "last_ok": 1797869635
    },
    "www.datacenterdynamics.com": {
-    "calls_24h": 249,
+    "calls_24h": 251,
     "failed_24h": 0,
     "status": "ok",
     "cool_min_left": 0,
     "last_error": "",
     "gone": [],
-    "last_ok": 1797868960
+    "last_ok": 1797869635
    },
    "www.powermag.com": {
-    "calls_24h": 249,
+    "calls_24h": 251,
     "failed_24h": 0,
     "status": "ok",
     "cool_min_left": 0,
     "last_error": "",
     "gone": [],
-    "last_ok": 1797868959
+    "last_ok": 1797869635
    },
    "www.iaea.org": {
-    "calls_24h": 249,
+    "calls_24h": 251,
     "failed_24h": 0,
     "status": "ok",
     "cool_min_left": 0,
     "last_error": "",
     "gone": [],
-    "last_ok": 1797868959
+    "last_ok": 1797869635
    },
    "www.courtlistener.com": {
     "calls_24h": 95,
@@ -167752,7 +167791,7 @@
      "limit": "GDELT DOC API: one request every 5 seconds"
     },
     "status": "cooling",
-    "cool_min_left": 12,
+    "cool_min_left": 1,
     "last_error": "URLError",
     "gone": [],
     "last_ok": 1797796695
@@ -167777,7 +167816,7 @@
      "limit": "EIA: under about 9,000 an hour, bursts under 5 a second"
     },
     "status": "cooling",
-    "cool_min_left": 48,
+    "cool_min_left": 36,
     "last_error": "URLError",
     "gone": [],
     "last_ok": 1797624692
@@ -170730,7 +170769,7 @@
   "last": "2026-11-30 04:00",
   "feed": "sip"
  },
- "hunt_at": 1797868288.4299679,
+ "hunt_at": 1797869233.2997382,
  "hunt": {
   "open": 1,
   "closed_now": 0,
@@ -170738,7 +170777,7 @@
    "at": "2026-12-21 03:11",
    "item": "req-conference-calendar",
    "trouble": "",
-   "hours_since": 7.7,
+   "hours_since": 7.9,
    "siblings_failed": [],
    "research_minutes_today": 16
   },
@@ -170824,7 +170863,7 @@
   },
   "_t": 1797864783.0216312
  },
- "radar_live_at": 1797868836.8504496,
+ "radar_live_at": 1797869507.00382,
  "overnight_health": {
   "at": "2026-12-21 03:50",
   "priced": [
@@ -172359,7 +172398,7 @@
     "TIINGO_API_KEY"
    ]
   },
-  "checked_at": "2026-12-21 10:53",
+  "checked_at": "2026-12-21 11:04",
   "coverage": {
    "covered": [
     "ALPACA_KEY",
@@ -172382,10 +172421,10 @@
    "not_hideable": []
   },
   "private_check_errors": 0,
-  "private_checked_at": "2026-12-21 10:53"
+  "private_checked_at": "2026-12-21 11:04"
  },
  "jobs_running": {
-  "at": "2026-12-21 11:04",
+  "at": "2026-12-21 11:15",
   "jobs": []
  },
  "putbook_view": {
@@ -174391,7 +174430,7 @@
   "since": "2026-12-02 17:45",
   "alerted": {},
   "worked": {
-   "scout": "2026-12-21 11:04",
+   "scout": "2026-12-21 11:14",
    "questioner": "2026-12-21 10:00",
    "risk": "2026-12-21 09:56",
    "engineer": "2026-12-21 09:35",
@@ -174399,7 +174438,7 @@
    "pm": "2026-12-21 09:56",
    "whale": "2026-12-21 09:01",
    "crowd": "2026-12-21 09:01",
-   "level": "2026-12-21 10:07",
+   "level": "2026-12-21 11:09",
    "island_news": "2026-12-21 10:05",
    "island_bottom_fisher": "2026-12-21 10:05",
    "island_macro": "2026-12-21 10:05",
@@ -176697,23 +176736,23 @@
    },
    "2026-12-21": {
     "exec": {
-     "checks": 187,
+     "checks": 196,
      "woke": 0
     },
     "watchdog": {
-     "checks": 187,
+     "checks": 196,
      "woke": 0
     },
     "scout": {
-     "checks": 187,
-     "woke": 115
+     "checks": 196,
+     "woke": 118
     },
     "postmortem": {
-     "checks": 187,
+     "checks": 196,
      "woke": 0
     },
     "radar": {
-     "checks": 69,
+     "checks": 71,
      "woke": 0
     },
     "social": {
@@ -176758,7 +176797,7 @@
     },
     "level": {
      "checks": 0,
-     "woke": 6
+     "woke": 7
     },
     "review": {
      "checks": 0,
@@ -176938,7 +176977,7 @@
    "wakes": null,
    "trigger_only": false,
    "next": null,
-   "checked": "2026-12-21 11:03",
+   "checked": "2026-12-21 11:13",
    "posted": "2026-12-21 10:07",
    "result": "nothing to post",
    "late": null
@@ -176978,7 +177017,7 @@
    "wakes": null,
    "trigger_only": false,
    "next": null,
-   "checked": "2026-12-21 11:03",
+   "checked": "2026-12-21 11:13",
    "posted": null,
    "result": "nothing to post",
    "late": null
@@ -177028,7 +177067,7 @@
    "wakes": "a new headline about our stocks",
    "trigger_only": false,
    "next": null,
-   "checked": "2026-12-21 11:03",
+   "checked": "2026-12-21 11:14",
    "posted": "2026-12-21 09:59",
    "result": "nothing to post",
    "late": null
@@ -177058,8 +177097,8 @@
    "wakes": "a stock reaching a support zone",
    "trigger_only": false,
    "next": null,
-   "checked": "2026-12-21 10:07",
-   "posted": "2026-12-21 10:07",
+   "checked": "2026-12-21 11:09",
+   "posted": "2026-12-21 11:09",
    "result": "posted",
    "late": null
   },
@@ -177117,7 +177156,7 @@
    "runs": "every 2 hours, 7 AM-9 PM, every day: asks what nobody noticed; and checks your claims before the team answers",
    "wakes": "your post (fact check)",
    "trigger_only": false,
-   "next": "Mon 1:04 PM (the 2-hourly question)",
+   "next": "Mon 1:15 PM (the 2-hourly question)",
    "checked": "2026-12-21 10:01",
    "posted": "2026-12-21 10:00",
    "result": "nothing to post",
@@ -177208,7 +177247,7 @@
    "wakes": "a closed trade",
    "trigger_only": true,
    "next": null,
-   "checked": "2026-12-21 11:03",
+   "checked": "2026-12-21 11:13",
    "posted": "2026-12-21 07:05",
    "result": "nothing to post",
    "late": null
@@ -177237,7 +177276,7 @@
    "runs": "every 15 minutes, around the clock",
    "wakes": null,
    "trigger_only": false,
-   "next": "Mon 11:19 AM (the 15-minute listen)",
+   "next": "Mon 11:30 AM (the 15-minute listen)",
    "checked": "2026-12-21 11:01",
    "posted": "2026-12-21 11:01",
    "result": "posted",
@@ -177248,7 +177287,7 @@
    "wakes": "a big move nothing in our news explains (6% or 2.5x its usual gap to the S&P): our 10 stocks live, plus OKLO, SMR, NNE, LTBR and ASPI at the 4:20 PM sweep; and any surprise the misses review hands over",
    "trigger_only": true,
    "next": "Mon 4:20 PM (the 4:20 PM sweep)",
-   "checked": "2026-12-21 11:00",
+   "checked": "2026-12-21 11:11",
    "posted": "2026-12-21 07:05",
    "result": "nothing to post",
    "late": null
@@ -177432,7 +177471,7 @@
   ],
   "kept": ".moved/20261202-2030",
   "last_save": {
-   "at": "2026-12-21 10:53",
+   "at": "2026-12-21 11:04",
    "ok": true
   },
   "fail_since": 0
@@ -177644,27 +177683,27 @@
  },
  "galapagos": {
   "sync_t": 1797868130.1549962,
-  "gate_t": 1797869024.447744,
+  "gate_t": 1797869705.244915,
   "gates": {
    "phase2": {
     "open": true,
     "since": "2026-12-06 03:24",
     "why": "memory meter: the lowest free memory is 211 MB over 3 days and 268 MB while the islands' run was at its heaviest (peak 108 MB); phase 2 needs 210 MB; 2 clean shadow evenings in a row",
-    "checked": "2026-12-21 11:03",
+    "checked": "2026-12-21 11:15",
     "waiting_on": null
    },
    "ai": {
     "open": true,
     "since": "2026-12-11 19:20",
     "why": "5 clean live evenings in a row",
-    "checked": "2026-12-21 11:03",
+    "checked": "2026-12-21 11:15",
     "waiting_on": null
    },
    "kraken": {
     "open": false,
     "since": null,
     "why": null,
-    "checked": "2026-12-21 11:03",
+    "checked": "2026-12-21 11:15",
     "waiting_on": "its history test didn't pass (2016-20: only 0 picks (needs 10); 2021-26: only 0 picks (needs 10)); it keeps logging and is retested monthly"
    }
   },
@@ -177673,7 +177712,7 @@
    "day": "2026-12-18",
    "n": 1
   },
-  "view_t": 1797868489.6357224,
+  "view_t": 1797869164.1337836,
   "view": {
    "islands": [
     {
@@ -179739,7 +179778,7 @@
      "open": false,
      "since": null,
      "why": null,
-     "checked": "2026-12-21 10:52",
+     "checked": "2026-12-21 11:03",
      "waiting_on": "its history test didn't pass (2016-20: only 0 picks (needs 10); 2021-26: only 0 picks (needs 10)); it keeps logging and is retested monthly"
     }
    },
@@ -179883,10 +179922,10 @@
    ],
    "mem": {
     "now": {
-     "avail": 350.1,
+     "avail": 351.1,
      "total": 953.5,
      "swap": 438.2,
-     "rss": 327.2,
+     "rss": 327.9,
      "swap_total": 2048.0
     },
     "since": "2026-12-02 22:18",
@@ -180087,27 +180126,27 @@
      "open": true,
      "since": "2026-12-06 03:24",
      "why": "memory meter: the lowest free memory is 211 MB over 3 days and 268 MB while the islands' run was at its heaviest (peak 108 MB); phase 2 needs 210 MB; 2 clean shadow evenings in a row",
-     "checked": "2026-12-21 10:52",
+     "checked": "2026-12-21 11:03",
      "waiting_on": null
     },
     "ai": {
      "open": true,
      "since": "2026-12-11 19:20",
      "why": "5 clean live evenings in a row",
-     "checked": "2026-12-21 10:52",
+     "checked": "2026-12-21 11:03",
      "waiting_on": null
     },
     "kraken": {
      "open": false,
      "since": null,
      "why": null,
-     "checked": "2026-12-21 10:52",
+     "checked": "2026-12-21 11:03",
      "waiting_on": "its history test didn't pass (2016-20: only 0 picks (needs 10); 2021-26: only 0 picks (needs 10)); it keeps logging and is retested monthly"
     }
    },
    "closes_day": "2026-12-18",
    "boats": [],
-   "updated": "2026-12-21 10:54"
+   "updated": "2026-12-21 11:06"
   },
   "ai_slots": {
    "a-news": "2026-12-21 10:05",
@@ -180401,7 +180440,7 @@
  "price_guard": {
   "blocked": [],
   "check_errors": 0,
-  "checked_at": "2026-12-21 10:53",
+  "checked_at": "2026-12-21 11:04",
   "cleaned": [
    {
     "at": "2026-12-03 21:58",
@@ -180575,10 +180614,10 @@
     ],
     [
      "2026-12-21",
-     8.79
+     8.75
     ]
    ],
-   "day_pct": 2.15
+   "day_pct": 2.11
   },
   "CCJ": {
    "spark_pct": [
@@ -180700,11 +180739,11 @@
     ],
     [
      "2026-12-21",
-     -9.75
+     -9.96
     ]
    ],
-   "day_pct": 0.1,
-   "vs_entry_pct": 6.1
+   "day_pct": -0.13,
+   "vs_entry_pct": 5.85
   },
   "CEG": {
    "spark_pct": [
@@ -180826,10 +180865,10 @@
     ],
     [
      "2026-12-21",
-     2.38
+     2.34
     ]
    ],
-   "day_pct": 3.13
+   "day_pct": 3.08
   },
   "DNN": {
    "spark_pct": [
@@ -181077,10 +181116,10 @@
     ],
     [
      "2026-12-21",
-     -30.95
+     -31.34
     ]
    ],
-   "day_pct": 1.67
+   "day_pct": 1.09
   },
   "NNE": {
    "spark_pct": [
@@ -181202,10 +181241,10 @@
     ],
     [
      "2026-12-21",
-     -33.49
+     -33.89
     ]
    ],
-   "day_pct": 3.23
+   "day_pct": 2.61
   },
   "NXE": {
    "spark_pct": [
@@ -181327,11 +181366,11 @@
     ],
     [
      "2026-12-21",
-     -14.06
+     -14.17
     ]
    ],
-   "day_pct": -0.79,
-   "vs_entry_pct": 5.17
+   "day_pct": -0.92,
+   "vs_entry_pct": 5.03
   },
   "ORCL": {
    "spark_pct": [
@@ -181453,10 +181492,10 @@
     ],
     [
      "2026-12-21",
-     1.28
+     1.06
     ]
    ],
-   "day_pct": 0.71
+   "day_pct": 0.5
   },
   "SMR": {
    "spark_pct": [
@@ -181578,10 +181617,10 @@
     ],
     [
      "2026-12-21",
-     -43.01
+     -43.38
     ]
    ],
-   "day_pct": 0.0
+   "day_pct": -0.65
   },
   "TLN": {
    "spark_pct": [
@@ -181703,10 +181742,10 @@
     ],
     [
      "2026-12-21",
-     14.93
+     14.66
     ]
    ],
-   "day_pct": 2.01
+   "day_pct": 1.76
   },
   "UEC": {
    "spark_pct": [
@@ -181828,10 +181867,10 @@
     ],
     [
      "2026-12-21",
-     -25.98
+     -25.72
     ]
    ],
-   "day_pct": -1.05
+   "day_pct": -0.7
   },
   "UUUU": {
    "spark_pct": [
@@ -181953,11 +181992,11 @@
     ],
     [
      "2026-12-21",
-     -17.92
+     -17.78
     ]
    ],
-   "day_pct": 1.52,
-   "vs_entry_pct": 8.3
+   "day_pct": 1.69,
+   "vs_entry_pct": 8.48
   },
   "VST": {
    "spark_pct": [
@@ -182079,25 +182118,25 @@
     ],
     [
      "2026-12-21",
-     10.72
+     11.1
     ]
    ],
-   "day_pct": 6.02
+   "day_pct": 6.38
   }
  },
  "marks": {
-  "VST": 148.28,
-  "NNE": 8.3,
-  "ORCL": 121.32,
-  "SMR": 3.1,
-  "CEG": 282.23,
-  "UUUU": 6.0,
-  "UEC": 5.64,
+  "VST": 148.78,
+  "NNE": 8.25,
+  "ORCL": 121.06,
+  "SMR": 3.08,
+  "CEG": 282.11,
+  "UUUU": 6.01,
+  "UEC": 5.66,
   "SGOV": 100.3,
-  "LEU": 81.02,
-  "TLN": 417.36
+  "LEU": 80.56,
+  "TLN": 416.37
  },
- "benchmark_now": 1023.68,
+ "benchmark_now": 1022.0,
  "team_lessons": [
   {
    "date": "2026-12-04",
@@ -182602,9 +182641,9 @@
   "LEU": {
    "key": "71.28|71.56|70.42|82.62|6",
    "date": "2026-12-21",
-   "news": 1797856846,
+   "news": 1797866873,
    "decision": "SKIP",
-   "reason": "The zone at 71.28 is well below the 79.77 live price, and the entry at 71.56 sits about 11.5% under the stock. The stock is down 76% from its 1-year high and 50% from its 200-day average, so this is a"
+   "reason": "Entry at 71.56 sits only 0.4% above the 71.28 zone on a stock down 49% over the quarter and 76% under its 1-year high, with the zone just a few cents from the stop region. Volume shows the zone is ins"
   },
   "CEG": {
    "key": "236.81|237.76|233.97|271.5|6",
