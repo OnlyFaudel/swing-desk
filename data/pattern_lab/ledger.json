@@ -1,5 +1,5 @@
 {
-"trials": 45,
+"trials": 48,
 "tests": [
 {
 "date": "2026-11-30",
@@ -2378,6 +2378,152 @@
 },
 "hurdle_t": 2.76,
 "verdict": "too rare"
+}
+},
+{
+"date": "2026-12-22",
+"key": "nuclear|5|beats|intraday<=-5.0&spy_ret_1d>=-0.3&vol_ratio>=2.0",
+"pattern": {
+"name": "Heavy-volume intraday reversal down: stock opens flat-to-up, sells off 5%+ on 2x",
+"conditions": [
+{
+"f": "intraday",
+"op": "<=",
+"v": -5.0
+},
+{
+"f": "vol_ratio",
+"op": ">=",
+"v": 2.0
+},
+{
+"f": "spy_ret_1d",
+"op": ">=",
+"v": -0.3
+}
+],
+"horizon": 5,
+"universe": "nuclear",
+"claim": "beats",
+"why": "Holders who bought the morning strength panic out and late sellers hit a thin bid, so a stock-specific selloff on a calm market overshoots. This extends the gap-up fade (t 2.5) and idiosyncratic drop (t 2.93) by dropping the gap requirement so it fires more often.",
+"by": "hunter:volume"
+},
+"result": {
+"trades": 52,
+"all": {
+"days": 51,
+"avg": 1.74,
+"t": 0.88,
+"won": 43
+},
+"eras": {
+"2008-18": {
+"days": 20,
+"avg": -1.35,
+"t": -0.44
+},
+"2019-26": {
+"days": 29,
+"avg": 3.44,
+"t": 1.26
+}
+},
+"hurdle_t": 2.78,
+"verdict": "flipped"
+}
+},
+{
+"date": "2026-12-22",
+"key": "nuclear|10|beats|basket_ret_5d>=8.0&dist_20d<=-8.0",
+"pattern": {
+"name": "Washout after a basket surge: basket up 8%+ in 5 days, stock 8%+ below its 20-da",
+"conditions": [
+{
+"f": "basket_ret_5d",
+"op": ">=",
+"v": 8.0
+},
+{
+"f": "dist_20d",
+"op": "<=",
+"v": -8.0
+}
+],
+"horizon": 10,
+"universe": "nuclear",
+"claim": "beats",
+"why": "When the sector rallies and one name is left behind, it is usually dumped for a stock-specific reason, and money rotates back into laggards as the sector thrust fades. Earlier laggard tests used rel_5d and were weak or flipped, so this uses distance from the 20-day average instead. It may fail; if s",
+"by": "hunter:volume"
+},
+"result": {
+"trades": 32,
+"all": {
+"days": 23,
+"avg": -2.56,
+"t": -1.14,
+"won": 26
+},
+"eras": {
+"2008-18": {
+"days": 7,
+"avg": -0.13,
+"t": -0.02
+},
+"2019-26": {
+"days": 15,
+"avg": -3.14,
+"t": -1.33
+}
+},
+"hurdle_t": 2.78,
+"verdict": "too rare"
+}
+},
+{
+"date": "2026-12-22",
+"key": "related|5|lags|ret_5d>=10.0&vol_ratio<=0.9",
+"pattern": {
+"name": "Quiet-volume rally fade: stock up 10%+ in 5 days on below-average volume",
+"conditions": [
+{
+"f": "ret_5d",
+"op": ">=",
+"v": 10.0
+},
+{
+"f": "vol_ratio",
+"op": "<=",
+"v": 0.9
+}
+],
+"horizon": 5,
+"universe": "related",
+"claim": "lags",
+"why": "A rally on thin volume means few real buyers, and the move is often short covering or retail buzz, which tends to reverse over 1-4 weeks. This is a doubt-side pattern. Earlier overheated tests flipped, so the volume filter is the new part.",
+"by": "hunter:volume"
+},
+"result": {
+"trades": 1834,
+"all": {
+"days": 893,
+"avg": -0.09,
+"t": -0.35,
+"won": 47
+},
+"eras": {
+"2008-18": {
+"days": 390,
+"avg": 0.24,
+"t": 0.69
+},
+"2019-26": {
+"days": 478,
+"avg": -0.35,
+"t": -0.95
+}
+},
+"hurdle_t": 2.78,
+"verdict": "flipped"
 }
 }
 ]
