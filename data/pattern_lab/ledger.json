@@ -1,5 +1,5 @@
 {
-"trials": 48,
+"trials": 51,
 "tests": [
 {
 "date": "2026-11-30",
@@ -2524,6 +2524,162 @@
 },
 "hurdle_t": 2.78,
 "verdict": "flipped"
+}
+},
+{
+"date": "2026-12-23",
+"key": "related|10|beats|dist_50d>=0.0&up_days_5>=4.0&vix_chg_1d<=-8.0",
+"pattern": {
+"name": "Thrust day with VIX collapse: stock up 5 days in a row of strength, VIX falling ",
+"conditions": [
+{
+"f": "vix_chg_1d",
+"op": "<=",
+"v": -8.0
+},
+{
+"f": "up_days_5",
+"op": ">=",
+"v": 4.0
+},
+{
+"f": "dist_50d",
+"op": ">=",
+"v": 0.0
+}
+],
+"horizon": 10,
+"universe": "related",
+"claim": "beats",
+"why": "When fear collapses, volatility-targeting and risk-parity funds have to add stock exposure over the following days. That forced buying should favor stocks already in uptrends (4+ up days, above the 50-day average). Our VIX-relief tests only worked for beaten-down stocks, so this tests the strong-sto",
+"by": "hunter:momentum"
+},
+"result": {
+"trades": 3659,
+"all": {
+"days": 423,
+"avg": 0.22,
+"t": 0.88,
+"won": 52
+},
+"eras": {
+"2008-18": {
+"days": 232,
+"avg": -0.16,
+"t": -0.59
+},
+"2019-26": {
+"days": 172,
+"avg": 0.75,
+"t": 1.56
+}
+},
+"hurdle_t": 2.8,
+"verdict": "flipped"
+}
+},
+{
+"date": "2026-12-23",
+"key": "nuclear|5|beats|dist_50d>=10.0&ret_5d<=-5.0&spy_dist_200d>=0.0",
+"pattern": {
+"name": "Pullback inside an uptrend with the S&P healthy",
+"conditions": [
+{
+"f": "dist_50d",
+"op": ">=",
+"v": 10.0
+},
+{
+"f": "ret_5d",
+"op": "<=",
+"v": -5.0
+},
+{
+"f": "spy_dist_200d",
+"op": ">=",
+"v": 0.0
+}
+],
+"horizon": 5,
+"universe": "nuclear",
+"claim": "beats",
+"why": "A stock far above its 50-day average that sheds 5% in a week is usually seeing profit-taking, not a break in the trend. Trend-following funds and dip-buyers step in near the rising averages. The 'quiet leader pullback' test was too rare, so I loosened its thresholds to get enough signals.",
+"by": "hunter:momentum"
+},
+"result": {
+"trades": 116,
+"all": {
+"days": 92,
+"avg": 0.09,
+"t": 0.09,
+"won": 48
+},
+"eras": {
+"2008-18": {
+"days": 17,
+"avg": -2.18,
+"t": -0.67
+},
+"2019-26": {
+"days": 75,
+"avg": 0.61,
+"t": 0.6
+}
+},
+"hurdle_t": 2.8,
+"verdict": "flipped"
+}
+},
+{
+"date": "2026-12-23",
+"key": "nuclear|5|lags|dist_20d>=20.0&spy_ret_1d<=0.5&vol_ratio>=2.0",
+"pattern": {
+"name": "Overextended basket-day exhaustion: stock far above its 20-day average after a h",
+"conditions": [
+{
+"f": "dist_20d",
+"op": ">=",
+"v": 20.0
+},
+{
+"f": "vol_ratio",
+"op": ">=",
+"v": 2.0
+},
+{
+"f": "spy_ret_1d",
+"op": "<=",
+"v": 0.5
+}
+],
+"horizon": 5,
+"universe": "nuclear",
+"claim": "lags",
+"why": "A stock this far above its average, on heavy volume, in a market that isn't rising often marks retail chasing and short-covering. Buyers are exhausted and early holders sell into the strength. Retail-buzz spikes tend to reverse over 1-4 weeks. This is a fade test, and if it fails it tells us that nu",
+"by": "hunter:momentum"
+},
+"result": {
+"trades": 53,
+"all": {
+"days": 45,
+"avg": -1.3,
+"t": -0.67,
+"won": 42
+},
+"eras": {
+"2008-18": {
+"days": 8,
+"avg": -0.13,
+"t": -0.02
+},
+"2019-26": {
+"days": 37,
+"avg": -1.56,
+"t": -0.86
+}
+},
+"hurdle_t": 2.8,
+"verdict": "too rare"
 }
 }
 ]
