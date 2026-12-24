@@ -1,5 +1,5 @@
 {
-"trials": 51,
+"trials": 54,
 "tests": [
 {
 "date": "2026-11-30",
@@ -2680,6 +2680,162 @@
 },
 "hurdle_t": 2.8,
 "verdict": "too rare"
+}
+},
+{
+"date": "2026-12-24",
+"key": "nuclear|10|beats|ret_5d<=-12.0&spy_dist_200d>=0.0&vix<=18.0",
+"pattern": {
+"name": "Calm-tape sharp-drop rebound: stock down 12%+ in 5 days with the VIX low and the",
+"conditions": [
+{
+"f": "ret_5d",
+"op": "<=",
+"v": -12.0
+},
+{
+"f": "vix",
+"op": "<=",
+"v": 18.0
+},
+{
+"f": "spy_dist_200d",
+"op": ">=",
+"v": 0.0
+}
+],
+"horizon": 10,
+"universe": "nuclear",
+"claim": "beats",
+"why": "When the market is calm, a big drop in one stock is usually forced selling (a fund cutting, a margin call) and not fear about the whole market. That selling ends once the fund is done, so the price should drift back. This is a cleaner version of the desk's sharp-drop rule, with the market-panic case",
+"by": "hunter:reversal"
+},
+"result": {
+"trades": 105,
+"all": {
+"days": 75,
+"avg": -4.34,
+"t": -2.68,
+"won": 36
+},
+"eras": {
+"2008-18": {
+"days": 14,
+"avg": -12.86,
+"t": -2.14
+},
+"2019-26": {
+"days": 61,
+"avg": -2.39,
+"t": -1.76
+}
+},
+"hurdle_t": 2.82,
+"verdict": "too rare"
+}
+},
+{
+"date": "2026-12-24",
+"key": "nuclear|5|beats|basket_ret_1d>=3.0&ret_1d<=-3.0&vol_ratio>=1.5",
+"pattern": {
+"name": "Lagging a hot basket: stock down on the day while the basket is up 3%+",
+"conditions": [
+{
+"f": "basket_ret_1d",
+"op": ">=",
+"v": 3.0
+},
+{
+"f": "ret_1d",
+"op": "<=",
+"v": -3.0
+},
+{
+"f": "vol_ratio",
+"op": ">=",
+"v": 1.5
+}
+],
+"horizon": 5,
+"universe": "nuclear",
+"claim": "beats",
+"why": "A stock that falls on heavy volume while its whole group rallies is often hit by a one-off event such as a share offering or a block sale. Offerings are priced at a discount and tend to bounce once the supply is absorbed. The earlier 'range expansion dump in a sector rally' test was too rare, so I l",
+"by": "hunter:reversal"
+},
+"result": {
+"trades": 9,
+"all": {
+"days": 8,
+"avg": 1.46,
+"t": 0.33,
+"won": 25
+},
+"eras": {
+"2008-18": {
+"days": 2,
+"avg": -8.24,
+"t": -1.22
+},
+"2019-26": {
+"days": 6,
+"avg": 4.7,
+"t": 0.92
+}
+},
+"hurdle_t": 2.82,
+"verdict": "too rare"
+}
+},
+{
+"date": "2026-12-24",
+"key": "nuclear|5|lags|basket_ret_5d>=6.0&rsi14>=75.0&vol_ratio>=1.5",
+"pattern": {
+"name": "Fade of the hot basket's overbought stragglers: basket up 6%+ in 5 days, stock R",
+"conditions": [
+{
+"f": "basket_ret_5d",
+"op": ">=",
+"v": 6.0
+},
+{
+"f": "rsi14",
+"op": ">=",
+"v": 75.0
+},
+{
+"f": "vol_ratio",
+"op": ">=",
+"v": 1.5
+}
+],
+"horizon": 5,
+"universe": "nuclear",
+"claim": "lags",
+"why": "After a sector surge, momentum buyers are all in and no new buyers are left. The desk's research says retail-buzz spikes reverse over 1-4 weeks. The earlier 'overheated basket' test flipped, so this one tests whether heavy volume is the missing ingredient, and a failure would tell us that surges in ",
+"by": "hunter:reversal"
+},
+"result": {
+"trades": 132,
+"all": {
+"days": 96,
+"avg": -1.56,
+"t": -1.7,
+"won": 41
+},
+"eras": {
+"2008-18": {
+"days": 20,
+"avg": -0.98,
+"t": -0.41
+},
+"2019-26": {
+"days": 73,
+"avg": -1.84,
+"t": -1.81
+}
+},
+"hurdle_t": 2.82,
+"verdict": "weak"
 }
 }
 ]
