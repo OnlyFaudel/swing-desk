@@ -6516,6 +6516,7 @@
 "base_day": "2026-09-24",
 "d0_vs_group": 0.49,
 "before_20d_vs_group": 10.03,
+"vs_group_3m": 19.71,
 "final": false,
 "ticker": "BWXT",
 "date": "2026-09-24",
@@ -8453,8 +8454,8 @@
 "after_a_run": false
 },
 "TLN|2026-12-22|Barclays": {
-"base_day": "2026-12-23",
-"d0_vs_group": 3.82,
+"base_day": "2026-12-22",
+"d0_vs_group": 0.17,
 "before_20d_vs_group": 3.02,
 "final": false,
 "ticker": "TLN",
@@ -8469,8 +8470,8 @@
 "after_a_run": false
 },
 "VST|2026-12-22|BMO Capital": {
-"base_day": "2026-12-23",
-"d0_vs_group": -2.66,
+"base_day": "2026-12-22",
+"d0_vs_group": -0.06,
 "before_20d_vs_group": 6.55,
 "final": false,
 "ticker": "VST",
@@ -8485,8 +8486,8 @@
 "after_a_run": false
 },
 "VST|2026-12-22|BofA": {
-"base_day": "2026-12-23",
-"d0_vs_group": -2.66,
+"base_day": "2026-12-22",
+"d0_vs_group": -0.06,
 "before_20d_vs_group": 6.55,
 "final": false,
 "ticker": "VST",
@@ -8499,8 +8500,40 @@
 "analyst": null,
 "source": "news headline (Google News)",
 "after_a_run": false
+},
+"LEU|2026-12-23|Guggenheim": {
+"base_day": "2026-12-23",
+"d0_vs_group": 0.36,
+"before_20d_vs_group": -23.02,
+"final": false,
+"ticker": "LEU",
+"date": "2026-12-23",
+"firm": "Guggenheim",
+"kind": "target change",
+"dir": 1,
+"group": "the other nuclear names we follow",
+"what": "main ->Buy, target 167.0->172.0",
+"analyst": null,
+"source": "benzinga",
+"after_a_run": false
+},
+"VST|2026-12-23|KeyBanc": {
+"base_day": "2026-12-23",
+"d0_vs_group": -2.44,
+"before_20d_vs_group": 6.35,
+"final": false,
+"ticker": "VST",
+"date": "2026-12-23",
+"firm": "KeyBanc",
+"kind": "rating change",
+"dir": -1,
+"group": "its sub-group (CEG, TLN)",
+"what": "down ->Hold",
+"analyst": null,
+"source": "benzinga",
+"after_a_run": false
 }
 },
-"built": "2026-12-23 16:12",
+"built": "2026-12-24 16:10",
 "method": "Grading, the same idea as our own agents: an analyst's rating or price-target change is a call on the stock against\nits group. It is right when the stock then beats its group (or lags it, for a bearish call) over 3 months, and over 6\nmonths. Measured from the close of the action day: the first-day jump is not credited, since nobody could trade it.\n\"After a run\" = the stock had already moved 10+ points the same way vs its group in the 20 days before (chasing).\nNeutral starts (Hold, Equal-Weight) and unchanged targets are logged but not graded. A grade is final once its 6 months\nare up, and is never recomputed (so grades from Yahoo's long history survive the move to Alpaca's, which starts in 2016)."
 }
