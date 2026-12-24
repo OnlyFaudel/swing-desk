@@ -2691,6 +2691,28 @@
    "max_days": 3,
    "by": "agents",
    "why": "support $1.9 (R:R 7.32). Price 2.04 is sitting just above the 1.90 zone; the entry at 1.91 is only 0.4% above support, with a 1.88 stop and a 2.13 target. Volume is heavy inside the value area (node r"
+  },
+  "desk-pl-b14085d86e": {
+   "setup": "patient_level",
+   "sized": true,
+   "sizing": {
+    "tier": "New",
+    "bets": 2,
+    "t": null,
+    "bar": 2.8,
+    "rule_usd": 201.44,
+    "usd": 50.36,
+    "cuts": [
+     "New: \u00bc of the tested size"
+    ]
+   },
+   "twin_usd": 201.44,
+   "stop": 5.45,
+   "target": 5.67,
+   "zone": 5.51,
+   "max_days": 3,
+   "by": "agents",
+   "why": "support $5.51 (R:R 1.51). Gate is open (basket +3.03% vs its 10-day average), entry 0.59% above a zone with the heaviest volume at 5.58, and a 1.51 reward/risk. The stop at 5.45 is about 2.2% under en"
   }
  },
  "armed": {
@@ -2771,6 +2793,32 @@
    "qty": 26.352895,
    "dollars": 50.33,
    "order_id": "1edae7d9-059b-4f9f-b5a1-200c4ac6ab8c"
+  },
+  "UUUU": {
+   "setup": "patient_level",
+   "zone": 5.51,
+   "entry": 5.54,
+   "stop": 5.45,
+   "target": 5.67,
+   "reward_risk": 1.51,
+   "dist_to_entry_pct": 0.59,
+   "max_days": 3,
+   "valid_sessions": 5,
+   "volume": {
+    "value_low": 4.97,
+    "value_high": 6.43,
+    "heaviest_price": 5.58,
+    "position": "at the heaviest price",
+    "node": "thick",
+    "node_ratio": 2.17,
+    "skip": "False"
+   },
+   "created": "2026-12-18",
+   "valid_until": "2026-12-24",
+   "reason": "Gate is open (basket +3.03% vs its 10-day average), entry 0.59% above a zone with the heaviest volume at 5.58, and a 1.51 reward/risk. The stop at 5.45 is about 2.2% under entry, which is tight but above the 1-2% minimum from desk lessons. Stock is up 8.4% today and sits 18.7% under its 50-day, so this is a bounce into a level, not a confirmed hold; the 3-session max hold limits exposure.",
+   "qty": 9.090179,
+   "dollars": 50.36,
+   "order_id": "d3b8a2da-b484-4b97-adb1-3a410f0b89e3"
   }
  },
  "candidates": {
@@ -16078,19 +16126,6 @@
  },
  "news_feed": [
   {
-   "ticker": "CEG",
-   "source": "Google News: nuclear plant restart",
-   "title": "Japan to revise Fukushima nuclear plant decommissioning plan \u2014 OilPrice - UA.NEWS",
-   "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPOXRhV3J1YS1GTWFpRjlHSGFFOW1PaEhnOGt6WUlIUGZOczhJT25tdVJhckFvZF9nOWs1MzQzQTlVa3QtMGExenRZbUx0N2g0STRMdDRjN3MxYklLVVFiUVNTZm9KaXl1RUU5TVJZWWVDVHQyVGRYbFM3Z0lmanh0eTE3SzFDSnBrWExjUTJnNHF4QkI1dU9pR2VRN1hySTN4NkYtUVYyVG0wa00?oc=5",
-   "ts": 1797951997,
-   "seen": 1797952956,
-   "materiality": null,
-   "novelty": null,
-   "direction": null,
-   "event_type": null,
-   "why": null
-  },
-  {
    "ticker": "NXE",
    "source": "Google News",
    "title": "NexGen Energy \u2013 Market Participation and Uranium Resource Development - kalkine.ca",
@@ -21276,6 +21311,19 @@
    "direction": null,
    "event_type": null,
    "why": null
+  },
+  {
+   "ticker": "CEG",
+   "source": "Elections and data-center power (via Google News)",
+   "title": "New York Data Center Moratorium: No Kathy Hochul Signature or Veto Reported at Deadline - Tech Times",
+   "link": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxQY1V4SnhfNmZVaUFZb0NGbFA5RmpEWVJJam5pMl9KSGl0RzFkSmZXQWhXeV9ScGZUWEZqR1VEX1Mwcm42SXZ2anJXSWFtQk9sTEVHUnJpTWVuZUg3RUlGeFpZRG1KQlFacUY3bjdTZ3NNMWl3VDBwZmx1anV1U3FVcHJrbm4zX2xudnZsQ2Nyc1V2Y0tRRmFVOWw0SEx5MUJhaktGMngzcEFrQlJvNExtZHhxTHVxZ09wZGhtRE04MV9hTUFHUC1Lb1h3SlJsUjVM?oc=5",
+   "ts": 1798124732,
+   "seen": 1798125196,
+   "materiality": null,
+   "novelty": null,
+   "direction": null,
+   "event_type": null,
+   "why": null
   }
  ],
  "reviews": [
@@ -24981,6 +25029,16 @@
    "price": 1.91,
    "status": "pending_new",
    "note": "Patient Levels buy above $1.9"
+  },
+  {
+   "time": "2026-12-24 10:16",
+   "symbol": "UUUU",
+   "side": "buy",
+   "kind": "limit",
+   "qty": 9.090179,
+   "price": 5.54,
+   "status": "pending_new",
+   "note": "Patient Levels buy above $5.51"
   }
  ],
  "active": [
@@ -30054,7 +30112,7 @@
   "725eda94-b8eb-40d5-becf-9cefd05e26a3"
  ],
  "broker": "alpaca-paper",
- "last_cycle": "2026-12-24 10:11 ET",
+ "last_cycle": "2026-12-24 10:22 ET",
  "ops": {
   "rejects": [
    1795639259.8065941,
@@ -30064,7 +30122,8 @@
   "orders": [
    1798124167.3605866,
    1798124167.3851628,
-   1798124167.4650507
+   1798124167.4650507,
+   1798125402.2791398
   ],
   "halted": false,
   "reason": "",
@@ -30107,52 +30166,16 @@
   ]
  },
  "brakes": {
-  "equity": 1063.6,
-  "day_pct": 0.09,
-  "week_pct": 0.65,
-  "drawdown_pct": -0.53,
+  "equity": 1064.13,
+  "day_pct": 0.14,
+  "week_pct": 0.7,
+  "drawdown_pct": -0.49,
   "no_new_today": false,
   "no_new_week": false,
   "risk_mult": 1.0,
   "killed": false
  },
  "equity_intraday": [
-  [
-   "2026-12-04 14:33",
-   1051.21
-  ],
-  [
-   "2026-12-04 14:34",
-   1051.3
-  ],
-  [
-   "2026-12-04 14:35",
-   1050.94
-  ],
-  [
-   "2026-12-04 14:38",
-   1051.12
-  ],
-  [
-   "2026-12-04 14:39",
-   1051.36
-  ],
-  [
-   "2026-12-04 14:40",
-   1051.32
-  ],
-  [
-   "2026-12-04 14:42",
-   1051.24
-  ],
-  [
-   "2026-12-04 14:43",
-   1051.1
-  ],
-  [
-   "2026-12-04 14:44",
-   1050.97
-  ],
   [
    "2026-12-04 14:46",
    1050.93
@@ -46116,6 +46139,42 @@
   [
    "2026-12-24 10:11",
    1063.6
+  ],
+  [
+   "2026-12-24 10:13",
+   1063.65
+  ],
+  [
+   "2026-12-24 10:14",
+   1063.79
+  ],
+  [
+   "2026-12-24 10:15",
+   1063.89
+  ],
+  [
+   "2026-12-24 10:16",
+   1063.92
+  ],
+  [
+   "2026-12-24 10:18",
+   1064.0
+  ],
+  [
+   "2026-12-24 10:19",
+   1063.98
+  ],
+  [
+   "2026-12-24 10:20",
+   1064.15
+  ],
+  [
+   "2026-12-24 10:21",
+   1064.16
+  ],
+  [
+   "2026-12-24 10:22",
+   1064.13
   ]
  ],
  "nowcast": {},
@@ -90776,42 +90835,42 @@
  },
  "sync": {
   "pulse_up": true,
-  "basket_vs_avg_pct": 7.26,
+  "basket_vs_avg_pct": 7.73,
   "partners_pct": {
-   "CCJ": 0.35,
-   "NXE": 0.44,
-   "UEC": 0.2,
-   "DNN": 0.51,
-   "UUUU": -0.02,
-   "LEU": 0.63,
-   "BWXT": 0.08,
-   "CEG": 0.24,
-   "VST": 0.24,
-   "TLN": -0.24
+   "CCJ": 0.83,
+   "NXE": 0.89,
+   "UEC": 0.65,
+   "DNN": 1.01,
+   "UUUU": 0.3,
+   "LEU": 1.06,
+   "BWXT": 0.49,
+   "CEG": 0.76,
+   "VST": 0.71,
+   "TLN": 0.19
   },
   "mult": {
    "CCJ": 1.38,
    "NXE": 1.38,
    "UEC": 1.38,
    "DNN": 1.38,
-   "UUUU": 1.2,
+   "UUUU": 1.38,
    "LEU": 1.38,
    "BWXT": 1.38,
    "CEG": 1.38,
    "VST": 1.38,
-   "TLN": 1.2
+   "TLN": 1.38
   },
   "own_pct": {
-   "CCJ": -0.77,
-   "NXE": -1.58,
-   "UEC": 0.61,
+   "CCJ": -0.62,
+   "NXE": -1.12,
+   "UEC": 1.05,
    "DNN": -2.17,
-   "UUUU": 2.64,
-   "LEU": -3.21,
-   "BWXT": 1.74,
-   "CEG": 0.28,
-   "VST": 0.26,
-   "TLN": 4.62
+   "UUUU": 4.19,
+   "LEU": -2.69,
+   "BWXT": 2.51,
+   "CEG": 0.06,
+   "VST": 0.53,
+   "TLN": 5.14
   },
   "series": {
    "CCJ": [
@@ -90954,7 +91013,7 @@
     1.175,
     1.1789,
     1.1763,
-    1.1713
+    1.173
    ],
    "NXE": [
     1.0,
@@ -91096,7 +91155,7 @@
     1.1272,
     1.1294,
     1.1234,
-    1.1204
+    1.1257
    ],
    "UEC": [
     1.0,
@@ -91238,7 +91297,7 @@
     1.0931,
     1.0969,
     1.094,
-    1.094
+    1.0988
    ],
    "DNN": [
     1.0,
@@ -91522,7 +91581,7 @@
     1.4353,
     1.4499,
     1.3633,
-    1.38
+    1.4008
    ],
    "LEU": [
     1.0,
@@ -91664,7 +91723,7 @@
     1.0195,
     1.0347,
     1.0318,
-    1.0327
+    1.0383
    ],
    "BWXT": [
     1.0,
@@ -91806,7 +91865,7 @@
     1.2731,
     1.2798,
     1.282,
-    1.2729
+    1.2825
    ],
    "CEG": [
     1.0,
@@ -91948,7 +92007,7 @@
     1.2125,
     1.2157,
     1.2126,
-    1.2133
+    1.2106
    ],
    "VST": [
     1.0,
@@ -92090,7 +92149,7 @@
     1.2822,
     1.2846,
     1.2723,
-    1.2754
+    1.2788
    ],
    "TLN": [
     1.0,
@@ -92232,7 +92291,7 @@
     1.2963,
     1.3016,
     1.2954,
-    1.2976
+    1.3041
    ],
    "basket": [
     1.0,
@@ -92374,7 +92433,7 @@
     1.2122,
     1.2187,
     1.2058,
-    1.2069
+    1.2124
    ],
    "avg": [
     null,
@@ -92516,10 +92575,10 @@
     1.1211,
     1.1227,
     1.1236,
-    1.1253
+    1.1254
    ]
   },
-  "time": "2026-12-24 10:11"
+  "time": "2026-12-24 10:22"
  },
  "gap_flags": {},
  "inbox_seen": [
@@ -92537,7 +92596,6 @@
   "replay:qNWdCK31iAo5-2"
  ],
  "seen_news": [
-  "ecf73d20885500a9",
   "023984fb2128836b",
   "fa914df8a0b2d942",
   "5038206701e50252",
@@ -92669,8 +92727,8 @@
   "19f67ba493b30401",
   "2a14c1d6e199d5d3",
   "1dbec0addd495d27",
-  "ac90ef5505c8fe5c",
   "5d3dc96851bacf71",
+  "ac90ef5505c8fe5c",
   "475ce908ddaee744",
   "52addec4e28cd3a4",
   "df2db170391edf6b",
@@ -92841,8 +92899,8 @@
   "58674126f03d4478",
   "fa34de88fec96b11",
   "410cc8d2dac1b621",
-  "0b7cf7bf6bd7bdb8",
   "f8cce2414186d011",
+  "0b7cf7bf6bd7bdb8",
   "263231e4cb09cb76",
   "eb9b618fb5ae8b35",
   "7f6d0823a89a2652",
@@ -93616,10 +93674,11 @@
   "0aebd2c3bbedb561",
   "0abce6746025e487",
   "f9d4fd73ce1a5f55",
-  "1bcda99ad8439bef",
+  "64fe24fc3cad4c5e",
   "bea3534406d13207",
-  "8b9d9fa3ba5829d3",
+  "1bcda99ad8439bef",
   "37e85b7a7ce58612",
+  "8b9d9fa3ba5829d3",
   "60d3ef98bb203206",
   "81924e0d9ee0143f",
   "389e5bac2ae5caf3",
@@ -95538,7 +95597,7 @@
   "9f449657aa18da32",
   "72872dbc33618306"
  ],
- "news_slow_at": 1798124852.8971272,
+ "news_slow_at": 1798125521.7121909,
  "officer": {
   "settled_cash": 850.41,
   "cash": 850.41,
@@ -133606,17 +133665,17 @@
    "lesson": "Before holding a sharp-drop rebound for the full 10 sessions, check whether the stock has stopped bouncing after the first few sessions; a rebound that never starts is a reason to review the trade early, not a reason to abandon the rule."
   }
  ],
- "intel_at": 1798124458.4479864,
+ "intel_at": 1798125402.3114758,
  "intel_health": {
-  "at": "2026-12-24 10:01",
+  "at": "2026-12-24 10:17",
   "sources": {
    "Cigar Lake": 4,
-   "McArthur River / Key Lake": 0,
-   "Athabasca Basin": null,
-   "Saskatchewan wildfires": null,
-   "Rook I / Arrow": null,
-   "Wheeler River / Phoenix": null,
-   "Port Hope / Blind River": null,
+   "McArthur River / Key Lake": 5,
+   "Athabasca Basin": 10,
+   "Saskatchewan wildfires": 0,
+   "Rook I / Arrow": 2,
+   "Wheeler River / Phoenix": 3,
+   "Port Hope / Blind River": 0,
    "Westinghouse": null,
    "Kazakhstan": null,
    "Niger": null,
@@ -133666,13 +133725,11 @@
    "Lawsuits and investigations": null,
    "Workers and jobs": null,
    "CBC Saskatchewan": 20,
-   "World Nuclear News": 47,
+   "World Nuclear News": 46,
    "Federal Register (uranium)": 14,
    "Federal Register (nuclear)": 36,
    "NRC event reports": 4,
-   "Player: Jeff St. John": 100,
-   "Player: NUCLEAR": 0,
-   "Player: TradeTech": 3,
+   "Player: Will Wade": 20,
    "SEC full-text: Cameco": 1,
    "SEC full-text: Cigar Lake": 1,
    "SEC full-text: McArthur River": 0,
@@ -133694,15 +133751,10 @@
    "SEC full-text: Comanche Peak": 0,
    "SEC full-text: Talen Energy": 1,
    "SEC full-text: Susquehanna Steam Electric": 0,
-   "GDELT: our companies": null,
+   "GDELT: uranium and nuclear fuel": 0,
    "CourtListener": 0
   },
   "failed": [
-   "Athabasca Basin",
-   "Saskatchewan wildfires",
-   "Rook I / Arrow",
-   "Wheeler River / Phoenix",
-   "Port Hope / Blind River",
    "Westinghouse",
    "Kazakhstan",
    "Niger",
@@ -133750,14 +133802,13 @@
    "Uranium price",
    "US policy",
    "Lawsuits and investigations",
-   "Workers and jobs",
-   "GDELT: our companies"
+   "Workers and jobs"
   ]
  },
  "intel_view": {
-  "updated": "2026-12-24 10:11",
+  "updated": "2026-12-24 10:22",
   "total": 6730,
-  "week": 1001,
+  "week": 999,
   "places": {
    "Comanche Peak": 115,
    "PJM grid": 90,
@@ -133770,19 +133821,19 @@
    "War zones": 32,
    "Energy Department": 30,
    "AUKUS and navies": 29,
-   "Trump on data centers and power": 27
+   "Europe new builds": 26
   },
   "bursts": [],
   "health": {
-   "at": "2026-12-24 10:01",
+   "at": "2026-12-24 10:17",
    "sources": {
     "Cigar Lake": 4,
-    "McArthur River / Key Lake": 0,
-    "Athabasca Basin": null,
-    "Saskatchewan wildfires": null,
-    "Rook I / Arrow": null,
-    "Wheeler River / Phoenix": null,
-    "Port Hope / Blind River": null,
+    "McArthur River / Key Lake": 5,
+    "Athabasca Basin": 10,
+    "Saskatchewan wildfires": 0,
+    "Rook I / Arrow": 2,
+    "Wheeler River / Phoenix": 3,
+    "Port Hope / Blind River": 0,
     "Westinghouse": null,
     "Kazakhstan": null,
     "Niger": null,
@@ -133832,13 +133883,11 @@
     "Lawsuits and investigations": null,
     "Workers and jobs": null,
     "CBC Saskatchewan": 20,
-    "World Nuclear News": 47,
+    "World Nuclear News": 46,
     "Federal Register (uranium)": 14,
     "Federal Register (nuclear)": 36,
     "NRC event reports": 4,
-    "Player: Jeff St. John": 100,
-    "Player: NUCLEAR": 0,
-    "Player: TradeTech": 3,
+    "Player: Will Wade": 20,
     "SEC full-text: Cameco": 1,
     "SEC full-text: Cigar Lake": 1,
     "SEC full-text: McArthur River": 0,
@@ -133860,15 +133909,10 @@
     "SEC full-text: Comanche Peak": 0,
     "SEC full-text: Talen Energy": 1,
     "SEC full-text: Susquehanna Steam Electric": 0,
-    "GDELT: our companies": null,
+    "GDELT: uranium and nuclear fuel": 0,
     "CourtListener": 0
    },
    "failed": [
-    "Athabasca Basin",
-    "Saskatchewan wildfires",
-    "Rook I / Arrow",
-    "Wheeler River / Phoenix",
-    "Port Hope / Blind River",
     "Westinghouse",
     "Kazakhstan",
     "Niger",
@@ -133916,8 +133960,7 @@
     "Uranium price",
     "US policy",
     "Lawsuits and investigations",
-    "Workers and jobs",
-    "GDELT: our companies"
+    "Workers and jobs"
    ]
   },
   "reactors": {
@@ -134537,8 +134580,8 @@
   "934946f15a4ad495",
   "124dbacad078dd28",
   "958910b51098bafe",
-  "7715c463aa009edd",
   "71e82e100dcb4512",
+  "7715c463aa009edd",
   "ff7fc07719dce443",
   "60d7981385706d27",
   "a5933e50b7ac27ed",
@@ -139294,7 +139337,7 @@
    }
   ]
  },
- "dossier_at": 1798123956.2882833,
+ "dossier_at": 1798125780.0760663,
  "sector_prices": {
   "_at": 1798104837.2255354,
   "Sprott Physical Uranium Trust (follows the uranium spot price)": {
@@ -139350,82 +139393,82 @@
   {
    "ticker": "CCJ",
    "name": "Cameco",
-   "price": 67.44,
-   "week_pct": -0.56,
-   "built": "2026-12-24 09:52"
+   "price": 67.51,
+   "week_pct": -0.46,
+   "built": "2026-12-24 10:23"
   },
   {
    "ticker": "NXE",
    "name": "NexGen Energy",
-   "price": 7.42,
-   "week_pct": 0.61,
-   "built": "2026-12-24 09:52"
+   "price": 7.43,
+   "week_pct": 0.88,
+   "built": "2026-12-24 10:23"
   },
   {
    "ticker": "UEC",
    "name": "Uranium Energy Corp",
-   "price": 5.77,
-   "week_pct": 4.72,
-   "built": "2026-12-24 09:52"
+   "price": 5.79,
+   "week_pct": 5.17,
+   "built": "2026-12-24 10:23"
   },
   {
    "ticker": "DNN",
    "name": "Denison Mines",
-   "price": 2.02,
-   "week_pct": 1.76,
-   "built": "2026-12-24 09:52"
+   "price": 2.04,
+   "week_pct": 2.26,
+   "built": "2026-12-24 10:23"
   },
   {
    "ticker": "UUUU",
    "name": "Energy Fuels",
-   "price": 6.62,
-   "week_pct": 18.55,
-   "built": "2026-12-24 09:52"
+   "price": 6.75,
+   "week_pct": 21.06,
+   "built": "2026-12-24 10:23"
   },
   {
    "ticker": "LEU",
    "name": "Centrus Energy",
-   "price": 79.33,
-   "week_pct": 7.04,
-   "built": "2026-12-24 09:52"
+   "price": 80.28,
+   "week_pct": 8.33,
+   "built": "2026-12-24 10:23"
   },
   {
    "ticker": "BWXT",
    "name": "BWX Technologies",
-   "price": 140.19,
-   "week_pct": 5.34,
-   "built": "2026-12-24 09:52"
+   "price": 141.49,
+   "week_pct": 6.31,
+   "built": "2026-12-24 10:23"
   },
   {
    "ticker": "CEG",
    "name": "Constellation Energy",
-   "price": 281.55,
-   "week_pct": 5.04,
-   "built": "2026-12-24 09:52"
+   "price": 280.94,
+   "week_pct": 4.82,
+   "built": "2026-12-24 10:23"
   },
   {
    "ticker": "VST",
    "name": "Vistra",
-   "price": 148.26,
-   "week_pct": 9.59,
-   "built": "2026-12-24 09:52"
+   "price": 148.78,
+   "week_pct": 9.97,
+   "built": "2026-12-24 10:23"
   },
   {
    "ticker": "TLN",
    "name": "Talen Energy",
-   "price": 438.27,
-   "week_pct": 12.5,
-   "built": "2026-12-24 09:52"
+   "price": 441.27,
+   "week_pct": 13.27,
+   "built": "2026-12-24 10:23"
   },
   {
    "ticker": "SECTOR",
    "name": "The nuclear sector",
    "price": null,
    "week_pct": null,
-   "built": "2026-12-24 09:52"
+   "built": "2026-12-24 10:23"
   }
  ],
- "heartbeat": "2026-12-24 10:11",
+ "heartbeat": "2026-12-24 10:22",
  "boss_watch": {
   "BWXT": "2026-12-01",
   "TLN": "2026-12-01",
@@ -139672,10 +139715,10 @@
   "BWXT": 122.66999816894531,
   "TLN": 381.05499267578125,
   "CEG": 243.1999969482422,
-  "LEU": 79.55,
+  "LEU": 80.28,
   "VST": 129.0399932861328,
   "SPY": 723.955,
-  "UUUU": 6.73
+  "UUUU": 6.755
  },
  "notes_audit": {
   "scout": {
@@ -162251,7 +162294,7 @@
  },
  "watchdog": {},
  "watchdog_since": "2026-11-23 16:09",
- "watchdog_last": "2026-12-24 10:11",
+ "watchdog_last": "2026-12-24 10:22",
  "earnings_read": [
   "0001193125-26-439858",
   "0001062993-26-005762",
@@ -164383,8 +164426,8 @@
    "stocktwits": {
     "doubleyou2": {
      "since": "2026-11-29",
-     "posts": 9275,
-     "eng": 55147,
+     "posts": 9278,
+     "eng": 55166,
      "tickers": [
       "LTBR",
       "NXE"
@@ -164393,8 +164436,8 @@
     },
     "AdamBrennan2": {
      "since": "2026-11-29",
-     "posts": 10389,
-     "eng": 36887,
+     "posts": 10395,
+     "eng": 36907,
      "tickers": [
       "NXE",
       "UEC",
@@ -164407,8 +164450,8 @@
     },
     "shillaxguys": {
      "since": "2026-11-30",
-     "posts": 5310,
-     "eng": 46968,
+     "posts": 5312,
+     "eng": 46981,
      "tickers": [
       "UUUU"
      ],
@@ -164434,8 +164477,8 @@
     },
     "Zeroletdown": {
      "since": "2026-11-29",
-     "posts": 7011,
-     "eng": 24571,
+     "posts": 7013,
+     "eng": 24579,
      "tickers": [
       "TLN",
       "CEG",
@@ -164445,8 +164488,8 @@
     },
     "ElliottwaveForecast": {
      "since": "2026-11-29",
-     "posts": 11645,
-     "eng": 1180,
+     "posts": 11650,
+     "eng": 1183,
      "tickers": [
       "CCJ",
       "TLN"
@@ -164465,8 +164508,8 @@
     },
     "OldManLogan": {
      "since": "2026-11-29",
-     "posts": 4564,
-     "eng": 27568,
+     "posts": 4565,
+     "eng": 27572,
      "tickers": [
       "NXE",
       "UEC",
@@ -164476,8 +164519,8 @@
     },
     "framus_morrigan": {
      "since": "2026-11-29",
-     "posts": 5893,
-     "eng": 19848,
+     "posts": 5894,
+     "eng": 19849,
      "tickers": [
       "ASPI",
       "LTBR",
@@ -164513,8 +164556,8 @@
     },
     "Daphnedog": {
      "since": "2026-11-29",
-     "posts": 3272,
-     "eng": 19998,
+     "posts": 3275,
+     "eng": 20013,
      "tickers": [
       "ASPI"
      ],
@@ -164522,8 +164565,8 @@
     },
     "SuperGreenToday": {
      "since": "2026-11-29",
-     "posts": 6858,
-     "eng": 1663,
+     "posts": 6865,
+     "eng": 1664,
      "tickers": [
       "NNE",
       "NXE",
@@ -164536,8 +164579,8 @@
     },
     "goinbananas": {
      "since": "2026-11-29",
-     "posts": 3167,
-     "eng": 14647,
+     "posts": 3169,
+     "eng": 14655,
      "tickers": [
       "CCJ",
       "UEC",
@@ -164547,8 +164590,8 @@
     },
     "Thelonius_Stonk": {
      "since": "2026-11-29",
-     "posts": 3748,
-     "eng": 9986,
+     "posts": 3750,
+     "eng": 9992,
      "tickers": [
       "BWXT",
       "NXE",
@@ -164558,8 +164601,8 @@
     },
     "topstockalerts": {
      "since": "2026-11-29",
-     "posts": 4757,
-     "eng": 4717,
+     "posts": 4759,
+     "eng": 4718,
      "tickers": [
       "BWXT",
       "VST",
@@ -164594,8 +164637,8 @@
     },
     "DoinkTheClownExplains": {
      "since": "2026-11-29",
-     "posts": 2249,
-     "eng": 11245,
+     "posts": 2250,
+     "eng": 11250,
      "tickers": [
       "LTBR"
      ],
@@ -164719,8 +164762,8 @@
     },
     "BinaryLogic": {
      "since": "2026-11-29",
-     "posts": 1006,
-     "eng": 4613,
+     "posts": 1007,
+     "eng": 4619,
      "tickers": [
       "OKLO",
       "NNE",
@@ -164749,8 +164792,8 @@
     },
     "OOOHV": {
      "since": "2026-11-29",
-     "posts": 925,
-     "eng": 3224,
+     "posts": 926,
+     "eng": 3227,
      "tickers": [
       "NNE",
       "SMR",
@@ -165570,7 +165613,6 @@
     2.49,
     2.49,
     2.49,
-    2.49,
     1.54,
     1.55,
     1.55,
@@ -165764,7 +165806,8 @@
     0.76,
     0.76,
     0.76,
-    0.76
+    0.76,
+    0.63
    ],
    "BWXT": [
     0.04,
@@ -166003,7 +166046,6 @@
     0.08,
     0.08,
     0.08,
-    0.08,
     0.09,
     0.09,
     0.09,
@@ -166086,6 +166128,7 @@
     0.09,
     0.09,
     0.09,
+    0.1,
     0.1,
     0.1,
     0.1,
@@ -166188,7 +166231,6 @@
     0.28,
     0.28,
     0.28,
-    0.28,
     0.25,
     0.25,
     0.25,
@@ -166368,6 +166410,7 @@
     0.26,
     0.26,
     0.26,
+    0.3,
     0.3,
     0.3,
     0.3
@@ -166415,7 +166458,6 @@
     0.06,
     0.06,
     0.06,
-    0.06,
     0.07,
     0.07,
     0.07,
@@ -166565,6 +166607,7 @@
     0.09,
     0.09,
     0.09,
+    0.08,
     0.08,
     0.08,
     0.08,
@@ -166585,7 +166628,6 @@
     0.23,
     0.23,
     0.23,
-    0.23,
     0.21,
     0.21,
     0.21,
@@ -166772,13 +166814,13 @@
     0.2,
     0.2,
     0.2,
+    0.18,
     0.18,
     0.18,
     0.18
    ],
    "LEU": [
     0.24,
-    0.24,
     0.22,
     0.22,
     0.22,
@@ -166960,6 +167002,7 @@
     0.2,
     0.2,
     0.2,
+    0.19,
     0.19,
     0.19,
     0.19,
@@ -167227,7 +167270,6 @@
     0.25,
     0.25,
     0.25,
-    0.25,
     0.2,
     0.2,
     0.2,
@@ -167364,6 +167406,7 @@
     0.2,
     0.18,
     0.18,
+    0.19,
     0.19,
     0.19,
     0.19,
@@ -167586,7 +167629,6 @@
    ],
    "OKLO": [
     3.63,
-    3.63,
     1.52,
     1.52,
     1.52,
@@ -167784,10 +167826,10 @@
     0.51,
     0.51,
     0.51,
-    0.51
+    0.51,
+    0.57
    ],
    "SMR": [
-    1.32,
     1.32,
     0.95,
     0.95,
@@ -167986,6 +168028,7 @@
     0.51,
     0.51,
     0.51,
+    0.48,
     0.48
    ],
    "TLN": [
@@ -168096,7 +168139,7 @@
     0.04,
     0.04,
     0.04,
-    0.04,
+    0.06,
     0.06,
     0.06,
     0.06,
@@ -168206,7 +168249,6 @@
     0.12,
     0.12,
     0.12,
-    0.12,
     0.16,
     0.12,
     0.16,
@@ -168390,10 +168432,10 @@
     0.23,
     0.23,
     0.21,
-    0.28
+    0.28,
+    0.31
    ],
    "UUUU": [
-    1.54,
     1.54,
     1.54,
     1.54,
@@ -168592,10 +168634,10 @@
     1.85,
     1.85,
     1.85,
-    1.75
+    1.75,
+    1.8
    ],
    "VST": [
-    1.96,
     1.96,
     1.96,
     1.96,
@@ -168794,11 +168836,12 @@
     0.66,
     0.66,
     0.66,
-    0.66
+    0.66,
+    0.64
    ],
    "SECTOR": []
   },
-  "at": "2026-12-24 10:00",
+  "at": "2026-12-24 10:16",
   "sources": {
    "stocktwits": "ok",
    "reddit": "no key (REDDIT_CLIENT_ID / REDDIT_SECRET)",
@@ -168809,8 +168852,8 @@
   "pulse": {
    "ASPI": {
     "stocktwits": {
-     "per_hour": 0.76,
-     "bull": 16,
+     "per_hour": 0.63,
+     "bull": 14,
      "bear": 0,
      "watchers": 6934,
      "top": [
@@ -168834,7 +168877,7 @@
       }
      ]
     },
-    "vs_normal": 0.6
+    "vs_normal": 0.5
    },
    "BWXT": {
     "stocktwits": {
@@ -168864,7 +168907,7 @@
      ]
     },
     "reddit_mentions": {
-     "rank": 270,
+     "rank": 271,
      "mentions_24h": 1,
      "prev_24h": null
     },
@@ -168875,7 +168918,7 @@
      "per_hour": 0.1,
      "bull": 6,
      "bear": 2,
-     "watchers": 17704,
+     "watchers": 17703,
      "top": [
       {
        "who": "goinbananas",
@@ -168898,7 +168941,7 @@
      ]
     },
     "reddit_mentions": {
-     "rank": 351,
+     "rank": 354,
      "mentions_24h": 1,
      "prev_24h": 1
     },
@@ -169109,10 +169152,10 @@
    },
    "OKLO": {
     "stocktwits": {
-     "per_hour": 0.51,
-     "bull": 16,
+     "per_hour": 0.57,
+     "bull": 15,
      "bear": 0,
-     "watchers": 40784,
+     "watchers": 40783,
      "top": [
       {
        "who": "Stock_Holliday86",
@@ -169134,7 +169177,7 @@
       }
      ]
     },
-    "vs_normal": 0.7
+    "vs_normal": 0.8
    },
    "SMR": {
     "stocktwits": {
@@ -169164,7 +169207,7 @@
      ]
     },
     "reddit_mentions": {
-     "rank": 117,
+     "rank": 119,
      "mentions_24h": 2,
      "prev_24h": 1
     },
@@ -169201,10 +169244,10 @@
    },
    "UEC": {
     "stocktwits": {
-     "per_hour": 0.28,
+     "per_hour": 0.31,
      "bull": 17,
      "bear": 2,
-     "watchers": 19275,
+     "watchers": 19276,
      "top": [
       {
        "who": "FilingTracker",
@@ -169227,23 +169270,23 @@
      ]
     },
     "reddit_mentions": {
-     "rank": 536,
+     "rank": 541,
      "mentions_24h": 1,
      "prev_24h": null
     },
-    "vs_normal": 1.3
+    "vs_normal": 1.5
    },
    "UUUU": {
     "stocktwits": {
-     "per_hour": 1.75,
-     "bull": 12,
+     "per_hour": 1.8,
+     "bull": 15,
      "bear": 1,
      "watchers": 23801,
      "top": [
       {
        "who": "Princeb",
        "text": "$USAR $MP $ALM $UUUU $NVDA do you think China will retaliate if US passes an export ban on Nvda chips? Absolutely!! China cares about saving face and won&#39;t ",
-       "likes": 8,
+       "likes": 9,
        "followers": 222
       },
       {
@@ -169261,7 +169304,7 @@
      ]
     },
     "reddit_mentions": {
-     "rank": 33,
+     "rank": 34,
      "mentions_24h": 7,
      "prev_24h": 4
     },
@@ -169269,15 +169312,15 @@
    },
    "VST": {
     "stocktwits": {
-     "per_hour": 0.66,
-     "bull": 15,
+     "per_hour": 0.64,
+     "bull": 16,
      "bear": 0,
-     "watchers": 19004,
+     "watchers": 19005,
      "top": [
       {
        "who": "Moonship",
        "text": "$NUAI Just closing the gap from &quot;speculative developer&quot; to &quot;funded Phase 1 builder&quot; supports a $1.2B\u2013$1.5B+ valuation (roughly $8.50 to $10.",
-       "likes": 7,
+       "likes": 8,
        "followers": 130
       },
       {
@@ -169297,8 +169340,8 @@
     "vs_normal": 0.7
    }
   },
-  "saved_at": 1798121581,
-  "last_run": 1798124456.857247,
+  "saved_at": 1798125390,
+  "last_run": 1798125400.8556347,
   "posted": {},
   "ape_forums_at": 1798124456.8572488,
   "yt_day": "2026-12-23"
@@ -171131,16 +171174,16 @@
  ],
  "egress": {
   "month": "2026-12",
-  "bytes": 2111531995,
-  "last_tx": 2923197101,
+  "bytes": 2112229548,
+  "last_tx": 2923894654,
   "since": "2026-11-29 18:35",
   "parts": {
    "_month": "2026-12",
    "_start_bytes": 0,
    "_since": "2026-12-01 00:01",
    "fetch": [
-    942725965,
-    1458620
+    943089267,
+    1459115
    ],
    "fetch_new_connections": [
     0,
@@ -171150,13 +171193,13 @@
     219679091,
     6992
    ],
-   "_other_bytes": 798902095,
+   "_other_bytes": 799210366,
    "git": [
-    150224844,
-    2966
+    150250824,
+    2968
    ]
   },
-  "mb": 2111.5,
+  "mb": 2112.2,
   "projected_month_mb": 2655,
   "split_pct": {
    "fetch": 45,
@@ -171166,33 +171209,33 @@
   },
   "extra_usd_month": 0.2
  },
- "source_health_at": 1798124859.3070385,
+ "source_health_at": 1798125523.4166117,
  "source_health": {
-  "at": "2026-12-24 10:07",
+  "at": "2026-12-24 10:18",
   "sites": {
    "news.google.com": {
-    "calls_24h": 20405,
-    "failed_24h": 328,
-    "status": "ok",
+    "calls_24h": 20534,
+    "failed_24h": 329,
+    "status": "cooling",
     "cool_min_left": 0,
     "last_error": "HTTP 429",
     "gone": [],
-    "last_ok": 1798124858
+    "last_ok": 1798125406
    },
    "feeds.finance.yahoo.com": {
-    "calls_24h": 14166,
+    "calls_24h": 14282,
     "failed_24h": 1,
     "status": "ok",
     "cool_min_left": 0,
     "last_error": "HTTP 502",
     "gone": [],
-    "last_ok": 1798124859
+    "last_ok": 1798125523
    },
    "data.sec.gov": {
-    "calls_24h": 11030,
+    "calls_24h": 11120,
     "failed_24h": 0,
     "paced": {
-     "today": 7450,
+     "today": 7540,
      "day": null,
      "hour": null,
      "minute": null,
@@ -171202,13 +171245,13 @@
     "cool_min_left": 0,
     "last_error": "",
     "gone": [],
-    "last_ok": 1798124859
+    "last_ok": 1798125523
    },
    "data.alpaca.markets": {
-    "calls_24h": 4272,
+    "calls_24h": 4337,
     "failed_24h": 0,
     "paced": {
-     "today": 1422,
+     "today": 1487,
      "day": null,
      "hour": null,
      "minute": 180,
@@ -171218,13 +171261,13 @@
     "cool_min_left": 0,
     "last_error": "",
     "gone": [],
-    "last_ok": 1798124852
+    "last_ok": 1798125520
    },
    "efts.sec.gov": {
-    "calls_24h": 1721,
+    "calls_24h": 1742,
     "failed_24h": 10,
     "paced": {
-     "today": 1075,
+     "today": 1096,
      "day": null,
      "hour": null,
      "minute": null,
@@ -171234,139 +171277,139 @@
     "cool_min_left": 0,
     "last_error": "HTTP 500",
     "gone": [],
-    "last_ok": 1798124502
+    "last_ok": 1798125442
    },
    "api.stocktwits.com": {
-    "calls_24h": 1402,
+    "calls_24h": 1418,
     "failed_24h": 0,
     "status": "ok",
     "cool_min_left": 0,
     "last_error": "",
     "gone": [],
-    "last_ok": 1798124454
+    "last_ok": 1798125398
    },
    "www.cameco.com": {
-    "calls_24h": 1103,
+    "calls_24h": 1112,
     "failed_24h": 0,
     "status": "ok",
     "cool_min_left": 0,
     "last_error": "",
     "gone": [],
-    "last_ok": 1798124853
+    "last_ok": 1798125522
    },
    "api.bsky.app": {
-    "calls_24h": 1032,
+    "calls_24h": 1044,
     "failed_24h": 2,
     "status": "ok",
     "cool_min_left": 0,
     "last_error": "URLError",
     "gone": [],
-    "last_ok": 1798124457
+    "last_ok": 1798125401
    },
    "apewisdom.io": {
-    "calls_24h": 884,
+    "calls_24h": 892,
     "failed_24h": 0,
     "status": "ok",
     "cool_min_left": 0,
     "last_error": "",
     "gone": [],
-    "last_ok": 1798124447
+    "last_ok": 1798125390
    },
    "www.federalregister.gov": {
-    "calls_24h": 657,
+    "calls_24h": 663,
     "failed_24h": 1,
     "status": "ok",
     "cool_min_left": 0,
     "last_error": "HTTP 503",
     "gone": [],
-    "last_ok": 1798124853
+    "last_ok": 1798125522
    },
    "www.nrc.gov": {
-    "calls_24h": 337,
+    "calls_24h": 340,
     "failed_24h": 1,
     "status": "ok",
     "cool_min_left": 0,
     "last_error": "URLError",
     "gone": [],
-    "last_ok": 1798124853
+    "last_ok": 1798125522
    },
    "www.world-nuclear-news.org": {
-    "calls_24h": 328,
+    "calls_24h": 331,
     "failed_24h": 2,
     "status": "ok",
     "cool_min_left": 0,
     "last_error": "URLError",
     "gone": [],
-    "last_ok": 1798124854
+    "last_ok": 1798125522
    },
    "www.ans.org": {
-    "calls_24h": 243,
+    "calls_24h": 245,
     "failed_24h": 1,
     "status": "ok",
     "cool_min_left": 0,
     "last_error": "URLError",
     "gone": [],
-    "last_ok": 1798124853
+    "last_ok": 1798125522
    },
    "www.prnewswire.com": {
-    "calls_24h": 243,
+    "calls_24h": 245,
     "failed_24h": 0,
     "status": "ok",
     "cool_min_left": 0,
     "last_error": "",
     "gone": [],
-    "last_ok": 1798124853
+    "last_ok": 1798125522
    },
    "www.utilitydive.com": {
-    "calls_24h": 243,
+    "calls_24h": 245,
     "failed_24h": 0,
     "status": "ok",
     "cool_min_left": 0,
     "last_error": "",
     "gone": [],
-    "last_ok": 1798124853
+    "last_ok": 1798125522
    },
    "www.datacenterdynamics.com": {
-    "calls_24h": 243,
+    "calls_24h": 245,
     "failed_24h": 0,
     "status": "ok",
     "cool_min_left": 0,
     "last_error": "",
     "gone": [],
-    "last_ok": 1798124853
+    "last_ok": 1798125522
    },
    "www.powermag.com": {
-    "calls_24h": 243,
+    "calls_24h": 245,
     "failed_24h": 1,
     "status": "ok",
     "cool_min_left": 0,
     "last_error": "URLError",
     "gone": [],
-    "last_ok": 1798124853
+    "last_ok": 1798125522
    },
    "www.iaea.org": {
-    "calls_24h": 243,
+    "calls_24h": 245,
     "failed_24h": 0,
     "status": "ok",
     "cool_min_left": 0,
     "last_error": "",
     "gone": [],
-    "last_ok": 1798124853
+    "last_ok": 1798125522
    },
    "www.cbc.ca": {
-    "calls_24h": 87,
+    "calls_24h": 88,
     "failed_24h": 0,
     "status": "ok",
     "cool_min_left": 0,
     "last_error": "",
     "gone": [],
-    "last_ok": 1798124482
+    "last_ok": 1798125427
    },
    "www.courtlistener.com": {
-    "calls_24h": 73,
+    "calls_24h": 75,
     "failed_24h": 8,
     "paced": {
-     "today": 63,
+     "today": 65,
      "day": 125,
      "hour": 50,
      "minute": 5,
@@ -171376,7 +171419,7 @@
     "cool_min_left": 0,
     "last_error": "URLError",
     "gone": [],
-    "last_ok": 1798123572
+    "last_ok": 1798125456
    },
    "api.ercot.com": {
     "calls_24h": 51,
@@ -171395,13 +171438,13 @@
     "last_ok": 1798123283
    },
    "www.bloomberg.com": {
-    "calls_24h": 44,
+    "calls_24h": 45,
     "failed_24h": 0,
     "status": "ok",
     "cool_min_left": 0,
     "last_error": "",
     "gone": [],
-    "last_ok": 1798121635
+    "last_ok": 1798125428
    },
    "www.canarymedia.com": {
     "calls_24h": 43,
@@ -171431,18 +171474,18 @@
     "last_ok": 1798124484
    },
    "api.gdeltproject.org": {
-    "calls_24h": 34,
-    "failed_24h": 31,
+    "calls_24h": 35,
+    "failed_24h": 32,
     "paced": {
-     "today": 22,
+     "today": 23,
      "day": null,
      "hour": null,
      "minute": null,
      "limit": "GDELT DOC API: one request every 5 seconds"
     },
-    "status": "ok",
-    "cool_min_left": 0,
-    "last_error": "URLError",
+    "status": "cooling",
+    "cool_min_left": 59,
+    "last_error": "HTTP 429",
     "gone": [],
     "last_ok": 1798116943
    },
@@ -171466,7 +171509,7 @@
      "limit": "EIA: under about 9,000 an hour, bursts under 5 a second"
     },
     "status": "cooling",
-    "cool_min_left": 34,
+    "cool_min_left": 23,
     "last_error": "URLError",
     "gone": [],
     "last_ok": 1797624692
@@ -174672,7 +174715,7 @@
   "last": "2026-11-30 04:00",
   "feed": "sip"
  },
- "hunt_at": 1798124859.0655844,
+ "hunt_at": 1798125794.6374018,
  "hunt": {
   "open": 11,
   "closed_now": 0,
@@ -174680,7 +174723,7 @@
    "at": "2026-12-21 03:11",
    "item": "req-conference-calendar",
    "trouble": "",
-   "hours_since": 78.9,
+   "hours_since": 79.2,
    "siblings_failed": [],
    "research_minutes_today": 16
   },
@@ -174790,7 +174833,7 @@
   },
   "_t": 1798104224.08172
  },
- "radar_live_at": 1798124988.3704128,
+ "radar_live_at": 1798125652.6810956,
  "overnight_health": {
   "at": "2026-12-24 03:50",
   "priced": [
@@ -176423,7 +176466,7 @@
     "TIINGO_API_KEY"
    ]
   },
-  "checked_at": "2026-12-24 10:00",
+  "checked_at": "2026-12-24 10:11",
   "coverage": {
    "covered": [
     "ALPACA_KEY",
@@ -176446,10 +176489,10 @@
    "not_hideable": []
   },
   "private_check_errors": 0,
-  "private_checked_at": "2026-12-24 10:00"
+  "private_checked_at": "2026-12-24 10:11"
  },
  "jobs_running": {
-  "at": "2026-12-24 10:11",
+  "at": "2026-12-24 10:22",
   "jobs": []
  },
  "putbook_view": {
@@ -178502,7 +178545,7 @@
   "since": "2026-12-02 17:45",
   "alerted": {},
   "worked": {
-   "scout": "2026-12-24 10:10",
+   "scout": "2026-12-24 10:13",
    "questioner": "2026-12-24 10:00",
    "risk": "2026-12-24 10:00",
    "engineer": "2026-12-24 08:35",
@@ -181246,27 +181289,27 @@
    },
    "2026-12-24": {
     "social": {
-     "checks": 39,
+     "checks": 40,
      "woke": 0
     },
     "scout": {
-     "checks": 148,
-     "woke": 126
+     "checks": 157,
+     "woke": 127
     },
     "radar": {
-     "checks": 59,
+     "checks": 61,
      "woke": 0
     },
     "exec": {
-     "checks": 148,
+     "checks": 157,
      "woke": 0
     },
     "watchdog": {
-     "checks": 148,
+     "checks": 157,
      "woke": 0
     },
     "postmortem": {
-     "checks": 148,
+     "checks": 157,
      "woke": 0
     },
     "questioner": {
@@ -181488,7 +181531,7 @@
    "wakes": null,
    "trigger_only": false,
    "next": null,
-   "checked": "2026-12-24 10:10",
+   "checked": "2026-12-24 10:21",
    "posted": "2026-12-24 09:48",
    "result": "nothing to post",
    "late": null
@@ -181528,7 +181571,7 @@
    "wakes": null,
    "trigger_only": false,
    "next": null,
-   "checked": "2026-12-24 10:10",
+   "checked": "2026-12-24 10:21",
    "posted": null,
    "result": "nothing to post",
    "late": null
@@ -181578,7 +181621,7 @@
    "wakes": "a new headline about our stocks",
    "trigger_only": false,
    "next": null,
-   "checked": "2026-12-24 10:10",
+   "checked": "2026-12-24 10:21",
    "posted": "2026-12-22 07:05",
    "result": "nothing to post",
    "late": null
@@ -181667,7 +181710,7 @@
    "runs": "every 2 hours, 7 AM-9 PM, every day: asks what nobody noticed; and checks your claims before the team answers",
    "wakes": "your post (fact check)",
    "trigger_only": false,
-   "next": "Thu 12:11 PM (the 2-hourly question)",
+   "next": "Thu 12:22 PM (the 2-hourly question)",
    "checked": "2026-12-24 10:02",
    "posted": "2026-12-24 10:00",
    "result": "nothing to post",
@@ -181758,7 +181801,7 @@
    "wakes": "a closed trade",
    "trigger_only": true,
    "next": null,
-   "checked": "2026-12-24 10:10",
+   "checked": "2026-12-24 10:21",
    "posted": "2026-12-22 15:38",
    "result": "nothing to post",
    "late": null
@@ -181787,8 +181830,8 @@
    "runs": "every 15 minutes, around the clock",
    "wakes": null,
    "trigger_only": false,
-   "next": "Thu 10:26 AM (the 15-minute listen)",
-   "checked": "2026-12-24 10:00",
+   "next": "Thu 10:37 AM (the 15-minute listen)",
+   "checked": "2026-12-24 10:16",
    "posted": "2026-12-23 18:12",
    "result": "nothing to post",
    "late": null
@@ -181798,7 +181841,7 @@
    "wakes": "a big move nothing in our news explains (6% or 2.5x its usual gap to the S&P): our 10 stocks live, plus OKLO, SMR, NNE, LTBR and ASPI at the 4:20 PM sweep; and any surprise the misses review hands over",
    "trigger_only": true,
    "next": "Thu 4:20 PM (the 4:20 PM sweep)",
-   "checked": "2026-12-24 10:09",
+   "checked": "2026-12-24 10:20",
    "posted": "2026-12-23 09:52",
    "result": "nothing to post",
    "late": null
@@ -181982,7 +182025,7 @@
   ],
   "kept": ".moved/20261202-2030",
   "last_save": {
-   "at": "2026-12-24 10:00",
+   "at": "2026-12-24 10:11",
    "ok": true
   },
   "fail_since": 0
@@ -182199,27 +182242,27 @@
  },
  "galapagos": {
   "sync_t": 1798123667.0651946,
-  "gate_t": 1798124920.8430727,
+  "gate_t": 1798125584.8271213,
   "gates": {
    "phase2": {
     "open": true,
     "since": "2026-12-06 03:24",
     "why": "memory meter: the lowest free memory is 211 MB over 3 days and 268 MB while the islands' run was at its heaviest (peak 108 MB); phase 2 needs 210 MB; 2 clean shadow evenings in a row",
-    "checked": "2026-12-24 10:08",
+    "checked": "2026-12-24 10:19",
     "waiting_on": null
    },
    "ai": {
     "open": true,
     "since": "2026-12-11 19:20",
     "why": "5 clean live evenings in a row",
-    "checked": "2026-12-24 10:08",
+    "checked": "2026-12-24 10:19",
     "waiting_on": null
    },
    "kraken": {
     "open": false,
     "since": null,
     "why": null,
-    "checked": "2026-12-24 10:08",
+    "checked": "2026-12-24 10:19",
     "waiting_on": "its history test didn't pass (2016-20: only 0 picks (needs 10); 2021-26: only 0 picks (needs 10)); it keeps logging and is retested monthly"
    }
   },
@@ -182228,7 +182271,7 @@
    "day": "2026-12-23",
    "n": 1
   },
-  "view_t": 1798124920.8461506,
+  "view_t": 1798125584.8297718,
   "view": {
    "islands": [
     {
@@ -184315,7 +184358,7 @@
      "open": false,
      "since": null,
      "why": null,
-     "checked": "2026-12-24 10:08",
+     "checked": "2026-12-24 10:19",
      "waiting_on": "its history test didn't pass (2016-20: only 0 picks (needs 10); 2021-26: only 0 picks (needs 10)); it keeps logging and is retested monthly"
     }
    },
@@ -184459,10 +184502,10 @@
    ],
    "mem": {
     "now": {
-     "avail": 371.1,
+     "avail": 366.0,
      "total": 953.5,
-     "swap": 113.0,
-     "rss": 288.9,
+     "swap": 116.9,
+     "rss": 295.5,
      "swap_total": 2048.0
     },
     "since": "2026-12-02 22:18",
@@ -184663,27 +184706,27 @@
      "open": true,
      "since": "2026-12-06 03:24",
      "why": "memory meter: the lowest free memory is 211 MB over 3 days and 268 MB while the islands' run was at its heaviest (peak 108 MB); phase 2 needs 210 MB; 2 clean shadow evenings in a row",
-     "checked": "2026-12-24 10:08",
+     "checked": "2026-12-24 10:19",
      "waiting_on": null
     },
     "ai": {
      "open": true,
      "since": "2026-12-11 19:20",
      "why": "5 clean live evenings in a row",
-     "checked": "2026-12-24 10:08",
+     "checked": "2026-12-24 10:19",
      "waiting_on": null
     },
     "kraken": {
      "open": false,
      "since": null,
      "why": null,
-     "checked": "2026-12-24 10:08",
+     "checked": "2026-12-24 10:19",
      "waiting_on": "its history test didn't pass (2016-20: only 0 picks (needs 10); 2021-26: only 0 picks (needs 10)); it keeps logging and is retested monthly"
     }
    },
    "closes_day": "2026-12-23",
    "boats": [],
-   "updated": "2026-12-24 10:08"
+   "updated": "2026-12-24 10:19"
   },
   "ai_slots": {
    "a-news": "2026-12-24 10:05",
@@ -184978,7 +185021,7 @@
  "price_guard": {
   "blocked": [],
   "check_errors": 0,
-  "checked_at": "2026-12-24 10:00",
+  "checked_at": "2026-12-24 10:11",
   "cleaned": [
    {
     "at": "2026-12-03 21:58",
@@ -185152,10 +185195,10 @@
     ],
     [
      "2026-12-24",
-     13.5
+     14.37
     ]
    ],
-   "day_pct": -0.63
+   "day_pct": 0.13
   },
   "CCJ": {
    "spark_pct": [
@@ -185277,11 +185320,11 @@
     ],
     [
      "2026-12-24",
-     -5.65
+     -5.74
     ]
    ],
-   "day_pct": -0.19,
-   "vs_entry_pct": 5.63
+   "day_pct": -0.28,
+   "vs_entry_pct": 5.53
   },
   "CEG": {
    "spark_pct": [
@@ -185403,10 +185446,10 @@
     ],
     [
      "2026-12-24",
-     -0.43
+     -0.37
     ]
    ],
-   "day_pct": -0.32
+   "day_pct": -0.26
   },
   "DNN": {
    "spark_pct": [
@@ -185528,11 +185571,11 @@
     ],
     [
      "2026-12-24",
-     -2.87
+     -2.39
     ]
    ],
-   "day_pct": 0.5,
-   "vs_entry_pct": 6.28
+   "day_pct": 0.99,
+   "vs_entry_pct": 6.81
   },
   "LEU": {
    "spark_pct": [
@@ -185654,10 +185697,10 @@
     ],
     [
      "2026-12-24",
-     -23.45
+     -22.75
     ]
    ],
-   "day_pct": 0.08
+   "day_pct": 0.99
   },
   "NXE": {
    "spark_pct": [
@@ -185779,11 +185822,11 @@
     ],
     [
      "2026-12-24",
-     -5.46
+     -5.59
     ]
    ],
-   "day_pct": 0.13,
-   "vs_entry_pct": 4.06
+   "day_pct": 0.0,
+   "vs_entry_pct": 3.92
   },
   "ORCL": {
    "spark_pct": [
@@ -185905,10 +185948,10 @@
     ],
     [
      "2026-12-24",
-     -5.69
+     -5.89
     ]
    ],
-   "day_pct": 1.75
+   "day_pct": 1.53
   },
   "TLN": {
    "spark_pct": [
@@ -186030,10 +186073,10 @@
     ],
     [
      "2026-12-24",
-     13.57
+     14.12
     ]
    ],
-   "day_pct": 0.37
+   "day_pct": 0.85
   },
   "UEC": {
    "spark_pct": [
@@ -186280,11 +186323,11 @@
     ],
     [
      "2026-12-24",
-     0.75
+     1.05
     ]
    ],
-   "day_pct": 2.75,
-   "vs_entry_pct": 21.48
+   "day_pct": 3.05,
+   "vs_entry_pct": 21.84
   },
   "VST": {
    "spark_pct": [
@@ -186406,21 +186449,21 @@
     ],
     [
      "2026-12-24",
-     10.48
+     10.78
     ]
    ],
-   "day_pct": 0.3
+   "day_pct": 0.58
   }
  },
  "marks": {
-  "CEG": 280.76,
-  "TLN": 439.16,
-  "VST": 148.37,
-  "ORCL": 119.88,
-  "UUUU": 6.73,
+  "CEG": 280.94,
+  "TLN": 441.27,
+  "VST": 148.78,
+  "ORCL": 119.62,
+  "UUUU": 6.75,
   "UEC": 5.79
  },
- "benchmark_now": 1032.89,
+ "benchmark_now": 1033.03,
  "team_lessons": [
   {
    "date": "2026-12-04",
