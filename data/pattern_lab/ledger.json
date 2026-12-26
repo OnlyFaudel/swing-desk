@@ -1,5 +1,5 @@
 {
-"trials": 54,
+"trials": 56,
 "tests": [
 {
 "date": "2026-11-30",
@@ -2835,6 +2835,110 @@
 }
 },
 "hurdle_t": 2.82,
+"verdict": "weak"
+}
+},
+{
+"date": "2026-12-26",
+"key": "nuclear|10|lags|basket_ret_5d>=6.0&ret_5d<=-3.0&vix<=20.0",
+"pattern": {
+"name": "Lagging a basket surge while still falling: stock down 3%+ over 5 days while the",
+"conditions": [
+{
+"f": "basket_ret_5d",
+"op": ">=",
+"v": 6.0
+},
+{
+"f": "ret_5d",
+"op": "<=",
+"v": -3.0
+},
+{
+"f": "vix",
+"op": "<=",
+"v": 20.0
+}
+],
+"horizon": 10,
+"universe": "nuclear",
+"claim": "lags",
+"why": "When the whole group rallies and one stock can't join, holders are usually reacting to news or stock-specific selling. Drift after bad news tends to persist, and sector money rotates into the leaders while the laggard stays heavy.",
+"by": "hunter:regime"
+},
+"result": {
+"trades": 42,
+"all": {
+"days": 38,
+"avg": 0.27,
+"t": 0.15,
+"won": 55
+},
+"eras": {
+"2008-18": {
+"days": 15,
+"avg": 1.01,
+"t": 0.75
+},
+"2019-26": {
+"days": 23,
+"avg": -0.21,
+"t": -0.07
+}
+},
+"hurdle_t": 2.84,
+"verdict": "flipped"
+}
+},
+{
+"date": "2026-12-26",
+"key": "related|10|beats|dist_20d<=-8.0&spy_dist_200d>=0.0&vix<=16.0",
+"pattern": {
+"name": "VIX collapse week: VIX down sharply and the S&P near trend, buying stocks still ",
+"conditions": [
+{
+"f": "vix",
+"op": "<=",
+"v": 16.0
+},
+{
+"f": "dist_20d",
+"op": "<=",
+"v": -8.0
+},
+{
+"f": "spy_dist_200d",
+"op": ">=",
+"v": 0.0
+}
+],
+"horizon": 10,
+"universe": "related",
+"claim": "beats",
+"why": "In a calm, healthy tape, forced sellers (margin calls, tax-loss and fund rebalancing) are gone, so beaten stocks are only cheap, not under pressure. Passive and mean-reversion money tends to return to them over 2 weeks. Past tests show a calm VIX alone failed on sharp drops, so this requires depth b",
+"by": "hunter:regime"
+},
+"result": {
+"trades": 583,
+"all": {
+"days": 387,
+"avg": -0.64,
+"t": -1.26,
+"won": 44
+},
+"eras": {
+"2008-18": {
+"days": 218,
+"avg": -0.59,
+"t": -1.13
+},
+"2019-26": {
+"days": 169,
+"avg": -0.7,
+"t": -0.74
+}
+},
+"hurdle_t": 2.84,
 "verdict": "weak"
 }
 }

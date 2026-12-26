@@ -25995,6 +25995,106 @@
 ]
 }
 ]
+},
+{
+"week": "2026-12-26",
+"failures_28d": 632,
+"by_kind": {
+"losing_trade": 5,
+"paper_loss": 149,
+"wrong_call": 116,
+"empty_search": 15,
+"dead_source": 43,
+"error": 3,
+"missed_winner": 27,
+"card_broke": 125,
+"missed_mover": 133,
+"sold_early": 10,
+"page_broken": 3,
+"surprise": 3
+},
+"clusters": [
+{
+"what": "card_broke|flat/nervous",
+"type": "kind+conditions",
+"n": 113,
+"examples": [
+"2026-12-17: Geopolitics (Russia, Kazakhstan, Niger, sanctions) card: CEG +2.2% vs the group  -> -2.6% vs the group after \"PJM warns of possible blackouts from 2027 and wants to",
+"2026-12-16: Opposition and protests against projects card: CCJ +0.2% vs the group over 5 day -> -7.0% vs the group after \"Supreme Court Of Canada Declines To Hear The Cameco La",
+"2026-12-17: Reactor restarts card: CCJ +0.0% vs the group over 5 days (median of 24) -> -7.5% vs the group after \"Why Do the Larger Cigar Lake Stake of Cameco (TSX:CCO)"
+]
+},
+{
+"what": "missed_mover|day",
+"type": "kind+tag",
+"n": 101,
+"examples": [
+"2026-12-23: own NNE or have a rule that catches moves like this -> +8.7% today (2.2x usual), +19.1% in 5 sessions",
+"2026-12-23: own DTE or have a rule that catches moves like this -> +1.0% today (2.0x usual), +3.9% in 5 sessions",
+"2026-12-24: own DTE or have a rule that catches moves like this -> +1.2% today (2.3x usual), +3.9% in 5 sessions"
+]
+},
+{
+"what": "missed_mover|flat/nervous",
+"type": "kind+conditions",
+"n": 98,
+"examples": [
+"2026-12-18: own FLR or have a rule that catches moves like this -> +4.5% today (2.4x usual), +3.4% in 5 sessions",
+"2026-12-18: own MSFT or have a rule that catches moves like this -> +3.0% today (2.2x usual), +2.8% in 5 sessions",
+"2026-12-18: own KBR or have a rule that catches moves like this -> +2.6% today (2.2x usual), -2.4% in 5 sessions"
+]
+},
+{
+"what": "wrong_call|flat/nervous",
+"type": "kind+conditions",
+"n": 98,
+"examples": [
+"2026-12-16: investigator: UUUU down over 5 sessions (p=0.55) -> moved +27.7%, +22.2% vs the S&P",
+"2026-12-16: scout: CEG up over 5 sessions (p=0.52) -> moved +11.8%, +6.3% vs the S&P",
+"2026-12-18: investigator: UUUU down over 3 sessions (p=0.52) -> moved +11.0%, +10.0% vs the S&P"
+]
+},
+{
+"what": "wrong_call|group",
+"type": "kind+tag",
+"n": 94,
+"examples": [
+"2026-12-16: island_news: LEU down over 5 sessions (p=0.55) -> moved +14.4%, +9.2% vs the S&P",
+"2026-12-16: investigator: UUUU down over 5 sessions (p=0.55) -> moved +27.7%, +22.2% vs the S&P",
+"2026-12-16: scout: CEG up over 5 sessions (p=0.52) -> moved +11.8%, +6.3% vs the S&P"
+]
+},
+{
+"what": "paper_loss|uranium/nuclear",
+"type": "kind+tag",
+"n": 43,
+"examples": [
+"2026-12-11: practice support-level buy in TLN (uranium/nuclear) at 2026-12-10 09:30 -> -1.7% by 2026-12-11 09:30",
+"2026-12-14: practice support-level buy in LEU (uranium/nuclear) at 2026-12-14 10:30 -> -1.7% by 2026-12-14 11:30",
+"2026-12-14: practice support-level buy in SMR (uranium/nuclear) at 2026-12-11 15:30 -> -1.7% by 2026-12-14 11:30"
+]
+},
+{
+"what": "paper_loss|high beta",
+"type": "kind+tag",
+"n": 33,
+"examples": [
+"2026-12-11: practice support-level buy in MSTR (high beta) at 2026-12-11 11:30 -> -1.7% by 2026-12-11 15:30",
+"2026-12-14: practice support-level buy in MSTR (high beta) at 2026-12-14 10:30 -> -1.7% by 2026-12-14 11:30",
+"2026-12-14: practice support-level buy in IONQ (high beta) at 2026-12-14 11:30 -> -1.7% by 2026-12-14 11:30"
+]
+},
+{
+"what": "card_broke|CEG",
+"type": "kind+ticker",
+"n": 33,
+"examples": [
+"2026-12-15: Laws and elections card: CEG -1.6% vs the group over 5 days (median of 43) -> +5.4% vs the group after \"New data center moratorium moves toward third reading ",
+"2026-12-17: Opposition and protests against projects card: CEG +2.2% vs the group over 5 day -> -2.6% vs the group after \"It reads like a Trump Truth Social post. It\u2019s a Justic",
+"2026-12-17: Geopolitics (Russia, Kazakhstan, Niger, sanctions) card: CEG +2.2% vs the group  -> -2.6% vs the group after \"PJM warns of possible blackouts from 2027 and wants to"
+]
+}
+]
 }
 ]
 }
