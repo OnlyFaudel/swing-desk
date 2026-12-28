@@ -1,5 +1,5 @@
 {
-"trials": 56,
+"trials": 59,
 "tests": [
 {
 "date": "2026-11-30",
@@ -2940,6 +2940,177 @@
 },
 "hurdle_t": 2.84,
 "verdict": "weak"
+}
+},
+{
+"date": "2026-12-28",
+"key": "all|10|beats|day_of_month>=24.0&dist_20d<=-4.0&month>=12.0&off_high_252d<=-25.0",
+"pattern": {
+"name": "Late-December loser bounce, wider net: days 24-31 of December, stock below its 2",
+"conditions": [
+{
+"f": "month",
+"op": ">=",
+"v": 12.0
+},
+{
+"f": "day_of_month",
+"op": ">=",
+"v": 24.0
+},
+{
+"f": "dist_20d",
+"op": "<=",
+"v": -4.0
+},
+{
+"f": "off_high_252d",
+"op": "<=",
+"v": -25.0
+}
+],
+"horizon": 10,
+"universe": "all",
+"claim": "beats",
+"why": "Funds and taxable holders sell losers into year-end for tax losses and to tidy their holdings. That selling ends when the year rolls over, so beaten stocks should recover in early January. The earlier test was too rare because its drop threshold was tight, and loosening it should give enough signals",
+"by": "hunter:calendar"
+},
+"result": {
+"trades": 107,
+"all": {
+"days": 28,
+"avg": 6.65,
+"t": 2.54,
+"won": 64
+},
+"eras": {
+"2008-18": {
+"days": 12,
+"avg": 3.37,
+"t": 1.35
+},
+"2019-26": {
+"days": 15,
+"avg": 10.51,
+"t": 2.52
+}
+},
+"hurdle_t": 2.86,
+"verdict": "too rare"
+}
+},
+{
+"date": "2026-12-28",
+"key": "related|5|beats|day_of_month<=6.0&month<=1.0&ret_20d>=10.0&spy_dist_200d>=0.0",
+"pattern": {
+"name": "First trading days of January: strongest 20-day runners keep running",
+"conditions": [
+{
+"f": "month",
+"op": "<=",
+"v": 1.0
+},
+{
+"f": "day_of_month",
+"op": "<=",
+"v": 6.0
+},
+{
+"f": "ret_20d",
+"op": ">=",
+"v": 10.0
+},
+{
+"f": "spy_dist_200d",
+"op": ">=",
+"v": 0.0
+}
+],
+"horizon": 5,
+"universe": "related",
+"claim": "beats",
+"why": "New-year allocations and fresh budgets flow into last year's leaders. Tax-motivated sellers are done by then, so the stocks that have been rising meet less selling. The test is for plain momentum with cleaner buying in the first week of the year.",
+"by": "hunter:calendar"
+},
+"result": {
+"trades": 134,
+"all": {
+"days": 34,
+"avg": 0.0,
+"t": 0.0,
+"won": 53
+},
+"eras": {
+"2008-18": {
+"days": 17,
+"avg": 0.18,
+"t": 0.37
+},
+"2019-26": {
+"days": 17,
+"avg": -0.18,
+"t": -0.09
+}
+},
+"hurdle_t": 2.86,
+"verdict": "flipped"
+}
+},
+{
+"date": "2026-12-28",
+"key": "nuclear|5|beats|dist_20d<=-10.0&ret_1d<=-3.0&vix<=22.0&weekday<=0.0",
+"pattern": {
+"name": "Monday washout in a calm market: Monday, stock down 3%+ on the day, 10%+ below i",
+"conditions": [
+{
+"f": "weekday",
+"op": "<=",
+"v": 0.0
+},
+{
+"f": "ret_1d",
+"op": "<=",
+"v": -3.0
+},
+{
+"f": "dist_20d",
+"op": "<=",
+"v": -10.0
+},
+{
+"f": "vix",
+"op": "<=",
+"v": 22.0
+}
+],
+"horizon": 5,
+"universe": "nuclear",
+"claim": "beats",
+"why": "Weekend news and thin Monday liquidity can push a stock too far when the overall market is calm. If the drop is stock-specific panic and not market fear, buyers should step back in during the week. Our Friday flush test flipped, so this checks whether Monday behaves differently.",
+"by": "hunter:calendar"
+},
+"result": {
+"trades": 52,
+"all": {
+"days": 35,
+"avg": 1.54,
+"t": 0.95,
+"won": 51
+},
+"eras": {
+"2008-18": {
+"days": 10,
+"avg": 3.82,
+"t": 1.04
+},
+"2019-26": {
+"days": 23,
+"avg": 0.99,
+"t": 0.54
+}
+},
+"hurdle_t": 2.86,
+"verdict": "too rare"
 }
 }
 ]
