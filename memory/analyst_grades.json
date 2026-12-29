@@ -7677,7 +7677,8 @@
 "d0_vs_group": -1.78,
 "before_20d_vs_group": -1.33,
 "vs_group_3m": 12.54,
-"final": false,
+"vs_group_6m": 19.62,
+"final": true,
 "ticker": "NXE",
 "date": "2026-06-30",
 "firm": "UBS",
@@ -7688,6 +7689,7 @@
 "analyst": null,
 "source": "benzinga",
 "right_3m": false,
+"right_6m": false,
 "after_a_run": false
 },
 "NXE|2026-07-23|Shaw & Partners": {
@@ -8534,8 +8536,23 @@
 "analyst": null,
 "source": "benzinga",
 "after_a_run": false
+},
+"VST|2026-12-28|Scotiabank": {
+"base_day": "2026-12-28",
+"d0_vs_group": -0.12,
+"before_20d_vs_group": 0.56,
+"final": false,
+"ticker": "VST",
+"date": "2026-12-28",
+"firm": "Scotiabank",
+"kind": "target change",
+"dir": 0,
+"group": "its sub-group (CEG, TLN)",
+"what": "main ->Sector Outperform",
+"analyst": null,
+"source": "news headline (Google News: Vistra)"
 }
 },
-"built": "2026-12-28 16:12",
+"built": "2026-12-29 16:11",
 "method": "Grading, the same idea as our own agents: an analyst's rating or price-target change is a call on the stock against\nits group. It is right when the stock then beats its group (or lags it, for a bearish call) over 3 months, and over 6\nmonths. Measured from the close of the action day: the first-day jump is not credited, since nobody could trade it.\n\"After a run\" = the stock had already moved 10+ points the same way vs its group in the 20 days before (chasing).\nNeutral starts (Hold, Equal-Weight) and unchanged targets are logged but not graded. A grade is final once its 6 months\nare up, and is never recomputed (so grades from Yahoo's long history survive the move to Alpaca's, which starts in 2016)."
 }
