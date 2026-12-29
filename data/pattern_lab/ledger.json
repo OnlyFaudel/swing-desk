@@ -1,5 +1,5 @@
 {
-"trials": 59,
+"trials": 61,
 "tests": [
 {
 "date": "2026-11-30",
@@ -3111,6 +3111,110 @@
 },
 "hurdle_t": 2.86,
 "verdict": "too rare"
+}
+},
+{
+"date": "2026-12-29",
+"key": "related|10|beats|basket_ret_5d>=-1.0&ret_5d<=-12.0&spy_dist_200d>=0.0",
+"pattern": {
+"name": "Stock-specific 5-day slide in a calm tape: down 12%+ over 5 days while the baske",
+"conditions": [
+{
+"f": "ret_5d",
+"op": "<=",
+"v": -12.0
+},
+{
+"f": "basket_ret_5d",
+"op": ">=",
+"v": -1.0
+},
+{
+"f": "spy_dist_200d",
+"op": ">=",
+"v": 0.0
+}
+],
+"horizon": 10,
+"universe": "related",
+"claim": "beats",
+"why": "The stock fell on its own, so there was no sector or market panic. That pattern usually means forced sellers such as funds cutting a position or margin calls on retail holders, or an overreaction to a single headline. Once the selling is done, the price tends to drift back. Our passing 'idiosyncrati",
+"by": "hunter:reversal"
+},
+"result": {
+"trades": 300,
+"all": {
+"days": 246,
+"avg": 0.61,
+"t": 0.7,
+"won": 49
+},
+"eras": {
+"2008-18": {
+"days": 77,
+"avg": 0.35,
+"t": 0.37
+},
+"2019-26": {
+"days": 166,
+"avg": 0.77,
+"t": 0.65
+}
+},
+"hurdle_t": 2.87,
+"verdict": "weak"
+}
+},
+{
+"date": "2026-12-29",
+"key": "related|5|beats|dist_20d<=-8.0&gap<=-3.0&intraday>=3.0",
+"pattern": {
+"name": "Gap-down then close in the upper half of the day's range, stock already deeply b",
+"conditions": [
+{
+"f": "gap",
+"op": "<=",
+"v": -3.0
+},
+{
+"f": "intraday",
+"op": ">=",
+"v": 3.0
+},
+{
+"f": "dist_20d",
+"op": "<=",
+"v": -8.0
+}
+],
+"horizon": 5,
+"universe": "related",
+"claim": "beats",
+"why": "Sellers who panic at the open get absorbed by buyers during the day, and the stock closes well above its open. That shows real demand at the lower price, and short sellers who piled in at the open may have to buy back. Earlier gap-down tests failed because they required a high volume or a calm VIX, ",
+"by": "hunter:reversal"
+},
+"result": {
+"trades": 288,
+"all": {
+"days": 104,
+"avg": -0.3,
+"t": -0.21,
+"won": 49
+},
+"eras": {
+"2008-18": {
+"days": 47,
+"avg": -0.11,
+"t": -0.07
+},
+"2019-26": {
+"days": 55,
+"avg": -0.71,
+"t": -0.29
+}
+},
+"hurdle_t": 2.87,
+"verdict": "weak"
 }
 }
 ]
