@@ -5433,7 +5433,8 @@
 "d0_vs_group": -0.0,
 "before_20d_vs_group": -8.87,
 "vs_group_3m": 18.69,
-"final": false,
+"vs_group_6m": 7.81,
+"final": true,
 "ticker": "CEG",
 "date": "2026-07-01",
 "firm": "Citigroup",
@@ -6534,6 +6535,7 @@
 "base_day": "2026-09-30",
 "d0_vs_group": -0.44,
 "before_20d_vs_group": 3.58,
+"vs_group_3m": 19.16,
 "final": false,
 "ticker": "BWXT",
 "date": "2026-09-30",
@@ -6549,6 +6551,7 @@
 "base_day": "2026-09-30",
 "d0_vs_group": -0.44,
 "before_20d_vs_group": 3.58,
+"vs_group_3m": 19.16,
 "final": false,
 "ticker": "BWXT",
 "date": "2026-09-30",
@@ -6559,12 +6562,14 @@
 "what": "main Buy->Buy, target 250.0->210.0",
 "analyst": null,
 "source": "benzinga+yahoo",
+"right_3m": false,
 "after_a_run": false
 },
 "BWXT|2026-09-30|Guggenheim": {
 "base_day": "2026-09-30",
 "d0_vs_group": -0.44,
 "before_20d_vs_group": 3.58,
+"vs_group_3m": 19.16,
 "final": false,
 "ticker": "BWXT",
 "date": "2026-09-30",
@@ -6580,6 +6585,7 @@
 "base_day": "2026-09-30",
 "d0_vs_group": -0.44,
 "before_20d_vs_group": 3.58,
+"vs_group_3m": 19.16,
 "final": false,
 "ticker": "BWXT",
 "date": "2026-09-30",
@@ -6590,12 +6596,14 @@
 "what": "main Outperform->Outperform, target 250.0->220.0",
 "analyst": null,
 "source": "yahoo",
+"right_3m": false,
 "after_a_run": false
 },
 "UEC|2026-09-30|H.C. Wainwright": {
 "base_day": "2026-09-30",
 "d0_vs_group": 1.44,
 "before_20d_vs_group": -5.28,
+"vs_group_3m": -14.04,
 "final": false,
 "ticker": "UEC",
 "date": "2026-09-30",
@@ -7782,6 +7790,7 @@
 "base_day": "2026-09-30",
 "d0_vs_group": 0.58,
 "before_20d_vs_group": 1.37,
+"vs_group_3m": -19.43,
 "final": false,
 "ticker": "VST",
 "date": "2026-09-30",
@@ -7792,6 +7801,7 @@
 "what": "main ->, target 298.0->207.0",
 "analyst": null,
 "source": "benzinga",
+"right_3m": true,
 "after_a_run": false
 },
 "VST|2026-10-21|Raymond James": {
@@ -8551,8 +8561,24 @@
 "what": "main ->Sector Outperform",
 "analyst": null,
 "source": "news headline (Google News: Vistra)"
+},
+"CCJ|2026-12-30|Freedom Broker": {
+"base_day": "2026-12-30",
+"d0_vs_group": 1.66,
+"before_20d_vs_group": -0.08,
+"final": false,
+"ticker": "CCJ",
+"date": "2026-12-30",
+"firm": "Freedom Broker",
+"kind": "new coverage",
+"dir": 1,
+"group": "its sub-group (NXE, UEC, DNN, UUUU)",
+"what": "init ->Buy, target ?->81.0",
+"analyst": null,
+"source": "news headline (Google News)",
+"after_a_run": false
 }
 },
-"built": "2026-12-29 16:11",
+"built": "2026-12-30 16:15",
 "method": "Grading, the same idea as our own agents: an analyst's rating or price-target change is a call on the stock against\nits group. It is right when the stock then beats its group (or lags it, for a bearish call) over 3 months, and over 6\nmonths. Measured from the close of the action day: the first-day jump is not credited, since nobody could trade it.\n\"After a run\" = the stock had already moved 10+ points the same way vs its group in the 20 days before (chasing).\nNeutral starts (Hold, Equal-Weight) and unchanged targets are logged but not graded. A grade is final once its 6 months\nare up, and is never recomputed (so grades from Yahoo's long history survive the move to Alpaca's, which starts in 2016)."
 }
